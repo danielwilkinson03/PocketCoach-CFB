@@ -94,6 +94,7 @@ object SeasonEngine {
         c.liveGame = null
         Recruiting.state(c).let { st -> st.hoursPerWeek = (if (c.role == Role.HC) 50 else 25) + Staff.recruitingHours(c); st.hoursLeft = st.hoursPerWeek }
         updateRankings(c)
+        News.seasonStart(c)
         c.news.add(0, "${c.season} season begins. ${c.userTeam.school} is ${rankText(c, c.userTeamId)} in the preseason poll.")
     }
 
@@ -239,11 +240,13 @@ object SeasonEngine {
             if (lr in 1..10) summary += "Upset! No. $lr ${c.info(loser).school} falls to ${c.info(g.winnerId()!!).school}, ${max(g.homeScore!!, g.awayScore!!)}-${min(g.homeScore!!, g.awayScore!!)}."
         }
         c.lastWeekSummary = summary.take(5).toMutableList()
+        News.weekResults(c)
         if (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP || userClips.isNotEmpty()) {
             c.topPlays = TopPlays.build(c, userClips).toMutableList()
             c.topPlaysLabel = TopPlays.weekLabel(c)
         }
         updateRankings(c)
+        News.rankingsOut(c)
         WeekPlanner.recoverAndHeal(c)
         if (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP) {
             Recruiting.weekly(c)

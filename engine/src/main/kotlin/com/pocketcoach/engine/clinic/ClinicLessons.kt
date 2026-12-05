@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, gameDay, callingPlays, replayAndStats,
             safeties, tells, disguises, beatingLooks,
             callingDefense, bigDecisions,
-            week, recruiting, nilPortal, facilities, career,
+            week, newsDesk, recruiting, nilPortal, facilities, career,
         )
     }
 
@@ -525,6 +525,39 @@ object ClinicLessons {
                 "Why be careful with huge NIL deals?",
                 listOf("They only last one season", "They take money from future years too", "Recruits don't care about NIL"), 1,
                 "Deals are multi-year, so they eat into next year's budget.",
+            ),
+        ),
+    )
+
+    private val newsDesk = ClinicLesson(
+        id = "news_desk", chapter = ClinicChapter.WEEK, title = "News and the preview show",
+        summary = "Keep up with the rest of college football.",
+        pages = listOf(
+            ClinicPage(
+                "The news section",
+                listOf(
+                    "After every week the game writes stories about what really happened: scores, upsets, poll movers, streaks, hot seats, conference races and big recruiting commitments.",
+                    "Open it from \"News around the country\" on the Week screen. Use the filters to see only your team, scores, rankings, coaching or recruiting. Tap a story to read all of it.",
+                ),
+            ),
+            ClinicPage(
+                "Saturday Countdown",
+                listOf(
+                    "Each week has a preview show you read page by page: the game of the week, a spotlight on your game, an upset alert, the Heisman watch and the playoff picture.",
+                    "The panel's picks come from each team's real strength, and the show keeps score of who picks best. Your game's spotlight ends with a coach's key to winning it.",
+                ),
+                Table(listOf(
+                    "Tre Whitfield" to "Former QB. Trusts star players.",
+                    "Rachel Ortiz" to "Analytics. Picks by the numbers.",
+                    "Lou Brannigan" to "Former head coach. Loves an upset.",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Where do you open this week's preview show?",
+                listOf("The ON AIR card on the Week screen", "The pause menu", "The depth chart"), 0,
+                "Tap the gold ON AIR card on the Week screen (or Preview show at the top of the news section).",
             ),
         ),
     )

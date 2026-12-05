@@ -177,6 +177,10 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
             BigButton("Advance week", Modifier.fillMaxWidth(), gold = true) { vm.advanceWeek() }
         }
 
+        if (com.pocketcoach.engine.season.News.hasShow(c)) {
+            Gap(14.dp)
+            PreviewShowTeaser(vm, c)
+        }
         SectionLabel("Highlights")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Highlights) }) {
             val top = c.topPlays.firstOrNull()
@@ -197,12 +201,8 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
             Text("Hot seat", style = PcType.small)
             Meter(c.hotSeat, color = if (c.hotSeat >= 70) Pc.Bad else if (c.hotSeat >= 45) Pc.Gold else Pc.Good)
         }
-        if (c.lastWeekSummary.isNotEmpty() || c.news.isNotEmpty()) {
-            SectionLabel("Around the country")
-            PcCard(Modifier.fillMaxWidth()) {
-                (c.lastWeekSummary + c.news.take(6)).forEach { Text("• $it", style = PcType.small, modifier = Modifier.padding(vertical = 2.dp)) }
-            }
-        }
+        SectionLabel("News around the country")
+        NewsTeaser(vm, c)
         SectionLabel("Recruiting")
         val rst = com.pocketcoach.engine.season.Recruiting.state(c)
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Hub(HubTab.RECRUIT)) }) {

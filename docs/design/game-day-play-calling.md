@@ -1,0 +1,158 @@
+# Game day and play calling
+
+Agreed with Daniel on 2026-12-05. This covers everything that happens during a
+game: choosing how much to play, the play-call screen, reading the defense, how
+plays are decided and shown, the clock, and what each role controls.
+Visual style, sound and vibration live in `look-and-feel.md`; this file sets the
+gameplay rules behind them.
+
+Design goal (Daniel): **as realistic as possible, like real college football.**
+Strategy is key: reading the field and picking the right call usually wins the
+snap. But sometimes a player is so good it doesn't matter what was called (an
+elite receiver wins against perfect coverage), and sometimes stuff just happens
+(a tipped ball, a fumble, a missed tackle).
+
+## Before kickoff: how much do you play? (decided)
+Before every game the player picks one of three modes:
+
+| Mode | What happens | About how long |
+|---|---|---|
+| **Full game** | You call every snap for your side | 20 to 30 minutes |
+| **Key moments** | The sim plays routine drives; you take over for important ones (see below) | About 10 minutes |
+| **Quick sim** | Instant result with a box score and drive summary | Seconds |
+
+The choice is remembered per game type (for example, always Full game for
+rivals), but can be changed every week. The player can switch from Key moments
+to Full game at any time during a game, and can sim the rest of a game from the
+pause menu.
+
+**Key moments** hands you control for: the opening drive, any drive in the red
+zone, 3rd and 4th downs in a one-score game, the last 4 minutes of each half,
+and overtime. Between them a fast drive summary plays (a few lines of text and
+the ball moving on the field).
+
+## The play-call screen (decided)
+Portrait, one-handed, everything important in the bottom half where the thumb
+reaches.
+
+- **Top:** broadcast score bar (score, quarter, game clock, play clock, down and
+  distance, timeouts).
+- **Middle:** the field, top-down, showing the defense's pre-snap look (see
+  "Reading the defense").
+- **Bottom:** **6 to 8 big concept buttons** in a 2-column grid. One tap calls the
+  play. A **More** button opens the full playbook.
+
+Offense concept buttons:
+Inside run, Outside run, Quick pass, Medium pass, Deep shot, Screen,
+Play action, QB run / option.
+
+Defense concept buttons:
+Base zone, Two-deep shell, Man press, Blitz, Run stuff (stunt and fill),
+Prevent, plus Goal line when near the end zone.
+
+- **Aim (optional):** after picking a concept the player can tap Left, Middle or
+  Right to aim the play at one side of the field, for example to throw at the
+  corner who keeps cheating inside. Not aiming lets the QB or play choose.
+- **The game picks the exact play** from the concept, the team's playbook, the
+  personnel on the field and the situation.
+- **Full playbook (More):** pick formation, then a specific play, like a console
+  football game. For players who want full control on a key snap.
+- **Tempo:** a small toggle for Hurry-up / Normal / Milk the clock (offense only).
+
+## Reading the defense (and the offense)
+This is the heart of the game. What you see before the snap is real information.
+
+- **Pre-snap looks:** the field shows the defense's real alignment: how many
+  deep safeties, linebackers walking up, corners pressing or playing off.
+- **Tells:** a safety creeping down, a linebacker showing blitz, a corner
+  shading inside. Calling a play that beats what's shown works better (for
+  example a blitz look answered by a deep shot or a screen).
+- **Tendencies:** individual defenders and the opposing coordinator have habits
+  that repeat over a game (a corner who always shades inside, a DC who blitzes on
+  3rd and long). The weekly scouting report hints at some; others you discover.
+- **Disguise:** defenses fake blitzes and rotate safeties late, so tells are
+  reliable but not perfect. Better coordinators disguise more often and more
+  convincingly.
+- **As DC** the same works in reverse: you see the offense's formation,
+  personnel and motion, and offenses have tendencies (a team that runs out of
+  a certain formation, a QB who locks onto one receiver).
+- Game plan bonuses from the week's practice (see
+  `weekly-practice-and-depth-chart.md`) add a small boost when your call matches
+  what you prepared for.
+
+## How a play is decided
+Each snap is simulated player by player, not rolled as one number:
+
+1. **The call matchup:** your call against their call (for example a deep shot
+   against a blitz is good; a screen against a blitz is good; an inside run
+   into a run stuff call is bad).
+2. **Individual matchups:** blocker vs pass rusher, receiver vs defender, ball
+   carrier vs tacklers, using player ratings (`world-data.md`).
+3. **Energy, injuries, weather and crowd:** tired players perform worse; road
+   crowds can cause false starts and slow communication on big downs.
+4. **Star power:** big talent gaps can override the call matchup. A great player
+   can beat a bad call; a mismatch in the trenches shows up whatever is called.
+5. **Real chance:** drops, tipped balls, fumbles, penalties and the odd broken
+   play, at realistic rates.
+
+The result is a full set of player movements, which is exactly what the dots
+show. Nothing on screen is invented after the fact.
+
+## Showing the play (decided, see also look-and-feel.md)
+- Every play animates as **moving dots on the field** reflecting the real result.
+- Play speed setting: Normal / Fast; a **Skip** tap jumps to the result.
+- After the play: a one-line result ("J. Smith 14-yard catch, 1st down"), the
+  ball spot updates, and crowd, band and vibration react.
+- **Replay** button on the last play; big plays (touchdowns, turnovers, long
+  gains) offer an automatic slow replay.
+
+## Clock and tempo (decided)
+- **Both clocks run in real time**, like a real game: while you choose a play the
+  **play clock** counts down (40 seconds, or 25 after certain stoppages), and the
+  **game clock** keeps running whenever real college rules say it would (for
+  example after a run that stays in bounds). Choosing quickly saves clock;
+  dawdling burns it. The hurry-up / milk-the-clock tempo affects this too.
+- The play clock running out is a delay of game. Heartbeat vibration under
+  5 seconds (see `look-and-feel.md`).
+- **Pause** stops both clocks but **hides the play menus and the field**, so
+  pausing can't be used to study the defense or think for free.
+- Clock rules follow college football (clock stops on incompletions, out of
+  bounds, and briefly on first downs, etc.).
+- **Timeouts:** 3 per half, used by whoever controls game management (see Roles).
+
+## Roles in the game (decided)
+| | Calls offense | Calls defense | Big decisions |
+|---|---|---|---|
+| **OC** | You | AI DC | AI head coach (you can suggest on 4th down) |
+| **DC** | AI OC | You | AI head coach |
+| **HC** | Your choice per game | Your choice per game | You |
+
+**As OC or DC, the AI head coach is hands-off on your side of the ball.** It
+never overrides your calls; it only makes the big decisions and offers advice.
+
+**As HC, you choose before each game** whether you call offense, defense, both,
+or neither (handing play calling to your coordinators). This can be changed at
+halftime. Whatever you hand off, the head coach still:
+- Sets the **game plan and philosophy** for that side (how aggressive, run vs
+  pass lean, how often to blitz). The AI coordinators call plays to match, and
+  their skill depends on their ratings, which makes hiring good coordinators
+  matter.
+- Makes the **big decisions** as they come up: 4th downs, 2-point tries,
+  onside kicks, timeouts, challenges, and whether to kick a long field goal.
+- Makes **halftime adjustments** (change the plan for the second half).
+- Watches the dots play out with the same pre-snap information, so problems
+  can be spotted and the plan adjusted.
+
+## Special teams
+Kickoffs, punts and field goals are mostly automatic. The player decides
+whether to go for it, punt or kick (whoever has big decisions), and can call a
+fake or onside kick as a special play.
+
+## Assistant advice (decided)
+Advice comes from the other coaches on your staff, like a real headset:
+- **As OC or DC:** your **head coach** chimes in with suggestions ("They're
+  showing blitz. Try a screen." or "Let's run the ball and burn clock.").
+- **As HC:** your **coordinators** suggest on big decisions and game plan ("I like
+  going for it here, coach." or "Their corner keeps cheating inside.").
+- Advice is optional to follow. Its quality depends on that coach's ratings, so a
+  good staff gives better advice. A setting can turn it off.

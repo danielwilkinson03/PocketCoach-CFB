@@ -11,7 +11,7 @@ A college football coaching sim for Android phones. The player runs full seasons
 
 ## Layout
 - `CLAUDE.md`: this file.
-- `docs/design/`: agreed game design decisions, one file per area. `world-data.md` covers teams, players, ratings and the data source. `look-and-feel.md` is the visual style guide ("Saturday Broadcast"): follow it for every screen. `season-and-career.md` covers the season calendar, roles, job security and career. `weekly-practice-and-depth-chart.md` covers the week between games (practice, game plan, depth chart, morale). `recruiting.md` covers recruiting, the transfer portal, NIL bidding and scouting.
+- `docs/design/`: agreed game design decisions, one file per area. `world-data.md` covers teams, players, ratings and the data source. `look-and-feel.md` is the visual style guide ("Saturday Broadcast"): follow it for every screen. `season-and-career.md` covers the season calendar, roles, job security and career. `weekly-practice-and-depth-chart.md` covers the week between games (practice, game plan, depth chart, morale). `recruiting.md` covers recruiting, the transfer portal, NIL bidding and scouting. `game-day-play-calling.md` covers games: play modes, the play-call screen, reading the defense, how plays are decided, clock and in-game roles.
 
 ## Rules
 - Target device is an Android phone (Pixel 9 Pro): touch input, portrait (upright) only. Lock the app to portrait orientation, and every screen must be usable one-handed without a keyboard.

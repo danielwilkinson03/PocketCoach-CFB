@@ -316,6 +316,7 @@ fun PreGameScreen(vm: AppViewModel) {
             val crowd = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.crowd(c, game, wx) }
             Gap(6.dp)
             ConditionsCard(wx, crowd, userHome = game.homeId == c.userTeamId, neutral = game.neutral)
+            RivalryBanner(c, c.userTeamId, opp.id, game.rivalry)
             SectionLabel("How much do you want to play?")
             PlayMode.entries.forEach { m ->
                 PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = mode == m, onClick = { mode = m; vm.haptics.tick() }) {

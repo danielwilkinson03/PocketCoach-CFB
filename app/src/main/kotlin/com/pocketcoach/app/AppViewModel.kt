@@ -41,6 +41,7 @@ sealed interface Screen {
     data class Prospect(val id: Int, val back: Screen) : Screen
     data object Staff : Screen
     data object Carousel : Screen
+    data object Legacy : Screen
     data object Nil : Screen
     data class CallSheet(val back: Screen) : Screen
     data class Pros(val back: Screen = Hub(HubTab.CAREER)) : Screen

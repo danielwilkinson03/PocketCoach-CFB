@@ -146,7 +146,7 @@ class Settings(
     var crowdVolume: Int = 80,
     var bandVolume: Int = 70,
     var sound: Boolean = true,
-    /** What stops "sim ahead" (save version 8+). */
+    /** What stops "sim ahead" (save version 9+). */
     var simStopInjury: Boolean = true,
     var simStopRecruit: Boolean = true,
     var simStopBigGame: Boolean = true,
@@ -202,9 +202,9 @@ class Career(
     var coachPool: MutableList<Coach> = mutableListOf(),
     /** A game in progress: the setup seed and every call made so far, replayed on load. */
     var liveGame: LiveGameLog? = null,
-    /** Your personal call sheet: pinned plays per situation (save version 8+). */
+    /** Your personal call sheet: pinned plays per situation (save version 9+). */
     var callSheet: com.pocketcoach.engine.sim.CallSheet = com.pocketcoach.engine.sim.CallSheet(),
-    /** Practice plans you saved to reuse (save version 8+). */
+    /** Practice plans you saved to reuse (save version 9+). */
     var practicePlans: MutableList<PracticePlan> = mutableListOf(),
     /** NFL draft board, draft history and the pro careers of former players (save version 7+). */
     var pros: ProState = ProState(),
@@ -216,6 +216,8 @@ class Career(
     var userFilm: com.pocketcoach.engine.sim.TendencyFilm? = null,
     /** Press conferences and player storylines (save version 6+). */
     var media: MediaState = MediaState(),
+    /** Rivalry series, trophies, win streaks and program history (save version 8+; built from the data pack on first use). */
+    var legacy: LegacyState = LegacyState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -229,7 +231,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 8
+        const val CURRENT_SAVE_VERSION = 9
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
     }
 }

@@ -240,11 +240,11 @@ class CoachToolsTest {
 
     // ---------- saves ----------
 
-    /** Saves must survive app updates: this file was written by save version 7 and must always load. */
+    /** Saves must survive app updates: this file was written by save version 8 and must always load. */
     @Test
-    fun oldVersionSevenSaveStillLoads() {
-        val text = javaClass.classLoader!!.getResource("saves/v7.json")!!.readText()
-        assertTrue(text.contains("\"saveVersion\":7"))
+    fun oldVersionEightSaveStillLoads() {
+        val text = javaClass.classLoader!!.getResource("saves/v8.json")!!.readText()
+        assertTrue(text.contains("\"saveVersion\":8"))
         val c = SaveCodec.decode(text)
         assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
         assertTrue(c.callSheet.isEmpty)

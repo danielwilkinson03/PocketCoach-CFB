@@ -67,6 +67,12 @@ fun TitleScreen(vm: AppViewModel) {
                 }
             }
         }
+        Gap(6.dp)
+        RestoreFromFileButton(vm)
+        Gap(18.dp)
+        Text("TEXT AND COLORS", style = PcType.label)
+        Gap(6.dp)
+        AccessibilityCard(vm)
         Gap(14.dp)
         Text(
             "Test build. Real teams, logos and schedules come from a swappable data folder; player names on rosters are real 2026 rosters, recruits are made up.",

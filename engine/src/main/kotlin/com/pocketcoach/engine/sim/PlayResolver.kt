@@ -352,7 +352,7 @@ class PlayResolver(private val rng: Random) {
             actors += Triple(s.label, false, fn)
         }
         val ball: (Float) -> Pt = { t -> if (t < handoff && !qbKeeps) lerp(Pt(0f, -0.7f), qb.start, (t / 0.2f).coerceAtMost(1f)) else carrierFn(t) }
-        return PlayAnim.sample(duration, actors, ball, setOf(carrier.label), ctx.distance.toFloat())
+        return PlayAnim.sample(duration, actors, ball, off.indexOf(carrier), ctx.distance.toFloat())
     }
 
     private fun carrierPathTime(a: Pt, b: Pt, c: Pt, speed: Float) = (a.dist(b) + b.dist(c)) / speed
@@ -709,7 +709,7 @@ class PlayResolver(private val rng: Random) {
                 else -> lerp(catchPt, catchPt + Pt(0f, 2f), ((t - tCatch) / 0.5f).coerceAtMost(1f))
             }
         }
-        return PlayAnim.sample(duration, actors, ball, setOf(target.slot.label), ctx.distance.toFloat())
+        return PlayAnim.sample(duration, actors, ball, off.indexOf(target.slot), ctx.distance.toFloat())
     }
 
     private fun animateSack(ctx: PlayContext, off: List<Slot>, def: List<Slot>, routes: List<Route>, rusher: Slot, tSack: Float, yards: Int): PlayAnim {
@@ -728,7 +728,7 @@ class PlayResolver(private val rng: Random) {
             actors += Triple(s.label, false, fn)
         }
         val ball: (Float) -> Pt = { t -> if (t < 0.15f) lerp(Pt(0f, -0.7f), qb.start, t / 0.15f) else qbPath(t) }
-        return PlayAnim.sample(duration, actors, ball, setOf("QB"), ctx.distance.toFloat())
+        return PlayAnim.sample(duration, actors, ball, off.indexOfFirst { it.key == "QB" }, ctx.distance.toFloat())
     }
 
     private fun animateScramble(ctx: PlayContext, off: List<Slot>, def: List<Slot>, routes: List<Route>, yards: Int, tFlush: Float): PlayAnim {
@@ -756,7 +756,7 @@ class PlayResolver(private val rng: Random) {
             actors += Triple(s.label, false, fn)
         }
         val ball: (Float) -> Pt = { t -> if (t < 0.15f) lerp(Pt(0f, -0.7f), qb.start, t / 0.15f) else qbPath(t) }
-        return PlayAnim.sample((tEnd + 0.4f).coerceIn(2.5f, 12f), actors, ball, setOf("QB"), ctx.distance.toFloat())
+        return PlayAnim.sample((tEnd + 0.4f).coerceIn(2.5f, 12f), actors, ball, off.indexOfFirst { it.key == "QB" }, ctx.distance.toFloat())
     }
 
     /** Pre-snap picture without running the play, for the call screen. */

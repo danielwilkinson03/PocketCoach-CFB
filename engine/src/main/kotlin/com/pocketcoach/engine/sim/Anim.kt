@@ -40,13 +40,13 @@ data class PlayAnim(
             duration: Float,
             actors: List<Triple<String, Boolean, (Float) -> Pt>>,
             ball: (Float) -> Pt,
-            highlight: Set<String>,
+            highlightIndex: Int,
             firstDownY: Float,
             dt: Float = 0.1f,
         ): PlayAnim {
             val n = (duration / dt).toInt() + 1
-            val tracks = actors.map { (label, off, f) ->
-                Track(label, off, List(n) { i -> f(i * dt) }, label in highlight)
+            val tracks = actors.mapIndexed { idx, (label, off, f) ->
+                Track(label, off, List(n) { i -> f(i * dt) }, idx == highlightIndex)
             }
             return PlayAnim(dt, tracks, List(n) { i -> ball(i * dt) }, firstDownY)
         }

@@ -150,6 +150,8 @@ class Scene(
     /** Seconds before the snap reaction for zone defenders to read run (play action delays it). */
     val runReadDelay: Float = 0.45f,
     val highlightKey: String? = null,
+    /** Who throws (the QB, or the back / receiver on a trick pass): rushers chase him and blockers protect him. */
+    val passerKey: String = Slots.QB,
 )
 
 class Choreographer(private val rng: Random) {
@@ -248,7 +250,7 @@ class Choreographer(private val rng: Random) {
                 }
                 // Forced tackler / sacker: sheds and closes in the last moments.
                 if (b === tackler && carrierNow != null || (b === tackler && scene.forcedTackler != null && !scene.isRun && scene.carrierKey == null)) {
-                    val target = carrierNow ?: byKeyO[Slots.QB]!!.pos
+                    val target = carrierNow ?: byKeyO[scene.passerKey]!!.pos
                     val tLeft = scene.tWhistle - t
                     if (tLeft <= leadIn) {
                         release(b)
@@ -306,7 +308,7 @@ class Choreographer(private val rng: Random) {
     // ---------- behaviours ----------
 
     private fun assignBlocks(scene: Scene, off: List<Body>, def: List<Body>) {
-        val blockers = off.filter { (scene.fixed[it.key]?.validUntil ?: 0f) < 2f && it.key != Slots.QB }
+        val blockers = off.filter { (scene.fixed[it.key]?.validUntil ?: 0f) < 2f && it.key != Slots.QB && it.key != scene.passerKey }
         val line = blockers.filter { it.label == "OL" }.sortedBy { it.pos.x }
         val others = blockers.filter { it.label != "OL" }
         if (scene.isRun) {
@@ -373,7 +375,7 @@ class Choreographer(private val rng: Random) {
 
     private fun moveOffense(b: Body, scene: Scene, t: Float, carrier: Pt?, byKey: Map<String, Body>, def: List<Body>) {
         val target = b.blockTarget
-        val ballAt = carrier ?: byKey[Slots.QB]!!.pos
+        val ballAt = carrier ?: byKey[scene.passerKey]!!.pos
         if (scene.interceptorKey != null && scene.tCatch != null && t >= scene.tCatch && carrier != null) {
             // Turnover: everyone chases the interceptor.
             pursue(b, carrier, scene, t, b.top * 0.95f)
@@ -401,7 +403,7 @@ class Choreographer(private val rng: Random) {
                 else steer(b, b.pos + b.vel * 0.2f, b.top * 0.4f)
                 return
             }
-            val qb = byKey[Slots.QB]!!.pos
+            val qb = byKey[scene.passerKey]!!.pos
             if (b.label != "OL" && target == null) {
                 if (carrier != null) {
                     // Scramble drill: work back toward the QB's side to give him a target.
@@ -425,7 +427,7 @@ class Choreographer(private val rng: Random) {
     }
 
     private fun moveDefense(b: Body, scene: Scene, t: Float, carrier: Pt?, byKey: Map<String, Body>, react: Float) {
-        val qb = byKey[Slots.QB]!!.pos
+        val qb = byKey[scene.passerKey]!!.pos
         val tThrow = scene.tThrow
         val tCatch = scene.tCatch
         // Ball in the air: break on it.
@@ -469,7 +471,7 @@ class Choreographer(private val rng: Random) {
         val zone = scene.zones[b.key]
         if (zone != null) {
             // Drop to the landmark, then sit on the nearest threat in the area.
-            val threat = scene.off.filter { scene.fixed.containsKey(it.key) && it.key != Slots.QB }
+            val threat = scene.off.filter { scene.fixed.containsKey(it.key) && it.key != scene.passerKey }
                 .map { scene.fixed[it.key]!!.at(t) }
                 .filter { it.dist(zone) < 8f }
                 .minByOrNull { it.dist(zone) }

@@ -138,7 +138,7 @@ class SimRealismTest {
         repeat(n) { i ->
             val home = team("texas", 100_000)
             val away = team(oppId, 200_000)
-            val g = GameSim(GameSetup(home, away, TeamSide.HOME, true, false, false, PlayMode.FULL, 900L + i))
+            val g = GameSim(GameSetup(home, away, TeamSide.HOME, true, false, false, PlayMode.FULL, 900L + i, scouting = true))
             val rng = kotlin.random.Random(i)
             var steps = 0
             while (!g.isOver && steps++ < 4000) {
@@ -166,8 +166,8 @@ class SimRealismTest {
         val slants = userOffense("texas", 60) { "slants" }
         println("User offense vs an equal team: mixed calls %.1f points, slants every down %.1f points".format(mixed, slants))
         assertTrue(mixed in 14.0..38.0, "mixed play calling: $mixed")
-        // Punishing a repeated call is the job of defenses that learn your tendencies; here it only must stay sane.
-        assertTrue(slants <= 48.0, "one play every down: $slants")
+        // Defenses learn your tendencies, so calling one play every down gets punished.
+        assertTrue(slants < mixed, "spamming one play should not beat mixing it up: slants $slants vs mixed $mixed")
     }
 
     /** Drives that start in the last 2:30 of a game with the offense down by 1-8: how often do they score? */

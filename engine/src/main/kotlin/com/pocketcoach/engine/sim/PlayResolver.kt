@@ -48,6 +48,11 @@ data class PlayContext(
     val withAnimation: Boolean = true,
     /** Trailing (or tied) in the last two minutes of a half: ball carriers fight to get out of bounds. */
     val hurryUp: Boolean = false,
+    /**
+     * Positive when the defense has seen this exact call over and over (defenders jump it);
+     * negative when the offense keeps seeing the same coverage. Taken off the offense's edge.
+     */
+    val familiarity: Double = 0.0,
 ) {
     val defCall get() = defPlay.category
 }
@@ -287,7 +292,7 @@ class PlayResolver(private val rng: Random) {
     }
 
     private fun edgeFor(ctx: PlayContext) =
-        Matchups.edge(ctx.call.concept, ctx.defCall) * 0.8 + designEdge(ctx.call.play, ctx.defPlay) + planEdge(ctx)
+        Matchups.edge(ctx.call.concept, ctx.defCall) * 0.8 + designEdge(ctx.call.play, ctx.defPlay) + planEdge(ctx) - ctx.familiarity
 
     private fun clampYards(ctx: PlayContext, y: Int): Int = y.coerceIn(-ctx.ballOn, 100 - ctx.ballOn)
 
@@ -692,12 +697,14 @@ class PlayResolver(private val rng: Random) {
             depth < 25 -> 0.38
             else -> 0.30
         }
-        val pComplete = (baseP + 0.05 + soft(pick.open * 0.05, 0.06) + accEdge + handsEdge - ctx.hostileCrowd * 0.02)
-            .coerceIn(0.08, 0.88)
+        // Defenders who've seen this exact play all day jump the route.
+        val jump = ctx.familiarity.coerceAtLeast(0.0)
+        val pComplete = (baseP + 0.05 + soft(pick.open * 0.05, 0.06) + accEdge + handsEdge - ctx.hostileCrowd * 0.02 - jump * 0.07)
+            .coerceIn(0.05, 0.88)
         val cover = pick.cover
         val pInt = ((0.016 + (if (depth >= 15) 0.02 else 0.0)) * (1.0 - pick.open * 0.22).coerceAtLeast(0.2) *
-            (1.0 - soft((qr.decisions - 70) / 100.0, 0.3)) * (0.7 + cover.player.ratings.ballSkills / 160.0) * (if (pressured) 1.6 else 1.0))
-            .coerceIn(0.004, 0.12)
+            (1.0 - soft((qr.decisions - 70) / 100.0, 0.3)) * (0.7 + cover.player.ratings.ballSkills / 160.0) * (if (pressured) 1.6 else 1.0) * (1.0 + jump * 0.8))
+            .coerceIn(0.004, 0.15)
 
         val roll = rng.nextDouble()
         if (roll < pInt) {

@@ -3,8 +3,22 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Opponents learn your tendencies (December 2026)
+- The computer coordinator tracks your calls (run/pass by down and distance, formations, run direction, repeated plays) and adjusts its own calls to beat your habits. Better coordinators adjust more. A balanced play caller is barely affected; spamming one play gets punished (defenders jump it).
+- Defenses can check out of their call when your formation gives the play away. As DC, the computer offense attacks the defenses you keep calling.
+- Opponents get film: your tendencies carry from game to game (recent games count most, and they fade over the offseason).
+- Halftime self-scout report: predictability meter, your tells, what's working, what they've changed, and tips.
+- Your coordinator's advice line warns you when a habit is showing.
+- Save version 5. Games already in progress from older versions finish without learning, so they resume exactly where they were.
+
+## News section and preview show (December 2026)
+- **News section**: a full, readable news feed for the whole career (save version 4). After every week the game writes stories from what really happened: recaps of ranked, rivalry, title and playoff games (with a standout player from the real roster), upsets, No. 1 changes and poll movers, win streaks and unbeaten watch, losing skids and coaching hot seats, conference races, the playoff picture, and top recruits committing. Filters: All, Top, Your team, Scores, Rankings, Coaching, Recruiting, and the Program log (your own program's history). Open it from the week hub, the season review or the offseason screen.
+- **Saturday Countdown preview show**: a text "show" to read through, one segment per page with big Next and Back buttons. A host and three fictional analysts cover the week: cold open, last week in 60 seconds, the top 10 with movement, game of the week (tale of the tape, key players, the model's line and win chance, each analyst's score pick), a spotlight on your game with keys to winning, upset alert, rivalry corner, Heisman watch, the hot seat, the playoff picture, and panel picks with each analyst's season record (their picks are graded every week).
+- Clinic lesson "News and the preview show" (Your week chapter).
+- Simplified: computer games are not played snap by snap, so player stat lines in the news and the Heisman watch are estimated from player ratings and games played (consistent all season).
+
 ## Coach's clinic (December 2026)
-- **Coach's clinic tutorial**: 14 short lessons in 6 chapters (the basics, game day, reading the defense, calling the defense, your week, building a program), each a few pages with a quick-check quiz. Pictures are drawn from the real game: pre-snap looks use the same alignment rules as the game field, play art comes from the playbook, and the "what beats what" chart is the game's real matchup table.
+- **Coach's clinic tutorial**: 15 short lessons in 6 chapters (the basics, game day, reading the defense, calling the defense, your week, building a program), each a few pages with a quick-check quiz. Pictures are drawn from the real game: pre-snap looks use the same alignment rules as the game field, play art comes from the playbook, and the "what beats what" chart is the game's real matchup table.
 - **Film room**: endless drills. Read the defense (real looks and disguise rates), Disguise school (half the looks are fakes; spot the late tell) and Read the offense (for DCs: run or pass from the formation). Best streaks are saved.
 - Open it from the title screen, the Career tab, or the new-coach tip on the Week screen. Progress is kept outside save slots.
 - New features add their own lesson in `ClinicLessons.kt` (rule in CLAUDE.md); finished players see them tagged NEW.

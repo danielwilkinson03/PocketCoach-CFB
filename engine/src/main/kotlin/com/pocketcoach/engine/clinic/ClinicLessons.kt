@@ -22,9 +22,9 @@ object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
             welcome, gameDay, callingPlays,
-            safeties, tells, disguises, beatingLooks,
+            safeties, tells, disguises, beatingLooks, selfScout,
             callingDefense, bigDecisions,
-            week, recruiting, nilPortal, facilities, career,
+            week, newsDesk, recruiting, nilPortal, facilities, career,
         )
     }
 
@@ -103,6 +103,14 @@ object ClinicLessons {
                     "Both clocks run in real time. The play clock ticks while you choose, and the game clock keeps running when college rules say it would.",
                     "If the play clock hits zero it's a delay of game. Your phone pulses like a heartbeat in the last 5 seconds.",
                     "Pick fast to save clock when you're behind. Use Milk clock tempo to burn it when you're ahead.",
+                ),
+            ),
+            ClinicPage(
+                "Blowouts and comebacks",
+                listOf(
+                    "Talent matters, but like a real Saturday: a great team beats a bad one by about 40 to 50, not by 100.",
+                    "Once a game is out of reach (about 35 up in the 3rd quarter or 24 up in the 4th) coaches send in the backups. If it gets close again, the starters come back.",
+                    "A team way ahead runs the ball and milks the clock. A team behind late goes to a two-minute drill: quick throws to the sideline so receivers can step out of bounds.",
                 ),
             ),
             ClinicPage(
@@ -316,6 +324,48 @@ object ClinicLessons {
         ),
     )
 
+    private val selfScout = ClinicLesson(
+        id = "self_scout", chapter = ClinicChapter.READING, title = "They scout you too",
+        summary = "Habits get punished. The halftime self-scout shows yours.",
+        pages = listOf(
+            ClinicPage(
+                "The other sideline is watching",
+                listOf(
+                    "The computer coordinator tracks what you call on each down and distance, from each formation, and which plays you repeat.",
+                    "It leans its calls toward whatever beats your habits. Better coordinators lean harder, and they bring film from your last few games.",
+                    "It never sees the play you picked, only your history. Mix it up and it has nothing to go on.",
+                ),
+            ),
+            ClinicPage(
+                "How habits cost you",
+                listOf(
+                    "Run every 1st down and they load the box on 1st down. Throw every 3rd and long and they drop into two-deep.",
+                    "If a formation always means run (or always pass), a sharp defense can check out of its call after you line up.",
+                    "Call the same play over and over and defenders start jumping it. On defense, repeat a coverage and their quarterback reads it.",
+                ),
+            ),
+            ClinicPage(
+                "Self-scout at halftime",
+                listOf(
+                    "At halftime you get a predictability meter: green is hard to read, red means they know what's coming.",
+                    "It lists your tells, what's working, what they've changed, and how to break the habit. Your coordinator also warns you during the game.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You've run from the Pistol every time today. What might the defense do?",
+                listOf("Nothing, it can't see formations", "Check to a run defense after you line up", "Call prevent"), 1,
+                "A formation that always means run is a tell. Throw from it now and then to keep them honest.",
+            ),
+            ClinicQuestion(
+                "What's the best way to keep the computer from reading you?",
+                listOf("Call the same play until it stops working", "Mix your calls by down and formation", "Always run on 1st down"), 1,
+                "It only learns from your history. A balanced caller gives it nothing to lean on.",
+            ),
+        ),
+    )
+
     // ---------------- Calling the defense ----------------
 
     private val callingDefense = ClinicLesson(
@@ -487,6 +537,39 @@ object ClinicLessons {
                 "Why be careful with huge NIL deals?",
                 listOf("They only last one season", "They take money from future years too", "Recruits don't care about NIL"), 1,
                 "Deals are multi-year, so they eat into next year's budget.",
+            ),
+        ),
+    )
+
+    private val newsDesk = ClinicLesson(
+        id = "news_desk", chapter = ClinicChapter.WEEK, title = "News and the preview show",
+        summary = "Keep up with the rest of college football.",
+        pages = listOf(
+            ClinicPage(
+                "The news section",
+                listOf(
+                    "After every week the game writes stories about what really happened: scores, upsets, poll movers, streaks, hot seats, conference races and big recruiting commitments.",
+                    "Open it from \"News around the country\" on the Week screen. Use the filters to see only your team, scores, rankings, coaching or recruiting. Tap a story to read all of it.",
+                ),
+            ),
+            ClinicPage(
+                "Saturday Countdown",
+                listOf(
+                    "Each week has a preview show you read page by page: the game of the week, a spotlight on your game, an upset alert, the Heisman watch and the playoff picture.",
+                    "The panel's picks come from each team's real strength, and the show keeps score of who picks best. Your game's spotlight ends with a coach's key to winning it.",
+                ),
+                Table(listOf(
+                    "Tre Whitfield" to "Former QB. Trusts star players.",
+                    "Rachel Ortiz" to "Analytics. Picks by the numbers.",
+                    "Lou Brannigan" to "Former head coach. Loves an upset.",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Where do you open this week's preview show?",
+                listOf("The ON AIR card on the Week screen", "The pause menu", "The depth chart"), 0,
+                "Tap the gold ON AIR card on the Week screen (or Preview show at the top of the news section).",
             ),
         ),
     )

@@ -1,0 +1,30 @@
+name: Refresh real-world data snapshot
+
+# Push any commit to a branch named data-refresh/<anything> to fetch a fresh snapshot.
+# The results are committed back to that same branch for review.
+on:
+  push:
+    branches: ["data-refresh/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: "!contains(github.event.head_commit.message, '[snapshot]')"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch snapshot
+        run: python tools/datapack/fetch_espn.py
+      - name: Commit snapshot back to this branch
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f tools/datapack/raw
+          git commit -m "[snapshot] ESPN data snapshot" || echo "nothing new"
+          git push

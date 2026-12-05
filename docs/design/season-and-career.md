@@ -3,8 +3,8 @@
 Status: **DRAFT**. Written on Claude's recommendations while Daniel decides the open questions at the bottom. Items marked *(pending)* change if Daniel picks differently.
 
 ## Game modes
-- **Career mode** *(pending)*: start as an OC or DC at a low-prestige school. Earn better jobs by winning.
-- **Pick any job** *(pending)*: choose any team and role (OC, DC, HC) from the start. Job offers still arrive later.
+- **Career mode** (decided): start as an OC or DC at a low-prestige school. Earn better jobs by winning.
+- **Pick any job** (decided): choose any team and role (OC, DC, HC) from the start. Job offers still arrive later.
 - Both modes share the same season engine; only the starting point differs.
 
 ## The yearly calendar
@@ -61,6 +61,6 @@ The side you don't control is run by an AI coordinator with its own ratings and 
 - Career history screen: record by year, titles, jobs held, players sent to the pros.
 
 ## Open questions for Daniel
-- [ ] Career start: both modes / climb only / pick any job (recommended: both).
+- [x] Career start: **both modes** (Daniel, Dec 5 2026).
 - [ ] Offseason depth at launch (recommended: streamlined, deepen later).
 - [ ] Firing harshness (recommended: on, with a difficulty setting).

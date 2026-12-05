@@ -385,6 +385,16 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
             PcCard(Modifier.fillMaxWidth()) {
                 positionSkills(p).forEach { (k, v) -> KeyValue(k, "$v") }
             }
+            val legacy = com.pocketcoach.engine.season.Honors.honorsFor(c, c.userTeamId, p)
+            if (legacy != null && (legacy.honors.isNotEmpty() || legacy.totals.any { it > 0 })) {
+                SectionLabel("Honors and career")
+                PcCard(Modifier.fillMaxWidth()) {
+                    legacy.honors.forEach { Text(it, style = PcType.small.copy(color = Pc.Gold)) }
+                    com.pocketcoach.engine.season.Stat.RECORDS.filter { legacy.totals[it.ordinal] > 0 }.forEach { s ->
+                        KeyValue("Career ${s.label.lowercase()}", "%,d".format(legacy.totals[s.ordinal]))
+                    }
+                }
+            }
         }
     }
 }
@@ -417,6 +427,13 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Gap(6.dp)
             Text("Hot seat", style = PcType.small)
             Meter(c.hotSeat, color = if (c.hotSeat >= 70) Pc.Bad else if (c.hotSeat >= 45) Pc.Gold else Pc.Good)
+        }
+        SectionLabel("Awards & history")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Honors()) }) {
+            val last = com.pocketcoach.engine.season.Honors.state(c).seasons.lastOrNull()
+            val heisman = last?.awards?.firstOrNull { it.award == com.pocketcoach.engine.season.Award.HEISMAN }?.winner
+            Text(if (heisman != null && last != null) "${last.season} Heisman: ${heisman.name}, ${c.info(heisman.teamId).school}" else "Heisman watch, national leaders and awards night", style = PcType.bodyStrong)
+            Text("Awards, All-Americans, record books, Ring of Honor and the Hall of Fame.", style = PcType.small.copy(color = Pc.Muted))
         }
         if (c.history.isNotEmpty()) {
             SectionLabel("History")

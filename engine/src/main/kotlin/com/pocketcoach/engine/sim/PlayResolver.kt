@@ -29,6 +29,8 @@ data class PlayResult(
     val passerId: Int? = null,
     /** True when the ball carrier went out of bounds (stops the clock in the last 2 minutes of a half). */
     val outOfBounds: Boolean = false,
+    /** The defender who made the sack or interception (for player stats). */
+    val defenderId: Int? = null,
 )
 
 /** Everything the resolver needs to know about the situation. */
@@ -761,7 +763,7 @@ class PlayResolver(
                     return PlayResult(
                         if (strip) PlayType.FUMBLE_LOST else PlayType.SACK, y, text, clockStops = strip,
                         durationSeconds = 5, anim = if (ctx.withAnimation) animateSack(ctx, off, def, routes, qbPath, rusher, tSack, y, man, zones, qbSlot.key, extra, preBall, tReady) else null,
-                        bigHit = true, ballCarrierId = qb.id, passerId = qb.id,
+                        bigHit = true, ballCarrierId = qb.id, passerId = qb.id, defenderId = rusher.player.id,
                     )
                 }
                 qr.speed >= 70 && chance(0.5) -> {
@@ -838,7 +840,7 @@ class PlayResolver(
                 PlayType.INTERCEPTION, depth.coerceAtMost(100 - ctx.ballOn), text, clockStops = true, durationSeconds = 6,
                 anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, pick.route, cover, tThrow, catchPt, PassResult.INTERCEPTED, 0, ret, man, zones, air,
                     passerKey = qbSlot.key, extra = extra, preBall = preBall, tReady = tReady) else null,
-                turnoverReturn = ret, passerId = qb.id,
+                turnoverReturn = ret, passerId = qb.id, defenderId = cover.player.id,
             )
         }
         if (roll < pInt + pComplete) {

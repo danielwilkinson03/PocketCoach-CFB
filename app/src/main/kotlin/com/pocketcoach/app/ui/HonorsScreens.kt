@@ -1,0 +1,345 @@
+package com.pocketcoach.app.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.pocketcoach.app.AppViewModel
+import com.pocketcoach.app.HubTab
+import com.pocketcoach.app.Screen
+import com.pocketcoach.engine.season.Career
+import com.pocketcoach.engine.season.Honoree
+import com.pocketcoach.engine.season.Honors
+import com.pocketcoach.engine.season.NationalStats
+import com.pocketcoach.engine.season.RecordMark
+import com.pocketcoach.engine.season.RecordScope
+import com.pocketcoach.engine.season.SeasonHonors
+import com.pocketcoach.engine.season.Stat
+import com.pocketcoach.engine.season.StatRow
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+enum class HonorsTab(val label: String) { AWARDS("Awards"), LEADERS("Leaders"), RECORDS("Records"), RING("Ring"), HALL("Hall") }
+
+/** Awards, stat leaders, record books, Rings of Honor and the Hall of Fame. */
+@Composable
+fun HonorsScreen(vm: AppViewModel, tab: HonorsTab) {
+    val c = vm.career ?: return
+    @Suppress("UNUSED_VARIABLE") val v = vm.version
+    Column(Modifier.fillMaxSize()) {
+        ScreenHeader("Awards & history", onBack = { vm.go(Screen.Hub(HubTab.CAREER)) })
+        Row(Modifier.fillMaxWidth().background(Pc.NavyDark).padding(horizontal = 8.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            HonorsTab.entries.forEach { t -> MiniChip(t.label, t == tab, Modifier.weight(1f)) { vm.go(Screen.Honors(t)) } }
+        }
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
+            when (tab) {
+                HonorsTab.AWARDS -> AwardsTab(c)
+                HonorsTab.LEADERS -> LeadersTab(vm, c)
+                HonorsTab.RECORDS -> RecordsTab(c)
+                HonorsTab.RING -> RingTab(c)
+                HonorsTab.HALL -> HallTab(c)
+            }
+            Gap(24.dp)
+        }
+    }
+}
+
+// ---------- shared bits ----------
+
+@Composable
+private fun HonoreeRow(c: Career, h: Honoree, lead: String? = null, showLine: Boolean = true) {
+    val ours = h.you || h.teamId == c.userTeamId
+    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (lead != null) { Text(lead, style = PcType.label, modifier = Modifier.width(36.dp)) }
+        TeamBadge(c.info(h.teamId), size = 28.dp)
+        HGap(8.dp)
+        Column(Modifier.weight(1f)) {
+            Text(h.name, style = PcType.bodyStrong.copy(color = if (ours) Pc.Gold else Pc.Text), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            val sub = listOf(h.pos, h.year, c.info(h.teamId).school).filter { it.isNotBlank() }.joinToString(" · ")
+            Text(sub, style = PcType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (showLine && h.line.isNotBlank()) Text(h.line, style = PcType.small.copy(color = Pc.Muted), maxLines = 2)
+        }
+    }
+}
+
+/** ‹ value › stepper for seasons and schools, big enough for a thumb. */
+@Composable
+private fun Stepper(label: String, onPrev: (() -> Unit)?, onNext: (() -> Unit)?) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        SmallButton("‹", enabled = onPrev != null) { onPrev?.invoke() }
+        Text(label, style = PcType.title, modifier = Modifier.weight(1f).padding(horizontal = 8.dp), maxLines = 1, overflow = TextOverflow.Ellipsis,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        SmallButton("›", enabled = onNext != null) { onNext?.invoke() }
+    }
+}
+
+/** Pick a school: your team, or step through every FBS school. */
+@Composable
+private fun SchoolPicker(c: Career, selected: String, allowFbs: Boolean, onPick: (String) -> Unit) {
+    val schools = remember(c) { c.teams.map { it.id }.sortedBy { c.info(it).school } }
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (allowFbs) MiniChip("All of FBS", selected == RecordMark.FBS, Modifier.weight(1f)) { onPick(RecordMark.FBS) }
+        MiniChip("My school", selected == c.userTeamId, Modifier.weight(1f)) { onPick(c.userTeamId) }
+    }
+    Gap(6.dp)
+    if (selected != RecordMark.FBS) {
+        val i = schools.indexOf(selected).coerceAtLeast(0)
+        Stepper(c.info(selected).school,
+            onPrev = { onPick(schools[(i - 1 + schools.size) % schools.size]) },
+            onNext = { onPick(schools[(i + 1) % schools.size]) })
+    }
+}
+
+// ---------- awards ----------
+
+@Composable
+private fun AwardsTab(c: Career) {
+    val st = Honors.state(c)
+    val seasons = st.seasons.map { it.season }.sortedDescending()
+    var pick by rememberSaveable { mutableIntStateOf(seasons.firstOrNull() ?: 0) }
+    var showHistory by rememberSaveable { mutableStateOf(false) }
+    if (seasons.isEmpty()) {
+        PcCard(Modifier.fillMaxWidth()) {
+            Text("Awards night is in December", style = PcType.title)
+            Text("The Heisman, every position award, the coaching awards, All-Americans and all-conference teams are announced after the conference title games. Watch the race on the Leaders tab.", style = PcType.small)
+        }
+    } else {
+        if (pick !in seasons) pick = seasons.first()
+        val i = seasons.indexOf(pick)
+        Stepper("${pick} season",
+            onPrev = if (i < seasons.size - 1) ({ pick = seasons[i + 1] }) else null,
+            onNext = if (i > 0) ({ pick = seasons[i - 1] }) else null)
+        Honors.season(c, pick)?.let { SeasonAwards(c, it) }
+    }
+    SectionLabel("Real Heisman history")
+    PcCard(Modifier.fillMaxWidth(), onClick = { showHistory = !showHistory }) {
+        val list = Honors.history.heisman.sortedByDescending { it.year }
+        (if (showHistory) list else list.take(5)).forEach { h -> KeyValue("${h.year} ${h.name} (${h.pos})", h.school) }
+        Text(if (showHistory) "Tap to collapse" else "Tap to see all ${list.size} winners since 1935", style = PcType.small.copy(color = Pc.Muted))
+    }
+}
+
+@Composable
+private fun SeasonAwards(c: Career, s: SeasonHonors) {
+    if (s.champion.isNotBlank()) {
+        Gap(6.dp)
+        PcCard(Modifier.fillMaxWidth()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TeamBadge(c.info(s.champion), size = 36.dp); HGap(10.dp)
+                Column { Text("National champion", style = PcType.label); Text(c.info(s.champion).school, style = PcType.title) }
+            }
+        }
+    }
+    val heisman = s.awards.firstOrNull { it.award == com.pocketcoach.engine.season.Award.HEISMAN }
+    if (heisman != null) {
+        SectionLabel("Heisman Trophy")
+        PcCard(Modifier.fillMaxWidth(), highlight = true) {
+            HonoreeRow(c, heisman.winner)
+            if (s.heisman.isNotEmpty()) {
+                Gap(6.dp)
+                Row { Text("Voting", style = PcType.label, modifier = Modifier.weight(1f)); Text("1st", style = PcType.label, modifier = Modifier.width(44.dp)); Text("Pts", style = PcType.label, modifier = Modifier.width(52.dp)) }
+                s.heisman.forEachIndexed { n, vote ->
+                    Row(Modifier.padding(vertical = 2.dp)) {
+                        Text("${n + 1}. ${vote.who.name}, ${c.info(vote.who.teamId).abbr}", style = PcType.small.copy(color = if (vote.who.teamId == c.userTeamId) Pc.Gold else Pc.Text2),
+                            modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text("${vote.first}", style = PcType.small, modifier = Modifier.width(44.dp))
+                        Text("${vote.points}", style = PcType.small, modifier = Modifier.width(52.dp))
+                    }
+                }
+            }
+        }
+    }
+    SectionLabel("National awards")
+    s.awards.filter { it.award != com.pocketcoach.engine.season.Award.HEISMAN }.forEach { a ->
+        PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = a.winner.you || a.winner.teamId == c.userTeamId) {
+            Text(a.award.label, style = PcType.bodyStrong)
+            Text(a.award.blurb, style = PcType.small.copy(color = Pc.Muted))
+            HonoreeRow(c, a.winner)
+            if (a.finalists.size > 1) Text("Finalists: " + a.finalists.drop(1).joinToString(", ") { "${it.name} (${c.info(it.teamId).abbr})" }, style = PcType.small)
+        }
+    }
+    var team by rememberSaveable { mutableIntStateOf(1) }
+    SectionLabel("All-America")
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        (1..3).forEach { n -> MiniChip("${Honors.ordinal(n)} team", team == n, Modifier.weight(1f)) { team = n } }
+    }
+    PcCard(Modifier.fillMaxWidth().padding(top = 6.dp)) {
+        s.allAmerica.filter { it.team == team }.forEach { spot -> HonoreeRow(c, spot.who, lead = spot.slot, showLine = false) }
+    }
+    var conf by rememberSaveable { mutableStateOf(c.userTeam.conference) }
+    SectionLabel("All-conference")
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        s.conferences.forEach { ch -> MiniChip(ch.conference, ch.conference == conf, Modifier) { conf = ch.conference } }
+    }
+    val ch = s.conferences.firstOrNull { it.conference == conf } ?: s.conferences.firstOrNull()
+    if (ch != null) {
+        PcCard(Modifier.fillMaxWidth().padding(top = 6.dp)) {
+            ch.offensivePlayer?.let { Text("Offensive Player of the Year", style = PcType.label); HonoreeRow(c, it) }
+            ch.defensivePlayer?.let { Text("Defensive Player of the Year", style = PcType.label); HonoreeRow(c, it) }
+            ch.freshman?.let { Text("Freshman of the Year", style = PcType.label); HonoreeRow(c, it) }
+            ch.coach?.let { Text("Coach of the Year", style = PcType.label); HonoreeRow(c, it) }
+            if (ch.team.isNotEmpty()) {
+                Text("First team", style = PcType.label, modifier = Modifier.padding(top = 8.dp))
+                ch.team.forEach { spot -> HonoreeRow(c, spot.who, lead = spot.slot, showLine = false) }
+            }
+        }
+    }
+}
+
+// ---------- leaders ----------
+
+@Composable
+private fun LeadersTab(vm: AppViewModel, c: Career) {
+    var stat by rememberSaveable { mutableStateOf(Stat.PASS_YDS) }
+    // Building every team's stats takes a moment the first time, so it runs off the main thread.
+    val data by produceState<Pair<List<Honoree>, List<StatRow>>?>(null, vm.version, stat) {
+        value = withContext(Dispatchers.Default) { Honors.heismanWatch(c, 5) to NationalStats.table(c).leaders(stat, 25) }
+    }
+    SectionLabel("Heisman watch")
+    PcCard(Modifier.fillMaxWidth()) {
+        val watch = data?.first
+        when {
+            watch == null -> Text("Adding up every box score in the country…", style = PcType.small)
+            watch.isEmpty() -> Text("The race starts with week 1.", style = PcType.small)
+            else -> watch.forEachIndexed { i, h -> HonoreeRow(c, h, lead = "${i + 1}.") }
+        }
+    }
+    SectionLabel("${c.season} national leaders")
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Stat.RECORDS.forEach { s -> MiniChip(s.short, s == stat, Modifier) { stat = s } }
+    }
+    PcCard(Modifier.fillMaxWidth().padding(top = 6.dp)) {
+        Text(stat.label, style = PcType.label)
+        data?.second?.forEachIndexed { i, r ->
+            Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("${i + 1}.", style = PcType.label, modifier = Modifier.width(32.dp))
+                TeamBadge(c.info(r.teamId), size = 24.dp); HGap(8.dp)
+                Text("${r.name} · ${r.pos.label}", style = PcType.body.copy(color = if (r.teamId == c.userTeamId) Pc.Gold else Pc.Text),
+                    modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("%,d".format(r[stat]), style = PcType.bodyStrong)
+            }
+        }
+        if (data?.second?.isEmpty() == true) Text("No games played yet this season.", style = PcType.small)
+    }
+}
+
+// ---------- records ----------
+
+@Composable
+private fun RecordsTab(c: Career) {
+    var book by rememberSaveable { mutableStateOf(c.userTeamId) }
+    var scope by rememberSaveable { mutableStateOf(RecordScope.SEASON) }
+    SchoolPicker(c, book, allowFbs = true) { book = it }
+    Gap(8.dp)
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        RecordScope.entries.forEach { s -> MiniChip(s.label, s == scope, Modifier.weight(1f)) { scope = s } }
+    }
+    Gap(8.dp)
+    val lines = Honors.book(c, book, scope)
+    if (lines.isEmpty()) {
+        PcCard(Modifier.fillMaxWidth()) { Text("No records here yet. They fill in as seasons are played.", style = PcType.small) }
+    }
+    lines.forEach { l ->
+        PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = l.inCareer && l.team == c.userTeam.school) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(l.label, style = PcType.label)
+                    Text(l.holder, style = PcType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(listOf(l.team, l.years, l.detail).filter { it.isNotBlank() }.joinToString(" · "), style = PcType.small, maxLines = 2)
+                    Text(if (l.real) "Real record" else "Set in your career", style = PcType.small.copy(color = if (l.real) Pc.Muted else Pc.Gold))
+                }
+                Text("%,d".format(l.value), style = PcType.score)
+            }
+        }
+    }
+    Gap(8.dp)
+    Text(
+        if (book == RecordMark.FBS) "Official NCAA FBS records stand until someone in your career beats them."
+        else "School books start with your career in ${Honors.state(c).seasons.minOfOrNull { it.season } ?: c.season} and include any real national record held by a player from this school.",
+        style = PcType.small.copy(color = Pc.Muted),
+    )
+}
+
+// ---------- Ring of Honor ----------
+
+@Composable
+private fun RingTab(c: Career) {
+    var school by rememberSaveable { mutableStateOf(c.userTeamId) }
+    SchoolPicker(c, school, allowFbs = false) { school = it }
+    Gap(8.dp)
+    val ring = Honors.ringFor(c, school)
+    if (ring.isEmpty()) {
+        PcCard(Modifier.fillMaxWidth()) {
+            Text("No one in the Ring of Honor yet", style = PcType.bodyStrong)
+            Text("Schools honor Heisman winners, two-time first-team All-Americans, national award winners and career record holders when their careers end, and head coaches after a title or a long winning run.", style = PcType.small)
+        }
+    }
+    ring.forEach { e ->
+        PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = e.pos == "HC") {
+            Text(e.name, style = PcType.title)
+            Text("${e.pos} · ${e.years}", style = PcType.small)
+            Text(e.reason, style = PcType.small.copy(color = Pc.Gold))
+            Text(if (e.inducted == 0) "Real history" else "Inducted ${e.inducted}", style = PcType.small.copy(color = Pc.Muted))
+        }
+    }
+}
+
+// ---------- Hall of Fame ----------
+
+@Composable
+private fun HallTab(c: Career) {
+    val st = Honors.state(c)
+    val r = Honors.coachResume(c)
+    SectionLabel("Your Hall of Fame résumé")
+    PcCard(Modifier.fillMaxWidth(), highlight = r.meets) {
+        Text("The real rule for coaches: 10 seasons as a head coach, 100 games, and a .600 winning percentage.", style = PcType.small)
+        Gap(6.dp)
+        KeyValue("Seasons as head coach", "${r.seasons} / 10")
+        KeyValue("Games as head coach", "${r.games} / 100")
+        KeyValue("Winning percentage", if (r.games == 0) "-" else ".%03d".format((r.pct * 1000).toInt()).replace(".1000", "1.000"))
+        KeyValue("National titles", "${r.titles}")
+        Text(if (r.meets) "You meet the Hall of Fame standard." else "Keep building your case.", style = PcType.bodyStrong.copy(color = if (r.meets) Pc.Gold else Pc.Text2))
+    }
+    SectionLabel("College Football Hall of Fame")
+    if (st.hall.isEmpty()) {
+        PcCard(Modifier.fillMaxWidth()) {
+            Text("No classes yet", style = PcType.bodyStrong)
+            Text("Like the real Hall, only first-team All-Americans can be chosen, ${st.hallWait} seasons after their college careers end. Up to six players make each class.", style = PcType.small)
+        }
+    }
+    st.hall.groupBy { it.classOf }.toSortedMap(compareByDescending { it }).forEach { (year, entries) ->
+        Text("Class of $year", style = PcType.label, modifier = Modifier.padding(top = 10.dp, bottom = 4.dp))
+        entries.forEach { e ->
+            PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = e.teamId == c.userTeamId) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    TeamBadge(c.info(e.teamId), size = 32.dp); HGap(10.dp)
+                    Column {
+                        Text(e.name, style = PcType.title)
+                        Text("${e.pos} · ${c.info(e.teamId).school} · ${e.years}", style = PcType.small)
+                        Text(e.resume, style = PcType.small.copy(color = Pc.Gold))
+                    }
+                }
+            }
+        }
+    }
+}

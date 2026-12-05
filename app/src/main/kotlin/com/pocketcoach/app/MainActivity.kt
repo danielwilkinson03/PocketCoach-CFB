@@ -81,6 +81,7 @@ fun App(vm: AppViewModel) {
         Screen.Press, Screen.Storylines -> Screen.Hub()
         Screen.Legacy -> Screen.Hub(HubTab.CAREER)
         Screen.Playbook -> Screen.Hub(HubTab.TEAM)
+        is Screen.Honors -> Screen.Hub(HubTab.CAREER)
         else -> null
     }
     if (parent != null) BackHandler { vm.go(parent) }
@@ -117,5 +118,6 @@ fun App(vm: AppViewModel) {
         Screen.Legacy -> com.pocketcoach.app.ui.LegacyScreen(vm)
         Screen.Playbook -> com.pocketcoach.app.ui.PlaybookScreen(vm)
         is Screen.PlayEditor -> com.pocketcoach.app.ui.PlayEditorScreen(vm, s.offense)
+        is Screen.Honors -> com.pocketcoach.app.ui.HonorsScreen(vm, s.tab)
     }
 }

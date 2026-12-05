@@ -58,6 +58,7 @@ sealed interface Screen {
     /** Your own drawn plays. */
     data object Playbook : Screen
     data class PlayEditor(val offense: Boolean) : Screen
+    data class Honors(val tab: com.pocketcoach.app.ui.HonorsTab = com.pocketcoach.app.ui.HonorsTab.AWARDS) : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {

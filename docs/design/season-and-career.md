@@ -84,6 +84,15 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - Unlimited seasons. Players graduate, leave for the pros or transfer; new recruits arrive.
 - Career history screen: record by year, titles, jobs held, players sent to the pros.
 
+## Honors and history
+- **National stats for every player in FBS.** Games you coach keep their real snap-by-snap box score (now including tackles, sacks and interceptions). Every other game gets a box score built from its final score and the two real rosters (better players, bigger numbers), the same every time, so nothing extra is saved for it.
+- **Awards night** after the conference title games: the Heisman (top-10 voting from 870 ballots, 3-2-1 points, 3 or 4 finalists), Maxwell, Walter Camp, Davey O'Brien, Johnny Unitas Golden Arm, Doak Walker, Biletnikoff, John Mackey, Outland, Joe Moore (offensive line unit), Bednarik, Nagurski, Lombardi, Ted Hendricks, Butkus, Jim Thorpe, Lou Groza, Ray Guy, Shaun Alexander Freshman of the Year; coaches: AP, Eddie Robinson, Bear Bryant, Walter Camp, and the Broyles Award for assistants (you can win it as OC/DC). Winners come from stats, talent and team success.
+- **All-America** first, second and third teams; **all-conference** first team plus Offensive and Defensive Player of the Year, Freshman of the Year and Coach of the Year in every conference. All-conference teams are kept for the last 5 seasons; everything else forever.
+- **Record books**: one for every school plus the national FBS book, each with single-game, single-season and career records for passing, rushing and receiving yards and touchdowns, receptions, tackles, sacks and interceptions, plus team records (wins, points, points in a game, margin of victory). The national book starts with the real official NCAA FBS records; school books start with your career and include any real national record held by that school's player. Records are checked when the season ends (and a headline flashes right away when your player breaks one).
+- **Ring of Honor** for every school: its real Heisman winners, then players honored when their careers end (Heisman, 2x first-team All-American, or All-American plus a national award or school career record), and you as head coach after a national title or 8+ winning seasons there.
+- **College Football Hall of Fame**: the real rule that only first-team All-Americans qualify, chosen **3 seasons** after their college careers end (Daniel, Dec 5 2026; the real wait is 10), up to 6 a year. Your own coaching résumé is tracked against the real coaching standard (10 seasons as head coach, 100 games, .600).
+- Real history lives in the data folder (`history.json`: every Heisman winner since 1935 and the official FBS records), so it can be swapped with the rest of the real data.
+
 ## NFL draft and pro careers
 Daniel approved this in the Dec 2026 feature picks: draft night, realistic simulated NFL careers for former players, and retired pros coming back as coaches or donors.
 - **January**: the NFL season ends (Super Bowl, standings that set the draft order). Scouts grade every senior and junior in the country. Computer schools' juniors decide by where they're projected; yours wait for you until the January 15 deadline: ask him to stay (odds depend on his projection, team chemistry, your reputation, his morale and whether you're the head coach) or let him decide.
@@ -95,6 +104,7 @@ Daniel approved this in the Dec 2026 feature picks: draft night, realistic simul
 - Your scouting report on any junior or senior shows his draft projection.
 
 ## Decisions
+- [x] Hall of Fame wait: **3 seasons** (Daniel, Dec 5 2026).
 - [x] Career start: **both modes** (Daniel, Dec 5 2026).
 - [x] Offseason depth: **full calendar from the start** (Daniel, Dec 5 2026).
 - [x] Firing: **on, with a difficulty setting** (Daniel, Dec 5 2026).

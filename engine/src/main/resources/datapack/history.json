@@ -1,0 +1,925 @@
+{
+ "note": "Real history. Heisman winners from the Heisman Trust list (via Wikipedia, Dec 2026). National records are official NCAA FBS records (NCAA record book, via Wikipedia's FBS leader pages, Dec 2026).",
+ "heisman": [
+  {
+   "year": 1935,
+   "name": "Jay Berwanger",
+   "school": "Chicago",
+   "pos": "HB",
+   "teamId": ""
+  },
+  {
+   "year": 1936,
+   "name": "Larry Kelley",
+   "school": "Yale",
+   "pos": "End",
+   "teamId": ""
+  },
+  {
+   "year": 1937,
+   "name": "Clint Frank",
+   "school": "Yale",
+   "pos": "HB",
+   "teamId": ""
+  },
+  {
+   "year": 1938,
+   "name": "Davey O'Brien",
+   "school": "TCU",
+   "pos": "QB",
+   "teamId": "tcu"
+  },
+  {
+   "year": 1939,
+   "name": "Nile Kinnick",
+   "school": "Iowa",
+   "pos": "HB",
+   "teamId": "iowa"
+  },
+  {
+   "year": 1940,
+   "name": "Tom Harmon",
+   "school": "Michigan",
+   "pos": "HB",
+   "teamId": "michigan"
+  },
+  {
+   "year": 1941,
+   "name": "Bruce Smith",
+   "school": "Minnesota",
+   "pos": "HB",
+   "teamId": "minnesota"
+  },
+  {
+   "year": 1942,
+   "name": "Frank Sinkwich",
+   "school": "Georgia",
+   "pos": "HB",
+   "teamId": "georgia"
+  },
+  {
+   "year": 1943,
+   "name": "Angelo Bertelli",
+   "school": "Notre Dame",
+   "pos": "QB",
+   "teamId": "notre-dame"
+  },
+  {
+   "year": 1944,
+   "name": "Les Horvath",
+   "school": "Ohio State",
+   "pos": "HB",
+   "teamId": "ohio-state"
+  },
+  {
+   "year": 1945,
+   "name": "Doc Blanchard",
+   "school": "Army",
+   "pos": "FB",
+   "teamId": "army"
+  },
+  {
+   "year": 1946,
+   "name": "Glenn Davis",
+   "school": "Army",
+   "pos": "HB",
+   "teamId": "army"
+  },
+  {
+   "year": 1947,
+   "name": "Johnny Lujack",
+   "school": "Notre Dame",
+   "pos": "QB",
+   "teamId": "notre-dame"
+  },
+  {
+   "year": 1948,
+   "name": "Doak Walker",
+   "school": "SMU",
+   "pos": "HB",
+   "teamId": "smu"
+  },
+  {
+   "year": 1949,
+   "name": "Leon Hart",
+   "school": "Notre Dame",
+   "pos": "End",
+   "teamId": "notre-dame"
+  },
+  {
+   "year": 1950,
+   "name": "Vic Janowicz",
+   "school": "Ohio State",
+   "pos": "HB",
+   "teamId": "ohio-state"
+  },
+  {
+   "year": 1951,
+   "name": "Dick Kazmaier",
+   "school": "Princeton",
+   "pos": "HB",
+   "teamId": ""
+  },
+  {
+   "year": 1952,
+   "name": "Billy Vessels",
+   "school": "Oklahoma",
+   "pos": "HB",
+   "teamId": "oklahoma"
+  },
+  {
+   "year": 1953,
+   "name": "Johnny Lattner",
+   "school": "Notre Dame",
+   "pos": "HB",
+   "teamId": "notre-dame"
+  },
+  {
+   "year": 1954,
+   "name": "Alan Ameche",
+   "school": "Wisconsin",
+   "pos": "FB",
+   "teamId": "wisconsin"
+  },
+  {
+   "year": 1955,
+   "name": "Howard Cassady",
+   "school": "Ohio State",
+   "pos": "HB",
+   "teamId": "ohio-state"
+  },
+  {
+   "year": 1956,
+   "name": "Paul Hornung",
+   "school": "Notre Dame",
+   "pos": "QB",
+   "teamId": "notre-dame"
+  },
+  {
+   "year": 1957,
+   "name": "John David Crow",
+   "school": "Texas A&M",
+   "pos": "HB",
+   "teamId": "texas-a-m"
+  },
+  {
+   "year": 1958,
+   "name": "Pete Dawkins",
+   "school": "Army",
+   "pos": "HB",
+   "teamId": "army"
+  },
+  {
+   "year": 1959,
+   "name": "Billy Cannon",
+   "school": "LSU",
+   "pos": "HB",
+   "teamId": "lsu"
+  },
+  {
+   "year": 1960,
+   "name": "Joe Bellino",
+   "school": "Navy",
+   "pos": "HB",
+   "teamId": "navy"
+  },
+  {
+   "year": 1961,
+   "name": "Ernie Davis",
+   "school": "Syracuse",
+   "pos": "HB",
+   "teamId": "syracuse"
+  },
+  {
+   "year": 1962,
+   "name": "Terry Baker",
+   "school": "Oregon State",
+   "pos": "QB",
+   "teamId": "oregon-state"
+  },
+  {
+   "year": 1963,
+   "name": "Roger Staubach",
+   "school": "Navy",
+   "pos": "QB",
+   "teamId": "navy"
+  },
+  {
+   "year": 1964,
+   "name": "John Huarte",
+   "school": "Notre Dame",
+   "pos": "QB",
+   "teamId": "notre-dame"
+  },
+  {
+   "year": 1965,
+   "name": "Mike Garrett",
+   "school": "USC",
+   "pos": "HB",
+   "teamId": "usc"
+  },
+  {
+   "year": 1966,
+   "name": "Steve Spurrier",
+   "school": "Florida",
+   "pos": "QB",
+   "teamId": "florida"
+  },
+  {
+   "year": 1967,
+   "name": "Gary Beban",
+   "school": "UCLA",
+   "pos": "QB",
+   "teamId": "ucla"
+  },
+  {
+   "year": 1968,
+   "name": "O. J. Simpson",
+   "school": "USC",
+   "pos": "HB",
+   "teamId": "usc"
+  },
+  {
+   "year": 1969,
+   "name": "Steve Owens",
+   "school": "Oklahoma",
+   "pos": "FB",
+   "teamId": "oklahoma"
+  },
+  {
+   "year": 1970,
+   "name": "Jim Plunkett",
+   "school": "Stanford",
+   "pos": "QB",
+   "teamId": "stanford"
+  },
+  {
+   "year": 1971,
+   "name": "Pat Sullivan",
+   "school": "Auburn",
+   "pos": "QB",
+   "teamId": "auburn"
+  },
+  {
+   "year": 1972,
+   "name": "Johnny Rodgers",
+   "school": "Nebraska",
+   "pos": "WR",
+   "teamId": "nebraska"
+  },
+  {
+   "year": 1973,
+   "name": "John Cappelletti",
+   "school": "Penn State",
+   "pos": "RB",
+   "teamId": "penn-state"
+  },
+  {
+   "year": 1974,
+   "name": "Archie Griffin",
+   "school": "Ohio State",
+   "pos": "RB",
+   "teamId": "ohio-state"
+  },
+  {
+   "year": 1975,
+   "name": "Archie Griffin",
+   "school": "Ohio State",
+   "pos": "RB",
+   "teamId": "ohio-state"
+  },
+  {
+   "year": 1976,
+   "name": "Tony Dorsett",
+   "school": "Pittsburgh",
+   "pos": "RB",
+   "teamId": "pittsburgh"
+  },
+  {
+   "year": 1977,
+   "name": "Earl Campbell",
+   "school": "Texas",
+   "pos": "RB",
+   "teamId": "texas"
+  },
+  {
+   "year": 1978,
+   "name": "Billy Sims",
+   "school": "Oklahoma",
+   "pos": "RB",
+   "teamId": "oklahoma"
+  },
+  {
+   "year": 1979,
+   "name": "Charles White",
+   "school": "USC",
+   "pos": "RB",
+   "teamId": "usc"
+  },
+  {
+   "year": 1980,
+   "name": "George Rogers",
+   "school": "South Carolina",
+   "pos": "RB",
+   "teamId": "south-carolina"
+  },
+  {
+   "year": 1981,
+   "name": "Marcus Allen",
+   "school": "USC",
+   "pos": "RB",
+   "teamId": "usc"
+  },
+  {
+   "year": 1982,
+   "name": "Herschel Walker",
+   "school": "Georgia",
+   "pos": "RB",
+   "teamId": "georgia"
+  },
+  {
+   "year": 1983,
+   "name": "Mike Rozier",
+   "school": "Nebraska",
+   "pos": "RB",
+   "teamId": "nebraska"
+  },
+  {
+   "year": 1984,
+   "name": "Doug Flutie",
+   "school": "Boston College",
+   "pos": "QB",
+   "teamId": "boston-college"
+  },
+  {
+   "year": 1985,
+   "name": "Bo Jackson",
+   "school": "Auburn",
+   "pos": "RB",
+   "teamId": "auburn"
+  },
+  {
+   "year": 1986,
+   "name": "Vinny Testaverde",
+   "school": "Miami",
+   "pos": "QB",
+   "teamId": "miami"
+  },
+  {
+   "year": 1987,
+   "name": "Tim Brown",
+   "school": "Notre Dame",
+   "pos": "WR",
+   "teamId": "notre-dame"
+  },
+  {
+   "year": 1988,
+   "name": "Barry Sanders",
+   "school": "Oklahoma State",
+   "pos": "RB",
+   "teamId": "oklahoma-state"
+  },
+  {
+   "year": 1989,
+   "name": "Andre Ware",
+   "school": "Houston",
+   "pos": "QB",
+   "teamId": "houston"
+  },
+  {
+   "year": 1990,
+   "name": "Ty Detmer",
+   "school": "BYU",
+   "pos": "QB",
+   "teamId": "byu"
+  },
+  {
+   "year": 1991,
+   "name": "Desmond Howard",
+   "school": "Michigan",
+   "pos": "WR",
+   "teamId": "michigan"
+  },
+  {
+   "year": 1992,
+   "name": "Gino Torretta",
+   "school": "Miami",
+   "pos": "QB",
+   "teamId": "miami"
+  },
+  {
+   "year": 1993,
+   "name": "Charlie Ward",
+   "school": "Florida State",
+   "pos": "QB",
+   "teamId": "florida-state"
+  },
+  {
+   "year": 1994,
+   "name": "Rashaan Salaam",
+   "school": "Colorado",
+   "pos": "RB",
+   "teamId": "colorado"
+  },
+  {
+   "year": 1995,
+   "name": "Eddie George",
+   "school": "Ohio State",
+   "pos": "RB",
+   "teamId": "ohio-state"
+  },
+  {
+   "year": 1996,
+   "name": "Danny Wuerffel",
+   "school": "Florida",
+   "pos": "QB",
+   "teamId": "florida"
+  },
+  {
+   "year": 1997,
+   "name": "Charles Woodson",
+   "school": "Michigan",
+   "pos": "CB",
+   "teamId": "michigan"
+  },
+  {
+   "year": 1998,
+   "name": "Ricky Williams",
+   "school": "Texas",
+   "pos": "RB",
+   "teamId": "texas"
+  },
+  {
+   "year": 1999,
+   "name": "Ron Dayne",
+   "school": "Wisconsin",
+   "pos": "RB",
+   "teamId": "wisconsin"
+  },
+  {
+   "year": 2000,
+   "name": "Chris Weinke",
+   "school": "Florida State",
+   "pos": "QB",
+   "teamId": "florida-state"
+  },
+  {
+   "year": 2001,
+   "name": "Eric Crouch",
+   "school": "Nebraska",
+   "pos": "QB",
+   "teamId": "nebraska"
+  },
+  {
+   "year": 2002,
+   "name": "Carson Palmer",
+   "school": "USC",
+   "pos": "QB",
+   "teamId": "usc"
+  },
+  {
+   "year": 2003,
+   "name": "Jason White",
+   "school": "Oklahoma",
+   "pos": "QB",
+   "teamId": "oklahoma"
+  },
+  {
+   "year": 2004,
+   "name": "Matt Leinart",
+   "school": "USC",
+   "pos": "QB",
+   "teamId": "usc"
+  },
+  {
+   "year": 2005,
+   "name": "Reggie Bush",
+   "school": "USC",
+   "pos": "RB",
+   "teamId": "usc"
+  },
+  {
+   "year": 2006,
+   "name": "Troy Smith",
+   "school": "Ohio State",
+   "pos": "QB",
+   "teamId": "ohio-state"
+  },
+  {
+   "year": 2007,
+   "name": "Tim Tebow",
+   "school": "Florida",
+   "pos": "QB",
+   "teamId": "florida"
+  },
+  {
+   "year": 2008,
+   "name": "Sam Bradford",
+   "school": "Oklahoma",
+   "pos": "QB",
+   "teamId": "oklahoma"
+  },
+  {
+   "year": 2009,
+   "name": "Mark Ingram II",
+   "school": "Alabama",
+   "pos": "RB",
+   "teamId": "alabama"
+  },
+  {
+   "year": 2010,
+   "name": "Cam Newton",
+   "school": "Auburn",
+   "pos": "QB",
+   "teamId": "auburn"
+  },
+  {
+   "year": 2011,
+   "name": "Robert Griffin III",
+   "school": "Baylor",
+   "pos": "QB",
+   "teamId": "baylor"
+  },
+  {
+   "year": 2012,
+   "name": "Johnny Manziel",
+   "school": "Texas A&M",
+   "pos": "QB",
+   "teamId": "texas-a-m"
+  },
+  {
+   "year": 2013,
+   "name": "Jameis Winston",
+   "school": "Florida State",
+   "pos": "QB",
+   "teamId": "florida-state"
+  },
+  {
+   "year": 2014,
+   "name": "Marcus Mariota",
+   "school": "Oregon",
+   "pos": "QB",
+   "teamId": "oregon"
+  },
+  {
+   "year": 2015,
+   "name": "Derrick Henry",
+   "school": "Alabama",
+   "pos": "RB",
+   "teamId": "alabama"
+  },
+  {
+   "year": 2016,
+   "name": "Lamar Jackson",
+   "school": "Louisville",
+   "pos": "QB",
+   "teamId": "louisville"
+  },
+  {
+   "year": 2017,
+   "name": "Baker Mayfield",
+   "school": "Oklahoma",
+   "pos": "QB",
+   "teamId": "oklahoma"
+  },
+  {
+   "year": 2018,
+   "name": "Kyler Murray",
+   "school": "Oklahoma",
+   "pos": "QB",
+   "teamId": "oklahoma"
+  },
+  {
+   "year": 2019,
+   "name": "Joe Burrow",
+   "school": "LSU",
+   "pos": "QB",
+   "teamId": "lsu"
+  },
+  {
+   "year": 2020,
+   "name": "DeVonta Smith",
+   "school": "Alabama",
+   "pos": "WR",
+   "teamId": "alabama"
+  },
+  {
+   "year": 2021,
+   "name": "Bryce Young",
+   "school": "Alabama",
+   "pos": "QB",
+   "teamId": "alabama"
+  },
+  {
+   "year": 2022,
+   "name": "Caleb Williams",
+   "school": "USC",
+   "pos": "QB",
+   "teamId": "usc"
+  },
+  {
+   "year": 2023,
+   "name": "Jayden Daniels",
+   "school": "LSU",
+   "pos": "QB",
+   "teamId": "lsu"
+  },
+  {
+   "year": 2024,
+   "name": "Travis Hunter",
+   "school": "Colorado",
+   "pos": "CB/WR",
+   "teamId": "colorado"
+  },
+  {
+   "year": 2025,
+   "name": "Fernando Mendoza",
+   "school": "Indiana",
+   "pos": "QB",
+   "teamId": "indiana"
+  }
+ ],
+ "nationalRecords": [
+  {
+   "scope": "GAME",
+   "stat": "PASS_YDS",
+   "value": 734,
+   "holder": "Connor Halliday / Patrick Mahomes",
+   "school": "Washington State / Texas Tech",
+   "years": "2014 / 2016",
+   "teamIds": [
+    "washington-state",
+    "texas-tech"
+   ]
+  },
+  {
+   "scope": "GAME",
+   "stat": "PASS_TD",
+   "value": 11,
+   "holder": "David Klingler",
+   "school": "Houston",
+   "years": "1990",
+   "teamIds": [
+    "houston"
+   ]
+  },
+  {
+   "scope": "GAME",
+   "stat": "RUSH_YDS",
+   "value": 427,
+   "holder": "Samaje Perine",
+   "school": "Oklahoma",
+   "years": "2014",
+   "teamIds": [
+    "oklahoma"
+   ]
+  },
+  {
+   "scope": "GAME",
+   "stat": "RUSH_TD",
+   "value": 8,
+   "holder": "Howard Griffith / Jaret Patterson",
+   "school": "Illinois / Buffalo",
+   "years": "1990 / 2020",
+   "teamIds": [
+    "illinois",
+    "buffalo"
+   ]
+  },
+  {
+   "scope": "GAME",
+   "stat": "REC",
+   "value": 23,
+   "holder": "Randy Gatewood",
+   "school": "UNLV",
+   "years": "1994",
+   "teamIds": [
+    "unlv"
+   ]
+  },
+  {
+   "scope": "GAME",
+   "stat": "REC_YDS",
+   "value": 405,
+   "holder": "Troy Edwards",
+   "school": "Louisiana Tech",
+   "years": "1998",
+   "teamIds": [
+    "louisiana-tech"
+   ]
+  },
+  {
+   "scope": "GAME",
+   "stat": "REC_TD",
+   "value": 7,
+   "holder": "Rashaun Woods",
+   "school": "Oklahoma State",
+   "years": "2003",
+   "teamIds": [
+    "oklahoma-state"
+   ]
+  },
+  {
+   "scope": "GAME",
+   "stat": "DEF_INT",
+   "value": 5,
+   "holder": "Dan Rebsch and 3 others",
+   "school": "Miami (OH)",
+   "years": "1972",
+   "teamIds": [
+    "miami-oh"
+   ]
+  },
+  {
+   "scope": "SEASON",
+   "stat": "PASS_YDS",
+   "value": 5967,
+   "holder": "Bailey Zappe",
+   "school": "Western Kentucky",
+   "years": "2021",
+   "teamIds": [
+    "western-kentucky"
+   ]
+  },
+  {
+   "scope": "SEASON",
+   "stat": "PASS_TD",
+   "value": 62,
+   "holder": "Bailey Zappe",
+   "school": "Western Kentucky",
+   "years": "2021",
+   "teamIds": [
+    "western-kentucky"
+   ]
+  },
+  {
+   "scope": "SEASON",
+   "stat": "RUSH_YDS",
+   "value": 2628,
+   "holder": "Barry Sanders",
+   "school": "Oklahoma State",
+   "years": "1988",
+   "teamIds": [
+    "oklahoma-state"
+   ]
+  },
+  {
+   "scope": "SEASON",
+   "stat": "RUSH_TD",
+   "value": 39,
+   "holder": "Montee Ball",
+   "school": "Wisconsin",
+   "years": "2011",
+   "teamIds": [
+    "wisconsin"
+   ]
+  },
+  {
+   "scope": "SEASON",
+   "stat": "REC",
+   "value": 158,
+   "holder": "Zay Jones",
+   "school": "East Carolina",
+   "years": "2016",
+   "teamIds": [
+    "east-carolina"
+   ]
+  },
+  {
+   "scope": "SEASON",
+   "stat": "REC_YDS",
+   "value": 2060,
+   "holder": "Trevor Insley",
+   "school": "Nevada",
+   "years": "1999",
+   "teamIds": [
+    "nevada"
+   ]
+  },
+  {
+   "scope": "SEASON",
+   "stat": "REC_TD",
+   "value": 27,
+   "holder": "Troy Edwards",
+   "school": "Louisiana Tech",
+   "years": "1998",
+   "teamIds": [
+    "louisiana-tech"
+   ]
+  },
+  {
+   "scope": "SEASON",
+   "stat": "DEF_INT",
+   "value": 14,
+   "holder": "Al Worley / Gerod Holliman",
+   "school": "Washington / Louisville",
+   "years": "1968 / 2014",
+   "teamIds": [
+    "washington",
+    "louisville"
+   ]
+  },
+  {
+   "scope": "SEASON",
+   "stat": "SACKS",
+   "value": 24,
+   "holder": "Terrell Suggs",
+   "school": "Arizona State",
+   "years": "2002",
+   "teamIds": [
+    "arizona-state"
+   ]
+  },
+  {
+   "scope": "CAREER",
+   "stat": "PASS_YDS",
+   "value": 19217,
+   "holder": "Case Keenum",
+   "school": "Houston",
+   "years": "2007-11",
+   "teamIds": [
+    "houston"
+   ]
+  },
+  {
+   "scope": "CAREER",
+   "stat": "PASS_TD",
+   "value": 155,
+   "holder": "Case Keenum / Dillon Gabriel",
+   "school": "Houston / UCF, Oklahoma, Oregon",
+   "years": "2007-11 / 2019-24",
+   "teamIds": [
+    "houston",
+    "ucf",
+    "oklahoma",
+    "oregon"
+   ]
+  },
+  {
+   "scope": "CAREER",
+   "stat": "RUSH_YDS",
+   "value": 6405,
+   "holder": "Donnel Pumphrey",
+   "school": "San Diego State",
+   "years": "2013-16",
+   "teamIds": [
+    "san-diego-state"
+   ]
+  },
+  {
+   "scope": "CAREER",
+   "stat": "RUSH_TD",
+   "value": 88,
+   "holder": "Keenan Reynolds",
+   "school": "Navy",
+   "years": "2012-15",
+   "teamIds": [
+    "navy"
+   ]
+  },
+  {
+   "scope": "CAREER",
+   "stat": "REC",
+   "value": 399,
+   "holder": "Zay Jones",
+   "school": "East Carolina",
+   "years": "2013-16",
+   "teamIds": [
+    "east-carolina"
+   ]
+  },
+  {
+   "scope": "CAREER",
+   "stat": "REC_YDS",
+   "value": 5278,
+   "holder": "Corey Davis",
+   "school": "Western Michigan",
+   "years": "2013-16",
+   "teamIds": [
+    "western-michigan"
+   ]
+  },
+  {
+   "scope": "CAREER",
+   "stat": "REC_TD",
+   "value": 60,
+   "holder": "Jarett Dillard",
+   "school": "Rice",
+   "years": "2005-08",
+   "teamIds": [
+    "rice"
+   ]
+  },
+  {
+   "scope": "CAREER",
+   "stat": "DEF_INT",
+   "value": 29,
+   "holder": "Al Brosky",
+   "school": "Illinois",
+   "years": "1950-52",
+   "teamIds": [
+    "illinois"
+   ]
+  }
+ ]
+}

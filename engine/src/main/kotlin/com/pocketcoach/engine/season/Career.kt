@@ -225,6 +225,8 @@ class Career(
     /** The national Top 5 plays of the latest week, best first. */
     var topPlays: MutableList<com.pocketcoach.engine.sim.Clip> = mutableListOf(),
     var topPlaysLabel: String = "",
+    /** Awards, record books, Rings of Honor and the Hall of Fame (save version 12+). */
+    var honors: HonorsState = HonorsState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -238,7 +240,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 11
+        const val CURRENT_SAVE_VERSION = 12
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

@@ -3,6 +3,13 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Awards, records and Hall of Fame (December 2026)
+- **Awards & history** screen (Career tab): Heisman watch and national stat leaders during the season, then awards night after the conference title games (Heisman with full voting, 18 more real player awards, 5 coaching awards including the Broyles for assistants), All-America 1st/2nd/3rd teams and all-conference honors for every conference.
+- **Record books** for every school and for all of FBS (single game, season, career; real NCAA FBS records to chase), **Ring of Honor** for every school (real Heisman winners plus your career's greats), **College Football Hall of Fame** (3-season wait), and your coaching Hall of Fame résumé.
+- Player cards show honors and career totals. Defensive stats (tackles, sacks, interceptions) are now tracked in games. New coach's clinic lesson: "Awards, records and legacy".
+- Save format version 12 (version 11 saves load and keep playing).
+- Simplified: computer-vs-computer games get box scores built from the final score, not snap by snap. School record books start empty at the start of a career (real school record books aren't in the free data); real national records held by a school's player are shown in its book.
+
 ## Instant replay, highlights and live box score (December 2026)
 - **Instant replay**: every play's dots are recorded; REPLAY on the field shows the last play, and any play in the play-by-play can be watched again with slow motion and a scrubber. Clocks stop during a replay.
 - **Highlights**: star any replay to keep it (up to 40). National **Top 5 plays of the week** from the week's biggest games (played out snap by snap by the real engine) plus your own game, on the week hub and a Highlights screen.

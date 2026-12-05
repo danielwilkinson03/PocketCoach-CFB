@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, callSheet, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, selfScout,
             callingDefense, bigDecisions,
-            week, newsDesk, shortcuts, rivalries, recruiting, nilPortal, facilities, media, career, nflDraft,
+            week, newsDesk, shortcuts, rivalries, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
         )
     }
 
@@ -949,6 +949,35 @@ object ClinicLessons {
                 "Which junior are you most likely to talk into staying?",
                 listOf("A projected top-10 pick", "A projected 4th-rounder", "Nobody ever stays"), 1,
                 "Mid-round players often come back for a senior year. First-rounders almost always leave.",
+            ),
+        ),
+    )
+
+    private val honors = ClinicLesson(
+        id = "honors", chapter = ClinicChapter.PROGRAM, title = "Awards, records and legacy",
+        summary = "The Heisman, record books, Rings of Honor and the Hall of Fame.",
+        pages = listOf(
+            ClinicPage(
+                "Awards night",
+                listOf(
+                    "After the conference title games, the real awards are handed out: the Heisman (with full voting), position awards like the Biletnikoff and Butkus, coaching awards, All-Americans and all-conference teams.",
+                    "Winners come from stats, talent and team success, so a great player on a winning team has the best shot. As a coordinator you can win the Broyles Award for the best assistant.",
+                    "Follow the race all season on the Leaders tab of Awards & history (Career tab).",
+                ),
+            ),
+            ClinicPage(
+                "Records and legacy",
+                listOf(
+                    "Every school and all of FBS keep record books: single game, season and career. The national book starts with the real NCAA records.",
+                    "When great careers end, schools add players to their Ring of Honor. First-team All-Americans can make the Hall of Fame three seasons after they leave.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Who can be voted into the Hall of Fame?",
+                listOf("Any senior", "First-team All-Americans", "Only Heisman winners"), 1,
+                "Like the real Hall, only first-team All-Americans qualify, three seasons after their careers end.",
             ),
         ),
     )

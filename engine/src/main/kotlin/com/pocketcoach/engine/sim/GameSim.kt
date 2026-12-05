@@ -98,6 +98,7 @@ class StatLine {
     var passAtt = 0; var passComp = 0; var passYds = 0; var passTd = 0; var ints = 0
     var rushAtt = 0; var rushYds = 0; var rushTd = 0
     var rec = 0; var recYds = 0; var recTd = 0
+    var tackles = 0; var sacks = 0; var defInts = 0
 }
 
 class TeamStats {
@@ -154,6 +155,8 @@ class GameSim(val setup: GameSetup) {
     private var fastForward = false
     /** Advice has its own dice so asking for it never changes what happens on the field. */
     private val adviceRng = Random(setup.seed xor 0x5EED5EEDL)
+    /** Who gets credit for a tackle has its own dice too, so stats never change what happens on the field. */
+    private val statRng = Random(setup.seed xor 0x7AC1EL)
     /** Dice for pre-snap checks, kept apart so they never shift the field dice. */
     private val scoutRng = Random(setup.seed xor 0x7E4DE4C1L)
 
@@ -837,6 +840,14 @@ class GameSim(val setup: GameSetup) {
 
     private fun recordStats(r: PlayResult, ts: TeamStats) {
         fun line(id: Int) = playerStats.getOrPut(id) { StatLine() }
+        r.defenderId?.let { d ->
+            if (r.type == PlayType.SACK || r.type == PlayType.FUMBLE_LOST) { line(d).sacks++; line(d).tackles++ }
+            if (r.type == PlayType.INTERCEPTION) line(d).defInts++
+        }
+        // Tackles on runs and catches: credited to a likely defender (linebackers and safeties most often).
+        if ((r.type == PlayType.RUN || r.type == PlayType.SCRAMBLE || r.type == PlayType.PASS_COMPLETE) && ballOn + r.yards < 100) {
+            creditTackle(r.type == PlayType.PASS_COMPLETE, r.yards)?.let { line(it).tackles++ }
+        }
         when (r.type) {
             PlayType.RUN, PlayType.SCRAMBLE -> {
                 r.ballCarrierId?.let { val l = line(it); l.rushAtt++; l.rushYds += r.yards; if (ballOn + r.yards >= 100) l.rushTd++ }
@@ -857,6 +868,21 @@ class GameSim(val setup: GameSetup) {
             }
             PlayType.PENALTY -> {}
         }
+    }
+
+    private fun creditTackle(pass: Boolean, yards: Int): Int? {
+        val d = defenseTeam
+        val pool = buildList {
+            d.dl.forEachIndexed { i, p -> add(p to (if (pass) 0.5 else if (yards <= 2) 2.2 else 1.2) * (1.0 - i * 0.1)) }
+            d.lbs.forEachIndexed { i, p -> add(p to (if (pass) 1.6 else 3.0) * (1.0 - i * 0.18)) }
+            d.safeties.forEachIndexed { i, p -> add(p to (if (pass) 2.0 else if (yards >= 8) 2.6 else 1.0) * (1.0 - i * 0.1)) }
+            d.cbs.take(2).forEachIndexed { i, p -> add(p to (if (pass) 2.0 else 0.6) * (1.0 - i * 0.1)) }
+        }.map { (p, w) -> p to w * (0.6 + p.ratings.tackling / 120.0) }
+        val total = pool.sumOf { it.second }
+        if (total <= 0) return null
+        var roll = statRng.nextDouble() * total
+        for ((p, w) in pool) { roll -= w; if (roll <= 0) return p.id }
+        return pool.last().first.id
     }
 
     private fun inTwoMinute() = (quarter == 2 || quarter == 4) && clock <= 120

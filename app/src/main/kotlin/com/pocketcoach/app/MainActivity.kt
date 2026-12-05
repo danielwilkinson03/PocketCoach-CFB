@@ -2,12 +2,74 @@ package com.pocketcoach.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.compose.material3.Text
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import com.pocketcoach.app.ui.DepthChartScreen
+import com.pocketcoach.app.ui.GamePlanScreen
+import com.pocketcoach.app.ui.GameScreen
+import com.pocketcoach.app.ui.HubScreen
+import com.pocketcoach.app.ui.LockerRoomScreen
+import com.pocketcoach.app.ui.NewCareerScreen
+import com.pocketcoach.app.ui.OffseasonScreen
+import com.pocketcoach.app.ui.Pc
+import com.pocketcoach.app.ui.PlayerDetailScreen
+import com.pocketcoach.app.ui.PocketCoachTheme
+import com.pocketcoach.app.ui.PostGameScreen
+import com.pocketcoach.app.ui.PracticeScreen
+import com.pocketcoach.app.ui.PreGameScreen
+import com.pocketcoach.app.ui.ReviewScreen
+import com.pocketcoach.app.ui.TitleScreen
 
 class MainActivity : ComponentActivity() {
+    private val vm: AppViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { Text("PocketCoach CFB") }
+        setContent {
+            PocketCoachTheme {
+                Box(Modifier.fillMaxSize().background(Pc.NavyDark).safeDrawingPadding().background(Pc.Navy)) {
+                    App(vm)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun App(vm: AppViewModel) {
+    val s = vm.screen
+    // System back goes to the natural parent screen. The game screen handles back itself (it pauses).
+    val parent: Screen? = when (s) {
+        Screen.Title -> null
+        Screen.NewCareer -> Screen.Title
+        is Screen.Hub -> if (s.tab != HubTab.WEEK) Screen.Hub() else null
+        Screen.Practice, Screen.GamePlan, Screen.DepthChart, Screen.LockerRoom, Screen.PreGame -> Screen.Hub()
+        is Screen.PlayerDetail -> s.back
+        else -> null
+    }
+    if (parent != null) BackHandler { vm.go(parent) }
+    when (s) {
+        Screen.Title -> TitleScreen(vm)
+        Screen.NewCareer -> NewCareerScreen(vm)
+        is Screen.Hub -> HubScreen(vm, s.tab)
+        Screen.Practice -> PracticeScreen(vm)
+        Screen.GamePlan -> GamePlanScreen(vm)
+        Screen.DepthChart -> DepthChartScreen(vm)
+        Screen.LockerRoom -> LockerRoomScreen(vm)
+        Screen.PreGame -> PreGameScreen(vm)
+        Screen.Game -> GameScreen(vm)
+        Screen.PostGame -> PostGameScreen(vm)
+        Screen.Review -> ReviewScreen(vm)
+        Screen.Offseason -> OffseasonScreen(vm)
+        is Screen.PlayerDetail -> PlayerDetailScreen(vm, s.id, s.back)
     }
 }

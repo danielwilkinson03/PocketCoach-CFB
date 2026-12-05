@@ -77,6 +77,9 @@ class GameSim(val setup: GameSetup) {
     private val rng = Random(setup.seed)
     private val resolver = PlayResolver(rng)
 
+    /** Can switch from Key moments to Full game mid-game. */
+    var mode: PlayMode = setup.mode
+
     var quarter = 1; private set
     var clock = 900; private set
     var possession = TeamSide.AWAY; private set
@@ -124,6 +127,7 @@ class GameSim(val setup: GameSetup) {
     val isOver get() = phase == Phase.OVER
     val userSide get() = setup.userSide
     val userOnOffense get() = possession == setup.userSide
+    val userCallsCurrentSide get() = if (userOnOffense) setup.userCallsOffense else setup.userCallsDefense
     val isRedZone get() = ballOn >= 80
     val goalToGo get() = ballOn + distance >= 100
 
@@ -147,10 +151,10 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun userControlsSnap(): Boolean {
-        if (setup.mode == PlayMode.QUICK_SIM) return false
+        if (mode == PlayMode.QUICK_SIM) return false
         val mine = if (userOnOffense) setup.userCallsOffense else setup.userCallsDefense
         if (!mine) return false
-        return setup.mode == PlayMode.FULL || isKeyMoment()
+        return mode == PlayMode.FULL || isKeyMoment()
     }
 
     private fun hostile(): Double {
@@ -164,13 +168,16 @@ class GameSim(val setup: GameSetup) {
 
     fun pending(): Pending {
         if (phase == Phase.OVER) return Pending.Over
-        if (setup.mode == PlayMode.QUICK_SIM) return Pending.Auto
+        if (mode == PlayMode.QUICK_SIM) return Pending.Auto
         if (phase == Phase.PAT) {
             return if (userOnOffense && setup.userBigDecisions) Pending.Pat(patAdvice()) else Pending.Auto
         }
         if (phase != Phase.SCRIMMAGE) return Pending.Auto
-        if (down == 4 && userOnOffense && setup.userBigDecisions && overtime < 3) {
-            return Pending.FourthDown(fgDistance(), fourthAdvice())
+        if (down == 4 && !forcedGo && overtime < 3) {
+            if (userOnOffense && setup.userBigDecisions) return Pending.FourthDown(fgDistance(), fourthAdvice())
+            // Computer head coach (or the opponent) decides: kicks run automatically.
+            if (AiCoach.fourthDown(this) != FourthDownChoice.GO) return Pending.Auto
+            forcedGo = true
         }
         if (!userControlsSnap()) return Pending.Auto
         prepareSnap()

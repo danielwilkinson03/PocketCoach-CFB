@@ -55,3 +55,46 @@ class GameSimTest {
         assertTrue(strongWins >= 80, "strong team won $strongWins of 100")
     }
 }
+
+class UserDrivenGameTest {
+    private val pack = DataPackLoader.load()
+
+    /** Drives a game the way the screen does, answering every prompt, for each role setup. */
+    @Test
+    fun userDrivenGamesAlwaysFinish() {
+        val setups = listOf(
+            Triple(true, false, false), // OC
+            Triple(false, true, false), // DC
+            Triple(true, true, true), // HC calling both
+            Triple(false, false, true), // HC calling neither
+        )
+        for ((i, s) in setups.withIndex()) {
+            for (mode in listOf(PlayMode.FULL, PlayMode.KEY_MOMENTS)) {
+                val home = TeamFactory.aiTeam(pack.teams.first { it.id == "lsu" }, 3L, 2026, idBase = 100_000)
+                val away = TeamFactory.aiTeam(pack.teams.first { it.id == "auburn" }, 3L, 2026, idBase = 200_000)
+                val g = GameSim(GameSetup(home, away, TeamSide.AWAY, s.first, s.second, s.third, mode, 50L + i))
+                var steps = 0
+                val rng = kotlin.random.Random(i)
+                while (!g.isOver && steps++ < 3000) {
+                    when (val p = g.pending()) {
+                        is com.pocketcoach.engine.sim.Pending.OffenseCall -> {
+                            val concept = com.pocketcoach.engine.sim.OffConcept.entries.random(rng)
+                            val o = g.submitOffense(concept, com.pocketcoach.engine.sim.Aim.entries.random(rng), com.pocketcoach.engine.sim.Tempo.NORMAL, rng.nextInt(5, 30))
+                            if (o.anim != null) assertTrue(o.anim!!.frameCount > 5)
+                        }
+                        is com.pocketcoach.engine.sim.Pending.DefenseCall -> g.submitDefense(com.pocketcoach.engine.sim.DefCall.entries.random(rng), rng.nextInt(5, 30))
+                        is com.pocketcoach.engine.sim.Pending.FourthDown -> {
+                            val o = g.decideFourth(com.pocketcoach.engine.sim.FourthDownChoice.entries.random(rng))
+                            if (o == null) assertTrue(g.pending() !is com.pocketcoach.engine.sim.Pending.FourthDown, "going for it must not ask again")
+                        }
+                        is com.pocketcoach.engine.sim.Pending.Pat -> g.decidePat(com.pocketcoach.engine.sim.PatChoice.entries.random(rng))
+                        com.pocketcoach.engine.sim.Pending.Auto -> g.simNext(withAnimation = rng.nextBoolean())
+                        com.pocketcoach.engine.sim.Pending.Over -> {}
+                    }
+                    if (rng.nextInt(200) == 0) g.delayOfGame()
+                }
+                assertTrue(g.isOver, "setup $i $mode finished in $steps steps (Q${g.quarter} ${g.clock})")
+            }
+        }
+    }
+}

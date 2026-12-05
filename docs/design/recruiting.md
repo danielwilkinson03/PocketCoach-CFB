@@ -5,7 +5,7 @@ Status: DRAFT. It's built on the recommended options and is waiting on Daniel's 
 ## Open decisions
 | # | Question | Draft assumes |
 |---|----------|---------------|
-| 1 | How a recruiting week plays out | Weekly time budget plus recruit motives |
+| 1 | How a recruiting week plays out | DECIDED: weekly time budget plus recruit motives |
 | 2 | How recruiting changes for OC/DC | Own side of the ball, smaller budget, HC can overrule |
 | 3 | Transfer portal and NIL depth | Both included, kept simple |
 | 4 | Recruit ratings | Hidden until scouted |

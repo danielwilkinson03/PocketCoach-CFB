@@ -232,4 +232,10 @@ class LiveGameLog(
     val actions: MutableList<com.pocketcoach.engine.sim.GameAction> = mutableListOf(),
     /** Computer coaches learn your tendencies. False for games started before save version 5, so they replay unchanged. */
     val scouting: Boolean = false,
+    /**
+     * Which version of the game-sim rules recorded these inputs ([com.pocketcoach.engine.sim.GameSim.RULES_VERSION]).
+     * A rules change (like the realism rebalance) makes old inputs replay into a different game, so an
+     * unfinished game from older rules is set aside and that week's game starts fresh. Old saves read as 1.
+     */
+    val rules: Int = 1,
 )

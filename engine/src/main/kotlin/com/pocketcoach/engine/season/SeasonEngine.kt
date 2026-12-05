@@ -166,7 +166,7 @@ object SeasonEngine {
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
     fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {
         val sim = GameSim(gameSetup(c, mode, hcOffense, hcDefense))
-        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true)
+        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION)
         return sim
     }
 
@@ -174,6 +174,7 @@ object SeasonEngine {
     fun resumeLiveGame(c: Career): GameSim? {
         val log = c.liveGame ?: return null
         if (log.season != c.season || log.week != c.week || c.userGameThisWeek() == null) { c.liveGame = null; return null }
+        if (log.rules != GameSim.RULES_VERSION) { c.liveGame = null; return null }
         return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting), log.actions) }.getOrNull()
     }
 

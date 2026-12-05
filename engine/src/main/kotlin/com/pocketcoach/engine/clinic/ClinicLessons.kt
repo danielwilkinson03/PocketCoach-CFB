@@ -143,6 +143,14 @@ object ClinicLessons {
                 ),
             ),
             ClinicPage(
+                "Blowouts and comebacks",
+                listOf(
+                    "Talent matters, but like a real Saturday: a great team beats a bad one by about 40 to 50, not by 100.",
+                    "Once a game is out of reach (about 35 up in the 3rd quarter or 24 up in the 4th) coaches send in the backups. If it gets close again, the starters come back.",
+                    "A team way ahead runs the ball and milks the clock. A team behind late goes to a two-minute drill: quick throws to the sideline so receivers can step out of bounds.",
+                ),
+            ),
+            ClinicPage(
                 "Pausing",
                 listOf(
                     "The pause button stops both clocks but hides the field and the play menus, so you can't study the defense for free.",

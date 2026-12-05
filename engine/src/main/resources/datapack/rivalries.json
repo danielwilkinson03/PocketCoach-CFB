@@ -498,10 +498,22 @@
    "name": "Holy War",
    "trophy": "",
    "group": "",
-   "known": false,
+   "known": true,
+   "winsA": 37,
+   "winsB": 62,
+   "ties": 4,
+   "firstYear": 1896,
    "lastYear": 2025,
    "lastWinner": "byu",
-   "lastScore": "BYU 24, Utah 21"
+   "lastScore": "BYU 24, Utah 21",
+   "streakTeam": "byu",
+   "streak": 3,
+   "longestTeam": "utah",
+   "longest": 9,
+   "longestYears": "2010-2019",
+   "bigWinTeam": "byu",
+   "bigWinMargin": 50,
+   "bigWinText": "BYU, 56-6 (1980)"
   },
   {
    "teams": [

@@ -71,11 +71,11 @@ feel), and the dots are the real simulation, not decoration:
   Reading these is a core skill: see a blitz look, call a deep shot.
 - **Individual defenders have tendencies** you can spot over a game (for example,
   one corner always shades inside), and calling plays that attack them works better.
-- Defenses can disguise looks, so tells are reliable but not perfect, and better
-  coordinators disguise more.
 - Gameplay rules for this belong to the play-calling design; this section sets
   how it looks and that tells must be visible on the field.
 
 ## Still to decide
+- Whether defenses can disguise their looks (fake blitzes), so tells are not
+  always reliable. Suggested, not yet approved.
 - Whether non-game screens (practice, depth chart, recruiting) keep the full
   broadcast style or use a calmer version of it.

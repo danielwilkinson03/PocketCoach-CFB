@@ -42,6 +42,7 @@ sealed interface Screen {
     data class Clinic(val back: Screen) : Screen
     data class ClinicLesson(val id: String, val back: Screen) : Screen
     data class ClinicDrill(val kind: com.pocketcoach.engine.clinic.DrillKind, val back: Screen) : Screen
+    data object Facilities : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {

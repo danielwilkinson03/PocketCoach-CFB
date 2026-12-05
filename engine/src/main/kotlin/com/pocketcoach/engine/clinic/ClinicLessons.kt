@@ -1,5 +1,6 @@
 package com.pocketcoach.engine.clinic
 
+import com.pocketcoach.engine.season.FacilityArea
 import com.pocketcoach.engine.season.RecruitAction
 import com.pocketcoach.engine.sim.DefCall
 import com.pocketcoach.engine.sim.DefTendency
@@ -23,7 +24,7 @@ object ClinicLessons {
             welcome, gameDay, callingPlays,
             safeties, tells, disguises, beatingLooks,
             callingDefense, bigDecisions,
-            week, recruiting, nilPortal, career,
+            week, recruiting, nilPortal, facilities, career,
         )
     }
 
@@ -486,6 +487,36 @@ object ClinicLessons {
                 "Why be careful with huge NIL deals?",
                 listOf("They only last one season", "They take money from future years too", "Recruits don't care about NIL"), 1,
                 "Deals are multi-year, so they eat into next year's budget.",
+            ),
+        ),
+    )
+
+    private val facilities = ClinicLesson(
+        id = "facilities", chapter = ClinicChapter.PROGRAM, title = "Facilities",
+        summary = "Five buildings that quietly win games.", forRole = "HC",
+        pages = listOf(
+            ClinicPage(
+                "What each one does",
+                listOf(
+                    "Your school has five facility areas, each 1 to 5 stars with a condition meter. Open them from the Career tab.",
+                    "Condition wears down every year because rivals keep building. An area under 40% works like one level lower.",
+                ),
+                Table(FacilityArea.entries.map { it.label to it.effect }),
+            ),
+            ClinicPage(
+                "Paying for it",
+                listOf(
+                    "Upgrades come out of a facilities fund fed by yearly donations and one donor campaign a year. Winning and a ranking make the campaign bigger.",
+                    "Projects open when the next season starts; stadium upgrades take two offseasons. Renovating is a cheap way to restore condition.",
+                    "Only the head coach spends. As a coordinator, the athletic director handles it, and facilities belong to the school, not to you.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Which building matters most to recruits judging your facilities?",
+                listOf("Training room", "Football building", "Indoor practice facility"), 1,
+                "The football building weighs most in the facilities grade recruits see, and it makes official visits go better.",
             ),
         ),
     )

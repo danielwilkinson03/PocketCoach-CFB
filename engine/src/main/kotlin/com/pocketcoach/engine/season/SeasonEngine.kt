@@ -21,9 +21,6 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.random.Random
 
-const val REGULAR_WEEKS = 12
-const val CONF_CHAMP_WEEK = 13
-const val FIRST_POSTSEASON_WEEK = 14
 
 /** Season rules: creating a career, schedules, simulating weeks, rankings, postseason and the offseason. */
 object SeasonEngine {
@@ -31,9 +28,9 @@ object SeasonEngine {
     // ---------- new career ----------
 
     fun newCareer(pack: DataPack, mode: CareerMode, teamId: String, role: Role, difficulty: Difficulty, seed: Long): Career {
-        val teams = pack.teams.map { TeamSeason(it.id, it.prestige) }.toMutableList()
+        val teams = pack.teams.map { TeamSeason(it.id, it.prestige, rating = it.overall) }.toMutableList()
         val info = pack.teams.first { it.id == teamId }
-        val roster = RosterGen.generate(info.prestige, info.state, seed xor 0x5EED, 1).toMutableList()
+        val roster = userRoster(info, info.overall, pack.season, pack.season, seed xor 0x5EED, 1).toMutableList()
         val c = Career(
             worldSeed = seed,
             mode = mode,
@@ -54,6 +51,14 @@ object SeasonEngine {
         return c
     }
 
+    /** The user's roster at a school: its real roster when the data pack has one, else generated. */
+    fun userRoster(info: TeamInfo, rating: Int, season: Int, packSeason: Int, seed: Long, idBase: Int): List<Player> {
+        val real = com.pocketcoach.engine.data.DataPackLoader.rosters()[info.id]
+        return if (!real.isNullOrEmpty() && season >= packSeason) {
+            RosterGen.fromReal(real, rating + (info.offOverall - info.overall), rating + (info.defOverall - info.overall), info.state, seed, idBase, season - packSeason)
+        } else RosterGen.generate(((rating - 58) / 0.36).toInt().coerceIn(5, 99), info.state, seed, idBase)
+    }
+
     /** Low-prestige coordinator jobs offered at the start of career mode. */
     fun careerStartOptions(pack: DataPack, seed: Long): List<Pair<TeamInfo, Role>> {
         val rng = Random(seed)
@@ -66,13 +71,13 @@ object SeasonEngine {
         // Computer teams: generate this season's rosters to get their strength.
         for (t in c.teams) {
             if (t.id == c.userTeamId) continue
-            val gt = TeamFactory.aiTeam(c.info(t.id), c.worldSeed, c.season, t.prestige)
+            val gt = TeamFactory.aiTeam(c.info(t.id), c.worldSeed, c.season, t.prestige, ratingNow = t.rating)
             t.offense = gt.offenseRating
             t.defense = gt.defenseRating
         }
         refreshUserRatings(c)
         c.teams.forEach { it.wins = 0; it.losses = 0; it.confWins = 0; it.confLosses = 0; it.pointsFor = 0; it.pointsAgainst = 0; it.confChampion = false }
-        c.schedule = Schedule.generate(c, rng).toMutableList()
+        c.schedule = Schedule.forSeason(c, rng).toMutableList()
         c.week = 1
         c.phase = SeasonPhase.REGULAR
         c.playoffSeeds.clear()
@@ -123,7 +128,7 @@ object SeasonEngine {
             return TeamFactory.aiTeam(Career.FCS_TEAM, c.worldSeed + c.week, c.season, 8)
         }
         val ts = c.ts(opponentId)!!
-        return TeamFactory.aiTeam(c.info(opponentId), c.worldSeed, c.season, ts.prestige)
+        return TeamFactory.aiTeam(c.info(opponentId), c.worldSeed, c.season, ts.prestige, ratingNow = ts.rating)
     }
 
     /** Build the setup for this week's game for the user. */
@@ -196,7 +201,7 @@ object SeasonEngine {
         c.prep = WeekPrep(practice = c.prep.practice, focus = c.prep.focus)
         WeekPlanner.maybeEvent(c, rng)
         when {
-            c.phase == SeasonPhase.REGULAR && c.week > REGULAR_WEEKS -> {
+            c.phase == SeasonPhase.REGULAR && c.week > c.regularWeeks -> {
                 c.phase = SeasonPhase.CONF_CHAMP
                 Postseason.scheduleConferenceChampionships(c)
                 if (c.userGameThisWeek() == null) endWeek(c)
@@ -321,16 +326,23 @@ object SeasonEngine {
     /** Accept a job (or stay), then run the simplified offseason and start the next season. */
     fun runOffseason(c: Career, accept: JobOffer?) {
         val rng = Random(c.worldSeed + c.season * 31L)
-        // Prestige moves with results.
+        // Prestige moves with results; next year's strength drifts toward what the program can sustain.
         for (t in c.teams) {
             val delta = (t.wins - 6) / 2 + (if (t.rank in 1..10) 2 else 0) + (if (c.champion == t.id) 3 else 0)
             t.prestige = (t.prestige + delta + rng.nextInt(-1, 2)).coerceIn(5, 99)
+            val info = c.info(t.id)
+            val sustainable = 58 + (t.prestige * 0.6 + (if (info.brand > 0) info.brand else t.prestige) * 0.4) * 0.36
+            val now = if (t.rating > 0) t.rating else info.overall
+            t.rating = (now * 0.6 + sustainable * 0.4 + rng.nextInt(-2, 3)).toInt().coerceIn(55, 95)
         }
         if (accept != null) {
             c.userTeamId = accept.teamId
             c.role = accept.role
             val info = c.info(accept.teamId)
-            c.roster = RosterGen.generate(c.ts(accept.teamId)!!.prestige, info.state, c.worldSeed xor accept.teamId.hashCode().toLong() xor c.season.toLong(), c.nextPlayerId).toMutableList()
+            val packSeason = com.pocketcoach.engine.data.DataPackLoader.load().season
+            val ts = c.ts(accept.teamId)!!
+            c.roster = userRoster(info, TeamFactory.ratingFor(info, ts.prestige, ts.rating), c.season + 1, packSeason,
+                c.worldSeed xor accept.teamId.hashCode().toLong() xor c.season.toLong(), c.nextPlayerId).toMutableList()
             c.nextPlayerId = c.roster.maxOf { it.id } + 1
             c.hotSeat = 15
             c.missedGoalSeasons = 0

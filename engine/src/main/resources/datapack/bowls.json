@@ -1,0 +1,381 @@
+{
+ "season": 2026,
+ "bowls": [
+  {
+   "name": "Salute to Veterans Bowl",
+   "fullName": "IS4S Salute to Veterans Bowl",
+   "kind": "bowl",
+   "venue": "Cramton Bowl",
+   "city": "Montgomery",
+   "date": "2026-12-15"
+  },
+  {
+   "name": "Frisco Football Classic",
+   "fullName": "Frisco Football Classic",
+   "kind": "bowl",
+   "venue": "Ford Center At The Star",
+   "city": "Frisco",
+   "date": "2026-12-16"
+  },
+  {
+   "name": "San Juan Bowl",
+   "fullName": "TransPerfect San Juan Bowl",
+   "kind": "bowl",
+   "venue": "Hiram Bithorn Stadium",
+   "city": "San Juan",
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Boca Raton Bowl",
+   "fullName": "CURE Auto Insurance Boca Raton Bowl",
+   "kind": "bowl",
+   "venue": "Flagler Credit Union Stadium",
+   "city": "Boca Raton",
+   "date": "2026-12-18"
+  },
+  {
+   "name": "Gasparilla Bowl",
+   "fullName": "Union Home Mortgage Gasparilla Bowl",
+   "kind": "bowl",
+   "venue": "Raymond James Stadium",
+   "city": "Tampa",
+   "date": "2026-12-18"
+  },
+  {
+   "name": "College Football Playoff First Round Game",
+   "fullName": "College Football Playoff First Round Game",
+   "kind": "cfp_r1",
+   "venue": "",
+   "city": "",
+   "date": "2026-12-19"
+  },
+  {
+   "name": "College Football Playoff First Round Game",
+   "fullName": "College Football Playoff First Round Game",
+   "kind": "cfp_r1",
+   "venue": "",
+   "city": "",
+   "date": "2026-12-19"
+  },
+  {
+   "name": "College Football Playoff First Round Game",
+   "fullName": "College Football Playoff First Round Game",
+   "kind": "cfp_r1",
+   "venue": "",
+   "city": "",
+   "date": "2026-12-19"
+  },
+  {
+   "name": "College Football Playoff First Round Game",
+   "fullName": "College Football Playoff First Round Game",
+   "kind": "cfp_r1",
+   "venue": "",
+   "city": "",
+   "date": "2026-12-20"
+  },
+  {
+   "name": "Myrtle Beach Bowl",
+   "fullName": "Myrtle Beach Bowl",
+   "kind": "bowl",
+   "venue": "Brooks Stadium (SC)",
+   "city": "Conway",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Idaho Potato Bowl",
+   "fullName": "Famous Idaho Potato Bowl",
+   "kind": "bowl",
+   "venue": "Albertsons Stadium",
+   "city": "Boise",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Puerto Rico Bowl",
+   "fullName": "Sanders Grossman Law Puerto Rico Bowl",
+   "kind": "bowl",
+   "venue": "Juan Ramón Loubriel Stadium",
+   "city": "Bayamon",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Cure Bowl",
+   "fullName": "StaffDNA Cure Bowl",
+   "kind": "bowl",
+   "venue": "Acrisure Bounce House",
+   "city": "Orlando",
+   "date": "2026-12-22"
+  },
+  {
+   "name": "Independence Bowl",
+   "fullName": "Radiance Technologies Independence Bowl",
+   "kind": "bowl",
+   "venue": "Independence Stadium",
+   "city": "Shreveport",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "New Orleans Bowl",
+   "fullName": "AWM New Orleans Bowl",
+   "kind": "bowl",
+   "venue": "Caesars Superdome",
+   "city": "New Orleans",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Armed Forces Bowl",
+   "fullName": "Lockheed Martin Armed Forces Bowl",
+   "kind": "bowl",
+   "venue": "Amon G. Carter Stadium",
+   "city": "Fort Worth",
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Poinsettia Bowl",
+   "fullName": "San Diego County Credit Union Poinsettia Bowl",
+   "kind": "bowl",
+   "venue": "Snapdragon Stadium",
+   "city": "San Diego",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Frisco Bowl",
+   "fullName": "Frisco Bowl",
+   "kind": "bowl",
+   "venue": "Ford Center At The Star",
+   "city": "Frisco",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "New Mexico Bowl",
+   "fullName": "Isleta New Mexico Bowl",
+   "kind": "bowl",
+   "venue": "University Stadium (NM)",
+   "city": "Albuquerque",
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Hawaiʻi Bowl",
+   "fullName": "Sheraton Hawaiʻi Bowl",
+   "kind": "bowl",
+   "venue": "Clarence T.C. Ching Athletics Complex",
+   "city": "Honolulu",
+   "date": "2026-12-25"
+  },
+  {
+   "name": "Pinstripe Bowl",
+   "fullName": "Bad Boy Mowers Pinstripe Bowl",
+   "kind": "bowl",
+   "venue": "Yankee Stadium",
+   "city": "Bronx",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Fenway Bowl",
+   "fullName": "Wasabi Fenway Bowl",
+   "kind": "bowl",
+   "venue": "Fenway Park",
+   "city": "Boston",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Duke's Mayo Bowl",
+   "fullName": "Duke's Mayo Bowl",
+   "kind": "bowl",
+   "venue": "Bank of America Stadium",
+   "city": "Charlotte",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "68 Ventures Bowl",
+   "fullName": "68 Ventures Bowl",
+   "kind": "bowl",
+   "venue": "Hancock Whitney Stadium",
+   "city": "Mobile",
+   "date": "2026-12-26"
+  },
+  {
+   "name": "Cactus Bowl",
+   "fullName": "Cactus Bowl",
+   "kind": "bowl",
+   "venue": "Mountain America Stadium",
+   "city": "Tempe",
+   "date": "2026-12-27"
+  },
+  {
+   "name": "Military Bowl",
+   "fullName": "Freedom Mortgage Military Bowl",
+   "kind": "bowl",
+   "venue": "Navy-Marine Corps Memorial Stadium",
+   "city": "Annapolis",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Holiday Bowl",
+   "fullName": "Holiday Bowl",
+   "kind": "bowl",
+   "venue": "Snapdragon Stadium",
+   "city": "San Diego",
+   "date": "2026-12-28"
+  },
+  {
+   "name": "Birmingham Bowl",
+   "fullName": "JLab Birmingham Bowl",
+   "kind": "bowl",
+   "venue": "Protective Stadium",
+   "city": "Birmingham",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Pop-Tarts Bowl",
+   "fullName": "Pop-Tarts Bowl",
+   "kind": "bowl",
+   "venue": "Camping World Stadium",
+   "city": "Orlando",
+   "date": "2026-12-29"
+  },
+  {
+   "name": "Alamo Bowl",
+   "fullName": "Valero Alamo Bowl",
+   "kind": "bowl",
+   "venue": "Alamodome",
+   "city": "San Antonio",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Gator Bowl",
+   "fullName": "TaxSlayer Gator Bowl",
+   "kind": "bowl",
+   "venue": "EverBank Stadium",
+   "city": "Jacksonville",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Music City Bowl",
+   "fullName": "Liberty Mutual Music City Bowl",
+   "kind": "bowl",
+   "venue": "Nissan Stadium",
+   "city": "Nashville",
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Fiesta Bowl",
+   "fullName": "College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl",
+   "kind": "cfp_qf",
+   "venue": "State Farm Stadium",
+   "city": "Glendale",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "ReliaQuest Bowl",
+   "fullName": "ReliaQuest Bowl",
+   "kind": "bowl",
+   "venue": "Raymond James Stadium",
+   "city": "Tampa",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Sun Bowl",
+   "fullName": "Tony the Tiger Sun Bowl",
+   "kind": "bowl",
+   "venue": "Sun Bowl",
+   "city": "El Paso",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Las Vegas Bowl",
+   "fullName": "Las Vegas Bowl",
+   "kind": "bowl",
+   "venue": "Allegiant Stadium",
+   "city": "Las Vegas",
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Texas Bowl",
+   "fullName": "Kinder's Texas Bowl",
+   "kind": "bowl",
+   "venue": "Reliant Stadium",
+   "city": "Houston",
+   "date": "2027-01-01"
+  },
+  {
+   "name": "Cotton Bowl",
+   "fullName": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic",
+   "kind": "cfp_qf",
+   "venue": "AT&T Stadium",
+   "city": "Arlington",
+   "date": "2027-01-01"
+  },
+  {
+   "name": "Rose Bowl",
+   "fullName": "College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential",
+   "kind": "cfp_qf",
+   "venue": "Rose Bowl",
+   "city": "Pasadena",
+   "date": "2027-01-01"
+  },
+  {
+   "name": "Peach Bowl",
+   "fullName": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl",
+   "kind": "cfp_qf",
+   "venue": "Mercedes-Benz Stadium",
+   "city": "Atlanta",
+   "date": "2027-01-01"
+  },
+  {
+   "name": "Citrus Bowl",
+   "fullName": "Ethos Citrus Bowl",
+   "kind": "bowl",
+   "venue": "Camping World Stadium",
+   "city": "Orlando",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "First Responder Bowl",
+   "fullName": "SERVPRO First Responder Bowl",
+   "kind": "bowl",
+   "venue": "Gerald J. Ford Stadium",
+   "city": "Dallas",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Arizona Bowl",
+   "fullName": "Snoop Dogg Arizona Bowl",
+   "kind": "bowl",
+   "venue": "Casino Del Sol Stadium",
+   "city": "Tucson",
+   "date": "2027-01-02"
+  },
+  {
+   "name": "Liberty Bowl",
+   "fullName": "AutoZone Liberty Bowl",
+   "kind": "bowl",
+   "venue": "Simmons Bank Liberty Stadium",
+   "city": "Memphis",
+   "date": "2027-01-03"
+  },
+  {
+   "name": "Orange Bowl",
+   "fullName": "College Football Playoff Semifinal at the Capital One Orange Bowl",
+   "kind": "cfp_sf",
+   "venue": "Hard Rock Stadium",
+   "city": "Miami Gardens",
+   "date": "2027-01-15"
+  },
+  {
+   "name": "Sugar Bowl",
+   "fullName": "College Football Playoff Semifinal at the Allstate Sugar Bowl",
+   "kind": "cfp_sf",
+   "venue": "Caesars Superdome",
+   "city": "New Orleans",
+   "date": "2027-01-16"
+  },
+  {
+   "name": "College Football Playoff National Championship",
+   "fullName": "College Football Playoff National Championship Presented by AT&T",
+   "kind": "cfp_final",
+   "venue": "Allegiant Stadium",
+   "city": "Las Vegas",
+   "date": "2027-01-26"
+  }
+ ]
+}

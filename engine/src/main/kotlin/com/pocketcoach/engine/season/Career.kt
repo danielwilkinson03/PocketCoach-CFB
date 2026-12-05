@@ -51,6 +51,8 @@ class TeamSeason(
     var pointsAgainst: Int = 0,
     var rank: Int = 0,
     var confChampion: Boolean = false,
+    /** Team overall this season (0 = derive from prestige; older saves). */
+    var rating: Int = 0,
 ) {
     val strength get() = (offense + defense) / 2
     val record get() = "$wins-$losses"
@@ -66,6 +68,15 @@ class ScheduledGame(
     val neutral: Boolean = false,
     var homeScore: Int? = null,
     var awayScore: Int? = null,
+    /** Stadium and city ("Rose Bowl", "Pasadena"), when known. */
+    val venue: String = "",
+    val city: String = "",
+    /** Real calendar date (yyyy-mm-dd) of the game, when known. */
+    val date: String = "",
+    /** Name of an FCS opponent (the game uses a generic FCS team for them). */
+    val fcsName: String = "",
+    /** Named rivalry trophy/game, if any. */
+    val rivalry: String = "",
 ) {
     val played get() = homeScore != null
     fun involves(id: String) = homeId == id || awayId == id
@@ -166,7 +177,12 @@ class Career(
     /** The user's own coordinators/head coach skill, used for advice and AI calls. */
     var staffRating: Int = 65,
     var lastWeekSummary: MutableList<String> = mutableListOf(),
+    /** Regular-season weeks (12 in saves from version 1; 13 with the real calendar and bye weeks). */
+    var regularWeeks: Int = 12,
 ) {
+    val confChampWeek get() = regularWeeks + 1
+    val firstPostseasonWeek get() = regularWeeks + 2
+
     fun info(id: String): TeamInfo = teamInfo.firstOrNull { it.id == id } ?: FCS_TEAM
     fun ts(id: String): TeamSeason? = teams.firstOrNull { it.id == id }
     val userTeam get() = info(userTeamId)
@@ -176,7 +192,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 1
+        const val CURRENT_SAVE_VERSION = 2
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
     }
 }

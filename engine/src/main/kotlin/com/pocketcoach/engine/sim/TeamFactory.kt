@@ -34,9 +34,21 @@ object TeamFactory {
     /** Seed for a computer team in a given season, so its roster is the same every time it is generated. */
     fun teamSeed(worldSeed: Long, teamId: String, season: Int): Long = worldSeed xor (teamId.hashCode().toLong() shl 20) xor season.toLong()
 
-    fun aiTeam(info: TeamInfo, worldSeed: Long, season: Int, prestigeNow: Int = info.prestige, idBase: Int = 900_000): GameTeam {
+    /** Team overall for a computer team this season (its saved rating, else the pack's real rating). */
+    fun ratingFor(info: TeamInfo, prestigeNow: Int, ratingNow: Int): Int = when {
+        ratingNow > 0 -> ratingNow
+        prestigeNow != info.prestige -> (58 + prestigeNow * 0.36).toInt()
+        else -> info.overall
+    }
+
+    fun aiTeam(info: TeamInfo, worldSeed: Long, season: Int, prestigeNow: Int = info.prestige, idBase: Int = 900_000, ratingNow: Int = 0): GameTeam {
         val seed = teamSeed(worldSeed, info.id, season)
-        val players = RosterGen.generate(prestigeNow, info.state, seed, idBase)
+        val rating = ratingFor(info, prestigeNow, ratingNow)
+        val real = com.pocketcoach.engine.data.DataPackLoader.rosters()[info.id]
+        val baseSeason = com.pocketcoach.engine.data.DataPackLoader.load().season
+        val players = if (!real.isNullOrEmpty() && season >= baseSeason) {
+            RosterGen.fromReal(real, rating + (info.offOverall - info.overall), rating + (info.defOverall - info.overall), info.state, seed, idBase, season - baseSeason)
+        } else RosterGen.generate(prestigeNow, info.state, seed, idBase)
         return GameTeam(
             info = info,
             players = players,

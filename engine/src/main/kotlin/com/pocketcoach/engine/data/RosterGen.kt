@@ -18,6 +18,81 @@ object RosterGen {
     /** Average starter overall for a program of this prestige. */
     fun starterTalent(prestige: Int): Int = (50 + prestige * 0.36).toInt().coerceIn(45, 88)
 
+    /** Average starter overall for an EA-style team rating (e.g. a 92 team starts ~87s). */
+    fun talentForRating(rating: Int): Int = (rating - 5).coerceIn(45, 92)
+
+    /** Map a real roster position (ESPN abbreviations) to the game's positions. */
+    fun mapPosition(pos: String, rng: Random): Position? = when (pos.uppercase()) {
+        "QB" -> Position.QB
+        "RB", "FB", "HB" -> Position.RB
+        "WR" -> Position.WR
+        "TE" -> Position.TE
+        "OL", "OT", "OG", "G", "T", "C", "IOL" -> Position.OL
+        "DL", "DE", "DT", "NT", "EDGE" -> Position.DL
+        "LB", "OLB", "ILB", "MLB" -> Position.LB
+        "CB" -> Position.CB
+        "S", "SAF", "FS", "SS" -> Position.S
+        "DB" -> if (rng.nextBoolean()) Position.CB else Position.S
+        "ATH" -> if (rng.nextBoolean()) Position.WR else Position.S
+        "K", "PK" -> Position.K
+        "P" -> Position.P
+        else -> null // long snappers etc.
+    }
+
+    private fun classOf(yr: String?, rng: Random): ClassYear = when (yr?.uppercase()) {
+        "FR" -> ClassYear.FR
+        "SO" -> ClassYear.SO
+        "JR" -> ClassYear.JR
+        "SR", "GR", "5TH" -> ClassYear.SR
+        else -> ClassYear.entries[rng.nextInt(4)]
+    }
+
+    /**
+     * Build a team from its real roster. Names, positions, class years, sizes and hometowns are real;
+     * ratings come from the team's real strength (offense and defense separately), class year and depth.
+     * [yearsLater] > 0 rolls the roster forward: seniors leave, everyone moves up a class, and generated
+     * freshmen fill the gaps, so computer teams stay believable in later seasons without being saved.
+     */
+    fun fromReal(
+        entries: List<com.pocketcoach.engine.model.PackPlayer>, offRating: Int, defRating: Int, homeState: String,
+        seed: Long, idBase: Int, yearsLater: Int = 0,
+    ): List<Player> {
+        val rng = Random(seed)
+        data class Proto(val first: String, val last: String, val pos: Position, var year: ClassYear, val ht: Int, val wt: Int, val st: String, val no: Int, val bonus: Int)
+        var protos = entries.mapNotNull { e ->
+            val pos = mapPosition(e.pos, rng) ?: return@mapNotNull null
+            Proto(e.f, e.l, pos, classOf(e.yr, rng), e.ht, e.wt, e.st.ifBlank { homeState }, e.no.toIntOrNull() ?: 0, rng.nextInt(-6, 7))
+        }
+        repeat(yearsLater) {
+            protos = protos.filter { it.year != ClassYear.SR }.onEach { it.year = ClassYear.entries[it.year.ordinal + 1] }
+        }
+        val players = mutableListOf<Player>()
+        var nextId = idBase
+        for ((pos, minCount) in rosterShape) {
+            val side = if (pos.side == com.pocketcoach.engine.model.Side.DEFENSE) defRating else offRating
+            val talent = talentForRating(side)
+            val group = protos.filter { it.pos == pos }.toMutableList()
+            // Fill thin position groups (and later seasons' departures) with generated freshmen.
+            while (group.size < minCount) {
+                group += Proto(Names.first[rng.nextInt(Names.first.size)], Names.last[rng.nextInt(Names.last.size)], pos, ClassYear.FR, 0, 0, homeState, 0, rng.nextInt(-6, 7))
+            }
+            // Depth order: experience matters, plus individual talent.
+            val ordered = group.sortedByDescending { classWeight(it.year) + it.bonus + rng.nextInt(-3, 4) }
+            val starters = startersAt(pos)
+            ordered.forEachIndexed { depth, pr ->
+                val drop = if (depth < starters) 0 else (5 + (depth - starters) * 2.2).toInt().coerceAtMost(28)
+                // One in eight starters is a genuine star for his team.
+                val star = if (depth < starters && rng.nextInt(8) == 0) rng.nextInt(3, 8) else 0
+                val t = (talent - drop + star + rng.nextInt(-4, 5)).coerceIn(30, 97)
+                val p = player(nextId++, pos, t, pr.year, pr.st, rng)
+                players += p.copy(firstName = pr.first, lastName = pr.last, height = pr.ht, weight = pr.wt, jersey = pr.no)
+            }
+        }
+        return players
+    }
+
+    private fun classWeight(y: ClassYear) = when (y) { ClassYear.FR -> -5; ClassYear.SO -> 0; ClassYear.JR -> 2; ClassYear.SR -> 3 }
+
     fun generate(prestige: Int, homeState: String, seed: Long, idBase: Int): List<Player> {
         val rng = Random(seed)
         val players = mutableListOf<Player>()

@@ -113,6 +113,8 @@ data class OffPlay(
     /** QB's progression, first look first. */
     val reads: List<String> = emptyList(),
     val blurb: String = "",
+    /** A trick play built on top of this design (flea flicker, reverse...), or null for a normal play. */
+    val trick: TrickPlay? = null,
 ) {
     val isPass get() = run == null
 }
@@ -206,6 +208,24 @@ object Playbook {
         run("qb_draw", "QB Draw", OffConcept.QB_OPTION, Formation.EMPTY, Slots.QB, 0f, RunScheme.DRAW, "Spread them out, then the QB runs it up the gut.",
             Slots.X to R.go, Slots.Z to R.go, Slots.SL to R.seam),
         run("qb_sneak", "QB Sneak", OffConcept.QB_OPTION, Formation.GOAL_LINE, Slots.QB, 0.4f, RunScheme.GAP, "Push the pile for a yard."),
+        // Trick plays: big gains when the defense over-commits, disasters when it sniffs them out.
+        pass("flea_flicker", "Flea Flicker", OffConcept.TRICK, Formation.SINGLEBACK, listOf(Slots.Z, Slots.X, Slots.TE), TrickPlay.FLEA_FLICKER.blurb,
+            Slots.X to R.post, Slots.Z to R.go, Slots.TE to R.seam).copy(trick = TrickPlay.FLEA_FLICKER),
+        pass("hb_pass", "HB Pass", OffConcept.TRICK, Formation.I_FORM, listOf(Slots.TE, Slots.Z, Slots.X), TrickPlay.HB_PASS.blurb,
+            Slots.X to R.post, Slots.Z to R.go, Slots.TE to R.corner).copy(trick = TrickPlay.HB_PASS),
+        pass("wr_pass", "WR Reverse Pass", OffConcept.TRICK, Formation.DOUBLES, listOf(Slots.Z, Slots.TE, Slots.SL), TrickPlay.WR_PASS.blurb,
+            Slots.Z to R.post, Slots.TE to R.wheel, Slots.SL to R.drag).copy(trick = TrickPlay.WR_PASS),
+        pass("double_pass", "Double Pass", OffConcept.TRICK, Formation.SHOTGUN, listOf(Slots.Z, Slots.SL, Slots.TE), TrickPlay.DOUBLE_PASS.blurb,
+            Slots.Z to R.go, Slots.SL to R.post, Slots.TE to R.flat).copy(trick = TrickPlay.DOUBLE_PASS),
+        pass("philly_special", "Philly Special", OffConcept.TRICK, Formation.SHOTGUN, listOf(Slots.QB, Slots.SL, Slots.Z), TrickPlay.PHILLY_SPECIAL.blurb,
+            Slots.QB to R.flat, Slots.Z to R.go, Slots.SL to R.corner, Slots.X to R.slant).copy(trick = TrickPlay.PHILLY_SPECIAL),
+        pass("hook_ladder", "Hook and Ladder", OffConcept.TRICK, Formation.DOUBLES, listOf(Slots.X, Slots.Z), TrickPlay.HOOK_AND_LADDER.blurb,
+            Slots.X to R.curl, Slots.SL to R.arrow, Slots.Z to R.go, Slots.TE to R.seam, Slots.RB to R.swing).copy(trick = TrickPlay.HOOK_AND_LADDER),
+        run("reverse", "WR Reverse", OffConcept.TRICK, Formation.SINGLEBACK, Slots.Z, -10f, RunScheme.OUTSIDE, TrickPlay.REVERSE.blurb).copy(trick = TrickPlay.REVERSE),
+        run("double_reverse", "Double Reverse", OffConcept.TRICK, Formation.SINGLEBACK, Slots.Z, -10f, RunScheme.OUTSIDE, TrickPlay.DOUBLE_REVERSE.blurb).copy(trick = TrickPlay.DOUBLE_REVERSE),
+        run("end_around", "End-Around", OffConcept.TRICK, Formation.PISTOL, Slots.Z, -10f, RunScheme.OUTSIDE, TrickPlay.END_AROUND.blurb).copy(trick = TrickPlay.END_AROUND),
+        run("statue", "Statue of Liberty", OffConcept.TRICK, Formation.SINGLEBACK, Slots.RB, -7f, RunScheme.OUTSIDE, TrickPlay.STATUE_OF_LIBERTY.blurb,
+            Slots.X to R.go, Slots.Z to R.go).copy(trick = TrickPlay.STATUE_OF_LIBERTY),
     )
 
     private val byId = offense.associateBy { it.id }

@@ -316,7 +316,7 @@ object SelfScout {
             }
             // Same play over and over.
             off.takeLast(TendencyTracker.REPEAT_WINDOW).groupBy { it.playId }.maxByOrNull { it.value.size }?.let { (id, s) ->
-                if (s.size >= 4) offense += ScoutItem("Defenders are jumping ${Playbook.off(id).name}: ${s.size} of your last ${min(off.size, TendencyTracker.REPEAT_WINDOW)} calls.", warn = true)
+                if (s.size >= 4) offense += ScoutItem("Defenders are jumping ${g.offPlay(id).name}: ${s.size} of your last ${min(off.size, TendencyTracker.REPEAT_WINDOW)} calls.", warn = true)
             }
             // Favorite call.
             off.groupBy { it.concept }.maxByOrNull { it.value.size }?.let { (c, s) ->
@@ -367,7 +367,7 @@ object SelfScout {
                 if (s.size >= 3 && share >= 0.6) defense += ScoutItem("${sit.label}: ${top.key.label.lowercase()} on ${top.value.size} of ${s.size}.", warn = true)
             }
             def.takeLast(TendencyTracker.REPEAT_WINDOW).groupBy { it.playId }.maxByOrNull { it.value.size }?.let { (id, s) ->
-                if (s.size >= 4) defense += ScoutItem("Their QB is reading ${Playbook.def(id).name} before the snap: ${s.size} of your last ${min(def.size, TendencyTracker.REPEAT_WINDOW)} calls.", warn = true)
+                if (s.size >= 4) defense += ScoutItem("Their QB is reading ${g.defPlay(id).name} before the snap: ${s.size} of your last ${min(def.size, TendencyTracker.REPEAT_WINDOW)} calls.", warn = true)
             }
             val byCall = def.groupBy { it.defCall }.filter { it.value.size >= 2 }
             byCall.minByOrNull { e -> e.value.map { it.yards }.average() }?.let { (d, s) ->

@@ -59,6 +59,17 @@ Prevent, plus Goal line when near the end zone.
   football game. For players who want full control on a key snap.
 - **Tempo:** a small toggle for Hurry-up / Normal / Milk the clock (offense only).
 
+## Create-a-play (decided, December 2026)
+
+Daniel asked for a play editor with standard playbook tools and symbols. Built as **My Playbook** (Team tab):
+
+- **Offense**: start from any of the 8 formations (everyone blocks) or copy any playbook play. Drag players to move them (they must stay behind the line), tap a player to give him a job: draw a route with your thumb, pick one from the route tree, block, or carry the ball. Pre-snap motion (zigzag), quarterback alignment (under center, pistol, shotgun), run lane and scheme (zone, gap, outside, option, draw), play action, first read and progression numbers, trick plays (flea flicker, halfback pass, Philly Special, reverses and more), mirror, undo.
+- **Defense**: start from any defense; tap a defender and choose Rush (Blitz), Zone (drag the bubble or pick deep middle/half/third/quarter, hook, curl, flat, robber) or Man. Alignment follows the offense automatically (like real alignment rules), so pre-snap reads and disguises keep working.
+- **Symbols**: circles offense, X's defense, arrows routes, gold first read, red runs and rushes, T blocks, zigzag motion, blue deep zones, yellow hooks, purple flats, dashed man.
+- **In the game**: drawn plays sit under a ★ My plays tab and in their concept tab. They are resolved player by player like any play: routes are matched against the real coverage, a drawn design gets the classic edges (crossers beat man, three or four verticals stress Cover 3 but stall against quarters, quick throws beat the blitz, high-low beats Cover 2), motion plays out before the snap and gives a small edge, especially against man.
+- **Call type** (the QB's drop and timing, the tab, the defense's pre-snap look) is worked out from the drawing and can be overridden.
+- Plays are saved with the career (save version 10). A game in progress keeps the playbook it kicked off with, so editing plays never changes a saved game.
+
 ## Reading the defense (and the offense)
 This is the heart of the game. What you see before the snap is real information.
 
@@ -117,6 +128,14 @@ show. Nothing on screen is invented after the fact.
   ball spot updates, and crowd, band and vibration react.
 - **Replay** button on the last play; big plays (touchdowns, turnovers, long
   gains) offer an automatic slow replay.
+
+## Instant replay, highlights and the box score (decided, December 2026)
+
+- **Instant replay of any play.** Every scrimmage snap's dots are recorded, including plays the sim ran on its own. A REPLAY button on the field re-shows the last play; the pause menu's play-by-play has a ▶ on every play. The replay viewer has play/pause, ¼× and ½× slow motion and a scrubber. The game and play clocks stop while a replay is open.
+- **Drawing a play never changes the game.** Movement details use their own dice, reseeded per play, so recording or watching a play can't change what happens next. Games saved mid-game by older builds keep replaying with their original dice.
+- **Saved highlights.** Tap ☆ in any replay to keep the play in My highlights (up to 40; the oldest drop off). Kept plays are stored compactly in the save.
+- **National Top 5 plays of the week.** After each week the six biggest games (ranked teams, upsets, close games, rivalries) are played out snap by snap with the real play engine, and the best play from each that fits the real final score is kept. Your own game's best plays compete with them. Shown on the week hub (Highlights card) and the Highlights screen.
+- **Pause menu stats.** Tabs for the live box score (line score by quarter, team stats including 3rd/4th down, penalties and time of possession, player passing/rushing/receiving, scoring), play-by-play (newest first, grouped by drive) and a drive chart (each possession on a 100-yard strip with its result). The same tabs and the game's top highlights are on the final box score screen. Pausing still hides the field and play menus.
 
 ## Clock and tempo (decided)
 - **Both clocks run in real time**, like a real game: while you choose a play the
@@ -205,6 +224,41 @@ halftime. Whatever you hand off, the head coach still:
 Kickoffs, punts and field goals are mostly automatic. The player decides
 whether to go for it, punt or kick (whoever has big decisions), and can call a
 fake or onside kick as a special play.
+
+- **Fakes (built, December 2026)**: the 4th-down card also offers Fake punt
+  (up-back direct snap, punter run or pass) and Fake field goal (holder runs or
+  throws). A surprised return team gets burned most of the time on short
+  yardage; an alert one blows it up. Return teams are more alert in obvious
+  spots (4th and short near midfield, trailing late) and every fake a team has
+  already run this game makes the next one easier to spot. As OC, the head
+  coach is slower to sign off on a suggested fake.
+- **Kickoff choice (built)**: head coach picks Kick deep, Squib or Onside
+  (every kickoff in Full game, 4th quarter and overtime in Key moments).
+  Onside kicks are recovered about 1 time in 8 when expected and about half the
+  time as a surprise. Computer coaches onside kick when they have to, squib at
+  the end of a half and very rarely try a surprise onside.
+
+## Trick plays (built, December 2026)
+Daniel approved "multiple fakes and trick plays, also in create-a-play".
+Ten tricks, each a `TrickPlay` that any play can carry (built-in or drawn in
+create-a-play): flea flicker, halfback pass, WR pass, double pass, Philly
+Special, hook and ladder, reverse, double reverse, end-around, Statue of
+Liberty. There is a built-in play for each under the "Trick play" tab.
+
+- Every handoff, pitch and lateral is drawn in the dots, and the throw comes
+  from whoever really throws it (back, receiver or tight end). Their throwing
+  is weaker than a QB's, and they lock onto their first target.
+- How it works: the defense either **bites** (over-commits to the fake: run
+  blitzes and man coverage bite hardest; prevent and two-deep shells barely
+  bite; hook and ladder is the opposite, best against soft zones) or
+  **sniffs it out** (aware defenders and good coordinators read it, and every
+  repeat of the same trick in a game makes it much likelier). Bitten tricks
+  produce big plays; sniffed ones lose yards, get covered or get picked.
+- Extra handoffs and laterals are real fumble chances, more for players with
+  poor hands or ball security.
+- Computer offenses run about one trick a game, rarely the same one twice,
+  more when trailing big, Philly Special near the goal line and on two-point
+  tries, hook and ladder on the last snap when behind.
 
 ## Assistant advice (decided)
 Advice comes from the other coaches on your staff, like a real headset:

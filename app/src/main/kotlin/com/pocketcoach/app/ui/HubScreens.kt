@@ -206,6 +206,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
         InboxPanel(c, act)
         act.vm?.let { StorylinesCard(it, c) }
         NewsPanel(c, act)
+        HighlightsPanel(c, act)
         Panel("Season", trailing = "Hot seat ${hotSeatLabel(c.hotSeat)}", trailingColor = hotSeatColor(c.hotSeat)) {
             c.goals.forEachIndexed { i, g -> PanelRow(g.text, status = Goals.progress(c, g), first = i == 0) }
         }
@@ -267,6 +268,19 @@ private fun PrepPanel(c: Career, act: HubActions) {
                 t.text, if (t.needsYou) null else "Staff will handle it if you skip",
                 status = if (t.needsYou) "Needs you" else "Open", statusColor = if (t.needsYou) Fo.Gold else Fo.Text2,
             ) { act.go(todoTarget(t.target)) }
+        }
+    }
+}
+
+/** The national Top 5 plays of the week and the user's saved clips. */
+@Composable
+private fun HighlightsPanel(c: Career, act: HubActions) {
+    val top = c.topPlays.firstOrNull()
+    Panel("Highlights", trailing = "${c.savedHighlights.size} saved · Watch", onTrailing = { act.go(Screen.Highlights) }) {
+        if (top != null) {
+            PanelRow("No. 1: ${top.title}", "Top 5 plays · ${c.topPlaysLabel} · ${top.game}", status = "Watch", first = true) { act.go(Screen.Highlights) }
+        } else {
+            PanelRow("Top 5 plays of the week", "The first show arrives after this week's games", first = true) { act.go(Screen.Highlights) }
         }
     }
 }
@@ -437,6 +451,18 @@ private fun TeamTab(vm: AppViewModel, c: Career) {
     var group by rememberSaveable { mutableStateOf(PositionGroup.QB) }
     Column(Modifier.fillMaxSize()) {
         SubTabs(listOf(0 to "Roster", 1 to "Depth chart", 2 to "Locker room"), 0) { if (it == 1) vm.go(Screen.DepthChart) else if (it == 2) vm.go(Screen.LockerRoom) }
+        val book = c.customPlays
+        Row(
+            Modifier.fillMaxWidth().clickable { vm.go(Screen.Playbook) }.heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("My playbook", style = FoType.bodyStrong)
+                Text("Draw your own plays · ${book.offense.size} offense, ${book.defense.size} defense", style = FoType.small)
+            }
+            Text("Open", style = FoType.bodyStrong.copy(color = LocalAccent.current))
+        }
+        Hairline(Fo.LineSoft)
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             PositionGroup.entries.forEach { g -> MiniChip(g.label, group == g, Modifier) { group = g } }
         }
@@ -529,6 +555,16 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
                     "Stamina" to r.stamina, "Injury resistance" to r.injury, "Awareness" to r.awareness)
                     .forEachIndexed { i, (k, v) -> RatingRow(k, v, first = i == 0) }
             }
+            val legacy = com.pocketcoach.engine.season.Honors.honorsFor(c, c.userTeamId, p)
+            if (legacy != null && (legacy.honors.isNotEmpty() || legacy.totals.any { it > 0 })) {
+                SectionLabel("Honors and career")
+                PcCard(Modifier.fillMaxWidth()) {
+                    legacy.honors.forEach { Text(it, style = FoType.small.copy(color = Fo.Gold)) }
+                    com.pocketcoach.engine.season.Stat.RECORDS.filter { legacy.totals[it.ordinal] > 0 }.forEach { s ->
+                        KeyValue("Career ${s.label.lowercase()}", "%,d".format(legacy.totals[s.ordinal]))
+                    }
+                }
+            }
         }
     }
 }
@@ -570,6 +606,13 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Gap(6.dp)
             Text("Hot seat", style = FoType.small)
             Meter(c.hotSeat, color = if (c.hotSeat >= 70) Fo.Bad else if (c.hotSeat >= 45) Fo.Gold else Fo.Good)
+        }
+        SectionLabel("Awards & history")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Honors()) }) {
+            val last = com.pocketcoach.engine.season.Honors.state(c).seasons.lastOrNull()
+            val heisman = last?.awards?.firstOrNull { it.award == com.pocketcoach.engine.season.Award.HEISMAN }?.winner
+            Text(if (heisman != null && last != null) "${last.season} Heisman: ${heisman.name}, ${c.info(heisman.teamId).school}" else "Heisman watch, national leaders and awards night", style = FoType.bodyStrong)
+            Text("Awards, All-Americans, record books, Ring of Honor and the Hall of Fame.", style = FoType.small.copy(color = Fo.Muted))
         }
         if (c.history.isNotEmpty()) {
             SectionLabel("History")

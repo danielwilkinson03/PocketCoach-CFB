@@ -310,7 +310,7 @@ fun MatchupChart() {
             Box(Modifier.width(92.dp))
             calls.forEach { Text(short.getValue(it).uppercase(), style = FoType.label.copy(fontSize = 10.sp), textAlign = TextAlign.Center, modifier = Modifier.weight(1f)) }
         }
-        OffConcept.entries.forEach { o ->
+        OffConcept.entries.filter { it != OffConcept.TRICK }.forEach { o ->
             Row(Modifier.padding(vertical = 1.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(o.label, style = FoType.small.copy(fontSize = 11.sp), maxLines = 1, modifier = Modifier.width(92.dp))
                 calls.forEach { d ->

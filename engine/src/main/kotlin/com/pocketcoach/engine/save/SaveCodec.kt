@@ -27,6 +27,9 @@ object SaveCodec {
         // offseason steps and games in progress. Every new field has a
         // default that keeps an old save playing exactly as before (12-week season, generated teams).
         { it },
+        // 2 -> 3: opponents learn your tendencies. New fields (userFilm, liveGame.scouting) default to off/empty,
+        // so a game in progress from version 2 replays exactly as it was played.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

@@ -13,7 +13,7 @@ A college football coaching sim for Android phones. The player runs full seasons
 - `CLAUDE.md`: this file. No other files yet.
 
 ## Rules
-- Target device is an Android phone (Pixel 9 Pro): touch input, portrait-friendly screens. Every screen must be usable one-handed on a phone without a keyboard. <!-- verify portrait vs landscape -->
+- Target device is an Android phone (Pixel 9 Pro): touch input, portrait (upright) only. Lock the app to portrait orientation, and every screen must be usable one-handed without a keyboard.
 - Every change must build and install as an APK before it is called done.
 - Keep all real team names, school names, colors and logos in one data folder (not hard-coded in game logic), so they can be swapped for fictional ones if licensing requires it before public release.
 - Do not add real school logos or trademarked artwork to the repo until the owner confirms licensing.

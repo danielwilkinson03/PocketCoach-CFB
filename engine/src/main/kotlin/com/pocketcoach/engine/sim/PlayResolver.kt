@@ -94,7 +94,7 @@ class PlayResolver(private val rng: Random) {
 
     fun offenseSlots(ctx: PlayContext): List<Slot> {
         val o = ctx.offense
-        val spots = formationSpots(ctx.call.formation)
+        val spots = ctx.call.play.lineup()
         val ol = o.ol
         val wr = o.wrs
         val te = o.starters(com.pocketcoach.engine.model.Position.TE, 3)
@@ -227,7 +227,10 @@ class PlayResolver(private val rng: Random) {
         val off = offenseSlots(ctx)
         val def = defenseSlots(ctx, look, off)
         val play = ctx.call.play
-        val result = if (play.isPass) pass(ctx, off, def) else run(ctx, off, def)
+        val result = (if (play.isPass) pass(ctx, off, def) else run(ctx, off, def)).let { r ->
+            val m = play.motion
+            if (m == null || r.anim == null) r else r.copy(anim = withMotion(r.anim, m, off, ctx.call.flipped))
+        }
 
         if (result.type != PlayType.PENALTY && chance(0.035)) {
             val holding = !play.isPass || chance(0.6)
@@ -245,6 +248,28 @@ class PlayResolver(private val rng: Random) {
             } else result
         }
         return result
+    }
+
+    /**
+     * Pre-snap motion: hold everyone still while the man in motion jogs from where he first lined up
+     * to his spot, then play the snap exactly as resolved.
+     */
+    private fun withMotion(anim: PlayAnim, m: PreSnapMotion, off: List<Slot>, flipped: Boolean): PlayAnim {
+        val slotIdx = off.indexOfFirst { it.key == m.slot }
+        if (slotIdx < 0 || slotIdx >= anim.tracks.size) return anim
+        val track = anim.tracks[slotIdx]
+        if (!track.offense) return anim
+        val to = track.points.first()
+        val from = if (flipped) flipPt(m.from) else m.from
+        val dist = from.dist(to)
+        if (dist < 0.5f) return anim
+        val n = ((dist / 6.5f) / anim.dt).toInt().coerceIn(4, 40) + 3 // jog at ~6.5 yd/s, then a short set
+        val tracks = anim.tracks.mapIndexed { i, t ->
+            val pre = if (i == slotIdx) List(n) { k -> lerp(from, to, (k.toFloat() / (n - 3)).coerceAtMost(1f)) }
+            else List(n) { t.points.first() }
+            t.copy(points = pre + t.points)
+        }
+        return anim.copy(tracks = tracks, ball = List(n) { anim.ball.first() } + anim.ball)
     }
 
     // ---------- helpers ----------
@@ -275,6 +300,7 @@ class PlayResolver(private val rng: Random) {
      * Four Verticals stresses Cover 3, a draw punishes a blitz, a counter beats a slanting line.
      */
     private fun designEdge(play: OffPlay, d: DefPlay): Double {
+        if (play.isCustom) return CustomPlays.designEdge(play, d)
         val c3 = d.id.startsWith("c3") || d.id == "fire_zone" || d.id == "pinch" || d.id == "stunt_fill" || d.id == "robber_44"
         val c2 = d.id == "c2_zone" || d.id == "tampa2"
         val c4 = d.id == "c4" || d.id == "prevent"
@@ -559,7 +585,7 @@ class PlayResolver(private val rng: Random) {
         val flip = if (ctx.call.flipped) -1f else 1f
         val wps: List<Pt> = when {
             play.id == "pa_boot" -> listOf(Pt(1.2f * flip, qb.start.y - 1.5f), Pt(-8f * flip, -6.5f))
-            c == OffConcept.PLAY_ACTION -> listOf(Pt(0.9f * flip, qb.start.y - (if (under) 1.8f else 0.3f)), Pt(0f, if (under) -7.5f else -7.2f))
+            c == OffConcept.PLAY_ACTION || play.playAction -> listOf(Pt(0.9f * flip, qb.start.y - (if (under) 1.8f else 0.3f)), Pt(0f, if (under) -7.5f else -7.2f))
             c == OffConcept.SCREEN -> listOf(Pt(0f, qb.start.y - (if (under) 4.5f else 2.5f)))
             c == OffConcept.QUICK_PASS -> listOf(Pt(0f, qb.start.y - (if (under) 2.8f else 1.0f)))
             c == OffConcept.MEDIUM_PASS -> listOf(Pt(0f, qb.start.y - (if (under) 5.0f else 2.2f)))
@@ -589,7 +615,7 @@ class PlayResolver(private val rng: Random) {
         val rushGroup = def.filter { it.key in dp.rushers }
         val protect = blockers.map {
             (if (it.label == "OL") it.player.ratings.passBlock else it.player.ratings.blocking) * fatigueMult(it.player, ctx.offenseFatigue)
-        }.average() + (if (c == OffConcept.PLAY_ACTION) 3.0 else 0.0) - (if (ctx.silentCount) 3.0 else 0.0)
+        }.average() + (if (c == OffConcept.PLAY_ACTION || play.playAction) 3.0 else 0.0) - (if (ctx.silentCount) 3.0 else 0.0)
         // A roaring home crowd gets its pass rush off the ball first.
         val crowdJump = if (ctx.offenseIsAway) ctx.hostileCrowd * 3.0 else 0.0
         val rush = rushGroup.map { it.player.ratings.passRush * fatigueMult(it.player, ctx.defenseFatigue) }.average() + crowdJump
@@ -616,7 +642,8 @@ class PlayResolver(private val rng: Random) {
             val manDef = man.entries.firstOrNull { it.value == r.slot.key }?.key?.let { k -> def.first { it.key == k } }
             val zoneDef = if (!dp.man || manDef == null) zones.entries.filter { it.key !in dp.rushers }
                 .minByOrNull { it.value.dist(spot) }?.let { e -> def.first { it.key == e.key } } else null
-            val uncovered = dp.man && manDef == null
+            // Custom defenses can mix man and zone: a receiver nobody mans up is only free if no zone sits near him either.
+            val uncovered = dp.man && manDef == null && (!dp.id.startsWith(CustomPlays.DEF_PREFIX) || zoneDef == null)
             val cover = manDef ?: zoneDef ?: def.filter { it.key !in dp.rushers }.minBy { it.start.dist(spot) }
             val cvr = cover.player.ratings
             val cm = fatigueMult(cover.player, ctx.defenseFatigue)
@@ -636,7 +663,7 @@ class PlayResolver(private val rng: Random) {
             val rightShade = DefTendency.RIGHT_CB_SHADES_INSIDE in ctx.defense.defTendencies && cover.key == "CB_R"
             if ((leftShade || rightShade) && outsideBreak) open += 1.1 +
                 if (GamePlanPoint.ATTACK_SHADING_CORNER in ctx.offense.gamePlan) 0.4 else 0.0
-            if (DefTendency.SAFETY_BITES_RUN in ctx.defense.defTendencies && c == OffConcept.PLAY_ACTION && r.depthClass == 3) open += 1.2
+            if (DefTendency.SAFETY_BITES_RUN in ctx.defense.defTendencies && (c == OffConcept.PLAY_ACTION || play.playAction) && r.depthClass == 3) open += 1.2
             val read = play.reads.indexOf(r.slot.key).let { if (it < 0) 9 else it }
             Option(r, cover, open, read)
         }.ifEmpty {

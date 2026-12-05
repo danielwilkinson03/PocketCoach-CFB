@@ -12,6 +12,8 @@ enum class OffConcept(val label: String, val isPass: Boolean) {
     SCREEN("Screen", true),
     PLAY_ACTION("Play action", true),
     QB_OPTION("QB run / option", false),
+    /** Trick plays (see [TrickPlay]). Counted as a pass for tendencies; the trick decides how it really plays. */
+    TRICK("Trick play", true),
 }
 
 @Serializable
@@ -54,7 +56,7 @@ data class OffenseCall(val play: OffPlay, val flipped: Boolean = false) {
     val aim: Aim?
         get() {
             val hole = play.run?.holeX
-            val x = hole ?: play.reads.firstOrNull()?.let { formationSpots(play.formation)[it]?.at?.x } ?: return null
+            val x = hole ?: play.reads.firstOrNull()?.let { play.lineup()[it]?.at?.x } ?: return null
             val signed = if (flipped) -x else x
             return when {
                 signed < -3f -> Aim.LEFT
@@ -79,6 +81,7 @@ object Matchups {
         doubleArrayOf(0.0, 0.0, 0.5, 2.0, -0.5, 1.0, -1.0), // screen
         doubleArrayOf(0.0, 0.0, 0.5, -0.5, 2.0, -1.0, 1.5), // play action
         doubleArrayOf(0.0, 0.5, 1.0, -1.0, -1.0, 1.0, 0.0), // qb option
+        doubleArrayOf(0.0, -0.5, 0.5, 0.5, 0.5, -1.0, 0.0), // trick (the trick itself adds its own edge)
     )
 
     fun edge(o: OffConcept, d: DefCall): Double = table[o.ordinal][d.ordinal]

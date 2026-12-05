@@ -45,6 +45,8 @@ object SaveCodec {
         // 8 -> 9: personal call sheet, saved practice plans and sim-ahead stop settings. All have defaults
         // (empty sheet, no saved plans, every stop on), so nothing in the old JSON needs changing.
         { it },
+        // 9 -> 10: custom playbook (plays drawn in the play editor). Defaults to empty.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

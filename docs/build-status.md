@@ -3,6 +3,16 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Next version (in progress)
+
+### New or changed
+- **Create-a-play**: My Playbook on the Team tab. Draw your own offensive plays (move players, draw routes by thumb or pick from the route tree, blocks, ball carrier and run lane, run scheme, pre-snap motion, play action, progression, trick plays) and defenses (rush/blitz, zones you drag, man). They appear under ★ My plays on game day and run through the same player-by-player sim and dot animation. Save version 10.
+
+### Simplified or not built yet
+- Defensive alignment in the editor is automatic (defenders line up by rule against the offense); you design their jobs, not where they stand.
+- Linemen blocking schemes follow the play automatically (pass pro on passes, toward the lane on runs); individual line assignments can't be drawn.
+- Computer coaches never call your custom plays (including your own staff when they call plays for you).
+
 ## Coach's tools (December 2026)
 - **Personal call sheet**: pin up to 5 plays per situation (1st/2nd down, 3rd and short/medium/long, backed up, red zone, goal line, two-minute drill), for offense and defense. In games a strip above the play carousel shows the box that fits the snap; one tap calls the play (two-minute calls go hurry-up). Pin or unpin any play from the carousel mid-game, or edit the whole sheet from the week hub (reorder, remove, "Staff suggestions" fills it with standard calls).
 - **Smart sim ahead**: Next week, Until I'm needed, or End of regular season, from the week hub (game weeks and bye weeks). Staff run the week and games are quick-simmed. It stops early when a starter gets hurt, a 4- or 5-star recruit on your board is about to commit, a locker-room situation or player story decision comes up, or a big game is next (rivalry, ranked opponent, title game, bowl or playoff). Each stop can be switched off in Career > Settings. A report card lists the results and why it stopped. In the offseason, "Sim to Signing Day" lets staff handle raises and the portal.

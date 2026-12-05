@@ -70,6 +70,18 @@ This is the heart of the game. What you see before the snap is real information.
 - **Tendencies:** individual defenders and the opposing coordinator have habits
   that repeat over a game (a corner who always shades inside, a DC who blitzes on
   3rd and long). The weekly scouting report hints at some; others you discover.
+- **They scout you too:** the computer coordinator tracks your calls by down and
+  distance, by formation and by play, and leans its own calls toward whatever beats
+  your habits (better coordinators lean harder, and they bring film from your last
+  few games). It only shifts odds and never sees your actual call, so a balanced
+  play caller gives it nothing. Run one formation for only runs and a sharp defense
+  may check out of its call after you line up. Call the same play over and over and
+  defenders start jumping it (on defense, their quarterback starts reading your
+  coverage). Your coordinator warns you in the advice line when a habit is showing.
+- **Self-scout at halftime:** a report of what your calls look like from the other
+  sideline: a predictability meter, run/pass splits by situation, formation tells,
+  run direction, what's working, what the other team has changed, and how to break
+  the tendency.
 - **Disguise:** defenses fake blitzes and rotate safeties late, so tells are
   reliable but not perfect. Better coordinators disguise more often and more
   convincingly.

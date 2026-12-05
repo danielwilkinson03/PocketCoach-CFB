@@ -201,7 +201,9 @@ class Career(
     var facilities: FacilityState? = null,
     /** News section: stories, last poll and the preview show's pick records (save version 4+). */
     var desk: NewsDesk = NewsDesk(),
-    /** Plays the user starred to keep (save version 5+), newest first. */
+    /** Your play-calling tendencies from recent games, which opponents study (save version 5+). */
+    var userFilm: com.pocketcoach.engine.sim.TendencyFilm? = null,
+    /** Plays the user starred to keep (save version 6+), newest first. */
     var savedHighlights: MutableList<com.pocketcoach.engine.sim.Clip> = mutableListOf(),
     /** The national Top 5 plays of the latest week, best first. */
     var topPlays: MutableList<com.pocketcoach.engine.sim.Clip> = mutableListOf(),
@@ -219,7 +221,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 5
+        const val CURRENT_SAVE_VERSION = 6
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
@@ -235,6 +237,8 @@ class LiveGameLog(
     val hcOffense: Boolean,
     val hcDefense: Boolean,
     val actions: MutableList<com.pocketcoach.engine.sim.GameAction> = mutableListOf(),
-    /** Games started in save version 5+ draw plays with their own dice; older games replay the old way. */
+    /** Computer coaches learn your tendencies. False for games started before save version 5, so they replay unchanged. */
+    val scouting: Boolean = false,
+    /** Games started in save version 6+ draw plays with their own dice; older games replay the old way. */
     val separateAnimRng: Boolean = false,
 )

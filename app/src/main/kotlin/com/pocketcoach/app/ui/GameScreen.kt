@@ -608,6 +608,10 @@ private fun HalftimeOverlay(sim: GameSim, isHc: Boolean, onDone: (Boolean, Boole
         Gap(6.dp)
         KeyValue("Total yards", "${stUs.totalYds} - ${stThem.totalYds}")
         KeyValue("Turnovers", "${stUs.turnovers} - ${stThem.turnovers}")
+        if (sim.setup.scouting) {
+            Gap(10.dp)
+            SelfScoutCard(remember { com.pocketcoach.engine.sim.SelfScout.report(sim) })
+        }
         if (isHc) {
             SectionLabel("Who calls the plays in the second half")
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -31,7 +31,10 @@ object SaveCodec {
         { it },
         // 3 -> 4: news section (stories, poll movement, preview-show pick records). Starts empty.
         { it },
-        // 4 -> 5: instant replay and highlights (starred plays, national Top 5). New fields default to empty;
+        // 4 -> 5: opponents learn your tendencies. New fields (userFilm, liveGame.scouting) default to off/empty,
+        // so a game in progress from version 4 or older replays exactly as it was played.
+        { it },
+        // 5 -> 6: instant replay and highlights (starred plays, national Top 5). New fields default to empty;
         // a game saved mid-game keeps replaying with its original dice (LiveGameLog.separateAnimRng = false).
         { it },
     )

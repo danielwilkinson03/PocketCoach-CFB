@@ -142,7 +142,7 @@ class ReplayTest {
     /** Saves must survive app updates: a version 2 save with a game in progress loads and resumes on the same snap. */
     @Test
     fun oldVersionTwoSaveResumesTheSameGame() {
-        val text = javaClass.classLoader!!.getResource("saves/v2-live-game.json")!!.readText()
+        val text = javaClass.classLoader!!.getResource("saves/v2-live-game-oregon.json")!!.readText()
         val c = SaveCodec.decode(text)
         assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
         assertEquals("oregon", c.userTeamId)

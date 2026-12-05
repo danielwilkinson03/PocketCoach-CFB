@@ -201,7 +201,9 @@ class Career(
     var facilities: FacilityState? = null,
     /** News section: stories, last poll and the preview show's pick records (save version 4+). */
     var desk: NewsDesk = NewsDesk(),
-    /** Awards, record books, Rings of Honor and the Hall of Fame (save version 5+). */
+    /** Your play-calling tendencies from recent games, which opponents study (save version 5+). */
+    var userFilm: com.pocketcoach.engine.sim.TendencyFilm? = null,
+    /** Awards, record books, Rings of Honor and the Hall of Fame (save version 6+). */
     var honors: HonorsState = HonorsState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -216,7 +218,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 5
+        const val CURRENT_SAVE_VERSION = 6
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
     }
 }
@@ -230,4 +232,6 @@ class LiveGameLog(
     val hcOffense: Boolean,
     val hcDefense: Boolean,
     val actions: MutableList<com.pocketcoach.engine.sim.GameAction> = mutableListOf(),
+    /** Computer coaches learn your tendencies. False for games started before save version 5, so they replay unchanged. */
+    val scouting: Boolean = false,
 )

@@ -7,8 +7,16 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Awards & history** screen (Career tab): Heisman watch and national stat leaders during the season, then awards night after the conference title games (Heisman with full voting, 18 more real player awards, 5 coaching awards including the Broyles for assistants), All-America 1st/2nd/3rd teams and all-conference honors for every conference.
 - **Record books** for every school and for all of FBS (single game, season, career; real NCAA FBS records to chase), **Ring of Honor** for every school (real Heisman winners plus your career's greats), **College Football Hall of Fame** (3-season wait), and your coaching Hall of Fame résumé.
 - Player cards show honors and career totals. Defensive stats (tackles, sacks, interceptions) are now tracked in games. New coach's clinic lesson: "Awards, records and legacy".
-- Save format version 5 (version 4 saves load and keep playing).
+- Save format version 6 (version 5 saves load and keep playing).
 - Simplified: computer-vs-computer games get box scores built from the final score, not snap by snap. School record books start empty at the start of a career (real school record books aren't in the free data); real national records held by a school's player are shown in its book.
+
+## Opponents learn your tendencies (December 2026)
+- The computer coordinator tracks your calls (run/pass by down and distance, formations, run direction, repeated plays) and adjusts its own calls to beat your habits. Better coordinators adjust more. A balanced play caller is barely affected; spamming one play gets punished (defenders jump it).
+- Defenses can check out of their call when your formation gives the play away. As DC, the computer offense attacks the defenses you keep calling.
+- Opponents get film: your tendencies carry from game to game (recent games count most, and they fade over the offseason).
+- Halftime self-scout report: predictability meter, your tells, what's working, what they've changed, and tips.
+- Your coordinator's advice line warns you when a habit is showing.
+- Save version 5. Games already in progress from older versions finish without learning, so they resume exactly where they were.
 
 ## News section and preview show (December 2026)
 - **News section**: a full, readable news feed for the whole career (save version 4). After every week the game writes stories from what really happened: recaps of ranked, rivalry, title and playoff games (with a standout player from the real roster), upsets, No. 1 changes and poll movers, win streaks and unbeaten watch, losing skids and coaching hot seats, conference races, the playoff picture, and top recruits committing. Filters: All, Top, Your team, Scores, Rankings, Coaching, Recruiting, and the Program log (your own program's history). Open it from the week hub, the season review or the offseason screen.

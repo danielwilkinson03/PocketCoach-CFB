@@ -116,6 +116,8 @@ fun PracticeScreen(vm: AppViewModel) {
                 }
             }
             SectionLabel("Focus of the week")
+            Text("Players grow a little during the season (most growth comes in the offseason). A focus speeds up its groups a bit; Fundamentals spreads reps evenly.", style = PcType.small)
+            Gap(4.dp)
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Focus.entries.forEach { f ->
                     SmallButton(f.label, selected = c.prep.focus == f) { vm.update { it.prep.focus = f; it.prep.practiceSet = true } }

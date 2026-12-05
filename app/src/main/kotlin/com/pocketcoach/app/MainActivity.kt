@@ -70,6 +70,7 @@ fun App(vm: AppViewModel) {
         Screen.Carousel -> Screen.Review
         Screen.Scenarios -> Screen.Title
         is Screen.Exhibition -> if (s.scenarioId != null) Screen.Scenarios else Screen.Title
+        Screen.Facilities -> vm.career?.let { com.pocketcoach.app.ui.facilitiesBack(it) }
         else -> null
     }
     if (parent != null) BackHandler { vm.go(parent) }
@@ -93,5 +94,6 @@ fun App(vm: AppViewModel) {
         Screen.Carousel -> com.pocketcoach.app.ui.CarouselScreen(vm)
         Screen.Scenarios -> com.pocketcoach.app.ui.ScenariosScreen(vm)
         is Screen.Exhibition -> com.pocketcoach.app.ui.ExhibitionScreen(vm, s.scenarioId)
+        Screen.Facilities -> com.pocketcoach.app.ui.FacilitiesScreen(vm)
     }
 }

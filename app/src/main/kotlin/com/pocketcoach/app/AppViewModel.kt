@@ -45,6 +45,7 @@ sealed interface Screen {
     /** Standalone game setup; with [scenarioId], a scenario challenge. */
     data class Exhibition(val scenarioId: String? = null) : Screen
     data object Scenarios : Screen
+    data object Facilities : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {

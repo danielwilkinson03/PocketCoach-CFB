@@ -116,7 +116,7 @@ fun PracticeScreen(vm: AppViewModel) {
                 }
             }
             SectionLabel("Focus of the week")
-            Text("Players grow a little during the season (most growth comes in the offseason). A focus speeds up its groups a bit; Fundamentals spreads reps evenly.", style = PcType.small)
+            Text("Players grow a little during the season (most growth comes in the offseason). A focus speeds up its groups a bit; Fundamentals spreads reps evenly.", style = FoType.small)
             Gap(4.dp)
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Focus.entries.forEach { f ->

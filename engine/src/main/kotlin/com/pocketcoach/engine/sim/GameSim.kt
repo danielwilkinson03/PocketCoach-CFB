@@ -120,8 +120,8 @@ class GameSim(val setup: GameSetup) {
     /** A playbook play or one of the user's own. */
     fun offPlay(id: String): OffPlay = customOff[id] ?: Playbook.off(id)
     fun defPlay(id: String): DefPlay = customDef[id] ?: Playbook.def(id)
-    val customOffense: List<OffPlay> get() = customOff.values.toList()
-    val customDefense: List<DefPlay> get() = customDef.values.toList()
+    val customOffense: List<OffPlay> = customOff.values.toList()
+    val customDefense: List<DefPlay> = customDef.values.toList()
     private val resolver = PlayResolver(rng)
     /** Advice has its own dice so asking for it never changes what happens on the field. */
     private val adviceRng = Random(setup.seed xor 0x5EED5EEDL)

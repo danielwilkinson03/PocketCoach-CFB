@@ -55,13 +55,13 @@ import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
 
-private val RouteWhite = Color(0xFFF2F4FA)
-private val ReadGold = Color(0xFFFFC72C)
-private val RunRed = Color(0xFFFF5A5F)
-private val BlockGrey = Color(0xFF9AA6C4)
-private val DeepBlue = Color(0xFF4FA8FF)
-private val UnderYellow = Color(0xFFFFD84D)
-private val FlatPurple = Color(0xFFB98CFF)
+internal val RouteWhite = Color(0xFFF2F4FA)
+internal val ReadGold = Color(0xFFFFC72C)
+internal val RunRed = Color(0xFFFF5A5F)
+internal val BlockGrey = Color(0xFF9AA6C4)
+internal val DeepBlue = Color(0xFF4FA8FF)
+internal val UnderYellow = Color(0xFFFFD84D)
+internal val FlatPurple = Color(0xFFB98CFF)
 
 /**
  * A printed-playbook style diagram: chalkboard field, offense as circles, defense as X's.
@@ -88,61 +88,91 @@ fun PlayArtCanvas(lines: List<ArtLine>, offense: Boolean, modifier: Modifier = M
         }
         drawLine(Color(0xFF4FA8FF).copy(alpha = 0.7f), p(Pt(-26f, 0f)), p(Pt(26f, 0f)), 3f)
         val r = 0.8f * scale
-
-        // Opponent shown faintly for context (the defense's base look on offense art, and vice versa).
-        for (g in ghost) {
-            val c = p(g.start)
-            if (g.kind in setOf(ArtKind.RUSH, ArtKind.ZONE_DEEP, ArtKind.ZONE_UNDER, ArtKind.ZONE_FLAT, ArtKind.MAN)) drawX(c, r * 0.7f, Color.White.copy(alpha = 0.25f))
-            else drawCircle(Color.White.copy(alpha = 0.2f), r * 0.8f, c, style = Stroke(2f))
-        }
-
-        for (l in lines) {
-            val pts = l.path.map { p(it) }
-            when (l.kind) {
-                ArtKind.ZONE_DEEP, ArtKind.ZONE_UNDER, ArtKind.ZONE_FLAT -> {
-                    val col = when (l.kind) { ArtKind.ZONE_DEEP -> DeepBlue; ArtKind.ZONE_FLAT -> FlatPurple; else -> UnderYellow }
-                    val end = pts.last()
-                    val w = when (l.kind) { ArtKind.ZONE_DEEP -> 8.5f; ArtKind.ZONE_FLAT -> 5.5f; else -> 5f } * scale
-                    val h = when (l.kind) { ArtKind.ZONE_DEEP -> 6f; else -> 3.6f } * scale
-                    drawOval(col.copy(alpha = 0.28f), Offset(end.x - w / 2, end.y - h / 2), Size(w, h))
-                    drawOval(col.copy(alpha = 0.8f), Offset(end.x - w / 2, end.y - h / 2), Size(w, h), style = Stroke(2f))
-                    drawPolyline(pts, col.copy(alpha = 0.85f), 3f, dashed = true)
-                }
-                ArtKind.RUSH -> { drawPolyline(pts, RunRed, 4f); drawArrow(pts, RunRed, r) }
-                ArtKind.MAN -> { drawPolyline(pts, RouteWhite.copy(alpha = 0.9f), 3f, dashed = true); drawArrow(pts, RouteWhite, r * 0.8f) }
-                ArtKind.RUN -> { drawPolyline(pts, RunRed, 5f); drawArrow(pts, RunRed, r * 1.1f) }
-                ArtKind.PRIMARY -> { drawPolyline(pts, ReadGold, 5f); drawArrow(pts, ReadGold, r * 1.1f) }
-                ArtKind.ROUTE -> { drawPolyline(pts, RouteWhite, 3.5f); drawArrow(pts, RouteWhite, r) }
-                ArtKind.BLOCK, ArtKind.LINE -> {
-                    drawPolyline(pts, BlockGrey, 3f)
-                    if (pts.size >= 2) drawT(pts[pts.size - 2], pts.last(), BlockGrey, r * 0.8f)
-                }
-                ArtKind.QB -> drawPolyline(pts, BlockGrey, 2.5f, dashed = true)
-            }
-        }
-        // Players on top of the lines.
-        for (l in lines) {
-            val c = p(l.start)
-            val isDefense = l.kind in setOf(ArtKind.RUSH, ArtKind.ZONE_DEEP, ArtKind.ZONE_UNDER, ArtKind.ZONE_FLAT, ArtKind.MAN)
-            if (isDefense) {
-                val col = when (l.kind) { ArtKind.RUSH -> RunRed; ArtKind.ZONE_DEEP -> DeepBlue; ArtKind.ZONE_FLAT -> FlatPurple; ArtKind.ZONE_UNDER -> UnderYellow; else -> Color.White }
-                drawX(c, r * 0.85f, col)
-            } else {
-                val col = when (l.kind) { ArtKind.PRIMARY -> ReadGold; ArtKind.RUN -> RunRed; else -> Color.White }
-                drawCircle(Color(0xFF13284A), r, c)
-                drawCircle(col, r, c, style = Stroke(3.5f))
-            }
-        }
+        drawPlayArt(lines, ghost, ::p, r)
     }
 }
 
-private fun DrawScope.drawPolyline(pts: List<Offset>, color: Color, width: Float, dashed: Boolean = false) {
+/** Draws play art lines with printed-playbook symbols. Shared by the play-call cards and the play editor. */
+internal fun DrawScope.drawPlayArt(lines: List<ArtLine>, ghost: List<ArtLine>, p: (Pt) -> Offset, r: Float) {
+    val scale = r / 0.8f
+
+    // Opponent shown faintly for context (the defense's base look on offense art, and vice versa).
+    for (g in ghost) {
+        val c = p(g.start)
+        if (g.kind in setOf(ArtKind.RUSH, ArtKind.ZONE_DEEP, ArtKind.ZONE_UNDER, ArtKind.ZONE_FLAT, ArtKind.MAN)) drawX(c, r * 0.7f, Color.White.copy(alpha = 0.25f))
+        else drawCircle(Color.White.copy(alpha = 0.2f), r * 0.8f, c, style = Stroke(2f))
+    }
+
+    for (l in lines) {
+        val pts = l.path.map { p(it) }
+        when (l.kind) {
+            ArtKind.ZONE_DEEP, ArtKind.ZONE_UNDER, ArtKind.ZONE_FLAT -> {
+                val col = when (l.kind) { ArtKind.ZONE_DEEP -> DeepBlue; ArtKind.ZONE_FLAT -> FlatPurple; else -> UnderYellow }
+                val end = pts.last()
+                val w = when (l.kind) { ArtKind.ZONE_DEEP -> 8.5f; ArtKind.ZONE_FLAT -> 5.5f; else -> 5f } * scale
+                val h = when (l.kind) { ArtKind.ZONE_DEEP -> 6f; else -> 3.6f } * scale
+                drawOval(col.copy(alpha = 0.28f), Offset(end.x - w / 2, end.y - h / 2), Size(w, h))
+                drawOval(col.copy(alpha = 0.8f), Offset(end.x - w / 2, end.y - h / 2), Size(w, h), style = Stroke(2f))
+                drawPolyline(pts, col.copy(alpha = 0.85f), 3f, dashed = true)
+            }
+            ArtKind.RUSH -> { drawPolyline(pts, RunRed, 4f); drawArrow(pts, RunRed, r) }
+            ArtKind.MAN -> { drawPolyline(pts, RouteWhite.copy(alpha = 0.9f), 3f, dashed = true); drawArrow(pts, RouteWhite, r * 0.8f) }
+            ArtKind.RUN -> { drawPolyline(pts, RunRed, 5f); drawArrow(pts, RunRed, r * 1.1f) }
+            ArtKind.PRIMARY -> { drawPolyline(pts, ReadGold, 5f); drawArrow(pts, ReadGold, r * 1.1f) }
+            ArtKind.ROUTE -> { drawPolyline(pts, RouteWhite, 3.5f); drawArrow(pts, RouteWhite, r) }
+            ArtKind.BLOCK, ArtKind.LINE -> {
+                drawPolyline(pts, BlockGrey, 3f)
+                if (pts.size >= 2) drawT(pts[pts.size - 2], pts.last(), BlockGrey, r * 0.8f)
+            }
+            ArtKind.QB -> drawPolyline(pts, BlockGrey, 2.5f, dashed = true)
+            ArtKind.MOTION -> drawZigzag(pts, RouteWhite.copy(alpha = 0.85f), r)
+        }
+    }
+    // Players on top of the lines.
+    for (l in lines) {
+        if (!l.drawPlayer) continue
+        val c = p(l.start)
+        val isDefense = l.kind in setOf(ArtKind.RUSH, ArtKind.ZONE_DEEP, ArtKind.ZONE_UNDER, ArtKind.ZONE_FLAT, ArtKind.MAN)
+        if (isDefense) {
+            val col = when (l.kind) { ArtKind.RUSH -> RunRed; ArtKind.ZONE_DEEP -> DeepBlue; ArtKind.ZONE_FLAT -> FlatPurple; ArtKind.ZONE_UNDER -> UnderYellow; else -> Color.White }
+            drawX(c, r * 0.85f, col)
+        } else {
+            val col = when (l.kind) { ArtKind.PRIMARY -> ReadGold; ArtKind.RUN -> RunRed; else -> Color.White }
+            drawCircle(Color(0xFF13284A), r, c)
+            drawCircle(col, r, c, style = Stroke(3.5f))
+        }
+    }
+
+}
+
+internal fun DrawScope.drawPolyline(pts: List<Offset>, color: Color, width: Float, dashed: Boolean = false) {
     if (pts.size < 2) return
     val path = Path().apply { moveTo(pts[0].x, pts[0].y); pts.drop(1).forEach { lineTo(it.x, it.y) } }
     drawPath(path, color, style = Stroke(width, cap = StrokeCap.Round, pathEffect = if (dashed) PathEffect.dashPathEffect(floatArrayOf(10f, 8f)) else null))
 }
 
-private fun DrawScope.drawArrow(pts: List<Offset>, color: Color, size: Float) {
+/** Pre-snap motion: the standard zigzag from where he lines up to where he is at the snap. */
+private fun DrawScope.drawZigzag(pts: List<Offset>, color: Color, r: Float) {
+    if (pts.size < 2) return
+    val a = pts.first(); val b = pts.last()
+    val len = kotlin.math.hypot(b.x - a.x, b.y - a.y)
+    if (len < 1f) return
+    val ux = (b.x - a.x) / len; val uy = (b.y - a.y) / len
+    val step = r * 0.9f
+    val n = (len / step).toInt().coerceAtLeast(2)
+    val path = Path().apply {
+        moveTo(a.x, a.y)
+        for (i in 1 until n) {
+            val d = i * len / n
+            val off = if (i % 2 == 0) -r * 0.45f else r * 0.45f
+            lineTo(a.x + ux * d - uy * off, a.y + uy * d + ux * off)
+        }
+        lineTo(b.x, b.y)
+    }
+    drawPath(path, color, style = Stroke(3f, cap = StrokeCap.Round))
+}
+
+internal fun DrawScope.drawArrow(pts: List<Offset>, color: Color, size: Float) {
     if (pts.size < 2) return
     val a = pts[pts.size - 2]; val b = pts.last()
     val ang = atan2(b.y - a.y, b.x - a.x)
@@ -151,19 +181,19 @@ private fun DrawScope.drawArrow(pts: List<Offset>, color: Color, size: Float) {
     drawPath(Path().apply { moveTo(b.x, b.y); lineTo(l.x, l.y); lineTo(rr.x, rr.y); close() }, color)
 }
 
-private fun DrawScope.drawT(a: Offset, b: Offset, color: Color, size: Float) {
+internal fun DrawScope.drawT(a: Offset, b: Offset, color: Color, size: Float) {
     val ang = atan2(b.y - a.y, b.x - a.x) + (Math.PI / 2).toFloat()
     drawLine(color, Offset(b.x - size * cos(ang), b.y - size * sin(ang)), Offset(b.x + size * cos(ang), b.y + size * sin(ang)), 3f)
 }
 
-private fun DrawScope.drawX(c: Offset, s: Float, color: Color) {
+internal fun DrawScope.drawX(c: Offset, s: Float, color: Color) {
     drawLine(color, Offset(c.x - s, c.y - s), Offset(c.x + s, c.y + s), 4f, cap = StrokeCap.Round)
     drawLine(color, Offset(c.x - s, c.y + s), Offset(c.x + s, c.y - s), 4f, cap = StrokeCap.Round)
 }
 
 /** Concept tabs (scrolls sideways). Null = every play. */
 @Composable
-private fun <T> TabRow(items: List<Pair<T, String>>, selected: T, onPick: (T) -> Unit) {
+internal fun <T> TabRow(items: List<Pair<T, String>>, selected: T, onPick: (T) -> Unit) {
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         items.forEach { (k, label) ->
             val on = k == selected
@@ -210,24 +240,31 @@ private fun CarouselCard(
 }
 
 /**
- * Offense play call: pick a concept tab (or a formation), cycle plays with ◀ ▶ or a swipe while looking at the
- * play art, flip it, set the tempo, then CALL PLAY.
+ * Offense play call: pick a concept tab (or a formation, or your own drawn plays), cycle plays with ◀ ▶ or a swipe
+ * while looking at the play art, flip it, set the tempo, then CALL PLAY.
  */
 @Composable
-fun OffenseCarousel(nearGoal: Boolean, onCall: (OffPlay, Boolean, Tempo) -> Unit) {
-    var concept by remember { mutableStateOf<OffConcept?>(null) }
+fun OffenseCarousel(nearGoal: Boolean, custom: List<OffPlay> = emptyList(), onCall: (OffPlay, Boolean, Tempo) -> Unit) {
+    // Tab keys: "all", "mine" (plays you drew) or an OffConcept name.
+    var tab by remember { mutableStateOf("all") }
     var formation by remember { mutableStateOf<Formation?>(null) }
     var index by remember { mutableIntStateOf(0) }
     var flipped by remember { mutableStateOf(false) }
     var tempo by remember { mutableStateOf(Tempo.NORMAL) }
-    val plays = remember(concept, formation, nearGoal) { PlayArt.carousel(concept, nearGoal, formation) }
+    val plays = remember(tab, formation, nearGoal, custom) {
+        if (tab == "mine" && custom.isNotEmpty()) {
+            val mine = custom.filter { nearGoal || it.formation != Formation.GOAL_LINE }.ifEmpty { custom }
+            if (formation != null) mine.filter { it.formation == formation }.ifEmpty { mine } else mine
+        } else PlayArt.carousel(OffConcept.entries.firstOrNull { it.name == tab }, nearGoal, formation, custom)
+    }
     val play = plays[index.mod(plays.size)]
     val ghost = remember { PlayArt.defense(Playbook.def("c3_sky")) }
 
-    TabRow(listOf<Pair<OffConcept?, String>>(null to "All") + OffConcept.entries.map { it to it.label }, concept) { concept = it; index = 0 }
+    val tabs = listOf("all" to "All") + (if (custom.isNotEmpty()) listOf("mine" to "★ My plays") else emptyList()) + OffConcept.entries.map { it.name to it.label }
+    TabRow(tabs, tab) { tab = it; index = 0 }
     TabRow(listOf<Pair<Formation?, String>>(null to "Any formation") + Formation.entries.filter { nearGoal || it != Formation.GOAL_LINE }.map { it to it.short }, formation) { formation = it; index = 0 }
     CarouselCard(
-        index.mod(plays.size), plays.size, play.name, "${play.formation.label}${if (flipped) " (flipped)" else ""}", play.blurb,
+        index.mod(plays.size), plays.size, (if (play.isCustom) "★ " else "") + play.name, "${play.formation.label}${if (flipped) " (flipped)" else ""}", play.blurb,
         onPrev = { index-- }, onNext = { index++ },
     ) { m -> PlayArtCanvas(remember(play, flipped) { PlayArt.offense(play, flipped) }, true, m, ghost) }
     Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -240,18 +277,27 @@ fun OffenseCarousel(nearGoal: Boolean, onCall: (OffPlay, Boolean, Tempo) -> Unit
     ) { Text("CALL PLAY", style = PcType.title.copy(color = Pc.NavyDark, fontWeight = FontWeight.Bold), textAlign = TextAlign.Center) }
 }
 
-/** Defense call: category tabs, cycle defenses with their coverage art, CALL DEFENSE. */
+/** Defense call: category tabs (and your own drawn defenses), cycle defenses with their coverage art, CALL DEFENSE. */
 @Composable
-fun DefenseCarousel(goalLine: Boolean, onCall: (DefPlay) -> Unit) {
-    var cat by remember { mutableStateOf<DefCall?>(null) }
+fun DefenseCarousel(goalLine: Boolean, custom: List<DefPlay> = emptyList(), onCall: (DefPlay) -> Unit) {
+    var tab by remember { mutableStateOf("all") }
     var index by remember { mutableIntStateOf(0) }
     val cats = DefCall.entries.filter { it != DefCall.GOAL_LINE || goalLine }
-    val plays = remember(cat, goalLine) { Playbook.defense.filter { (cat == null || it.category == cat) && (goalLine || it.category != DefCall.GOAL_LINE) } }
+    val plays = remember(tab, goalLine, custom) {
+        if (tab == "mine" && custom.isNotEmpty()) custom
+        else {
+            val cat = DefCall.entries.firstOrNull { it.name == tab }
+            (custom + Playbook.defense).filter { (cat == null || it.category == cat) && (goalLine || it.category != DefCall.GOAL_LINE || it.id.startsWith("cd_")) }
+                .ifEmpty { Playbook.defense }
+        }
+    }
     val play = plays[index.mod(plays.size)]
     val ghost = remember { PlayArt.offense(Playbook.off("inside_zone"), false) }
-    TabRow(listOf<Pair<DefCall?, String>>(null to "All") + cats.map { it to it.label }, cat) { cat = it; index = 0 }
+    val tabs = listOf("all" to "All") + (if (custom.isNotEmpty()) listOf("mine" to "★ My plays") else emptyList()) + cats.map { it.name to it.label }
+    TabRow(tabs, tab) { tab = it; index = 0 }
     CarouselCard(
-        index.mod(plays.size), plays.size, play.name, "${play.category.label} · ${play.rushers.size} rush${if (play.man) " · man" else " · zone"}", play.blurb,
+        index.mod(plays.size), plays.size, (if (play.id.startsWith("cd_")) "★ " else "") + play.name,
+        "${play.category.label} · ${play.rushers.size} rush${if (play.man) " · man" else " · zone"}", play.blurb,
         onPrev = { index-- }, onNext = { index++ },
     ) { m -> PlayArtCanvas(remember(play) { PlayArt.defense(play) }, false, m, ghost) }
     Box(

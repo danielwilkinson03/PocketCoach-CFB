@@ -269,7 +269,7 @@ fun GameScreen(vm: AppViewModel) {
                     is Pending.OffenseCall -> {
                         p.advice?.let { AdviceLine(if (c.role == com.pocketcoach.engine.model.Role.HC) "OC" else "HC", it) }
                         if (showRead) ReadLine(p.look.describe().joinToString(" · ")) { showRead = false } else ReadToggle { showRead = true }
-                        OffenseCarousel(nearGoal = sim.ballOn >= 85) { play, flipped, tempo ->
+                        OffenseCarousel(nearGoal = sim.ballOn >= 85, custom = sim.customOffense) { play, flipped, tempo ->
                             val elapsed = (if (sim.clockRunning) 40 else 25) - playClock
                             doSnap { sim.submitOffense(play.id, flipped, tempo, elapsed) }
                         }
@@ -277,7 +277,7 @@ fun GameScreen(vm: AppViewModel) {
                     is Pending.DefenseCall -> {
                         p.advice?.let { AdviceLine(if (c.role == com.pocketcoach.engine.model.Role.HC) "DC" else "HC", it) }
                         ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""}") {}
-                        DefenseCarousel(goalLine = sim.ballOn >= 90) { def ->
+                        DefenseCarousel(goalLine = sim.ballOn >= 90, custom = sim.customDefense) { def ->
                             val elapsed = (if (sim.clockRunning) 40 else 25) - playClock
                             doSnap { sim.submitDefense(def.id, elapsed) }
                         }

@@ -154,4 +154,60 @@ class ScreenshotTest {
             }
         }
     }
+
+    /** Gives the editors a back-button owner (Paparazzi has no activity). */
+    @androidx.compose.runtime.Composable
+    private fun WithBack(content: @androidx.compose.runtime.Composable () -> Unit) {
+        val owner = object : androidx.activity.OnBackPressedDispatcherOwner {
+            override val onBackPressedDispatcher = androidx.activity.OnBackPressedDispatcher()
+            override val lifecycle: androidx.lifecycle.Lifecycle get() = androidx.lifecycle.LifecycleRegistry.createUnsafe(this).apply { currentState = androidx.lifecycle.Lifecycle.State.RESUMED }
+        }
+        androidx.compose.runtime.CompositionLocalProvider(androidx.activity.compose.LocalOnBackPressedDispatcherOwner provides owner) { content() }
+    }
+
+    private fun sampleOffense(): com.pocketcoach.engine.sim.CustomOffense {
+        val slant = Playbook.off("slants")
+        val base = com.pocketcoach.engine.sim.CustomPlays.fromPlaybook("cp_1", "Trips Flood Jet", Playbook.off("curl_flat"))
+        val sl = base.spots.getValue(com.pocketcoach.engine.sim.Slots.SL)
+        return base.copy(
+            spots = base.spots + (com.pocketcoach.engine.sim.Slots.SL to Pt(8f, -1.2f)),
+            motion = com.pocketcoach.engine.sim.CustomMotion(com.pocketcoach.engine.sim.Slots.SL, sl),
+            routes = base.routes + (com.pocketcoach.engine.sim.Slots.SL to listOf(Pt(0f, 0f), Pt(0f, 10f), Pt(6f, 16f))),
+        ).also { slant.hashCode() }
+    }
+
+    @Test
+    fun playEditorOffense() {
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Box(Modifier.fillMaxSize().background(Pc.Navy)) {
+                    WithBack { com.pocketcoach.app.ui.OffenseEditor(sampleOffense(), onSave = {}, onCancel = {}) }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun playEditorDefense() {
+        val d = com.pocketcoach.engine.sim.CustomPlays.fromPlaybook("cd_2", "Sky Fire", Playbook.def("fire_zone"))
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Box(Modifier.fillMaxSize().background(Pc.Navy)) {
+                    WithBack { com.pocketcoach.app.ui.DefenseEditor(d, onSave = {}, onCancel = {}) }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun myPlaysInPlayCall() {
+        val custom = listOf(com.pocketcoach.engine.sim.CustomPlays.toOffPlay(sampleOffense()))
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
+                    OffenseCarousel(nearGoal = false, custom = custom) { _, _, _ -> }
+                }
+            }
+        }
+    }
 }

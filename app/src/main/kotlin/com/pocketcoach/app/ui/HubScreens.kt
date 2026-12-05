@@ -133,6 +133,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
     val report = remember(version, c.season, c.week) { com.pocketcoach.engine.season.Analysis.matchup(c) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         act.vm?.let { ClinicTipCard(it, Screen.Hub()) }
+        act.vm?.let { PressCard(it, c) }
         if (game != null) {
             val oppId = game.opponentOf(c.userTeamId)
             val opp = c.info(oppId)
@@ -195,6 +196,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
             }
         }
         InboxPanel(c, act)
+        act.vm?.let { StorylinesCard(it, c) }
         NewsPanel(c, act)
         Panel("Season", trailing = "Hot seat ${hotSeatLabel(c.hotSeat)}", trailingColor = hotSeatColor(c.hotSeat)) {
             c.goals.forEachIndexed { i, g -> PanelRow(g.text, status = Goals.progress(c, g), first = i == 0) }
@@ -465,6 +467,14 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
                     Column(Modifier.weight(1f).background(Fo.Card).padding(horizontal = 10.dp, vertical = 8.dp)) {
                         Text(k.uppercase(), style = FoType.label.copy(fontSize = 10.sp))
                         Text(v, style = FoType.data.copy(fontSize = if (i < 2) 22.sp else 15.sp, color = if (i == 0) LocalAccent.current else Fo.Text))
+                    }
+                }
+            }
+            c.media.storylines.filter { it.playerId == p.id && it.season == c.season }.forEach { st ->
+                Panel(st.kind.label) {
+                    st.chapters.forEachIndexed { i, ch ->
+                        if (i > 0) Hairline(Fo.LineSoft)
+                        Text(ch, style = FoType.body, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
                     }
                 }
             }

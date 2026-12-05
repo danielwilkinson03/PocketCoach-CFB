@@ -80,6 +80,7 @@ fun App(vm: AppViewModel) {
         Screen.Facilities -> vm.career?.let { com.pocketcoach.app.ui.facilitiesBack(it) }
         is Screen.News -> s.back
         is Screen.PreviewShow -> s.back
+        Screen.Press, Screen.Storylines -> Screen.Hub()
         else -> null
     }
     if (parent != null) BackHandler { vm.go(parent) }
@@ -116,5 +117,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         Screen.Facilities -> com.pocketcoach.app.ui.FacilitiesScreen(vm)
         is Screen.News -> com.pocketcoach.app.ui.NewsScreen(vm, s.back)
         is Screen.PreviewShow -> com.pocketcoach.app.ui.PreviewShowScreen(vm, s.back)
+        Screen.Press -> com.pocketcoach.app.ui.PressScreen(vm)
+        Screen.Storylines -> com.pocketcoach.app.ui.StorylinesScreen(vm)
     }
 }

@@ -61,10 +61,10 @@ fun ClinicHomeScreen(vm: AppViewModel, back: Screen) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 14.dp)) {
             Gap(8.dp)
             PcCard(Modifier.fillMaxWidth()) {
-                Text("LEARN THE GAME", style = PcType.label.copy(color = Pc.Gold))
-                Text("Short lessons on every system, then film-room reps to sharpen your pre-snap reads.", style = PcType.body)
+                Text("LEARN THE GAME", style = FoType.label.copy(color = Fo.Gold))
+                Text("Short lessons on every system, then film-room reps to sharpen your pre-snap reads.", style = FoType.body)
                 Gap(8.dp)
-                Text("${prog.doneCount} of ${prog.total} lessons finished", style = PcType.small)
+                Text("${prog.doneCount} of ${prog.total} lessons finished", style = FoType.small)
                 Meter(prog.doneCount * 100 / prog.total.coerceAtLeast(1))
                 prog.nextLesson?.let { l ->
                     Gap(10.dp)
@@ -78,13 +78,13 @@ fun ClinicHomeScreen(vm: AppViewModel, back: Screen) {
                 PcCard(Modifier.fillMaxWidth().padding(bottom = 6.dp), onClick = { vm.go(Screen.ClinicDrill(k, Screen.Clinic(back))) }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(k.title, style = PcType.bodyStrong)
-                            Text(k.blurb, style = PcType.small)
+                            Text(k.title, style = FoType.bodyStrong)
+                            Text(k.blurb, style = FoType.small)
                         }
                         val best = prog.bestStreaks[k] ?: 0
                         if (best > 0) Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("$best", style = PcType.title.copy(color = Pc.Gold))
-                            Text("BEST", style = PcType.label.copy(fontSize = 10.sp))
+                            Text("$best", style = FoType.title.copy(color = Fo.Gold))
+                            Text("BEST", style = FoType.label.copy(fontSize = 10.sp))
                         }
                     }
                 }
@@ -98,16 +98,16 @@ fun ClinicHomeScreen(vm: AppViewModel, back: Screen) {
                     PcCard(Modifier.fillMaxWidth().padding(bottom = 6.dp), onClick = { vm.go(Screen.ClinicLesson(l.id, Screen.Clinic(back))) }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(
-                                Modifier.size(28.dp).clip(CircleShape).background(if (done) Pc.Good else Pc.CardHi),
+                                Modifier.size(28.dp).clip(CircleShape).background(if (done) Fo.Good else Fo.CardHi),
                                 contentAlignment = Alignment.Center,
-                            ) { Text(if (done) "✓" else "${ClinicLessons.all.indexOf(l) + 1}", style = PcType.small.copy(color = if (done) Pc.NavyDark else Pc.Text, fontWeight = FontWeight.Bold)) }
+                            ) { Text(if (done) "✓" else "${ClinicLessons.all.indexOf(l) + 1}", style = FoType.small.copy(color = if (done) Fo.NavyDark else Fo.Text, fontWeight = FontWeight.Bold)) }
                             HGap()
                             Column(Modifier.weight(1f)) {
-                                Text(l.title, style = PcType.bodyStrong)
-                                Text(l.summary, style = PcType.small)
+                                Text(l.title, style = FoType.bodyStrong)
+                                Text(l.summary, style = FoType.small)
                             }
-                            if (l.forRole.isNotBlank()) Text(l.forRole, style = PcType.label.copy(fontSize = 11.sp, color = Pc.Muted))
-                            if (!done && prog.doneCount > 0) Text(" NEW", style = PcType.label.copy(fontSize = 11.sp, color = Pc.Gold))
+                            if (l.forRole.isNotBlank()) Text(l.forRole, style = FoType.label.copy(fontSize = 11.sp, color = Fo.Muted))
+                            if (!done && prog.doneCount > 0) Text(" NEW", style = FoType.label.copy(fontSize = 11.sp, color = Fo.Gold))
                         }
                     }
                 }
@@ -125,10 +125,10 @@ fun ClinicTipCard(vm: AppViewModel, from: Screen) {
     PcCard(Modifier.fillMaxWidth().padding(top = 10.dp), highlight = true, onClick = { vm.go(Screen.Clinic(from)) }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("NEW HERE? TAKE THE COACH'S CLINIC", style = PcType.label.copy(color = Pc.Gold))
-                Text("Five-minute lessons on reading defenses, calling plays and running your week.", style = PcType.small)
+                Text("NEW HERE? TAKE THE COACH'S CLINIC", style = FoType.label.copy(color = Fo.Gold))
+                Text("Five-minute lessons on reading defenses, calling plays and running your week.", style = FoType.small)
             }
-            Text("✕", style = PcType.title.copy(color = Pc.Muted), modifier = Modifier.clickable { prog.dismissTip() }.padding(12.dp))
+            Text("✕", style = FoType.title.copy(color = Fo.Muted), modifier = Modifier.clickable { prog.dismissTip() }.padding(12.dp))
         }
     }
 }
@@ -149,24 +149,24 @@ fun ClinicLessonScreen(vm: AppViewModel, id: String, back: Screen) {
         // Progress dots
         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             repeat(steps) { i ->
-                Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(if (i <= step) Pc.Gold else Pc.Card))
+                Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(if (i <= step) Fo.Gold else Fo.Card))
             }
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 14.dp)) {
             when {
                 step < lesson.pages.size -> {
                     val page = lesson.pages[step]
-                    Text(page.heading.uppercase(), style = PcType.headline.copy(fontSize = 24.sp))
+                    Text(page.heading.uppercase(), style = FoType.headline.copy(fontSize = 24.sp))
                     Gap(8.dp)
                     ClinicVisualView(page.visual)
-                    page.body.forEach { Text(it, style = PcType.body, modifier = Modifier.padding(vertical = 5.dp)) }
+                    page.body.forEach { Text(it, style = FoType.body, modifier = Modifier.padding(vertical = 5.dp)) }
                 }
                 step < lesson.pages.size + lesson.quiz.size -> {
                     val qi = step - lesson.pages.size
                     val q = lesson.quiz[qi]
-                    Text("QUICK CHECK ${qi + 1} OF ${lesson.quiz.size}", style = PcType.label.copy(color = Pc.Gold))
+                    Text("QUICK CHECK ${qi + 1} OF ${lesson.quiz.size}", style = FoType.label.copy(color = Fo.Gold))
                     Gap(4.dp)
-                    Text(q.prompt, style = PcType.title)
+                    Text(q.prompt, style = FoType.title)
                     Gap(8.dp)
                     ClinicVisualView(q.visual)
                     q.options.forEachIndexed { i, opt ->
@@ -179,18 +179,18 @@ fun ClinicLessonScreen(vm: AppViewModel, id: String, back: Screen) {
                     }
                     if (picked >= 0) {
                         Gap(6.dp)
-                        Text(if (picked == q.correct) "Right." else "Not quite.", style = PcType.bodyStrong.copy(color = if (picked == q.correct) Pc.Good else Pc.Bad))
-                        Text(q.explain, style = PcType.body)
+                        Text(if (picked == q.correct) "Right." else "Not quite.", style = FoType.bodyStrong.copy(color = if (picked == q.correct) Fo.Good else Fo.Bad))
+                        Text(q.explain, style = FoType.body)
                     }
                 }
                 else -> {
                     Gap(20.dp)
-                    Text("LESSON COMPLETE", style = PcType.headline.copy(color = Pc.Gold))
-                    if (lesson.quiz.isNotEmpty()) Text("$right of ${lesson.quiz.size} quick checks right.", style = PcType.body)
+                    Text("LESSON COMPLETE", style = FoType.headline.copy(color = Fo.Gold))
+                    if (lesson.quiz.isNotEmpty()) Text("$right of ${lesson.quiz.size} quick checks right.", style = FoType.body)
                     Gap(10.dp)
                     val next = ClinicLessons.next(id)
-                    if (next != null) Text("Up next: ${next.title}. ${next.summary}", style = PcType.small)
-                    else Text("That's the whole clinic. Keep your reads sharp in the film room.", style = PcType.small)
+                    if (next != null) Text("Up next: ${next.title}. ${next.summary}", style = FoType.small)
+                    else Text("That's the whole clinic. Keep your reads sharp in the film room.", style = FoType.small)
                 }
             }
             Gap(16.dp)
@@ -228,20 +228,20 @@ private fun answerState(i: Int, picked: Int, correct: Int) = when {
 @Composable
 private fun AnswerButton(text: String, state: AnswerState, onClick: () -> Unit) {
     val bg = when (state) {
-        AnswerState.RIGHT -> Pc.Good
-        AnswerState.WRONG -> Pc.Bad
-        else -> Pc.CardHi
+        AnswerState.RIGHT -> Fo.Good
+        AnswerState.WRONG -> Fo.Bad
+        else -> Fo.CardHi
     }
     val fg = when (state) {
-        AnswerState.RIGHT, AnswerState.WRONG -> Pc.NavyDark
-        AnswerState.DIM -> Pc.Muted
-        AnswerState.OPEN -> Pc.Text
+        AnswerState.RIGHT, AnswerState.WRONG -> Fo.NavyDark
+        AnswerState.DIM -> Fo.Muted
+        AnswerState.OPEN -> Fo.Text
     }
     Box(
-        Modifier.fillMaxWidth().padding(vertical = 4.dp).heightIn(min = 52.dp).clip(CardShape).background(bg)
+        Modifier.fillMaxWidth().padding(vertical = 4.dp).heightIn(min = 52.dp).clip(PanelShape).background(bg)
             .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 10.dp),
         contentAlignment = Alignment.CenterStart,
-    ) { Text(text, style = PcType.bodyStrong.copy(color = fg)) }
+    ) { Text(text, style = FoType.bodyStrong.copy(color = fg)) }
 }
 
 // ---------------------------------------------------------------- visuals
@@ -258,16 +258,16 @@ fun ClinicVisualView(v: ClinicVisual) {
         is ClinicVisual.OffArt -> {
             val lines = remember(v) { PlayArt.offense(Playbook.off(v.playId), v.flipped) }
             val ghost = remember { PlayArt.defense(Playbook.def("c3_sky")) }
-            Text(Playbook.off(v.playId).name.uppercase() + if (v.flipped) " (FLIPPED)" else "", style = PcType.label)
-            PlayArtCanvas(lines, true, Modifier.fillMaxWidth().height(170.dp).clip(CardShape), ghost)
+            Text(Playbook.off(v.playId).name.uppercase() + if (v.flipped) " (FLIPPED)" else "", style = FoType.label)
+            PlayArtCanvas(lines, true, Modifier.fillMaxWidth().height(170.dp).clip(PanelShape), ghost)
             ArtLegend(true)
             Gap(6.dp)
         }
         is ClinicVisual.DefArt -> {
             val lines = remember(v) { PlayArt.defense(Playbook.def(v.defId)) }
             val ghost = remember { PlayArt.offense(Playbook.off("inside_zone"), false) }
-            Text(Playbook.def(v.defId).name.uppercase(), style = PcType.label)
-            PlayArtCanvas(lines, false, Modifier.fillMaxWidth().height(170.dp).clip(CardShape), ghost)
+            Text(Playbook.def(v.defId).name.uppercase(), style = FoType.label)
+            PlayArtCanvas(lines, false, Modifier.fillMaxWidth().height(170.dp).clip(PanelShape), ghost)
             ArtLegend(false)
             Gap(6.dp)
         }
@@ -276,8 +276,8 @@ fun ClinicVisualView(v: ClinicVisual) {
             PcCard(Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
                 v.rows.forEach { (k, value) ->
                     Row(Modifier.padding(vertical = 3.dp)) {
-                        Text(k, style = PcType.bodyStrong.copy(fontSize = 14.sp), modifier = Modifier.width(120.dp))
-                        Text(value, style = PcType.small, modifier = Modifier.weight(1f))
+                        Text(k, style = FoType.bodyStrong.copy(fontSize = 14.sp), modifier = Modifier.width(120.dp))
+                        Text(value, style = FoType.small, modifier = Modifier.weight(1f))
                     }
                 }
             }
@@ -305,25 +305,25 @@ fun MatchupChart() {
         com.pocketcoach.engine.sim.DefCall.MAN_PRESS to "Man", com.pocketcoach.engine.sim.DefCall.BLITZ to "Blitz",
         com.pocketcoach.engine.sim.DefCall.RUN_STUFF to "Stuff", com.pocketcoach.engine.sim.DefCall.PREVENT to "Prev",
     )
-    Column(Modifier.fillMaxWidth().clip(CardShape).background(Pc.Card).padding(6.dp)) {
+    Column(Modifier.fillMaxWidth().clip(PanelShape).background(Fo.Card).padding(6.dp)) {
         Row {
             Box(Modifier.width(92.dp))
-            calls.forEach { Text(short.getValue(it).uppercase(), style = PcType.label.copy(fontSize = 10.sp), textAlign = TextAlign.Center, modifier = Modifier.weight(1f)) }
+            calls.forEach { Text(short.getValue(it).uppercase(), style = FoType.label.copy(fontSize = 10.sp), textAlign = TextAlign.Center, modifier = Modifier.weight(1f)) }
         }
         OffConcept.entries.filter { it != OffConcept.TRICK }.forEach { o ->
             Row(Modifier.padding(vertical = 1.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(o.label, style = PcType.small.copy(fontSize = 11.sp), maxLines = 1, modifier = Modifier.width(92.dp))
+                Text(o.label, style = FoType.small.copy(fontSize = 11.sp), maxLines = 1, modifier = Modifier.width(92.dp))
                 calls.forEach { d ->
                     val e = Matchups.edge(o, d)
                     val col = when {
-                        e >= 1.5 -> Pc.Good
-                        e >= 0.5 -> Pc.Good.copy(alpha = 0.55f)
-                        e > -0.5 -> Pc.CardHi
-                        e > -1.5 -> Pc.Bad.copy(alpha = 0.55f)
-                        else -> Pc.Bad
+                        e >= 1.5 -> Fo.Good
+                        e >= 0.5 -> Fo.Good.copy(alpha = 0.55f)
+                        e > -0.5 -> Fo.CardHi
+                        e > -1.5 -> Fo.Bad.copy(alpha = 0.55f)
+                        else -> Fo.Bad
                     }
                     Box(Modifier.weight(1f).padding(1.dp).height(24.dp).clip(RoundedCornerShape(3.dp)).background(col), contentAlignment = Alignment.Center) {
-                        Text(ClinicMatchups.grade(e), style = PcType.small.copy(fontSize = 9.sp, color = if (col == Pc.CardHi) Pc.Text2 else Pc.NavyDark, fontWeight = FontWeight.SemiBold), maxLines = 1)
+                        Text(ClinicMatchups.grade(e), style = FoType.small.copy(fontSize = 9.sp, color = if (col == Fo.CardHi) Fo.Text2 else Fo.NavyDark, fontWeight = FontWeight.SemiBold), maxLines = 1)
                     }
                 }
             }
@@ -345,20 +345,20 @@ fun ClinicDrillScreen(vm: AppViewModel, kind: DrillKind, back: Screen) {
 
     Column(Modifier.fillMaxSize()) {
         ScreenHeader(kind.title, onBack = { vm.go(back) }) {
-            Text("STREAK $streak", style = PcType.label.copy(color = Pc.Gold), modifier = Modifier.padding(end = 8.dp))
+            Text("STREAK $streak", style = FoType.label.copy(color = Fo.Gold), modifier = Modifier.padding(end = 8.dp))
         }
         ClinicFieldPicture(rep.dots, Modifier.fillMaxWidth().weight(1f).padding(horizontal = 8.dp, vertical = 6.dp))
         Column(Modifier.fillMaxWidth().heightIn(min = 240.dp).verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 4.dp)) {
-            Text(rep.prompt, style = PcType.title.copy(fontSize = 18.sp))
-            if (showRead || picked >= 0) Text(rep.coachRead, style = PcType.small.copy(color = Pc.Text2), modifier = Modifier.padding(vertical = 2.dp))
-            else Text("Show pre-snap read", style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.clickable { showRead = true }.padding(vertical = 6.dp))
+            Text(rep.prompt, style = FoType.title.copy(fontSize = 18.sp))
+            if (showRead || picked >= 0) Text(rep.coachRead, style = FoType.small.copy(color = Fo.Text2), modifier = Modifier.padding(vertical = 2.dp))
+            else Text("Show pre-snap read", style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.clickable { showRead = true }.padding(vertical = 6.dp))
             if (picked < 0) {
                 rep.options.chunked(2).forEachIndexed { row, pair ->
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 6.dp)) {
                         pair.forEachIndexed { j, opt ->
                             val i = row * 2 + j
                             Box(
-                                Modifier.weight(1f).height(52.dp).clip(CardShape).background(Pc.CardHi).clickable {
+                                Modifier.weight(1f).height(52.dp).clip(PanelShape).background(Fo.CardHi).clickable {
                                     picked = i
                                     reps++
                                     if (i == rep.correct) {
@@ -368,7 +368,7 @@ fun ClinicDrillScreen(vm: AppViewModel, kind: DrillKind, back: Screen) {
                                     } else { streak = 0; vm.haptics.hit(0.4f) }
                                 },
                                 contentAlignment = Alignment.Center,
-                            ) { Text(opt, style = PcType.bodyStrong.copy(fontSize = 14.sp), textAlign = TextAlign.Center) }
+                            ) { Text(opt, style = FoType.bodyStrong.copy(fontSize = 14.sp), textAlign = TextAlign.Center) }
                         }
                         if (pair.size == 1) Box(Modifier.weight(1f))
                     }
@@ -377,10 +377,10 @@ fun ClinicDrillScreen(vm: AppViewModel, kind: DrillKind, back: Screen) {
                 val good = picked == rep.correct
                 Text(
                     if (good) "RIGHT" else "FOOLED: you said ${rep.options[picked].lowercase()}",
-                    style = PcType.title.copy(color = if (good) Pc.Good else Pc.Bad, fontSize = 18.sp),
+                    style = FoType.title.copy(color = if (good) Fo.Good else Fo.Bad, fontSize = 18.sp),
                     modifier = Modifier.padding(top = 6.dp),
                 )
-                rep.reveal.forEach { Text(it, style = PcType.body.copy(fontSize = 14.sp), modifier = Modifier.padding(vertical = 2.dp)) }
+                rep.reveal.forEach { Text(it, style = FoType.body.copy(fontSize = 14.sp), modifier = Modifier.padding(vertical = 2.dp)) }
                 Gap(6.dp)
                 BigButton("Next snap", Modifier.fillMaxWidth(), gold = true, sub = "$right of $reps right this session") {
                     rep = ClinicDrills.next(kind, rng)

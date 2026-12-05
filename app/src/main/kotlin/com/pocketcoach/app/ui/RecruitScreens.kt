@@ -1,6 +1,10 @@
 package com.pocketcoach.app.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -40,45 +44,53 @@ import com.pocketcoach.engine.season.Prospect
 import com.pocketcoach.engine.season.RecruitAction
 import com.pocketcoach.engine.season.Recruiting
 
-private fun stars(n: Int) = "★".repeat(n) + "☆".repeat(5 - n)
-
-/** One prospect line: stars, position, name, what you can see of his overall, and where he stands. */
+/** One prospect as a table row: position, name, stars and hometown, your interest, the leader, status. */
 @Composable
 fun ProspectRow(c: Career, p: Prospect, onClick: () -> Unit) {
     val mine = p.interest[c.userTeamId] ?: 0
     val leader = p.leader()
+    val accent = LocalAccent.current
     Row(
-        Modifier.fillMaxWidth().clip(CardShape).background(if (p.committedTo == c.userTeamId) Pc.CardHi else Pc.Card).clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 8.dp),
+        Modifier.fillMaxWidth().clickable(onClick = onClick).heightIn(min = 58.dp).padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.width(54.dp)) {
-            Text(p.position.label, style = PcType.title.copy(fontSize = 17.sp))
-            Text(Recruiting.rangeText(p), style = PcType.small.copy(fontSize = 12.sp, color = Pc.Gold))
-        }
-        Column(Modifier.weight(1f)) {
-            Text(p.name, style = PcType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(
-                "${stars(p.stars)}  ${if (p.transfer) "from ${c.info(p.fromTeam).abbr}" else "${p.state} · No. ${p.nationalRank}"}",
-                style = PcType.small.copy(fontSize = 12.sp, color = Pc.Text2), maxLines = 1,
-            )
-            Meter(mine / 10, height = 5.dp, color = if (leader == c.userTeamId) Pc.Good else Pc.Gold)
-        }
-        HGap(8.dp)
-        Column(horizontalAlignment = Alignment.End, modifier = Modifier.width(74.dp)) {
-            val status = when {
-                p.committedTo == c.userTeamId -> if (p.signed) "SIGNED" else "COMMITTED"
-                p.committedTo != null -> c.info(p.committedTo!!).abbr
-                c.userTeamId in p.offers -> "OFFERED"
-                else -> ""
+        Column(Modifier.weight(3f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(p.position.label, style = FoType.label.copy(fontSize = 11.sp, color = Fo.Text2), modifier = Modifier.width(30.dp))
+                Text(p.name, style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Text(status, style = PcType.label.copy(fontSize = 12.sp, color = if (p.committedTo == c.userTeamId) Pc.Good else Pc.Text2), maxLines = 1)
-            leader?.let { if (p.committedTo == null) TeamBadge(c.info(it), 24.dp) }
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 3.dp)) {
+                StarDots(p.stars)
+                HGap(8.dp)
+                Text(
+                    if (p.transfer) "Transfer from ${c.info(p.fromTeam).abbr}" else "${p.state} · No. ${p.nationalRank} · ovr ${Recruiting.rangeText(p)}",
+                    style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
+        Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+            Text("${mine / 10}%", style = FoType.data)
+            Box(Modifier.padding(top = 4.dp).width(44.dp).height(3.dp).background(Fo.Line)) {
+                Box(Modifier.fillMaxWidth((mine / 1000f).coerceIn(0f, 1f)).fillMaxHeight().background(accent))
+            }
+        }
+        Box(Modifier.weight(0.7f), contentAlignment = Alignment.Center) {
+            leader?.let { TeamBadge(c.info(it), 22.dp) }
+        }
+        val (status, col) = when {
+            p.committedTo == c.userTeamId -> (if (p.signed) "Signed" else "Committed") to Fo.Good
+            p.committedTo != null -> "To ${c.info(p.committedTo!!).abbr}" to Fo.Muted
+            p.visited -> "Visited" to Fo.Text
+            c.userTeamId in p.offers -> "Offered" to Fo.Text2
+            leader != null && leader != c.userTeamId && (p.interest[leader] ?: 0) - mine > 150 -> "Behind" to Fo.Gold
+            else -> "Tracking" to Fo.Muted
+        }
+        Text(status, style = FoType.small.copy(color = col, fontWeight = FontWeight.Medium), modifier = Modifier.weight(1.1f), textAlign = TextAlign.End, maxLines = 1)
     }
+    Hairline(Fo.LineSoft)
 }
 
-/** The Recruit tab: hours, your board, and the national prospect list. */
+/** The Recruiting section: class summary, your board or the national search, and staff help. */
 @Composable
 fun RecruitTab(vm: AppViewModel, c: Career) {
     @Suppress("UNUSED_VARIABLE") val v = vm.version
@@ -94,41 +106,52 @@ fun RecruitTab(vm: AppViewModel, c: Career) {
             .take(150)
     }
     val commits = st.prospects.filter { it.committedTo == c.userTeamId && !it.transfer }
-    Column(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
-        PcCard(Modifier.fillMaxWidth().padding(top = 10.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text("${st.hoursLeft} of ${st.hoursPerWeek} hours left this week", style = PcType.bodyStrong)
-                    Text("Class: ${commits.size} commits (${commits.count { it.stars >= 4 }} four- or five-star) · No. ${Recruiting.classRank(c)} nationally", style = PcType.small)
-                    Text("NIL left to offer: ${Recruiting.money(Recruiting.nilLeftK(c))}", style = PcType.small)
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth()) {
+            listOf(
+                "Class rank" to "No. ${Recruiting.classRank(c)}",
+                "Commits" to "${commits.size}",
+                "Hours left" to "${st.hoursLeft}/${st.hoursPerWeek}",
+                "NIL left" to Recruiting.money(Recruiting.nilLeftK(c)),
+            ).forEachIndexed { i, (k, value) ->
+                if (i > 0) Box(Modifier.width(1.dp).height(52.dp).background(Fo.Line))
+                Column(Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 8.dp)) {
+                    Text(k.uppercase(), style = FoType.label.copy(fontSize = 10.sp), maxLines = 1)
+                    Text(value, style = FoType.data.copy(fontSize = 15.sp), maxLines = 1)
                 }
-                SmallButton("NIL", onClick = { vm.go(Screen.Nil) })
             }
-            ToggleRow("Staff use my leftover hours", st.staffHandlesRecruiting) { on -> vm.update { Recruiting.state(it).staffHandlesRecruiting = on } }
-            if (c.role != Role.HC) Text("As ${c.role.label} you recruit your side of the ball; the head coach signs off on offers and NIL.", style = PcType.small.copy(color = Pc.Muted))
-            st.weekLog.take(3).forEach { Text("• $it", style = PcType.small.copy(color = Pc.Gold)) }
         }
-        Row(Modifier.padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            SmallButton("My board (${st.board.size})", Modifier.weight(1f), selected = showBoard) { showBoard = true }
-            SmallButton("Find prospects", Modifier.weight(1f), selected = !showBoard) { showBoard = false }
+        Hairline()
+        SubTabs(listOf(0 to "My board (${st.board.size})", 1 to "Find prospects", 2 to "NIL"), if (showBoard) 0 else 1) {
+            when (it) { 0 -> showBoard = true; 1 -> showBoard = false; else -> vm.go(Screen.Nil) }
         }
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             MiniChip("All", pos == null, Modifier) { pos = null }
             Position.entries.forEach { p -> MiniChip(p.label, pos == p.name, Modifier) { pos = if (pos == p.name) null else p.name } }
-            MiniChip("4★+", minStars == 4, Modifier) { minStars = if (minStars == 4) 0 else 4 }
+            MiniChip("4-star and up", minStars == 4, Modifier) { minStars = if (minStars == 4) 0 else 4 }
         }
-        Gap(6.dp)
-        if (list.isEmpty()) {
-            Text(if (showBoard) "Your board is empty. Tap Find prospects and add players." else "No prospects match.", style = PcType.small)
-        }
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f)) {
+        LazyColumn(Modifier.weight(1f)) {
+            if (st.weekLog.isNotEmpty() || c.role != Role.HC) item {
+                Column(Modifier.padding(horizontal = 16.dp).padding(bottom = 10.dp)) {
+                    st.weekLog.take(3).forEach { Text(it, style = FoType.small.copy(color = Fo.Text), modifier = Modifier.padding(vertical = 2.dp)) }
+                    if (c.role != Role.HC) Text("As ${c.role.label} you recruit your side of the ball; the head coach signs off on offers and NIL.", style = FoType.small.copy(color = Fo.Muted))
+                }
+            }
+            item { TableHeader("Prospect" to 3f, "Interest" to 1f, "Lead" to 0.7f, "Status" to 1.1f, end = setOf(1, 3)) }
+            if (list.isEmpty()) item {
+                Text(if (showBoard) "Your board is empty. Open Find prospects and add players." else "No prospects match.", style = FoType.small, modifier = Modifier.padding(16.dp))
+            }
             items(list, key = { it.id }) { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Hub(HubTab.RECRUIT))) } }
-            item { Gap(20.dp) }
+            item {
+                Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                    ToggleRow("Staff use my leftover hours", st.staffHandlesRecruiting) { on -> vm.update { Recruiting.state(it).staffHandlesRecruiting = on } }
+                }
+            }
         }
     }
 }
 
-/** Prospect card: what he wants, how your school grades, who's after him, and the actions. */
+/** Prospect page: the race over time, what you know of his game, what he wants, and the actions. */
 @Composable
 fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
     val c = vm.career ?: return
@@ -137,69 +160,106 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
     val p = st.prospects.firstOrNull { it.id == id } ?: return
     var result by remember { mutableStateOf<String?>(null) }
     var nilK by remember(p.id) { mutableIntStateOf(if (p.userNil > 0) p.userNil else Recruiting.suggestedNil(p)) }
+    val accent = LocalAccent.current
+    val sub = if (p.transfer) "${p.position.label} · transfer from ${c.info(p.fromTeam).school} · ${p.player.year.label}"
+    else "${p.position.label} · ${p.player.height / 12}'${p.player.height % 12}\" ${p.player.weight} · ${p.state} · No. ${p.nationalRank} nationally"
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader(p.name, onBack = { vm.go(back) })
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
-            PcCard(Modifier.fillMaxWidth(), highlight = p.committedTo == c.userTeamId) {
-                Text("${stars(p.stars)}  ${p.position.label}  ·  ${if (p.transfer) "Transfer from ${c.info(p.fromTeam).school} (${p.player.year.label})" else "${p.state} · No. ${p.nationalRank} nationally"}", style = PcType.bodyStrong)
-                Text("${p.player.height / 12}'${p.player.height % 12}\", ${p.player.weight} lb", style = PcType.small)
-                Gap(6.dp)
-                KeyValue("Overall", Recruiting.rangeText(p) + if (p.scouted < 3 && !p.transfer) "  (scout to narrow)" else "")
-                KeyValue("Potential", if (p.potentialKnown()) "${p.player.potential}" else "?")
-                KeyValue("Development trait", "Hidden until he joins")
-                if (p.scouted >= 2 || p.transfer) positionSkills(p.player).take(4).forEach { (k, s) -> KeyValue(k, "$s") }
-                KeyValue("NIL asking price", "${Recruiting.money(p.nilAsk)} / yr")
-                if (p.topRivalNil > 0) KeyValue("Best rival NIL offer", "~${Recruiting.money(p.topRivalNil)} / yr")
-                if (p.userNil > 0) KeyValue("Your NIL offer", "${Recruiting.money(p.userNil)} / yr")
+        ScreenHeader(p.name, onBack = { vm.go(back) }, subtitle = sub)
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(1.dp)) {
+                listOf(
+                    "Stars" to "${p.stars}", "Overall" to Recruiting.rangeText(p),
+                    "Potential" to (if (p.potentialKnown()) "${p.player.potential}" else "?"), "NIL ask" to Recruiting.money(p.nilAsk),
+                ).forEachIndexed { i, (k, value) ->
+                    Column(Modifier.weight(1f).background(Fo.Card).padding(horizontal = 10.dp, vertical = 8.dp)) {
+                        Text(k.uppercase(), style = FoType.label.copy(fontSize = 10.sp))
+                        Text(value, style = FoType.data.copy(fontSize = 16.sp, color = if (i == 1) accent else Fo.Text), maxLines = 1)
+                    }
+                }
             }
-            SectionLabel("What he wants")
-            PcCard(Modifier.fillMaxWidth()) {
+            val schools = p.topSchools(3)
+            Panel(
+                "Interest" + if (p.trendYou.size >= 2) " · last ${p.trendYou.size} weeks" else "",
+                trailing = when {
+                    p.committedTo == c.userTeamId -> "Committed to you"
+                    p.committedTo != null -> "Committed to ${c.info(p.committedTo!!).abbr}"
+                    else -> null
+                },
+                trailingColor = if (p.committedTo == c.userTeamId) Fo.Good else Fo.Text2,
+            ) {
+                Column(Modifier.padding(12.dp)) {
+                    if (p.trendYou.size >= 2) {
+                        TrendChart(listOf(Fo.Them to p.trendTop, accent to p.trendYou))
+                        Gap(10.dp)
+                    }
+                    schools.forEach { (sid, i) ->
+                        Row(Modifier.fillMaxWidth().height(30.dp), verticalAlignment = Alignment.CenterVertically) {
+                            TeamBadge(c.info(sid), 18.dp)
+                            HGap(8.dp)
+                            Text(c.info(sid).school + if (sid in p.offers) " · offered" else "", style = FoType.small.copy(color = if (sid == c.userTeamId) Fo.Text else Fo.Text2), modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Box(Modifier.width(90.dp).height(4.dp).background(Fo.Line)) {
+                                Box(Modifier.fillMaxWidth((i / 1000f).coerceIn(0f, 1f)).fillMaxHeight().background(if (sid == c.userTeamId) accent else Fo.Them))
+                            }
+                            Text("${i / 10}%", style = FoType.data.copy(fontSize = 12.sp), modifier = Modifier.width(44.dp), textAlign = TextAlign.End)
+                        }
+                    }
+                    if (c.userTeamId !in schools.map { it.first }) {
+                        Text("You: ${(p.interest[c.userTeamId] ?: 0) / 10}%", style = FoType.small.copy(color = accent), modifier = Modifier.padding(top = 4.dp))
+                    }
+                }
+            }
+            Panel("Scouted skills", trailing = if (p.scouted < 3 && !p.transfer) "Scout to reveal more" else null) {
+                val known = p.scouted >= 2 || p.transfer
+                positionSkills(p.player).take(4).forEachIndexed { i, (k, s) -> RatingRow(k, if (known) s else null, first = i == 0) }
+                RatingRow("Speed", if (p.scouted >= 1 || p.transfer) p.player.ratings.speed else null)
+            }
+            val leaderId = p.leader()?.takeIf { it != c.userTeamId }
+            Panel("What he wants") {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
+                    Text("", modifier = Modifier.weight(1f))
+                    Text("YOU", style = FoType.label.copy(fontSize = 10.sp), modifier = Modifier.width(48.dp), textAlign = TextAlign.Center)
+                    if (leaderId != null) Text(c.info(leaderId).abbr, style = FoType.label.copy(fontSize = 10.sp), modifier = Modifier.width(48.dp), textAlign = TextAlign.Center)
+                }
                 p.motives.forEach { m ->
                     val g = Recruiting.grade(c, c.userTeamId, p, m)
-                    Text("${m.label}: your grade ${letter(g)}", style = PcType.bodyStrong)
-                    if (m == com.pocketcoach.engine.season.Motive.PRO_PIPELINE) Text("${c.userTeam.school}: ${com.pocketcoach.engine.season.Pros.pipelineText(c, c.userTeamId)}", style = PcType.small)
-                    Meter(g, height = 6.dp, color = if (g >= 75) Pc.Good else if (g >= 50) Pc.Gold else Pc.Bad)
-                    Gap(4.dp)
+                    Hairline(Fo.LineSoft)
+                    Row(Modifier.fillMaxWidth().height(38.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(m.label, style = FoType.small.copy(fontSize = 13.sp, color = Fo.Text), modifier = Modifier.weight(1f))
+                        Text(letter(g), style = FoType.data.copy(fontWeight = FontWeight.Bold, color = if (g >= 75) accent else if (g >= 50) Fo.Text else Fo.Bad), modifier = Modifier.width(48.dp), textAlign = TextAlign.Center)
+                        if (leaderId != null) Text(letter(Recruiting.grade(c, leaderId, p, m)), style = FoType.data.copy(color = Fo.Them), modifier = Modifier.width(48.dp), textAlign = TextAlign.Center)
+                    }
+                    if (m == com.pocketcoach.engine.season.Motive.PRO_PIPELINE) Text("${c.userTeam.school}: ${com.pocketcoach.engine.season.Pros.pipelineText(c, c.userTeamId)}", style = FoType.small, modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp))
                 }
             }
-            SectionLabel("Who's after him")
-            PcCard(Modifier.fillMaxWidth()) {
-                p.topSchools(5).forEach { (sid, i) ->
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 3.dp)) {
-                        TeamBadge(c.info(sid), 26.dp)
-                        HGap(8.dp)
-                        Column(Modifier.weight(1f)) {
-                            Text(c.info(sid).school + (if (sid in p.offers) " · offered" else "") + (if (p.committedTo == sid) " · COMMITTED" else ""), style = PcType.small)
-                            Meter(i / 10, height = 5.dp, color = if (sid == c.userTeamId) Pc.Good else Pc.Gold)
+            Panel("Recruit him · ${st.hoursLeft} hours left") {
+                Column(Modifier.padding(12.dp)) {
+                    result?.let { Text(it, style = FoType.bodyStrong.copy(color = Fo.Gold)); Gap(8.dp) }
+                    val inBoard = p.id in st.board
+                    if (!inBoard && !p.signed) { BigButton("Add to my board", Modifier.fillMaxWidth(), gold = true) { vm.update { Recruiting.addToBoard(it, p) } }; Gap(8.dp) }
+                    RecruitAction.entries.chunked(2).forEach { row ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 4.dp)) {
+                            row.forEach { a ->
+                                val why = Recruiting.canAct(c, p, a)
+                                SmallButton("${a.label} · ${a.hours}h", Modifier.weight(1f), enabled = why == null) {
+                                    vm.update { result = Recruiting.act(it, p, a, if (a == RecruitAction.OFFER || a == RecruitAction.RAISE_NIL) nilK else null) }
+                                    vm.haptics.tick()
+                                }
+                            }
+                            if (row.size == 1) Box(Modifier.weight(1f))
                         }
                     }
-                }
-            }
-            SectionLabel("Recruit him (${st.hoursLeft} hours left)")
-            result?.let { Text(it, style = PcType.bodyStrong.copy(color = Pc.Gold)); Gap(6.dp) }
-            val inBoard = p.id in st.board
-            if (!inBoard && !p.signed) SmallButton("Add to my board", Modifier.fillMaxWidth()) { vm.update { Recruiting.addToBoard(it, p) } }
-            Gap(6.dp)
-            RecruitAction.entries.chunked(2).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(vertical = 3.dp)) {
-                    row.forEach { a ->
-                        val why = Recruiting.canAct(c, p, a)
-                        SmallButton("${a.label} (${a.hours}h)", Modifier.weight(1f), enabled = why == null) {
-                            vm.update { result = Recruiting.act(it, p, a, if (a == RecruitAction.OFFER || a == RecruitAction.RAISE_NIL) nilK else null) }
-                            vm.haptics.tick()
-                        }
+                    Gap(10.dp)
+                    Text("NIL FOR AN OFFER OR RAISE", style = FoType.label)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
+                        SmallButton("−", Modifier.width(52.dp)) { nilK = (nilK - step(nilK)).coerceAtLeast(0) }
+                        Text("${Recruiting.money(nilK)} / yr", style = FoType.data.copy(fontSize = 18.sp), modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+                        SmallButton("+", Modifier.width(52.dp)) { nilK += step(nilK) }
                     }
-                    if (row.size == 1) Box(Modifier.weight(1f))
+                    if (p.topRivalNil > 0) Text("Best rival offer about ${Recruiting.money(p.topRivalNil)} / yr.", style = FoType.small, modifier = Modifier.padding(top = 6.dp))
+                    Text("High school deals run 3 years, transfers 1 year. They count against your NIL pool.", style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp))
+                    if (inBoard) { Gap(10.dp); SmallButton("Remove from board", Modifier.fillMaxWidth()) { vm.update { Recruiting.removeFromBoard(it, p) } } }
                 }
             }
-            SectionLabel("NIL offer for an offer or raise")
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                SmallButton("−", Modifier.width(56.dp)) { nilK = (nilK - step(nilK)).coerceAtLeast(0) }
-                Text("${Recruiting.money(nilK)} / yr", style = PcType.title, modifier = Modifier.weight(1f))
-                SmallButton("+", Modifier.width(56.dp)) { nilK += step(nilK) }
-            }
-            Text("High school deals run 3 years, transfers 1 year. They count against your NIL pool.", style = PcType.small.copy(color = Pc.Muted))
-            if (inBoard) { Gap(8.dp); SmallButton("Remove from board", Modifier.fillMaxWidth()) { vm.update { Recruiting.removeFromBoard(it, p) } } }
         }
     }
 }
@@ -230,24 +290,24 @@ fun NilScreen(vm: AppViewModel) {
             PcCard(Modifier.fillMaxWidth()) {
                 ToggleRow("Let staff set NIL offers", st.staffHandlesNil) { on -> vm.update { Recruiting.state(it).staffHandlesNil = on } }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Staff max per player", style = PcType.small, modifier = Modifier.weight(1f))
+                    Text("Staff max per player", style = FoType.small, modifier = Modifier.weight(1f))
                     SmallButton("−") { vm.update { val s = Recruiting.state(it); s.staffNilLimitK = (s.staffNilLimitK - 50).coerceAtLeast(50) } }
-                    Text(Recruiting.money(st.staffNilLimitK), style = PcType.bodyStrong)
+                    Text(Recruiting.money(st.staffNilLimitK), style = FoType.bodyStrong)
                     SmallButton("+") { vm.update { Recruiting.state(it).staffNilLimitK += 50 } }
                 }
             }
             SectionLabel("Boosters (pitch one: 5 hours)")
-            msg?.let { Text(it, style = PcType.bodyStrong.copy(color = Pc.Gold)) }
+            msg?.let { Text(it, style = FoType.bodyStrong.copy(color = Fo.Gold)) }
             st.boosters.forEach { b ->
                 PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = b.pitched) {
-                    Text("${b.name}, ${b.business}", style = PcType.bodyStrong)
-                    Text("Could give ${Recruiting.money(b.yearlyK)} a year. Wants you to: ${b.wish.label.lowercase()}.", style = PcType.small)
+                    Text("${b.name}, ${b.business}", style = FoType.bodyStrong)
+                    Text("Could give ${Recruiting.money(b.yearlyK)} a year. Wants you to: ${b.wish.label.lowercase()}.", style = FoType.small)
                     if (!b.pitched) { Gap(4.dp); SmallButton("Make the pitch", Modifier.fillMaxWidth()) { vm.update { msg = Recruiting.pitchBooster(it, b) } } }
                 }
             }
             SectionLabel("Deals on the books")
             PcCard(Modifier.fillMaxWidth()) {
-                if (st.deals.isEmpty()) Text("None yet.", style = PcType.small)
+                if (st.deals.isEmpty()) Text("None yet.", style = FoType.small)
                 st.deals.sortedByDescending { it.perYearK }.forEach { d ->
                     KeyValue(d.playerName, "${Recruiting.money(d.perYearK)} × ${d.years} yr from ${d.startSeason}")
                 }

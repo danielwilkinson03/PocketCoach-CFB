@@ -21,20 +21,20 @@ import com.pocketcoach.app.AppViewModel
 @Composable
 fun AccessibilityCard(vm: AppViewModel) {
     PcCard(Modifier.fillMaxWidth()) {
-        Text("Text size", style = PcType.small)
+        Text("Text size", style = FoType.small)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(vertical = 4.dp)) {
             AppPrefs.TEXT_SIZES.forEach { (scale, label) ->
                 MiniChip(label, A11y.textScale == scale, Modifier.weight(1f)) { vm.haptics.tick(); vm.prefs.setTextScale(scale) }
             }
         }
-        Text("Adds to your phone's own font size setting.", style = PcType.small.copy(color = Pc.Muted))
+        Text("Adds to your phone's own font size setting.", style = FoType.small.copy(color = Fo.Muted))
         Gap(6.dp)
         ToggleRow("Colorblind-friendly colors", A11y.colorblind) { on -> vm.prefs.setColorblind(on) }
         Text(
             if (A11y.colorblind) "Play art uses colors every common type of colorblindness can tell apart, plus shapes " +
                 "(filled first read, solid/dashed/dotted zones). Good and bad results show in blue and orange."
             else "Swaps red and green for colors everyone can tell apart, and adds shapes to the play art.",
-            style = PcType.small.copy(color = Pc.Muted),
+            style = FoType.small.copy(color = Fo.Muted),
         )
     }
 }
@@ -47,7 +47,7 @@ fun BackupToFileButton(vm: AppViewModel, fileName: String) {
         if (uri != null) note = if (vm.exportTo(uri)) "Backup saved." else "Couldn't save the backup. Try another place."
     }
     SmallButton("Back up this career to a file", Modifier.fillMaxWidth()) { launcher.launch(fileName) }
-    note?.let { Text(it, style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.padding(top = 4.dp)) }
+    note?.let { Text(it, style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp)) }
 }
 
 /** Title screen: load a backup file into the first empty slot. */
@@ -64,5 +64,5 @@ fun RestoreFromFileButton(vm: AppViewModel) {
         if (target == null) note = "All ${vm.slots.size} slots are full. Delete one first."
         else launcher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
     }
-    note?.let { Text(it, style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.padding(top = 4.dp)) }
+    note?.let { Text(it, style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp)) }
 }

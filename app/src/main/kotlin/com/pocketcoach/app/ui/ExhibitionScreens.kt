@@ -37,7 +37,7 @@ import com.pocketcoach.engine.sim.PlayMode
 /** Title-screen block: resume a standalone game, or start an exhibition or a scenario. */
 @Composable
 fun QuickPlayBlock(vm: AppViewModel) {
-    Text("QUICK PLAY", style = PcType.label)
+    Text("QUICK PLAY", style = FoType.label)
     Gap(6.dp)
     DailyMomentCard(vm)
     vm.exSave.live?.let { live ->
@@ -46,9 +46,9 @@ fun QuickPlayBlock(vm: AppViewModel) {
         val sc = Exhibition.scenario(live.config.scenarioId)
         if (me != null && opp != null) {
             PcCard(Modifier.fillMaxWidth().padding(vertical = 4.dp), highlight = true, onClick = { vm.resumeExhibition() }) {
-                Text("Resume: ${me.school} vs ${opp.school}", style = PcType.bodyStrong)
+                Text("Resume: ${me.school} vs ${opp.school}", style = FoType.bodyStrong)
                 val hg = com.pocketcoach.engine.exhibition.Historic.game(live.config.historicId)
-                Text(hg?.let { "Historic moment · ${it.title}" } ?: sc?.let { "Scenario · ${it.title}" } ?: "Exhibition in progress", style = PcType.small)
+                Text(hg?.let { "Historic moment · ${it.title}" } ?: sc?.let { "Scenario · ${it.title}" } ?: "Exhibition in progress", style = FoType.small)
             }
         }
     }
@@ -68,8 +68,8 @@ fun ScenariosScreen(vm: AppViewModel) {
             item {
                 Gap(6.dp)
                 val beaten = Exhibition.scenarios.count { (save.scenarioWins[it.id] ?: 0) > 0 }
-                Text("Beaten $beaten of ${Exhibition.scenarios.size}", style = PcType.bodyStrong.copy(color = Pc.Gold))
-                Text("You're the head coach and call every snap. Pick the teams on the next screen.", style = PcType.small)
+                Text("Beaten $beaten of ${Exhibition.scenarios.size}", style = FoType.bodyStrong.copy(color = Fo.Gold))
+                Text("You're the head coach and call every snap. Pick the teams on the next screen.", style = FoType.small)
             }
             items(Exhibition.scenarios, key = { it.id }) { sc ->
                 val wins = save.scenarioWins[sc.id] ?: 0
@@ -145,7 +145,7 @@ fun ExhibitionScreen(vm: AppViewModel, scenarioId: String?) {
                     gap <= -6 -> "You're the underdog (OVR ${me.overall} vs ${opp.overall})."
                     else -> "Even matchup (OVR ${me.overall} vs ${opp.overall})."
                 },
-                style = PcType.small,
+                style = FoType.small,
                 modifier = Modifier.padding(top = 6.dp),
             )
             if (sc == null) {
@@ -162,7 +162,7 @@ fun ExhibitionScreen(vm: AppViewModel, scenarioId: String?) {
                         Venue.AWAY -> "Hostile road crowd at ${opp.stadiumOrSchool()}. Expect noise on your snaps."
                         Venue.NEUTRAL -> "Neutral field. Neither crowd gets an edge."
                     },
-                    style = PcType.small, modifier = Modifier.padding(top = 4.dp),
+                    style = FoType.small, modifier = Modifier.padding(top = 4.dp),
                 )
                 SectionLabel("You call")
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -177,13 +177,13 @@ fun ExhibitionScreen(vm: AppViewModel, scenarioId: String?) {
                         2 -> "You call every snap on both sides."
                         else -> "Watch your coordinators call it. You still make 4th-down, 2-point and timeout decisions."
                     },
-                    style = PcType.small, modifier = Modifier.padding(top = 4.dp),
+                    style = FoType.small, modifier = Modifier.padding(top = 4.dp),
                 )
                 SectionLabel("Game length")
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     PlayMode.entries.forEach { m -> SmallButton(m.label, Modifier.weight(1f), selected = mode == m) { mode = m } }
                 }
-                Text(mode.blurb, style = PcType.small, modifier = Modifier.padding(top = 4.dp))
+                Text(mode.blurb, style = FoType.small, modifier = Modifier.padding(top = 4.dp))
             }
             Gap(12.dp)
         }
@@ -210,13 +210,13 @@ fun ExhibitionScreen(vm: AppViewModel, scenarioId: String?) {
 internal fun ScenarioRow(sc: Scenario, wins: Int, tries: Int, onClick: () -> Unit) {
     PcCard(Modifier.fillMaxWidth(), highlight = wins > 0, onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(sc.title, style = PcType.bodyStrong, modifier = Modifier.weight(1f))
-            Text(sc.difficultyLabel, style = PcType.label.copy(color = if (sc.difficulty >= 3) Pc.Bad else Pc.Gold))
+            Text(sc.title, style = FoType.bodyStrong, modifier = Modifier.weight(1f))
+            Text(sc.difficultyLabel, style = FoType.label.copy(color = if (sc.difficulty >= 3) Fo.Bad else Fo.Gold))
         }
-        Text(sc.situation, style = PcType.small)
+        Text(sc.situation, style = FoType.small)
         Text(
             if (wins > 0) "✓ Beaten $wins of $tries tries" else if (tries > 0) "Not beaten yet · $tries tries" else "Not tried yet",
-            style = PcType.small.copy(color = if (wins > 0) Pc.Good else Pc.Muted),
+            style = FoType.small.copy(color = if (wins > 0) Fo.Good else Fo.Muted),
         )
     }
 }
@@ -225,11 +225,11 @@ internal fun ScenarioRow(sc: Scenario, wins: Int, tries: Int, onClick: () -> Uni
 internal fun ScenarioBriefCard(sc: Scenario) {
     PcCard(Modifier.fillMaxWidth(), highlight = true) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(sc.title.uppercase(), style = PcType.title.copy(color = Pc.Gold), modifier = Modifier.weight(1f))
-            Text(sc.difficultyLabel, style = PcType.label)
+            Text(sc.title.uppercase(), style = FoType.title.copy(color = Fo.Gold), modifier = Modifier.weight(1f))
+            Text(sc.difficultyLabel, style = FoType.label)
         }
         Gap(4.dp)
-        Text(sc.situation, style = PcType.body)
+        Text(sc.situation, style = FoType.body)
         Gap(6.dp)
         KeyValue("Score", "You ${sc.userScore}, them ${sc.oppScore}")
         KeyValue("Clock", if (sc.overtime) "Overtime" else "Q${sc.quarter} ${com.pocketcoach.engine.sim.GameSim.fmtClock(sc.clock)}")
@@ -237,7 +237,7 @@ internal fun ScenarioBriefCard(sc: Scenario) {
         if (!sc.overtime) KeyValue("Timeouts", "You ${sc.userTimeouts}, them ${sc.oppTimeouts}")
         KeyValue("Where", if (sc.venue == Venue.AWAY) "On the road" else if (sc.venue == Venue.HOME) "At home" else "Neutral site")
         Gap(4.dp)
-        Text("Goal: ${sc.goal}", style = PcType.bodyStrong)
+        Text("Goal: ${sc.goal}", style = FoType.bodyStrong)
     }
 }
 
@@ -250,11 +250,11 @@ private fun TeamRow(label: String, t: TeamInfo, onClick: () -> Unit) {
             TeamBadge(t)
             HGap()
             Column(Modifier.weight(1f)) {
-                Text(label, style = PcType.label)
-                Text(t.school + if (t.apRank in 1..25) "  #${t.apRank}" else "", style = PcType.bodyStrong)
-                Text("${t.nickname} · OVR ${t.overall} · OFF ${t.offOverall} · DEF ${t.defOverall}", style = PcType.small)
+                Text(label, style = FoType.label)
+                Text(t.school + if (t.apRank in 1..25) "  #${t.apRank}" else "", style = FoType.bodyStrong)
+                Text("${t.nickname} · OVR ${t.overall} · OFF ${t.offOverall} · DEF ${t.defOverall}", style = FoType.small)
             }
-            Text("Change", style = PcType.small.copy(color = Pc.Gold))
+            Text("Change", style = FoType.small.copy(color = Fo.Gold))
         }
     }
 }
@@ -282,10 +282,10 @@ private fun TeamPicker(vm: AppViewModel, title: String, selectedId: String, excl
                         TeamBadge(t)
                         HGap()
                         Column(Modifier.weight(1f)) {
-                            Text(t.school + if (t.apRank in 1..25) "  #${t.apRank}" else "", style = PcType.bodyStrong.copy(color = if (taken) Pc.Muted else Pc.Text))
-                            Text(if (taken) "Already in this game" else "${t.nickname} · OVR ${t.overall} · OFF ${t.offOverall} · DEF ${t.defOverall}", style = PcType.small)
+                            Text(t.school + if (t.apRank in 1..25) "  #${t.apRank}" else "", style = FoType.bodyStrong.copy(color = if (taken) Fo.Muted else Fo.Text))
+                            Text(if (taken) "Already in this game" else "${t.nickname} · OVR ${t.overall} · OFF ${t.offOverall} · DEF ${t.defOverall}", style = FoType.small)
                         }
-                        Text(starText(t.starTier), style = PcType.body.copy(color = Pc.Gold), modifier = Modifier.width(80.dp))
+                        Text(starText(t.starTier), style = FoType.body.copy(color = Fo.Gold), modifier = Modifier.width(80.dp))
                     }
                 }
             }

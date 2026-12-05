@@ -376,16 +376,16 @@ private fun DriveChart(sim: GameSim) {
 @Composable
 fun ClipRow(clip: Clip, rank: Int?, onOpen: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(CardShape).background(if (clip.userGame) Pc.CardHi else Pc.Card)
+        Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(PanelShape).background(if (clip.userGame) Fo.CardHi else Fo.Card)
             .clickable(onClick = onOpen).heightIn(min = 56.dp).padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (rank != null) Text("$rank", style = PcType.score.copy(color = Pc.Gold, fontSize = 26.sp), modifier = Modifier.width(30.dp))
+        if (rank != null) Text("$rank", style = FoType.score.copy(color = Fo.Gold, fontSize = 26.sp), modifier = Modifier.width(30.dp))
         Column(Modifier.weight(1f)) {
-            Text(clip.title, style = PcType.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(clip.game + if (clip.userGame) " · your game" else "", style = PcType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(clip.title, style = FoType.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(clip.game + if (clip.userGame) " · your game" else "", style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Text("▶", style = PcType.title.copy(color = Pc.Gold), modifier = Modifier.padding(start = 8.dp))
+        Text("▶", style = FoType.title.copy(color = Fo.Gold), modifier = Modifier.padding(start = 8.dp))
     }
 }
 
@@ -407,19 +407,19 @@ fun HighlightsScreen(vm: AppViewModel) {
             }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 14.dp)) {
                 if (!mine) {
-                    Text(("Top 5 plays · " + c.topPlaysLabel.ifEmpty { "this week" }).uppercase(), style = PcType.label)
+                    Text(("Top 5 plays · " + c.topPlaysLabel.ifEmpty { "this week" }).uppercase(), style = FoType.label)
                     Gap(4.dp)
-                    if (c.topPlays.isEmpty()) Text("The first Top 5 arrives after week 1's games.", style = PcType.small)
+                    if (c.topPlays.isEmpty()) Text("The first Top 5 arrives after week 1's games.", style = FoType.small)
                     c.topPlays.forEachIndexed { i, clip -> ClipRow(clip, i + 1) { open = clip } }
                 } else {
-                    Text("Tap ☆ in any replay to keep a play here (up to ${Career.MAX_SAVED_HIGHLIGHTS}; the oldest drop off).", style = PcType.small.copy(color = Pc.Muted))
+                    Text("Tap ☆ in any replay to keep a play here (up to ${Career.MAX_SAVED_HIGHLIGHTS}; the oldest drop off).", style = FoType.small.copy(color = Fo.Muted))
                     Gap(4.dp)
-                    if (c.savedHighlights.isEmpty()) Text("No saved plays yet.", style = PcType.small)
+                    if (c.savedHighlights.isEmpty()) Text("No saved plays yet.", style = FoType.small)
                     c.savedHighlights.forEach { clip ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.weight(1f)) { ClipRow(clip, null) { open = clip } }
                             Text(
-                                "Remove", style = PcType.small.copy(color = Pc.Bad),
+                                "Remove", style = FoType.small.copy(color = Fo.Bad),
                                 modifier = Modifier.clickable { vm.removeHighlight(clip.id) }.heightIn(min = 48.dp).padding(horizontal = 10.dp, vertical = 16.dp),
                             )
                         }

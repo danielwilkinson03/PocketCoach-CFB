@@ -48,7 +48,7 @@ fun HonorsScreen(vm: AppViewModel, tab: HonorsTab) {
     @Suppress("UNUSED_VARIABLE") val v = vm.version
     Column(Modifier.fillMaxSize()) {
         ScreenHeader("Awards & history", onBack = { vm.go(Screen.Hub(HubTab.CAREER)) })
-        Row(Modifier.fillMaxWidth().background(Pc.NavyDark).padding(horizontal = 8.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(Modifier.fillMaxWidth().background(Fo.NavyDark).padding(horizontal = 8.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             HonorsTab.entries.forEach { t -> MiniChip(t.label, t == tab, Modifier.weight(1f)) { vm.go(Screen.Honors(t)) } }
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
@@ -70,14 +70,14 @@ fun HonorsScreen(vm: AppViewModel, tab: HonorsTab) {
 private fun HonoreeRow(c: Career, h: Honoree, lead: String? = null, showLine: Boolean = true) {
     val ours = h.you || h.teamId == c.userTeamId
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (lead != null) { Text(lead, style = PcType.label, modifier = Modifier.width(36.dp)) }
+        if (lead != null) { Text(lead, style = FoType.label, modifier = Modifier.width(36.dp)) }
         TeamBadge(c.info(h.teamId), size = 28.dp)
         HGap(8.dp)
         Column(Modifier.weight(1f)) {
-            Text(h.name, style = PcType.bodyStrong.copy(color = if (ours) Pc.Gold else Pc.Text), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(h.name, style = FoType.bodyStrong.copy(color = if (ours) Fo.Gold else Fo.Text), maxLines = 1, overflow = TextOverflow.Ellipsis)
             val sub = listOf(h.pos, h.year, c.info(h.teamId).school).filter { it.isNotBlank() }.joinToString(" · ")
-            Text(sub, style = PcType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (showLine && h.line.isNotBlank()) Text(h.line, style = PcType.small.copy(color = Pc.Muted), maxLines = 2)
+            Text(sub, style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (showLine && h.line.isNotBlank()) Text(h.line, style = FoType.small.copy(color = Fo.Muted), maxLines = 2)
         }
     }
 }
@@ -87,7 +87,7 @@ private fun HonoreeRow(c: Career, h: Honoree, lead: String? = null, showLine: Bo
 private fun Stepper(label: String, onPrev: (() -> Unit)?, onNext: (() -> Unit)?) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         SmallButton("‹", enabled = onPrev != null) { onPrev?.invoke() }
-        Text(label, style = PcType.title, modifier = Modifier.weight(1f).padding(horizontal = 8.dp), maxLines = 1, overflow = TextOverflow.Ellipsis,
+        Text(label, style = FoType.title, modifier = Modifier.weight(1f).padding(horizontal = 8.dp), maxLines = 1, overflow = TextOverflow.Ellipsis,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         SmallButton("›", enabled = onNext != null) { onNext?.invoke() }
     }
@@ -120,8 +120,8 @@ private fun AwardsTab(c: Career) {
     var showHistory by rememberSaveable { mutableStateOf(false) }
     if (seasons.isEmpty()) {
         PcCard(Modifier.fillMaxWidth()) {
-            Text("Awards night is in December", style = PcType.title)
-            Text("The Heisman, every position award, the coaching awards, All-Americans and all-conference teams are announced after the conference title games. Watch the race on the Leaders tab.", style = PcType.small)
+            Text("Awards night is in December", style = FoType.title)
+            Text("The Heisman, every position award, the coaching awards, All-Americans and all-conference teams are announced after the conference title games. Watch the race on the Leaders tab.", style = FoType.small)
         }
     } else {
         if (pick !in seasons) pick = seasons.first()
@@ -135,7 +135,7 @@ private fun AwardsTab(c: Career) {
     PcCard(Modifier.fillMaxWidth(), onClick = { showHistory = !showHistory }) {
         val list = Honors.history.heisman.sortedByDescending { it.year }
         (if (showHistory) list else list.take(5)).forEach { h -> KeyValue("${h.year} ${h.name} (${h.pos})", h.school) }
-        Text(if (showHistory) "Tap to collapse" else "Tap to see all ${list.size} winners since 1935", style = PcType.small.copy(color = Pc.Muted))
+        Text(if (showHistory) "Tap to collapse" else "Tap to see all ${list.size} winners since 1935", style = FoType.small.copy(color = Fo.Muted))
     }
 }
 
@@ -146,7 +146,7 @@ private fun SeasonAwards(c: Career, s: SeasonHonors) {
         PcCard(Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TeamBadge(c.info(s.champion), size = 36.dp); HGap(10.dp)
-                Column { Text("National champion", style = PcType.label); Text(c.info(s.champion).school, style = PcType.title) }
+                Column { Text("National champion", style = FoType.label); Text(c.info(s.champion).school, style = FoType.title) }
             }
         }
     }
@@ -157,13 +157,13 @@ private fun SeasonAwards(c: Career, s: SeasonHonors) {
             HonoreeRow(c, heisman.winner)
             if (s.heisman.isNotEmpty()) {
                 Gap(6.dp)
-                Row { Text("Voting", style = PcType.label, modifier = Modifier.weight(1f)); Text("1st", style = PcType.label, modifier = Modifier.width(44.dp)); Text("Pts", style = PcType.label, modifier = Modifier.width(52.dp)) }
+                Row { Text("Voting", style = FoType.label, modifier = Modifier.weight(1f)); Text("1st", style = FoType.label, modifier = Modifier.width(44.dp)); Text("Pts", style = FoType.label, modifier = Modifier.width(52.dp)) }
                 s.heisman.forEachIndexed { n, vote ->
                     Row(Modifier.padding(vertical = 2.dp)) {
-                        Text("${n + 1}. ${vote.who.name}, ${c.info(vote.who.teamId).abbr}", style = PcType.small.copy(color = if (vote.who.teamId == c.userTeamId) Pc.Gold else Pc.Text2),
+                        Text("${n + 1}. ${vote.who.name}, ${c.info(vote.who.teamId).abbr}", style = FoType.small.copy(color = if (vote.who.teamId == c.userTeamId) Fo.Gold else Fo.Text2),
                             modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text("${vote.first}", style = PcType.small, modifier = Modifier.width(44.dp))
-                        Text("${vote.points}", style = PcType.small, modifier = Modifier.width(52.dp))
+                        Text("${vote.first}", style = FoType.small, modifier = Modifier.width(44.dp))
+                        Text("${vote.points}", style = FoType.small, modifier = Modifier.width(52.dp))
                     }
                 }
             }
@@ -172,10 +172,10 @@ private fun SeasonAwards(c: Career, s: SeasonHonors) {
     SectionLabel("National awards")
     s.awards.filter { it.award != com.pocketcoach.engine.season.Award.HEISMAN }.forEach { a ->
         PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = a.winner.you || a.winner.teamId == c.userTeamId) {
-            Text(a.award.label, style = PcType.bodyStrong)
-            Text(a.award.blurb, style = PcType.small.copy(color = Pc.Muted))
+            Text(a.award.label, style = FoType.bodyStrong)
+            Text(a.award.blurb, style = FoType.small.copy(color = Fo.Muted))
             HonoreeRow(c, a.winner)
-            if (a.finalists.size > 1) Text("Finalists: " + a.finalists.drop(1).joinToString(", ") { "${it.name} (${c.info(it.teamId).abbr})" }, style = PcType.small)
+            if (a.finalists.size > 1) Text("Finalists: " + a.finalists.drop(1).joinToString(", ") { "${it.name} (${c.info(it.teamId).abbr})" }, style = FoType.small)
         }
     }
     var team by rememberSaveable { mutableIntStateOf(1) }
@@ -194,12 +194,12 @@ private fun SeasonAwards(c: Career, s: SeasonHonors) {
     val ch = s.conferences.firstOrNull { it.conference == conf } ?: s.conferences.firstOrNull()
     if (ch != null) {
         PcCard(Modifier.fillMaxWidth().padding(top = 6.dp)) {
-            ch.offensivePlayer?.let { Text("Offensive Player of the Year", style = PcType.label); HonoreeRow(c, it) }
-            ch.defensivePlayer?.let { Text("Defensive Player of the Year", style = PcType.label); HonoreeRow(c, it) }
-            ch.freshman?.let { Text("Freshman of the Year", style = PcType.label); HonoreeRow(c, it) }
-            ch.coach?.let { Text("Coach of the Year", style = PcType.label); HonoreeRow(c, it) }
+            ch.offensivePlayer?.let { Text("Offensive Player of the Year", style = FoType.label); HonoreeRow(c, it) }
+            ch.defensivePlayer?.let { Text("Defensive Player of the Year", style = FoType.label); HonoreeRow(c, it) }
+            ch.freshman?.let { Text("Freshman of the Year", style = FoType.label); HonoreeRow(c, it) }
+            ch.coach?.let { Text("Coach of the Year", style = FoType.label); HonoreeRow(c, it) }
             if (ch.team.isNotEmpty()) {
-                Text("First team", style = PcType.label, modifier = Modifier.padding(top = 8.dp))
+                Text("First team", style = FoType.label, modifier = Modifier.padding(top = 8.dp))
                 ch.team.forEach { spot -> HonoreeRow(c, spot.who, lead = spot.slot, showLine = false) }
             }
         }
@@ -219,8 +219,8 @@ private fun LeadersTab(vm: AppViewModel, c: Career) {
     PcCard(Modifier.fillMaxWidth()) {
         val watch = data?.first
         when {
-            watch == null -> Text("Adding up every box score in the country…", style = PcType.small)
-            watch.isEmpty() -> Text("The race starts with week 1.", style = PcType.small)
+            watch == null -> Text("Adding up every box score in the country…", style = FoType.small)
+            watch.isEmpty() -> Text("The race starts with week 1.", style = FoType.small)
             else -> watch.forEachIndexed { i, h -> HonoreeRow(c, h, lead = "${i + 1}.") }
         }
     }
@@ -229,17 +229,17 @@ private fun LeadersTab(vm: AppViewModel, c: Career) {
         Stat.RECORDS.forEach { s -> MiniChip(s.short, s == stat, Modifier) { stat = s } }
     }
     PcCard(Modifier.fillMaxWidth().padding(top = 6.dp)) {
-        Text(stat.label, style = PcType.label)
+        Text(stat.label, style = FoType.label)
         data?.second?.forEachIndexed { i, r ->
             Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("${i + 1}.", style = PcType.label, modifier = Modifier.width(32.dp))
+                Text("${i + 1}.", style = FoType.label, modifier = Modifier.width(32.dp))
                 TeamBadge(c.info(r.teamId), size = 24.dp); HGap(8.dp)
-                Text("${r.name} · ${r.pos.label}", style = PcType.body.copy(color = if (r.teamId == c.userTeamId) Pc.Gold else Pc.Text),
+                Text("${r.name} · ${r.pos.label}", style = FoType.body.copy(color = if (r.teamId == c.userTeamId) Fo.Gold else Fo.Text),
                     modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("%,d".format(r[stat]), style = PcType.bodyStrong)
+                Text("%,d".format(r[stat]), style = FoType.bodyStrong)
             }
         }
-        if (data?.second?.isEmpty() == true) Text("No games played yet this season.", style = PcType.small)
+        if (data?.second?.isEmpty() == true) Text("No games played yet this season.", style = FoType.small)
     }
 }
 
@@ -257,18 +257,18 @@ private fun RecordsTab(c: Career) {
     Gap(8.dp)
     val lines = Honors.book(c, book, scope)
     if (lines.isEmpty()) {
-        PcCard(Modifier.fillMaxWidth()) { Text("No records here yet. They fill in as seasons are played.", style = PcType.small) }
+        PcCard(Modifier.fillMaxWidth()) { Text("No records here yet. They fill in as seasons are played.", style = FoType.small) }
     }
     lines.forEach { l ->
         PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = l.inCareer && l.team == c.userTeam.school) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(l.label, style = PcType.label)
-                    Text(l.holder, style = PcType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(listOf(l.team, l.years, l.detail).filter { it.isNotBlank() }.joinToString(" · "), style = PcType.small, maxLines = 2)
-                    Text(if (l.real) "Real record" else "Set in your career", style = PcType.small.copy(color = if (l.real) Pc.Muted else Pc.Gold))
+                    Text(l.label, style = FoType.label)
+                    Text(l.holder, style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(listOf(l.team, l.years, l.detail).filter { it.isNotBlank() }.joinToString(" · "), style = FoType.small, maxLines = 2)
+                    Text(if (l.real) "Real record" else "Set in your career", style = FoType.small.copy(color = if (l.real) Fo.Muted else Fo.Gold))
                 }
-                Text("%,d".format(l.value), style = PcType.score)
+                Text("%,d".format(l.value), style = FoType.score)
             }
         }
     }
@@ -276,7 +276,7 @@ private fun RecordsTab(c: Career) {
     Text(
         if (book == RecordMark.FBS) "Official NCAA FBS records stand until someone in your career beats them."
         else "School books start with your career in ${Honors.state(c).seasons.minOfOrNull { it.season } ?: c.season} and include any real national record held by a player from this school.",
-        style = PcType.small.copy(color = Pc.Muted),
+        style = FoType.small.copy(color = Fo.Muted),
     )
 }
 
@@ -290,16 +290,16 @@ private fun RingTab(c: Career) {
     val ring = Honors.ringFor(c, school)
     if (ring.isEmpty()) {
         PcCard(Modifier.fillMaxWidth()) {
-            Text("No one in the Ring of Honor yet", style = PcType.bodyStrong)
-            Text("Schools honor Heisman winners, two-time first-team All-Americans, national award winners and career record holders when their careers end, and head coaches after a title or a long winning run.", style = PcType.small)
+            Text("No one in the Ring of Honor yet", style = FoType.bodyStrong)
+            Text("Schools honor Heisman winners, two-time first-team All-Americans, national award winners and career record holders when their careers end, and head coaches after a title or a long winning run.", style = FoType.small)
         }
     }
     ring.forEach { e ->
         PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = e.pos == "HC") {
-            Text(e.name, style = PcType.title)
-            Text("${e.pos} · ${e.years}", style = PcType.small)
-            Text(e.reason, style = PcType.small.copy(color = Pc.Gold))
-            Text(if (e.inducted == 0) "Real history" else "Inducted ${e.inducted}", style = PcType.small.copy(color = Pc.Muted))
+            Text(e.name, style = FoType.title)
+            Text("${e.pos} · ${e.years}", style = FoType.small)
+            Text(e.reason, style = FoType.small.copy(color = Fo.Gold))
+            Text(if (e.inducted == 0) "Real history" else "Inducted ${e.inducted}", style = FoType.small.copy(color = Fo.Muted))
         }
     }
 }
@@ -312,31 +312,31 @@ private fun HallTab(c: Career) {
     val r = Honors.coachResume(c)
     SectionLabel("Your Hall of Fame résumé")
     PcCard(Modifier.fillMaxWidth(), highlight = r.meets) {
-        Text("The real rule for coaches: 10 seasons as a head coach, 100 games, and a .600 winning percentage.", style = PcType.small)
+        Text("The real rule for coaches: 10 seasons as a head coach, 100 games, and a .600 winning percentage.", style = FoType.small)
         Gap(6.dp)
         KeyValue("Seasons as head coach", "${r.seasons} / 10")
         KeyValue("Games as head coach", "${r.games} / 100")
         KeyValue("Winning percentage", if (r.games == 0) "-" else ".%03d".format((r.pct * 1000).toInt()).replace(".1000", "1.000"))
         KeyValue("National titles", "${r.titles}")
-        Text(if (r.meets) "You meet the Hall of Fame standard." else "Keep building your case.", style = PcType.bodyStrong.copy(color = if (r.meets) Pc.Gold else Pc.Text2))
+        Text(if (r.meets) "You meet the Hall of Fame standard." else "Keep building your case.", style = FoType.bodyStrong.copy(color = if (r.meets) Fo.Gold else Fo.Text2))
     }
     SectionLabel("College Football Hall of Fame")
     if (st.hall.isEmpty()) {
         PcCard(Modifier.fillMaxWidth()) {
-            Text("No classes yet", style = PcType.bodyStrong)
-            Text("Like the real Hall, only first-team All-Americans can be chosen, ${st.hallWait} seasons after their college careers end. Up to six players make each class.", style = PcType.small)
+            Text("No classes yet", style = FoType.bodyStrong)
+            Text("Like the real Hall, only first-team All-Americans can be chosen, ${st.hallWait} seasons after their college careers end. Up to six players make each class.", style = FoType.small)
         }
     }
     st.hall.groupBy { it.classOf }.toSortedMap(compareByDescending { it }).forEach { (year, entries) ->
-        Text("Class of $year", style = PcType.label, modifier = Modifier.padding(top = 10.dp, bottom = 4.dp))
+        Text("Class of $year", style = FoType.label, modifier = Modifier.padding(top = 10.dp, bottom = 4.dp))
         entries.forEach { e ->
             PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = e.teamId == c.userTeamId) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     TeamBadge(c.info(e.teamId), size = 32.dp); HGap(10.dp)
                     Column {
-                        Text(e.name, style = PcType.title)
-                        Text("${e.pos} · ${c.info(e.teamId).school} · ${e.years}", style = PcType.small)
-                        Text(e.resume, style = PcType.small.copy(color = Pc.Gold))
+                        Text(e.name, style = FoType.title)
+                        Text("${e.pos} · ${c.info(e.teamId).school} · ${e.years}", style = FoType.small)
+                        Text(e.resume, style = FoType.small.copy(color = Fo.Gold))
                     }
                 }
             }

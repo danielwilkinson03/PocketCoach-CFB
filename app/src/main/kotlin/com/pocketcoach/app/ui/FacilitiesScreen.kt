@@ -58,18 +58,18 @@ fun FacilitiesContent(c: Career, onBack: () -> Unit, update: ((Career) -> Unit) 
                 val g = Facilities.grade(c)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("${c.userTeam.school} facilities", style = PcType.title)
-                        Text("No. ${Facilities.nationalRank(c)} in the country. Recruits who care about facilities see this grade.", style = PcType.small)
+                        Text("${c.userTeam.school} facilities", style = FoType.title)
+                        Text("No. ${Facilities.nationalRank(c)} in the country. Recruits who care about facilities see this grade.", style = FoType.small)
                     }
-                    Text(Facilities.gradeLetter(g), style = PcType.headline.copy(color = Pc.Gold))
+                    Text(Facilities.gradeLetter(g), style = FoType.headline.copy(color = Fo.Gold))
                 }
                 Gap(8.dp)
                 KeyValue("Facilities fund", Recruiting.money(st.fundK))
                 KeyValue("Donations next year", "about " + Recruiting.money(Facilities.yearlyIncomeK(c)))
-                Text("Donations come in each summer: more after winning seasons and with a bigger stadium.", style = PcType.small.copy(color = Pc.Muted))
+                Text("Donations come in each summer: more after winning seasons and with a bigger stadium.", style = FoType.small.copy(color = Fo.Muted))
             }
             Gap(8.dp)
-            msg?.let { Text(it, style = PcType.bodyStrong.copy(color = Pc.Gold)); Gap(6.dp) }
+            msg?.let { Text(it, style = FoType.bodyStrong.copy(color = Fo.Gold)); Gap(6.dp) }
             if (hc) {
                 val why = Facilities.canCampaign(c)
                 BigButton("Donor campaign", Modifier.fillMaxWidth(), enabled = why == null,
@@ -78,13 +78,13 @@ fun FacilitiesContent(c: Career, onBack: () -> Unit, update: ((Career) -> Unit) 
                 ToggleRow("Let the athletic director decide upgrades", st.adHandles) { on -> update { Facilities.state(it).adHandles = on } }
             } else {
                 PcCard(Modifier.fillMaxWidth()) {
-                    Text("As ${c.role.longLabel} you don't control the facilities budget. The athletic director and head coach decide upgrades each summer.", style = PcType.small)
+                    Text("As ${c.role.longLabel} you don't control the facilities budget. The athletic director and head coach decide upgrades each summer.", style = FoType.small)
                 }
             }
             SectionLabel("Your facilities")
             FacilityArea.entries.forEach { a -> AreaCard(update, c, a, hc) { msg = it } }
             Gap(6.dp)
-            Text("Projects open when the next season starts (stadium upgrades take two offseasons). Every facility wears down each year as other schools keep building, so plan renovations.", style = PcType.small.copy(color = Pc.Muted))
+            Text("Projects open when the next season starts (stadium upgrades take two offseasons). Every facility wears down each year as other schools keep building, so plan renovations.", style = FoType.small.copy(color = Fo.Muted))
         }
     }
 }
@@ -96,19 +96,19 @@ private fun AreaCard(update: ((Career) -> Unit) -> Unit, c: Career, a: FacilityA
     PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = project != null) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(a.label, style = PcType.bodyStrong)
-                Text(a.blurb, style = PcType.small)
+                Text(a.label, style = FoType.bodyStrong)
+                Text(a.blurb, style = FoType.small)
             }
-            Text("★".repeat(f.level) + "☆".repeat(Facilities.MAX_LEVEL - f.level), style = PcType.bodyStrong.copy(color = Pc.Gold))
+            Text("★".repeat(f.level) + "☆".repeat(Facilities.MAX_LEVEL - f.level), style = FoType.bodyStrong.copy(color = Fo.Gold))
         }
         Gap(4.dp)
-        Text("Condition ${f.condition}%" + if (f.condition < 40) " · worn out, works like one level lower" else "", style = PcType.small)
-        Meter(f.condition, color = if (f.condition >= 70) Pc.Good else if (f.condition >= 40) Pc.Gold else Pc.Bad)
+        Text("Condition ${f.condition}%" + if (f.condition < 40) " · worn out, works like one level lower" else "", style = FoType.small)
+        Meter(f.condition, color = if (f.condition >= 70) Fo.Good else if (f.condition >= 40) Fo.Gold else Fo.Bad)
         Gap(4.dp)
-        Text(a.effect, style = PcType.small.copy(color = Pc.Text2))
+        Text(a.effect, style = FoType.small.copy(color = Fo.Text2))
         if (project != null) {
             Gap(4.dp)
-            Text("${project.kind.label} under construction (${Recruiting.money(project.costK)}), ready for the ${project.readySeason} season.", style = PcType.small.copy(color = Pc.Gold))
+            Text("${project.kind.label} under construction (${Recruiting.money(project.costK)}), ready for the ${project.readySeason} season.", style = FoType.small.copy(color = Fo.Gold))
         } else if (hc) {
             Gap(6.dp)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

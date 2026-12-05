@@ -45,19 +45,19 @@ fun PostGameScreen(vm: AppViewModel) {
     var replay by remember { mutableStateOf<PlayRecord?>(null) }
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
-            Column(Modifier.fillMaxWidth().background(Pc.NavyDark).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("FINAL${if (sim.overtime > 0) " / ${if (sim.overtime > 1) "${sim.overtime}OT" else "OT"}" else ""}", style = PcType.label)
+            Column(Modifier.fillMaxWidth().background(Fo.NavyDark).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("FINAL${if (sim.overtime > 0) " / ${if (sim.overtime > 1) "${sim.overtime}OT" else "OT"}" else ""}", style = FoType.label)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     TeamBadge(away, 44.dp)
-                    Text("  ${sim.awayScore} - ${sim.homeScore}  ", style = PcType.headline)
+                    Text("  ${sim.awayScore} - ${sim.homeScore}  ", style = FoType.headline)
                     TeamBadge(home, 44.dp)
                 }
-                Text(if (userWon) "WIN" else "LOSS", style = PcType.title.copy(color = if (userWon) Pc.Good else Pc.Bad))
-                if (hg != null) Text(hg.title.uppercase(), style = PcType.label.copy(color = Pc.Gold))
+                Text(if (userWon) "WIN" else "LOSS", style = FoType.title.copy(color = if (userWon) Fo.Good else Fo.Bad))
+                if (hg != null) Text(hg.title.uppercase(), style = FoType.label.copy(color = Fo.Gold))
                 if (scenario != null) {
                     Text(
                         "${scenario.title.uppercase()}: ${if (userWon) "CHALLENGE BEATEN" else "CHALLENGE FAILED"}",
-                        style = PcType.label.copy(color = if (userWon) Pc.Gold else Pc.Text2),
+                        style = FoType.label.copy(color = if (userWon) Fo.Gold else Fo.Text2),
                     )
                 }
                 if (vm.exhibition == null) vm.career?.let { c ->
@@ -65,8 +65,8 @@ fun PostGameScreen(vm: AppViewModel) {
                     if (s != null && s.trophy.isNotEmpty()) {
                         val opp = if (home.id == c.userTeamId) away else home
                         Text(
-                            if (userWon) "🏆 The ${s.trophy} belongs to ${c.userTeam.school}" else "🏆 The ${s.trophy} goes to ${opp.school}",
-                            style = PcType.bodyStrong.copy(color = Pc.Gold),
+                            if (userWon) "The ${s.trophy} belongs to ${c.userTeam.school}" else "The ${s.trophy} goes to ${opp.school}",
+                            style = FoType.bodyStrong.copy(color = Fo.Gold),
                         )
                     }
                 }
@@ -82,25 +82,25 @@ fun PostGameScreen(vm: AppViewModel) {
                         val def = sim.team(r.offense.other()).info
                         val saved = vm.isSaved(vm.clipIdOf(r))
                         Row(
-                            Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(CardShape).background(Pc.Card).clickable { replay = r }
+                            Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(PanelShape).background(Fo.Card).clickable { replay = r }
                                 .heightIn(min = 56.dp).padding(horizontal = 10.dp, vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(Modifier.weight(1f)) {
-                                Text(Clip.headline(r, off.school, def.school) + if (saved) "  ★" else "", style = PcType.bodyStrong, maxLines = 2)
-                                Text("${r.period} ${GameSim.fmtClock(r.clock)} · ${r.situation}", style = PcType.small, maxLines = 1)
+                                Text(Clip.headline(r, off.school, def.school) + if (saved) "  · saved" else "", style = FoType.bodyStrong, maxLines = 2)
+                                Text("${r.period} ${GameSim.fmtClock(r.clock)} · ${r.situation}", style = FoType.small, maxLines = 1)
                             }
-                            Text("▶", style = PcType.title.copy(color = Pc.Gold))
+                            Text("▶", style = FoType.title.copy(color = Fo.Gold))
                         }
                     }
-                    Text("Your best plays can make the national Top 5 of the week.", style = PcType.small.copy(color = Pc.Muted))
+                    Text("Your best plays can make the national Top 5 of the week.", style = FoType.small.copy(color = Fo.Muted))
                 }
                 SectionLabel("Conditions")
                 PcCard(Modifier.fillMaxWidth()) {
-                    Text(sim.conditions.summary(), style = PcType.small)
-                    if (!sim.setup.neutralSite) Text("Crowd at the final whistle: ${sim.pulse.level.label.lowercase()}.", style = PcType.small)
+                    Text(sim.conditions.summary(), style = FoType.small)
+                    if (!sim.setup.neutralSite) Text("Crowd at the final whistle: ${sim.pulse.level.label.lowercase()}.", style = FoType.small)
                     val crowdFlags = sim.awayCrowdPenalties + sim.homeCrowdPenalties
-                    if (crowdFlags > 0) Text("Crowd-noise penalties: ${sim.setup.away.info.abbr} ${sim.awayCrowdPenalties}, ${sim.setup.home.info.abbr} ${sim.homeCrowdPenalties}.", style = PcType.small)
+                    if (crowdFlags > 0) Text("Crowd-noise penalties: ${sim.setup.away.info.abbr} ${sim.awayCrowdPenalties}, ${sim.setup.home.info.abbr} ${sim.homeCrowdPenalties}.", style = FoType.small)
                 }
                 Gap(10.dp)
                 StatsTabs(tab) { tab = it }
@@ -134,29 +134,29 @@ fun ReviewScreen(vm: AppViewModel) {
         ScreenHeader("${c.season} season review", onBack = null, right = { SmallButton("News") { vm.go(Screen.News(Screen.Review)) } })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
             PcCard(Modifier.fillMaxWidth(), highlight = true) {
-                Text("${c.userTeam.school}: ${c.userSeason.record}", style = PcType.title)
-                h?.let { Text(it.finish, style = PcType.bodyStrong.copy(color = Pc.Gold)) }
-                c.champion?.let { Text("National champion: ${c.info(it).school}", style = PcType.small) }
+                Text("${c.userTeam.school}: ${c.userSeason.record}", style = FoType.title)
+                h?.let { Text(it.finish, style = FoType.bodyStrong.copy(color = Fo.Gold)) }
+                c.champion?.let { Text("National champion: ${c.info(it).school}", style = FoType.small) }
             }
             SectionLabel("Your goals")
             PcCard(Modifier.fillMaxWidth()) {
                 c.goals.forEach { g ->
                     Row(Modifier.padding(vertical = 3.dp)) {
-                        Text(if (g.met == true) "✓" else "✗", style = PcType.bodyStrong.copy(color = if (g.met == true) Pc.Good else Pc.Bad), modifier = Modifier.width(24.dp))
-                        Text(g.text, style = PcType.body)
+                        Text(if (g.met == true) "✓" else "✗", style = FoType.bodyStrong.copy(color = if (g.met == true) Fo.Good else Fo.Bad), modifier = Modifier.width(24.dp))
+                        Text(g.text, style = FoType.body)
                     }
                 }
             }
             SectionLabel("Job security")
             PcCard(Modifier.fillMaxWidth()) {
-                Text("Hot seat", style = PcType.small)
-                Meter(c.hotSeat, color = if (c.hotSeat >= 70) Pc.Bad else if (c.hotSeat >= 45) Pc.Gold else Pc.Good)
+                Text("Hot seat", style = FoType.small)
+                Meter(c.hotSeat, color = if (c.hotSeat >= 70) Fo.Bad else if (c.hotSeat >= 45) Fo.Gold else Fo.Good)
                 Gap(6.dp)
                 Text(
                     if (c.fired) "You've been fired. You'll need to take a job elsewhere."
                     else if (c.missedGoalSeasons > 0) "The boss is not happy. Missing goals again could cost you your job."
                     else "The boss is pleased. Your job is safe.",
-                    style = PcType.bodyStrong.copy(color = if (c.fired) Pc.Bad else Pc.Text),
+                    style = FoType.bodyStrong.copy(color = if (c.fired) Fo.Bad else Fo.Text),
                 )
                 KeyValue("Reputation", "${c.reputation} / 100")
             }
@@ -173,7 +173,7 @@ fun ReviewScreen(vm: AppViewModel) {
 
 @Composable
 private fun StubCard(text: String) {
-    PcCard(Modifier.fillMaxWidth()) { Text(text, style = PcType.small) }
+    PcCard(Modifier.fillMaxWidth()) { Text(text, style = FoType.small) }
 }
 
 @Suppress("unused")

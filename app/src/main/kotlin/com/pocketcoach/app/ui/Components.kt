@@ -40,7 +40,9 @@ import androidx.compose.ui.unit.sp
 import com.pocketcoach.engine.model.Morale
 
 val CardShape = RoundedCornerShape(8.dp)
+val PanelShape = RoundedCornerShape(4.dp)
 
+/** A card on game day; a flat hairline panel on Front Office screens. */
 @Composable
 fun PcCard(
     modifier: Modifier = Modifier,
@@ -48,12 +50,16 @@ fun PcCard(
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    var m = modifier
-        .clip(CardShape)
-        .background(Pc.Card)
-    if (highlight) m = m.border(BorderStroke(2.dp, Pc.Gold), CardShape)
+    val studio = LocalStudio.current
+    val shape = if (studio) PanelShape else CardShape
+    var m = modifier.clip(shape).background(if (studio) Fo.Card else Pc.Card)
+    m = when {
+        highlight -> m.border(BorderStroke(if (studio) 1.dp else 2.dp, if (studio) Fo.Gold else Pc.Gold), shape)
+        studio -> m.border(BorderStroke(1.dp, Fo.Line), shape)
+        else -> m
+    }
     if (onClick != null) m = m.clickable(onClick = onClick)
-    Column(m.padding(14.dp), content = content)
+    Column(m.padding(if (studio) 12.dp else 14.dp), content = content)
 }
 
 @Composable
@@ -65,6 +71,22 @@ fun BigButton(
     sub: String? = null,
     onClick: () -> Unit,
 ) {
+    if (LocalStudio.current) {
+        // Front Office: the screen's one main action is a solid accent bar; everything else is outlined.
+        val bg = when { !enabled -> Fo.CardHi; gold -> LocalAccent.current; else -> Fo.Card }
+        val fg = if (!enabled) Fo.Faint else if (gold) onColor(LocalAccent.current) else Fo.Text
+        Column(
+            modifier.heightIn(min = 48.dp).clip(PanelShape).background(bg)
+                .then(if (gold && enabled) Modifier else Modifier.border(BorderStroke(1.dp, Fo.Line), PanelShape))
+                .clickable(enabled = enabled, onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Text(text, style = FoType.bodyStrong.copy(color = fg, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), textAlign = TextAlign.Center)
+            if (sub != null) Text(sub, style = FoType.small.copy(color = fg.copy(alpha = 0.8f)), textAlign = TextAlign.Center)
+        }
+        return
+    }
     val bg = when {
         !enabled -> Pc.Card.copy(alpha = 0.5f)
         gold -> Pc.Gold
@@ -88,6 +110,19 @@ fun BigButton(
 
 @Composable
 fun SmallButton(text: String, modifier: Modifier = Modifier, selected: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
+    if (LocalStudio.current) {
+        Box(
+            modifier.heightIn(min = 44.dp).clip(PanelShape)
+                .background(if (selected) Fo.CardHi else Color.Transparent)
+                .border(BorderStroke(1.dp, if (selected) LocalAccent.current else Fo.Line), PanelShape)
+                .clickable(enabled = enabled, onClick = onClick)
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(text, style = FoType.bodyStrong.copy(fontSize = 13.sp, color = if (!enabled) Fo.Faint else Fo.Text), textAlign = TextAlign.Center)
+        }
+        return
+    }
     Box(
         modifier
             .heightIn(min = 48.dp)
@@ -104,7 +139,8 @@ fun SmallButton(text: String, modifier: Modifier = Modifier, selected: Boolean =
 
 @Composable
 fun SectionLabel(text: String, modifier: Modifier = Modifier) {
-    Text(text.uppercase(), style = PcType.label, modifier = modifier.padding(top = 14.dp, bottom = 6.dp))
+    if (LocalStudio.current) Text(text.uppercase(), style = FoType.label, modifier = modifier.padding(top = 16.dp, bottom = 6.dp))
+    else Text(text.uppercase(), style = PcType.label, modifier = modifier.padding(top = 14.dp, bottom = 6.dp))
 }
 
 /** Team logos from the data pack (decoded once, then cached). Dark-background versions are preferred on our navy screens. */
@@ -129,7 +165,7 @@ fun TeamBadge(info: TeamInfo, size: Dp = 40.dp, onDark: Boolean = true) {
     } else {
         val color = teamColor(info.primaryColor)
         Box(Modifier.size(size).clip(CircleShape).background(color), contentAlignment = Alignment.Center) {
-            Text(info.abbr.take(4), style = PcType.label.copy(color = onColor(color), fontSize = (size.value / 3.4f).sp))
+            Text(info.abbr.take(4), style = PcType.label.copy(fontFamily = if (LocalStudio.current) PlexCondensed else Oswald, color = onColor(color), fontSize = (size.value / 3.4f).sp))
         }
     }
 }
@@ -142,22 +178,32 @@ fun starText(stars: Double): String {
 }
 
 @Composable
-fun Meter(value: Int, modifier: Modifier = Modifier, color: Color = Pc.Gold, height: Dp = 8.dp) {
-    Box(modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(4.dp)).background(Pc.NavyDark)) {
-        Box(Modifier.fillMaxWidth(value.coerceIn(0, 100) / 100f).height(height).clip(RoundedCornerShape(4.dp)).background(color))
+fun Meter(value: Int, modifier: Modifier = Modifier, color: Color = Color.Unspecified, height: Dp = 8.dp) {
+    val studio = LocalStudio.current
+    val h = if (studio) minOf(height, 4.dp) else height
+    val fill = if (color != Color.Unspecified) color else if (studio) LocalAccent.current else Pc.Gold
+    val shape = RoundedCornerShape(if (studio) 1.dp else 4.dp)
+    Box(modifier.fillMaxWidth().height(h).clip(shape).background(if (studio) Fo.Line else Pc.NavyDark)) {
+        Box(Modifier.fillMaxWidth(value.coerceIn(0, 100) / 100f).height(h).clip(shape).background(fill))
     }
 }
 
 fun moraleFace(m: Morale) = when (m) {
-    Morale.HAPPY -> "🙂"
-    Morale.NEUTRAL -> "😐"
-    Morale.UPSET -> "😠"
+    Morale.HAPPY -> "Happy"
+    Morale.NEUTRAL -> "Content"
+    Morale.UPSET -> "Unhappy"
+}
+
+fun moraleColor(m: Morale) = when (m) {
+    Morale.HAPPY -> Fo.Good
+    Morale.NEUTRAL -> Fo.Text2
+    Morale.UPSET -> Fo.Bad
 }
 
 fun energyColor(e: Int) = when {
-    e >= 80 -> Pc.Good
-    e >= 65 -> Pc.Gold
-    else -> Pc.Bad
+    e >= 80 -> Fo.Good
+    e >= 65 -> Fo.Gold
+    else -> Fo.Bad
 }
 
 @Composable
@@ -168,6 +214,13 @@ fun HGap(w: Dp = 10.dp) = Spacer(Modifier.width(w))
 
 @Composable
 fun KeyValue(k: String, v: String, modifier: Modifier = Modifier) {
+    if (LocalStudio.current) {
+        Row(modifier.fillMaxWidth().padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(k, style = FoType.small.copy(fontSize = 13.sp), modifier = Modifier.weight(1f))
+            Text(v, style = FoType.bodyStrong.copy(fontSize = 13.sp))
+        }
+        return
+    }
     Row(modifier.fillMaxWidth().padding(vertical = 3.dp)) {
         Text(k, style = PcType.small, modifier = Modifier.weight(1f))
         Text(v, style = PcType.bodyStrong)

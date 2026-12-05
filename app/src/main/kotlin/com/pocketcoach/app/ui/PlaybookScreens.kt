@@ -86,9 +86,9 @@ fun PlaybookScreen(vm: AppViewModel) {
 
     Column(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
         Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("‹ Back", style = PcType.bodyStrong.copy(color = Pc.Gold),
-                modifier = Modifier.clip(CardShape).clickable { vm.go(Screen.Hub(HubTab.TEAM)) }.padding(10.dp))
-            Text("MY PLAYBOOK", style = PcType.headline, modifier = Modifier.weight(1f).padding(start = 6.dp))
+            Text("‹ Back", style = FoType.bodyStrong.copy(color = Fo.Gold),
+                modifier = Modifier.clip(PanelShape).clickable { vm.go(Screen.Hub(HubTab.TEAM)) }.padding(10.dp))
+            Text("MY PLAYBOOK", style = FoType.headline, modifier = Modifier.weight(1f).padding(start = 6.dp))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             SmallButton("Offense (${book.offense.size})", Modifier.weight(1f), selected = offense) { offense = true; vm.playbookOffenseTab = true; choosing = false }
@@ -110,7 +110,7 @@ fun PlaybookScreen(vm: AppViewModel) {
                 Text(
                     if (offense) "No plays yet. Tap NEW PLAY, pick a formation or copy a play, then drag players, draw routes with your thumb and save. Your plays show up under ★ My plays when you call plays in a game."
                     else "No defenses yet. Tap NEW PLAY, start from any defense, then choose who rushes, who drops into which zone and who plays man. They show up under ★ My plays on game day.",
-                    style = PcType.small, modifier = Modifier.padding(8.dp),
+                    style = FoType.small, modifier = Modifier.padding(8.dp),
                 )
             }
             if (offense) {
@@ -150,13 +150,13 @@ private fun SavedPlayCard(
     name: String, sub: String, blurb: String, deleteArmed: Boolean,
     art: @Composable (Modifier) -> Unit, onEdit: () -> Unit, onCopy: () -> Unit, onDelete: () -> Unit,
 ) {
-    Column(Modifier.fillMaxWidth().clip(CardShape).background(Pc.Card)) {
+    Column(Modifier.fillMaxWidth().clip(PanelShape).background(Fo.Card)) {
         Column(Modifier.clickable(onClick = onEdit).padding(horizontal = 12.dp, vertical = 8.dp)) {
-            Text(name.uppercase(), style = PcType.title.copy(fontSize = 18.sp))
-            Text(sub, style = PcType.small)
+            Text(name.uppercase(), style = FoType.title.copy(fontSize = 18.sp))
+            Text(sub, style = FoType.small)
         }
         art(Modifier.fillMaxWidth().height(130.dp))
-        Text(blurb, style = PcType.small.copy(fontSize = 12.sp), modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
+        Text(blurb, style = FoType.small.copy(fontSize = 12.sp), modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
         Row(Modifier.padding(8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             MiniChip("✎ Edit", false, Modifier.weight(1f), onEdit)
             MiniChip("⧉ Copy", false, Modifier.weight(1f), onCopy)
@@ -168,8 +168,8 @@ private fun SavedPlayCard(
 @Composable
 private fun NewOffenseChooser(onPick: (CustomOffense) -> Unit, id: String, name: String) {
     PcCard {
-        Text("START FROM A FORMATION", style = PcType.label)
-        Text("Everyone blocks until you give them a job.", style = PcType.small)
+        Text("START FROM A FORMATION", style = FoType.label)
+        Text("Everyone blocks until you give them a job.", style = FoType.small)
         Gap(6.dp)
         Formation.entries.chunked(2).forEach { row ->
             Row(Modifier.padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -178,10 +178,10 @@ private fun NewOffenseChooser(onPick: (CustomOffense) -> Unit, id: String, name:
             }
         }
         Gap(10.dp)
-        Text("OR COPY A PLAY AND CHANGE IT", style = PcType.label)
+        Text("OR COPY A PLAY AND CHANGE IT", style = FoType.label)
         Gap(6.dp)
         OffConcept.entries.forEach { concept ->
-            Text(concept.label, style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.padding(top = 4.dp))
+            Text(concept.label, style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp))
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Playbook.offense.filter { it.concept == concept }.forEach { p ->
                     MiniChip(p.name, false, Modifier) { onPick(CustomPlays.fromPlaybook(id, "${p.name} (mine)", p)) }
@@ -194,11 +194,11 @@ private fun NewOffenseChooser(onPick: (CustomOffense) -> Unit, id: String, name:
 @Composable
 private fun NewDefenseChooser(onPick: (CustomDefense) -> Unit, id: String, name: String) {
     PcCard {
-        Text("START FROM A DEFENSE", style = PcType.label)
-        Text("Then change who rushes, where the zones sit and who plays man.", style = PcType.small)
+        Text("START FROM A DEFENSE", style = FoType.label)
+        Text("Then change who rushes, where the zones sit and who plays man.", style = FoType.small)
         Gap(6.dp)
         DefCall.entries.forEach { cat ->
-            Text(cat.label, style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.padding(top = 4.dp))
+            Text(cat.label, style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp))
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Playbook.defense.filter { it.category == cat }.forEach { d ->
                     MiniChip(d.name, false, Modifier) { onPick(CustomPlays.fromPlaybook(id, if (d.id == "c3_sky") name else "${d.name} (mine)", d)) }
@@ -398,12 +398,12 @@ fun OffenseEditor(initial: CustomOffense, onSave: (CustomOffense) -> Unit, onCan
                 offPlay.reads.forEachIndexed { i, k ->
                     val at = play.spots[k] ?: return@forEachIndexed
                     val o = fm.px(at)
-                    drawCircle(Pc.NavyDark, r * 0.75f, Offset(o.x + r * 1.3f, o.y + r * 1.2f))
+                    drawCircle(Fo.NavyDark, r * 0.75f, Offset(o.x + r * 1.3f, o.y + r * 1.2f))
                     val t = measurer.measure("${i + 1}", TextStyle(color = ReadGold, fontSize = 11.sp, fontWeight = FontWeight.Bold))
                     drawText(t, topLeft = Offset(o.x + r * 1.3f - t.size.width / 2f, o.y + r * 1.2f - t.size.height / 2f))
                 }
                 // Selection ring.
-                s?.let { k -> play.spots[k]?.let { drawCircle(Pc.Gold, r * 1.7f, fm.px(it), style = Stroke(4f)) } }
+                s?.let { k -> play.spots[k]?.let { drawCircle(Fo.Gold, r * 1.7f, fm.px(it), style = Stroke(4f)) } }
             }
         }
 
@@ -424,11 +424,11 @@ fun OffenseEditor(initial: CustomOffense, onSave: (CustomOffense) -> Unit, onCan
                         OffTool.ROUTE -> "Tap a receiver or back, then draw his route with your thumb."
                         OffTool.MOTION -> "Tap a receiver or back, then drag him to where he should be at the snap. The zigzag shows his motion."
                         OffTool.HOLE -> "Tap or drag along the line to aim the run."
-                    }, style = PcType.small,
+                    }, style = FoType.small,
                 )
-                s in Slots.line -> Text("Linemen block. On passes they protect the quarterback, on runs they block toward the run lane.", style = PcType.small)
+                s in Slots.line -> Text("Linemen block. On passes they protect the quarterback, on runs they block toward the run lane.", style = FoType.small)
                 s == Slots.QB -> {
-                    Text("QUARTERBACK", style = PcType.label)
+                    Text("QUARTERBACK", style = FoType.label)
                     Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         val qy = play.spots.getValue(Slots.QB).y
                         MiniChip("Under center", qy > -2f, Modifier.weight(1f)) { change(moveQb(play, -1.3f)) }
@@ -436,7 +436,7 @@ fun OffenseEditor(initial: CustomOffense, onSave: (CustomOffense) -> Unit, onCan
                         MiniChip("Shotgun", qy <= -4.5f, Modifier.weight(1f)) { change(moveQb(play, -5f)) }
                     }
                     if (play.trick == TrickPlay.PHILLY_SPECIAL) {
-                        Text("Philly Special: the quarterback slips out as a receiver. Draw his route or pick one.", style = PcType.small, modifier = Modifier.padding(top = 6.dp))
+                        Text("Philly Special: the quarterback slips out as a receiver. Draw his route or pick one.", style = FoType.small, modifier = Modifier.padding(top = 6.dp))
                         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             MiniChip("✎ Draw", tool == OffTool.ROUTE, Modifier) { tool = OffTool.ROUTE }
                             listOf(Routes.flat, Routes.arrow, Routes.swing, Routes.wheel, Routes.seam).forEach { r ->
@@ -476,21 +476,21 @@ fun OffenseEditor(initial: CustomOffense, onSave: (CustomOffense) -> Unit, onCan
             }
             Gap(10.dp)
             // ---- the whole play ----
-            Text("THE PLAY", style = PcType.label)
+            Text("THE PLAY", style = FoType.label)
             val run = play.run
             if (run != null) {
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     RunScheme.entries.forEach { sc -> MiniChip(sc.label, run.scheme == sc, Modifier) { change(play.copy(run = run.copy(scheme = sc))) } }
                     MiniChip("Make it a pass", false, Modifier) { change(play.copy(run = null)) }
                 }
-                Text(schemeHelp(run.scheme), style = PcType.small.copy(fontSize = 12.sp, color = Pc.Muted), modifier = Modifier.padding(top = 2.dp))
+                Text(schemeHelp(run.scheme), style = FoType.small.copy(fontSize = 12.sp, color = Fo.Muted), modifier = Modifier.padding(top = 2.dp))
             } else {
                 Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     MiniChip(if (play.playAction) "✓ Play action fake" else "Play action fake", play.playAction, Modifier.weight(1f)) { change(play.copy(playAction = !play.playAction)) }
                 }
             }
             // Trick plays: only the ones that fit a pass (or a run) are offered.
-            Text("Trick play", style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.padding(top = 6.dp))
+            Text("Trick play", style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 6.dp))
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 val trick = play.trick?.takeIf { it.isPass == (run == null) }
                 MiniChip("None", trick == null, Modifier) { change(play.copy(trick = null)) }
@@ -499,7 +499,7 @@ fun OffenseEditor(initial: CustomOffense, onSave: (CustomOffense) -> Unit, onCan
                 }
             }
             play.trick?.takeIf { it.isPass == (run == null) }?.let { t ->
-                Text(t.blurb + trickNote(t), style = PcType.small.copy(fontSize = 12.sp, color = Pc.Muted))
+                Text(t.blurb + trickNote(t), style = FoType.small.copy(fontSize = 12.sp, color = Fo.Muted))
             }
             Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 val options = listOf<OffConcept?>(null) + OffConcept.entries.filter { it.isPass == (run == null) && it != OffConcept.TRICK }
@@ -511,10 +511,10 @@ fun OffenseEditor(initial: CustomOffense, onSave: (CustomOffense) -> Unit, onCan
                 MiniChip("⇆ Mirror", false, Modifier.weight(1f)) { change(mirror(play)) }
             }
             Text("Call type sets the quarterback's drop and timing, and which tab the play shows under on game day.",
-                style = PcType.small.copy(fontSize = 12.sp, color = Pc.Muted), modifier = Modifier.padding(top = 2.dp))
+                style = FoType.small.copy(fontSize = 12.sp, color = Fo.Muted), modifier = Modifier.padding(top = 2.dp))
             Gap(10.dp)
             val problems = CustomPlays.problems(play)
-            problems.forEach { Text("• $it", style = PcType.small.copy(color = Pc.Bad)) }
+            problems.forEach { Text("• $it", style = FoType.small.copy(color = Fo.Bad)) }
             BigButton("Save play", Modifier.fillMaxWidth().padding(top = 6.dp), gold = true, enabled = problems.isEmpty()) { onSave(play) }
             Gap(20.dp)
         }
@@ -574,7 +574,7 @@ private fun PlayerJobPanel(
         route != null -> "runs a ${CustomPlays.routeName(route, start.x, start.y).lowercase()}" + play.reads.indexOf(s).let { if (it >= 0) ", read #${it + 1}" else "" }
         else -> "blocks"
     }
-    Text("${slotName(s, label).uppercase()} · $job", style = PcType.label.copy(color = Pc.Gold))
+    Text("${slotName(s, label).uppercase()} · $job", style = FoType.label.copy(color = Fo.Gold))
     Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         MiniChip("✎ Draw", false, Modifier.weight(1f), onDrawTool)
         MiniChip("Block", route == null && play.run?.carrier != s, Modifier.weight(1f), onBlock)
@@ -584,7 +584,7 @@ private fun PlayerJobPanel(
     if (play.motion?.slot == s) {
         Row(Modifier.padding(top = 4.dp)) { MiniChip("Remove motion", false, Modifier.weight(1f), onMotionOff) }
     }
-    Text("Route tree", style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.padding(top = 6.dp))
+    Text("Route tree", style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 6.dp))
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         routeTree.forEach { r -> MiniChip(r.name, route != null && CustomPlays.routeName(route, start.x, start.y) == r.name, Modifier) { onRoute(r) } }
     }
@@ -659,8 +659,8 @@ fun DefenseEditor(initial: CustomDefense, onSave: (CustomDefense) -> Unit, onCan
                 drawLine(Pc.Los.copy(alpha = 0.7f), fm.px(Pt(-26.6f, 0f)), fm.px(Pt(26.6f, 0f)), 3f)
                 drawPlayArt(PlayArt.defense(defPlay), ghost, fm::px, r)
                 sel?.let { k ->
-                    drawCircle(Pc.Gold, r * 1.7f, fm.px(PlayArt.defenseSpot(k)), style = Stroke(4f))
-                    play.zones[k]?.takeIf { play.jobs[k] == DefJob.ZONE }?.let { drawCircle(Pc.Gold, r * 1.2f, fm.px(it), style = Stroke(3f)) }
+                    drawCircle(Fo.Gold, r * 1.7f, fm.px(PlayArt.defenseSpot(k)), style = Stroke(4f))
+                    play.zones[k]?.takeIf { play.jobs[k] == DefJob.ZONE }?.let { drawCircle(Fo.Gold, r * 1.2f, fm.px(it), style = Stroke(3f)) }
                 }
             }
         }
@@ -677,10 +677,10 @@ fun DefenseEditor(initial: CustomDefense, onSave: (CustomDefense) -> Unit, onCan
             Gap(6.dp)
             val s = sel
             if (s == null) {
-                Text("Tap a defender to give him a job: rush the passer, drop into a zone, or play man. Drag a zone bubble to move it.", style = PcType.small)
+                Text("Tap a defender to give him a job: rush the passer, drop into a zone, or play man. Drag a zone bubble to move it.", style = FoType.small)
             } else {
                 val job = play.jobs[s] ?: DefJob.ZONE
-                Text("${defName(s).uppercase()} · ${job.label.lowercase()}", style = PcType.label.copy(color = Pc.Gold))
+                Text("${defName(s).uppercase()} · ${job.label.lowercase()}", style = FoType.label.copy(color = Fo.Gold))
                 Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     DefJob.entries.forEach { j ->
                         MiniChip(if (j == DefJob.RUSH && PlayArt.defenseSpot(s).y > 2f) "Blitz" else j.label, job == j, Modifier.weight(1f)) {
@@ -691,20 +691,20 @@ fun DefenseEditor(initial: CustomDefense, onSave: (CustomDefense) -> Unit, onCan
                 }
                 when (job) {
                     DefJob.ZONE -> {
-                        Text("Zone spot (or drag the bubble)", style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.padding(top = 6.dp))
+                        Text("Zone spot (or drag the bubble)", style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 6.dp))
                         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             val side = PlayArt.defenseSpot(s).x.let { if (it < 0f) -1f else 1f }
                             zonePresets.forEach { (n, pt) -> MiniChip(n, false, Modifier) { change(play.copy(zones = play.zones + (s to Pt(pt.x * side, pt.y)))) } }
                         }
                     }
-                    DefJob.MAN -> Text("He locks onto the nearest receiver and follows him wherever he goes.", style = PcType.small, modifier = Modifier.padding(top = 4.dp))
-                    DefJob.RUSH -> Text("He attacks the quarterback (or the ball carrier on a run).", style = PcType.small, modifier = Modifier.padding(top = 4.dp))
+                    DefJob.MAN -> Text("He locks onto the nearest receiver and follows him wherever he goes.", style = FoType.small, modifier = Modifier.padding(top = 4.dp))
+                    DefJob.RUSH -> Text("He attacks the quarterback (or the ball carrier on a run).", style = FoType.small, modifier = Modifier.padding(top = 4.dp))
                 }
             }
             Gap(10.dp)
-            Text("THE DEFENSE", style = PcType.label)
+            Text("THE DEFENSE", style = FoType.label)
             val deep = defPlay.zones.values.count { it.deep }
-            Text("${defPlay.rushers.size} rush · $deep deep · ${if (defPlay.man) "man coverage" else "zone coverage"}", style = PcType.small)
+            Text("${defPlay.rushers.size} rush · $deep deep · ${if (defPlay.man) "man coverage" else "zone coverage"}", style = FoType.small)
             Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 val options = listOf<DefCall?>(null) + DefCall.entries
                 MiniChip("Call type: ${play.callOverride?.label ?: "${CustomPlays.autoCall(defPlay).label} (auto)"}", play.callOverride != null, Modifier.weight(1f)) {
@@ -712,13 +712,13 @@ fun DefenseEditor(initial: CustomDefense, onSave: (CustomDefense) -> Unit, onCan
                 }
             }
             Text("Call type decides the look you show before the snap and which tab it sits under on game day.",
-                style = PcType.small.copy(fontSize = 12.sp, color = Pc.Muted), modifier = Modifier.padding(top = 2.dp))
+                style = FoType.small.copy(fontSize = 12.sp, color = Fo.Muted), modifier = Modifier.padding(top = 2.dp))
             val warn = when {
                 defPlay.rushers.size < 3 -> "Fewer than 3 rushers: the quarterback will have all day."
                 defPlay.rushers.size > 7 -> "More than 7 rushers leaves almost nobody in coverage."
                 else -> null
             }
-            warn?.let { Text("• $it", style = PcType.small.copy(color = Pc.Gold), modifier = Modifier.padding(top = 6.dp)) }
+            warn?.let { Text("• $it", style = FoType.small.copy(color = Fo.Gold), modifier = Modifier.padding(top = 6.dp)) }
             BigButton("Save defense", Modifier.fillMaxWidth().padding(top = 8.dp), gold = true) { onSave(play) }
             Gap(20.dp)
         }
@@ -738,10 +738,10 @@ private fun defName(k: String) = when (k) {
 @Composable
 private fun EditorTopBar(name: String, sub: String, onBack: () -> Unit, onRename: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("‹", style = PcType.headline.copy(color = Pc.Gold), modifier = Modifier.width(44.dp).clip(CardShape).clickable(onClick = onBack).padding(horizontal = 12.dp, vertical = 2.dp))
-        Column(Modifier.weight(1f).clip(CardShape).clickable(onClick = onRename).padding(horizontal = 6.dp, vertical = 2.dp)) {
-            Text(name.uppercase() + "  ✎", style = PcType.title.copy(fontSize = 18.sp), maxLines = 1)
-            Text(sub, style = PcType.small.copy(fontSize = 12.sp), maxLines = 1)
+        Text("‹", style = FoType.headline.copy(color = Fo.Gold), modifier = Modifier.width(44.dp).clip(PanelShape).clickable(onClick = onBack).padding(horizontal = 12.dp, vertical = 2.dp))
+        Column(Modifier.weight(1f).clip(PanelShape).clickable(onClick = onRename).padding(horizontal = 6.dp, vertical = 2.dp)) {
+            Text(name.uppercase() + "  ✎", style = FoType.title.copy(fontSize = 18.sp), maxLines = 1)
+            Text(sub, style = FoType.small.copy(fontSize = 12.sp), maxLines = 1)
         }
     }
 }
@@ -751,11 +751,11 @@ private fun RenameDialog(current: String, onDone: (String) -> Unit) {
     var text by remember { mutableStateOf(current) }
     AlertDialog(
         onDismissRequest = { onDone("") },
-        title = { Text("Name this play", style = PcType.title) },
+        title = { Text("Name this play", style = FoType.title) },
         text = { OutlinedTextField(text, { text = it.take(28) }, singleLine = true) },
-        confirmButton = { TextButton(onClick = { onDone(text) }) { Text("SAVE NAME", style = PcType.label.copy(color = Pc.Gold)) } },
-        dismissButton = { TextButton(onClick = { onDone("") }) { Text("CANCEL", style = PcType.label) } },
-        containerColor = Pc.Card,
+        confirmButton = { TextButton(onClick = { onDone(text) }) { Text("SAVE NAME", style = FoType.label.copy(color = Fo.Gold)) } },
+        dismissButton = { TextButton(onClick = { onDone("") }) { Text("CANCEL", style = FoType.label) } },
+        containerColor = Fo.Card,
     )
 }
 
@@ -763,11 +763,11 @@ private fun RenameDialog(current: String, onDone: (String) -> Unit) {
 private fun LeaveDialog(onLeave: () -> Unit, onStay: () -> Unit) {
     AlertDialog(
         onDismissRequest = onStay,
-        title = { Text("Leave without saving?", style = PcType.title) },
-        text = { Text("Your changes to this play will be lost.", style = PcType.body) },
-        confirmButton = { TextButton(onClick = onStay) { Text("KEEP EDITING", style = PcType.label.copy(color = Pc.Gold)) } },
-        dismissButton = { TextButton(onClick = onLeave) { Text("LEAVE", style = PcType.label) } },
-        containerColor = Pc.Card,
+        title = { Text("Leave without saving?", style = FoType.title) },
+        text = { Text("Your changes to this play will be lost.", style = FoType.body) },
+        confirmButton = { TextButton(onClick = onStay) { Text("KEEP EDITING", style = FoType.label.copy(color = Fo.Gold)) } },
+        dismissButton = { TextButton(onClick = onLeave) { Text("LEAVE", style = FoType.label) } },
+        containerColor = Fo.Card,
     )
 }
 

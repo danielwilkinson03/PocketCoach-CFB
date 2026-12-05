@@ -64,7 +64,7 @@ internal fun ForecastLine(wx: GameConditions, crowd: CrowdSetup, userHome: Boole
             wx.summary(),
             if (neutral) "Neutral site" else if (userHome) "Home crowd: ${level.label}" else "Road crowd: ${level.label}",
         ).joinToString(" · "),
-        style = PcType.small.copy(color = Pc.Text2),
+        style = FoType.small.copy(color = Fo.Text2),
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
     )
@@ -74,26 +74,26 @@ internal fun ForecastLine(wx: GameConditions, crowd: CrowdSetup, userHome: Boole
 @Composable
 internal fun ConditionsCard(wx: GameConditions, crowd: CrowdSetup, userHome: Boolean, neutral: Boolean) {
     PcCard(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-        Text("GAME-DAY CONDITIONS", style = PcType.label.copy(color = Pc.Gold))
-        Text(kickoffText(wx), style = PcType.bodyStrong)
-        Text(wx.summary() + (if (wx.turf) " · Turf" else if (!wx.indoor) " · Grass" else ""), style = PcType.title.copy(fontSize = 18.sp))
-        wx.impacts().forEach { Text("• $it", style = PcType.small) }
+        Text("GAME-DAY CONDITIONS", style = FoType.label.copy(color = Fo.Gold))
+        Text(kickoffText(wx), style = FoType.bodyStrong)
+        Text(wx.summary() + (if (wx.turf) " · Turf" else if (!wx.indoor) " · Grass" else ""), style = FoType.title.copy(fontSize = 18.sp))
+        wx.impacts().forEach { Text("• $it", style = FoType.small) }
         Gap(8.dp)
         val level = PulseLevel.of(crowd.base.toDouble())
-        Text("STADIUM PULSE", style = PcType.label.copy(color = Pc.Gold))
+        Text("STADIUM PULSE", style = FoType.label.copy(color = Fo.Gold))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(if (neutral) "Neutral site" else level.label.uppercase(), style = PcType.title.copy(fontSize = 18.sp, color = pulseColor(level)))
+            Text(if (neutral) "Neutral site" else level.label.uppercase(), style = FoType.title.copy(fontSize = 18.sp, color = pulseColor(level)))
             HGap(10.dp)
             Meter(crowd.base, Modifier.weight(1f), color = pulseColor(level))
         }
-        if (crowd.reasons.isNotEmpty() && !neutral) Text(crowd.reasons.joinToString(" · "), style = PcType.small)
+        if (crowd.reasons.isNotEmpty() && !neutral) Text(crowd.reasons.joinToString(" · "), style = FoType.small)
         Text(
             when {
                 neutral -> "Both fan bases split the stands. Noise won't decide this one."
                 userHome -> "Your crowd is a weapon: when it's loud their offense jumps early, misses calls and their QB gets rattled. Big plays and third-down stops make it louder."
                 else -> "Hostile road crowd. Expect false starts and a crackling headset on big downs. Use the silent count when it gets loud (fewer false starts, but your line gets off the ball a step late). Quiet them with early scores."
             },
-            style = PcType.small.copy(color = Pc.Text2),
+            style = FoType.small.copy(color = Fo.Text2),
         )
     }
 }

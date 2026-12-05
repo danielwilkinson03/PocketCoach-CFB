@@ -38,15 +38,15 @@ fun DailyMomentCard(vm: AppViewModel) {
     val playedToday = save.dailyLastDay == today
     PcCard(Modifier.fillMaxWidth().padding(vertical = 4.dp), highlight = !playedToday, onClick = { vm.go(Screen.HistoricBrief(g.id, daily = true)) }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("TODAY'S MOMENT", style = PcType.label.copy(color = Pc.Gold), modifier = Modifier.weight(1f))
-            Text(if (save.dailyStreak > 0) "🔥 ${save.dailyStreak} day streak" else "Start a streak", style = PcType.small)
+            Text("TODAY'S MOMENT", style = FoType.label.copy(color = Fo.Gold), modifier = Modifier.weight(1f))
+            Text(if (save.dailyStreak > 0) "🔥 ${save.dailyStreak} day streak" else "Start a streak", style = FoType.small)
         }
-        Text(g.title, style = PcType.bodyStrong)
-        Text("${teamName(vm.pack, g.userId)} vs ${teamName(vm.pack, g.opponentId)} · ${g.dateText}", style = PcType.small)
+        Text(g.title, style = FoType.bodyStrong)
+        Text("${teamName(vm.pack, g.userId)} vs ${teamName(vm.pack, g.opponentId)} · ${g.dateText}", style = FoType.small)
         Text(
             if (playedToday) (if (save.dailyLastWon) "✓ Won today. Come back tomorrow for a new one." else "Lost today. Replay it for fun; the streak counts your first try.")
             else "One try counts for your streak. A new moment every day.",
-            style = PcType.small.copy(color = if (playedToday && save.dailyLastWon) Pc.Good else Pc.Muted),
+            style = FoType.small.copy(color = if (playedToday && save.dailyLastWon) Fo.Good else Fo.Muted),
         )
     }
 }
@@ -62,10 +62,10 @@ fun HistoricListScreen(vm: AppViewModel) {
             item {
                 Gap(6.dp)
                 val won = Historic.games.count { (save.historicWins[it.id] ?: 0) > 0 }
-                Text("Won $won of ${Historic.games.size}", style = PcType.bodyStrong.copy(color = Pc.Gold))
+                Text("Won $won of ${Historic.games.size}", style = FoType.bodyStrong.copy(color = Fo.Gold))
                 Text(
                     "Real games, the real score, clock and spot, and the players who were on the field. Call it your way, then see what really happened.",
-                    style = PcType.small,
+                    style = FoType.small,
                 )
                 GradeTally(save)
             }
@@ -82,7 +82,7 @@ private fun GradeTally(save: ExhibitionSave) {
     Gap(4.dp)
     Text(
         "Your calls so far: " + CallGrader.Grade.entries.joinToString(" · ") { "${save.gradeCounts[it.name] ?: 0} ${it.label.substringBefore(' ').lowercase()}" },
-        style = PcType.small.copy(color = Pc.Text2),
+        style = FoType.small.copy(color = Fo.Text2),
     )
 }
 
@@ -95,14 +95,14 @@ internal fun HistoricRow(pack: DataPack, g: HistoricGame, save: ExhibitionSave, 
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (me != null) { TeamBadge(me, 36.dp); HGap(8.dp) }
             Column(Modifier.weight(1f)) {
-                Text(g.title, style = PcType.bodyStrong)
-                Text("${g.season} ${teamName(pack, g.userId)} vs ${teamName(pack, g.opponentId)} · ${g.dateText}", style = PcType.small)
+                Text(g.title, style = FoType.bodyStrong)
+                Text("${g.season} ${teamName(pack, g.userId)} vs ${teamName(pack, g.opponentId)} · ${g.dateText}", style = FoType.small)
             }
         }
-        Text(Historic.situationText(g, pack), style = PcType.small.copy(color = Pc.Text2))
+        Text(Historic.situationText(g, pack), style = FoType.small.copy(color = Fo.Text2))
         Text(
             if (wins > 0) "✓ Won $wins of $tries tries" else if (tries > 0) "Not won yet · $tries tries" else "Not tried yet",
-            style = PcType.small.copy(color = if (wins > 0) Pc.Good else Pc.Muted),
+            style = FoType.small.copy(color = if (wins > 0) Fo.Good else Fo.Muted),
         )
     }
 }
@@ -125,8 +125,8 @@ fun HistoricBriefScreen(vm: AppViewModel, id: String, daily: Boolean) {
                         TeamBadge(me)
                         HGap()
                         Column(Modifier.weight(1f)) {
-                            Text("${g.season} ${me.school}", style = PcType.bodyStrong)
-                            Text("OVR ${g.ratings[me.id] ?: me.overall} · vs ${g.season} ${opp.school} (OVR ${g.ratings[opp.id] ?: opp.overall})", style = PcType.small)
+                            Text("${g.season} ${me.school}", style = FoType.bodyStrong)
+                            Text("OVR ${g.ratings[me.id] ?: me.overall} · vs ${g.season} ${opp.school} (OVR ${g.ratings[opp.id] ?: opp.overall})", style = FoType.small)
                         }
                     }
                 }
@@ -135,17 +135,17 @@ fun HistoricBriefScreen(vm: AppViewModel, id: String, daily: Boolean) {
             PcCard(Modifier.fillMaxWidth()) {
                 for (tid in listOf(g.userId, g.opponentId)) {
                     val names = g.players[tid].orEmpty().filter { it.pos in setOf("QB", "RB", "WR", "TE") || it.star > 0 }.take(6)
-                    Text(teamName(pack, tid), style = PcType.label)
-                    Text(names.joinToString(", ") { "${it.f} ${it.l} (${it.pos})" }, style = PcType.small)
+                    Text(teamName(pack, tid), style = FoType.label)
+                    Text(names.joinToString(", ") { "${it.f} ${it.l} (${it.pos})" }, style = FoType.small)
                     Gap(6.dp)
                 }
-                Text("Linemen and others the box score doesn't list are filled in around them.", style = PcType.small.copy(color = Pc.Muted))
+                Text("Linemen and others the box score doesn't list are filled in around them.", style = FoType.small.copy(color = Fo.Muted))
             }
             SectionLabel("How it works")
             Text(
                 "You call every snap as head coach. In the last six minutes each call is graded by how much win chance it kept, " +
                     "from Great to Costly, before you see how it turned out. After the final whistle you'll see what really happened.",
-                style = PcType.small,
+                style = FoType.small,
             )
             Gap(12.dp)
         }
@@ -160,17 +160,17 @@ fun HistoricBriefScreen(vm: AppViewModel, id: String, daily: Boolean) {
 @Composable
 internal fun HistoricBriefCard(pack: DataPack, g: HistoricGame) {
     PcCard(Modifier.fillMaxWidth(), highlight = true) {
-        Text(g.title.uppercase(), style = PcType.title.copy(color = Pc.Gold))
-        Text("${g.dateText}${if (g.venue.isNotBlank()) " · ${g.venue}" else ""}", style = PcType.small)
+        Text(g.title.uppercase(), style = FoType.title.copy(color = Fo.Gold))
+        Text("${g.dateText}${if (g.venue.isNotBlank()) " · ${g.venue}" else ""}", style = FoType.small)
         Gap(6.dp)
-        Text(g.blurb, style = PcType.body)
+        Text(g.blurb, style = FoType.body)
         Gap(6.dp)
-        Text(Historic.situationText(g, pack), style = PcType.bodyStrong)
+        Text(Historic.situationText(g, pack), style = FoType.bodyStrong)
         val s = g.start
         if (!s.overtime) {
             val usTo = if (g.userId == g.homeId) s.homeTimeouts else s.awayTimeouts
             val themTo = if (g.userId == g.homeId) s.awayTimeouts else s.homeTimeouts
-            Text("Timeouts: you $usTo, them $themTo", style = PcType.small)
+            Text("Timeouts: you $usTo, them $themTo", style = FoType.small)
         }
     }
 }
@@ -181,7 +181,7 @@ fun RealOutcomeCard(pack: DataPack, g: HistoricGame, userWon: Boolean, grades: L
     SectionLabel("What really happened")
     PcCard(Modifier.fillMaxWidth(), highlight = true) {
         val home = teamName(pack, g.homeId); val away = teamName(pack, g.awayId)
-        Text("Final: $away ${g.real.finalAway}, $home ${g.real.finalHome}", style = PcType.bodyStrong)
+        Text("Final: $away ${g.real.finalAway}, $home ${g.real.finalHome}", style = FoType.bodyStrong)
         Text(
             when {
                 userWon && g.userWonForReal -> "You won it like they did."
@@ -189,13 +189,13 @@ fun RealOutcomeCard(pack: DataPack, g: HistoricGame, userWon: Boolean, grades: L
                 g.userWonForReal -> "They pulled it off for real. Try again?"
                 else -> "History repeats: they lost this one for real too."
             },
-            style = PcType.small.copy(color = if (userWon) Pc.Good else Pc.Text2),
+            style = FoType.small.copy(color = if (userWon) Fo.Good else Fo.Text2),
         )
         Gap(6.dp)
         g.real.plays.forEach { p ->
             Row(Modifier.padding(vertical = 2.dp)) {
-                Text(if (p.period >= 5) "OT" else p.clock, style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.width(44.dp))
-                Text(p.text, style = PcType.small)
+                Text(if (p.period >= 5) "OT" else p.clock, style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.width(44.dp))
+                Text(p.text, style = FoType.small)
             }
         }
     }
@@ -207,15 +207,15 @@ fun GradesCard(grades: List<CallGrader.Result>) {
     if (grades.isEmpty()) return
     SectionLabel("Your calls")
     PcCard(Modifier.fillMaxWidth()) {
-        Text(CallGrader.Grade.entries.joinToString(" · ") { gr -> "${grades.count { it.grade == gr }} ${gr.label.substringBefore(' ').lowercase()}" }, style = PcType.bodyStrong)
+        Text(CallGrader.Grade.entries.joinToString(" · ") { gr -> "${grades.count { it.grade == gr }} ${gr.label.substringBefore(' ').lowercase()}" }, style = FoType.bodyStrong)
         Gap(4.dp)
-        grades.forEach { r -> Text("• ${r.text}", style = PcType.small.copy(color = gradeColor(r.grade))) }
+        grades.forEach { r -> Text("• ${r.text}", style = FoType.small.copy(color = gradeColor(r.grade))) }
     }
 }
 
 fun gradeColor(g: CallGrader.Grade): Color = when (g) {
-    CallGrader.Grade.GREAT -> Pc.Good
-    CallGrader.Grade.GOOD -> Pc.Gold
+    CallGrader.Grade.GREAT -> Fo.Good
+    CallGrader.Grade.GOOD -> Fo.Gold
     CallGrader.Grade.RISKY -> Color(0xFFFF9F43)
-    CallGrader.Grade.COSTLY -> Pc.Bad
+    CallGrader.Grade.COSTLY -> Fo.Bad
 }

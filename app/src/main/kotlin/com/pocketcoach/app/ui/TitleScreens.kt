@@ -39,31 +39,31 @@ import com.pocketcoach.engine.season.SeasonEngine
 fun TitleScreen(vm: AppViewModel) {
     var confirm by rememberSaveable { mutableStateOf(0) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
+        Gap(36.dp)
+        Text("COLLEGE FOOTBALL", style = FoType.label.copy(fontSize = 12.sp, letterSpacing = 3.sp, color = Fo.Accent))
+        Text("PocketCoach", style = FoType.headline.copy(fontSize = 40.sp, letterSpacing = (-0.5).sp))
+        Gap(4.dp)
+        Text("Recruit. Practice. Call the plays.", style = FoType.body.copy(color = Fo.Text2))
         Gap(30.dp)
-        Text("POCKETCOACH", style = PcType.headline.copy(fontSize = 44.sp, color = Pc.Gold))
-        Text("COLLEGE FOOTBALL", style = PcType.title.copy(fontSize = 26.sp))
-        Gap(6.dp)
-        Text("Recruit. Practice. Call the plays.", style = PcType.body.copy(color = Pc.Text2))
-        Gap(22.dp)
         QuickPlayBlock(vm)
         Gap(18.dp)
-        Text("CAREERS", style = PcType.label)
+        Text("CAREERS", style = FoType.label)
         Gap(6.dp)
         vm.slots.forEachIndexed { i, info ->
             val slot = i + 1
             if (info == null) {
                 PcCard(Modifier.fillMaxWidth().padding(vertical = 4.dp), onClick = { vm.newCareerIn(slot) }) {
-                    Text("Slot $slot · Empty", style = PcType.bodyStrong.copy(color = Pc.Text2))
-                    Text("Tap to start a new career", style = PcType.small.copy(color = Pc.Muted))
+                    Text("Slot $slot · Empty", style = FoType.bodyStrong.copy(color = Fo.Text2))
+                    Text("Tap to start a new career", style = FoType.small.copy(color = Fo.Muted))
                 }
             } else {
                 PcCard(Modifier.fillMaxWidth().padding(vertical = 4.dp), highlight = slot == vm.slot, onClick = { vm.continueCareer(slot) }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text("Slot $slot · ${info.title}", style = PcType.bodyStrong)
-                            Text(info.detail, style = PcType.small)
+                            Text("Slot $slot · ${info.title}", style = FoType.bodyStrong)
+                            Text(info.detail, style = FoType.small)
                         }
-                        Text(if (confirm == slot) "Tap again to delete" else "Delete", style = PcType.small.copy(color = Pc.Bad),
+                        Text(if (confirm == slot) "Tap again to delete" else "Delete", style = FoType.small.copy(color = Fo.Bad),
                             modifier = Modifier.clickable { if (confirm == slot) { vm.deleteSlot(slot); confirm = 0 } else confirm = slot }.padding(10.dp))
                     }
                 }
@@ -72,19 +72,19 @@ fun TitleScreen(vm: AppViewModel) {
         Gap(6.dp)
         RestoreFromFileButton(vm)
         Gap(18.dp)
-        Text("TEXT AND COLORS", style = PcType.label)
+        Text("TEXT AND COLORS", style = FoType.label)
         Gap(6.dp)
         AccessibilityCard(vm)
         Gap(14.dp)
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Clinic(Screen.Title)) }) {
-            Text("COACH'S CLINIC", style = PcType.label.copy(color = Pc.Gold))
-            Text("Learn to read defenses, call plays and run a program.", style = PcType.small)
-            Text("${vm.clinic.doneCount} of ${vm.clinic.total} lessons finished", style = PcType.small.copy(color = Pc.Muted))
+            Text("COACH'S CLINIC", style = FoType.label.copy(color = Fo.Gold))
+            Text("Learn to read defenses, call plays and run a program.", style = FoType.small)
+            Text("${vm.clinic.doneCount} of ${vm.clinic.total} lessons finished", style = FoType.small.copy(color = Fo.Muted))
         }
         Gap(14.dp)
         Text(
             "Test build. Real teams, logos and schedules come from a swappable data folder; player names on rosters are real 2026 rosters, recruits are made up.",
-            style = PcType.small.copy(color = Pc.Muted),
+            style = FoType.small.copy(color = Fo.Muted),
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -92,18 +92,8 @@ fun TitleScreen(vm: AppViewModel) {
 }
 
 @Composable
-fun ScreenHeader(title: String, onBack: (() -> Unit)?, right: @Composable (() -> Unit)? = null) {
-    Row(
-        Modifier.fillMaxWidth().background(Pc.NavyDark).padding(horizontal = 8.dp, vertical = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (onBack != null) {
-            SmallButton("‹ Back", onClick = onBack)
-            HGap(8.dp)
-        } else HGap(8.dp)
-        Text(title.uppercase(), style = PcType.title, modifier = Modifier.weight(1f))
-        right?.invoke()
-    }
+fun ScreenHeader(title: String, onBack: (() -> Unit)?, subtitle: String? = null, right: @Composable (() -> Unit)? = null) {
+    FoTopBar(title = title, subtitle = subtitle, onBack = onBack, right = right?.let { r -> { r() } })
 }
 
 @Composable
@@ -127,7 +117,7 @@ fun NewCareerScreen(vm: AppViewModel) {
                     SmallButton(m.label, Modifier.weight(1f), selected = mode == m) { mode = m }
                 }
             }
-            Text(mode.blurb, style = PcType.small, modifier = Modifier.padding(top = 6.dp))
+            Text(mode.blurb, style = FoType.small, modifier = Modifier.padding(top = 6.dp))
             SectionLabel("Job security")
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Difficulty.entries.forEach { d -> SmallButton(d.label, selected = difficulty == d) { difficulty = d } }
@@ -149,10 +139,10 @@ fun NewCareerScreen(vm: AppViewModel) {
                                 TeamBadge(t)
                                 HGap()
                                 Column(Modifier.weight(1f)) {
-                                    Text(t.school + if (t.apRank in 1..25) "  #${t.apRank}" else "", style = PcType.bodyStrong)
-                                    Text("${t.nickname} · OVR ${t.overall} · OFF ${t.offOverall} · DEF ${t.defOverall}", style = PcType.small)
+                                    Text(t.school + if (t.apRank in 1..25) "  #${t.apRank}" else "", style = FoType.bodyStrong)
+                                    Text("${t.nickname} · OVR ${t.overall} · OFF ${t.offOverall} · DEF ${t.defOverall}", style = FoType.small)
                                 }
-                                Text(starText(t.starTier), style = PcType.body.copy(color = Pc.Gold))
+                                Text(starText(t.starTier), style = FoType.body.copy(color = Fo.Gold))
                             }
                         }
                     }
@@ -166,10 +156,10 @@ fun NewCareerScreen(vm: AppViewModel) {
                                 TeamBadge(t)
                                 HGap()
                                 Column(Modifier.weight(1f)) {
-                                    Text(t.school, style = PcType.bodyStrong)
-                                    Text("${r.longLabel} · ${t.conference}", style = PcType.small)
+                                    Text(t.school, style = FoType.bodyStrong)
+                                    Text("${r.longLabel} · ${t.conference}", style = FoType.small)
                                 }
-                                Text(prestigeStars(t.prestige), style = PcType.body.copy(color = Pc.Gold))
+                                Text(prestigeStars(t.prestige), style = FoType.body.copy(color = Fo.Gold))
                             }
                         }
                     }

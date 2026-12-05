@@ -54,9 +54,9 @@ private fun <T> ChipRow(items: List<Pair<T, String>>, selected: T, onPick: (T) -
         items.forEach { (k, label) ->
             val on = k == selected
             Box(
-                Modifier.heightIn(min = 40.dp).clip(CardShape).background(if (on) Pc.Gold else Pc.Card).clickable { onPick(k) }.padding(horizontal = 12.dp),
+                Modifier.heightIn(min = 40.dp).clip(PanelShape).background(if (on) Fo.Gold else Fo.Card).clickable { onPick(k) }.padding(horizontal = 12.dp),
                 contentAlignment = Alignment.Center,
-            ) { Text(label.uppercase(), style = PcType.label.copy(color = if (on) Pc.NavyDark else Pc.Text2, fontSize = 13.sp), maxLines = 1) }
+            ) { Text(label.uppercase(), style = FoType.label.copy(color = if (on) Fo.NavyDark else Fo.Text2, fontSize = 13.sp), maxLines = 1) }
         }
     }
 }
@@ -101,16 +101,16 @@ fun CallSheetScreen(vm: AppViewModel, back: Screen) {
     Column(Modifier.fillMaxSize()) {
         ScreenHeader("Call sheet", onBack = { vm.go(back) })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
-            Text("Pin your favorite calls for each situation. In games, the sheet shows the box that fits the snap so you can call a play in one tap.", style = PcType.small)
+            Text("Pin your favorite calls for each situation. In games, the sheet shows the box that fits the snap so you can call a play in one tap.", style = FoType.small)
             Gap(8.dp)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SmallButton("Offense", Modifier.weight(1f), selected = offense) { offense = true }
                 SmallButton("Defense", Modifier.weight(1f), selected = !offense) { offense = false }
             }
             ChipRow(SheetSituation.entries.map { it to "${it.short} (${sheet.list(offense, it).size})" }, situation) { situation = it; message = null }
-            Text(situation.label, style = PcType.bodyStrong, modifier = Modifier.padding(top = 6.dp))
+            Text(situation.label, style = FoType.bodyStrong, modifier = Modifier.padding(top = 6.dp))
             SectionLabel("Pinned (${pinned.size} of ${CallSheets.MAX_PER_SITUATION})")
-            if (pinned.isEmpty()) Text("Nothing pinned yet. Add plays from the list below.", style = PcType.small.copy(color = Pc.Muted))
+            if (pinned.isEmpty()) Text("Nothing pinned yet. Add plays from the list below.", style = FoType.small.copy(color = Fo.Muted))
             pinned.forEachIndexed { i, id ->
                 val name: String
                 val sub: String
@@ -121,14 +121,14 @@ fun CallSheetScreen(vm: AppViewModel, back: Screen) {
                 }
                 PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.width(96.dp).height(58.dp).clip(CardShape)) {
+                        Box(Modifier.width(96.dp).height(58.dp).clip(PanelShape)) {
                             if (offense) Playbook.offOrNull(id)?.let { PlayArtCanvas(remember(id) { PlayArt.offense(it, false) }, true, Modifier.fillMaxSize()) }
                             else Playbook.defOrNull(id)?.let { PlayArtCanvas(remember(id) { PlayArt.defense(it) }, false, Modifier.fillMaxSize()) }
                         }
                         HGap(8.dp)
                         Column(Modifier.weight(1f)) {
-                            Text("${i + 1}. $name", style = PcType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Text(sub, style = PcType.small, maxLines = 1)
+                            Text("${i + 1}. $name", style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(sub, style = FoType.small, maxLines = 1)
                         }
                         MiniChip("▲", false, Modifier.width(40.dp)) { vm.update { CallSheets.move(it.callSheet, offense, situation, id, up = true) } }
                         HGap(4.dp)
@@ -138,7 +138,7 @@ fun CallSheetScreen(vm: AppViewModel, back: Screen) {
                     }
                 }
             }
-            message?.let { Text(it, style = PcType.small.copy(color = Pc.Gold)) }
+            message?.let { Text(it, style = FoType.small.copy(color = Fo.Gold)) }
             Gap(6.dp)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SmallButton("Staff suggestions", Modifier.weight(1f)) {
@@ -177,15 +177,15 @@ private fun toggle(vm: AppViewModel, offense: Boolean, s: SheetSituation, id: St
 @Composable
 private fun AddRow(name: String, sub: String, pinned: Boolean, onTap: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().padding(vertical = 2.dp).heightIn(min = 48.dp).clip(CardShape).background(if (pinned) Pc.CardHi else Pc.Card)
+        Modifier.fillMaxWidth().padding(vertical = 2.dp).heightIn(min = 48.dp).clip(PanelShape).background(if (pinned) Fo.CardHi else Fo.Card)
             .clickable(onClick = onTap).padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(name, style = PcType.bodyStrong, maxLines = 1)
-            Text(sub, style = PcType.small.copy(fontSize = 12.sp), maxLines = 1)
+            Text(name, style = FoType.bodyStrong, maxLines = 1)
+            Text(sub, style = FoType.small.copy(fontSize = 12.sp), maxLines = 1)
         }
-        Text(if (pinned) "PINNED ✓" else "+ PIN", style = PcType.label.copy(color = if (pinned) Pc.Gold else Pc.Text2))
+        Text(if (pinned) "PINNED ✓" else "+ PIN", style = FoType.label.copy(color = if (pinned) Fo.Gold else Fo.Text2))
     }
 }
 
@@ -206,26 +206,26 @@ fun WeekTodoCard(vm: AppViewModel, c: Career) {
     PcCard(Modifier.fillMaxWidth().padding(top = 6.dp), highlight = needs > 0) {
         Text(
             when (needs) { 0 -> "NOTHING URGENT THIS WEEK"; 1 -> "1 THING NEEDS YOU THIS WEEK"; else -> "$needs THINGS NEED YOU THIS WEEK" },
-            style = PcType.label.copy(color = if (needs > 0) Pc.Gold else Pc.Good),
+            style = FoType.label.copy(color = if (needs > 0) Fo.Gold else Fo.Good),
         )
         Gap(4.dp)
         items.forEach { t ->
             Row(
-                Modifier.fillMaxWidth().heightIn(min = 44.dp).clip(CardShape).clickable { vm.go(todoScreen(t.target)) }.padding(vertical = 4.dp),
+                Modifier.fillMaxWidth().heightIn(min = 44.dp).clip(PanelShape).clickable { vm.go(todoScreen(t.target)) }.padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     if (t.done) "✓" else if (t.needsYou) "!" else "○",
-                    style = PcType.title.copy(fontSize = 16.sp, color = if (t.done) Pc.Good else if (t.needsYou) Pc.Gold else Pc.Muted),
+                    style = FoType.title.copy(fontSize = 16.sp, color = if (t.done) Fo.Good else if (t.needsYou) Fo.Gold else Fo.Muted),
                     modifier = Modifier.width(24.dp), textAlign = TextAlign.Center,
                 )
                 HGap(6.dp)
                 Text(
                     t.text + if (!t.needsYou && !t.done) " (staff will if you skip)" else "",
-                    style = (if (t.needsYou && !t.done) PcType.bodyStrong else PcType.small).copy(fontSize = 14.sp, color = if (t.done) Pc.Muted else if (t.needsYou) Pc.Text else Pc.Text2),
+                    style = (if (t.needsYou && !t.done) FoType.bodyStrong else FoType.small).copy(fontSize = 14.sp, color = if (t.done) Fo.Muted else if (t.needsYou) Fo.Text else Fo.Text2),
                     modifier = Modifier.weight(1f),
                 )
-                Text("›", style = PcType.title.copy(color = Pc.Muted))
+                Text("›", style = FoType.title.copy(color = Fo.Muted))
             }
         }
     }
@@ -249,9 +249,9 @@ private fun todoScreen(t: TodoTarget): Screen = when (t) {
 fun SimReportCard(vm: AppViewModel) {
     val r = vm.simReport ?: return
     PcCard(Modifier.fillMaxWidth().padding(bottom = 6.dp), highlight = r.stopReason.isNotBlank()) {
-        Text("SIMMED ${r.weeks} WEEK${if (r.weeks == 1) "" else "S"}", style = PcType.label.copy(color = Pc.Gold))
-        r.results.forEach { Text(it, style = PcType.bodyStrong.copy(color = if (it.startsWith("W")) Pc.Good else Pc.Bad)) }
-        if (r.stopReason.isNotBlank()) { Gap(4.dp); Text("Stopped: ${r.stopReason}", style = PcType.body) }
+        Text("SIMMED ${r.weeks} WEEK${if (r.weeks == 1) "" else "S"}", style = FoType.label.copy(color = Fo.Gold))
+        r.results.forEach { Text(it, style = FoType.bodyStrong.copy(color = if (it.startsWith("W")) Fo.Good else Fo.Bad)) }
+        if (r.stopReason.isNotBlank()) { Gap(4.dp); Text("Stopped: ${r.stopReason}", style = FoType.body) }
         Gap(6.dp)
         SmallButton("OK", Modifier.fillMaxWidth()) { vm.simReport = null }
     }
@@ -276,14 +276,14 @@ fun SimAheadButtons(vm: AppViewModel, c: Career) {
     Text(
         "Staff run the week and games are quick-simmed. " +
             (if (stops.isEmpty()) "Nothing will stop it early (change this in Career > Settings)." else "Stops early if ${stops.joinToString(", ")}."),
-        style = PcType.small.copy(color = Pc.Muted, fontSize = 12.sp), modifier = Modifier.padding(top = 4.dp),
+        style = FoType.small.copy(color = Fo.Muted, fontSize = 12.sp), modifier = Modifier.padding(top = 4.dp),
     )
 }
 
 /** Settings rows for what stops sim-ahead. */
 @Composable
 fun SimStopSettings(vm: AppViewModel, c: Career) {
-    Text("Sim ahead stops when…", style = PcType.small.copy(fontWeight = FontWeight.SemiBold), modifier = Modifier.padding(top = 6.dp))
+    Text("Sim ahead stops when…", style = FoType.small.copy(fontWeight = FontWeight.SemiBold), modifier = Modifier.padding(top = 6.dp))
     ToggleRow("A starter gets hurt", c.settings.simStopInjury) { on -> vm.update { it.settings.simStopInjury = on } }
     ToggleRow("A top recruit is about to commit", c.settings.simStopRecruit) { on -> vm.update { it.settings.simStopRecruit = on } }
     ToggleRow("A big game is next (rivalry, ranked, postseason)", c.settings.simStopBigGame) { on -> vm.update { it.settings.simStopBigGame = on } }
@@ -298,7 +298,7 @@ fun PracticePlansSection(vm: AppViewModel, c: Career) {
     var deleting by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf<String?>(null) }
     SectionLabel("Practice plans")
-    Text("Tap a plan to load it for this week. Your own plans are saved for next time.", style = PcType.small)
+    Text("Tap a plan to load it for this week. Your own plans are saved for next time.", style = FoType.small)
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         PracticePlans.available(c).forEach { plan ->
             val mine = c.practicePlans.any { it.name == plan.name }
@@ -320,7 +320,7 @@ fun PracticePlansSection(vm: AppViewModel, c: Career) {
         if (c.practicePlans.isNotEmpty()) SmallButton(if (deleting) "Done deleting" else "Delete a plan", Modifier.weight(1f), selected = deleting) { deleting = !deleting; saving = false; note = null }
     }
     if (saving) {
-        Text("Pick a name (saving over one replaces it):", style = PcType.small, modifier = Modifier.padding(top = 6.dp))
+        Text("Pick a name (saving over one replaces it):", style = FoType.small, modifier = Modifier.padding(top = 6.dp))
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             PracticePlans.saveNames.forEach { name ->
                 SmallButton(name + if (c.practicePlans.any { it.name == name }) " ↺" else "") {
@@ -332,5 +332,5 @@ fun PracticePlansSection(vm: AppViewModel, c: Career) {
             }
         }
     }
-    note?.let { Text(it, style = PcType.small.copy(color = Pc.Gold), modifier = Modifier.padding(top = 4.dp)) }
+    note?.let { Text(it, style = FoType.small.copy(color = Fo.Gold), modifier = Modifier.padding(top = 4.dp)) }
 }

@@ -94,12 +94,12 @@ private fun lerpP(a: Pt, b: Pt, f: Float) = Pt(a.x + (b.x - a.x) * f, a.y + (b.y
  * [starred] null hides the star.
  */
 @Composable
-fun ReplayViewer(item: ReplayItem, starred: Boolean?, onStar: () -> Unit, onClose: () -> Unit, handleBack: Boolean = true) {
+fun ReplayViewer(item: ReplayItem, starred: Boolean?, onStar: () -> Unit, onClose: () -> Unit, handleBack: Boolean = true, startSpeed: Float = 1f) {
     val a = item.anim
     val last = (a.frameCount - 1).toFloat()
     var frame by remember(a) { mutableFloatStateOf(0f) }
     var playing by remember(a) { mutableStateOf(true) }
-    var speed by remember { mutableFloatStateOf(1f) }
+    var speed by remember { mutableFloatStateOf(startSpeed) }
     if (handleBack) BackHandler(onBack = onClose)
 
     LaunchedEffect(a, playing, speed) {

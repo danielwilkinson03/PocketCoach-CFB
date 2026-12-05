@@ -260,7 +260,7 @@ fun GameScreen(vm: AppViewModel) {
                 val lastReplay = if (a == null) sim.plays.lastOrNull { it.kind == com.pocketcoach.engine.sim.PlayKind.SCRIMMAGE || it.kind == com.pocketcoach.engine.sim.PlayKind.PENALTY }?.takeIf { it.canReplay } else null
                 if (lastReplay != null && !sim.isOver) {
                     Text(
-                        "↺ REPLAY",
+                        if (lastReplay.highlightScore >= 40) "↺ SLOW-MO REPLAY" else "↺ REPLAY",
                         style = PcType.label.copy(color = Pc.Gold),
                         modifier = Modifier.align(Alignment.BottomStart).padding(8.dp).clip(CardShape).background(Pc.NavyDark.copy(alpha = 0.8f))
                             .clickable { vm.haptics.tick(); replayRec = lastReplay }.padding(horizontal = 16.dp, vertical = 12.dp),
@@ -367,7 +367,7 @@ fun GameScreen(vm: AppViewModel) {
             val id = vm.clipIdOf(r)
             @Suppress("UNUSED_VARIABLE") val v = vm.version
             replayItemOf(r, sim, null, id)?.let { item ->
-                ReplayViewer(item, starred = vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replayRec = null })
+                ReplayViewer(item, starred = vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replayRec = null }, startSpeed = if (r.highlightScore >= 40) 0.5f else 1f)
             }
         }
     }

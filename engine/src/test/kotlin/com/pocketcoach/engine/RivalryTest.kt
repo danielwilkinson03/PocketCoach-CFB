@@ -78,7 +78,7 @@ class RivalryTest {
     /** A save from version 2 (before rivalries) loads, builds its history and counts the games it already played. */
     @Test
     fun versionTwoSaveLoadsAndCountsPlayedGames() {
-        val text = javaClass.classLoader!!.getResource("saves/v2.json")!!.readText()
+        val text = javaClass.classLoader!!.getResource("saves/v2_minnesota.json")!!.readText()
         val c = SaveCodec.decode(text)
         assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
         assertEquals("minnesota", c.userTeamId)

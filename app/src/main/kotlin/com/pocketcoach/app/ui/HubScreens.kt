@@ -95,6 +95,7 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
             else -> "Week ${c.week}"
         }
         Text(weekLabel.uppercase(), style = PcType.label)
+        ClinicTipCard(vm, Screen.Hub())
         PressCard(vm, c)
         if (game != null) {
             val oppId = game.opponentOf(c.userTeamId)
@@ -413,6 +414,11 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
                 }
             }
             Text("Real = what the sport uses that year: 12 teams in 2026, 24 teams from 2027.", style = PcType.small.copy(color = Pc.Muted))
+        }
+        SectionLabel("Coach's clinic")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Clinic(Screen.Hub(HubTab.CAREER))) }) {
+            Text("${vm.clinic.doneCount} of ${vm.clinic.total} lessons finished", style = PcType.bodyStrong)
+            Text("Lessons on every system, plus film-room reps for reading defenses.", style = PcType.small.copy(color = Pc.Muted))
         }
         SectionLabel("Coaching staff")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Staff) }) {

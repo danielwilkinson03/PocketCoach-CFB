@@ -28,8 +28,9 @@ A college football coaching sim for Android phones. The player runs full seasons
   - `model/` players, ratings, teams. `data/` data-pack loader, roster and name generation.
   - `sim/` one game: `Playbook` (formations, ~40 plays with routes, 18 defenses), `PlayResolver` (decides each snap player by player), `Choreographer` (physics-based player movement for the dot animation), `PlayArt` (play diagrams for the call screen), `GameSim` (clock, downs, scoring, kicks, overtime, who calls what, halftime changes, input log for mid-game saves), `AiCoach` (computer play calling, disguises, 4th downs), `Look` (pre-snap looks and tendencies).
   - `season/` career state (`Career` is the whole save), `SeasonEngine` (weeks, rankings, review, offseason calendar), `Schedule` (real schedule, rivalries), `Postseason` (real playoff formats by year, title games, bowls), `Recruiting` (board, hours, motives, NIL, portal, signing days), `Staff` (coordinators, hiring, budget), `Facilities` (facility levels, fund, upgrades and their effects), `WeekPlanner` (practice, game plan, depth chart, locker room), `Goals`, `Jobs`, `Media` (press conferences and player storylines).
+  - `clinic/` the coach's clinic tutorial: `ClinicLessons` (all lesson text and quizzes, plain data), `Clinic` (lesson model, field pictures from the real alignment rules, film-room drills built on `AiCoach.disguise`).
   - `save/SaveCodec.kt`: save format version and migrations. Old save fixtures live in `engine/src/test/resources/saves/`.
-- `app/`: the Android app. `AppViewModel` (navigation and game state), `ui/` screens (`PlayCall.kt` is the play-art carousel, `RecruitScreens.kt`, `OffseasonScreens.kt`, `MediaScreens.kt` press conference and storylines), `Haptics` (vibration patterns), `Sound` (crowd and band), `SaveStore` (save slots). Fonts in `app/src/main/res/font/` with licenses in `licenses/`.
+- `app/`: the Android app. `AppViewModel` (navigation and game state), `ui/` screens (`PlayCall.kt` is the play-art carousel, `RecruitScreens.kt`, `OffseasonScreens.kt`, `ClinicScreens.kt`, `MediaScreens.kt` press conference and storylines), `ClinicProgress` (finished lessons, kept outside save slots), `Haptics` (vibration patterns), `Sound` (crowd and band), `SaveStore` (save slots). Fonts in `app/src/main/res/font/` with licenses in `licenses/`.
 - `tools/datapack/`: scripts that fetch the real-world snapshot and build the data pack.
 
 ## Rules
@@ -38,6 +39,7 @@ A college football coaching sim for Android phones. The player runs full seasons
 - Keep all real team names, school names, colors, logos and rosters in the one data folder (not hard-coded in game logic), so they can be swapped for fictional ones if licensing requires it before public release.
 - Real school logos are allowed for now (owner's decision, December 2026: the build stays on his phone). Before any public release, licensing must be revisited and the data folder swapped if needed.
 - Data sources must stay free.
+- Every new player-facing feature or rule change gets a coach's clinic lesson (or an edit to an existing one) in `engine/.../clinic/ClinicLessons.kt` in the same PR. Give new lessons a new id; never rename an id.
 - Saved games must survive app updates: when the save format changes, include a migration and a test that loads an old save.
 - Never commit secrets, API keys, keystores, or passwords. Use environment variables, and keep signing keys out of the repo.
 

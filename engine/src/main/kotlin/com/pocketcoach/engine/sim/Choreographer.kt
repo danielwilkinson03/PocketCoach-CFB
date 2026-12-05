@@ -1,0 +1,543 @@
+package com.pocketcoach.engine.sim
+
+import com.pocketcoach.engine.model.Player
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.sqrt
+import kotlin.random.Random
+
+/**
+ * Turns a decided play into believable movement.
+ *
+ * Every player is a moving body with a top speed and acceleration taken from his ratings, so nobody
+ * teleports or glides. Blockers and defenders lock up and stay locked until one wins. Coverage players
+ * mirror their man or sink to their zone, then break on the ball. Pursuers take angles and only the
+ * players who can actually reach the ball carrier get there. When the whistle blows everyone slows
+ * down where they are: only the tackler and a few nearby players end up at the pile.
+ *
+ * The outcome (yards, catch, sack, tackle spot) is decided before this runs; this only draws it.
+ */
+
+/** A path sampled at a fixed step. */
+/** [validUntil]: after this time the player is no longer scripted and moves on his own. */
+class SampledPath(val dt: Float, val pts: List<Pt>, val validUntil: Float = Float.MAX_VALUE) {
+    fun at(t: Float): Pt {
+        if (pts.isEmpty()) return Pt(0f, 0f)
+        if (t <= 0f) return pts.first()
+        val f = t / dt
+        val i = f.toInt()
+        if (i >= pts.size - 1) return pts.last()
+        return lerp(pts[i], pts[i + 1], f - i)
+    }
+
+    val end get() = pts.last()
+    val duration get() = dt * (pts.size - 1)
+
+    /** First time the path comes within [r] yards of [p], or null. */
+    fun timeNear(p: Pt, r: Float): Float? {
+        for (i in pts.indices) if (pts[i].dist(p) <= r) return i * dt
+        return null
+    }
+}
+
+object Motion {
+    const val DT = 0.05f
+
+    fun topSpeed(p: Player): Float = 4.8f + p.ratings.speed * 0.055f
+    fun accel(p: Player): Float = 5f + p.ratings.acceleration * 0.07f
+
+    /**
+     * Walk [waypoints] from [start] like a real runner: speed ramps up with acceleration, and the
+     * runner slows into sharp cuts (how much depends on agility). Holds still until [delay].
+     */
+    fun follow(
+        start: Pt, waypoints: List<Pt>, p: Player, delay: Float = 0f, maxTime: Float = 14f,
+        speedScale: Float = 1f, startSpeed: Float = 0f,
+    ): SampledPath {
+        val top = topSpeed(p) * speedScale
+        val acc = accel(p)
+        val agility = p.ratings.agility / 100f
+        val pts = ArrayList<Pt>()
+        var pos = start
+        var speed = startSpeed
+        var leg = 0
+        val legs = listOf(start) + waypoints
+        var t = 0f
+        while (t <= maxTime) {
+            pts += pos
+            if (t >= delay && leg < legs.size - 1) {
+                val target = legs[leg + 1]
+                val d = pos.dist(target)
+                // Corner speed: how sharp is the next turn?
+                val cornerSpeed = if (leg + 2 < legs.size) {
+                    val a = norm(target - pos)
+                    val b = norm(legs[leg + 2] - target)
+                    val cos = (a.x * b.x + a.y * b.y).coerceIn(-1f, 1f)
+                    top * (0.35f + 0.25f * agility + 0.4f * ((cos + 1f) / 2f))
+                } else top * 0.3f
+                val brakeDist = (speed * speed - cornerSpeed * cornerSpeed).coerceAtLeast(0f) / (2f * acc * 1.4f)
+                speed = if (d <= brakeDist) max(cornerSpeed, speed - acc * 1.4f * DT) else min(top, speed + acc * DT)
+                var step = speed * DT
+                while (step > 0f && leg < legs.size - 1) {
+                    val tgt = legs[leg + 1]
+                    val dd = pos.dist(tgt)
+                    if (dd <= step) {
+                        pos = tgt; step -= dd; leg++
+                    } else {
+                        pos = pos + norm(tgt - pos) * step; step = 0f
+                    }
+                }
+            } else if (leg >= legs.size - 1) {
+                // Finished: stop smoothly (already at the end point).
+                speed = 0f
+            }
+            t += DT
+            if (leg >= legs.size - 1 && t > delay + 0.3f && pts.size > 2 && pts.last() == pos) {
+                pts += pos
+                break
+            }
+        }
+        return SampledPath(DT, pts)
+    }
+
+    fun norm(p: Pt): Pt {
+        val l = sqrt(p.x * p.x + p.y * p.y)
+        return if (l < 1e-4f) Pt(0f, 0f) else Pt(p.x / l, p.y / l)
+    }
+
+    fun len(p: Pt) = sqrt(p.x * p.x + p.y * p.y)
+}
+
+/**
+ * The script of a decided play. Offensive players listed in [fixed] follow those exact paths
+ * (QB, route runners, the ball carrier). Everyone else is moved by the choreographer.
+ */
+class Scene(
+    val off: List<Slot>,
+    val def: List<Slot>,
+    val defPlay: DefPlay,
+    val fixed: Map<String, SampledPath>,
+    val ball: (Float) -> Pt,
+    /** When the play ends (tackle, out of bounds, incompletion, score). */
+    val tWhistle: Float,
+    /** Where the ball ends. */
+    val endPt: Pt,
+    val isRun: Boolean,
+    /** Run plays: x of the designed hole. */
+    val holeX: Float = 0f,
+    /** Defensive keys rushing the passer. */
+    val rushers: Set<String> = emptySet(),
+    /** Man coverage: defender key -> offensive key. */
+    val man: Map<String, String> = emptyMap(),
+    /** Zone landmarks: defender key -> spot. */
+    val zones: Map<String, Pt> = emptyMap(),
+    /** Ball in the air between these times. */
+    val tThrow: Float? = null,
+    val tCatch: Float? = null,
+    val catchPt: Pt? = null,
+    /** Offensive key of whoever carries the ball after [tCarry] (receiver after catch, RB after handoff). */
+    val carrierKey: String? = null,
+    val tCarry: Float = 0f,
+    /** For interceptions: the defender who catches it and his return path (fixed after the catch). */
+    val interceptorKey: String? = null,
+    val interceptReturn: SampledPath? = null,
+    /** Defender who makes a sack or the tackle and when he must arrive (he beats his block). */
+    val forcedTackler: String? = null,
+    val coverKey: String? = null,
+    /** True when nobody should tackle at the end (touchdown, out of bounds, incomplete). */
+    val noTackle: Boolean = false,
+    /** Seconds before the snap reaction for zone defenders to read run (play action delays it). */
+    val runReadDelay: Float = 0.45f,
+    val highlightKey: String? = null,
+)
+
+class Choreographer(private val rng: Random) {
+
+    private class Body(val slot: Slot, val offense: Boolean) {
+        var pos = slot.start
+        var vel = Pt(0f, 0f)
+        val top = Motion.topSpeed(slot.player)
+        val acc = Motion.accel(slot.player)
+        var engagedWith: Body? = null
+        var engagedAt = 0f
+        var shedAt = Float.MAX_VALUE
+        var blockTarget: Body? = null
+        var released = false
+        val key get() = slot.key
+        val label get() = slot.label
+        val r get() = slot.player.ratings
+    }
+
+    fun render(scene: Scene, firstDownY: Float): PlayAnim {
+        val offBodies = scene.off.map { Body(it, true) }
+        val defBodies = scene.def.map { Body(it, false) }
+        val all = offBodies + defBodies
+        val byKeyO = offBodies.associateBy { it.key }
+        val byKeyD = defBodies.associateBy { it.key }
+        val tEnd = scene.tWhistle + 1.0f
+        val steps = (tEnd / Motion.DT).toInt() + 1
+
+        // Who catches/carries: position function of the ball carrier over time (for pursuit).
+        val carrierPath: ((Float) -> Pt)? = when {
+            scene.interceptorKey != null -> null
+            scene.carrierKey != null -> scene.fixed[scene.carrierKey]?.let { p -> { t: Float -> p.at(t) } }
+            else -> null
+        }
+
+        // Tackle / sack: chosen defender beats his man in time to arrive.
+        var tackler: Body? = scene.forcedTackler?.let { byKeyD[it] }
+        val leadIn = 0.9f
+
+        // Blocking assignments.
+        assignBlocks(scene, offBodies, defBodies)
+
+        // Reaction delays per defender.
+        val react = defBodies.associateWith { 0.15f + (100 - it.r.awareness) / 300f + rng.nextFloat() * 0.12f }
+
+        val tracks = all.associateWith { ArrayList<Pt>(steps / 2 + 2) }
+        val ballPts = ArrayList<Pt>(steps / 2 + 2)
+
+        var t = 0f
+        var step = 0
+        var catchOffset: Pt? = null
+        val prev = HashMap<Body, Pt>()
+        while (step < steps) {
+            for (b in all) prev[b] = b.pos
+            val whistle = t >= scene.tWhistle
+            val carrierNow: Pt? = when {
+                scene.interceptorKey != null && scene.tCatch != null && t >= scene.tCatch -> byKeyD[scene.interceptorKey]?.pos
+                carrierPath != null && t >= scene.tCarry -> carrierPath(t)
+                else -> null
+            }
+
+            // Pick a tackler late in the play if none was forced.
+            if (tackler == null && !scene.noTackle && carrierPath != null && t >= scene.tWhistle - leadIn && t < scene.tWhistle) {
+                val endAt = carrierPath(scene.tWhistle)
+                tackler = defBodies.filter { it.engagedWith == null }
+                    .minByOrNull { it.pos.dist(endAt) / it.top }
+                    ?.takeIf { it.pos.dist(endAt) < (scene.tWhistle - t) * it.top * 1.25f + 2f }
+            }
+
+            for (b in all) {
+                val fixed = if (b.offense) scene.fixed[b.key]?.takeIf { t <= it.validUntil } else null
+                if (fixed != null) {
+                    val p = fixed.at(t)
+                    b.vel = (p - b.pos) * (1f / Motion.DT)
+                    b.pos = p
+                    continue
+                }
+                if (whistle) {
+                    settle(b, scene, t)
+                    continue
+                }
+                // Interceptor: forced to the catch point, then his return path.
+                if (!b.offense && b.key == scene.interceptorKey && scene.tThrow != null && scene.tCatch != null) {
+                    if (t >= scene.tCatch) {
+                        if (catchOffset == null) catchOffset = b.pos - scene.catchPt!!
+                        val fade = (1f - (t - scene.tCatch) / 0.6f).coerceIn(0f, 1f)
+                        val p = (scene.interceptReturn?.at(t - scene.tCatch) ?: scene.catchPt!!) + catchOffset!! * fade
+                        b.vel = (p - b.pos) * (1f / Motion.DT); b.pos = p
+                        b.engagedWith = null
+                        continue
+                    }
+                    if (t >= scene.tThrow) {
+                        steer(b, scene.catchPt!!, b.top * 1.15f, boost = 1.6f)
+                        continue
+                    }
+                }
+                // Forced tackler / sacker: sheds and closes in the last moments.
+                if (b === tackler && carrierNow != null || (b === tackler && scene.forcedTackler != null && !scene.isRun && scene.carrierKey == null)) {
+                    val target = carrierNow ?: byKeyO[Slots.QB]!!.pos
+                    val tLeft = scene.tWhistle - t
+                    if (tLeft <= leadIn) {
+                        release(b)
+                        val goal = target + Motion.norm(b.pos - target) * 0.7f
+                        steer(b, goal, b.top * 1.15f, boost = 1.6f)
+                        continue
+                    }
+                }
+                if (b.engagedWith != null) {
+                    engaged(b, scene, t)
+                    continue
+                }
+                if (b.offense) moveOffense(b, scene, t, carrierNow, byKeyO, defBodies)
+                else moveDefense(b, scene, t, carrierNow, byKeyO, react[b]!!)
+            }
+
+            // Lock up blockers with the defenders they reach.
+            for (o in offBodies) {
+                val d = o.blockTarget ?: continue
+                if (o.engagedWith != null || d.engagedWith != null || d.released || whistle) continue
+                if (scene.fixed[o.key]?.let { t <= it.validUntil } == true) continue
+                if (o.pos.dist(d.pos) < 1.15f) {
+                    o.engagedWith = d; d.engagedWith = o
+                    o.engagedAt = t; d.engagedAt = t
+                    d.shedAt = t + shedTime(o, d, scene)
+                }
+            }
+            // Keep bodies from overlapping.
+            separate(all, scene, t)
+            // Nobody outruns physics: cap every free body at 11.5 yards per second.
+            for (b in all) {
+                if (b.offense && scene.fixed[b.key]?.let { t <= it.validUntil } == true) continue
+                val p0 = prev[b]!!
+                val mv = b.pos - p0
+                val l = Motion.len(mv)
+                val cap = 11.5f * Motion.DT
+                if (l > cap) { b.pos = p0 + mv * (cap / l); b.vel = b.vel * (cap / l) }
+            }
+
+            if (step % 2 == 0) {
+                for (b in all) tracks[b]!!.add(b.pos)
+                ballPts += scene.ball(t)
+            }
+            t += Motion.DT
+            step++
+        }
+
+        val highlight = scene.highlightKey
+        val trackList = all.map { b ->
+            Track(b.label, b.offense, tracks[b]!!, highlight != null && b.offense && b.key == highlight)
+        }
+        return PlayAnim(0.1f, trackList, ballPts, firstDownY)
+    }
+
+    // ---------- behaviours ----------
+
+    private fun assignBlocks(scene: Scene, off: List<Body>, def: List<Body>) {
+        val blockers = off.filter { (scene.fixed[it.key]?.validUntil ?: 0f) < 2f && it.key != Slots.QB }
+        val line = blockers.filter { it.label == "OL" }.sortedBy { it.pos.x }
+        val others = blockers.filter { it.label != "OL" }
+        if (scene.isRun) {
+            // Linemen take the nearest front defender, stepping toward the play side.
+            val front = def.filter { it.label == "DL" || it.label == "LB" || (it.pos.y < 5f && it.label != "CB") }.toMutableList()
+            for (o in line) {
+                val pick = front.minByOrNull { abs(it.pos.x - (o.pos.x + scene.holeX.sign() * 1.2f)) + it.pos.y * 0.6f } ?: break
+                o.blockTarget = pick
+                if (pick.label == "DL") front.remove(pick) else front.remove(pick)
+            }
+            for (o in others) {
+                // Tight ends and fullbacks take the next box defender; receivers stalk the nearest DB.
+                val pool = if (o.label == "WR") def.filter { it.label == "CB" || it.label == "S" } else front.ifEmpty { def }
+                o.blockTarget = pool.minByOrNull { it.pos.dist(o.pos) }
+                if (o.label != "WR") o.blockTarget?.let { front.remove(it) }
+            }
+        } else {
+            val rushers = def.filter { it.key in scene.rushers }.sortedBy { it.pos.x }.toMutableList()
+            for (o in line) {
+                val pick = rushers.minByOrNull { abs(it.pos.x - o.pos.x) } ?: def.filter { it.label == "DL" }.minByOrNull { abs(it.pos.x - o.pos.x) }
+                o.blockTarget = pick
+                pick?.let { rushers.remove(it) }
+            }
+            for (o in others) {
+                o.blockTarget = rushers.minByOrNull { it.pos.dist(o.pos) } ?: def.filter { it.key in scene.rushers }.minByOrNull { it.pos.dist(o.pos) }
+                o.blockTarget?.let { rushers.remove(it) }
+            }
+        }
+    }
+
+    private fun Float.sign() = if (this > 0f) 1f else if (this < 0f) -1f else 0f
+
+    private fun shedTime(o: Body, d: Body, scene: Scene): Float {
+        val block = if (scene.isRun) (if (o.label == "OL") o.r.runBlock else o.r.blocking) else (if (o.label == "OL") o.r.passBlock else o.r.blocking)
+        val beat = if (scene.isRun) (d.r.blockShedding + d.r.runStop) / 2 else (d.r.passRush + d.r.blockShedding) / 2
+        val base = 1.6f + (block - beat) / 30f
+        return (base * (0.6f + rng.nextFloat() * 0.9f)).coerceIn(0.5f, 4.5f)
+    }
+
+    private fun release(b: Body) {
+        b.engagedWith?.let { it.engagedWith = null; it.released = true }
+        b.engagedWith = null
+        b.released = true
+    }
+
+    private fun engaged(b: Body, scene: Scene, t: Float) {
+        val other = b.engagedWith ?: return
+        if (!b.offense && t >= b.shedAt) {
+            // Defender wins: slips off and continues.
+            release(b)
+            b.vel = b.vel * 0.3f
+            return
+        }
+        // The pair drifts together: defenders push toward the ball, blockers drive them away.
+        val dPush = if (b.offense) other.r.strength else b.r.strength
+        val oPush = if (b.offense) b.r.strength else other.r.strength
+        val dir = if (scene.isRun) Pt(scene.holeX.sign() * -0.4f, 1f) else Pt(0f, -1f)
+        val drift = Motion.norm(dir) * ((if (scene.isRun) oPush - dPush else dPush - oPush) / 60f + 0.35f)
+        val pairCenter = lerp(b.pos, other.pos, 0.5f)
+        val want = pairCenter + Motion.norm(b.pos - other.pos) * 0.5f + drift * Motion.DT * 2f
+        val shuffle = Pt((rng.nextFloat() - 0.5f) * 0.4f, (rng.nextFloat() - 0.5f) * 0.2f)
+        steer(b, want + shuffle, 2.2f)
+    }
+
+    private fun moveOffense(b: Body, scene: Scene, t: Float, carrier: Pt?, byKey: Map<String, Body>, def: List<Body>) {
+        val target = b.blockTarget
+        val ballAt = carrier ?: byKey[Slots.QB]!!.pos
+        if (scene.interceptorKey != null && scene.tCatch != null && t >= scene.tCatch && carrier != null) {
+            // Turnover: everyone chases the interceptor.
+            pursue(b, carrier, scene, t, b.top * 0.95f)
+            return
+        }
+        if (scene.isRun) {
+            if (target != null && !target.released) {
+                // Fit between the defender and the ball.
+                val fit = target.pos + Motion.norm(ballAt - target.pos) * 0.9f
+                val zoneStep = if (t < 0.4f) Pt(scene.holeX.sign() * 1.2f, 0.4f) else Pt(0f, 0f)
+                steer(b, fit + zoneStep, b.top * (if (b.label == "WR") 0.8f else 0.7f))
+            } else {
+                // Climb to the next level or lead the way.
+                val lead = (carrier ?: Pt(scene.holeX, 2f)) + Pt(0f, 3f)
+                val next = def.filter { it.engagedWith == null && it.pos.y > b.pos.y }.minByOrNull { it.pos.dist(b.pos) }
+                if (next != null && next.pos.dist(b.pos) < 7f) { b.blockTarget = next; b.released = false }
+                steer(b, next?.pos ?: lead, b.top * 0.65f)
+            }
+        } else {
+            val afterCatch = scene.tCatch != null && t >= scene.tCatch && scene.carrierKey != null
+            if (afterCatch && b.label != "OL") {
+                // Turn into blockers for the catcher.
+                val threat = def.filter { it.engagedWith == null }.minByOrNull { it.pos.dist(carrier ?: b.pos) }
+                if (threat != null && threat.pos.dist(b.pos) < 9f) { b.blockTarget = threat; b.released = false; steer(b, threat.pos, b.top * 0.8f) }
+                else steer(b, b.pos + b.vel * 0.2f, b.top * 0.4f)
+                return
+            }
+            val qb = byKey[Slots.QB]!!.pos
+            if (b.label != "OL" && target == null) {
+                if (carrier != null) {
+                    // Scramble drill: work back toward the QB's side to give him a target.
+                    steer(b, Pt(lerp(b.pos, carrier, 0.3f).x, max(carrier.y + 6f, b.pos.y - 3f)), b.top * 0.6f)
+                } else {
+                    coast(b)
+                }
+                return
+            }
+            if (target != null && !target.released && target.engagedWith == null) {
+                // Pass set: drop back and meet the rusher between him and the QB.
+                val set = lerp(target.pos, qb, 0.35f)
+                steer(b, Pt(set.x, min(set.y, b.slot.start.y - 0.3f)), b.top * 0.6f)
+            } else {
+                // Help: slide to the nearest free rusher or hold the pocket.
+                val free = def.filter { it.key in scene.rushers && it.engagedWith == null }.minByOrNull { it.pos.dist(b.pos) }
+                if (free != null && free.pos.dist(b.pos) < 4f) { b.blockTarget = free; b.released = false }
+                steer(b, free?.pos?.let { lerp(it, qb, 0.3f) } ?: Pt(b.slot.start.x * 0.9f, qb.y + 2.5f), b.top * 0.5f)
+            }
+        }
+    }
+
+    private fun moveDefense(b: Body, scene: Scene, t: Float, carrier: Pt?, byKey: Map<String, Body>, react: Float) {
+        val qb = byKey[Slots.QB]!!.pos
+        val tThrow = scene.tThrow
+        val tCatch = scene.tCatch
+        // Ball in the air: break on it.
+        if (tThrow != null && tCatch != null && scene.catchPt != null && t >= tThrow + react * 0.6f && t < tCatch) {
+            val d = b.pos.dist(scene.catchPt)
+            if (d < 14f && b.key !in scene.rushers) {
+                val aim = if (b.key == scene.coverKey) scene.catchPt + Pt(0.6f, 0.7f) else scene.catchPt + Motion.norm(b.pos - scene.catchPt) * 1.2f
+                steer(b, aim, if (b.key == scene.coverKey) b.top * 1.05f else b.top, boost = if (b.key == scene.coverKey) 1.4f else 1f)
+                return
+            }
+        }
+        // Ball is being carried: pursue with an angle.
+        if (carrier != null && (scene.isRun && t >= react + scene.runReadDelay * 0.3f || !scene.isRun)) {
+            val effort = if (b.pos.dist(carrier) > 25f) 0.8f else 1f
+            pursue(b, carrier, scene, t, b.top * effort)
+            return
+        }
+        if (scene.isRun && t >= scene.runReadDelay + react) {
+            // Read run: come downhill toward the hole.
+            val goal = Pt(scene.holeX * 1.2f, 1.5f)
+            steer(b, lerp(b.pos, goal, 0.5f), b.top * 0.9f)
+            return
+        }
+        if (b.key in scene.rushers) {
+            val path = Pt(qb.x + (b.slot.start.x - qb.x) * 0.25f, qb.y + 0.8f)
+            steer(b, path, b.top * 0.92f)
+            return
+        }
+        val manKey = scene.man[b.key]
+        if (manKey != null) {
+            val recv = byKey[manKey]
+            if (recv != null) {
+                val lag = 0.12f + (100 - b.r.manCoverage) / 260f
+                val fixed = scene.fixed[manKey]
+                val seen = fixed?.at((t - lag).coerceAtLeast(0f)) ?: recv.pos
+                val inside = if (seen.x > 0) -0.7f else 0.7f
+                steer(b, seen + Pt(inside, 1.1f), b.top * 0.98f)
+                return
+            }
+        }
+        val zone = scene.zones[b.key]
+        if (zone != null) {
+            // Drop to the landmark, then sit on the nearest threat in the area.
+            val threat = scene.off.filter { scene.fixed.containsKey(it.key) && it.key != Slots.QB }
+                .map { scene.fixed[it.key]!!.at(t) }
+                .filter { it.dist(zone) < 8f }
+                .minByOrNull { it.dist(zone) }
+            val spot = if (threat != null && b.pos.dist(zone) < 4f) lerp(zone, threat + Pt(0f, 1f), 0.45f) else zone
+            steer(b, spot, b.top * 0.9f)
+            return
+        }
+        // Spy / hold.
+        steer(b, Pt(b.slot.start.x * 0.6f + qb.x * 0.4f, max(4f, b.slot.start.y)), b.top * 0.5f)
+    }
+
+    private fun pursue(b: Body, carrier: Pt, scene: Scene, t: Float, speed: Float) {
+        // Lead the carrier by the time it takes to get there (a pursuit angle).
+        val carrierVel = when {
+            scene.interceptorKey != null -> scene.interceptReturn?.let { p -> (p.at(t - (scene.tCatch ?: 0f) + 0.1f) - p.at(t - (scene.tCatch ?: 0f))) * 10f } ?: Pt(0f, 0f)
+            scene.carrierKey != null -> scene.fixed[scene.carrierKey]?.let { p -> (p.at(t + 0.1f) - p.at(t)) * 10f } ?: Pt(0f, 0f)
+            else -> Pt(0f, 0f)
+        }
+        val tti = (b.pos.dist(carrier) / max(speed, 1f)).coerceAtMost(1.6f)
+        val aim = carrier + carrierVel * (tti * 0.8f)
+        steer(b, aim, speed)
+    }
+
+    /** After the whistle: slow down; only nearby players drift in toward the pile and stop short of it. */
+    private fun settle(b: Body, scene: Scene, t: Float) {
+        val d = b.pos.dist(scene.endPt)
+        b.engagedWith = null
+        if (!scene.noTackle && d < 6f && d > 1.4f) {
+            steer(b, scene.endPt + Motion.norm(b.pos - scene.endPt) * 1.3f, 2.4f)
+        } else coast(b)
+    }
+
+    private fun coast(b: Body) {
+        val v = Motion.len(b.vel)
+        val nv = max(0f, v - 9f * Motion.DT)
+        b.vel = if (v > 0f) b.vel * (nv / v) else b.vel
+        b.pos = b.pos + b.vel * Motion.DT
+    }
+
+    /** Arrive-style steering with acceleration and speed limits. */
+    private fun steer(b: Body, target: Pt, maxSpeed: Float, boost: Float = 1f) {
+        val to = target - b.pos
+        val dist = Motion.len(to)
+        val wantSpeed = min(maxSpeed, dist * 2.6f)
+        val desired = Motion.norm(to) * wantSpeed
+        var dv = desired - b.vel
+        val dvl = Motion.len(dv)
+        val maxDv = b.acc * boost * Motion.DT * (if (Motion.len(desired) < Motion.len(b.vel)) 1.5f else 1f)
+        if (dvl > maxDv) dv = dv * (maxDv / dvl)
+        b.vel = b.vel + dv
+        b.pos = b.pos + b.vel * Motion.DT
+    }
+
+    private fun separate(all: List<Body>, scene: Scene, t: Float) {
+        for (i in all.indices) for (j in i + 1 until all.size) {
+            val a = all[i]; val c = all[j]
+            val fa = a.offense && scene.fixed[a.key]?.let { t <= it.validUntil } == true
+            val fc = c.offense && scene.fixed[c.key]?.let { t <= it.validUntil } == true
+            if (fa && fc) continue
+            val d = a.pos.dist(c.pos)
+            val minD = if (a.engagedWith === c) 0.85f else 0.75f
+            if (d < minD && d > 1e-4f) {
+                val push = Motion.norm(a.pos - c.pos) * ((minD - d) / 2f)
+                if (!fa) a.pos = a.pos + push
+                if (!fc) c.pos = c.pos - push
+            }
+        }
+    }
+
+    private fun smooth(f: Float) = f * f * (3f - 2f * f)
+}

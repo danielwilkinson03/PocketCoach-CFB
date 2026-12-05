@@ -15,12 +15,26 @@ object AiCoach {
         return items.last().first
     }
 
-    fun formationFor(c: OffConcept, team: GameTeam, rng: Random): Formation {
-        val options = Matchups.formationsFor(c)
-        if (OffTendency.RUNS_FROM_I_FORM in team.offTendencies && !c.isPass && rng.nextDouble() < 0.7) return Formation.I_FORM
-        if (OffTendency.PASS_HEAVY_SHOTGUN in team.offTendencies && c.isPass && rng.nextDouble() < 0.7) return Formation.SHOTGUN
-        // Mostly the natural formation, sometimes another to stay unpredictable.
-        return if (rng.nextDouble() < 0.6) options.first() else options[rng.nextInt(options.size)]
+    /**
+     * Pick a real play for the concept. Teams lean on their favorite formations (scouting tendencies),
+     * and the play is flipped half the time so it isn't predictable.
+     */
+    fun playFor(c: OffConcept, team: GameTeam, rng: Random, nearGoal: Boolean, shortYardage: Boolean = false): OffenseCall {
+        var options = Playbook.forConcept(c, nearGoal)
+        if (shortYardage) options.filter { it.id in setOf("qb_sneak", "fb_dive", "power_o", "duo", "inside_zone", "qb_power", "slants", "stick", "pa_flat") }
+            .takeIf { it.isNotEmpty() }?.let { options = it }
+        if (options.isEmpty()) options = Playbook.offense.filter { it.concept == c }
+        val weights = options.map { play ->
+            var w = 1.0
+            if (OffTendency.RUNS_FROM_I_FORM in team.offTendencies && !c.isPass && play.formation == Formation.I_FORM) w += 3.0
+            if (OffTendency.PASS_HEAVY_SHOTGUN in team.offTendencies && c.isPass && play.formation in setOf(Formation.SHOTGUN, Formation.DOUBLES, Formation.BUNCH, Formation.EMPTY)) w += 1.5
+            if (play.formation == Formation.GOAL_LINE && !nearGoal) w = 0.0
+            if (play.id == "qb_sneak" && !shortYardage) w = 0.05
+            if (play.id == "fb_dive" && !shortYardage) w = 0.1
+            play to w
+        }
+        val play = weighted(rng, weights)
+        return OffenseCall(play, rng.nextBoolean())
     }
 
     fun offenseCall(g: GameSim, rng: Random, lastBigGain: Boolean): OffenseCall {
@@ -44,8 +58,14 @@ object AiCoach {
         if (lastBigGain && OffTendency.LOVES_DEEP_SHOTS in team.offTendencies) w[OffConcept.DEEP_SHOT] = (w[OffConcept.DEEP_SHOT] ?: 0.5) + 1.5
         if (g.ballOn >= 90) { w[OffConcept.DEEP_SHOT] = 0.05; w[OffConcept.PLAY_ACTION] = 1.0 }
         val concept = weighted(rng, w.toList())
-        val aim = if (rng.nextDouble() < 0.4) Aim.entries[rng.nextInt(3)] else null
-        return OffenseCall(concept, aim, formationFor(concept, team, rng))
+        return playFor(concept, team, rng, nearGoal = g.ballOn >= 92, shortYardage = dist <= 1)
+    }
+
+    /** A real defensive play for the chosen category. */
+    fun defPlayFor(call: DefCall, team: GameTeam, rng: Random): DefPlay {
+        val options = Playbook.forCategory(call)
+        // Better coordinators mix their calls more.
+        return if (rng.nextDouble() < 0.5 + team.defenseCoach / 250.0) options[rng.nextInt(options.size)] else options.first()
     }
 
     fun defenseCall(g: GameSim, rng: Random): DefCall {

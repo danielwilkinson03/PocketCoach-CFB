@@ -35,15 +35,34 @@ enum class Tempo(val label: String) { HURRY("Hurry-up"), NORMAL("Normal"), MILK(
 
 /** Offensive personnel groupings / formations the defense can read pre-snap. */
 @Serializable
-enum class Formation(val label: String) {
-    SHOTGUN("Shotgun 3 WR"),
-    SINGLEBACK("Singleback 2 TE"),
-    I_FORM("I-formation"),
-    EMPTY("Empty"),
-    PISTOL("Pistol"),
+enum class Formation(val label: String, val short: String) {
+    SHOTGUN("Gun Trips", "Trips"),
+    SINGLEBACK("Singleback Ace", "Ace"),
+    I_FORM("I-Form Pro", "I-Form"),
+    EMPTY("Gun Empty", "Empty"),
+    PISTOL("Pistol", "Pistol"),
+    DOUBLES("Gun Doubles", "Doubles"),
+    BUNCH("Gun Bunch", "Bunch"),
+    GOAL_LINE("Goal Line", "Goal line"),
 }
 
-data class OffenseCall(val concept: OffConcept, val aim: Aim? = null, val formation: Formation)
+/** The offense's call: a play from the playbook, possibly flipped to the other side. */
+data class OffenseCall(val play: OffPlay, val flipped: Boolean = false) {
+    val concept get() = play.concept
+    val formation get() = play.formation
+    /** Side the play attacks, used by tendencies and aim-like bonuses. */
+    val aim: Aim?
+        get() {
+            val hole = play.run?.holeX
+            val x = hole ?: play.reads.firstOrNull()?.let { formationSpots(play.formation)[it]?.at?.x } ?: return null
+            val signed = if (flipped) -x else x
+            return when {
+                signed < -3f -> Aim.LEFT
+                signed > 3f -> Aim.RIGHT
+                else -> Aim.MIDDLE
+            }
+        }
+}
 
 /**
  * The call matchup at the heart of the game: positive favors the offense.
@@ -64,15 +83,4 @@ object Matchups {
 
     fun edge(o: OffConcept, d: DefCall): Double = table[o.ordinal][d.ordinal]
 
-    /** Which formations the offense uses for each concept, most likely first. */
-    fun formationsFor(c: OffConcept): List<Formation> = when (c) {
-        OffConcept.INSIDE_RUN -> listOf(Formation.I_FORM, Formation.SINGLEBACK, Formation.PISTOL, Formation.SHOTGUN)
-        OffConcept.OUTSIDE_RUN -> listOf(Formation.SINGLEBACK, Formation.PISTOL, Formation.I_FORM, Formation.SHOTGUN)
-        OffConcept.QUICK_PASS -> listOf(Formation.SHOTGUN, Formation.EMPTY, Formation.PISTOL)
-        OffConcept.MEDIUM_PASS -> listOf(Formation.SHOTGUN, Formation.SINGLEBACK, Formation.EMPTY)
-        OffConcept.DEEP_SHOT -> listOf(Formation.SHOTGUN, Formation.SINGLEBACK, Formation.PISTOL)
-        OffConcept.SCREEN -> listOf(Formation.SHOTGUN, Formation.PISTOL, Formation.EMPTY)
-        OffConcept.PLAY_ACTION -> listOf(Formation.I_FORM, Formation.SINGLEBACK, Formation.PISTOL)
-        OffConcept.QB_OPTION -> listOf(Formation.PISTOL, Formation.SHOTGUN)
-    }
 }

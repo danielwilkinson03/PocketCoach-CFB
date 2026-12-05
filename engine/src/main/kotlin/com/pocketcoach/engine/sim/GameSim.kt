@@ -40,7 +40,7 @@ data class GameSetup(
 /** What the game needs next from the screen. */
 sealed interface Pending {
     data class OffenseCall(val look: DefLook, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?) : Pending
-    data class DefenseCall(val formation: Formation, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?) : Pending
+    data class DefenseCall(val formation: Formation, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?, val flipped: Boolean = false) : Pending
     data class FourthDown(val fieldGoalDistance: Int, val advice: String) : Pending
     data class Pat(val advice: String) : Pending
     /** Nothing for the user: call [GameSim.simNext]. */
@@ -76,6 +76,8 @@ class TeamStats {
 class GameSim(val setup: GameSetup) {
     private val rng = Random(setup.seed)
     private val resolver = PlayResolver(rng)
+    /** Advice has its own dice so asking for it never changes what happens on the field. */
+    private val adviceRng = Random(setup.seed xor 0x5EED5EEDL)
 
     /** Can switch from Key moments to Full game mid-game. */
     var mode: PlayMode = setup.mode
@@ -110,7 +112,7 @@ class GameSim(val setup: GameSetup) {
     private var otFirstPossession = TeamSide.AWAY
 
     // Pre-decided calls for the coming snap.
-    private var aiDefCall: DefCall? = null
+    private var aiDefCall: DefPlay? = null
     private var shownLook: DefLook? = null
     private var aiOffCall: OffenseCall? = null
     private var lastBigGain = false
@@ -181,13 +183,15 @@ class GameSim(val setup: GameSetup) {
         }
         if (!userControlsSnap()) return Pending.Auto
         prepareSnap()
-        val ctx = context(aiOffCall ?: OffenseCall(OffConcept.INSIDE_RUN, null, Formation.SHOTGUN), aiDefCall ?: DefCall.BASE_ZONE, false)
+        val ctx = context(aiOffCall ?: OffenseCall(Playbook.off("inside_zone")), aiDefCall ?: Playbook.def("c3_sky"), false)
         return if (userOnOffense) {
-            Pending.OffenseCall(shownLook!!, resolver.preSnapPicture(ctx, shownLook!!), offenseAdvice(shownLook!!))
+            if (cachedAdvice == null) cachedAdvice = offenseAdvice(shownLook!!) ?: ""
+            Pending.OffenseCall(shownLook!!, resolver.preSnapPicture(ctx, shownLook!!), cachedAdvice!!.ifEmpty { null })
         } else {
             val f = aiOffCall!!.formation
             val picture = resolver.preSnapPicture(ctx.copy(call = aiOffCall!!), DefLook.of(DefCall.BASE_ZONE, emptySet()))
-            Pending.DefenseCall(f, picture, defenseAdvice(f))
+            if (cachedAdvice == null) cachedAdvice = defenseAdvice(f) ?: ""
+            Pending.DefenseCall(f, picture, cachedAdvice!!.ifEmpty { null }, aiOffCall!!.flipped)
         }
     }
 
@@ -195,8 +199,9 @@ class GameSim(val setup: GameSetup) {
     private fun prepareSnap() {
         if (userOnOffense) {
             if (aiDefCall == null) {
-                aiDefCall = AiCoach.defenseCall(this, rng)
-                shownLook = AiCoach.disguise(aiDefCall!!, defenseTeam, rng)
+                val cat = AiCoach.defenseCall(this, rng)
+                aiDefCall = AiCoach.defPlayFor(cat, defenseTeam, rng)
+                shownLook = AiCoach.disguise(cat, defenseTeam, rng)
             }
         } else {
             if (aiOffCall == null) aiOffCall = AiCoach.offenseCall(this, rng, lastBigGain)
@@ -204,17 +209,19 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun clearPrepared() {
-        aiDefCall = null; shownLook = null; aiOffCall = null
+        aiDefCall = null; shownLook = null; aiOffCall = null; cachedAdvice = null
     }
 
     fun fgDistance() = 100 - ballOn + 17
 
     // ---------- advice ----------
 
-    private fun adviceIsGood() = rng.nextInt(100) < setup.adviceQuality
+    private var cachedAdvice: String? = null
+
+    private fun adviceIsGood() = adviceRng.nextInt(100) < setup.adviceQuality
 
     private fun offenseAdvice(look: DefLook): String? {
-        if (!adviceIsGood()) return listOf("Stay patient, coach. Take what they give us.", "Let's keep them guessing.", null).random(rng)
+        if (!adviceIsGood()) return listOf("Stay patient, coach. Take what they give us.", "Let's keep them guessing.", null).random(adviceRng)
         return when (look.shownCall) {
             DefCall.BLITZ -> "They're showing blitz. A screen or a quick pass can punish it."
             DefCall.TWO_DEEP -> "Two deep safeties. The run game should be there."
@@ -227,20 +234,23 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun defenseAdvice(f: Formation): String? {
-        if (!adviceIsGood()) return listOf("Make them earn it, coach.", null).random(rng)
+        if (!adviceIsGood()) return listOf("Make them earn it, coach.", null).random(adviceRng)
         return when (f) {
             Formation.I_FORM -> if (OffTendency.RUNS_FROM_I_FORM in offenseTeam.offTendencies) "I-formation: they run from this almost every time. Stuff it." else "I-formation. Expect a run, watch play action."
             Formation.SINGLEBACK -> "Two tight ends. Could be run or play action."
             Formation.SHOTGUN -> if (OffTendency.PASS_HEAVY_SHOTGUN in offenseTeam.offTendencies) "Shotgun: they love to throw here." else "Shotgun. Pass is likely."
             Formation.EMPTY -> "Empty set. Quick passes coming. Pressure or a screen alert."
             Formation.PISTOL -> "Pistol. Watch the QB keep."
+            Formation.DOUBLES -> if (OffTendency.PASS_HEAVY_SHOTGUN in offenseTeam.offTendencies) "Gun doubles: they love to throw here." else "Two by two. Balanced: could be zone read or a quick pass."
+            Formation.BUNCH -> "Bunch set. Watch for crossing routes and rub plays. Man coverage gets picked."
+            Formation.GOAL_LINE -> "Heavy goal line set. Stuff the run, but watch the tight end leak out."
         }
     }
 
     private fun fourthAdvice(): String {
         val choice = AiCoach.fourthDown(this)
         val good = adviceIsGood()
-        val pick = if (good) choice else FourthDownChoice.entries.random(rng)
+        val pick = if (good) choice else FourthDownChoice.entries.random(adviceRng)
         return when (pick) {
             FourthDownChoice.GO -> "I like going for it here, coach."
             FourthDownChoice.PUNT -> "Let's flip the field and punt it."
@@ -255,19 +265,20 @@ class GameSim(val setup: GameSetup) {
 
     // ---------- user actions ----------
 
-    /** User called an offensive play. [elapsed] = real seconds spent choosing. */
-    fun submitOffense(concept: OffConcept, aim: Aim?, tempo: Tempo, elapsed: Int, formation: Formation? = null): SnapOutcome {
+    /** User called an offensive play from the playbook. [elapsed] = real seconds spent choosing. */
+    fun submitOffense(playId: String, flipped: Boolean, tempo: Tempo, elapsed: Int): SnapOutcome {
         prepareSnap()
         applyPreSnapRunoff(tempo, elapsed)
-        val f = formation ?: AiCoach.formationFor(concept, offenseTeam, rng)
-        return runScrimmage(OffenseCall(concept, aim, f), aiDefCall!!, shownLook!!, true)
+        return runScrimmage(OffenseCall(Playbook.off(playId), flipped), aiDefCall!!, shownLook!!, true)
     }
 
-    fun submitDefense(call: DefCall, elapsed: Int): SnapOutcome {
+    /** User called a defensive play from the playbook. */
+    fun submitDefense(defPlayId: String, elapsed: Int): SnapOutcome {
         prepareSnap()
         applyPreSnapRunoff(AiCoach.tempo(this), elapsed)
-        val look = DefLook.of(call, defenseTeam.defTendencies)
-        return runScrimmage(aiOffCall!!, call, look, true)
+        val play = Playbook.def(defPlayId)
+        val look = DefLook.of(play.category, defenseTeam.defTendencies)
+        return runScrimmage(aiOffCall!!, play, look, true)
     }
 
     fun decideFourth(choice: FourthDownChoice): SnapOutcome? = when (choice) {
@@ -343,8 +354,8 @@ class GameSim(val setup: GameSetup) {
                     }
                 }
                 val off = aiOffCall ?: AiCoach.offenseCall(this, rng, lastBigGain)
-                val def = aiDefCall ?: AiCoach.defenseCall(this, rng)
-                val look = shownLook ?: AiCoach.disguise(def, defenseTeam, rng)
+                val def = aiDefCall ?: AiCoach.defPlayFor(AiCoach.defenseCall(this, rng), defenseTeam, rng)
+                val look = shownLook ?: AiCoach.disguise(def.category, defenseTeam, rng)
                 runScrimmage(off, def, look, false, withAnimation)
             }
         }
@@ -362,15 +373,15 @@ class GameSim(val setup: GameSetup) {
 
     // ---------- scrimmage ----------
 
-    private fun context(off: OffenseCall, def: DefCall, anim: Boolean) = PlayContext(
-        offense = offenseTeam, defense = defenseTeam, call = off, defCall = def, ballOn = ballOn, down = down,
+    private fun context(off: OffenseCall, def: DefPlay, anim: Boolean) = PlayContext(
+        offense = offenseTeam, defense = defenseTeam, call = off, defPlay = def, ballOn = ballOn, down = down,
         distance = distance, hostileCrowd = hostile(),
         offenseFatigue = if (possession == TeamSide.HOME) homeFatigue * 0.5 else awayFatigue * 0.5,
         defenseFatigue = if (possession == TeamSide.HOME) awayFatigue else homeFatigue,
         withAnimation = anim,
     )
 
-    private fun runScrimmage(off: OffenseCall, def: DefCall, look: DefLook, user: Boolean, withAnimation: Boolean = true): SnapOutcome {
+    private fun runScrimmage(off: OffenseCall, def: DefPlay, look: DefLook, user: Boolean, withAnimation: Boolean = true): SnapOutcome {
         val beforeBall = ballOn
         val beforePoss = possession
         val ctx = context(off, def, withAnimation)
@@ -532,9 +543,9 @@ class GameSim(val setup: GameSetup) {
             // Two-point try: one snap from the 3.
             val savedBall = ballOn; val savedDown = down; val savedDist = distance
             ballOn = 97; down = 1; distance = 3
-            val off = AiCoach.offenseCall(this, rng, false).copy(formation = Formation.SHOTGUN)
-            val def = if (rng.nextBoolean()) DefCall.GOAL_LINE else DefCall.MAN_PRESS
-            val r = resolver.resolve(context(off, def, false), DefLook.of(def, defenseTeam.defTendencies))
+            val off = AiCoach.offenseCall(this, rng, false)
+            val def = Playbook.def(listOf("gl_62", "gl_zone", "c1_press", "c0_blitz")[rng.nextInt(4)])
+            val r = resolver.resolve(context(off, def, false), DefLook.of(def.category, defenseTeam.defTendencies))
             val good = r.type != PlayType.PENALTY && r.type != PlayType.INTERCEPTION && r.type != PlayType.FUMBLE_LOST && ballOn + r.yards >= 100
             ballOn = savedBall; down = savedDown; distance = savedDist
             if (good) { addScore(side, 2); events += GameEvent.TWO_POINT_GOOD }

@@ -123,20 +123,25 @@ show. Nothing on screen is invented after the fact.
 ## Roles in the game (decided)
 | | Calls offense | Calls defense | Big decisions |
 |---|---|---|---|
-| **OC** | Yes | AI DC | AI head coach (you can suggest on 4th down) |
-| **DC** | AI OC | Yes | AI head coach |
-| **HC** | AI OC | AI DC | Yes |
+| **OC** | You | AI DC | AI head coach (you can suggest on 4th down) |
+| **DC** | AI OC | You | AI head coach |
+| **HC** | Your choice per game | Your choice per game | You |
 
-**HC is hands-off on individual snaps.** The head coach:
-- Sets the **game plan and philosophy** before the game (how aggressive on
-  offense and defense, run vs pass lean, how often to blitz). The AI coordinators
-  call plays to match, and their skill depends on their ratings, which makes
-  hiring good coordinators matter.
+**As OC or DC, the AI head coach is hands-off on your side of the ball.** It
+never overrides your calls; it only makes the big decisions and offers advice.
+
+**As HC, you choose before each game** whether you call offense, defense, both,
+or neither (handing play calling to your coordinators). This can be changed at
+halftime. Whatever you hand off, the head coach still:
+- Sets the **game plan and philosophy** for that side (how aggressive, run vs
+  pass lean, how often to blitz). The AI coordinators call plays to match, and
+  their skill depends on their ratings, which makes hiring good coordinators
+  matter.
 - Makes the **big decisions** as they come up: 4th downs, 2-point tries,
   onside kicks, timeouts, challenges, and whether to kick a long field goal.
-- Can make **halftime adjustments** (change the plan for the second half).
-- Watches the dots play out and gets the same pre-snap information, so the
-  HC can spot problems and adjust the plan.
+- Makes **halftime adjustments** (change the plan for the second half).
+- Watches the dots play out with the same pre-snap information, so problems
+  can be spotted and the plan adjusted.
 
 ## Special teams
 Kickoffs, punts and field goals are mostly automatic. The player decides

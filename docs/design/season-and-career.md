@@ -28,7 +28,7 @@ Offseason depth (decided): **full calendar from the start**. Every phase above i
 ## Roles
 | | OC | DC | HC |
 |---|---|---|---|
-| Calls plays | Offense | Defense | Neither: sets the game plan and makes big decisions (4th downs, timeouts, 2-pt). See `game-day-play-calling.md` |
+| Calls plays | Offense | Defense | Offense, defense, both, or neither (choice per game) |
 | Depth chart | Offense | Defense | Both |
 | Recruiting | Helps on offensive positions | Helps on defensive positions | Runs the whole board |
 | Hires staff | No | No | Hires OC and DC |

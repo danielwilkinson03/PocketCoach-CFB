@@ -23,6 +23,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -127,6 +128,10 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
                     Gap(6.dp)
                     Text("Their offense ${it.offense} · defense ${it.defense}. Yours ${c.userSeason.offense} · ${c.userSeason.defense}.", style = PcType.small)
                 }
+                val wx = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.conditions(c, game) }
+                val crowd = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.crowd(c, game, wx) }
+                Gap(4.dp)
+                ForecastLine(wx, crowd, userHome = home, neutral = game.neutral)
             }
             WeekTodoCard(vm, c)
             SectionLabel("Coach's week")

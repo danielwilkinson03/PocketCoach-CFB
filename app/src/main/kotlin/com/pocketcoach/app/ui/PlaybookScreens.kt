@@ -377,7 +377,7 @@ fun OffenseEditor(initial: CustomOffense, onSave: (CustomOffense) -> Unit, onCan
                     drawLine(Color.White.copy(alpha = 0.08f), fm.px(Pt(-26.6f, y)), fm.px(Pt(26.6f, y)), 1.5f)
                     y += 5f
                 }
-                drawLine(Fo.Los.copy(alpha = 0.7f), fm.px(Pt(-26.6f, 0f)), fm.px(Pt(26.6f, 0f)), 3f)
+                drawLine(Pc.Los.copy(alpha = 0.7f), fm.px(Pt(-26.6f, 0f)), fm.px(Pt(26.6f, 0f)), 3f)
                 for (hx in listOf(-3.1f, 3.1f)) {
                     var hy = -9f
                     while (hy < ED_MAX_Y) { drawLine(Color.White.copy(alpha = 0.18f), fm.px(Pt(hx - 0.5f, hy)), fm.px(Pt(hx + 0.5f, hy)), 1.5f); hy += 1f }
@@ -656,7 +656,7 @@ fun DefenseEditor(initial: CustomDefense, onSave: (CustomDefense) -> Unit, onCan
                 val r = 0.9f * fm.s
                 var y = -5f
                 while (y <= ED_MAX_Y) { drawLine(Color.White.copy(alpha = 0.08f), fm.px(Pt(-26.6f, y)), fm.px(Pt(26.6f, y)), 1.5f); y += 5f }
-                drawLine(Fo.Los.copy(alpha = 0.7f), fm.px(Pt(-26.6f, 0f)), fm.px(Pt(26.6f, 0f)), 3f)
+                drawLine(Pc.Los.copy(alpha = 0.7f), fm.px(Pt(-26.6f, 0f)), fm.px(Pt(26.6f, 0f)), 3f)
                 drawPlayArt(PlayArt.defense(defPlay), ghost, fm::px, r)
                 sel?.let { k ->
                     drawCircle(Fo.Gold, r * 1.7f, fm.px(PlayArt.defenseSpot(k)), style = Stroke(4f))

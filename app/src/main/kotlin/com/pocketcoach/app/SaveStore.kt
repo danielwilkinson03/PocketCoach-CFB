@@ -67,6 +67,19 @@ class SaveStore(context: Context) {
         runCatching { meta(slot).writeText("$title\n$detail\n") }
     }
 
+    /** The slot's save as text, for "Back up to a file". Null if the slot is empty. */
+    fun exportText(slot: Int): String? = runCatching { file(slot).readText() }.getOrNull()
+
+    /**
+     * Load a backup file into [slot]. The text must decode as a career (old versions are migrated),
+     * otherwise nothing is written and null comes back.
+     */
+    fun importText(slot: Int, text: String): Career? {
+        val c = runCatching { SaveCodec.decode(text) }.getOrNull() ?: return null
+        save(slot, c)
+        return c
+    }
+
     fun delete(slot: Int) {
         file(slot).delete()
         meta(slot).delete()

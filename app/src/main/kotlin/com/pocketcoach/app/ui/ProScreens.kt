@@ -150,7 +150,7 @@ fun ColumnScope.DraftStep(vm: AppViewModel, c: Career) {
 }
 
 @Composable
-private fun PickHero(c: Career, p: DraftPick) {
+internal fun PickHero(c: Career, p: DraftPick) {
     val team = Pros.team(p.team)
     val color = teamColor(team?.primaryColor ?: "#16244A")
     Column(Modifier.fillMaxWidth().background(color, CardShape).padding(12.dp)) {
@@ -167,7 +167,7 @@ private fun PickHero(c: Career, p: DraftPick) {
 }
 
 @Composable
-private fun PickRow(c: Career, p: DraftPick) {
+internal fun PickRow(c: Career, p: DraftPick) {
     PcCard(Modifier.fillMaxWidth(), highlight = p.coached) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("${p.pick}", style = PcType.bodyStrong.copy(color = Pc.Gold), modifier = Modifier.width(36.dp))
@@ -224,7 +224,7 @@ fun ProsScreen(vm: AppViewModel, back: Screen) {
 }
 
 @Composable
-private fun ProRow(c: Career, p: ProPlayer, onClick: () -> Unit) {
+internal fun ProRow(c: Career, p: ProPlayer, onClick: () -> Unit) {
     PcCard(Modifier.fillMaxWidth(), highlight = p.coached && p.active && p.rating >= 85, onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             TeamBadge(c.info(p.school), 30.dp)

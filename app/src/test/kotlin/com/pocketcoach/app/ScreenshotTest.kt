@@ -170,4 +170,25 @@ class ScreenshotTest {
             }
         }
     }
+
+    /** Draft night pieces and the NFL alumni list, from a real career and a real draft. */
+    @Test
+    fun draftNight() {
+        val pack = DataPackLoader.load()
+        val c = com.pocketcoach.engine.season.SeasonEngine.newCareer(pack, com.pocketcoach.engine.season.CareerMode.PICK_ANY, "ohio-state",
+            com.pocketcoach.engine.model.Role.HC, com.pocketcoach.engine.season.Difficulty.NORMAL, 9L)
+        com.pocketcoach.engine.season.Pros.runDraft(c)
+        val picks = c.pros.drafts.last().picks.sortedBy { it.pick }
+        val hero = picks.firstOrNull { it.coached } ?: picks.first()
+        val pros = com.pocketcoach.engine.season.Pros.alumni(c).sortedByDescending { it.rating }.take(3)
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy).padding(12.dp)) {
+                    com.pocketcoach.app.ui.PickHero(c, hero)
+                    picks.take(5).forEach { Box(Modifier.padding(vertical = 2.dp)) { com.pocketcoach.app.ui.PickRow(c, it) } }
+                    pros.forEach { Box(Modifier.padding(vertical = 2.dp)) { com.pocketcoach.app.ui.ProRow(c, it) {} } }
+                }
+            }
+        }
+    }
 }

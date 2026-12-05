@@ -36,6 +36,10 @@ data class ExhibitionConfig(
     val mode: PlayMode = PlayMode.FULL,
     val seed: Long = 1L,
     val scenarioId: String? = null,
+    /** A Historic Moment (see [Historic]): teams, side and situation all come from the real game. */
+    val historicId: String? = null,
+    /** Started as the daily moment for this day (days since 1970); -1 otherwise. Only the first try of a day counts. */
+    val daily: Long = -1,
 )
 
 /** An exhibition in progress (setup + every input), rebuilt with [GameSim.replay] like a career game. */
@@ -53,6 +57,16 @@ data class ExhibitionSave(
     val scenarioTries: MutableMap<String, Int> = mutableMapOf(),
     var lastUserTeamId: String? = null,
     var lastOpponentId: String? = null,
+    /** Historic moment id -> times won / tried. */
+    val historicWins: MutableMap<String, Int> = mutableMapOf(),
+    val historicTries: MutableMap<String, Int> = mutableMapOf(),
+    /** Daily moment: the last day played (days since 1970), whether it was won, and the winning streak. */
+    var dailyLastDay: Long = -1,
+    var dailyLastWon: Boolean = false,
+    var dailyStreak: Int = 0,
+    var dailyBestStreak: Int = 0,
+    /** Call grades over all graded snaps: great, good, risky, costly. */
+    val gradeCounts: MutableMap<String, Int> = mutableMapOf(),
 )
 
 /**
@@ -161,6 +175,7 @@ object Exhibition {
 
     /** Build the game for a standalone matchup. Both teams use their real ratings and rosters from the data pack. */
     fun setup(pack: DataPack, cfg: ExhibitionConfig): GameSetup {
+        Historic.game(cfg.historicId)?.let { return Historic.setup(pack, it, cfg.seed) }
         val me = pack.teams.first { it.id == cfg.userTeamId }
         val opp = pack.teams.first { it.id == cfg.opponentId }
         val userHome = cfg.venue != Venue.AWAY
@@ -200,6 +215,15 @@ object Exhibition {
 
     fun resume(pack: DataPack, live: ExhibitionLive): GameSim? =
         runCatching { GameSim.replay(setup(pack, live.config), live.actions) }.getOrNull()
+
+    /** Record a finished daily moment: the streak grows on a win the day after the last one, otherwise restarts. */
+    fun recordDaily(save: ExhibitionSave, epochDay: Long, won: Boolean) {
+        if (save.dailyLastDay == epochDay) return
+        save.dailyStreak = if (!won) 0 else if (save.dailyLastDay == epochDay - 1 && save.dailyLastWon) save.dailyStreak + 1 else 1
+        save.dailyBestStreak = maxOf(save.dailyBestStreak, save.dailyStreak)
+        save.dailyLastDay = epochDay
+        save.dailyLastWon = won
+    }
 
     /** True if the user won (a scenario counts as beaten). */
     fun userWon(sim: GameSim): Boolean = sim.isOver && sim.score(sim.userSide) > sim.score(sim.userSide.other())

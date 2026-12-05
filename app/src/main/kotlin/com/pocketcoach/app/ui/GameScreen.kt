@@ -62,6 +62,7 @@ import com.pocketcoach.engine.sim.SnapOutcome
 import com.pocketcoach.engine.sim.Tempo
 import com.pocketcoach.engine.sim.TeamSide
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.math.max
 
 /** One thing to draw on the field: label, offense?, position (yards from the line of scrimmage). */
@@ -91,6 +92,19 @@ fun GameScreen(vm: AppViewModel) {
     var lastPicture by remember { mutableStateOf<List<Dot>>(emptyList()) }
     var pendingPlay by remember { mutableStateOf<SnapOutcome?>(null) }
     var pendingGood by remember { mutableStateOf(false) }
+    // Call grade (Historic Moments and scenarios): worked out in the background while the play runs.
+    var grade by remember { mutableStateOf<com.pocketcoach.engine.exhibition.CallGrader.Result?>(null) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    fun gradeCall(work: (com.pocketcoach.engine.sim.GameStart) -> com.pocketcoach.engine.exhibition.CallGrader.Result) {
+        if (!vm.gradeCalls || !com.pocketcoach.engine.exhibition.CallGrader.canGrade(sim)) return
+        val snap = com.pocketcoach.engine.exhibition.CallGrader.snapshot(sim)
+        grade = null
+        scope.launch {
+            val r = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { runCatching { work(snap) }.getOrNull() } ?: return@launch
+            grade = r
+            vm.addGrade(r)
+        }
+    }
 
     BackHandler { paused = true }
 
@@ -254,6 +268,15 @@ fun GameScreen(vm: AppViewModel) {
                     modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Pc.NavyDark.copy(alpha = 0.82f)).padding(8.dp),
                     maxLines = 3,
                 )
+                grade?.let { gr ->
+                    Text(
+                        gr.text,
+                        style = PcType.small.copy(color = gradeColor(gr.grade)),
+                        modifier = Modifier.align(Alignment.BottomStart).padding(8.dp).fillMaxWidth(0.72f).clip(CardShape)
+                            .background(Pc.NavyDark.copy(alpha = 0.85f)).padding(horizontal = 10.dp, vertical = 8.dp),
+                        maxLines = 2,
+                    )
+                }
                 if (a != null) {
                     Text(
                         "SKIP",
@@ -271,6 +294,7 @@ fun GameScreen(vm: AppViewModel) {
                         if (showRead) ReadLine(p.look.describe().joinToString(" · ")) { showRead = false } else ReadToggle { showRead = true }
                         OffenseCarousel(nearGoal = sim.ballOn >= 85) { play, flipped, tempo ->
                             val elapsed = (if (sim.clockRunning) 40 else 25) - playClock
+                            gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeOffense(sim, snap, play.id, flipped, tempo) }
                             doSnap { sim.submitOffense(play.id, flipped, tempo, elapsed) }
                         }
                     }
@@ -279,6 +303,7 @@ fun GameScreen(vm: AppViewModel) {
                         ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""}") {}
                         DefenseCarousel(goalLine = sim.ballOn >= 90) { def ->
                             val elapsed = (if (sim.clockRunning) 40 else 25) - playClock
+                            gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeDefense(sim, snap, def.id) }
                             doSnap { sim.submitDefense(def.id, elapsed) }
                         }
                     }

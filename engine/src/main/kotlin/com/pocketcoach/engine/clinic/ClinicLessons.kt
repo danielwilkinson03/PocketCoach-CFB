@@ -23,7 +23,7 @@ object ClinicLessons {
         listOf(
             welcome, gameDay, callingPlays,
             safeties, tells, disguises, beatingLooks,
-            callingDefense, bigDecisions, quickPlay,
+            callingDefense, bigDecisions, quickPlay, historicMoments,
             week, newsDesk, recruiting, nilPortal, facilities, career,
         )
     }
@@ -420,6 +420,45 @@ object ClinicLessons {
                 "Does an exhibition game change your career?",
                 listOf("Yes, it counts as a game", "No, it's saved separately", "Only if you win"), 1,
                 "Exhibitions and scenarios live in their own save, apart from your career slots.",
+            ),
+        ),
+    )
+
+    private val historicMoments = ClinicLesson(
+        id = "historic_moments", chapter = ClinicChapter.DEFENSE, title = "Historic moments and call grades",
+        summary = "Famous finishes with the real players, and how your calls are graded.",
+        pages = listOf(
+            ClinicPage(
+                "Relive the finish",
+                listOf(
+                    "Historic moments drop you into famous college games at the exact real spot: score, clock, ball, down and timeouts, taken from the real play-by-play.",
+                    "The players who played that day are on the field. Linemen and others the box score doesn't list are filled in around them.",
+                    "After the final whistle you'll see what really happened on that drive, play by play.",
+                ),
+            ),
+            ClinicPage(
+                "Call grades",
+                listOf(
+                    "In the last six minutes, each call is graded the moment you make it: the game plays out the rest of the way dozens of times for your call and for every other kind of call.",
+                    "The grade compares your win chance with the best option, so a smart call that gets unlucky still grades well.",
+                ),
+                Table(listOf(
+                    "Great call" to "Within 3% of the best option.",
+                    "Good call" to "Within 8%.",
+                    "Risky call" to "Gave up 9 to 15%.",
+                    "Costly call" to "Gave up more than 15%.",
+                )),
+            ),
+            ClinicPage(
+                "Today's moment",
+                listOf("Every day there's one featured moment on the title screen. Only your first try of the day counts: win on back-to-back days to build a streak."),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your deep shot falls incomplete but was graded a Great call. Why?",
+                listOf("Grades ignore the result and compare win chances", "It was a lucky guess", "Incompletions stop the clock"), 0,
+                "The grade is worked out before the play runs, from how often each call wins from that spot.",
             ),
         ),
     )

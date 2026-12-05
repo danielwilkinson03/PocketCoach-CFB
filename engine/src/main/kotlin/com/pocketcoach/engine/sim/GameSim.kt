@@ -58,6 +58,10 @@ data class GameStart(
     val homeTimeouts: Int = 3,
     val awayTimeouts: Int = 3,
     val overtime: Boolean = false,
+    /** In overtime: the other team already had its possession this period (scores already include it). */
+    val otSecond: Boolean = false,
+    /** The game clock is running at the start (no timeout or incompletion just stopped it). */
+    val clockRunning: Boolean = false,
 )
 
 /** One input to a game, recorded so a game in progress can be saved and rebuilt. */
@@ -196,6 +200,8 @@ class GameSim(val setup: GameSetup) {
     val userOnOffense get() = possession == setup.userSide
     val userCallsCurrentSide get() = if (userOnOffense) callsOffense else callsDefense
     val isRedZone get() = ballOn >= 80
+    /** True between snaps of a scrimmage down (not a kickoff, extra point or the end). */
+    val atScrimmage get() = phase == Phase.SCRIMMAGE
     val goalToGo get() = ballOn + distance >= 100
 
     init {
@@ -212,10 +218,14 @@ class GameSim(val setup: GameSetup) {
         if (st.overtime) {
             quarter = 4; clock = 0
             startOvertime()
-            otFirstPossession = st.possession
+            otFirstPossession = if (st.otSecond) st.possession.other() else st.possession
+            otPossessionsThisPeriod = if (st.otSecond) 1 else 0
             possession = st.possession
+            ballOn = st.ballOn.coerceIn(1, 99)
+            homeTimeouts = st.homeTimeouts.coerceIn(0, 1)
+            awayTimeouts = st.awayTimeouts.coerceIn(0, 1)
             driveStartQuarterFirst = false
-            log += "Overtime. ${team(possession).info.abbr} has the ball first."
+            log += if (st.otSecond) "Overtime. ${team(possession).info.abbr} answers, ball at the 25." else "Overtime. ${team(possession).info.abbr} has the ball first."
             return
         }
         quarter = st.quarter.coerceIn(1, 4)
@@ -230,7 +240,7 @@ class GameSim(val setup: GameSetup) {
         openingReceiver = possession.other()
         kickingTeam = possession
         driveStartQuarterFirst = false
-        clockRunning = false
+        clockRunning = st.clockRunning
         phase = Phase.SCRIMMAGE
         log += "${team(possession).info.abbr} ball, ${situationText()}."
     }

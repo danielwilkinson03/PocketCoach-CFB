@@ -45,6 +45,8 @@ sealed interface Screen {
     /** Standalone game setup; with [scenarioId], a scenario challenge. */
     data class Exhibition(val scenarioId: String? = null) : Screen
     data object Scenarios : Screen
+    data object HistoricList : Screen
+    data class HistoricBrief(val id: String, val daily: Boolean = false) : Screen
     data class Clinic(val back: Screen) : Screen
     data class ClinicLesson(val id: String, val back: Screen) : Screen
     data class ClinicDrill(val kind: com.pocketcoach.engine.clinic.DrillKind, val back: Screen) : Screen
@@ -104,6 +106,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         exSave.lastUserTeamId = cfg.userTeamId
         exSave.lastOpponentId = cfg.opponentId
         cfg.scenarioId?.let { exSave.scenarioTries[it] = (exSave.scenarioTries[it] ?: 0) + 1 }
+        cfg.historicId?.let { exSave.historicTries[it] = (exSave.historicTries[it] ?: 0) + 1 }
+        gameGrades.clear()
         val sim = Exhibition.start(pack, cfg)
         game = sim
         if (sim.mode == PlayMode.QUICK_SIM) {
@@ -143,15 +147,42 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val cfg = exhibition ?: return
         val sim = game
         exSave.live = null
-        if (cfg.scenarioId != null && sim != null && Exhibition.userWon(sim)) {
+        val won = sim != null && Exhibition.userWon(sim)
+        if (cfg.scenarioId != null && won) {
             exSave.scenarioWins[cfg.scenarioId!!] = (exSave.scenarioWins[cfg.scenarioId!!] ?: 0) + 1
         }
+        if (cfg.historicId != null && won) {
+            exSave.historicWins[cfg.historicId!!] = (exSave.historicWins[cfg.historicId!!] ?: 0) + 1
+        }
+        if (cfg.daily >= 0 && sim != null && sim.isOver) Exhibition.recordDaily(exSave, cfg.daily, won)
         saveEx()
         game = null
         sound.stop()
         if (again) { startExhibition(cfg.copy(seed = System.currentTimeMillis())); return }
         exhibition = null
-        screen = if (cfg.scenarioId != null) Screen.Scenarios else Screen.Exhibition()
+        screen = when {
+            cfg.historicId != null -> Screen.HistoricList
+            cfg.scenarioId != null -> Screen.Scenarios
+            else -> Screen.Exhibition()
+        }
+    }
+
+    /** Call grades in this standalone game (Historic Moments and scenarios), newest last. */
+    val gameGrades = androidx.compose.runtime.mutableStateListOf<com.pocketcoach.engine.exhibition.CallGrader.Result>()
+
+    /** Grade calls in the last minutes of Historic Moments and scenarios. */
+    val gradeCalls: Boolean get() = exhibition?.let { it.historicId != null || it.scenarioId != null } ?: false
+
+    fun addGrade(r: com.pocketcoach.engine.exhibition.CallGrader.Result) {
+        gameGrades += r
+        exSave.gradeCounts[r.grade.name] = (exSave.gradeCounts[r.grade.name] ?: 0) + 1
+        exStore.save(exSave)
+    }
+
+    /** Start a Historic Moment (as the daily moment when [daily] is today's day number). */
+    fun startHistoric(id: String, daily: Long = -1) {
+        val g = com.pocketcoach.engine.exhibition.Historic.game(id) ?: return
+        startExhibition(ExhibitionConfig(g.userId, g.opponentId, seed = System.currentTimeMillis(), historicId = id, daily = daily))
     }
 
     /** Post-game "Try again" / "Rematch": same teams and setup, new dice. */

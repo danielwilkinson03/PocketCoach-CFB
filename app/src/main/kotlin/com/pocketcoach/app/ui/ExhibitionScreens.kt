@@ -39,6 +39,7 @@ import com.pocketcoach.engine.sim.PlayMode
 fun QuickPlayBlock(vm: AppViewModel) {
     Text("QUICK PLAY", style = PcType.label)
     Gap(6.dp)
+    DailyMomentCard(vm)
     vm.exSave.live?.let { live ->
         val me = vm.pack.teams.firstOrNull { it.id == live.config.userTeamId }
         val opp = vm.pack.teams.firstOrNull { it.id == live.config.opponentId }
@@ -46,7 +47,8 @@ fun QuickPlayBlock(vm: AppViewModel) {
         if (me != null && opp != null) {
             PcCard(Modifier.fillMaxWidth().padding(vertical = 4.dp), highlight = true, onClick = { vm.resumeExhibition() }) {
                 Text("Resume: ${me.school} vs ${opp.school}", style = PcType.bodyStrong)
-                Text(sc?.let { "Scenario · ${it.title}" } ?: "Exhibition in progress", style = PcType.small)
+                val hg = com.pocketcoach.engine.exhibition.Historic.game(live.config.historicId)
+                Text(hg?.let { "Historic moment · ${it.title}" } ?: sc?.let { "Scenario · ${it.title}" } ?: "Exhibition in progress", style = PcType.small)
             }
         }
     }
@@ -54,6 +56,7 @@ fun QuickPlayBlock(vm: AppViewModel) {
         BigButton("Exhibition", Modifier.weight(1f), sub = "Pick any two teams") { vm.go(Screen.Exhibition()) }
         BigButton("Scenarios", Modifier.weight(1f), sub = "Win from a tough spot") { vm.go(Screen.Scenarios) }
     }
+    BigButton("Historic moments", Modifier.fillMaxWidth().padding(vertical = 4.dp), sub = "Famous finishes with the real players") { vm.go(Screen.HistoricList) }
 }
 
 @Composable

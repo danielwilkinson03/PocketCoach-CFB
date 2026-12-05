@@ -1,0 +1,5410 @@
+{
+ "id": "bcs_2011",
+ "event": "310102483",
+ "date": "2011-01-11T01:38Z",
+ "neutral": true,
+ "competitors": [
+  {
+   "id": "2483",
+   "homeAway": "home",
+   "score": "19",
+   "team": "Oregon Ducks"
+  },
+  {
+   "id": "2",
+   "homeAway": "away",
+   "score": "22",
+   "team": "Auburn Tigers"
+  }
+ ],
+ "venue": null,
+ "attendance": 0,
+ "boxscore": [
+  {
+   "team": {
+    "id": "2",
+    "uid": "s:20~l:23~t:2",
+    "slug": "auburn-tigers",
+    "location": "Auburn",
+    "name": "Tigers",
+    "abbreviation": "AUB",
+    "displayName": "Auburn Tigers",
+    "shortDisplayName": "Auburn",
+    "color": "002b5c",
+    "alternateColor": "f26522",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Auburn Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "232016",
+        "uid": "s:20~l:23~a:232016",
+        "guid": "5437b449-f7f2-5df7-0177-b5df4da18434",
+        "firstName": "Cam",
+        "lastName": "Newton",
+        "displayName": "Cam Newton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232016/cam-newton",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "20/34",
+        "265",
+        "7.8",
+        "2",
+        "1",
+        "66.1"
+       ]
+      }
+     ],
+     "totals": [
+      "20/35",
+      "265",
+      "7.6",
+      "2",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Auburn Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "504101",
+        "uid": "s:20~l:23~a:504101",
+        "guid": "e20ca0ce-28ee-ae68-ee3b-2bb615758027",
+        "firstName": "Michael",
+        "lastName": "Dyer",
+        "displayName": "Michael Dyer",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504101/michael-dyer",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "22",
+        "143",
+        "6.5",
+        "0",
+        "37"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "232016",
+        "uid": "s:20~l:23~a:232016",
+        "guid": "5437b449-f7f2-5df7-0177-b5df4da18434",
+        "firstName": "Cam",
+        "lastName": "Newton",
+        "displayName": "Cam Newton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232016/cam-newton",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "22",
+        "64",
+        "2.9",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480385",
+        "uid": "s:20~l:23~a:480385",
+        "guid": "98bd5b18-f009-aaaa-1461-9af049546b8a",
+        "firstName": "Onterio",
+        "lastName": "McCalebb",
+        "displayName": "Onterio McCalebb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480385/onterio-mccalebb",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "47",
+        "7.8",
+        "0",
+        "20"
+       ]
+      }
+     ],
+     "totals": [
+      "50",
+      "254",
+      "5.1",
+      "0",
+      "37"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Auburn Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480370",
+        "uid": "s:20~l:23~a:480370",
+        "guid": "86d40b41-d292-8168-5ada-c9853f9e2ef3",
+        "firstName": "Emory",
+        "lastName": "Blake",
+        "displayName": "Emory Blake",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480370/emory-blake",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "54",
+        "13.5",
+        "1",
+        "30"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "382646",
+        "uid": "s:20~l:23~a:382646",
+        "guid": "d1959c99-aa57-3823-01bf-680f1d5d4ceb",
+        "firstName": "Darvin",
+        "lastName": "Adams",
+        "displayName": "Darvin Adams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382646/darvin-adams",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "54",
+        "13.5",
+        "0",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480384",
+        "uid": "s:20~l:23~a:480384",
+        "guid": "5a168e40-6e9e-5da1-15bf-9055b0207982",
+        "firstName": "Philip",
+        "lastName": "Lutzenkirchen",
+        "displayName": "Philip Lutzenkirchen",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480384/philip-lutzenkirchen",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "48",
+        "24.0",
+        "0",
+        "39"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "189742",
+        "uid": "s:20~l:23~a:189742",
+        "guid": "418b6dc2-ab47-26ed-712b-77a5ad98a753",
+        "firstName": "Terrell",
+        "lastName": "Zachery",
+        "displayName": "Terrell Zachery",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/189742/terrell-zachery",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "48",
+        "8.0",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "238240",
+        "uid": "s:20~l:23~a:238240",
+        "guid": "9679cfd1-7c9a-4201-d266-53b8751bdf9b",
+        "firstName": "Kodi",
+        "lastName": "Burns",
+        "displayName": "Kodi Burns",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/238240/kodi-burns",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "35",
+        "35.0",
+        "1",
+        "35"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "189729",
+        "uid": "s:20~l:23~a:189729",
+        "guid": "7044b119-12d3-fb8e-2ff4-2d215331356e",
+        "firstName": "Mario",
+        "lastName": "Fannin",
+        "displayName": "Mario Fannin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/189729/mario-fannin",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "16",
+        "16.0",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480385",
+        "uid": "s:20~l:23~a:480385",
+        "guid": "98bd5b18-f009-aaaa-1461-9af049546b8a",
+        "firstName": "Onterio",
+        "lastName": "McCalebb",
+        "displayName": "Onterio McCalebb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480385/onterio-mccalebb",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "10",
+        "5.0",
+        "0",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "20",
+      "265",
+      "13.3",
+      "2",
+      "39"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Auburn Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "189728",
+        "uid": "s:20~l:23~a:189728",
+        "guid": "39abc813-fc62-3d70-6932-b3241e04f95e",
+        "firstName": "Zac",
+        "lastName": "Etheridge",
+        "displayName": "Zac Etheridge",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/189728/zac-etheridge",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480393",
+        "uid": "s:20~l:23~a:480393",
+        "guid": "fe0d4569-4a15-680f-6b8a-e4d9319e0916",
+        "firstName": "Demond",
+        "lastName": "Washington",
+        "displayName": "Demond Washington",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480393/demond-washington",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Auburn Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480393",
+        "uid": "s:20~l:23~a:480393",
+        "guid": "fe0d4569-4a15-680f-6b8a-e4d9319e0916",
+        "firstName": "Demond",
+        "lastName": "Washington",
+        "displayName": "Demond Washington",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480393/demond-washington",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "92",
+        "18.4",
+        "24",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "92",
+      "18.4",
+      "24",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Auburn Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "382646",
+        "uid": "s:20~l:23~a:382646",
+        "guid": "d1959c99-aa57-3823-01bf-680f1d5d4ceb",
+        "firstName": "Darvin",
+        "lastName": "Adams",
+        "displayName": "Darvin Adams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382646/darvin-adams",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "0",
+      "0",
+      "0.0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Auburn Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "238242",
+        "uid": "s:20~l:23~a:238242",
+        "guid": "43602a92-7620-32af-3cd8-2f956e3aee09",
+        "firstName": "Wes",
+        "lastName": "Byrum",
+        "displayName": "Wes Byrum",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/238242/wes-byrum",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "28",
+        "2/2",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "28",
+      "2/2",
+      "8"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Auburn Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "189738",
+        "uid": "s:20~l:23~a:189738",
+        "guid": "2fd157a6-c273-672e-0e3c-e26bbbbe494d",
+        "firstName": "Ryan",
+        "lastName": "Shoemaker",
+        "displayName": "Ryan Shoemaker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/189738/ryan-shoemaker",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "202",
+        "40.4",
+        "0",
+        "0",
+        "50"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "202",
+      "40.4",
+      "0",
+      "0",
+      "50"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "2483",
+    "uid": "s:20~l:23~t:2483",
+    "slug": "oregon-ducks",
+    "location": "Oregon",
+    "name": "Ducks",
+    "abbreviation": "ORE",
+    "displayName": "Oregon Ducks",
+    "shortDisplayName": "Oregon",
+    "color": "00934b",
+    "alternateColor": "fff41b",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Oregon Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "378502",
+        "uid": "s:20~l:23~a:378502",
+        "guid": "bf9f9b05-af9b-43b1-6d11-9752f512a534",
+        "firstName": "Darron",
+        "lastName": "Thomas",
+        "displayName": "Darron Thomas",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/378502/darron-thomas",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "27/40",
+        "363",
+        "9.1",
+        "2",
+        "2",
+        "53.5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "487837",
+        "uid": "s:20~l:23~a:487837",
+        "guid": "c4aead74-4085-a105-befc-fe66161a1bb8",
+        "firstName": "Jackson",
+        "lastName": "Rice",
+        "displayName": "Jackson Rice",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/487837/jackson-rice",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/1",
+        "11",
+        "11.0",
+        "0",
+        "0",
+        "100.0"
+       ]
+      }
+     ],
+     "totals": [
+      "28/41",
+      "374",
+      "9.1",
+      "2",
+      "2",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Oregon Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "379314",
+        "uid": "s:20~l:23~a:379314",
+        "guid": "9d7b9028-cceb-56df-39d6-2419d894f3e4",
+        "firstName": "LaMike",
+        "lastName": "James",
+        "displayName": "LaMike James",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379314/lamike-james",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "13",
+        "49",
+        "3.8",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "379309",
+        "uid": "s:20~l:23~a:379309",
+        "guid": "570f3554-2678-4241-cd9d-c08649281251",
+        "firstName": "Kenjon",
+        "lastName": "Barner",
+        "displayName": "Kenjon Barner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379309/kenjon-barner",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "11",
+        "32",
+        "2.9",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "378502",
+        "uid": "s:20~l:23~a:378502",
+        "guid": "bf9f9b05-af9b-43b1-6d11-9752f512a534",
+        "firstName": "Darron",
+        "lastName": "Thomas",
+        "displayName": "Darron Thomas",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/378502/darron-thomas",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "8",
+        "-6",
+        "-0.8",
+        "0",
+        "5"
+       ]
+      }
+     ],
+     "totals": [
+      "32",
+      "75",
+      "2.3",
+      "0",
+      "14"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Oregon Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "246192",
+        "uid": "s:20~l:23~a:246192",
+        "guid": "533cc72f-1e31-ef20-a010-9e1cb4b8cd66",
+        "firstName": "Jeff",
+        "lastName": "Maehl",
+        "displayName": "Jeff Maehl",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/246192/jeff-maehl",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "9",
+        "133",
+        "14.8",
+        "0",
+        "81"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "482524",
+        "uid": "s:20~l:23~a:482524",
+        "guid": "103a4ece-e35b-11ee-ff3c-2ec8c4f3523c",
+        "firstName": "Lavasier",
+        "lastName": "Tuinei",
+        "displayName": "Lavasier Tuinei",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482524/lavasier-tuinei",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "75",
+        "25.0",
+        "0",
+        "43"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "238460",
+        "uid": "s:20~l:23~a:238460",
+        "guid": "b45fc641-906b-397f-a4ae-b06ceddccca4",
+        "firstName": "Drew",
+        "lastName": "Davis",
+        "displayName": "Drew Davis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/238460/drew-davis",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "60",
+        "10.0",
+        "0",
+        "29"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "246315",
+        "uid": "s:20~l:23~a:246315",
+        "guid": "4ba14228-0332-997d-d9fb-604cf3d37a68",
+        "firstName": "David",
+        "lastName": "Paulson",
+        "displayName": "David Paulson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/246315/david-paulson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "48",
+        "16.0",
+        "0",
+        "33"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "379314",
+        "uid": "s:20~l:23~a:379314",
+        "guid": "9d7b9028-cceb-56df-39d6-2419d894f3e4",
+        "firstName": "LaMike",
+        "lastName": "James",
+        "displayName": "LaMike James",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379314/lamike-james",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "39",
+        "9.8",
+        "2",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "189140",
+        "uid": "s:20~l:23~a:189140",
+        "guid": "607145e5-df93-c972-e5f8-e566ae5dc40c",
+        "firstName": "Marvin",
+        "lastName": "Johnson",
+        "displayName": "Marvin Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/189140/marvin-johnson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "11",
+        "11.0",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "379309",
+        "uid": "s:20~l:23~a:379309",
+        "guid": "570f3554-2678-4241-cd9d-c08649281251",
+        "firstName": "Kenjon",
+        "lastName": "Barner",
+        "displayName": "Kenjon Barner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379309/kenjon-barner",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "8",
+        "4.0",
+        "0",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "28",
+      "374",
+      "13.4",
+      "2",
+      "81"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Oregon Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "487825",
+        "uid": "s:20~l:23~a:487825",
+        "guid": "01d02158-3df3-7a93-2d8d-dd89ab242ffc",
+        "firstName": "Cliff",
+        "lastName": "Harris",
+        "displayName": "Cliff Harris",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/487825/cliff-harris",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "22",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "22",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Oregon Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "504757",
+        "uid": "s:20~l:23~a:504757",
+        "guid": "3ac4f8f6-b1eb-0e80-9034-ef7316b975a3",
+        "firstName": "Josh",
+        "lastName": "Huff",
+        "displayName": "Josh Huff",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504757/josh-huff",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "35",
+        "17.5",
+        "19",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "379309",
+        "uid": "s:20~l:23~a:379309",
+        "guid": "570f3554-2678-4241-cd9d-c08649281251",
+        "firstName": "Kenjon",
+        "lastName": "Barner",
+        "displayName": "Kenjon Barner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379309/kenjon-barner",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "30",
+        "15.0",
+        "23",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "65",
+      "16.3",
+      "23",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Oregon Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "379309",
+        "uid": "s:20~l:23~a:379309",
+        "guid": "570f3554-2678-4241-cd9d-c08649281251",
+        "firstName": "Kenjon",
+        "lastName": "Barner",
+        "displayName": "Kenjon Barner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379309/kenjon-barner",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "5",
+        "2.5",
+        "4",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "487825",
+        "uid": "s:20~l:23~a:487825",
+        "guid": "01d02158-3df3-7a93-2d8d-dd89ab242ffc",
+        "firstName": "Cliff",
+        "lastName": "Harris",
+        "displayName": "Cliff Harris",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/487825/cliff-harris",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "1",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "6",
+      "2.0",
+      "4",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Oregon Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "382220",
+        "uid": "s:20~l:23~a:382220",
+        "guid": "ea78b657-90bf-1d4f-1ea7-ad6991601328",
+        "firstName": "Rob",
+        "lastName": "Beard",
+        "displayName": "Rob Beard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382220/rob-beard",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/1",
+        "100.0",
+        "26",
+        "0/0",
+        "3"
+       ]
+      }
+     ],
+     "totals": [
+      "1/1",
+      "100.0",
+      "26",
+      "0/0",
+      "3"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Oregon Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "487837",
+        "uid": "s:20~l:23~a:487837",
+        "guid": "c4aead74-4085-a105-befc-fe66161a1bb8",
+        "firstName": "Jackson",
+        "lastName": "Rice",
+        "displayName": "Jackson Rice",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/487837/jackson-rice",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "184",
+        "36.8",
+        "0",
+        "0",
+        "41"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "184",
+      "36.8",
+      "0",
+      "0",
+      "41"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "2483",
+   "description": "oregon drive: 3 plays 7 yards, 01:48 oregon punt, 1:48",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 16,
+    "text": "ORE 16"
+   },
+   "plays": [
+    {
+     "text": "Darron Thomas pass complete to Jeff Maehl for 4 yards to the Oregn 20.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "14:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 84,
+      "team": "2483"
+     },
+     "yards": 4
+    },
+    {
+     "text": "LaMichael James rush for 2 yards to the Oregn 22.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "2483"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Darron Thomas pass complete to Kenjon Barner for 1 yard to the Oregn 23.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "13:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "2483"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jackson Rice punt for 39 yards, downed at the Aub 38.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "13:12",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "2483"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 4 plays 8 yards, 01:38 auburn punt, 1:38",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "13:12",
+    "yardLine": 62,
+    "text": "AUB 38"
+   },
+   "plays": [
+    {
+     "text": "Onterio McCalebb rush for 15 yards to the Oregn 47 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:06",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "2"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Onterio McCalebb rush for no gain to the Oregn 47.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Darvin Adams.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "11:49",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 17,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton sacked by Kenny Rowe for a loss of 7 yards, fumbled, recovered by Aub Mike Berry at the Aub 46.",
+     "type": "Sack",
+     "period": 1,
+     "clock": "11:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Shoemaker punt for 36 yards, returned by Kenjon Barner for 1 yard to the Oregn 19.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "11:34",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "2"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "oregon drive: 5 plays 22 yards, 02:15 oregon int, 2:15",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "11:34",
+    "yardLine": 20,
+    "text": "ORE 20"
+   },
+   "plays": [
+    {
+     "text": "Darron Thomas rush for a loss of 1 yard to the Oregn 18.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "2483"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Darron Thomas pass complete to LaMichael James for 21 yards to the Oregn 39 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "10:41",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "2483"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Darron Thomas pass complete to D.J. Davis for 4 yards to the Oregn 43.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "10:13",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "2483"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Darron Thomas rush for a loss of 2 yards to the Oregn 41.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:52",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "2483"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Darron Thomas pass intercepted by Demond Washington at the Oregn 47, returned for no gain to the Oregn 47.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "9:19",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "2483"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 2 plays 2 yards, 00:39 auburn int, 0:39",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "9:19",
+    "yardLine": 53,
+    "text": "AUB 47"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton rush for 2 yards to the Oregn 45.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:19",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Cameron Newton pass intercepted by Cliff Harris at the Oregn 25, returned for 22 yards to the Oregn 47.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "8:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "2"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "oregon drive: 8 plays 33 yards, 03:39 oregon int, 3:39",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "8:40",
+    "yardLine": 46,
+    "text": "ORE 46"
+   },
+   "plays": [
+    {
+     "text": "Kenjon Barner rush for 4 yards to the Aub 49.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "2483"
+     },
+     "yards": 4
+    },
+    {
+     "text": "LaMichael James rush for 3 yards to the Aub 40.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "2483"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Darron Thomas pass complete to LaMichael James for 8 yards to the Aub 32 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "6:17",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "2483"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Kenjon Barner rush for 5 yards to the Aub 27.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:44",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "2483"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Kenjon Barner rush for 2 yards to the Aub 47.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:46",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "2483"
+     },
+     "yards": 2
+    },
+    {
+     "text": "LaMichael James rush for 4 yards to the Aub 43 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "2483"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Darron Thomas pass complete to Kenjon Barner for 7 yards to the Aub 20 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:19",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "2483"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Darron Thomas pass intercepted by Zac Etheridge at the Aub 14, returned for no gain to the Aub 14.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "5:01",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "2483"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 5 plays 12 yards, 02:47 auburn punt, 2:47",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "5:04",
+    "yardLine": 86,
+    "text": "AUB 14"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton pass complete to Emory Blake for no gain to the Aub 14.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "4:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton pass complete to Darvin Adams for 12 yards to the Aub 26 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "4:05",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "2"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Onterio McCalebb rush for 7 yards to the Aub 33.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Cameron Newton rush for a loss of 2 yards to the Aub 31.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "2"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Cameron Newton sacked by Zac Clark for a loss of 5 yards to the Aub 26.",
+     "type": "Sack",
+     "period": 1,
+     "clock": "2:26",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Shoemaker punt for 49 yards, returned by Kenjon Barner for 4 yards to the Oregn 29.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "2:14",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "2"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "oregon drive: 10 plays 62 yards, 03:01 oregon fg, 3:01",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 1,
+    "clock": "2:14",
+    "yardLine": 29,
+    "text": "ORE 29"
+   },
+   "plays": [
+    {
+     "text": "Darron Thomas pass complete to Lavasier Tuinei for 19 yards to the Aub 40 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "1:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "2483"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Kenjon Barner rush for 7 yards to the Aub 16.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:51",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "2483"
+     },
+     "yards": 7
+    },
+    {
+     "text": "LaMichael James rush for 2 yards to the Oregn 31.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:14",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "2483"
+     },
+     "yards": 2
+    },
+    {
+     "text": "LaMichael James rush for 10 yards to the Oregn 41 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "2483"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Darron Thomas pass complete to David Paulson for 8 yards to the Aub 32.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "1:31",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "2483"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Kenjon Barner rush for 9 yards to the Aub 23 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:13",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "2483"
+     },
+     "yards": 9
+    },
+    {
+     "text": "AUBURN penalty 5 yard Substitution Infraction accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "0:51",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kenjon Barner rush for a loss of 4 yards to the Aub 15.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:08",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "2483"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Darron Thomas pass complete to D.J. Davis for 12 yards to the Aub 3.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "0:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "2483"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Darron Thomas rush for a loss of 6 yards to the Aub 9.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2483"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Rob Beard 26 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "14:13",
+     "home": 3,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "2483"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Rob Beard kickoff for 66 yards returned by Demond Washington for 14 yards to the Aub 18.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "14:13",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2483"
+     },
+     "yards": 14
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 8 plays 82 yards, 02:13 auburn td, 2:13",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "14:13",
+    "yardLine": 82,
+    "text": "AUB 18"
+   },
+   "plays": [
+    {
+     "text": "Michael Dyer rush for 5 yards to the Aub 23.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:56",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Michael Dyer rush for 10 yards to the Aub 41 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:17",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "2"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Cameron Newton pass complete to Terrell Zachery for 13 yards to the Oregn 46 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "13:00",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "2"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Cameron Newton pass complete to Darvin Adams for 9 yards to the Oregn 37.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:40",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "2"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Cameron Newton pass complete to Onterio McCalebb for 2 yards to the Oregn 35 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:17",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Emory Blake.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "12:09",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton pass complete to Kodi Burns for 35 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:00",
+     "home": 3,
+     "away": 6,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "2"
+     },
+     "yards": 35
+    },
+    {
+     "text": "Wes Byrum extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "12:00",
+     "home": 3,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wes Byrum kickoff for 70 yards returned by Josh Huff for 7 yards to the Oregn 7.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "12:00",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Cameron Newton pass complete to Terrell Zachery for 8 yards to the Aub 31 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "13:40",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "2"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "oregon drive: 4 plays 93 yards, 01:02 oregon td, 1:02",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "12:00",
+    "yardLine": 8,
+    "text": "ORE 8"
+   },
+   "plays": [
+    {
+     "text": "Darron Thomas pass complete to Jeff Maehl for 81 yards to the Aub 12 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:00",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 7,
+      "yardsToEndzone": 93,
+      "team": "2483"
+     },
+     "yards": 81
+    },
+    {
+     "text": "Kenjon Barner rush for 4 yards to the Aub 8.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:19",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "2483"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Darron Thomas pass incomplete to LaMichael James.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:05",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas pass complete to LaMichael James for 8 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "10:58",
+     "home": 9,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "2483"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Two-point conversion attempt, Rob Beard rush GOOD.",
+     "type": "2pt Conversion",
+     "period": 2,
+     "clock": "10:58",
+     "home": 11,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Rob Beard kickoff for 53 yards returned by Demond Washington for 14 yards to the Aub 31.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "10:58",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2483"
+     },
+     "yards": 14
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 16 plays 68 yards, 07:14 auburn downs, 7:14",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 2,
+    "clock": "10:58",
+    "yardLine": 69,
+    "text": "AUB 31"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton pass complete to Terrell Zachery for no gain to the Aub 31.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "10:35",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Onterio McCalebb rush for 7 yards to the Aub 38.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:58",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Cameron Newton pass complete to Darvin Adams for 11 yards to the Aub 49 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:33",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "2"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Cameron Newton pass complete to Terrell Zachery for 14 yards to the Oregn 31 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "8:18",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "2"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Cameron Newton pass complete to Terrell Zachery for 6 yards to the Oregn 25.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "8:08",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "2"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Michael Dyer rush for 2 yards to the Oregn 23.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:46",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Michael Dyer rush for 3 yards to the Oregn 48.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:18",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Michael Dyer rush for 3 yards to the Oregn 45.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:56",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Cameron Newton rush for 3 yards to the Oregn 20 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:16",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Cameron Newton rush for 3 yards to the Oregn 17.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:58",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Michael Dyer rush for no gain to the Oregn 17.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:01",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "OREGON penalty 5 yard Offside on Kenny Rowe accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "6:01",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout AUBURN, clock 5:34.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "5:34",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton rush for 3 yards to the Oregn 9 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:24",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Cameron Newton pass complete to Terrell Zachery for 7 yards to the Oregn 2.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "5:14",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Michael Dyer rush for no gain to the Oregn 2.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:30",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton rush for 1 yard to the Oregn 1.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:15",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Eric Smith.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "3:44",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "oregon drive: 1 play -1 yard, 00:18 oregon ko, 0:18",
+   "result": "Safety",
+   "start": {
+    "period": 2,
+    "clock": "3:44",
+    "yardLine": 1,
+    "text": "ORE 1"
+   },
+   "plays": [
+    {
+     "text": "OREGON penalty 0 yard Illegal Motion accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "3:44",
+     "home": 11,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 1,
+      "yardsToEndzone": 99,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LaMichael James rush for a loss of 1 yard to the Oregn 0, tackled by Mike Blanc for a SAFETY.",
+     "type": "Safety",
+     "period": 2,
+     "clock": "3:26",
+     "home": 11,
+     "away": 9,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 1,
+      "yardsToEndzone": 99,
+      "team": "2483"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Rob Beard kickoff for 64 yards returned by Demond Washington for 18 yards to the Aub 34.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "3:26",
+     "home": 11,
+     "away": 9,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "2483"
+     },
+     "yards": 18
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 6 plays 66 yards, 01:39 auburn td, 1:39",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "3:26",
+    "yardLine": 66,
+    "text": "AUB 34"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton pass complete to Onterio McCalebb for 8 yards to the Aub 42.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "3:14",
+     "home": 11,
+     "away": 9,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "2"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Michael Dyer rush for 4 yards to the Aub 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:52",
+     "home": 11,
+     "away": 9,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Michael Dyer rush for 11 yards to the Oregn 43 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:38",
+     "home": 11,
+     "away": 9,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "2"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Cameron Newton pass complete to Emory Blake for 9 yards to the Oregn 34.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "2:24",
+     "home": 11,
+     "away": 9,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "2"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Michael Dyer rush for 4 yards to the Oregn 30 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:16",
+     "home": 11,
+     "away": 9,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Cameron Newton pass complete to Emory Blake for 30 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:47",
+     "home": 11,
+     "away": 15,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "2"
+     },
+     "yards": 30
+    },
+    {
+     "text": "Wes Byrum extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "1:47",
+     "home": 11,
+     "away": 16,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wes Byrum kickoff for 70 yards returned by Kenjon Barner for 23 yards to the Oregn 23.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "1:47",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 23
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "oregon drive: 5 plays 36 yards, 01:17 oregon punt, 1:17",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "1:47",
+    "yardLine": 23,
+    "text": "ORE 23"
+   },
+   "plays": [
+    {
+     "text": "AUBURN penalty 15 yard Personal Foul on Eric Smith accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "1:47",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas pass complete to Jeff Maehl for 9 yards to the Oregn 47.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:30",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "2483"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Darron Thomas pass complete to Jeff Maehl for 12 yards to the Aub 41 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:30",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "2483"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Darron Thomas pass incomplete to LaMichael James.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:26",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas pass complete to D.J. Davis for 2 yards to the Aub 39.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:08",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "2483"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout AUBURN, clock 1:08.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "1:08",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas pass complete to Jeff Maehl for a loss of 2 yards to the Aub 41.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:46",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "2483"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Timeout AUBURN, clock 0:39.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:39",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jackson Rice punt for 39 yards, downed at the Aub 2.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "0:30",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "2483"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 6 plays 52 yards, 00:30 auburn end half, 0:30",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:30",
+    "yardLine": 97,
+    "text": "AUB 3"
+   },
+   "plays": [
+    {
+     "text": "Michael Dyer rush for 5 yards to the Aub 7.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:28",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 98,
+      "yardsToEndzone": 98,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Timeout OREGON, clock 0:25.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:25",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 93,
+      "yardsToEndzone": 93,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "OREGON penalty 5 yard Offside on Brandon Bair accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "0:25",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 93,
+      "yardsToEndzone": 93,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Onterio McCalebb rush for 20 yards to the Aub 32 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:19",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 88,
+      "team": "2"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Cameron Newton pass complete to Darvin Adams for 22 yards to the Oregn 46 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:13",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "2"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Team pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:11",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:03",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Darvin Adams.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:00",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Rob Beard kickoff for 65 yards returned by Demond Washington for 24 yards to the Aub 29.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2483"
+     },
+     "yards": 24
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 9 plays 60 yards, 03:30 auburn fg, 3:30",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 71,
+    "text": "AUB 29"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton rush for 5 yards to the Aub 34.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:45",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Cameron Newton rush for 4 yards to the Aub 38.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:55",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Cameron Newton rush for 2 yards to the Aub 40 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:31",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Michael Dyer rush for 5 yards to the Aub 45.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:08",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Cameron Newton pass complete to Philip Lutzenkirchen for 39 yards to the Oregn 16 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "12:20",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "2"
+     },
+     "yards": 39
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Terrell Zachery.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "12:18",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton rush for 5 yards to the Oregn 11.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:09",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Cameron Newton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "11:34",
+     "home": 11,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wes Byrum 28 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "11:30",
+     "home": 11,
+     "away": 19,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "2"
+     },
+     "yards": 28
+    },
+    {
+     "text": "Wes Byrum kickoff for 70 yards returned by Josh Huff for 19 yards to the Oregn 19.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "11:30",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 19
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "oregon drive: 8 plays 41 yards, 03:42 oregon punt, 3:42",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "11:30",
+    "yardLine": 19,
+    "text": "ORE 19"
+   },
+   "plays": [
+    {
+     "text": "LaMichael James rush for 5 yards to the Oregn 24.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:15",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "2483"
+     },
+     "yards": 5
+    },
+    {
+     "text": "AUBURN penalty 15 yard Personal Foul on Nick Fairley accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "11:15",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas pass complete to Lavasier Tuinei for 13 yards to the Aub 48 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "11:00",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "2483"
+     },
+     "yards": 13
+    },
+    {
+     "text": "LaMichael James rush for 2 yards to the Aub 46.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:39",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "2483"
+     },
+     "yards": 2
+    },
+    {
+     "text": "LaMichael James rush for 9 yards to the Aub 37 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:15",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "2483"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Darron Thomas sacked by Nick Fairley for a loss of 7 yards, fumbled, recovered by Oregn Carson York at the Aub 39.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "9:45",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas rush for 6 yards to the Aub 43, OREGON penalty 10 yard Holding on Mark Asper accepted.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:00",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "2483"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Kenjon Barner rush for 4 yards to the Aub 39.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:50",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 16,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "2483"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Darron Thomas pass complete to Jeff Maehl for a loss of 1 yard to the Aub 40.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "8:40",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "2483"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jackson Rice punt for 40 yards for a touchback.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "7:48",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "2483"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 3 plays 3 yards, 01:31 auburn punt, 1:31",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "7:48",
+    "yardLine": 80,
+    "text": "AUB 20"
+   },
+   "plays": [
+    {
+     "text": "Michael Dyer rush for 5 yards to the Aub 25.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:48",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Cameron Newton rush for a loss of 2 yards to the Aub 23.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:48",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Darvin Adams.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "6:25",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Shoemaker punt for 50 yards, punt out-of-bounds at the Oregn 27.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "6:17",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "oregon drive: 10 plays 72 yards, 03:51 oregon downs, 3:51",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 3,
+    "clock": "6:17",
+    "yardLine": 27,
+    "text": "ORE 27"
+   },
+   "plays": [
+    {
+     "text": "LaMichael James rush for 14 yards to the Oregn 41 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:17",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "2483"
+     },
+     "yards": 14
+    },
+    {
+     "text": "LaMichael James rush for 4 yards to the Oregn 45.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:42",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "2483"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Darron Thomas pass incomplete to Lavasier Tuinei.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "5:42",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas sacked by Zach Clayton for a loss of 2 yards to the Oregn 43.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "5:26",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jackson Rice pass complete to Marvin Johnson for 11 yards to the Aub 46 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "5:20",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "2483"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Darron Thomas pass complete to Lavasier Tuinei for 43 yards to the Aub 3 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "4:24",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "2483"
+     },
+     "yards": 43
+    },
+    {
+     "text": "Kenjon Barner rush for a loss of 3 yards to the Aub 6.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:54",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2483"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Darron Thomas rush for 1 yard to the Aub 5.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:20",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "2483"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Kenjon Barner rush for 4 yards to the Aub 1.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:51",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "2483"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Kenjon Barner rush for no gain to the Aub 1.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:26",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "2483"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 10 plays 46 yards, 04:02 auburn punt, 4:02",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "2:26",
+    "yardLine": 99,
+    "text": "AUB 1"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton rush for 3 yards to the Aub 4.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:26",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 99,
+      "yardsToEndzone": 99,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Cameron Newton pass complete to Philip Lutzenkirchen for 9 yards to the Aub 13 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "1:47",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "2"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Michael Dyer rush for 7 yards to the Aub 20.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:12",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 87,
+      "yardsToEndzone": 87,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "AUBURN penalty 10 yard Holding on Lee Ziemba accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "1:12",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton rush for 14 yards to the Aub 24 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:39",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 90,
+      "yardsToEndzone": 90,
+      "team": "2"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Michael Dyer rush for 1 yard to the Aub 25.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:00",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Michael Dyer rush for 8 yards to the Aub 33.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "15:00",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Michael Dyer rush for 8 yards to the Aub 41 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:34",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "2"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Terrell Zachery.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "14:15",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout AUBURN, clock 14:14.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "14:14",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton rush for 6 yards to the Aub 47.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:58",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "2"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Emory Blake.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "13:32",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Shoemaker punt for 38 yards, returned by Cliff Harris for 1 yard to the Oregn 16.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "13:24",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "2"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "oregon drive: 7 plays 38 yards, 02:24 oregon punt, 2:24",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "13:24",
+    "yardLine": 16,
+    "text": "ORE 16"
+   },
+   "plays": [
+    {
+     "text": "Darron Thomas pass incomplete to David Paulson.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "13:24",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 84,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "OREGON penalty 8 yard Holding on David Paulson accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "13:20",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 84,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LaMichael James rush for no gain to the Oregn 8.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:40",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 18,
+      "yardLine": 8,
+      "yardsToEndzone": 92,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas pass complete to David Paulson for 33 yards to the Oregn 41 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "12:15",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 18,
+      "yardLine": 8,
+      "yardsToEndzone": 92,
+      "team": "2483"
+     },
+     "yards": 33
+    },
+    {
+     "text": "Darron Thomas pass complete to D.J. Davis for 11 yards to the Aub 48 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "11:51",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "2483"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Darron Thomas pass incomplete to Jeff Maehl.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "11:41",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas pass complete to D.J. Davis for 2 yards to the Aub 46.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "11:30",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "2483"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Darron Thomas pass incomplete to Jeff Maehl.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "11:08",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "OREGON penalty Delay of Game declined.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "11:08",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jackson Rice punt for 25 yards, punt out-of-bounds at the Aub 21.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "11:00",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "2483"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 9 plays 37 yards, 04:26 auburn punt, 4:26",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "11:00",
+    "yardLine": 79,
+    "text": "AUB 21"
+   },
+   "plays": [
+    {
+     "text": "Onterio McCalebb rush for a loss of 2 yards to the Aub 19.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:00",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "2"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Kodi Burns.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "10:12",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton rush for 18 yards to the Aub 37 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:06",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "2"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Michael Dyer rush for 6 yards to the Aub 43.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:30",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "2"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Cameron Newton rush for no gain to the Aub 43.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:42",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton pass complete to Mario Fannin for 16 yards to the Oregn 41 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "8:00",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "2"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Michael Dyer rush for a loss of 1 yard to the Oregn 42.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:32",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "2"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Emory Blake.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:49",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Terrell Zachery.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:39",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Shoemaker punt for 28 yards, downed at the Oregn 14.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "6:34",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "oregon drive: 6 plays 16 yards, 01:29 oregon punt, 1:29",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "6:34",
+    "yardLine": 14,
+    "text": "ORE 14"
+   },
+   "plays": [
+    {
+     "text": "Darron Thomas pass incomplete to Lavasier Tuinei.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:34",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas pass incomplete to Lavasier Tuinei.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:26",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas pass complete to Jeff Maehl for 14 yards to the Oregn 28 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "6:19",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "2483"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Darron Thomas pass incomplete to D.J. Davis.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:02",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas pass complete to Jeff Maehl for 6 yards to the Oregn 34.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "5:41",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "2483"
+     },
+     "yards": 6
+    },
+    {
+     "text": "LaMichael James rush for a loss of 4 yards to the Oregn 30.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:30",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "2483"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Jackson Rice punt for 41 yards, fair catch by Darvin Adams at the Aub 29.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "5:05",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2483"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 2 plays 1 yard, 00:11 auburn fumb, 0:11",
+   "result": "Fumble",
+   "start": {
+    "period": 4,
+    "clock": "5:05",
+    "yardLine": 71,
+    "text": "AUB 29"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton rush for 1 yard to the Aub 30.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:00",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout OREGON, clock 5:00.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "5:00",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton rush for 10 yards, fumbled, forced by Casey Matthews, recovered by Oregn Cliff Harris at the Aub 40.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:54",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 10
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "oregon drive: 8 plays 40 yards, 02:21 oregon td, 2:21",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "4:54",
+    "yardLine": 40,
+    "text": "ORE 40"
+   },
+   "plays": [
+    {
+     "text": "OREGON penalty 15 yard Personal Foul accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "4:54",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas pass complete to Jeff Maehl for 10 yards to the Aub 45 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "4:54",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "2483"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Darron Thomas pass incomplete to Kenjon Barner.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "4:30",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas rush for 5 yards to the Aub 40.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:20",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "2483"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Darron Thomas pass incomplete to Lavasier Tuinei.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "4:18",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas pass complete to D.J. Davis for 29 yards to the Aub 11 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "4:09",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "2483"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Darron Thomas pass complete to David Paulson for 7 yards to the Aub 4.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "3:48",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "2483"
+     },
+     "yards": 7
+    },
+    {
+     "text": "AUBURN penalty 2 yard Offside on Nick Fairley accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "3:42",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LaMichael James rush for no gain to the Aub 2.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:00",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OREGON, clock 2:36.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "2:36",
+     "home": 11,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darron Thomas pass complete to LaMichael James for 2 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:33",
+     "home": 17,
+     "away": 19,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "2483"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Two-point conversion attempt, Darron Thomas pass to Jeff Maehl GOOD.",
+     "type": "2pt Conversion",
+     "period": 4,
+     "clock": "2:33",
+     "home": 19,
+     "away": 19,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Rob Beard kickoff for 67 yards returned by Demond Washington for 22 yards to the Aub 25.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "2:33",
+     "home": 19,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2483"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 7 plays 73 yards, 02:33 auburn end half, 2:33",
+   "result": "End of Half",
+   "start": {
+    "period": 4,
+    "clock": "2:33",
+    "yardLine": 75,
+    "text": "AUB 25"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton pass complete to Emory Blake for 15 yards to the Aub 40 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:19",
+     "home": 19,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Michael Dyer rush for 37 yards to the Oregn 23 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:56",
+     "home": 19,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "2"
+     },
+     "yards": 37
+    },
+    {
+     "text": "Michael Dyer rush for 4 yards to the Oregn 19.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:30",
+     "home": 19,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Cameron Newton rush for 2 yards to the Oregn 17.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:42",
+     "home": 19,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Michael Dyer rush for 16 yards to the Oregn 1 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:10",
+     "home": 19,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "2"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Timeout OREGON, clock 0:10.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:10",
+     "home": 19,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton rush for a loss of 1 yard to the Oregn 2.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:04",
+     "home": 19,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "2"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Timeout AUBURN, clock 0:02.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:02",
+     "home": 19,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wes Byrum 19 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "0:00",
+     "home": 19,
+     "away": 22,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "2"
+     },
+     "yards": 19
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "2": [],
+  "2483": []
+ }
+}

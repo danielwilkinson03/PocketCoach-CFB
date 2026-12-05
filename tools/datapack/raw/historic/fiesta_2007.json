@@ -1,0 +1,5205 @@
+{
+ "id": "fiesta_2007",
+ "event": "270010201",
+ "date": "2007-01-02T01:30Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "201",
+   "homeAway": "home",
+   "score": "42",
+   "team": "Oklahoma Sooners"
+  },
+  {
+   "id": "68",
+   "homeAway": "away",
+   "score": "43",
+   "team": "Boise State Broncos"
+  }
+ ],
+ "venue": null,
+ "attendance": 73719,
+ "boxscore": [
+  {
+   "team": {
+    "id": "68",
+    "uid": "s:20~l:23~t:68",
+    "slug": "boise-state-broncos",
+    "location": "Boise State",
+    "name": "Broncos",
+    "abbreviation": "BSU",
+    "displayName": "Boise State Broncos",
+    "shortDisplayName": "Boise St",
+    "color": "0033a0",
+    "alternateColor": "d64309",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/68.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Boise State Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "134778",
+        "uid": "s:20~l:23~a:134778",
+        "guid": "41cf28d6-f3f1-1d21-46bb-d6b7b8d33512",
+        "firstName": "Jared",
+        "lastName": "Zabransky",
+        "displayName": "Jared Zabransky",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/134778/jared-zabransky",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "19/29",
+        "262",
+        "9.0",
+        "3",
+        "1",
+        "73.0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "170020",
+        "uid": "s:20~l:23~a:170020",
+        "guid": "3f4c75d8-feff-2112-d7cb-5a4b6d48739f",
+        "firstName": "Vinny",
+        "lastName": "Perretta",
+        "displayName": "Vinny Perretta",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/170020/vinny-perretta",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/1",
+        "5",
+        "5.0",
+        "1",
+        "0",
+        "100.0"
+       ]
+      }
+     ],
+     "totals": [
+      "20/30",
+      "267",
+      "8.9",
+      "4",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Boise State Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "170016",
+        "uid": "s:20~l:23~a:170016",
+        "guid": "d04be2d8-8b20-92ec-7038-0e365e04e158",
+        "firstName": "Ian",
+        "lastName": "Johnson",
+        "displayName": "Ian Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/170016/ian-johnson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "23",
+        "101",
+        "4.4",
+        "1",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "134778",
+        "uid": "s:20~l:23~a:134778",
+        "guid": "41cf28d6-f3f1-1d21-46bb-d6b7b8d33512",
+        "firstName": "Jared",
+        "lastName": "Zabransky",
+        "displayName": "Jared Zabransky",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/134778/jared-zabransky",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "9",
+        "8",
+        "0.9",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "170020",
+        "uid": "s:20~l:23~a:170020",
+        "guid": "3f4c75d8-feff-2112-d7cb-5a4b6d48739f",
+        "firstName": "Vinny",
+        "lastName": "Perretta",
+        "displayName": "Vinny Perretta",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/170020/vinny-perretta",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "2",
+        "1.0",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "170010",
+        "uid": "s:20~l:23~a:170010",
+        "guid": "f4079953-23c6-ad31-3e1a-89aeb98dbd8b",
+        "firstName": "Kyle",
+        "lastName": "Gingg",
+        "displayName": "Kyle Gingg",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/170010/kyle-gingg",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "-1",
+        "-1.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "35",
+      "110",
+      "3.1",
+      "1",
+      "16"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Boise State Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "134955",
+        "uid": "s:20~l:23~a:134955",
+        "guid": "4b4d36b5-bcff-8420-4907-d6429326a1d9",
+        "firstName": "Drisan",
+        "lastName": "James",
+        "displayName": "Drisan James",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/134955/drisan-james",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "96",
+        "32.0",
+        "2",
+        "49"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "170022",
+        "uid": "s:20~l:23~a:170022",
+        "guid": "2aaf6e30-2c82-a4cc-f67f-95a62581efe2",
+        "firstName": "Jerard",
+        "lastName": "Rabb",
+        "displayName": "Jerard Rabb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/170022/jerard-rabb",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "79",
+        "19.8",
+        "1",
+        "35"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "150277",
+        "uid": "s:20~l:23~a:150277",
+        "guid": "76f8751d-c07b-1f94-2b80-f24d1840ec39",
+        "firstName": "Derek",
+        "lastName": "Schouman",
+        "displayName": "Derek Schouman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/150277/derek-schouman",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "8",
+        "72",
+        "9.0",
+        "1",
+        "36"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "134779",
+        "uid": "s:20~l:23~a:134779",
+        "guid": "07d2db43-66a8-cffe-829c-06d8c57a6aa6",
+        "firstName": "Legedu",
+        "lastName": "Naanee",
+        "displayName": "Legedu Naanee",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/134779/legedu-naanee",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "19",
+        "19.0",
+        "0",
+        "19"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "170016",
+        "uid": "s:20~l:23~a:170016",
+        "guid": "d04be2d8-8b20-92ec-7038-0e365e04e158",
+        "firstName": "Ian",
+        "lastName": "Johnson",
+        "displayName": "Ian Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/170016/ian-johnson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "4",
+        "2.0",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "170020",
+        "uid": "s:20~l:23~a:170020",
+        "guid": "3f4c75d8-feff-2112-d7cb-5a4b6d48739f",
+        "firstName": "Vinny",
+        "lastName": "Perretta",
+        "displayName": "Vinny Perretta",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/170020/vinny-perretta",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "3",
+        "3.0",
+        "0",
+        "3"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "170003",
+        "uid": "s:20~l:23~a:170003",
+        "guid": "1033389f-44c0-c6c9-d371-d7cd64cdd4e2",
+        "firstName": "Jadon",
+        "lastName": "Dailey",
+        "displayName": "Jadon Dailey",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/170003/jadon-dailey",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "-6",
+        "-6.0",
+        "0",
+        "-6"
+       ]
+      }
+     ],
+     "totals": [
+      "20",
+      "267",
+      "13.4",
+      "4",
+      "49"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Boise State Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "168397",
+        "uid": "s:20~l:23~a:168397",
+        "guid": "2a1616dd-c15b-8545-e68d-420f7cf6269d",
+        "firstName": "Marty",
+        "lastName": "Tadman",
+        "displayName": "Marty Tadman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/168397/marty-tadman",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "27",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "134780",
+        "uid": "s:20~l:23~a:134780",
+        "guid": "6786ccd5-309e-29df-1583-41ec94b999be",
+        "firstName": "Gerald",
+        "lastName": "Alexander",
+        "displayName": "Gerald Alexander",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/134780/gerald-alexander",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "24",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "52",
+      "1"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Boise State Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Boise State Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "168397",
+        "uid": "s:20~l:23~a:168397",
+        "guid": "2a1616dd-c15b-8545-e68d-420f7cf6269d",
+        "firstName": "Marty",
+        "lastName": "Tadman",
+        "displayName": "Marty Tadman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/168397/marty-tadman",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "15",
+        "7.5",
+        "11",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "174753",
+        "uid": "s:20~l:23~a:174753",
+        "guid": "41d0e621-744c-3204-7cd2-c6ed62076057",
+        "firstName": "Aiona",
+        "lastName": "Key",
+        "displayName": "Aiona Key",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/174753/aiona-key",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "1",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "16",
+      "5.3",
+      "11",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Boise State Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "179937",
+        "uid": "s:20~l:23~a:179937",
+        "guid": "a484deda-3695-e4bd-06b3-c5cfbf7e5edd",
+        "firstName": "Anthony",
+        "lastName": "Montgomery",
+        "displayName": "Anthony Montgomery",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/179937/anthony-montgomery",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "0/0",
+        "0.0",
+        "0",
+        "5/5",
+        "5"
+       ]
+      }
+     ],
+     "totals": [
+      "0/0",
+      "0.0",
+      "0",
+      "5/5",
+      "5"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Boise State Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "147541",
+        "uid": "s:20~l:23~a:147541",
+        "guid": "67331bf8-02b0-c9af-200d-3dc50d19475d",
+        "firstName": "Kyle",
+        "lastName": "Stringer",
+        "displayName": "Kyle Stringer",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/147541/kyle-stringer",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "8",
+        "333",
+        "41.6",
+        "0",
+        "0",
+        "51"
+       ]
+      }
+     ],
+     "totals": [
+      "8",
+      "333",
+      "41.6",
+      "0",
+      "0",
+      "51"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "201",
+    "uid": "s:20~l:23~t:201",
+    "slug": "oklahoma-sooners",
+    "location": "Oklahoma",
+    "name": "Sooners",
+    "abbreviation": "OKLA",
+    "displayName": "Oklahoma Sooners",
+    "shortDisplayName": "Oklahoma",
+    "color": "990000",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Oklahoma Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "136735",
+        "uid": "s:20~l:23~a:136735",
+        "guid": "48837488-32bc-257c-68a7-03245ce62af8",
+        "firstName": "Paul",
+        "lastName": "Thompson",
+        "displayName": "Paul Thompson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/136735/paul-thompson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "19/32",
+        "233",
+        "7.3",
+        "2",
+        "3",
+        "58.6"
+       ]
+      }
+     ],
+     "totals": [
+      "19/32",
+      "233",
+      "7.3",
+      "2",
+      "3",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Oklahoma Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "161717",
+        "uid": "s:20~l:23~a:161717",
+        "guid": "963d1692-db5a-38b8-8c71-c14e75751eb6",
+        "firstName": "Adrian",
+        "lastName": "Peterson",
+        "displayName": "Adrian Peterson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/161717/adrian-peterson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "20",
+        "77",
+        "3.9",
+        "2",
+        "25"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "174570",
+        "uid": "s:20~l:23~a:174570",
+        "guid": "fd10505d-595d-be21-7e9d-ec1f145765c6",
+        "firstName": "Allen",
+        "lastName": "Patrick",
+        "displayName": "Allen Patrick",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/174570/allen-patrick",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "11",
+        "61",
+        "5.5",
+        "0",
+        "30"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "136735",
+        "uid": "s:20~l:23~a:136735",
+        "guid": "48837488-32bc-257c-68a7-03245ce62af8",
+        "firstName": "Paul",
+        "lastName": "Thompson",
+        "displayName": "Paul Thompson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/136735/paul-thompson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "7",
+        "36",
+        "5.1",
+        "0",
+        "16"
+       ]
+      }
+     ],
+     "totals": [
+      "38",
+      "174",
+      "4.6",
+      "2",
+      "30"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Oklahoma Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "174564",
+        "uid": "s:20~l:23~a:174564",
+        "guid": "c037689f-d63d-a4f0-da2a-09b4ce8627f1",
+        "firstName": "Juaquin",
+        "lastName": "Iglesias",
+        "displayName": "Juaquin Iglesias",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/174564/juaquin-iglesias",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "120",
+        "20.0",
+        "0",
+        "32"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "174566",
+        "uid": "s:20~l:23~a:174566",
+        "guid": "8c271b39-0278-6f23-5b0c-68120f32f01a",
+        "firstName": "Manuel",
+        "lastName": "Johnson",
+        "displayName": "Manuel Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/174566/manuel-johnson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "57",
+        "9.5",
+        "1",
+        "17"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "161710",
+        "uid": "s:20~l:23~a:161710",
+        "guid": "6297afbe-13c1-8521-f023-6ded7208c58b",
+        "firstName": "Quentin",
+        "lastName": "Chaney",
+        "displayName": "Quentin Chaney",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/161710/quentin-chaney",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "37",
+        "9.3",
+        "1",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "145538",
+        "uid": "s:20~l:23~a:145538",
+        "guid": "d8c5907d-4b98-6908-14e3-51812c035d21",
+        "firstName": "Dane",
+        "lastName": "Zaslaw",
+        "displayName": "Dane Zaslaw",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/145538/dane-zaslaw",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "10",
+        "10.0",
+        "0",
+        "10"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "161717",
+        "uid": "s:20~l:23~a:161717",
+        "guid": "963d1692-db5a-38b8-8c71-c14e75751eb6",
+        "firstName": "Adrian",
+        "lastName": "Peterson",
+        "displayName": "Adrian Peterson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/161717/adrian-peterson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "9",
+        "4.5",
+        "0",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "19",
+      "233",
+      "12.3",
+      "2",
+      "32"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Oklahoma Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "161712",
+        "uid": "s:20~l:23~a:161712",
+        "guid": "25d07a57-57ea-5c6c-fa3f-e9b3aa57e737",
+        "firstName": "Marcus",
+        "lastName": "Walker",
+        "displayName": "Marcus Walker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/161712/marcus-walker",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "34",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "33",
+      "1"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Oklahoma Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Oklahoma Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "174575",
+        "uid": "s:20~l:23~a:174575",
+        "guid": "f3d920f6-14da-5c3b-a9ec-b9fe48942cf2",
+        "firstName": "Reggie",
+        "lastName": "Smith",
+        "displayName": "Reggie Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/174575/reggie-smith",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "8",
+        "27",
+        "3.4",
+        "22",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "27",
+      "6.8",
+      "22",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Oklahoma Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "161713",
+        "uid": "s:20~l:23~a:161713",
+        "guid": "936a7a53-381d-c5eb-a68d-cc5173576a50",
+        "firstName": "Garrett",
+        "lastName": "Hartley",
+        "displayName": "Garrett Hartley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/161713/garrett-hartley",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "31",
+        "4/4",
+        "10"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "31",
+      "4/4",
+      "10"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Oklahoma Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "188939",
+        "uid": "s:20~l:23~a:188939",
+        "guid": "0af1998d-8d4b-03da-4f12-99b6102b6405",
+        "firstName": "Michael",
+        "lastName": "Cohen",
+        "displayName": "Michael Cohen",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/188939/michael-cohen",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "202",
+        "40.4",
+        "0",
+        "0",
+        "53"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "202",
+      "40.4",
+      "0",
+      "0",
+      "53"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "201",
+   "description": "okla drive: 5 plays 14 yards, 02:23 okla punt, 2:23",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 27,
+    "text": "OU 27"
+   },
+   "plays": [
+    {
+     "text": "Adrian Peterson rush for 2 yards to the Okla 29.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "201"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Adrian Peterson rush for 10 yards to the Okla 39 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "201"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Adrian Peterson rush for 2 yards to the Okla 41.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "201"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Paul Thompson pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "12:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Paul Thompson pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "12:46",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Cohen punt for 34 yards, returned by Marty Tadman for 4 yards to the BoiSt 29.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "12:37",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "201"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boist drive: 7 plays 71 yards, 03:31 boist td, 3:31",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "12:37",
+    "yardLine": 72,
+    "text": "BOIS 28"
+   },
+   "plays": [
+    {
+     "text": "Jared Zabransky rush for 5 yards to the BoiSt 34.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:10",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "68"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Ian Johnson rush for 3 yards to the BoiSt 37.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "68"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Ian Johnson rush for 3 yards to the BoiSt 40 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "68"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jared Zabransky pass incomplete to Legedu Naanee.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "10:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jared Zabransky pass complete to Ian Johnson for 4 yards to the BoiSt 44.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "10:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "68"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jared Zabransky pass complete to Derek Schouman for 7 yards to the Okla 49 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "9:46",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "68"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Jared Zabransky pass complete to Drisan James for 49 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "9:06",
+     "home": 0,
+     "away": 6,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "68"
+     },
+     "yards": 49
+    },
+    {
+     "text": "Anthony Montgomery extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "9:06",
+     "home": 0,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Anthony Montgomery kickoff for 56 yards returned by Juaquin Iglesias for 3 yards to the Okla 12.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "8:56",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "68"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "okla drive: 1 play -3 yards, 00:31 okla fumb, 0:31",
+   "result": "Fumble",
+   "start": {
+    "period": 1,
+    "clock": "8:56",
+    "yardLine": 11,
+    "text": "OU 11"
+   },
+   "plays": [
+    {
+     "text": "Paul Thompson rush for a loss of 6 yards, fumbled at the Okla 9, recovered by Mike T Williams at the Okla 9.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:56",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 12,
+      "yardsToEndzone": 88,
+      "team": "201"
+     },
+     "yards": -6
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boist drive: 2 plays 9 yards, 00:57 boist td, 0:57",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "8:56",
+    "yardLine": 9,
+    "text": "OU 9"
+   },
+   "plays": [
+    {
+     "text": "Ian Johnson rush for 7 yards to the Okla 2.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:55",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "68"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Ian Johnson rush for 2 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:28",
+     "home": 0,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "68"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Anthony Montgomery extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "7:28",
+     "home": 0,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Anthony Montgomery kickoff for 53 yards returned by Reggie Smith for 6 yards to the Okla 18.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "7:19",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "68"
+     },
+     "yards": 6
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "okla drive: 14 plays 82 yards, 06:53 okla td, 6:53",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "7:19",
+    "yardLine": 18,
+    "text": "OU 18"
+   },
+   "plays": [
+    {
+     "text": "Adrian Peterson rush for 2 yards to the Okla 20.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:45",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "201"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Paul Thompson pass complete to Adrian Peterson for 8 yards to the Okla 28 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "6:14",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "201"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Paul Thompson rush for 15 yards to the Okla 43 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:06",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "201"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Oklahoma penalty 5 yard false start accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "5:45",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Allen Patrick rush for 1 yard to the Okla 39.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:10",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "201"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Paul Thompson pass complete to Juaquin Iglesias for 13 yards to the BoiSt 48.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "4:38",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "201"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Adrian Peterson rush for 2 yards to the BoiSt 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:34",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "201"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Allen Patrick rush for 5 yards to the BoiSt 41.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:00",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "201"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Paul Thompson pass incomplete to Malcolm Kelly.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "3:26",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Paul Thompson pass complete to Juaquin Iglesias for 19 yards to the BoiSt 22 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "3:26",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "201"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Adrian Peterson rush for 6 yards to the BoiSt 16.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:00",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "201"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Allen Patrick rush for 5 yards to the BoiSt 11 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:27",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "201"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Allen Patrick rush for 3 yards to the BoiSt 8.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:55",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "201"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Boise St penalty 6 yard pass interference on Kyle Wilson accepted, no play.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "1:55",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Adrian Peterson rush for a loss of 6 yards to the BoiSt 8.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:00",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "201"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Paul Thompson pass complete to Manuel Johnson for 8 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "0:26",
+     "home": 6,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "201"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Garrett Hartley extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "0:26",
+     "home": 7,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Garrett Hartley kickoff for 65 yards returned by Rashaun Scott for 18 yards to the BoiSt 18.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "0:16",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 18
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boist drive: 6 plays 37 yards, 02:29 boist punt, 2:29",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "0:16",
+    "yardLine": 84,
+    "text": "BOIS 16"
+   },
+   "plays": [
+    {
+     "text": "Jared Zabransky pass complete to Ian Johnson for a loss of 1 yard to the BoiSt 17.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "14:45",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "68"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jared Zabransky pass complete to Legedu Naanee for 19 yards to the BoiSt 36 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "14:30",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "68"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Ian Johnson rush for 16 yards to the Okla 48 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:48",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "68"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Ian Johnson rush for no gain to the Okla 48.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:30",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jared Zabransky pass complete to Vinny Perretta for 3 yards to the Okla 45.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:58",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "68"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jared Zabransky pass incomplete to Vinny Perretta.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "12:54",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Stringer punt for 30 yards, fair catch by Reggie Smith at the Okla 15.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "12:47",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "68"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "okla drive: 6 plays 52 yards, 02:02 okla int, 2:02",
+   "result": "Interception",
+   "start": {
+    "period": 2,
+    "clock": "12:47",
+    "yardLine": 15,
+    "text": "OU 15"
+   },
+   "plays": [
+    {
+     "text": "Paul Thompson pass complete to Manuel Johnson for 9 yards to the Okla 24.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:20",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "201"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Paul Thompson pass complete to Dane Zaslaw for 10 yards to the Okla 34 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "11:51",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "201"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Adrian Peterson rush for 7 yards to the Okla 41.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:40",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "201"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Paul Thompson pass complete to Quentin Chaney for 11 yards to the BoiSt 48 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "11:06",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "201"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Boise St penalty 15 yard pass interference on Orlando Scandrick accepted, no play.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "11:06",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Allen Patrick rush for no gain to the BoiSt 33.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:45",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Paul Thompson pass intercepted by Marty Tadman at the BoiSt 0, returned for no gain to the BoiSt 20.",
+     "type": "Pass Interception",
+     "period": 2,
+     "clock": "10:45",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "201"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boist drive: 3 plays 3 yards, 01:59 boist punt, 1:59",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "10:45",
+    "yardLine": 80,
+    "text": "BOIS 20"
+   },
+   "plays": [
+    {
+     "text": "Ian Johnson rush for 1 yard to the BoiSt 21.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:00",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "68"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jared Zabransky pass complete to Derek Schouman for 2 yards to the BoiSt 23.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:00",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "68"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jared Zabransky pass incomplete to Drisan James.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "8:35",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Stringer punt for 49 yards, returned by Reggie Smith for 20 yards to the Okla 48.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "8:25",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "68"
+     },
+     "yards": 20
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "okla drive: 5 plays 38 yards, 02:47 okla fg, 2:47",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 2,
+    "clock": "8:25",
+    "yardLine": 48,
+    "text": "OU 48"
+   },
+   "plays": [
+    {
+     "text": "Allen Patrick rush for 30 yards to the BoiSt 22 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:50",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "201"
+     },
+     "yards": 30
+    },
+    {
+     "text": "Adrian Peterson rush for 3 yards to the BoiSt 19.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:03",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "201"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Adrian Peterson rush for 4 yards to the BoiSt 15.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:00",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "201"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Allen Patrick rush for 1 yard to the BoiSt 14.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:15",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "201"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Garrett Hartley 31 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "5:38",
+     "home": 10,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "201"
+     },
+     "yards": 31
+    },
+    {
+     "text": "Garrett Hartley kickoff for 65 yards returned by Quinton Jones for 15 yards to the BoiSt 15.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "5:28",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boist drive: 3 plays -1 yard, 01:54 boist punt, 1:54",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "5:28",
+    "yardLine": 85,
+    "text": "BOIS 15"
+   },
+   "plays": [
+    {
+     "text": "Jared Zabransky pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "5:02",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Oklahoma penalty 5 yard offside defense on C.j. Ah You accepted, no play.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "5:02",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jared Zabransky pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "4:30",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jared Zabransky sacked by Rufus Alexander at the BoiSt 14 for a loss of 6 yards.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "3:59",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Stringer punt for 51 yards.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "3:34",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "68"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "okla drive: 3 plays 0 yards, 01:29 okla punt, 1:29",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "3:34",
+    "yardLine": 35,
+    "text": "OU 35"
+   },
+   "plays": [
+    {
+     "text": "Oklahoma penalty 10 yard holding accepted, no play.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "3:34",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Paul Thompson pass incomplete to Joe Jon Finley.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "3:09",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 20,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Paul Thompson pass complete to Manuel Johnson for 10 yards to the Okla 35.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "2:55",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 20,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "201"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 02:21.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "2:21",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Paul Thompson pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "2:12",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Boise St penalty unsportsmanlike conduct, Oklahoma penalty personal foul offsetting, no play.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "2:12",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Cohen punt for 30 yards punt out-of-bounds at the BoiSt 35.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "2:05",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boist drive: 6 plays 65 yards, 01:32 boist td, 1:32",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "2:05",
+    "yardLine": 65,
+    "text": "BOIS 35"
+   },
+   "plays": [
+    {
+     "text": "Ian Johnson rush for no gain to the BoiSt 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:25",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jared Zabransky pass complete to Jerard Rabb for 18 yards to the Okla 47 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:10",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "68"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Timeout BOISE ST, clock 01:06.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "1:06",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jared Zabransky pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:01",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Boise St penalty 5 yard false start accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "1:01",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jared Zabransky rush for 16 yards to the Okla 36 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:54",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "68"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Jared Zabransky pass complete to Jerard Rabb for 9 yards to the Okla 27.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:47",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "68"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Boise St penalty 5 yard 12 men on the field accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "0:47",
+     "home": 10,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jared Zabransky pass complete to Drisan James for 32 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:33",
+     "home": 10,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "68"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Anthony Montgomery extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "0:33",
+     "home": 10,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Anthony Montgomery kickoff for 55 yards returned by Juaquin Iglesias for 19 yards to the Okla 29.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "0:25",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "68"
+     },
+     "yards": 19
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "okla drive: 1 play 0 yards, 00:25 okla end half, 0:25",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:25",
+    "yardLine": 29,
+    "text": "OU 29"
+   },
+   "plays": [
+    {
+     "text": "Adrian Peterson rush for no gain to the Okla 29.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:00",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Garrett Hartley kickoff for 71 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "14:54",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "201"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boist drive: 3 plays 6 yards, 02:07 boist punt, 2:07",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "14:54",
+    "yardLine": 80,
+    "text": "BOIS 20"
+   },
+   "plays": [
+    {
+     "text": "Ian Johnson rush for a loss of 3 yards to the BoiSt 17.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:20",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "68"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Jared Zabransky pass complete to Derek Schouman for 9 yards to the BoiSt 26.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "13:40",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "68"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jared Zabransky rush for no gain to the BoiSt 26.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:00",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Stringer punt for 47 yards, returned by Reggie Smith for 5 yards to the Okla 32.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "12:47",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "68"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "okla drive: 3 plays 0 yards, 01:45 okla int, 1:45",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "12:47",
+    "yardLine": 32,
+    "text": "OU 32"
+   },
+   "plays": [
+    {
+     "text": "Adrian Peterson rush for 2 yards to the Okla 34.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:30",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "201"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Adrian Peterson rush for a loss of 2 yards to the Okla 32.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:50",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "201"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Paul Thompson pass intercepted by Gerald Alexander at the BoiSt 23, returned for 24 yards to the BoiSt 47.",
+     "type": "Pass Interception",
+     "period": 3,
+     "clock": "11:02",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "201"
+     },
+     "yards": 24
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boist drive: 3 plays -6 yards, 01:02 boist punt, 1:02",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "11:02",
+    "yardLine": 53,
+    "text": "BOIS 47"
+   },
+   "plays": [
+    {
+     "text": "Ian Johnson rush for 3 yards to the 50 yard line.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:47",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "68"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Ian Johnson rush for no gain to the 50 yard line.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:30",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Boise St penalty 15 yard personal foul accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "10:30",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Johnson rush for 6 yards to the BoiSt 41.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:00",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 22,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "68"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Kyle Stringer punt for 37 yards, fair catch by Reggie Smith at the Okla 22, Oklahoma penalty 10 yard illegal block accepted.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "10:00",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 16,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "68"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "okla drive: 3 plays 12 yards, 01:25 okla int, 0:00",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "10:00",
+    "yardLine": 12,
+    "text": "OU 12"
+   },
+   "plays": [
+    {
+     "text": "Allen Patrick rush for 1 yard to the Okla 13.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:00",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 12,
+      "yardsToEndzone": 88,
+      "team": "201"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Adrian Peterson rush for 6 yards to the Okla 19 for a 1ST down, Boise St penalty 5 yard face mask accepted.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:00",
+     "home": 10,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "201"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Paul Thompson pass intercepted by Marty Tadman at the Okla 27, returned for 27 yards for a TOUCHDOWN.",
+     "type": "Pass Interception",
+     "period": 3,
+     "clock": "8:05",
+     "home": 10,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "201"
+     },
+     "yards": 27
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boist drive: 1 play 27 yards, 00:00 boist td, 0:00",
+   "result": "Interception Return Touch",
+   "start": {
+    "period": 3,
+    "clock": "8:05",
+    "yardLine": 27,
+    "text": "OU 27"
+   },
+   "plays": [
+    {
+     "text": "Anthony Montgomery extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "8:05",
+     "home": 10,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Anthony Montgomery kickoff for 63 yards returned by Juaquin Iglesias for 16 yards to the Okla 18, Oklahoma penalty 10 yard illegal block accepted.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "8:05",
+     "home": 10,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "68"
+     },
+     "yards": 16
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "okla drive: 6 plays 46 yards, 02:27 okla punt, 2:27",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "8:05",
+    "yardLine": 8,
+    "text": "OU 8"
+   },
+   "plays": [
+    {
+     "text": "Adrian Peterson rush for 1 yard to the Okla 9.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:43",
+     "home": 10,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 8,
+      "yardsToEndzone": 92,
+      "team": "201"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Paul Thompson pass complete to Juaquin Iglesias for 15 yards to the Okla 24 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "6:57",
+     "home": 10,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 9,
+      "yardsToEndzone": 91,
+      "team": "201"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Paul Thompson pass complete to Juaquin Iglesias for 25 yards to the Okla 49 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "6:35",
+     "home": 10,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "201"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Paul Thompson pass incomplete to Quentin Chaney.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "6:15",
+     "home": 10,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Paul Thompson pass complete to Manuel Johnson for 5 yards to the BoiSt 46.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "6:05",
+     "home": 10,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "201"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Paul Thompson pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "5:30",
+     "home": 10,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Cohen punt for 31 yards, returned by Aiona Key for no gain to the BoiSt 11, fumbled at the BoiSt 11, recovered by Marcus Walker.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "5:16",
+     "home": 10,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "201"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "okla drive: 2 plays 11 yards, 00:47 okla td, 0:47",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "5:16",
+    "yardLine": 89,
+    "text": "BOIS 11"
+   },
+   "plays": [
+    {
+     "text": "Allen Patrick rush for 3 yards to the BoiSt 8.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:00",
+     "home": 10,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "201"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Adrian Peterson rush for 8 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:29",
+     "home": 16,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "201"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Garrett Hartley extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "4:29",
+     "home": 17,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Garrett Hartley kickoff for 65 yards returned by Quinton Jones for 18 yards to the BoiSt 18.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "4:18",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 18
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boist drive: 3 plays 3 yards, 01:04 boist punt, 1:04",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "4:18",
+    "yardLine": 83,
+    "text": "BOIS 17"
+   },
+   "plays": [
+    {
+     "text": "Jared Zabransky pass complete to Jerard Rabb for 8 yards to the BoiSt 26.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "3:55",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "68"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Jared Zabransky pass complete to Jadon Dailey for a loss of 5 yards to the BoiSt 21, Boise St penalty illegal touching on Jadon Dailey declined.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "3:55",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "68"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Jared Zabransky pass incomplete to Jerard Rabb.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "3:24",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Stringer punt for 39 yards, returned by Reggie Smith for a loss of 1 yard to the Okla 39.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "3:14",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "68"
+     },
+     "yards": -1
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "okla drive: 8 plays 50 yards, 03:17 okla fg, 3:17",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "3:14",
+    "yardLine": 39,
+    "text": "OU 39"
+   },
+   "plays": [
+    {
+     "text": "Paul Thompson pass complete to Adrian Peterson for 1 yard to the Okla 40.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "2:45",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "201"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Paul Thompson pass complete to Juaquin Iglesias for 32 yards to the BoiSt 28 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "2:10",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "201"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Paul Thompson rush for 9 yards to the BoiSt 19.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:39",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "201"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Allen Patrick rush for 12 yards to the BoiSt 7 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:39",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "201"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Allen Patrick rush for 2 yards to the BoiSt 5.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:10",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "201"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Paul Thompson pass incomplete to Quentin Chaney.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "0:34",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Paul Thompson sacked by Nick Schlekeway and Andrew Browning at the BoiSt 12 for a loss of 7 yards.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "0:25",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Garrett Hartley 28 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "14:57",
+     "home": 20,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "201"
+     },
+     "yards": 28
+    },
+    {
+     "text": "Garrett Hartley kickoff for 65 yards returned by Rashaun Scott for 26 yards to the BoiSt 26.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "14:48",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 26
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boist drive: 5 plays 24 yards, 02:22 boist punt, 2:22",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "14:48",
+    "yardLine": 72,
+    "text": "BOIS 28"
+   },
+   "plays": [
+    {
+     "text": "Ian Johnson rush for 6 yards to the BoiSt 32.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:15",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "68"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Ian Johnson rush for 14 yards to the BoiSt 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:52",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "68"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Timeout BOISE ST, clock 13:52.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "13:52",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Johnson rush for 2 yards to the BoiSt 48.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:41",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "68"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jared Zabransky rush for a loss of 5 yards, fumbled at the BoiSt 43, recovered by BoiSt at the BoiSt 43.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:41",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "68"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Jared Zabransky rush for 7 yards to the 50 yard line.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:00",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "68"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Kyle Stringer punt for 44 yards, fair catch by Reggie Smith at the Okla 6.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "12:26",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "68"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "okla drive: 3 plays 4 yards, 01:57 okla punt, 1:57",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "12:26",
+    "yardLine": 5,
+    "text": "OU 5"
+   },
+   "plays": [
+    {
+     "text": "Adrian Peterson rush for a loss of 1 yard to the Okla 5.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:00",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "201"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Paul Thompson pass incomplete to Joe Jon Finley.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "11:35",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Paul Thompson rush for 5 yards to the Okla 10.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:25",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "201"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Michael Cohen punt for 50 yards, returned by Marty Tadman for 11 yards to the Okla 49.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "10:29",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 10,
+      "yardsToEndzone": 90,
+      "team": "201"
+     },
+     "yards": 11
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boist drive: 4 plays 20 yards, 01:55 boist fumb, 1:55",
+   "result": "Fumble",
+   "start": {
+    "period": 4,
+    "clock": "10:29",
+    "yardLine": 50,
+    "text": "50"
+   },
+   "plays": [
+    {
+     "text": "Ian Johnson rush for 6 yards to the Okla 43.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:00",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "68"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Ian Johnson rush for 5 yards to the Okla 38 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:55",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "68"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Ian Johnson rush for 3 yards to the Okla 35.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:45",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "68"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Ian Johnson rush for 2 yards, fumbled at the Okla 29, recovered by Okla at the Okla 29.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:34",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "68"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "okla drive: 5 plays 18 yards, 02:33 okla punt, 2:33",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "8:45",
+    "yardLine": 31,
+    "text": "OU 31"
+   },
+   "plays": [
+    {
+     "text": "Adrian Peterson rush for 4 yards to the Okla 33.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:00",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "201"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Paul Thompson rush for 8 yards to the Okla 41 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:37",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "201"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Adrian Peterson rush for a loss of 1 yard to the Okla 40.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:20",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "201"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Paul Thompson pass complete to Manuel Johnson for 7 yards to the Okla 47.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "6:50",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "201"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Paul Thompson pass incomplete to Quentin Chaney.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:10",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Cohen punt for 53 yards for a touchback.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "6:01",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "201"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boist drive: 7 plays 24 yards, 03:21 boist punt, 3:21",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "6:01",
+    "yardLine": 80,
+    "text": "BOIS 20"
+   },
+   "plays": [
+    {
+     "text": "Ian Johnson rush for a loss of 1 yard to the BoiSt 19.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:05",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "68"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jared Zabransky pass complete to Jerard Rabb for 10 yards to the BoiSt 29.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "5:28",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "68"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Jared Zabransky pass complete to Derek Schouman for 2 yards to the BoiSt 31 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "5:22",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "68"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Ian Johnson rush for 15 yards to the BoiSt 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:54",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "68"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Ian Johnson rush for 1 yard to the BoiSt 47.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:24",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "68"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 04:24.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "4:24",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 04:24.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "4:24",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jared Zabransky rush for no gain to the BoiSt 47.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:00",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jared Zabransky sacked by Rufus Alexander at the BoiSt 44 for a loss of 3 yards.",
+     "type": "Sack",
+     "period": 4,
+     "clock": "3:25",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Stringer punt for 33 yards, fair catch by Reggie Smith at the Okla 23.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "2:40",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 12,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "68"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "okla drive: 6 plays 77 yards, 01:14 okla td, 1:14",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "2:40",
+    "yardLine": 23,
+    "text": "OU 23"
+   },
+   "plays": [
+    {
+     "text": "Paul Thompson pass complete to Quentin Chaney for 12 yards to the Okla 35 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:27",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "201"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Paul Thompson pass complete to Manuel Johnson for 18 yards to the BoiSt 47 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:14",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Paul Thompson pass complete to Quentin Chaney for 8 yards to the BoiSt 39.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:06",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "201"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Paul Thompson pass complete to Juaquin Iglesias for 16 yards to the BoiSt 23 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:00",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "201"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Paul Thompson rush for 8 yards to the BoiSt 15.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:49",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "201"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Boise St penalty 10 yard pass interference on Quinton Jones accepted, no play.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "1:49",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Paul Thompson pass complete to Quentin Chaney for 5 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:26",
+     "home": 26,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "201"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Boise St penalty 2 yard pass interference accepted, no play.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "1:26",
+     "home": 26,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Oklahoma penalty 5 yard illegal shift accepted, no play.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "1:26",
+     "home": 26,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 01:26.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:26",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Two-point conversion attempt, Paul Thompson pass to Paul Thompson GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "1:26",
+     "home": 28,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Garrett Hartley kickoff for 65 yards returned by Quinton Jones for 25 yards to the BoiSt 25.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "1:16",
+     "home": 28,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boist drive: 1 play 0 yards, 00:14 boist int, 0:14",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "1:16",
+    "yardLine": 75,
+    "text": "BOIS 25"
+   },
+   "plays": [
+    {
+     "text": "Jared Zabransky pass intercepted by Marcus Walker at the BoiSt 34, returned for 34 yards for a TOUCHDOWN.",
+     "type": "Pass Interception",
+     "period": 4,
+     "clock": "1:02",
+     "home": 34,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "68"
+     },
+     "yards": 34
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "okla drive: 1 play 34 yards, 00:00 okla td, 0:00",
+   "result": "Interception Return Touch",
+   "start": {
+    "period": 4,
+    "clock": "1:02",
+    "yardLine": 66,
+    "text": "BOIS 34"
+   },
+   "plays": [
+    {
+     "text": "Garrett Hartley extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "1:02",
+     "home": 35,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Garrett Hartley kickoff for 65 yards returned by Quinton Jones for 22 yards to the BoiSt 22.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:54",
+     "home": 35,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boist drive: 5 plays 78 yards, 00:47 boist td, 0:47",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "0:54",
+    "yardLine": 78,
+    "text": "BOIS 22"
+   },
+   "plays": [
+    {
+     "text": "Jared Zabransky pass complete to Derek Schouman for 36 yards to the Okla 42 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:40",
+     "home": 35,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "68"
+     },
+     "yards": 36
+    },
+    {
+     "text": "Jared Zabransky sacked by Larry Birdine at the 50 yard line for a loss of 8 yards.",
+     "type": "Sack",
+     "period": 4,
+     "clock": "0:30",
+     "home": 35,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout BOISE ST, clock 00:30.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:30",
+     "home": 35,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 18,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jared Zabransky pass incomplete to Drisan James.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:23",
+     "home": 35,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 18,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jared Zabransky pass incomplete to Jerard Rabb.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:18",
+     "home": 35,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 18,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jared Zabransky pass complete to Drisan James for 15 yards, lateral to Jerard Rabb for 35 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:07",
+     "home": 35,
+     "away": 34,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 18,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "68"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Anthony Montgomery extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "0:07",
+     "home": 35,
+     "away": 35,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Anthony Montgomery kickoff for 39 yards returned by Brad Heath for 13 yards to the Okla 39.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:00",
+     "home": 35,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "68"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "okla drive: 1 play 0 yards, 00:00 okla end half, 0:00",
+   "result": "End of Half",
+   "start": {
+    "period": 4,
+    "clock": null,
+    "yardLine": 39,
+    "text": "OU 39"
+   },
+   "plays": [
+    {
+     "text": "Adrian Peterson rush for 25 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 41,
+     "away": 35,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "201"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Garrett Hartley extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 5,
+     "clock": "15:00",
+     "home": 42,
+     "away": 35,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vinny Perretta rush for no gain to the Okla 25.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jared Zabransky pass complete to Derek Schouman for 2 yards to the Okla 23.",
+     "type": "Pass Completion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "68"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jared Zabransky pass complete to Derek Schouman for 9 yards to the Okla 14 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "68"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Vinny Perretta rush for 3 yards to the Okla 11.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "68"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Ian Johnson rush for 6 yards to the Okla 5.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "68"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Ian Johnson rush for a loss of 1 yard to the Okla 6.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "68"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Timeout BOISE ST, clock 15:00.",
+     "type": "Timeout",
+     "period": 5,
+     "clock": "15:00",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vinny Perretta pass complete to Derek Schouman for 6 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 42,
+     "away": 41,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "68"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 15:00.",
+     "type": "Timeout",
+     "period": 5,
+     "clock": "15:00",
+     "home": 42,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Two-point conversion attempt, Ian Johnson rush GOOD.",
+     "type": "Extra Point Good",
+     "period": 5,
+     "clock": "15:00",
+     "home": 42,
+     "away": 43,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "68"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "68": [],
+  "201": []
+ }
+}

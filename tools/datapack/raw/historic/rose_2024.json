@@ -1,0 +1,6764 @@
+{
+ "id": "rose_2024",
+ "event": "401551786",
+ "date": "2024-01-01T22:00Z",
+ "neutral": true,
+ "competitors": [
+  {
+   "id": "130",
+   "homeAway": "home",
+   "score": "27",
+   "team": "Michigan Wolverines"
+  },
+  {
+   "id": "333",
+   "homeAway": "away",
+   "score": "20",
+   "team": "Alabama Crimson Tide"
+  }
+ ],
+ "venue": "Rose Bowl",
+ "attendance": 96371,
+ "boxscore": [
+  {
+   "team": {
+    "id": "333",
+    "uid": "s:20~l:23~t:333",
+    "slug": "alabama-crimson-tide",
+    "location": "Alabama",
+    "name": "Crimson Tide",
+    "abbreviation": "ALA",
+    "displayName": "Alabama Crimson Tide",
+    "shortDisplayName": "Alabama",
+    "color": "9e1632",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Alabama Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4432734",
+        "uid": "s:20~l:23~a:4432734",
+        "guid": "db08b6f5-a66c-3022-8e51-e509258adaed",
+        "firstName": "Jalen",
+        "lastName": "Milroe",
+        "displayName": "Jalen Milroe",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432734/jalen-milroe",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432734.png",
+         "alt": "Jalen Milroe"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "16/23",
+        "116",
+        "5.0",
+        "0",
+        "0",
+        "48.0"
+       ]
+      }
+     ],
+     "totals": [
+      "16/23",
+      "116",
+      "5.0",
+      "0",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Alabama Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4429001",
+        "uid": "s:20~l:23~a:4429001",
+        "guid": "6e9412d1-26ce-3206-ae3d-ba750b6031d7",
+        "firstName": "Jase",
+        "lastName": "McClellan",
+        "displayName": "Jase McClellan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429001/jase-mcclellan",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429001.png",
+         "alt": "Jase McClellan"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "14",
+        "87",
+        "6.2",
+        "2",
+        "34"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432734",
+        "uid": "s:20~l:23~a:4432734",
+        "guid": "db08b6f5-a66c-3022-8e51-e509258adaed",
+        "firstName": "Jalen",
+        "lastName": "Milroe",
+        "displayName": "Jalen Milroe",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432734/jalen-milroe",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432734.png",
+         "alt": "Jalen Milroe"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "21",
+        "63",
+        "3.0",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4870760",
+        "uid": "s:20~l:23~a:4870760",
+        "guid": "467a3edf-9c89-354d-8d7f-6ba611e0279c",
+        "firstName": "Justice",
+        "lastName": "Haynes",
+        "displayName": "Justice Haynes",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870760/justice-haynes",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870760.png",
+         "alt": "Justice Haynes"
+        },
+        "jersey": "22"
+       },
+       "stats": [
+        "4",
+        "31",
+        "7.8",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685477",
+        "uid": "s:20~l:23~a:4685477",
+        "guid": "fce0ee33-4efe-3c68-a0b3-4a69d8a4454e",
+        "firstName": "Jam",
+        "lastName": "Miller",
+        "displayName": "Jam Miller",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685477/jam-miller",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685477.png",
+         "alt": "Jam Miller"
+        },
+        "jersey": "26"
+       },
+       "stats": [
+        "1",
+        "11",
+        "11.0",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685723",
+        "uid": "s:20~l:23~a:4685723",
+        "guid": "fb290e8f-76e6-344e-94d7-e824040be4a5",
+        "firstName": "Roydell",
+        "lastName": "Williams",
+        "displayName": "Roydell Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685723/roydell-williams",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685723.png",
+         "alt": "Roydell Williams"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "1",
+        "-1",
+        "-1.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-5154",
+        "uid": "s:20~l:23~a:-5154",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "2",
+        "-19",
+        "-9.5",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "43",
+      "172",
+      "4.0",
+      "2",
+      "34"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Alabama Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4808839",
+        "uid": "s:20~l:23~a:4808839",
+        "guid": "5b3ecef9-96f9-36c1-bcba-5f9452c45c81",
+        "firstName": "Isaiah",
+        "lastName": "Bond",
+        "displayName": "Isaiah Bond",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4808839/isaiah-bond",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4808839.png",
+         "alt": "Isaiah Bond"
+        },
+        "jersey": "17"
+       },
+       "stats": [
+        "4",
+        "47",
+        "11.8",
+        "0",
+        "29"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429033",
+        "uid": "s:20~l:23~a:4429033",
+        "guid": "1f749dad-873b-3be5-a269-240754a232a3",
+        "firstName": "Jermaine",
+        "lastName": "Burton",
+        "displayName": "Jermaine Burton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429033/jermaine-burton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429033.png",
+         "alt": "Jermaine Burton"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "4",
+        "21",
+        "5.3",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4596545",
+        "uid": "s:20~l:23~a:4596545",
+        "guid": "2ecf8f84-392d-3bfd-aabf-860976085569",
+        "firstName": "CJ",
+        "lastName": "Dippre",
+        "displayName": "CJ Dippre",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4596545/cj-dippre",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4596545.png",
+         "alt": "CJ Dippre"
+        },
+        "jersey": "81"
+       },
+       "stats": [
+        "2",
+        "15",
+        "7.5",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4869965",
+        "uid": "s:20~l:23~a:4869965",
+        "guid": "56cd778c-fbca-37de-91d3-3d063919dfa7",
+        "firstName": "Kobe",
+        "lastName": "Prentice",
+        "displayName": "Kobe Prentice",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4869965/kobe-prentice",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4869965.png",
+         "alt": "Kobe Prentice"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "1",
+        "13",
+        "13.0",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429001",
+        "uid": "s:20~l:23~a:4429001",
+        "guid": "6e9412d1-26ce-3206-ae3d-ba750b6031d7",
+        "firstName": "Jase",
+        "lastName": "McClellan",
+        "displayName": "Jase McClellan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429001/jase-mcclellan",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429001.png",
+         "alt": "Jase McClellan"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "2",
+        "11",
+        "5.5",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4869534",
+        "uid": "s:20~l:23~a:4869534",
+        "guid": "a0a31087-1bb9-3cc4-96f0-de52ba3d3aa6",
+        "firstName": "Amari",
+        "lastName": "Niblack",
+        "displayName": "Amari Niblack",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4869534/amari-niblack",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4869534.png",
+         "alt": "Amari Niblack"
+        },
+        "jersey": "84"
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685477",
+        "uid": "s:20~l:23~a:4685477",
+        "guid": "fce0ee33-4efe-3c68-a0b3-4a69d8a4454e",
+        "firstName": "Jam",
+        "lastName": "Miller",
+        "displayName": "Jam Miller",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685477/jam-miller",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685477.png",
+         "alt": "Jam Miller"
+        },
+        "jersey": "26"
+       },
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685441",
+        "uid": "s:20~l:23~a:4685441",
+        "guid": "51d793e9-c9d3-32f8-b727-76cfdb21963c",
+        "firstName": "Kendrick",
+        "lastName": "Law",
+        "displayName": "Kendrick Law",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685441/kendrick-law",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685441.png",
+         "alt": "Kendrick Law"
+        },
+        "jersey": "19"
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "16",
+      "116",
+      "7.3",
+      "0",
+      "29"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Alabama Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "-5154",
+        "uid": "s:20~l:23~a:-5154",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "3",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432734",
+        "uid": "s:20~l:23~a:4432734",
+        "guid": "db08b6f5-a66c-3022-8e51-e509258adaed",
+        "firstName": "Jalen",
+        "lastName": "Milroe",
+        "displayName": "Jalen Milroe",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432734/jalen-milroe",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432734.png",
+         "alt": "Jalen Milroe"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4708488",
+        "uid": "s:20~l:23~a:4708488",
+        "guid": "7bdce51a-4959-3ac3-b332-84ad31f477f1",
+        "firstName": "Antonio",
+        "lastName": "Kite",
+        "displayName": "Antonio Kite",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4708488/antonio-kite",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4708488.png",
+         "alt": "Antonio Kite"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4692048",
+        "uid": "s:20~l:23~a:4692048",
+        "guid": "1c64793d-b913-3c3a-ab78-96eee44a61dd",
+        "firstName": "Que",
+        "lastName": "Robinson",
+        "displayName": "Que Robinson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4692048/que-robinson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4692048.png",
+         "alt": "Que Robinson"
+        },
+        "jersey": "34"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "1",
+      "1"
+     ]
+    },
+    {
+     "name": "defensive",
+     "keys": [
+      "totalTackles",
+      "soloTackles",
+      "sacks",
+      "tacklesForLoss",
+      "passesDefended",
+      "hurries",
+      "defensiveTouchdowns"
+     ],
+     "text": "Alabama Defense",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HUR",
+      "TD"
+     ],
+     "descriptions": [
+      "Tackles",
+      "Solo Tackles",
+      "Sacks",
+      "Tackles For Loss",
+      "Passes Defended",
+      "Quarterback Hurries",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4870706",
+        "uid": "s:20~l:23~a:4870706",
+        "guid": "12c8597c-e9ff-36ba-a51a-61c91d87abf7",
+        "firstName": "Caleb",
+        "lastName": "Downs",
+        "displayName": "Caleb Downs",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870706/caleb-downs",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870706.png",
+         "alt": "Caleb Downs"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "8",
+        "6",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432725",
+        "uid": "s:20~l:23~a:4432725",
+        "guid": "6dbde997-aba1-3389-b180-68572ad94529",
+        "firstName": "Deontae",
+        "lastName": "Lawson",
+        "displayName": "Deontae Lawson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432725/deontae-lawson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432725.png",
+         "alt": "Deontae Lawson"
+        },
+        "jersey": "32"
+       },
+       "stats": [
+        "6",
+        "1",
+        "0",
+        "0",
+        "2",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4433975",
+        "uid": "s:20~l:23~a:4433975",
+        "guid": "3f22d99f-9982-3d0f-b2b9-7fce8c236a7c",
+        "firstName": "Kool-Aid",
+        "lastName": "McKinstry",
+        "displayName": "Kool-Aid McKinstry",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4433975/kool-aid-mckinstry",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4433975.png",
+         "alt": "Kool-Aid McKinstry"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "5",
+        "5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4363417",
+        "uid": "s:20~l:23~a:4363417",
+        "guid": "132b55e6-21e7-8d94-d1e8-7262bd271e90",
+        "firstName": "Jaylen",
+        "lastName": "Key",
+        "displayName": "Jaylen Key",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4363417/jaylen-key",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4363417.png",
+         "alt": "Jaylen Key"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "4",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4567138",
+        "uid": "s:20~l:23~a:4567138",
+        "guid": "43d2dd61-8716-0b11-6021-be0f657b0b28",
+        "firstName": "Justin",
+        "lastName": "Eboigbe",
+        "displayName": "Justin Eboigbe",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567138/justin-eboigbe",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567138.png",
+         "alt": "Justin Eboigbe"
+        },
+        "jersey": "92"
+       },
+       "stats": [
+        "4",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4565190",
+        "uid": "s:20~l:23~a:4565190",
+        "guid": "ee4eb8c5-cf14-3935-8714-40fdac7f15b5",
+        "firstName": "Dallas",
+        "lastName": "Turner",
+        "displayName": "Dallas Turner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4565190/dallas-turner",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4565190.png",
+         "alt": "Dallas Turner"
+        },
+        "jersey": "15"
+       },
+       "stats": [
+        "3",
+        "2",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4692024",
+        "uid": "s:20~l:23~a:4692024",
+        "guid": "f07eb333-659c-3b87-bcdd-2048dc683e7f",
+        "firstName": "Malachi",
+        "lastName": "Moore",
+        "displayName": "Malachi Moore",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4692024/malachi-moore",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4692024.png",
+         "alt": "Malachi Moore"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4592837",
+        "uid": "s:20~l:23~a:4592837",
+        "guid": "d1f0592f-090b-3c88-8698-b3d13e8d1a07",
+        "firstName": "Terrion",
+        "lastName": "Arnold",
+        "displayName": "Terrion Arnold",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4592837/terrion-arnold",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4592837.png",
+         "alt": "Terrion Arnold"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431414",
+        "uid": "s:20~l:23~a:4431414",
+        "guid": "b79b1ba5-58c9-3730-9255-43957e545383",
+        "firstName": "Tim",
+        "lastName": "Keenan III",
+        "displayName": "Tim Keenan III",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431414/tim-keenan-iii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431414.png",
+         "alt": "Tim Keenan III"
+        },
+        "jersey": "96"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685287",
+        "uid": "s:20~l:23~a:4685287",
+        "guid": "23e1997f-707c-3915-b745-94a119996c4a",
+        "firstName": "Jihaad",
+        "lastName": "Campbell",
+        "displayName": "Jihaad Campbell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685287/jihaad-campbell",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685287.png",
+         "alt": "Jihaad Campbell"
+        },
+        "jersey": "30"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685441",
+        "uid": "s:20~l:23~a:4685441",
+        "guid": "51d793e9-c9d3-32f8-b727-76cfdb21963c",
+        "firstName": "Kendrick",
+        "lastName": "Law",
+        "displayName": "Kendrick Law",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685441/kendrick-law",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685441.png",
+         "alt": "Kendrick Law"
+        },
+        "jersey": "19"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4692033",
+        "uid": "s:20~l:23~a:4692033",
+        "guid": "5c822b74-3723-3749-8c3c-cd8c6ebda4e0",
+        "firstName": "Tim",
+        "lastName": "Smith",
+        "displayName": "Tim Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4692033/tim-smith",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4692033.png",
+         "alt": "Tim Smith"
+        },
+        "jersey": "50"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426677",
+        "uid": "s:20~l:23~a:4426677",
+        "guid": "a6eececf-8dce-1d00-ec1f-884d7642214a",
+        "firstName": "Trezmen",
+        "lastName": "Marshall",
+        "displayName": "Trezmen Marshall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426677/trezmen-marshall",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426677.png",
+         "alt": "Trezmen Marshall"
+        },
+        "jersey": "17"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4428989",
+        "uid": "s:20~l:23~a:4428989",
+        "guid": "f46654ae-109a-311e-ba0d-fd0494651e16",
+        "firstName": "Chris",
+        "lastName": "Braswell",
+        "displayName": "Chris Braswell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4428989/chris-braswell",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4428989.png",
+         "alt": "Chris Braswell"
+        },
+        "jersey": "41"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431503",
+        "uid": "s:20~l:23~a:4431503",
+        "guid": "7f0401e0-a8f3-303b-aa7e-62925439aedf",
+        "firstName": "Damon",
+        "lastName": "Payne",
+        "displayName": "Damon Payne",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431503/damon-payne",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431503.png",
+         "alt": "Damon Payne"
+        },
+        "jersey": "44"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685381",
+        "uid": "s:20~l:23~a:4685381",
+        "guid": "5558f5dd-b211-36fb-996e-0fa29f7ef3ff",
+        "firstName": "Emmanuel",
+        "lastName": "Henderson Jr.",
+        "displayName": "Emmanuel Henderson Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685381/emmanuel-henderson-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685381.png",
+         "alt": "Emmanuel Henderson Jr."
+        },
+        "jersey": "24"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685487",
+        "uid": "s:20~l:23~a:4685487",
+        "guid": "5c603603-3a51-3ea0-a167-d2f84716afa6",
+        "firstName": "Jehiem",
+        "lastName": "Oatis",
+        "displayName": "Jehiem Oatis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685487/jehiem-oatis",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685487.png",
+         "alt": "Jehiem Oatis"
+        },
+        "jersey": "91"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4692044",
+        "uid": "s:20~l:23~a:4692044",
+        "guid": "9e93812c-6dd4-3427-aab1-369342a1e534",
+        "firstName": "Jah-Marien",
+        "lastName": "Latham",
+        "displayName": "Jah-Marien Latham",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4692044/jah-marien-latham",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4692044.png",
+         "alt": "Jah-Marien Latham"
+        },
+        "jersey": "93"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4880041",
+        "uid": "s:20~l:23~a:4880041",
+        "guid": "09581336-05ab-3f6f-9bc1-574c7f2b3f23",
+        "firstName": "Kneeland",
+        "lastName": "Hibbett",
+        "displayName": "Kneeland Hibbett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4880041/kneeland-hibbett",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4880041.png",
+         "alt": "Kneeland Hibbett"
+        },
+        "jersey": "48"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4574689",
+        "uid": "s:20~l:23~a:4574689",
+        "guid": "1e69c37c-4dc0-316f-bbfc-063da90e4053",
+        "firstName": "Trey",
+        "lastName": "Amos",
+        "displayName": "Trey Amos",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4574689/trey-amos",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4574689.png",
+         "alt": "Trey Amos"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "47",
+      "29",
+      "1",
+      "1",
+      "4",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Alabama Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Alabama Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4685441",
+        "uid": "s:20~l:23~a:4685441",
+        "guid": "51d793e9-c9d3-32f8-b727-76cfdb21963c",
+        "firstName": "Kendrick",
+        "lastName": "Law",
+        "displayName": "Kendrick Law",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685441/kendrick-law",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685441.png",
+         "alt": "Kendrick Law"
+        },
+        "jersey": "19"
+       },
+       "stats": [
+        "2",
+        "30",
+        "15.0",
+        "16",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "30",
+      "15.0",
+      "16",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Alabama Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4708488",
+        "uid": "s:20~l:23~a:4708488",
+        "guid": "7bdce51a-4959-3ac3-b332-84ad31f477f1",
+        "firstName": "Antonio",
+        "lastName": "Kite",
+        "displayName": "Antonio Kite",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4708488/antonio-kite",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4708488.png",
+         "alt": "Antonio Kite"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0.0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Alabama Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4567104",
+        "uid": "s:20~l:23~a:4567104",
+        "guid": "229138f2-77bf-0282-5028-c54609dd6e49",
+        "firstName": "Will",
+        "lastName": "Reichard",
+        "displayName": "Will Reichard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567104/will-reichard",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567104.png",
+         "alt": "Will Reichard"
+        },
+        "jersey": "16"
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "52",
+        "2/2",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "52",
+      "2/2",
+      "8"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Alabama Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4880048",
+        "uid": "s:20~l:23~a:4880048",
+        "guid": "9226c0c7-1466-392e-99a2-fcc5f9a68391",
+        "firstName": "James",
+        "lastName": "Burnip",
+        "displayName": "James Burnip",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4880048/james-burnip",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4880048.png",
+         "alt": "James Burnip"
+        },
+        "jersey": "86"
+       },
+       "stats": [
+        "7",
+        "352",
+        "50.3",
+        "0",
+        "5",
+        "62"
+       ]
+      }
+     ],
+     "totals": [
+      "7",
+      "352",
+      "50.3",
+      "0",
+      "5",
+      "62"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "130",
+    "uid": "s:20~l:23~t:130",
+    "slug": "michigan-wolverines",
+    "location": "Michigan",
+    "name": "Wolverines",
+    "abbreviation": "MICH",
+    "displayName": "Michigan Wolverines",
+    "shortDisplayName": "Michigan",
+    "color": "00274c",
+    "alternateColor": "ffcb05",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Michigan Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4433970",
+        "uid": "s:20~l:23~a:4433970",
+        "guid": "460fbf74-c64d-3862-b942-852d104e94dd",
+        "firstName": "J.J.",
+        "lastName": "McCarthy",
+        "displayName": "J.J. McCarthy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4433970/jj-mccarthy",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4433970.png",
+         "alt": "J.J. McCarthy"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "17/27",
+        "221",
+        "8.2",
+        "3",
+        "0",
+        "91.9"
+       ]
+      }
+     ],
+     "totals": [
+      "17/27",
+      "221",
+      "8.2",
+      "3",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Michigan Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4429096",
+        "uid": "s:20~l:23~a:4429096",
+        "guid": "cf0a37e4-de10-3077-b71b-0f06a27d0ff1",
+        "firstName": "Blake",
+        "lastName": "Corum",
+        "displayName": "Blake Corum",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429096/blake-corum",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429096.png",
+         "alt": "Blake Corum"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "19",
+        "83",
+        "4.4",
+        "1",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4433970",
+        "uid": "s:20~l:23~a:4433970",
+        "guid": "460fbf74-c64d-3862-b942-852d104e94dd",
+        "firstName": "J.J.",
+        "lastName": "McCarthy",
+        "displayName": "J.J. McCarthy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4433970/jj-mccarthy",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4433970.png",
+         "alt": "J.J. McCarthy"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "3",
+        "25",
+        "8.3",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431536",
+        "uid": "s:20~l:23~a:4431536",
+        "guid": "d7099411-d617-3498-aea1-90710bc75a91",
+        "firstName": "Donovan",
+        "lastName": "Edwards",
+        "displayName": "Donovan Edwards",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431536/donovan-edwards",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431536.png",
+         "alt": "Donovan Edwards"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "4",
+        "11",
+        "2.8",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429121",
+        "uid": "s:20~l:23~a:4429121",
+        "guid": "a60f68fe-960f-3e0d-92a4-4aa05d6d139f",
+        "firstName": "Kalel",
+        "lastName": "Mullings",
+        "displayName": "Kalel Mullings",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429121/kalel-mullings",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429121.png",
+         "alt": "Kalel Mullings"
+        },
+        "jersey": "20"
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4899366",
+        "uid": "s:20~l:23~a:4899366",
+        "guid": "386f102a-38c8-3d45-bdc6-88d1eba3b925",
+        "firstName": "Semaj",
+        "lastName": "Morgan",
+        "displayName": "Semaj Morgan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4899366/semaj-morgan",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4899366.png",
+         "alt": "Semaj Morgan"
+        },
+        "jersey": "82"
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685495",
+        "uid": "s:20~l:23~a:4685495",
+        "guid": "07b347f0-fe73-3534-9266-66a053073aa2",
+        "firstName": "Alex",
+        "lastName": "Orji",
+        "displayName": "Alex Orji",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685495/alex-orji",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685495.png",
+         "alt": "Alex Orji"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "2",
+        "2",
+        "1.0",
+        "0",
+        "4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-6635",
+        "uid": "s:20~l:23~a:-6635",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "2",
+        "-3",
+        "-1.5",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "32",
+      "130",
+      "4.1",
+      "1",
+      "21"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Michigan Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4431492",
+        "uid": "s:20~l:23~a:4431492",
+        "guid": "26f43986-7674-3ef9-b523-f3f66dbd16a4",
+        "firstName": "Roman",
+        "lastName": "Wilson",
+        "displayName": "Roman Wilson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431492/roman-wilson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431492.png",
+         "alt": "Roman Wilson"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "4",
+        "73",
+        "18.3",
+        "1",
+        "29"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685464",
+        "uid": "s:20~l:23~a:4685464",
+        "guid": "fbdfbaf8-52f9-31e5-893a-f517a860c13a",
+        "firstName": "Tyler",
+        "lastName": "Morris",
+        "displayName": "Tyler Morris",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685464/tyler-morris",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685464.png",
+         "alt": "Tyler Morris"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "2",
+        "45",
+        "22.5",
+        "1",
+        "38"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429096",
+        "uid": "s:20~l:23~a:4429096",
+        "guid": "cf0a37e4-de10-3077-b71b-0f06a27d0ff1",
+        "firstName": "Blake",
+        "lastName": "Corum",
+        "displayName": "Blake Corum",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429096/blake-corum",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429096.png",
+         "alt": "Blake Corum"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "2",
+        "35",
+        "17.5",
+        "1",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4899366",
+        "uid": "s:20~l:23~a:4899366",
+        "guid": "386f102a-38c8-3d45-bdc6-88d1eba3b925",
+        "firstName": "Semaj",
+        "lastName": "Morgan",
+        "displayName": "Semaj Morgan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4899366/semaj-morgan",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4899366.png",
+         "alt": "Semaj Morgan"
+        },
+        "jersey": "82"
+       },
+       "stats": [
+        "4",
+        "24",
+        "6.0",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429121",
+        "uid": "s:20~l:23~a:4429121",
+        "guid": "a60f68fe-960f-3e0d-92a4-4aa05d6d139f",
+        "firstName": "Kalel",
+        "lastName": "Mullings",
+        "displayName": "Kalel Mullings",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429121/kalel-mullings",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429121.png",
+         "alt": "Kalel Mullings"
+        },
+        "jersey": "20"
+       },
+       "stats": [
+        "1",
+        "19",
+        "19.0",
+        "0",
+        "19"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4723086",
+        "uid": "s:20~l:23~a:4723086",
+        "guid": "678445c0-543b-31f1-b924-67545f33ebbb",
+        "firstName": "Colston",
+        "lastName": "Loveland",
+        "displayName": "Colston Loveland",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4723086/colston-loveland",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4723086.png",
+         "alt": "Colston Loveland"
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "2",
+        "13",
+        "6.5",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426479",
+        "uid": "s:20~l:23~a:4426479",
+        "guid": "0461b5ef-f179-c4a4-cdfa-199512c34b1c",
+        "firstName": "Cornelius",
+        "lastName": "Johnson",
+        "displayName": "Cornelius Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426479/cornelius-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426479.png",
+         "alt": "Cornelius Johnson"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "2",
+        "12",
+        "6.0",
+        "0",
+        "12"
+       ]
+      }
+     ],
+     "totals": [
+      "17",
+      "221",
+      "13.0",
+      "3",
+      "38"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Michigan Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4899366",
+        "uid": "s:20~l:23~a:4899366",
+        "guid": "386f102a-38c8-3d45-bdc6-88d1eba3b925",
+        "firstName": "Semaj",
+        "lastName": "Morgan",
+        "displayName": "Semaj Morgan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4899366/semaj-morgan",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4899366.png",
+         "alt": "Semaj Morgan"
+        },
+        "jersey": "82"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429096",
+        "uid": "s:20~l:23~a:4429096",
+        "guid": "cf0a37e4-de10-3077-b71b-0f06a27d0ff1",
+        "firstName": "Blake",
+        "lastName": "Corum",
+        "displayName": "Blake Corum",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429096/blake-corum",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429096.png",
+         "alt": "Blake Corum"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4690298",
+        "uid": "s:20~l:23~a:4690298",
+        "guid": "bd17aaeb-317d-37f9-834f-97e7fabe17eb",
+        "firstName": "Jake",
+        "lastName": "Thaw",
+        "displayName": "Jake Thaw",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4690298/jake-thaw",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4690298.png",
+         "alt": "Jake Thaw"
+        },
+        "jersey": "26"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4572371",
+        "uid": "s:20~l:23~a:4572371",
+        "guid": "649688cc-a95c-81c2-ed46-55e444f589ac",
+        "firstName": "Josh",
+        "lastName": "Wallace",
+        "displayName": "Josh Wallace",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4572371/josh-wallace",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4572371.png",
+         "alt": "Josh Wallace"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "1",
+      "1"
+     ]
+    },
+    {
+     "name": "defensive",
+     "keys": [
+      "totalTackles",
+      "soloTackles",
+      "sacks",
+      "tacklesForLoss",
+      "passesDefended",
+      "hurries",
+      "defensiveTouchdowns"
+     ],
+     "text": "Michigan Defense",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HUR",
+      "TD"
+     ],
+     "descriptions": [
+      "Tackles",
+      "Solo Tackles",
+      "Sacks",
+      "Tackles For Loss",
+      "Passes Defended",
+      "Quarterback Hurries",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4431212",
+        "uid": "s:20~l:23~a:4431212",
+        "guid": "69403f4c-5a82-3efe-aea9-6dd28d83b0c1",
+        "firstName": "Junior",
+        "lastName": "Colson",
+        "displayName": "Junior Colson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431212/junior-colson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431212.png",
+         "alt": "Junior Colson"
+        },
+        "jersey": "25"
+       },
+       "stats": [
+        "10",
+        "5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4372062",
+        "uid": "s:20~l:23~a:4372062",
+        "guid": "b7e9f04c-6280-dac1-1802-adb1a2676091",
+        "firstName": "Michael",
+        "lastName": "Barrett",
+        "displayName": "Michael Barrett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4372062/michael-barrett",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4372062.png",
+         "alt": "Michael Barrett"
+        },
+        "jersey": "23"
+       },
+       "stats": [
+        "9",
+        "7",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4682983",
+        "uid": "s:20~l:23~a:4682983",
+        "guid": "dd08313d-2815-38e1-bd1d-b33db8a27f04",
+        "firstName": "Josaiah",
+        "lastName": "Stewart",
+        "displayName": "Josaiah Stewart",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4682983/josaiah-stewart",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4682983.png",
+         "alt": "Josaiah Stewart"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "7",
+        "6",
+        "1",
+        "2",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4428414",
+        "uid": "s:20~l:23~a:4428414",
+        "guid": "08ff9559-af7e-4c90-4254-8acaa889dd66",
+        "firstName": "Mike",
+        "lastName": "Sainristil",
+        "displayName": "Mike Sainristil",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4428414/mike-sainristil",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4428414.png",
+         "alt": "Mike Sainristil"
+        },
+        "jersey": "0"
+       },
+       "stats": [
+        "6",
+        "4",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429139",
+        "uid": "s:20~l:23~a:4429139",
+        "guid": "0b72af81-0d1d-3460-8211-4cbaafa04e74",
+        "firstName": "Makari",
+        "lastName": "Paige",
+        "displayName": "Makari Paige",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429139/makari-paige",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429139.png",
+         "alt": "Makari Paige"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "6",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4603101",
+        "uid": "s:20~l:23~a:4603101",
+        "guid": "e7b7b55c-b96e-36f6-8417-c87e06cc0213",
+        "firstName": "Rod",
+        "lastName": "Moore Jr.",
+        "displayName": "Rod Moore Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4603101/rod-moore-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4603101.png",
+         "alt": "Rod Moore Jr."
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "5",
+        "4",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4873232",
+        "uid": "s:20~l:23~a:4873232",
+        "guid": "9167867c-52d4-3d9e-982c-f4b7ad9f259b",
+        "firstName": "Mason",
+        "lastName": "Graham",
+        "displayName": "Mason Graham",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4873232/mason-graham",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4873232.png",
+         "alt": "Mason Graham"
+        },
+        "jersey": "55"
+       },
+       "stats": [
+        "4",
+        "3",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685408",
+        "uid": "s:20~l:23~a:4685408",
+        "guid": "558e02de-4bf6-3d6c-b55e-7fae4221b005",
+        "firstName": "Will",
+        "lastName": "Johnson",
+        "displayName": "Will Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685408/will-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685408.png",
+         "alt": "Will Johnson"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429005",
+        "uid": "s:20~l:23~a:4429005",
+        "guid": "2b7869ce-80bb-3618-b5ee-53ec72fecf77",
+        "firstName": "Braiden",
+        "lastName": "McGregor",
+        "displayName": "Braiden McGregor",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429005/braiden-mcgregor",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429005.png",
+         "alt": "Braiden McGregor"
+        },
+        "jersey": "17"
+       },
+       "stats": [
+        "2",
+        "2",
+        "2",
+        "2",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432301",
+        "uid": "s:20~l:23~a:4432301",
+        "guid": "80cf7090-a712-32c9-ab5b-44fdd8f0f563",
+        "firstName": "Kris",
+        "lastName": "Jenkins Jr.",
+        "displayName": "Kris Jenkins Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432301/kris-jenkins-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432301.png",
+         "alt": "Kris Jenkins Jr."
+        },
+        "jersey": "94"
+       },
+       "stats": [
+        "2",
+        "2",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685461",
+        "uid": "s:20~l:23~a:4685461",
+        "guid": "083b960a-1cd3-3bab-891d-a661e6e3ea68",
+        "firstName": "Derrick",
+        "lastName": "Moore",
+        "displayName": "Derrick Moore",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685461/derrick-moore",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685461.png",
+         "alt": "Derrick Moore"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "2",
+        "2",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429058",
+        "uid": "s:20~l:23~a:4429058",
+        "guid": "e0106a08-215f-3873-827e-9da159da2350",
+        "firstName": "Jaylen",
+        "lastName": "Harrell",
+        "displayName": "Jaylen Harrell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429058/jaylen-harrell",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429058.png",
+         "alt": "Jaylen Harrell"
+        },
+        "jersey": "32"
+       },
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4572371",
+        "uid": "s:20~l:23~a:4572371",
+        "guid": "649688cc-a95c-81c2-ed46-55e444f589ac",
+        "firstName": "Josh",
+        "lastName": "Wallace",
+        "displayName": "Josh Wallace",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4572371/josh-wallace",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4572371.png",
+         "alt": "Josh Wallace"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429913",
+        "uid": "s:20~l:23~a:4429913",
+        "guid": "385fe8e8-ff5e-c8e1-5d32-6af27a6e18a7",
+        "firstName": "Quinten",
+        "lastName": "Johnson",
+        "displayName": "Quinten Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429913/quinten-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429913.png",
+         "alt": "Quinten Johnson"
+        },
+        "jersey": "28"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4372065",
+        "uid": "s:20~l:23~a:4372065",
+        "guid": "b0057a35-6ee4-c098-028f-cf754176efb7",
+        "firstName": "German",
+        "lastName": "Green",
+        "displayName": "German Green",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4372065/german-green",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4372065.png",
+         "alt": "German Green"
+        },
+        "jersey": "33"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685507",
+        "uid": "s:20~l:23~a:4685507",
+        "guid": "c8cfd6ba-8c77-3609-b39f-57c43c194007",
+        "firstName": "Keon",
+        "lastName": "Sabb",
+        "displayName": "Keon Sabb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685507/keon-sabb",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685507.png",
+         "alt": "Keon Sabb"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4751681",
+        "uid": "s:20~l:23~a:4751681",
+        "guid": "2d1046c0-e5a1-3ec6-81bb-c04e8d5ae941",
+        "firstName": "Ernest",
+        "lastName": "Hausmann",
+        "displayName": "Ernest Hausmann",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4751681/ernest-hausmann",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4751681.png",
+         "alt": "Ernest Hausmann"
+        },
+        "jersey": "15"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432260",
+        "uid": "s:20~l:23~a:4432260",
+        "guid": "21f4d071-73c2-3b82-8c0d-3adf08c9b376",
+        "firstName": "Matt",
+        "lastName": "Hibner",
+        "displayName": "Matt Hibner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432260/matt-hibner",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432260.png",
+         "alt": "Matt Hibner"
+        },
+        "jersey": "88"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4894654",
+        "uid": "s:20~l:23~a:4894654",
+        "guid": "d61e7059-5c25-3367-a37c-efe6952bb766",
+        "firstName": "Kenneth",
+        "lastName": "Grant",
+        "displayName": "Kenneth Grant",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4894654/kenneth-grant",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4894654.png",
+         "alt": "Kenneth Grant"
+        },
+        "jersey": "78"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4896353",
+        "uid": "s:20~l:23~a:4896353",
+        "guid": "b3afd5b5-b17a-33f2-9fad-d90fde5ca0e3",
+        "firstName": "Jimmy",
+        "lastName": "Rolder",
+        "displayName": "Jimmy Rolder",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4896353/jimmy-rolder",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4896353.png",
+         "alt": "Jimmy Rolder"
+        },
+        "jersey": "30"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "68",
+      "46",
+      "6",
+      "10",
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Michigan Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Michigan Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Michigan Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4899366",
+        "uid": "s:20~l:23~a:4899366",
+        "guid": "386f102a-38c8-3d45-bdc6-88d1eba3b925",
+        "firstName": "Semaj",
+        "lastName": "Morgan",
+        "displayName": "Semaj Morgan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4899366/semaj-morgan",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4899366.png",
+         "alt": "Semaj Morgan"
+        },
+        "jersey": "82"
+       },
+       "stats": [
+        "2",
+        "14",
+        "7.0",
+        "8",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4690298",
+        "uid": "s:20~l:23~a:4690298",
+        "guid": "bd17aaeb-317d-37f9-834f-97e7fabe17eb",
+        "firstName": "Jake",
+        "lastName": "Thaw",
+        "displayName": "Jake Thaw",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4690298/jake-thaw",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4690298.png",
+         "alt": "Jake Thaw"
+        },
+        "jersey": "26"
+       },
+       "stats": [
+        "1",
+        "-5",
+        "-5.0",
+        "-5",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "9",
+      "3.0",
+      "8",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Michigan Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4575529",
+        "uid": "s:20~l:23~a:4575529",
+        "guid": "62fccad5-7904-b15b-2263-53edfa54a02f",
+        "firstName": "James",
+        "lastName": "Turner",
+        "displayName": "James Turner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4575529/james-turner",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4575529.png",
+         "alt": "James Turner"
+        },
+        "jersey": "32"
+       },
+       "stats": [
+        "0/1",
+        "0.0",
+        "0",
+        "3/3",
+        "3"
+       ]
+      }
+     ],
+     "totals": [
+      "0/1",
+      "0.0",
+      "0",
+      "3/3",
+      "3"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Michigan Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4682758",
+        "uid": "s:20~l:23~a:4682758",
+        "guid": "b9d172b9-8d2d-3ae0-8ab7-d5679ef1fc25",
+        "firstName": "Tommy",
+        "lastName": "Doman Jr.",
+        "displayName": "Tommy Doman Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4682758/tommy-doman-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4682758.png",
+         "alt": "Tommy Doman Jr."
+        },
+        "jersey": "19"
+       },
+       "stats": [
+        "6",
+        "237",
+        "39.5",
+        "0",
+        "0",
+        "45"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "237",
+      "39.5",
+      "0",
+      "0",
+      "45"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "130",
+   "description": "3 plays, 2 yards, 1:04",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 25,
+    "text": "MICH 25"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.J. McCarthy pass incomplete to Cornelius Johnson",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "14:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Semaj Morgan for 2 yds to the MICH 27",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:43",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "J.J. McCarthy pass incomplete to AJ Barner",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "14:05",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Doman punt for 36 yds, fair catch by Caleb Downs at the ALA 37",
+     "type": "Punt",
+     "period": 1,
+     "clock": "13:56",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, -13 yards, 2:04",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "13:56",
+    "yardLine": 63,
+    "text": "ALA 37"
+   },
+   "plays": [
+    {
+     "text": "Jalen Milroe sacked by Braiden McGregor for a loss of 13 yards to the ALA 24",
+     "type": "Sack",
+     "period": 1,
+     "clock": "13:48",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": -13
+    },
+    {
+     "text": "Jalen Milroe pass complete to CJ Dippre for 11 yds to the ALA 35",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "13:12",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 23,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Jalen Milroe sacked by Josaiah Stewart for a loss of 11 yards to the ALA 24",
+     "type": "Sack",
+     "period": 1,
+     "clock": "12:27",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": -11
+    },
+    {
+     "text": "James Burnip punt for 38 yds , Semaj Morgan returns for 6 yds to the MICH 44 Semaj Morgan fumbled, recovered by ALA Quandarrius Robinson",
+     "type": "Punt",
+     "period": 1,
+     "clock": "11:52",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 23,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "333"
+     },
+     "yards": 6
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "4 plays, 44 yards, 2:11",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "11:52",
+    "yardLine": 44,
+    "text": "MICH 44"
+   },
+   "plays": [
+    {
+     "text": "Jase McClellan run for 6 yds to the MICH 38",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Jalen Milroe run for 3 yds to the MICH 35",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:56",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jalen Milroe run for 1 yd to the MICH 34 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:33",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jase McClellan 34 Yd Run (Will Reichard Kick)",
+     "type": "Rushing Touchdown",
+     "period": 1,
+     "clock": "9:41",
+     "home": 0,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "333"
+     },
+     "yards": 34
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "10 plays, 75 yards, 5:18",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "9:41",
+    "yardLine": 25,
+    "text": "MICH 25"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "9:41",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Corum run for 6 yds to the MICH 31",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:35",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Blake Corum run for 21 yds to the ALA 48 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:56",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "130"
+     },
+     "yards": 21
+    },
+    {
+     "text": "J.J. McCarthy pass incomplete to AJ Barner",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "8:22",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Colston Loveland for 2 yds to the ALA 46",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "8:09",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "J.J. McCarthy run for 7 yds to the ALA 39",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:36",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "130"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Blake Corum run for 4 yds to the ALA 35 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:59",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Blake Corum run for 2 yds to the ALA 33",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:20",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Kalel Mullings for 19 yds to the ALA 14 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "5:41",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "130"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Semaj Morgan run for 6 yds to the ALA 8",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:02",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Blake Corum 8 Yd pass from J.J. McCarthy (James Turner Kick)",
+     "type": "Passing Touchdown",
+     "period": 1,
+     "clock": "4:23",
+     "home": 7,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "130"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 7 yards, 1:34",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "4:23",
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Tommy Doman kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "4:23",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Roydell Williams run for a loss of 1 yard to the ALA 24",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:17",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jalen Milroe pass incomplete to Kendrick Law",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "3:41",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Milroe run for 8 yds to the ALA 32",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:32",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "James Burnip punt for 49 yds, fair catch by Semaj Morgan at the MICH 19",
+     "type": "Punt",
+     "period": 1,
+     "clock": "2:49",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "6 plays, 20 yards, 3:36",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "2:49",
+    "yardLine": 19,
+    "text": "MICH 19"
+   },
+   "plays": [
+    {
+     "text": "Blake Corum run for 4 yds to the MICH 23",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:40",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Semaj Morgan for 7 yds to the MICH 30 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "2:02",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "130"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Donovan Edwards run for 8 yds to the MICH 38",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:23",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Kalel Mullings run for 6 yds to the MICH 44 Michigan Penalty, Personal Foul (-15 Yards) to the MICH 29",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:44",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 44,
+      "yardsToEndzone": 62,
+      "team": "130"
+     },
+     "yards": -9
+    },
+    {
+     "text": "J.J. McCarthy run for 2 yds to the MICH 31",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:19",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 11,
+      "yardLine": 31,
+      "yardsToEndzone": 71,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Semaj Morgan for 8 yds to the MICH 39",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "14:47",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "130"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Tommy Doman punt for 37 yds, fair catch by Caleb Downs at the ALA 24",
+     "type": "Punt",
+     "period": 2,
+     "clock": "14:13",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, -1 yard, 2:18",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "14:13",
+    "yardLine": 76,
+    "text": "ALA 24"
+   },
+   "plays": [
+    {
+     "text": "Jalen Milroe sacked by Michael Barrett for a loss of 8 yards to the ALA 16",
+     "type": "Sack",
+     "period": 2,
+     "clock": "13:58",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "333"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Jalen Milroe sacked by Kris Jenkins for a loss of 5 yards to the ALA 11",
+     "type": "Sack",
+     "period": 2,
+     "clock": "13:25",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 18,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Jalen Milroe run for 12 yds to the ALA 23",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:37",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 23,
+      "yardLine": 89,
+      "yardsToEndzone": 89,
+      "team": "333"
+     },
+     "yards": 12
+    },
+    {
+     "text": "James Burnip punt for 47 yds, fair catch by Semaj Morgan at the MICH 30",
+     "type": "Punt",
+     "period": 2,
+     "clock": "11:55",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "3 plays, 4 yards, 1:05",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "11:55",
+    "yardLine": 30,
+    "text": "MICH 30"
+   },
+   "plays": [
+    {
+     "text": "Alex Orji run for 4 yds to the MICH 34",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:47",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "J.J. McCarthy pass incomplete to Cornelius Johnson",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:08",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.J. McCarthy pass incomplete to Roman Wilson",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "10:58",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Doman punt for 36 yds, fair catch by Caleb Downs at the ALA 30",
+     "type": "Punt",
+     "period": 2,
+     "clock": "10:50",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 2 yards, 2:24",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "10:50",
+    "yardLine": 70,
+    "text": "ALA 30"
+   },
+   "plays": [
+    {
+     "text": "Jase McClellan run for 3 yds to the ALA 33",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:40",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jase McClellan run for a loss of 2 yards to the ALA 31",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:58",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "333"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Timeout Michigan, clock 09:26",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "9:26",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Milroe run for 1 yd to the ALA 32",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:20",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "James Burnip punt for 51 yds, downed at the MICH 17",
+     "type": "Punt",
+     "period": 2,
+     "clock": "8:26",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "8 plays, 83 yards, 4:37",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "8:26",
+    "yardLine": 17,
+    "text": "MICH 17"
+   },
+   "plays": [
+    {
+     "text": "Blake Corum run for 8 yds to the MICH 25",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:19",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "130"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Blake Corum run for 4 yds to the MICH 29 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:38",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Blake Corum run for 2 yds to the MICH 31",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:55",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Colston Loveland for 11 yds to the MICH 42 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "6:10",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "130"
+     },
+     "yards": 11
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Roman Wilson for 20 yds to the ALA 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "5:35",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "130"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Blake Corum run for no gain to the ALA 38",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:07",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Donovan Edwards run for no gain to the ALA 38",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:32",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tyler Morris 38 Yd pass from J.J. McCarthy (PAT failed)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "3:49",
+     "home": 13,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "130"
+     },
+     "yards": 38
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "10 plays, 52 yards, 3:42",
+   "result": "Field Goal",
+   "start": {
+    "period": 2,
+    "clock": "3:49",
+    "yardLine": 84,
+    "text": "ALA 16"
+   },
+   "plays": [
+    {
+     "text": "Tommy Doman kickoff for 65 yds , Kendrick Law return for 16 yds to the ALA 16",
+     "type": "Kickoff Return (Offense)",
+     "period": 2,
+     "clock": "3:49",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Jalen Milroe pass complete to Isaiah Bond for 29 yds to the ALA 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "3:33",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "333"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Jalen Milroe pass incomplete to Jermaine Burton",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "3:04",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Milroe pass complete to Jermaine Burton for 6 yds to the MICH 49",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:57",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Jase McClellan run for 5 yds to the MICH 44 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:17",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Alabama Penalty, False Start (-5 Yards) to the MICH 49",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "1:43",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Jalen Milroe pass incomplete to Kendrick Law",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:16",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Milroe run for 17 yds to the MICH 32 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:08",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "333"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Jalen Milroe pass complete to Amari Niblack for 6 yds to the MICH 26",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:50",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout Alabama, clock 00:49",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:49",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Milroe pass complete to Isaiah Bond for 1 yd to the MICH 25",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:41",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jalen Milroe sacked by Derrick Moore for a loss of 7 yards to the MICH 32",
+     "type": "Sack",
+     "period": 2,
+     "clock": "0:23",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": -7
+    },
+    {
+     "text": "Timeout Michigan, clock 00:14",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:14",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Reichard 50 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "0:07",
+     "home": 13,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "333"
+     },
+     "yards": 50
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "1 play, -2 yards, 0:07",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:07",
+    "yardLine": 25,
+    "text": "MICH 25"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "0:07",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TEAM run for a loss of 2 yards to the MICH 23",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:02",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "130"
+     },
+     "yards": -2
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "9 plays, 27 yards, 5:11",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 86,
+    "text": "ALA 14"
+   },
+   "plays": [
+    {
+     "text": "Tommy Doman kickoff for 65 yds , Kendrick Law return for 14 yds to the ALA 14",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "15:00",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Jalen Milroe pass complete to Jam Miller for 2 yds to the ALA 16",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "14:44",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Justice Haynes run for 9 yds to the ALA 25 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:09",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jalen Milroe pass incomplete to Isaiah Bond",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "13:36",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justice Haynes run for 11 yds to the ALA 36 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:27",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Jalen Milroe pass complete to Isaiah Bond for 8 yds to the ALA 44",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "12:51",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Jase McClellan run for 9 yds to the MICH 47 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:27",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "TEAM run for a loss of 13 yards to the ALA 40 TEAM fumbled, recovered by ALA Jalen Milroe",
+     "type": "Fumble Recovery (Own)",
+     "period": 3,
+     "clock": "11:36",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "333"
+     },
+     "yards": -13
+    },
+    {
+     "text": "TEAM run for a loss of 6 yards to the ALA 34 TEAM fumbled, recovered by ALA Jalen Milroe",
+     "type": "Fumble Recovery (Own)",
+     "period": 3,
+     "clock": "10:56",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 23,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Jase McClellan run for 7 yds to the ALA 41",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:36",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 29,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "James Burnip punt for 54 yds , Semaj Morgan returns for 8 yds to the MICH 13",
+     "type": "Punt",
+     "period": 3,
+     "clock": "9:49",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 22,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "333"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "6 plays, 21 yards, 3:51",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "9:49",
+    "yardLine": 13,
+    "text": "MICH 13"
+   },
+   "plays": [
+    {
+     "text": "Blake Corum run for no gain to the MICH 13",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:40",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Donovan Edwards run for 1 yd to the MICH 14",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:05",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Cornelius Johnson for 12 yds to the MICH 26 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "8:28",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "130"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Blake Corum run for 3 yds to the MICH 29",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:07",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "130"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Alex Orji sacked by Dallas Turner for a loss of 2 yards to the MICH 27",
+     "type": "Sack",
+     "period": 3,
+     "clock": "7:23",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "130"
+     },
+     "yards": -2
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Tyler Morris for 7 yds to the MICH 34",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "6:42",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "130"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Tommy Doman punt for 45 yds, fair catch by Caleb Downs at the ALA 21",
+     "type": "Punt",
+     "period": 3,
+     "clock": "5:58",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 6 yards, 1:17",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "5:58",
+    "yardLine": 79,
+    "text": "ALA 21"
+   },
+   "plays": [
+    {
+     "text": "Jase McClellan run for 3 yds to the ALA 24",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:54",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jase McClellan run for 3 yds to the ALA 27",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:29",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jalen Milroe pass incomplete to Jam Miller",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:54",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Burnip punt for 62 yds, downed at the MICH 11",
+     "type": "Punt",
+     "period": 3,
+     "clock": "4:41",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "3 plays, 2 yards, 0:57",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "4:41",
+    "yardLine": 11,
+    "text": "MICH 11"
+   },
+   "plays": [
+    {
+     "text": "J.J. McCarthy pass incomplete to AJ Barner",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:37",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Donovan Edwards run for 2 yds to the MICH 13",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:30",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "J.J. McCarthy pass incomplete to Semaj Morgan",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "3:52",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Doman punt for 42 yds, punt out-of-bounds at the ALA 45",
+     "type": "Punt",
+     "period": 3,
+     "clock": "3:44",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "8 plays, 55 yards, 4:14",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "3:44",
+    "yardLine": 55,
+    "text": "ALA 45"
+   },
+   "plays": [
+    {
+     "text": "Jalen Milroe run for 9 yds to the MICH 46",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:37",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Justice Haynes run for 8 yds to the MICH 38 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:06",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Jalen Milroe run for 10 yds to the MICH 28 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:29",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "333"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Justice Haynes run for 3 yds to the MICH 25",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:57",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jalen Milroe pass complete to Isaiah Bond for 9 yds to the MICH 16 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "1:25",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jalen Milroe run for no gain to the MICH 16",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:47",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Alabama Penalty, False Start (-5 Yards) to the MICH 21",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "0:15",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 16,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Milroe run for 18 yds to the MICH 3 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:54",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 21,
+      "yardsToEndzone": 21,
+      "team": "333"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Jase McClellan 3 Yd Run (Will Reichard Kick)",
+     "type": "Rushing Touchdown",
+     "period": 4,
+     "clock": "14:30",
+     "home": 13,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "333"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "3 plays, 1 yard, 0:58",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "14:30",
+    "yardLine": 25,
+    "text": "MICH 25"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "14:30",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Corum run for 1 yd to the MICH 26",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:23",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "J.J. McCarthy pass incomplete to Colston Loveland",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "13:46",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.J. McCarthy pass incomplete to Donovan Edwards",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "13:40",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Doman punt for 41 yds , Antonio Kite returns for no gain to the ALA 33 Antonio Kite fumbled, recovered by ALA Caleb Downs",
+     "type": "Punt",
+     "period": 4,
+     "clock": "13:32",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "2 plays, 13 yards, 0:45",
+   "result": "Fumble",
+   "start": {
+    "period": 4,
+    "clock": "13:32",
+    "yardLine": 67,
+    "text": "ALA 33"
+   },
+   "plays": [
+    {
+     "text": "Jalen Milroe pass complete to Kobe Prentice for 13 yds to the ALA 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "13:26",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "333"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Jalen Milroe run for 5 yds to the MICH 49 Jalen Milroe fumbled, forced by Quinten Johnson, recovered by MICH Josh Wallace",
+     "type": "Fumble Recovery (Opponent)",
+     "period": 4,
+     "clock": "12:47",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "333"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "5 plays, 20 yards, 2:17",
+   "result": "Missed FG",
+   "start": {
+    "period": 4,
+    "clock": "12:47",
+    "yardLine": 49,
+    "text": "MICH 49"
+   },
+   "plays": [
+    {
+     "text": "J.J. McCarthy pass complete to Roman Wilson for 20 yds to the ALA 31 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "12:41",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "130"
+     },
+     "yards": 20
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Cornelius Johnson for no gain to the ALA 31",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "12:27",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Corum run for a loss of 7 yards to the ALA 38 Blake Corum fumbled, recovered by MICH J.J. McCarthy",
+     "type": "Fumble Recovery (Own)",
+     "period": 4,
+     "clock": "11:32",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "130"
+     },
+     "yards": -7
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Semaj Morgan for 7 yds to the ALA 31",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "11:07",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 17,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "130"
+     },
+     "yards": 7
+    },
+    {
+     "text": "James Turner 49 yd FG MISSED",
+     "type": "Field Goal Missed",
+     "period": 4,
+     "clock": "10:30",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "130"
+     },
+     "yards": 49
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "9 plays, 35 yards, 5:49",
+   "result": "Field Goal",
+   "start": {
+    "period": 4,
+    "clock": "10:30",
+    "yardLine": 69,
+    "text": "ALA 31"
+   },
+   "plays": [
+    {
+     "text": "Jase McClellan run for 4 yds to the ALA 35",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:21",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jase McClellan run for 17 yds to the MICH 48 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:39",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Jalen Milroe pass complete to Jermaine Burton for 2 yds to the MICH 46",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "8:58",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jalen Milroe run for 5 yds to the MICH 41",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:15",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jam Miller run for 11 yds to the MICH 30 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:33",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Alabama Penalty, Substitution Infraction (-5 Yards) to the MICH 35",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "7:12",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Jalen Milroe pass complete to Jermaine Burton for 2 yds to the MICH 33",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "6:52",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jalen Milroe pass complete to CJ Dippre for 4 yds to the MICH 29",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "6:08",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jalen Milroe sacked by Braiden McGregor for a loss of 5 yards to the MICH 34",
+     "type": "Sack",
+     "period": 4,
+     "clock": "5:26",
+     "home": 13,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Will Reichard 52 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "4:41",
+     "home": 13,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 14,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "333"
+     },
+     "yards": 52
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "8 plays, 75 yards, 3:07",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "4:41",
+    "yardLine": 25,
+    "text": "MICH 25"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "4:41",
+     "home": 13,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 14,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Corum run for 4 yds to the MICH 29",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:35",
+     "home": 13,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Blake Corum run for 4 yds to the MICH 33",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:54",
+     "home": 13,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "J.J. McCarthy pass incomplete to Colston Loveland",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "3:19",
+     "home": 13,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Blake Corum for 27 yds to the ALA 40 for a 1ST down Michigan Penalty, Illegal Block (-10 Yards) to the 50 yard line for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "3:19",
+     "home": 13,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 60,
+      "yardsToEndzone": 67,
+      "team": "130"
+     },
+     "yards": 17
+    },
+    {
+     "text": "J.J. McCarthy run for 16 yds to the ALA 34 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:51",
+     "home": 13,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "130"
+     },
+     "yards": 16
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Roman Wilson for 29 yds to the ALA 5 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:10",
+     "home": 13,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "130"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Timeout Alabama, clock 01:45",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:45",
+     "home": 13,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Corum run for 1 yd to the ALA 4",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:39",
+     "home": 13,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout Alabama, clock 01:38",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:38",
+     "home": 13,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Roman Wilson 4 Yd pass from J.J. McCarthy (James Turner Kick)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "1:34",
+     "home": 20,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "130"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "5 plays, 18 yards, 0:40",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "1:34",
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Tommy Doman kickoff for 61 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "1:34",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Milroe run for 7 yds to the ALA 32",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:24",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Jalen Milroe pass complete to Jase McClellan for 5 yds to the ALA 37 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:10",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jalen Milroe pass incomplete to Kobe Prentice",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:06",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Milroe pass incomplete to Malik Benson",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:01",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Milroe pass complete to Jase McClellan for 6 yds to the ALA 43",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:55",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout Michigan, clock 00:54",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:54",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Burnip punt for 51 yds , Jake Thaw returns for a loss of 5 yards to the MICH 1 Jake Thaw fumbled, recovered by MICH Jake Thaw",
+     "type": "Punt",
+     "period": 4,
+     "clock": "0:54",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "333"
+     },
+     "yards": -5
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "3 plays, 0 yards, 0:00",
+   "result": "End of Game",
+   "start": {
+    "period": 4,
+    "clock": "0:54",
+    "yardLine": 1,
+    "text": "MICH 1"
+   },
+   "plays": [
+    {
+     "text": "Blake Corum run for 1 yd to the MICH 2",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:35",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 1,
+      "yardsToEndzone": 99,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout Alabama, clock 00:12",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:12",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 2,
+      "yardsToEndzone": 98,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout Michigan, clock 00:12",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:12",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 2,
+      "yardsToEndzone": 98,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TEAM run for a loss of 1 yard to the MICH 1",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:06",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 2,
+      "yardsToEndzone": 98,
+      "team": "130"
+     },
+     "yards": -1
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Regulation",
+     "period": 4,
+     "clock": "0:00",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 9,
+      "yardLine": 1,
+      "yardsToEndzone": 98,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "2 plays, 25 yards",
+   "result": "Touchdown",
+   "start": {
+    "period": 5,
+    "clock": null,
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Blake Corum run for 8 yds to the ALA 17",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "130"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Blake Corum 17 Yd Run (James Turner Kick)",
+     "type": "Rushing Touchdown",
+     "period": 5,
+     "clock": "0:00",
+     "home": 27,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "130"
+     },
+     "yards": 17
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "6 plays, 23 yards",
+   "result": "DOWNS",
+   "start": {
+    "period": 5,
+    "clock": null,
+    "yardLine": 97,
+    "text": "ALA 3"
+   },
+   "plays": [
+    {
+     "text": "Jalen Milroe pass complete to Kendrick Law for 1 yd to the MICH 24",
+     "type": "Pass Reception",
+     "period": 5,
+     "clock": "0:00",
+     "home": 27,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jalen Milroe run for 15 yds to the MICH 9 for a 1ST down",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 27,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "333"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Jase McClellan run for no gain to the MICH 9",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 27,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jase McClellan run for a loss of 5 yards to the MICH 14",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 27,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Jalen Milroe pass complete to Jermaine Burton for 11 yds to the MICH 3",
+     "type": "Pass Reception",
+     "period": 5,
+     "clock": "0:00",
+     "home": 27,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Timeout Michigan, clock 00:00",
+     "type": "Timeout",
+     "period": 5,
+     "clock": "0:00",
+     "home": 27,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Milroe run for 1 yd to the MICH 2",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 27,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "End of OT",
+     "type": "End of Game",
+     "period": 5,
+     "clock": "0:00",
+     "home": 27,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 3,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "130": [],
+  "333": []
+ }
+}

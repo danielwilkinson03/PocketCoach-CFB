@@ -1,0 +1,5726 @@
+{
+ "id": "second_and_26",
+ "event": "400953415",
+ "date": "2018-01-09T01:00Z",
+ "neutral": true,
+ "competitors": [
+  {
+   "id": "61",
+   "homeAway": "home",
+   "score": "23",
+   "team": "Georgia Bulldogs"
+  },
+  {
+   "id": "333",
+   "homeAway": "away",
+   "score": "26",
+   "team": "Alabama Crimson Tide"
+  }
+ ],
+ "venue": "Mercedes-Benz Stadium",
+ "attendance": 77430,
+ "boxscore": [
+  {
+   "team": {
+    "id": "333",
+    "uid": "s:20~l:23~t:333",
+    "slug": "alabama-crimson-tide",
+    "location": "Alabama",
+    "name": "Crimson Tide",
+    "abbreviation": "ALA",
+    "displayName": "Alabama Crimson Tide",
+    "shortDisplayName": "Alabama",
+    "color": "690014",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Alabama Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4241479",
+        "uid": "s:20~l:23~a:4241479",
+        "guid": "3858bbe0-6348-e3ef-5d9f-2dd2acb46f44",
+        "firstName": "Tua",
+        "lastName": "Tagovailoa",
+        "displayName": "Tua Tagovailoa",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241479/tua-tagovailoa",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241479.png",
+         "alt": "Tua Tagovailoa"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "14/24",
+        "166",
+        "6.9",
+        "3",
+        "1",
+        "90.4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4040715",
+        "uid": "s:20~l:23~a:4040715",
+        "guid": "caceb80c-6350-a107-9fcf-7c7bd1b4edd8",
+        "firstName": "Jalen",
+        "lastName": "Hurts",
+        "displayName": "Jalen Hurts",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4040715/jalen-hurts",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4040715.png",
+         "alt": "Jalen Hurts"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "3/8",
+        "21",
+        "2.6",
+        "0",
+        "0",
+        "49.2"
+       ]
+      }
+     ],
+     "totals": [
+      "17/32",
+      "187",
+      "5.8",
+      "3",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Alabama Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4241457",
+        "uid": "s:20~l:23~a:4241457",
+        "guid": "c1c771f1-75c3-3915-f07e-d4c9a11c7ad4",
+        "firstName": "Najee",
+        "lastName": "Harris",
+        "displayName": "Najee Harris",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241457/najee-harris",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241457.png",
+         "alt": "Najee Harris"
+        },
+        "jersey": "22"
+       },
+       "stats": [
+        "6",
+        "64",
+        "10.7",
+        "0",
+        "35"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4040715",
+        "uid": "s:20~l:23~a:4040715",
+        "guid": "caceb80c-6350-a107-9fcf-7c7bd1b4edd8",
+        "firstName": "Jalen",
+        "lastName": "Hurts",
+        "displayName": "Jalen Hurts",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4040715/jalen-hurts",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4040715.png",
+         "alt": "Jalen Hurts"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "6",
+        "47",
+        "7.8",
+        "0",
+        "31"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241479",
+        "uid": "s:20~l:23~a:4241479",
+        "guid": "3858bbe0-6348-e3ef-5d9f-2dd2acb46f44",
+        "firstName": "Tua",
+        "lastName": "Tagovailoa",
+        "displayName": "Tua Tagovailoa",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241479/tua-tagovailoa",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241479.png",
+         "alt": "Tua Tagovailoa"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "12",
+        "27",
+        "2.3",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3126367",
+        "uid": "s:20~l:23~a:3126367",
+        "guid": "0393b73d-1520-de54-4481-d89989c0a1fd",
+        "firstName": "Bo",
+        "lastName": "Scarbrough",
+        "displayName": "Bo Scarbrough",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3126367/bo-scarbrough",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "9"
+       },
+       "stats": [
+        "4",
+        "23",
+        "5.8",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3925347",
+        "uid": "s:20~l:23~a:3925347",
+        "guid": "50ede3e9-a23a-2291-0549-07d4e73aadc3",
+        "firstName": "Damien",
+        "lastName": "Harris",
+        "displayName": "Damien Harris",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3925347/damien-harris",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3925347.png",
+         "alt": "Damien Harris"
+        },
+        "jersey": "34"
+       },
+       "stats": [
+        "6",
+        "17",
+        "2.8",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4047365",
+        "uid": "s:20~l:23~a:4047365",
+        "guid": "a83b6715-f018-aedf-190e-f77f026c7e4a",
+        "firstName": "Josh",
+        "lastName": "Jacobs",
+        "displayName": "Josh Jacobs",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4047365/josh-jacobs",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4047365.png",
+         "alt": "Josh Jacobs"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "3",
+        "8",
+        "2.7",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-5154",
+        "uid": "s:20~l:23~a:-5154",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "2",
+        "-2",
+        "-1.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "39",
+      "184",
+      "4.7",
+      "0",
+      "35"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Alabama Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4241478",
+        "uid": "s:20~l:23~a:4241478",
+        "guid": "79fe15c5-5f05-f939-c4f5-c55466521a50",
+        "firstName": "DeVonta",
+        "lastName": "Smith",
+        "displayName": "DeVonta Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241478/devonta-smith",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241478.png",
+         "alt": "DeVonta Smith"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "1",
+        "41",
+        "41.0",
+        "1",
+        "41"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3925357",
+        "uid": "s:20~l:23~a:3925357",
+        "guid": "4bfb2401-3499-7fb7-2eea-a237345fed6a",
+        "firstName": "Calvin",
+        "lastName": "Ridley",
+        "displayName": "Calvin Ridley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3925357/calvin-ridley",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "3"
+       },
+       "stats": [
+        "4",
+        "32",
+        "8.0",
+        "1",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241475",
+        "uid": "s:20~l:23~a:4241475",
+        "guid": "47b335fa-0a00-6e58-f700-411096725033",
+        "firstName": "Henry",
+        "lastName": "Ruggs III",
+        "displayName": "Henry Ruggs III",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241475/henry-ruggs-iii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241475.png",
+         "alt": "Henry Ruggs III"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "3",
+        "29",
+        "9.7",
+        "1",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "551293",
+        "uid": "s:20~l:23~a:551293",
+        "guid": "8fe649a3-6882-2e82-bc2a-e7ab4a735253",
+        "firstName": "Robert",
+        "lastName": "Foster",
+        "displayName": "Robert Foster",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/551293/robert-foster",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "1"
+       },
+       "stats": [
+        "3",
+        "28",
+        "9.3",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3925347",
+        "uid": "s:20~l:23~a:3925347",
+        "guid": "50ede3e9-a23a-2291-0549-07d4e73aadc3",
+        "firstName": "Damien",
+        "lastName": "Harris",
+        "displayName": "Damien Harris",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3925347/damien-harris",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3925347.png",
+         "alt": "Damien Harris"
+        },
+        "jersey": "34"
+       },
+       "stats": [
+        "2",
+        "21",
+        "10.5",
+        "0",
+        "17"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241463",
+        "uid": "s:20~l:23~a:4241463",
+        "guid": "a6f54531-6f5b-5d5d-2026-28a308e5cb59",
+        "firstName": "Jerry",
+        "lastName": "Jeudy",
+        "displayName": "Jerry Jeudy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241463/jerry-jeudy",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241463.png",
+         "alt": "Jerry Jeudy"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "20",
+        "20.0",
+        "0",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "559702",
+        "uid": "s:20~l:23~a:559702",
+        "guid": "77fe84b7-11b3-b936-e62b-083cf2528f54",
+        "firstName": "Cam",
+        "lastName": "Sims",
+        "displayName": "Cam Sims",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/559702/cam-sims",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "17"
+       },
+       "stats": [
+        "1",
+        "13",
+        "13.0",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3925348",
+        "uid": "s:20~l:23~a:3925348",
+        "guid": "85bb0dbd-21c1-0b25-5061-190388ae55e6",
+        "firstName": "Hale",
+        "lastName": "Hentges",
+        "displayName": "Hale Hentges",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3925348/hale-hentges",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3925348.png",
+         "alt": "Hale Hentges"
+        },
+        "jersey": "84"
+       },
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3126367",
+        "uid": "s:20~l:23~a:3126367",
+        "guid": "0393b73d-1520-de54-4481-d89989c0a1fd",
+        "firstName": "Bo",
+        "lastName": "Scarbrough",
+        "displayName": "Bo Scarbrough",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3126367/bo-scarbrough",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "9"
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "17",
+      "187",
+      "11.0",
+      "3",
+      "41"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Alabama Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Alabama Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4040965",
+        "uid": "s:20~l:23~a:4040965",
+        "guid": "21113424-1046-7a7c-f625-62fcb45eb992",
+        "firstName": "Raekwon",
+        "lastName": "Davis",
+        "displayName": "Raekwon Davis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4040965/raekwon-davis",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4040965.png",
+         "alt": "Raekwon Davis"
+        },
+        "jersey": "99"
+       },
+       "stats": [
+        "1",
+        "19",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "559696",
+        "uid": "s:20~l:23~a:559696",
+        "guid": "fcd8ed3f-d20d-ef2d-f2fc-867a426f4a3e",
+        "firstName": "Tony",
+        "lastName": "Brown II",
+        "displayName": "Tony Brown II",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/559696/tony-brown-ii",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "19",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Alabama Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4047365",
+        "uid": "s:20~l:23~a:4047365",
+        "guid": "a83b6715-f018-aedf-190e-f77f026c7e4a",
+        "firstName": "Josh",
+        "lastName": "Jacobs",
+        "displayName": "Josh Jacobs",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4047365/josh-jacobs",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4047365.png",
+         "alt": "Josh Jacobs"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "2",
+        "42",
+        "21.0",
+        "22",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "42",
+      "21.0",
+      "22",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Alabama Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4040966",
+        "uid": "s:20~l:23~a:4040966",
+        "guid": "0e3bdc4e-ae64-a3a7-8e84-95d4d2ebb408",
+        "firstName": "Trevon",
+        "lastName": "Diggs",
+        "displayName": "Trevon Diggs",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4040966/trevon-diggs",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4040966.png",
+         "alt": "Trevon Diggs"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "5",
+        "38",
+        "7.6",
+        "14",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "38",
+      "7.6",
+      "14",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Alabama Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "545975",
+        "uid": "s:20~l:23~a:545975",
+        "guid": "022d9652-4823-dde0-ddbb-d56159e6ce28",
+        "firstName": "Andy",
+        "lastName": "Pappanastos",
+        "displayName": "Andy Pappanastos",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/545975/andy-pappanastos",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "12"
+       },
+       "stats": [
+        "2/4",
+        "50.0",
+        "43",
+        "2/2",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "2/4",
+      "50.0",
+      "43",
+      "2/2",
+      "8"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Alabama Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3126368",
+        "uid": "s:20~l:23~a:3126368",
+        "guid": "54106839-70c2-e47b-65b5-9755b795f9ba",
+        "firstName": "JK",
+        "lastName": "Scott",
+        "displayName": "JK Scott",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3126368/jk-scott",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "10"
+       },
+       "stats": [
+        "6",
+        "285",
+        "47.5",
+        "0",
+        "2",
+        "56"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "285",
+      "47.5",
+      "0",
+      "2",
+      "56"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "61",
+    "uid": "s:20~l:23~t:61",
+    "slug": "georgia-bulldogs",
+    "location": "Georgia",
+    "name": "Bulldogs",
+    "abbreviation": "UGA",
+    "displayName": "Georgia Bulldogs",
+    "shortDisplayName": "Georgia",
+    "color": "CC0000",
+    "alternateColor": "2c2a29",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Georgia Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4240689",
+        "uid": "s:20~l:23~a:4240689",
+        "guid": "b910f6e3-c258-652a-2140-f460878334ff",
+        "firstName": "Jake",
+        "lastName": "Fromm",
+        "displayName": "Jake Fromm",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4240689/jake-fromm",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4240689.png",
+         "alt": "Jake Fromm"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "16/32",
+        "232",
+        "7.3",
+        "1",
+        "2",
+        "75.7"
+       ]
+      }
+     ],
+     "totals": [
+      "16/32",
+      "232",
+      "7.3",
+      "1",
+      "2",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Georgia Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3128721",
+        "uid": "s:20~l:23~a:3128721",
+        "guid": "818a3ae0-b28b-48a3-9c0e-479ed964c78a",
+        "firstName": "Sony",
+        "lastName": "Michel",
+        "displayName": "Sony Michel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3128721/sony-michel",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "1"
+       },
+       "stats": [
+        "14",
+        "98",
+        "7.0",
+        "0",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3128720",
+        "uid": "s:20~l:23~a:3128720",
+        "guid": "42e73a6d-b7df-a3f4-ada3-0ce6de201072",
+        "firstName": "Nick",
+        "lastName": "Chubb",
+        "displayName": "Nick Chubb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3128720/nick-chubb",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "27"
+       },
+       "stats": [
+        "18",
+        "25",
+        "1.4",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4259545",
+        "uid": "s:20~l:23~a:4259545",
+        "guid": "53a49a95-4f5b-fb94-9672-ef5787f431ee",
+        "firstName": "D'Andre",
+        "lastName": "Swift",
+        "displayName": "D'Andre Swift",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4259545/dandre-swift",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4259545.png",
+         "alt": "D'Andre Swift"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "4",
+        "15",
+        "3.8",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035004",
+        "uid": "s:20~l:23~a:4035004",
+        "guid": "6189b3f7-b774-362d-ca5f-9edf211e55f9",
+        "firstName": "Mecole",
+        "lastName": "Hardman Jr.",
+        "displayName": "Mecole Hardman Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035004/mecole-hardman-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035004.png",
+         "alt": "Mecole Hardman Jr."
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "2",
+        "10",
+        "5.0",
+        "1",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4240689",
+        "uid": "s:20~l:23~a:4240689",
+        "guid": "b910f6e3-c258-652a-2140-f460878334ff",
+        "firstName": "Jake",
+        "lastName": "Fromm",
+        "displayName": "Jake Fromm",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4240689/jake-fromm",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4240689.png",
+         "alt": "Jake Fromm"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "7",
+        "-15",
+        "-2.1",
+        "0",
+        "14"
+       ]
+      }
+     ],
+     "totals": [
+      "45",
+      "133",
+      "3.0",
+      "1",
+      "26"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Georgia Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4035015",
+        "uid": "s:20~l:23~a:4035015",
+        "guid": "956ab254-a577-ba8e-ba46-b428ceb499ea",
+        "firstName": "Riley",
+        "lastName": "Ridley",
+        "displayName": "Riley Ridley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035015/riley-ridley",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035015.png",
+         "alt": "Riley Ridley"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "6",
+        "82",
+        "13.7",
+        "0",
+        "23"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035004",
+        "uid": "s:20~l:23~a:4035004",
+        "guid": "6189b3f7-b774-362d-ca5f-9edf211e55f9",
+        "firstName": "Mecole",
+        "lastName": "Hardman Jr.",
+        "displayName": "Mecole Hardman Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035004/mecole-hardman-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035004.png",
+         "alt": "Mecole Hardman Jr."
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "2",
+        "80",
+        "40.0",
+        "1",
+        "80"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915174",
+        "uid": "s:20~l:23~a:3915174",
+        "guid": "31b46bff-e0a3-e715-71b0-9d6294da1a79",
+        "firstName": "Terry",
+        "lastName": "Godwin",
+        "displayName": "Terry Godwin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915174/terry-godwin",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915174.png",
+         "alt": "Terry Godwin"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "4",
+        "48",
+        "12.0",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035019",
+        "uid": "s:20~l:23~a:4035019",
+        "guid": "3ae2eea9-cd09-99a1-b148-1c561a8211e3",
+        "firstName": "Javon",
+        "lastName": "Wims",
+        "displayName": "Javon Wims",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035019/javon-wims",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "6"
+       },
+       "stats": [
+        "1",
+        "16",
+        "16.0",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4259545",
+        "uid": "s:20~l:23~a:4259545",
+        "guid": "53a49a95-4f5b-fb94-9672-ef5787f431ee",
+        "firstName": "D'Andre",
+        "lastName": "Swift",
+        "displayName": "D'Andre Swift",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4259545/dandre-swift",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4259545.png",
+         "alt": "D'Andre Swift"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "2",
+        "7",
+        "3.5",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3128720",
+        "uid": "s:20~l:23~a:3128720",
+        "guid": "42e73a6d-b7df-a3f4-ada3-0ce6de201072",
+        "firstName": "Nick",
+        "lastName": "Chubb",
+        "displayName": "Nick Chubb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3128720/nick-chubb",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "27"
+       },
+       "stats": [
+        "1",
+        "-1",
+        "-1.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "16",
+      "232",
+      "14.5",
+      "1",
+      "80"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Georgia Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Georgia Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3915163",
+        "uid": "s:20~l:23~a:3915163",
+        "guid": "4261f835-5771-d7d7-365b-3f40d26d3809",
+        "firstName": "DeAndre",
+        "lastName": "Baker",
+        "displayName": "DeAndre Baker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915163/deandre-baker",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915163.png",
+         "alt": "DeAndre Baker"
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Georgia Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4035004",
+        "uid": "s:20~l:23~a:4035004",
+        "guid": "6189b3f7-b774-362d-ca5f-9edf211e55f9",
+        "firstName": "Mecole",
+        "lastName": "Hardman Jr.",
+        "displayName": "Mecole Hardman Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035004/mecole-hardman-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035004.png",
+         "alt": "Mecole Hardman Jr."
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "3",
+        "40",
+        "13.3",
+        "20",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "40",
+      "13.3",
+      "20",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Georgia Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4035004",
+        "uid": "s:20~l:23~a:4035004",
+        "guid": "6189b3f7-b774-362d-ca5f-9edf211e55f9",
+        "firstName": "Mecole",
+        "lastName": "Hardman Jr.",
+        "displayName": "Mecole Hardman Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035004/mecole-hardman-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035004.png",
+         "alt": "Mecole Hardman Jr."
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "2",
+        "34",
+        "17.0",
+        "19",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "34",
+      "17.0",
+      "19",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Georgia Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3915165",
+        "uid": "s:20~l:23~a:3915165",
+        "guid": "e440b245-9e92-eb44-8706-6dd6a1f4a857",
+        "firstName": "Rodrigo",
+        "lastName": "Blankenship",
+        "displayName": "Rodrigo Blankenship",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915165/rodrigo-blankenship",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915165.png",
+         "alt": "Rodrigo Blankenship"
+        },
+        "jersey": "98"
+       },
+       "stats": [
+        "3/3",
+        "100.0",
+        "51",
+        "2/2",
+        "11"
+       ]
+      }
+     ],
+     "totals": [
+      "3/3",
+      "100.0",
+      "51",
+      "2/2",
+      "11"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Georgia Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "555930",
+        "uid": "s:20~l:23~a:555930",
+        "guid": "42b5c36e-e408-e0d7-2daf-b8971c4e0538",
+        "firstName": "Cameron",
+        "lastName": "Nizialek",
+        "displayName": "Cameron Nizialek",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/555930/cameron-nizialek",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "92"
+       },
+       "stats": [
+        "6",
+        "276",
+        "46.0",
+        "0",
+        "1",
+        "51"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546345",
+        "uid": "s:20~l:23~a:546345",
+        "guid": "5353c566-2e4b-316d-6e6d-0e7fd61538fd",
+        "firstName": "Brice",
+        "lastName": "Ramsey",
+        "displayName": "Brice Ramsey",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546345/brice-ramsey",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "12"
+       },
+       "stats": [
+        "1",
+        "19",
+        "19.0",
+        "0",
+        "0",
+        "19"
+       ]
+      }
+     ],
+     "totals": [
+      "7",
+      "295",
+      "42.1",
+      "0",
+      "1",
+      "51"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "61",
+   "description": "3 plays, 3 yards, 1:22",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 25,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "JK Scott kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass complete to Nick Chubb for a loss of 1 yard to the Geo 24",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jake Fromm pass complete to Terry Godwin for 4 yds to the Geo 28",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "61"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jake Fromm pass intercepted Tony Brown return for no gain to the Alab 36",
+     "type": "Pass Interception Return",
+     "period": 1,
+     "clock": "13:38",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "11 plays, 42 yards, 3:44",
+   "result": "Missed FG",
+   "start": {
+    "period": 1,
+    "clock": "13:38",
+    "yardLine": 64,
+    "text": "ALA 36"
+   },
+   "plays": [
+    {
+     "text": "Damien Harris run for 4 yds to the Alab 40",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:32",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jalen Hurts pass complete to Robert Foster for 8 yds to the Alab 48 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "13:13",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Jalen Hurts pass complete to Calvin Ridley for 9 yds to the Geo 43",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "12:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jalen Hurts run for 12 yds to the Geo 31 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:29",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "333"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Jalen Hurts pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "12:02",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Damien Harris run for 2 yds to the Geo 29",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:57",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jalen Hurts run for 10 yds to the Geo 19 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:09",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "333"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Josh Jacobs run for 2 yds to the Geo 17",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to Calvin Ridley",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "10:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "ALABAMA Penalty, False Start (Irv Smith Jr.) to the Geo 22",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "9:58",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Hurts pass incomplete",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "9:58",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Andy Pappanastos 40 yd FG MISSED",
+     "type": "Field Goal Missed",
+     "period": 1,
+     "clock": "9:54",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "333"
+     },
+     "yards": 40
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "4 plays, 9 yards, 0:50",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "9:54",
+    "yardLine": 22,
+    "text": "UGA 22"
+   },
+   "plays": [
+    {
+     "text": "Jake Fromm pass complete to Terry Godwin for 14 yds to the Geo 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "9:48",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "61"
+     },
+     "yards": 14
+    },
+    {
+     "text": "GEORGIA Penalty, False Start (Isaiah Wynn) to the Geo 31",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "9:21",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Javon Wims",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "9:21",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "61"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Sony Michel",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "9:18",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Javon Wims",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "9:11",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Nizialek punt for 49 yds, fair catch by Trevon Diggs at the Alab 20",
+     "type": "Punt",
+     "period": 1,
+     "clock": "9:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 6 yards, 2:10",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "9:04",
+    "yardLine": 80,
+    "text": "ALA 20"
+   },
+   "plays": [
+    {
+     "text": "Bo Scarbrough run for 3 yds to the Alab 23",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:56",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Bo Scarbrough run for 4 yds to the Alab 27",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:21",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jalen Hurts run for a loss of 1 yard to the Alab 26",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "JK Scott punt for 53 yds, downed at the Geo 21",
+     "type": "Punt",
+     "period": 1,
+     "clock": "6:54",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "14 plays, 55 yards, 7:40",
+   "result": "Field Goal",
+   "start": {
+    "period": 1,
+    "clock": "6:54",
+    "yardLine": 21,
+    "text": "UGA 21"
+   },
+   "plays": [
+    {
+     "text": "Nick Chubb run for 4 yds to the Geo 25",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:48",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "61"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Nick Chubb run for 1 yd to the Geo 26",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Sony Michel run for 7 yds to the Geo 33 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:33",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "61"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Sony Michel run for 5 yds to the Geo 38",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Nick Chubb run for 2 yds to the Geo 40",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:25",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "61"
+     },
+     "yards": 2
+    },
+    {
+     "text": "ALABAMA Penalty, Neutral Zone Infraction (5 Yards) to the Geo 45 for a 1ST down",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "3:49",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Sony Michel run for no gain to the Geo 45",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass complete to Riley Ridley for 13 yds to the Alab 42 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "2:36",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "61"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Javon Wims",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "2:24",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm sacked by Anthony Averett for a loss of 10 yards to the Geo 48",
+     "type": "Sack",
+     "period": 1,
+     "clock": "2:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "61"
+     },
+     "yards": -10
+    },
+    {
+     "text": "Sony Michel run for 26 yds to the Alab 26 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:31",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 20,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "61"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Jake Fromm sacked by Christian Miller for a loss of 1 yard to the Alab 27",
+     "type": "Sack",
+     "period": 1,
+     "clock": "0:58",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "61"
+     },
+     "yards": -1
+    },
+    {
+     "text": "D'Andre Swift run for no gain to the Alab 27",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:25",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 11,
+      "yardLine": 0,
+      "yardsToEndzone": 27,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sony Michel run for 3 yds to the Alab 24",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "61"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Rodrigo Blankenship 41 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "14:14",
+     "home": 3,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "61"
+     },
+     "yards": 41
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 4 yards, 1:22",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "14:14",
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Rodrigo Blankenship kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "14:14",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Damien Harris run for 3 yds to the Alab 28",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:08",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jalen Hurts run for 1 yd to the Alab 29",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:32",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to Calvin Ridley",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "13:05",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "JK Scott punt for 56 yds , Mecole Hardman returns for 15 yds to the Geo 30 GEORGIA Penalty, Illegal Block (10 Yards) to the Geo 20",
+     "type": "Punt",
+     "period": 2,
+     "clock": "12:52",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "333"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "13 plays, 70 yards, 5:19",
+   "result": "Field Goal",
+   "start": {
+    "period": 2,
+    "clock": "12:52",
+    "yardLine": 20,
+    "text": "UGA 20"
+   },
+   "plays": [
+    {
+     "text": "Jake Fromm pass complete to D'Andre Swift for 15 yds to the Geo 35 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "12:45",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "61"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Nick Chubb run for 5 yds to the Geo 40",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:17",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jake Fromm run for 5 yds to the Geo 45 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:44",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Christian Payne",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:16",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sony Michel run for 2 yds to the Geo 47",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:10",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "61"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jake Fromm pass complete to Riley Ridley for 23 yds to the Alab 30 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:27",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "61"
+     },
+     "yards": 23
+    },
+    {
+     "text": "Jake Fromm pass complete to Mecole Hardman for no gain to the Alab 30",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:01",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "D'Andre Swift run for 4 yds to the Alab 26",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:35",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "61"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jake Fromm pass complete to Javon Wims for 16 yds to the Alab 10 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "8:59",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "61"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Nick Chubb run for no gain to the Alab 10",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:20",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Javon Wims",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:42",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Sony Michel",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:37",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Rodrigo Blankenship 27 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "7:33",
+     "home": 6,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "61"
+     },
+     "yards": 27
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "4 plays, 31 yards, 2:19",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "7:33",
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Rodrigo Blankenship kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "7:33",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Hurts run for 31 yds to the Geo 44 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:24",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 31
+    },
+    {
+     "text": "Josh Jacobs run for 1 yd to the Geo 43",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:10",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jalen Hurts sacked by Davin Bellamy for a loss of 6 yards to the Geo 49",
+     "type": "Sack",
+     "period": 2,
+     "clock": "6:45",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "333"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Josh Jacobs run for 5 yds to the Geo 44",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:00",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "JK Scott punt for 39 yds, punt out-of-bounds at the Geo 5",
+     "type": "Punt",
+     "period": 2,
+     "clock": "5:14",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "6 plays, 23 yards, 3:00",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "5:14",
+    "yardLine": 5,
+    "text": "UGA 5"
+   },
+   "plays": [
+    {
+     "text": "Nick Chubb run for 1 yd to the Geo 6",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:10",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "61"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Nick Chubb run for 2 yds to the Geo 8",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:30",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "61"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jake Fromm pass complete to Riley Ridley for 16 yds to the Geo 24 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "3:45",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 8,
+      "yardsToEndzone": 92,
+      "team": "61"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Christian Payne",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "3:13",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sony Michel run for 4 yds to the Geo 28",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:07",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "61"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Mecole Hardman",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "2:26",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Nizialek punt for 39 yds , Trevon Diggs returns for 2 yds to the Alab 35 ALABAMA Penalty, Offensive Holding (Derek Kief) to the Alab 25",
+     "type": "Punt",
+     "period": 2,
+     "clock": "2:14",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "61"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 7 yards, 0:55",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "2:14",
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Jalen Hurts pass complete to Damien Harris for 4 yds to the Alab 29",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:10",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Damien Harris run for 3 yds to the Alab 32",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:50",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jalen Hurts pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:26",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "JK Scott punt for 37 yds, fair catch by Mecole Hardman at the Geo 31",
+     "type": "Punt",
+     "period": 2,
+     "clock": "1:19",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "9 plays, 69 yards, 1:12",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "1:19",
+    "yardLine": 31,
+    "text": "UGA 31"
+   },
+   "plays": [
+    {
+     "text": "Jake Fromm pass complete to Riley Ridley for 10 yds to the Geo 41 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:12",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "61"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Terry Godwin",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:00",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Terry Godwin",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:55",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sony Michel run for 14 yds to the Alab 45 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:49",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "61"
+     },
+     "yards": 14
+    },
+    {
+     "text": "ALABAMA Penalty, Substitution Infraction (5 Yards) to the Alab 40",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "0:39",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "D'Andre Swift run for 7 yds to the Alab 33 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:35",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 5,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "61"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Jake Fromm run for 14 yds to the Alab 19 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:28",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "61"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Timeout GEORGIA, clock 00:28",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:28",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass complete to Terry Godwin for 16 yds to the Alab 3 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:21",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "61"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Nick Chubb run for 1 yd to the Alab 2",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:15",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "61"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout GEORGIA, clock 00:15",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:15",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "ALABAMA Penalty, Roughing Passer (Deionte Thompson) to the Alab 1 for a 1ST down",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "0:12",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "61"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Mecole Hardman 1 Yd Run (Rodrigo Blankenship Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "0:07",
+     "home": 13,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "61"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "1 play, -1 yard, 0:07",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:07",
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Rodrigo Blankenship kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "0:07",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TEAM run for a loss of 1 yard to the Alab 24",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:00",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 7 yards, 1:57",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 78,
+    "text": "ALA 22"
+   },
+   "plays": [
+    {
+     "text": "Rodrigo Blankenship kickoff for 65 yds , Josh Jacobs return for 22 yds to the Alab 22",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "15:00",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Tua Tagovailoa run for 4 yds to the Alab 26",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:50",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Tua Tagovailoa pass complete to Hale Hentges for 2 yds to the Alab 28",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "14:20",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Tua Tagovailoa sacked by Roquan Smith for a loss of 4 yards to the Alab 24",
+     "type": "Sack",
+     "period": 3,
+     "clock": "13:41",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "333"
+     },
+     "yards": -4
+    },
+    {
+     "text": "GEORGIA Penalty, Defensive Offside (5 Yards) to the Alab 29",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "13:15",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "JK Scott punt for 54 yds , Mecole Hardman returns for 19 yds to the Geo 36",
+     "type": "Punt",
+     "period": 3,
+     "clock": "13:03",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "333"
+     },
+     "yards": 19
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "3 plays, -7 yards, 2:12",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "13:03",
+    "yardLine": 36,
+    "text": "UGA 36"
+   },
+   "plays": [
+    {
+     "text": "Nick Chubb run for a loss of 3 yards to the Geo 33",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:55",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "61"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Jake Fromm pass complete to D'Andre Swift for a loss of 8 yards to the Geo 25",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "12:20",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "61"
+     },
+     "yards": -8
+    },
+    {
+     "text": "D'Andre Swift run for 4 yds to the Geo 29",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:30",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 21,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Cameron Nizialek punt for 41 yds , Trevon Diggs returns for 14 yds to the Alab 44",
+     "type": "Punt",
+     "period": 3,
+     "clock": "10:51",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "61"
+     },
+     "yards": 14
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "7 plays, 56 yards, 1:59",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "10:51",
+    "yardLine": 56,
+    "text": "ALA 44"
+   },
+   "plays": [
+    {
+     "text": "Tua Tagovailoa pass incomplete to Calvin Ridley",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "10:44",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tua Tagovailoa run for 3 yds to the Alab 47",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:35",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Tua Tagovailoa run for 9 yds to the Geo 44 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:02",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Tua Tagovailoa pass complete to Robert Foster for 15 yds to the Geo 29 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "9:50",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "333"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Tua Tagovailoa pass complete to Henry Ruggs III for 9 yds to the Geo 20",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "9:33",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Tua Tagovailoa pass complete to Henry Ruggs III for 14 yds to the Geo 6 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "9:19",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "333"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Henry Ruggs III 6 Yd pass from Tua Tagovailoa (Andy Pappanastos Kick)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "8:52",
+     "home": 13,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "333"
+     },
+     "yards": 6
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "4 plays, 93 yards, 2:00",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "8:52",
+    "yardLine": 7,
+    "text": "UGA 7"
+   },
+   "plays": [
+    {
+     "text": "JK Scott kickoff for 65 yds , Mecole Hardman return for 7 yds to the Geo 7",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "8:52",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Jake Fromm pass complete to Terry Godwin for 14 yds to the Geo 21 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "8:41",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 7,
+      "yardsToEndzone": 93,
+      "team": "61"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Nick Chubb run for a loss of 8 yards to the Geo 13",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:08",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "61"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Nick Chubb run for 7 yds to the Geo 20",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:30",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 18,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "61"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Mecole Hardman 80 Yd pass from Jake Fromm (Rodrigo Blankenship Kick)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "6:52",
+     "home": 20,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "61"
+     },
+     "yards": 80
+    },
+    {
+     "text": "GEORGIA Penalty, Sideline Interference (-15 Yards) to the Geo 20",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "6:52",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": -15
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "2 plays, 0 yards, 0:20",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "6:52",
+    "yardLine": 74,
+    "text": "ALA 26"
+   },
+   "plays": [
+    {
+     "text": "Georgia Penalty, Sideline Interference (15 yards) to the Georgia 20, Rodrigo Blankenship kickoff for 74 yds , Josh Jacobs return for 20 yds to the Alab 26",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "6:52",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 26,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "61"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Tua Tagovailoa pass incomplete to DeVonta Smith",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "6:39",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tua Tagovailoa pass intercepted Deandre Baker return for no gain to the Alab 39",
+     "type": "Pass Interception Return",
+     "period": 3,
+     "clock": "6:32",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "1 play, 0 yards, 0:11",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "6:32",
+    "yardLine": 61,
+    "text": "ALA 39"
+   },
+   "plays": [
+    {
+     "text": "Jake Fromm pass intercepted Raekwon Davis return for 19 yds to the Geo 40",
+     "type": "Pass Interception Return",
+     "period": 3,
+     "clock": "6:21",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "61"
+     },
+     "yards": 19
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "6 plays, 15 yards, 1:06",
+   "result": "Field Goal",
+   "start": {
+    "period": 3,
+    "clock": "6:21",
+    "yardLine": 40,
+    "text": "UGA 40"
+   },
+   "plays": [
+    {
+     "text": "Tua Tagovailoa run for 9 yds to the Geo 31",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:10",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Damien Harris run for 6 yds to the Geo 25 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:48",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Tua Tagovailoa pass incomplete to Cam Sims",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "5:30",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tua Tagovailoa pass incomplete to Calvin Ridley",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "5:25",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tua Tagovailoa pass incomplete to Henry Ruggs III",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "5:20",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Andy Pappanastos 43 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "5:15",
+     "home": 20,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 43
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "6 plays, 21 yards, 3:20",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "5:15",
+    "yardLine": 40,
+    "text": "UGA 40"
+   },
+   "plays": [
+    {
+     "text": "JK Scott kickoff for 65 yds for a touchback for a 1ST down ALABAMA Penalty, Unsportsmanlike Conduct (-15 Yards) for a 1ST down",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "5:15",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 50
+    },
+    {
+     "text": "Nick Chubb run for 5 yds to the Geo 45",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:10",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Nick Chubb run for a loss of 1 yard to the Geo 44",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:36",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "61"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jake Fromm pass complete to Riley Ridley for 13 yds to the Alab 43 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "3:55",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "61"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Sony Michel run for 5 yds to the Alab 38",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:22",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jake Fromm run for a loss of 1 yard to the Alab 39",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:45",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "61"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Riley Ridley",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "2:02",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brice Ramsey punt for 19 yds, fair catch by Trevon Diggs at the Alab 20",
+     "type": "Punt",
+     "period": 3,
+     "clock": "1:55",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "4 plays, 24 yards, 1:47",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "1:55",
+    "yardLine": 80,
+    "text": "ALA 20"
+   },
+   "plays": [
+    {
+     "text": "Bo Scarbrough run for 16 yds to the Alab 36 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:47",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Tua Tagovailoa pass complete to Calvin Ridley for 7 yds to the Alab 43",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "1:25",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Bo Scarbrough run for no gain to the Alab 43",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:02",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tua Tagovailoa pass complete to Bo Scarbrough for 1 yd to the Alab 44",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:35",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "JK Scott punt for 46 yds, fair catch by Terry Godwin at the Geo 10",
+     "type": "Punt",
+     "period": 3,
+     "clock": "0:08",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "7 plays, 28 yards, 3:29",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "0:08",
+    "yardLine": 10,
+    "text": "UGA 10"
+   },
+   "plays": [
+    {
+     "text": "Sony Michel run for 3 yds to the Geo 13",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:02",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 10,
+      "yardsToEndzone": 90,
+      "team": "61"
+     },
+     "yards": 3
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 90,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sony Michel run for 10 yds to the Geo 23 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:55",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "61"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Sony Michel run for 5 yds to the Geo 28",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:30",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Sony Michel run for 13 yds to the Geo 41 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:54",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "61"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Nick Chubb run for 7 yds to the Geo 48",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:23",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "61"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Nick Chubb run for a loss of 1 yard to the Geo 47",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:52",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "61"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jake Fromm sacked by Raekwon Davis for a loss of 9 yards to the Geo 38",
+     "type": "Sack",
+     "period": 4,
+     "clock": "12:20",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "61"
+     },
+     "yards": -9
+    },
+    {
+     "text": "Cameron Nizialek punt for 45 yds , Trevon Diggs returns for no gain to the Alab 17",
+     "type": "Punt",
+     "period": 4,
+     "clock": "11:39",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "8 plays, 71 yards, 2:15",
+   "result": "Field Goal",
+   "start": {
+    "period": 4,
+    "clock": "11:39",
+    "yardLine": 83,
+    "text": "ALA 17"
+   },
+   "plays": [
+    {
+     "text": "Najee Harris run for 16 yds to the Alab 33 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:32",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "333"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Tua Tagovailoa pass complete to Cam Sims for 13 yds to the Alab 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "11:00",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "333"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Tua Tagovailoa pass complete to Robert Foster for 5 yds to the Geo 49",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "10:41",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Najee Harris run for 35 yds to the Geo 14 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:20",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "333"
+     },
+     "yards": 35
+    },
+    {
+     "text": "Najee Harris run for 2 yds to the Geo 12",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:03",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Tua Tagovailoa pass incomplete to Jerry Jeudy",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "9:34",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout GEORGIA, clock 09:34",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "9:34",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tua Tagovailoa pass incomplete to Jerry Jeudy",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "9:28",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Andy Pappanastos 30 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "9:24",
+     "home": 20,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "333"
+     },
+     "yards": 30
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "3 plays, 9 yards, 2:14",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "9:24",
+    "yardLine": 14,
+    "text": "UGA 14"
+   },
+   "plays": [
+    {
+     "text": "JK Scott kickoff for 64 yds , Mecole Hardman return for 13 yds to the Geo 14",
+     "type": "Kickoff Return (Offense)",
+     "period": 4,
+     "clock": "9:24",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Nick Chubb run for a loss of 1 yard to the Geo 13",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:15",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "61"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Mecole Hardman run for 9 yds to the Geo 22",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:34",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "61"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Sony Michel run for 1 yd to the Geo 23",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:00",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "61"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Cameron Nizialek punt for 51 yds , Trevon Diggs returns for 8 yds to the Alab 34",
+     "type": "Punt",
+     "period": 4,
+     "clock": "7:10",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "61"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "8 plays, 66 yards, 3:21",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "7:10",
+    "yardLine": 66,
+    "text": "ALA 34"
+   },
+   "plays": [
+    {
+     "text": "Tua Tagovailoa pass complete to Damien Harris for 17 yds to the Geo 49 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "6:59",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "333"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Tua Tagovailoa run for 1 yd to the Geo 48",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:45",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Tua Tagovailoa pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:12",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "GEORGIA Penalty, Defensive Pass Interference (Malkom Parrish) to the Geo 33 for a 1ST down",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "6:06",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "333"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Tua Tagovailoa pass complete to Jerry Jeudy for 20 yds to the Geo 13 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "5:58",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "333"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Tua Tagovailoa pass incomplete to Calvin Ridley",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "5:24",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tua Tagovailoa run for 7 yds to the Geo 6",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:16",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Damien Harris run for a loss of 1 yard to the Geo 7",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:37",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Timeout ALABAMA, clock 03:56",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "3:56",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Calvin Ridley 7 Yd pass from Tua Tagovailoa (Andy Pappanastos Kick)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "3:49",
+     "home": 20,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "333"
+     },
+     "yards": 7
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "3 plays, 7 yards, 0:54",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "3:49",
+    "yardLine": 21,
+    "text": "UGA 21"
+   },
+   "plays": [
+    {
+     "text": "JK Scott kickoff for 64 yds , Mecole Hardman return for 20 yds to the Geo 21",
+     "type": "Kickoff Return (Offense)",
+     "period": 4,
+     "clock": "3:49",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Riley Ridley",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "3:39",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass complete to Riley Ridley for 7 yds to the Geo 28",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "3:32",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "61"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Jake Fromm pass incomplete to D'Andre Swift",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "3:06",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Nizialek punt for 51 yds , Trevon Diggs returns for 14 yds to the Alab 35",
+     "type": "Punt",
+     "period": 4,
+     "clock": "2:55",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "61"
+     },
+     "yards": 14
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "10 plays, 48 yards, 2:55",
+   "result": "Downs",
+   "start": {
+    "period": 4,
+    "clock": "2:55",
+    "yardLine": 65,
+    "text": "ALA 35"
+   },
+   "plays": [
+    {
+     "text": "Najee Harris run for a loss of 1 yard to the Alab 34",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:50",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Najee Harris run for 11 yds to the Alab 45 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:03",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Tua Tagovailoa pass complete to Calvin Ridley for 9 yds to the GEORGIA 46 for a 1ST down GEORGIA Penalty, Face Mask (15 yards) (Malkom Parrish) to the Geo 31 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:45",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Tua Tagovailoa run for 6 yds to the Geo 25",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:37",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Najee Harris run for 1 yd to the Geo 24",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:02",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Tua Tagovailoa run for 4 yds to the Geo 20 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:56",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Timeout GEORGIA, clock 00:56",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:56",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tua Tagovailoa run for 1 yd to the Geo 19",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:50",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout GEORGIA, clock 00:49",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:49",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tua Tagovailoa run for 3 yds to the Geo 16",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:43",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout ALABAMA, clock 00:06",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:06",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TEAM run for a loss of 1 yard to the Geo 17",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:03",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Timeout ALABAMA, clock 00:03",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:03",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Andy Pappanastos 36 yd FG MISSED",
+     "type": "Field Goal Missed",
+     "period": 4,
+     "clock": "0:00",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "333"
+     },
+     "yards": 36
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Game",
+     "period": 4,
+     "clock": "0:00",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 17,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "4 plays, -9 yards",
+   "result": "Field Goal",
+   "start": {
+    "period": 5,
+    "clock": null,
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Nick Chubb run for 3 yds to the Alab 22",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "61"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Nick Chubb run for 1 yd to the Alab 21",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "61"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jake Fromm sacked by Terrell Lewis for a loss of 13 yards to the Alab 34",
+     "type": "Sack",
+     "period": 5,
+     "clock": "0:00",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "61"
+     },
+     "yards": -13
+    },
+    {
+     "text": "Rodrigo Blankenship 51 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 5,
+     "clock": "0:00",
+     "home": 23,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 19,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "61"
+     },
+     "yards": 51
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "2 plays, 25 yards",
+   "result": "Touchdown",
+   "start": {
+    "period": 5,
+    "clock": null,
+    "yardLine": 66,
+    "text": "ALA 34"
+   },
+   "plays": [
+    {
+     "text": "Tua Tagovailoa sacked by Jonathan Ledbetter and Davin Bellamy for a loss of 16 yards to the Geo 41",
+     "type": "Sack",
+     "period": 5,
+     "clock": "0:00",
+     "home": 23,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": -16
+    },
+    {
+     "text": "DeVonta Smith 41 Yd pass from Tua Tagovailoa ",
+     "type": "Passing Touchdown",
+     "period": 5,
+     "clock": "0:00",
+     "home": 23,
+     "away": 26,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 26,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "333"
+     },
+     "yards": 41
+    },
+    {
+     "text": "End of OT",
+     "type": "End Period",
+     "period": 5,
+     "clock": "0:00",
+     "home": 23,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 26,
+      "yardLine": 0,
+      "yardsToEndzone": 41,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "333": [],
+  "61": []
+ }
+}

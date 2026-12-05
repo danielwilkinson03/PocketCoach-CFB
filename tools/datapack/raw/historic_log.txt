@@ -1,0 +1,27 @@
+rose_2006: ['texas', 'usc'] espn 251 vs 30
+  event 260040030: 25 drives, 200 plays, box teams 2, rosters [0, 0]
+fiesta_2007: ['boise-state', 'oklahoma'] espn 68 vs 201
+  event 270010201: 32 drives, 194 plays, box teams 2, rosters [0, 0]
+app_state_2007: ['appalachian-state', 'michigan'] espn 2026 vs 130
+  event 272440130: 30 drives, 202 plays, box teams 2, rosters [0, 0]
+kick_six_2013: ['auburn', 'alabama'] espn 2 vs 333
+  event 333340002: 25 drives, 175 plays, box teams 2, rosters [0, 0]
+prayer_2013: ['auburn', 'georgia'] espn 2 vs 61
+  event 333200002: 25 drives, 212 plays, box teams 2, rosters [0, 0]
+renfrow_2017: ['clemson', 'alabama'] espn 228 vs 333
+  event 400876570: 35 drives, 219 plays, box teams 2, rosters [0, 0]
+second_and_26: ['alabama', 'georgia'] espn 333 vs 61
+  event 400953415: 29 drives, 199 plays, box teams 2, rosters [0, 0]
+bush_push_2005: ['usc', 'notre-dame'] espn 30 vs 87
+  event 252880087: 27 drives, 200 plays, box teams 2, rosters [0, 0]
+crabtree_2008: ['texas-tech', 'texas'] espn 2641 vs 251
+  event 283062641: 26 drives, 201 plays, box teams 2, rosters [0, 0]
+bcs_2014: ['florida-state', 'auburn'] espn 52 vs 2
+  event 340060002: 28 drives, 194 plays, box teams 2, rosters [0, 0]
+bcs_2011: ['auburn', 'oregon'] espn 2 vs 2483
+  event 310102483: 25 drives, 204 plays, box teams 2, rosters [0, 0]
+rose_2024: ['michigan', 'alabama'] espn 130 vs 333
+  event 401551786: 26 drives, 167 plays, box teams 2, rosters [0, 0]
+rocky_top_2022: ['tennessee', 'alabama'] espn 2633 vs 333
+  event 401403921: 25 drives, 208 plays, box teams 2, rosters [0, 0]
+done

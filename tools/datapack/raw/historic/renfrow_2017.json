@@ -1,0 +1,6015 @@
+{
+ "id": "renfrow_2017",
+ "event": "400876570",
+ "date": "2017-01-10T01:00Z",
+ "neutral": true,
+ "competitors": [
+  {
+   "id": "333",
+   "homeAway": "home",
+   "score": "31",
+   "team": "Alabama Crimson Tide"
+  },
+  {
+   "id": "228",
+   "homeAway": "away",
+   "score": "35",
+   "team": "Clemson Tigers"
+  }
+ ],
+ "venue": "Raymond James Stadium",
+ "attendance": 74512,
+ "boxscore": [
+  {
+   "team": {
+    "id": "228",
+    "uid": "s:20~l:23~t:228",
+    "slug": "clemson-tigers",
+    "location": "Clemson",
+    "name": "Tigers",
+    "abbreviation": "CLEM",
+    "displayName": "Clemson Tigers",
+    "shortDisplayName": "Clemson",
+    "color": "F66733",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Clemson Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3122840",
+        "uid": "s:20~l:23~a:3122840",
+        "guid": "b6ec8e9e-3d85-a1de-9d0a-5a51621a9c20",
+        "firstName": "Deshaun",
+        "lastName": "Watson",
+        "displayName": "Deshaun Watson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122840/deshaun-watson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "36/56",
+        "420",
+        "7.5",
+        "3",
+        "0",
+        "91.4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-5650",
+        "uid": "s:20~l:23~a:-5650",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "0/1",
+        "0",
+        "0.0",
+        "0",
+        "0",
+        "--"
+       ]
+      }
+     ],
+     "totals": [
+      "36/57",
+      "420",
+      "7.4",
+      "3",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Clemson Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546633",
+        "uid": "s:20~l:23~a:546633",
+        "guid": "172b3787-9d59-6364-2630-87eab01f6608",
+        "firstName": "Wayne",
+        "lastName": "Gallman",
+        "displayName": "Wayne Gallman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546633/wayne-gallman",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "9"
+       },
+       "stats": [
+        "18",
+        "46",
+        "2.6",
+        "1",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3122840",
+        "uid": "s:20~l:23~a:3122840",
+        "guid": "b6ec8e9e-3d85-a1de-9d0a-5a51621a9c20",
+        "firstName": "Deshaun",
+        "lastName": "Watson",
+        "displayName": "Deshaun Watson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122840/deshaun-watson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "21",
+        "43",
+        "2.0",
+        "1",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3122856",
+        "uid": "s:20~l:23~a:3122856",
+        "guid": "66f73bf0-0108-5920-8a04-1ef4111051c7",
+        "firstName": "C.J.",
+        "lastName": "Fuller",
+        "displayName": "C.J. Fuller",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122856/cj-fuller",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "27"
+       },
+       "stats": [
+        "1",
+        "3",
+        "3.0",
+        "0",
+        "3"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3122839",
+        "uid": "s:20~l:23~a:3122839",
+        "guid": "6fe0272a-d541-d1d4-3839-62bdb20c416b",
+        "firstName": "Artavis",
+        "lastName": "Scott",
+        "displayName": "Artavis Scott",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122839/artavis-scott",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "3"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-5650",
+        "uid": "s:20~l:23~a:-5650",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "1",
+        "-1",
+        "-1.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "42",
+      "91",
+      "2.2",
+      "2",
+      "15"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Clemson Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546740",
+        "uid": "s:20~l:23~a:546740",
+        "guid": "e3af79cd-e499-b7ba-93d8-b37a6ebf949a",
+        "firstName": "Jordan",
+        "lastName": "Leggett",
+        "displayName": "Jordan Leggett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546740/jordan-leggett",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "16"
+       },
+       "stats": [
+        "7",
+        "95",
+        "13.6",
+        "0",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546644",
+        "uid": "s:20~l:23~a:546644",
+        "guid": "915d218e-ce3f-2f83-c976-23132144d788",
+        "firstName": "Mike",
+        "lastName": "Williams",
+        "displayName": "Mike Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546644/mike-williams",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "7"
+       },
+       "stats": [
+        "8",
+        "94",
+        "11.8",
+        "1",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3728254",
+        "uid": "s:20~l:23~a:3728254",
+        "guid": "4a7a0e46-a71b-d1a5-5943-5d78cacc8d74",
+        "firstName": "Deon",
+        "lastName": "Cain",
+        "displayName": "Deon Cain",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3728254/deon-cain",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "8"
+       },
+       "stats": [
+        "5",
+        "94",
+        "18.8",
+        "0",
+        "43"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3135321",
+        "uid": "s:20~l:23~a:3135321",
+        "guid": "589ccf52-9075-5464-6ea2-2c5adc2748b7",
+        "firstName": "Hunter",
+        "lastName": "Renfrow",
+        "displayName": "Hunter Renfrow",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3135321/hunter-renfrow",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3135321.png",
+         "alt": "Hunter Renfrow"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "10",
+        "92",
+        "9.2",
+        "2",
+        "24"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546633",
+        "uid": "s:20~l:23~a:546633",
+        "guid": "172b3787-9d59-6364-2630-87eab01f6608",
+        "firstName": "Wayne",
+        "lastName": "Gallman",
+        "displayName": "Wayne Gallman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546633/wayne-gallman",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "9"
+       },
+       "stats": [
+        "3",
+        "39",
+        "13.0",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3122839",
+        "uid": "s:20~l:23~a:3122839",
+        "guid": "6fe0272a-d541-d1d4-3839-62bdb20c416b",
+        "firstName": "Artavis",
+        "lastName": "Scott",
+        "displayName": "Artavis Scott",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122839/artavis-scott",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "3"
+       },
+       "stats": [
+        "3",
+        "6",
+        "2.0",
+        "0",
+        "9"
+       ]
+      }
+     ],
+     "totals": [
+      "36",
+      "420",
+      "11.7",
+      "3",
+      "43"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Clemson Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546633",
+        "uid": "s:20~l:23~a:546633",
+        "guid": "172b3787-9d59-6364-2630-87eab01f6608",
+        "firstName": "Wayne",
+        "lastName": "Gallman",
+        "displayName": "Wayne Gallman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546633/wayne-gallman",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "9"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3122840",
+        "uid": "s:20~l:23~a:3122840",
+        "guid": "b6ec8e9e-3d85-a1de-9d0a-5a51621a9c20",
+        "firstName": "Deshaun",
+        "lastName": "Watson",
+        "displayName": "Deshaun Watson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122840/deshaun-watson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "2",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Clemson Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Clemson Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3122839",
+        "uid": "s:20~l:23~a:3122839",
+        "guid": "6fe0272a-d541-d1d4-3839-62bdb20c416b",
+        "firstName": "Artavis",
+        "lastName": "Scott",
+        "displayName": "Artavis Scott",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122839/artavis-scott",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "3"
+       },
+       "stats": [
+        "3",
+        "77",
+        "25.7",
+        "34",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3122856",
+        "uid": "s:20~l:23~a:3122856",
+        "guid": "66f73bf0-0108-5920-8a04-1ef4111051c7",
+        "firstName": "C.J.",
+        "lastName": "Fuller",
+        "displayName": "C.J. Fuller",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122856/cj-fuller",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "27"
+       },
+       "stats": [
+        "3",
+        "53",
+        "17.7",
+        "25",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "130",
+      "21.7",
+      "34",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Clemson Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3122839",
+        "uid": "s:20~l:23~a:3122839",
+        "guid": "6fe0272a-d541-d1d4-3839-62bdb20c416b",
+        "firstName": "Artavis",
+        "lastName": "Scott",
+        "displayName": "Artavis Scott",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122839/artavis-scott",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "3"
+       },
+       "stats": [
+        "1",
+        "3",
+        "3.0",
+        "3",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "3",
+      "3.0",
+      "3",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Clemson Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3931390",
+        "uid": "s:20~l:23~a:3931390",
+        "guid": "e062dee4-0fc0-8460-94e4-877fb9acd404",
+        "firstName": "Greg",
+        "lastName": "Huegel",
+        "displayName": "Greg Huegel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3931390/greg-huegel",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3931390.png",
+         "alt": "Greg Huegel"
+        },
+        "jersey": "92"
+       },
+       "stats": [
+        "0/0",
+        "0.0",
+        "0",
+        "5/5",
+        "5"
+       ]
+      }
+     ],
+     "totals": [
+      "0/0",
+      "0.0",
+      "0",
+      "5/5",
+      "5"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Clemson Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546645",
+        "uid": "s:20~l:23~a:546645",
+        "guid": "5ad099a5-f808-1b91-7186-f0c6d95f09c9",
+        "firstName": "Andy",
+        "lastName": "Teasdall",
+        "displayName": "Andy Teasdall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546645/andy-teasdall",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "32"
+       },
+       "stats": [
+        "8",
+        "307",
+        "38.4",
+        "0",
+        "1",
+        "47"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3122840",
+        "uid": "s:20~l:23~a:3122840",
+        "guid": "b6ec8e9e-3d85-a1de-9d0a-5a51621a9c20",
+        "firstName": "Deshaun",
+        "lastName": "Watson",
+        "displayName": "Deshaun Watson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122840/deshaun-watson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "38",
+        "38.0",
+        "0",
+        "1",
+        "38"
+       ]
+      }
+     ],
+     "totals": [
+      "9",
+      "345",
+      "38.3",
+      "0",
+      "2",
+      "47"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "333",
+    "uid": "s:20~l:23~t:333",
+    "slug": "alabama-crimson-tide",
+    "location": "Alabama",
+    "name": "Crimson Tide",
+    "abbreviation": "ALA",
+    "displayName": "Alabama Crimson Tide",
+    "shortDisplayName": "Alabama",
+    "color": "690014",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Alabama Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4040715",
+        "uid": "s:20~l:23~a:4040715",
+        "guid": "caceb80c-6350-a107-9fcf-7c7bd1b4edd8",
+        "firstName": "Jalen",
+        "lastName": "Hurts",
+        "displayName": "Jalen Hurts",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4040715/jalen-hurts",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4040715.png",
+         "alt": "Jalen Hurts"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "13/31",
+        "131",
+        "4.2",
+        "1",
+        "0",
+        "60.5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "551307",
+        "uid": "s:20~l:23~a:551307",
+        "guid": "050fee5b-f946-ef09-f601-983c835f6a17",
+        "firstName": "ArDarius",
+        "lastName": "Stewart",
+        "displayName": "ArDarius Stewart",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/551307/ardarius-stewart",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "13"
+       },
+       "stats": [
+        "1/1",
+        "24",
+        "24.0",
+        "0",
+        "0",
+        "100.0"
+       ]
+      }
+     ],
+     "totals": [
+      "14/32",
+      "155",
+      "4.8",
+      "1",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Alabama Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3126367",
+        "uid": "s:20~l:23~a:3126367",
+        "guid": "0393b73d-1520-de54-4481-d89989c0a1fd",
+        "firstName": "Bo",
+        "lastName": "Scarbrough",
+        "displayName": "Bo Scarbrough",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3126367/bo-scarbrough",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "9"
+       },
+       "stats": [
+        "16",
+        "93",
+        "5.8",
+        "2",
+        "37"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4040715",
+        "uid": "s:20~l:23~a:4040715",
+        "guid": "caceb80c-6350-a107-9fcf-7c7bd1b4edd8",
+        "firstName": "Jalen",
+        "lastName": "Hurts",
+        "displayName": "Jalen Hurts",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4040715/jalen-hurts",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4040715.png",
+         "alt": "Jalen Hurts"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "10",
+        "63",
+        "6.3",
+        "1",
+        "30"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "551307",
+        "uid": "s:20~l:23~a:551307",
+        "guid": "050fee5b-f946-ef09-f601-983c835f6a17",
+        "firstName": "ArDarius",
+        "lastName": "Stewart",
+        "displayName": "ArDarius Stewart",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/551307/ardarius-stewart",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "13"
+       },
+       "stats": [
+        "1",
+        "25",
+        "25.0",
+        "0",
+        "25"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3925347",
+        "uid": "s:20~l:23~a:3925347",
+        "guid": "50ede3e9-a23a-2291-0549-07d4e73aadc3",
+        "firstName": "Damien",
+        "lastName": "Harris",
+        "displayName": "Damien Harris",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3925347/damien-harris",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3925347.png",
+         "alt": "Damien Harris"
+        },
+        "jersey": "34"
+       },
+       "stats": [
+        "5",
+        "24",
+        "4.8",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4047365",
+        "uid": "s:20~l:23~a:4047365",
+        "guid": "a83b6715-f018-aedf-190e-f77f026c7e4a",
+        "firstName": "Josh",
+        "lastName": "Jacobs",
+        "displayName": "Josh Jacobs",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4047365/josh-jacobs",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4047365.png",
+         "alt": "Josh Jacobs"
+        },
+        "jersey": "25"
+       },
+       "stats": [
+        "2",
+        "16",
+        "8.0",
+        "0",
+        "13"
+       ]
+      }
+     ],
+     "totals": [
+      "34",
+      "221",
+      "6.5",
+      "3",
+      "37"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Alabama Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546370",
+        "uid": "s:20~l:23~a:546370",
+        "guid": "657e367c-3188-2ab4-aa2b-43a50408c46d",
+        "firstName": "O.J.",
+        "lastName": "Howard",
+        "displayName": "O.J. Howard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546370/oj-howard",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "88"
+       },
+       "stats": [
+        "4",
+        "106",
+        "26.5",
+        "1",
+        "68"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3925357",
+        "uid": "s:20~l:23~a:3925357",
+        "guid": "4bfb2401-3499-7fb7-2eea-a237345fed6a",
+        "firstName": "Calvin",
+        "lastName": "Ridley",
+        "displayName": "Calvin Ridley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3925357/calvin-ridley",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "3"
+       },
+       "stats": [
+        "5",
+        "36",
+        "7.2",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "551307",
+        "uid": "s:20~l:23~a:551307",
+        "guid": "050fee5b-f946-ef09-f601-983c835f6a17",
+        "firstName": "ArDarius",
+        "lastName": "Stewart",
+        "displayName": "ArDarius Stewart",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/551307/ardarius-stewart",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "13"
+       },
+       "stats": [
+        "2",
+        "12",
+        "6.0",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3126367",
+        "uid": "s:20~l:23~a:3126367",
+        "guid": "0393b73d-1520-de54-4481-d89989c0a1fd",
+        "firstName": "Bo",
+        "lastName": "Scarbrough",
+        "displayName": "Bo Scarbrough",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3126367/bo-scarbrough",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "9"
+       },
+       "stats": [
+        "2",
+        "7",
+        "3.5",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3925347",
+        "uid": "s:20~l:23~a:3925347",
+        "guid": "50ede3e9-a23a-2291-0549-07d4e73aadc3",
+        "firstName": "Damien",
+        "lastName": "Harris",
+        "displayName": "Damien Harris",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3925347/damien-harris",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3925347.png",
+         "alt": "Damien Harris"
+        },
+        "jersey": "34"
+       },
+       "stats": [
+        "1",
+        "-6",
+        "-6.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "14",
+      "155",
+      "11.1",
+      "1",
+      "68"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Alabama Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "536143",
+        "uid": "s:20~l:23~a:536143",
+        "guid": "a22bafb9-a4f4-db2b-31d4-5ee8532aa900",
+        "firstName": "Gehrig",
+        "lastName": "Dieter",
+        "displayName": "Gehrig Dieter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/536143/gehrig-dieter",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "11"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "534454",
+        "uid": "s:20~l:23~a:534454",
+        "guid": "aeee7707-056f-4880-966c-a6e6704934c6",
+        "firstName": "Ryan",
+        "lastName": "Anderson",
+        "displayName": "Ryan Anderson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534454/ryan-anderson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "22"
+       },
+       "stats": [
+        "0",
+        "0",
+        "2"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "2"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Alabama Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Alabama Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "551307",
+        "uid": "s:20~l:23~a:551307",
+        "guid": "050fee5b-f946-ef09-f601-983c835f6a17",
+        "firstName": "ArDarius",
+        "lastName": "Stewart",
+        "displayName": "ArDarius Stewart",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/551307/ardarius-stewart",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "13"
+       },
+       "stats": [
+        "2",
+        "42",
+        "21.0",
+        "30",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3925348",
+        "uid": "s:20~l:23~a:3925348",
+        "guid": "85bb0dbd-21c1-0b25-5061-190388ae55e6",
+        "firstName": "Hale",
+        "lastName": "Hentges",
+        "displayName": "Hale Hentges",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3925348/hale-hentges",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3925348.png",
+         "alt": "Hale Hentges"
+        },
+        "jersey": "84"
+       },
+       "stats": [
+        "1",
+        "15",
+        "15.0",
+        "15",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "57",
+      "19.0",
+      "30",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Alabama Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "536143",
+        "uid": "s:20~l:23~a:536143",
+        "guid": "a22bafb9-a4f4-db2b-31d4-5ee8532aa900",
+        "firstName": "Gehrig",
+        "lastName": "Dieter",
+        "displayName": "Gehrig Dieter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/536143/gehrig-dieter",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "11"
+       },
+       "stats": [
+        "1",
+        "9",
+        "9.0",
+        "9",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "9",
+      "9.0",
+      "9",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Alabama Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "535747",
+        "uid": "s:20~l:23~a:535747",
+        "guid": "afd8a0ba-31ed-98f3-83f1-9ce13e699605",
+        "firstName": "Adam",
+        "lastName": "Griffith",
+        "displayName": "Adam Griffith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/535747/adam-griffith",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "99"
+       },
+       "stats": [
+        "1/1",
+        "100.0",
+        "27",
+        "4/4",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "1/1",
+      "100.0",
+      "27",
+      "4/4",
+      "7"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Alabama Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3126368",
+        "uid": "s:20~l:23~a:3126368",
+        "guid": "54106839-70c2-e47b-65b5-9755b795f9ba",
+        "firstName": "JK",
+        "lastName": "Scott",
+        "displayName": "JK Scott",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3126368/jk-scott",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "15"
+       },
+       "stats": [
+        "10",
+        "458",
+        "45.8",
+        "2",
+        "5",
+        "57"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-5154",
+        "uid": "s:20~l:23~a:-5154",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "1",
+        "25",
+        "25.0",
+        "0",
+        "0",
+        "25"
+       ]
+      }
+     ],
+     "totals": [
+      "11",
+      "483",
+      "43.9",
+      "2",
+      "5",
+      "57"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "333",
+   "description": "3 plays, 2 yards, 1:36",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 24,
+    "text": "ALA 24"
+   },
+   "plays": [
+    {
+     "text": "Greg Huegel kickoff for 53 yds , ArDarius Stewart return for 12 yds to the Alab 24",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to O.J. Howard",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "14:54",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bo Scarbrough run for a loss of 1 yard to the Alab 23",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:51",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jalen Hurts pass complete to Calvin Ridley for 3 yds to the Alab 26",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "JK Scott punt for 55 yds , Artavis Scott returns for 3 yds to the Clem 22",
+     "type": "Punt",
+     "period": 1,
+     "clock": "13:24",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "333"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "7 plays, 37 yards, 3:03",
+   "result": "Downs",
+   "start": {
+    "period": 1,
+    "clock": "13:24",
+    "yardLine": 78,
+    "text": "CLEM 22"
+   },
+   "plays": [
+    {
+     "text": "Wayne Gallman run for 12 yds to the Clem 34 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:24",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "228"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Deshaun Watson sacked by Da'Ron Payne and Jonathan Allen for a loss of 4 yards to the Clem 30",
+     "type": "Sack",
+     "period": 1,
+     "clock": "13:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "228"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Deshaun Watson pass complete to Jordan Leggett for 5 yds to the Clem 35 for a 1ST down ALABAMA Penalty, Personal Foul (Reuben Foster) to the 50 yard line for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "12:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "228"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for 1 yd to the Alab 49",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "11:54",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Wayne Gallman run for 5 yds to the Alab 44",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:36",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 3 yds to the Alab 41",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "11:01",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout CLEMSON, clock 10:27",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "10:27",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wayne Gallman run for no gain to the Alab 41",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:21",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 59 yards, 0:58",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "10:21",
+    "yardLine": 41,
+    "text": "ALA 41"
+   },
+   "plays": [
+    {
+     "text": "Jalen Hurts run for 20 yds to the Clem 39 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:21",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "333"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Bo Scarbrough run for 4 yds to the Clem 35",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:57",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Hurts, Jalen pass incomplete to Dieter, Gehrig, PENALTY CLEMSON roughing passer (Ferrell, Clelin) 15 yards to the CLEMSON20, NO PLAY, 1ST DOWN ALABAMA.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "9:42",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "333"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Hurts, Jalen pass incomplete, PENALTY ALABAMA illegal shift 5 yards to the CLEMSON25, NO PLAY.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "9:37",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Bo Scarbrough 25 Yd Run (Adam Griffith Kick)",
+     "type": "Rushing Touchdown",
+     "period": 1,
+     "clock": "9:23",
+     "home": 7,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "6 plays, 20 yards, 2:57",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "9:23",
+    "yardLine": 71,
+    "text": "CLEM 29"
+   },
+   "plays": [
+    {
+     "text": "Adam Griffith kickoff for 55 yds , Artavis Scott return for 34 yds to the CLEMSON 44 CLEMSON Penalty, Personal Foul (Grant Radakovich) to the Clem 29",
+     "type": "Kickoff Return (Offense)",
+     "period": 1,
+     "clock": "9:23",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 34
+    },
+    {
+     "text": "Artavis Scott run for no gain to the Clem 29",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:18",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Jordan Leggett for 8 yds to the Clem 37",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "8:36",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "228"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 6 yds to the Clem 43 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "8:07",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "228"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Wayne Gallman run for 3 yds to the Clem 46",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:51",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Deshaun Watson run for 3 yds to the Clem 49",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:06",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Deon Cain",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:38",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Andy Teasdall punt for 35 yds, fair catch by Gehrig Dieter at the Alab 16",
+     "type": "Punt",
+     "period": 1,
+     "clock": "6:26",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "9 plays, 22 yards, 3:56",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "6:26",
+    "yardLine": 16,
+    "text": "ALA 16"
+   },
+   "plays": [
+    {
+     "text": "Bo Scarbrough run for 2 yds to the Alab 18",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:26",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 84,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jalen Hurts pass complete to Bo Scarbrough for 7 yds to the Alab 25",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "5:58",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Bo Scarbrough run for 3 yds to the Alab 28 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:37",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to Bo Scarbrough",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:03",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to ArDarius Stewart",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "4:57",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Joshua Jacobs run for 13 yds to the Alab 41 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:51",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "333"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Jalen Hurts run for a loss of 1 yard to the Alab 40",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:17",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jalen Hurts run for 8 yds to the Alab 48",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:01",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Hurts, Jalen rush for 3 yards to the CLEMSON49 (Boulware, Ben), PENALTY ALABAMA holding (Hentges, Hale) 10 yards to the ALABAMA38, NO PLAY.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "3:34",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "333"
+     },
+     "yards": -10
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to O.J. Howard",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "2:46",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "JK Scott punt blocked by Tanner Muse, downed at CLEMSON 37",
+     "type": "Blocked Punt",
+     "period": 1,
+     "clock": "2:30",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "333"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "3 plays, 0 yards, 0:40",
+   "result": "Fumble",
+   "start": {
+    "period": 1,
+    "clock": "2:30",
+    "yardLine": 63,
+    "text": "CLEM 37"
+   },
+   "plays": [
+    {
+     "text": "Deshaun Watson run for 5 yds to the Clem 42",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:30",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Deon Cain",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "2:03",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson run for a loss of 5 yards to the Clem 37 Deshaun Watson fumbled, recovered by Alab Ryan Anderson  , return for 2 yds to the Clem 35",
+     "type": "Fumble Recovery (Opponent)",
+     "period": 1,
+     "clock": "1:50",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "228"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, -7 yards, 0:43",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "1:50",
+    "yardLine": 65,
+    "text": "CLEM 35"
+   },
+   "plays": [
+    {
+     "text": "ALABAMA Penalty, False Start (Cam Robinson) to the Clem 40",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "1:50",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Bo Scarbrough run for a loss of 2 yards to the Clem 42",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:44",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to Calvin Ridley",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "1:27",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Hurts pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "1:22",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 17,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "JK Scott punt for 41 yds, downed at the Clem 1",
+     "type": "Punt",
+     "period": 1,
+     "clock": "1:07",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "8 plays, 26 yards, 4:01",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "1:07",
+    "yardLine": 99,
+    "text": "CLEM 1"
+   },
+   "plays": [
+    {
+     "text": "Wayne Gallman run for 3 yds to the Clem 4",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:07",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 99,
+      "yardsToEndzone": 99,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "ALABAMA Penalty, Defensive Offside (Ryan Anderson) to the Clem 9",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "0:32",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Deshaun Watson run for 1 yd to the Clem 10",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 91,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wayne Gallman run for 4 yds to the Clem 14 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "15:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 90,
+      "yardsToEndzone": 90,
+      "team": "228"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Deshaun Watson pass complete to Hunter Renfrow for 5 yds to the Clem 19",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "14:41",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Wayne Gallman run for 7 yds to the Clem 26 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:04",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "228"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Deshaun Watson run for a loss of 1 yard to the Clem 25",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:42",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "228"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Deshaun Watson run for 2 yds to the Clem 27",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:03",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout CLEMSON, clock 12:22",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "12:22",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Jordan Leggett",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "12:22",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Andy Teasdall punt for 47 yds, downed at the Alab 26",
+     "type": "Punt",
+     "period": 2,
+     "clock": "12:06",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "5 plays, 74 yards, 1:24",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "12:06",
+    "yardLine": 26,
+    "text": "ALA 26"
+   },
+   "plays": [
+    {
+     "text": "ArDarius Stewart run for 25 yds to the Clem 49 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:06",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "333"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Bo Scarbrough run for 3 yds to the Clem 46",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:44",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jalen Hurts pass complete to Calvin Ridley for 8 yds to the Clem 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "11:21",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Jalen Hurts pass complete to Calvin Ridley for 1 yd to the Clem 37",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "11:07",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Bo Scarbrough 37 Yd Run (Adam Griffith Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "10:42",
+     "home": 14,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "333"
+     },
+     "yards": 37
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "3 plays, 9 yards, 1:20",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "10:42",
+    "yardLine": 78,
+    "text": "CLEM 22"
+   },
+   "plays": [
+    {
+     "text": "Adam Griffith kickoff for 62 yds , Artavis Scott return for 19 yds to the Clem 22",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "10:42",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Deshaun Watson pass complete to Hunter Renfrow for 9 yds to the Clem 31",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:35",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "228"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Wayne Gallman run for no gain to the Clem 31",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:17",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Hunter Renfrow",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:35",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Andy Teasdall punt for 34 yds, fair catch by Gehrig Dieter at the Alab 35",
+     "type": "Punt",
+     "period": 2,
+     "clock": "9:22",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "5 plays, 12 yards, 1:40",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "9:22",
+    "yardLine": 35,
+    "text": "ALA 35"
+   },
+   "plays": [
+    {
+     "text": "Damien Harris run for 2 yds to the Alab 37",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:22",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jalen Hurts pass complete to Calvin Ridley for 9 yds to the Alab 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "8:47",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Damien Harris run for 1 yd to the Alab 47",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:27",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to Gehrig Dieter",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:59",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to Gehrig Dieter",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:53",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "JK Scott punt for 40 yds, punt out-of-bounds at the Clem 13",
+     "type": "Punt",
+     "period": 2,
+     "clock": "7:42",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "7 plays, 87 yards, 1:33",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "7:42",
+    "yardLine": 87,
+    "text": "CLEM 13"
+   },
+   "plays": [
+    {
+     "text": "Wayne Gallman run for 5 yds to the Clem 18",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:42",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 87,
+      "yardsToEndzone": 87,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Deshaun Watson pass complete to Deon Cain for 43 yds to the Alab 39 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "7:17",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "228"
+     },
+     "yards": 43
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Deon Cain",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:11",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Mike Williams",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:07",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Jordan Leggett for 26 yds to the Alab 13 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "6:54",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "228"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 5 yds to the Alab 8",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "6:41",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Deshaun Watson 8 Yd Run (Greg Huegel Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "6:09",
+     "home": 14,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "228"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "5 plays, 19 yards, 1:45",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "6:09",
+    "yardLine": 37,
+    "text": "ALA 37"
+   },
+   "plays": [
+    {
+     "text": "Greg Huegel kickoff for 43 yds , Hale Hentges return for 15 yds to the Alab 37",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "6:09",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Jalen Hurts run for 3 yds to the Alab 40",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:03",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jalen Hurts pass complete to Calvin Ridley for 15 yds to the Clem 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "5:43",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Bo Scarbrough run for 5 yds to the Clem 40",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:24",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to Calvin Ridley",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "5:13",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Hurts run for a loss of 4 yards to the Clem 44",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:09",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": -4
+    },
+    {
+     "text": "JK Scott punt for 44 yds for a touchback",
+     "type": "Punt",
+     "period": 2,
+     "clock": "4:24",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "5 plays, 18 yards, 1:56",
+   "result": "Fumble",
+   "start": {
+    "period": 2,
+    "clock": "4:24",
+    "yardLine": 80,
+    "text": "CLEM 20"
+   },
+   "plays": [
+    {
+     "text": "Wayne Gallman run for 5 yds to the Clem 25",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:24",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 20 yds to the Clem 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "4:17",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Wayne Gallman run for 1 yd to the Clem 46",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:54",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Artavis Scott",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "3:26",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson sacked by Reuben Foster for a loss of 8 yards to the Clem 38",
+     "type": "Sack",
+     "period": 2,
+     "clock": "3:16",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "228"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Andy Teasdall punt for 33 yds , Gehrig Dieter returns for 9 yds to the Alab 38 Gehrig Dieter fumbled, forced by Jadar Johnson, recovered by Alab",
+     "type": "Punt",
+     "period": 2,
+     "clock": "2:28",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "228"
+     },
+     "yards": 9
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 0 yards, 1:24",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "2:28",
+    "yardLine": 38,
+    "text": "ALA 38"
+   },
+   "plays": [
+    {
+     "text": "Bo Scarbrough run for 2 yds to the Alab 40",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:28",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Bo Scarbrough run for 1 yd to the Alab 41",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:54",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Bo Scarbrough run for a loss of 3 yards to the Alab 38",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:21",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "333"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Timeout CLEMSON, clock 01:12",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "1:12",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "JK Scott punt for 57 yds, fair catch by Artavis Scott at the Clem 5",
+     "type": "Punt",
+     "period": 2,
+     "clock": "1:04",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "6 plays, 21 yards, 0:45",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "1:04",
+    "yardLine": 95,
+    "text": "CLEM 5"
+   },
+   "plays": [
+    {
+     "text": "Deshaun Watson pass incomplete to Ray-Ray McCloud",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:04",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 95,
+      "yardsToEndzone": 95,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wayne Gallman run for 4 yds to the Clem 9",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:59",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 95,
+      "yardsToEndzone": 95,
+      "team": "228"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Timeout ALABAMA, clock 00:54",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:54",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Hunter Renfrow for 19 yds to the Clem 28 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:54",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "228"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Hunter Renfrow",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:49",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "CLEMSON Penalty, False Start (Sean Pollard) to the Clem 23",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "0:44",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "228"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Deshaun Watson pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:41",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Hunter Renfrow for 3 yds to the Clem 26",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:36",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout ALABAMA, clock 00:30",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:30",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 12,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Andy Teasdall punt for 40 yds, downed at the Alab 34",
+     "type": "Punt",
+     "period": 2,
+     "clock": "0:19",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 12,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "1 play, -3 yards, 0:19",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:19",
+    "yardLine": 34,
+    "text": "ALA 34"
+   },
+   "plays": [
+    {
+     "text": "Jalen Hurts pass complete to ArDarius Stewart for a loss of 3 yards to the Alab 31",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:00",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "333"
+     },
+     "yards": -3
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 66,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "4 plays, 8 yards, 1:06",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 73,
+    "text": "CLEM 27"
+   },
+   "plays": [
+    {
+     "text": "Adam Griffith kickoff for 63 yds , C.J. Fuller return for 25 yds to the Clem 27",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Wayne Gallman run for 3 yds to the Clem 30",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:53",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Deshaun Watson pass complete to Hunter Renfrow for 8 yds to the Clem 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "14:27",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "228"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Mike Williams",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "14:09",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wayne Gallman run for a loss of 4 yards to the Clem 34 Wayne Gallman fumbled, forced by Ryan Anderson, recovered by Alab Ryan Anderson at the Clem 28, return for 12 yds to the Clem 16",
+     "type": "Fumble Recovery (Opponent)",
+     "period": 3,
+     "clock": "13:54",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "228"
+     },
+     "yards": 12
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "4 plays, 7 yards, 1:29",
+   "result": "Field Goal",
+   "start": {
+    "period": 3,
+    "clock": "13:54",
+    "yardLine": 84,
+    "text": "CLEM 16"
+   },
+   "plays": [
+    {
+     "text": "ALABAMA Penalty, False Start (Cam Robinson) to the Clem 21",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "13:54",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Bo Scarbrough run for 3 yds to the Clem 18",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:54",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to Calvin Ridley",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "13:15",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Hurts pass complete to O.J. Howard for 9 yds to the Clem 9",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "13:06",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Adam Griffith 27 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "12:25",
+     "home": 17,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "333"
+     },
+     "yards": 27
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "7 plays, 41 yards, 3:11",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "12:25",
+    "yardLine": 84,
+    "text": "CLEM 16"
+   },
+   "plays": [
+    {
+     "text": "Adam Griffith kickoff for 57 yds , C.J. Fuller return for 8 yds to the Clem 16",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "12:25",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Deshaun Watson run for 5 yds to the Clem 21",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:22",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Deshaun Watson pass complete to Deon Cain for 14 yds to the Clem 35 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "11:51",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "228"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Deshaun Watson pass complete to Hunter Renfrow for 9 yds to the Clem 44",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "11:27",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Deshaun Watson run for 4 yds to the Clem 48 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:01",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "228"
+     },
+     "yards": 4
+    },
+    {
+     "text": "C.J. Fuller run for 3 yds to the Alab 49",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:47",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 6 yds to the Alab 43",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "10:13",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "228"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Hunter Renfrow",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "9:36",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson punt for 38 yds, downed at the Alab 5",
+     "type": "Punt",
+     "period": 3,
+     "clock": "9:14",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 7 yards, 1:01",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "9:14",
+    "yardLine": 5,
+    "text": "ALA 5"
+   },
+   "plays": [
+    {
+     "text": "Bo Scarbrough run for 3 yds to the Alab 8",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:14",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to ArDarius Stewart",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:33",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 8,
+      "yardsToEndzone": 92,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Hurts run for 4 yds to the Alab 12",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:27",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 8,
+      "yardsToEndzone": 92,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "JK Scott punt for 30 yds, punt out-of-bounds at the Alab 42",
+     "type": "Punt",
+     "period": 3,
+     "clock": "8:13",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 12,
+      "yardsToEndzone": 88,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "4 plays, 42 yards, 1:03",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "8:13",
+    "yardLine": 42,
+    "text": "ALA 42"
+   },
+   "plays": [
+    {
+     "text": "Deshaun Watson pass complete to Deon Cain for 14 yds to the Alab 28 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "8:13",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "228"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Deshaun Watson run for 4 yds to the Alab 24",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:48",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "228"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Jordan Leggett",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "7:24",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hunter Renfrow 24 Yd pass from Deshaun Watson (Greg Huegel Kick)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "7:10",
+     "home": 17,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "228"
+     },
+     "yards": 24
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 0 yards, 1:10",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "7:10",
+    "yardLine": 32,
+    "text": "ALA 32"
+   },
+   "plays": [
+    {
+     "text": "Greg Huegel kickoff for 63 yds , ArDarius Stewart return for 30 yds to the Alab 32",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "7:10",
+     "home": 17,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 30
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to ArDarius Stewart",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "7:03",
+     "home": 17,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Hurts pass complete to Bo Scarbrough for no gain to the Alab 32",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "6:54",
+     "home": 17,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to Gehrig Dieter",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "6:13",
+     "home": 17,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "JK Scott punt for 52 yds, fair catch by Artavis Scott at the Clem 16",
+     "type": "Punt",
+     "period": 3,
+     "clock": "6:00",
+     "home": 17,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "5 plays, 23 yards, 3:06",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "6:00",
+    "yardLine": 84,
+    "text": "CLEM 16"
+   },
+   "plays": [
+    {
+     "text": "Wayne Gallman run for 1 yd to the Clem 17",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:00",
+     "home": 17,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Deshaun Watson pass complete to Wayne Gallman for 13 yds to the Clem 30 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "5:21",
+     "home": 17,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "228"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Wayne Gallman run for 2 yds to the Clem 32",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:53",
+     "home": 17,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "228"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Deshaun Watson sacked by Ryan Anderson for a loss of 7 yards to the Clem 25",
+     "type": "Sack",
+     "period": 3,
+     "clock": "4:16",
+     "home": 17,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "228"
+     },
+     "yards": -7
+    },
+    {
+     "text": "Deshaun Watson run for 14 yds to the Clem 39",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:42",
+     "home": 17,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Andy Teasdall punt for 40 yds, downed at the Alab 21",
+     "type": "Punt",
+     "period": 3,
+     "clock": "2:54",
+     "home": 17,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "4 plays, 79 yards, 1:01",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "2:54",
+    "yardLine": 21,
+    "text": "ALA 21"
+   },
+   "plays": [
+    {
+     "text": "Bo Scarbrough run for 6 yds to the Alab 27",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:54",
+     "home": 17,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Bo Scarbrough run for 5 yds to the Alab 32 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:34",
+     "home": 17,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to Calvin Ridley",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "2:07",
+     "home": 17,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout ALABAMA, clock 02:03",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "2:03",
+     "home": 17,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "O.J. Howard 68 Yd pass from Jalen Hurts (Adam Griffith Kick)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "1:53",
+     "home": 24,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 68
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "9 plays, 72 yards, 2:53",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "1:53",
+    "yardLine": 72,
+    "text": "CLEM 28"
+   },
+   "plays": [
+    {
+     "text": "Adam Griffith kickoff for 61 yds , Artavis Scott return for 24 yds to the Clem 28",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "1:53",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Watson, Deshaun pass incomplete to Williams, Mike, PENALTY ALABAMA pass interference (Humphrey, Marlon) 15 yards to the CLEMSON43, NO PLAY, 1ST DOWN CLEMSON.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "1:47",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "228"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Deshaun Watson run for no gain to the Clem 43",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:36",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Deon Cain for 11 yds to the Alab 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "1:14",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "228"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Artavis Scott",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "1:01",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Deon Cain for 12 yds to the Alab 34 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:56",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "228"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Deshaun Watson pass complete to Jordan Leggett for 17 yds to the Alab 17 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:41",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "228"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for 9 yds to the Alab 8",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:00",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "228"
+     },
+     "yards": 9
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 17,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson run for 4 yds to the Alab 4 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "15:00",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "228"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Wayne Gallman run for no gain to the Alab 4",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:33",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 4,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mike Williams 4 Yd pass from Deshaun Watson (Greg Huegel Kick)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "14:00",
+     "home": 24,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "228"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "4 plays, 18 yards, 1:46",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "14:00",
+    "yardLine": 31,
+    "text": "ALA 31"
+   },
+   "plays": [
+    {
+     "text": "Greg Huegel kickoff for 34 yds fair catch by Hale Hentges at the Alab 31",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "14:00",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Damien Harris run for 13 yds to the Alab 44 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:00",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "333"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Jalen Hurts run for no gain to the Alab 44",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:19",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to Calvin Ridley",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "13:07",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Hurts pass complete to O.J. Howard for 5 yds to the Alab 49",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "13:01",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "JK Scott punt for 51 yds for a touchback",
+     "type": "Punt",
+     "period": 4,
+     "clock": "12:14",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "3 plays, 1 yard, 1:44",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "12:14",
+    "yardLine": 80,
+    "text": "CLEM 20"
+   },
+   "plays": [
+    {
+     "text": "Deshaun Watson sacked by Rashaan Evans and Jonathan Allen for a loss of 6 yards to the Clem 14",
+     "type": "Sack",
+     "period": 4,
+     "clock": "12:14",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "228"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Hunter Renfrow",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "11:27",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 16,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Wayne Gallman for 7 yds to the Clem 21",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "11:21",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 16,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "228"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Andy Teasdall punt for 39 yds, downed at the Alab 40",
+     "type": "Punt",
+     "period": 4,
+     "clock": "10:30",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 6 yards, 1:30",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "10:30",
+    "yardLine": 40,
+    "text": "ALA 40"
+   },
+   "plays": [
+    {
+     "text": "Jalen Hurts run for 3 yds to the Alab 43",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:30",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Joshua Jacobs run for 3 yds to the Alab 46",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:59",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jalen Hurts run for no gain to the Alab 46",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:30",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "JK Scott punt for 32 yds, punt out-of-bounds at the Clem 22",
+     "type": "Punt",
+     "period": 4,
+     "clock": "9:00",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "6 plays, 10 yards, 1:24",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "9:00",
+    "yardLine": 78,
+    "text": "CLEM 22"
+   },
+   "plays": [
+    {
+     "text": "Deshaun Watson run for 3 yds to the Clem 25",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:00",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Artavis Scott",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "8:32",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout CLEMSON, clock 08:28",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "8:28",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Hunter Renfrow for 7 yds to the Clem 32 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "8:28",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Mike Williams",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "8:04",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Jordan Leggett",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "7:59",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Jordan Leggett",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "7:47",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Andy Teasdall punt for 39 yds, punt out-of-bounds at the Alab 29",
+     "type": "Punt",
+     "period": 4,
+     "clock": "7:36",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 3 yards, 1:03",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "7:36",
+    "yardLine": 29,
+    "text": "ALA 29"
+   },
+   "plays": [
+    {
+     "text": "Damien Harris run for 3 yds to the Alab 32",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:36",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to Gehrig Dieter",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:59",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Hurts pass incomplete to ArDarius Stewart",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:51",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "JK Scott punt for 56 yds, downed at the Clem 12",
+     "type": "Punt",
+     "period": 4,
+     "clock": "6:33",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "6 plays, 88 yards, 1:55",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "6:33",
+    "yardLine": 88,
+    "text": "CLEM 12"
+   },
+   "plays": [
+    {
+     "text": "Deshaun Watson pass complete to Wayne Gallman for 9 yds to the Clem 21",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "6:33",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 88,
+      "team": "228"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Deshaun Watson run for 5 yds to the Clem 26 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:14",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Deshaun Watson pass complete to Jordan Leggett for 17 yds to the Clem 43 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "5:49",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "228"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 26 yds to the ALABAMA 31 for a 1ST down ALABAMA Penalty, Unsportsmanlike Conduct (Da'Ron Payne) to the Alab 16 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "5:32",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "228"
+     },
+     "yards": 41
+    },
+    {
+     "text": "Deshaun Watson run for 15 yds to the Alab 1 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:07",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "228"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Wayne Gallman 1 Yd Run (Greg Huegel Kick)",
+     "type": "Rushing Touchdown",
+     "period": 4,
+     "clock": "4:38",
+     "home": 24,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "228"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "6 plays, 68 yards, 2:31",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "4:38",
+    "yardLine": 32,
+    "text": "ALA 32"
+   },
+   "plays": [
+    {
+     "text": "Greg Huegel kickoff for 33 yds fair catch by Cam Sims at the Alab 32",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "4:38",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Hurts pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "4:38",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jalen Hurts pass complete to Damien Harris for a loss of 6 yards to the Alab 26",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "4:21",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Jalen Hurts pass complete to ArDarius Stewart for 15 yds to the Alab 41",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "3:37",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 16,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "333"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Damien Harris run for 5 yds to the Alab 46 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:11",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "ArDarius Stewart pass complete to O.J. Howard for 24 yds to the Clem 30 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:41",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "333"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Jalen Hurts 30 Yd Run (Adam Griffith Kick)",
+     "type": "Rushing Touchdown",
+     "period": 4,
+     "clock": "2:07",
+     "home": 31,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "333"
+     },
+     "yards": 30
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "9 plays, 68 yards, 2:06",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "2:07",
+    "yardLine": 68,
+    "text": "CLEM 32"
+   },
+   "plays": [
+    {
+     "text": "Adam Griffith kickoff for 53 yds , C.J. Fuller return for 20 yds to the Clem 32",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "2:07",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Deshaun Watson pass complete to Jordan Leggett for 5 yds to the Clem 37",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:01",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 24 yds to the Alab 39 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:56",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "228"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for a loss of 4 yards to the Alab 33 to Wayne Gallman for 10 yds to the Alab 33",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:41",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "228"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Deshaun Watson run for 1 yd to the Alab 32",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:01",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Deshaun Watson pass complete to Hunter Renfrow for 6 yds to the Alab 26 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:28",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "228"
+     },
+     "yards": 6
+    },
+    {
+     "text": "TEAM pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:20",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Jordan Leggett for 17 yds to the Alab 9 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:19",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "228"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Timeout CLEMSON, clock 00:14",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:14",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Jordan Leggett",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:14",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 9,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Watson, Deshaun pass incomplete to Williams, Mike, PENALTY ALABAMA pass interference (Averett, Anthony) 7 yards to the ALABAMA2, NO PLAY, 1ST DOWN CLEMSON.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:09",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "228"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Hunter Renfrow 2 Yd pass from Deshaun Watson (Greg Huegel Kick)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "0:01",
+     "home": 31,
+     "away": 35,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "228"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "1 play, -1 yard, 0:01",
+   "result": "End of Game",
+   "start": {
+    "period": 4,
+    "clock": "0:01",
+    "yardLine": 54,
+    "text": "CLEM 46"
+   },
+   "plays": [
+    {
+     "text": "Greg Huegel on-side kick recovered by CLEMSON at the Clem 46",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:01",
+     "home": 31,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TEAM run for a loss of 1 yard to the Clem 45",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:00",
+     "home": 31,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "228"
+     },
+     "yards": -1
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Game",
+     "period": 4,
+     "clock": "0:00",
+     "home": 31,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 54,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "228": [],
+  "333": []
+ }
+}

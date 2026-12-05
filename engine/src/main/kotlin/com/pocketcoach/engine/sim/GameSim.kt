@@ -37,6 +37,15 @@ data class GameSetup(
     val adviceQuality: Int = 70,
     /** How often the computer head coach takes the OC's 4th-down suggestion (percent). */
     val ocTrust: Int = 60,
+    /**
+     * Movement dice separate from the game's dice, reseeded per play. Then drawing a play never changes the game,
+     * so every snap can be recorded for instant replay. False only for games saved mid-game before this existed.
+     */
+    val separateAnimRng: Boolean = true,
+    /** Record the dots of every scrimmage play (for replays and highlights), not just the ones shown live. */
+    val recordAnims: Boolean = true,
+    /** With [recordAnims]: record the dots of only this play (by play-by-play index), or -1 for all. */
+    val animateOnly: Int = -1,
 )
 
 /** One input to a game, recorded so a game in progress can be saved and rebuilt. */
@@ -78,6 +87,9 @@ class StatLine {
 
 class TeamStats {
     var firstDowns = 0; var passYds = 0; var rushYds = 0; var turnovers = 0; var plays = 0; var sacks = 0
+    var thirdAtt = 0; var thirdConv = 0; var fourthAtt = 0; var fourthConv = 0
+    var penalties = 0; var penaltyYds = 0
+    var passAtt = 0; var passComp = 0; var rushAtt = 0
     val totalYds get() = passYds + rushYds
 }
 
@@ -112,7 +124,10 @@ class GameSim(val setup: GameSetup) {
     }
 
     private val rng = Random(setup.seed)
-    private val resolver = PlayResolver(rng)
+    private val animRng = SwappableRandom(Random(setup.seed))
+    private val resolver = PlayResolver(rng, if (setup.separateAnimRng) animRng else rng)
+    /** True while sim-to-end runs, so the instant result stays instant. */
+    private var fastForward = false
     /** Advice has its own dice so asking for it never changes what happens on the field. */
     private val adviceRng = Random(setup.seed xor 0x5EED5EEDL)
 
@@ -143,6 +158,15 @@ class GameSim(val setup: GameSetup) {
     val homeStats = TeamStats()
     val awayStats = TeamStats()
     val scoringSummary = mutableListOf<String>()
+    /** The whole play-by-play, oldest first. */
+    val plays = mutableListOf<PlayRecord>()
+    /** Every possession, oldest first (for the drive chart). */
+    val drives = mutableListOf<DriveRecord>()
+    private var drive: DriveRecord? = null
+    /** Points per quarter: index 0..3 = Q1..Q4, 4 = all overtimes. */
+    private val periodPoints = Array(5) { IntArray(2) }
+    fun pointsByPeriod(side: TeamSide): List<Int> = periodPoints.map { it[side.ordinal] }
+    fun possessionSeconds(side: TeamSide) = drives.filter { it.team == side }.sumOf { it.seconds }
 
     private enum class Phase { KICKOFF, SCRIMMAGE, PAT, OVER }
     private var phase = Phase.KICKOFF
@@ -183,6 +207,50 @@ class GameSim(val setup: GameSetup) {
         openingReceiver = TeamSide.AWAY
         possession = TeamSide.AWAY
     }
+
+    // ---------- play-by-play and drives ----------
+
+    private class Before(
+        val period: String, val clock: Int, val offense: TeamSide, val down: Int, val distance: Int, val ballOn: Int,
+        val situation: String, val margin: Int, val quarter: Int, val overtime: Int, val drive: Int,
+    )
+
+    private fun snapshot(situational: Boolean = true): Before {
+        val d = when (down) { 1 -> "1st"; 2 -> "2nd"; 3 -> "3rd"; else -> "4th" }
+        val dist = if (ballOn + distance >= 100) "goal" else distance.toString()
+        return Before(periodText(), clock, possession, down, distance, ballOn,
+            if (situational) "$d & $dist at ${yardText(ballOn)}" else "",
+            score(possession) - score(possession.other()), quarter, overtime, (drive ?: drives.lastOrNull())?.index ?: -1)
+    }
+
+    private fun record(b: Before, kind: PlayKind, text: String, events: Set<GameEvent>, type: PlayType? = null, yards: Int = 0, anim: PlayAnim? = null, user: Boolean = false, driveIdx: Int = b.drive) {
+        plays += PlayRecord(
+            index = plays.size, period = b.period, clock = b.clock, offense = b.offense, down = b.down, distance = b.distance,
+            ballOn = b.ballOn, situation = b.situation, text = text, kind = kind, type = type, yards = yards, events = events,
+            drive = driveIdx, anim = anim, userInvolved = user, marginBefore = b.margin,
+            quarterNumber = b.quarter, overtime = b.overtime,
+        )
+    }
+
+    private fun gameSeconds() = if (overtime > 0) 3600 else (quarter - 1) * 900 + (900 - clock)
+
+    private fun openDrive() {
+        closeDrive("End of possession")
+        if (phase == Phase.OVER) return
+        drive = DriveRecord(drives.size, possession, periodText(), clock, ballOn.coerceIn(1, 99), gameSeconds()).also { drives += it }
+    }
+
+    private fun closeDrive(result: String, endBallOn: Int = ballOn) {
+        val d = drive ?: return
+        d.result = result
+        d.endBallOn = endBallOn.coerceIn(0, 100)
+        d.endElapsed = gameSeconds()
+        drive = null
+    }
+
+    /** Plays worth showing again, best first. */
+    fun highlights(limit: Int = 5): List<PlayRecord> =
+        plays.filter { it.highlightScore >= 30 }.sortedByDescending { it.highlightScore }.take(limit)
 
     // ---------- control ----------
 
@@ -389,6 +457,7 @@ class GameSim(val setup: GameSetup) {
         if (side == TeamSide.HOME) homeTimeouts-- else awayTimeouts--
         clockRunning = false
         log += "Timeout, ${team(side).info.abbr}."
+        record(snapshot(false), PlayKind.TIMEOUT, "Timeout, ${team(side).info.abbr}.", setOf(GameEvent.TIMEOUT))
         return true
     }
 
@@ -403,12 +472,15 @@ class GameSim(val setup: GameSetup) {
     /** Play clock hit zero: delay of game. */
     fun delayOfGame(): SnapOutcome {
         actions += GameAction(GameAction.DELAY)
+        val b = snapshot()
         val before = ballOn
         ballOn = max(1, ballOn - 5)
         distance += before - ballOn
         clockRunning = false
         val t = "Delay of game, 5 yards."
         log += t
+        stats(possession).let { it.penalties++; it.penaltyYds += before - ballOn }
+        record(b, PlayKind.PENALTY, t, setOf(GameEvent.PENALTY))
         return SnapOutcome(t, null, setOf(GameEvent.PENALTY), before, possession, true)
     }
 
@@ -467,12 +539,15 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun simToEndInner() {
+        fastForward = true
         var guard = 0
         while (!isOver && guard++ < 2000) {
             if (phase == Phase.SCRIMMAGE && down == 4) forcedGo = false
             simNextInner(false)
         }
         if (!isOver) phase = Phase.OVER
+        closeDrive("End of game")
+        fastForward = false
     }
 
     // ---------- scrimmage ----------
@@ -488,8 +563,14 @@ class GameSim(val setup: GameSetup) {
     private fun runScrimmage(off: OffenseCall, def: DefPlay, look: DefLook, user: Boolean, withAnimation: Boolean = true): SnapOutcome {
         val beforeBall = ballOn
         val beforePoss = possession
-        val ctx = context(off, def, withAnimation)
+        if (drive == null) openDrive()
+        val b = snapshot()
+        val makeAnim = withAnimation || (setup.recordAnims && setup.separateAnimRng && !fastForward && (setup.animateOnly < 0 || setup.animateOnly == plays.size))
+        if (setup.separateAnimRng) animRng.inner = Random(setup.seed * 31 + plays.size * 7919L + 17)
+        val ctx = context(off, def, makeAnim)
         val r = resolver.resolve(ctx, look)
+        val wasDown = down
+        drive?.let { it.plays++ }
         clearPrepared()
         forcedGo = false
         fourthSuggested = false
@@ -508,6 +589,7 @@ class GameSim(val setup: GameSetup) {
             PlayType.PENALTY -> {
                 events += GameEvent.PENALTY
                 val p = r.penalty!!
+                stats(if (p.onOffense) possession else possession.other()).let { it.penalties++; it.penaltyYds += abs(p.yards) }
                 val newBall = (ballOn + p.yards).coerceIn(1, 99).let {
                     // Half the distance to the goal rule.
                     if (p.yards > 0 && it >= 100) (ballOn + (100 - ballOn) / 2) else if (p.yards < 0 && ballOn + p.yards < 1) max(1, ballOn / 2) else it
@@ -522,10 +604,11 @@ class GameSim(val setup: GameSetup) {
                 offStats.turnovers++
                 val spot = (ballOn + r.yards).coerceIn(1, 99)
                 val defenseBallOn = 100 - spot + r.turnoverReturn
+                closeDrive(if (r.type == PlayType.INTERCEPTION) "Interception" else "Fumble", spot)
                 changePossession(defenseBallOn.coerceIn(1, 100))
                 if (ballOn >= 100) {
-                    text += ""
                     touchdown(events)
+                    drives.lastOrNull()?.result = "Defensive touchdown"
                 }
                 clockRunning = false
             }
@@ -551,6 +634,7 @@ class GameSim(val setup: GameSetup) {
                     if (down > 4) {
                         text += " Turnover on downs."
                         events += GameEvent.TURNOVER
+                        closeDrive("Downs")
                         changePossession(100 - ballOn)
                         clockRunning = false
                     }
@@ -561,11 +645,17 @@ class GameSim(val setup: GameSetup) {
                 }
             }
         }
+        if (r.type != PlayType.PENALTY) {
+            val converted = GameEvent.FIRST_DOWN in events || (GameEvent.TOUCHDOWN in events && GameEvent.TURNOVER !in events)
+            if (wasDown == 3) { offStats.thirdAtt++; if (converted) offStats.thirdConv++ }
+            if (wasDown == 4) { offStats.fourthAtt++; if (converted) offStats.fourthConv++ }
+        }
         log += text
+        record(b, if (r.type == PlayType.PENALTY) PlayKind.PENALTY else PlayKind.SCRIMMAGE, text, events, r.type, r.yards, r.anim, user)
         val end = endOfPeriodIfNeeded(null)
         val allEvents = events + (end?.events ?: emptySet())
         val fullText = if (end != null) "$text ${end.text}" else text
-        return SnapOutcome(fullText, r.anim, allEvents, beforeBall, beforePoss, user)
+        return SnapOutcome(fullText, if (withAnimation) r.anim else null, allEvents, beforeBall, beforePoss, user)
     }
 
     private fun recordStats(r: PlayResult, ts: TeamStats) {
@@ -574,14 +664,16 @@ class GameSim(val setup: GameSetup) {
             PlayType.RUN, PlayType.SCRAMBLE -> {
                 r.ballCarrierId?.let { val l = line(it); l.rushAtt++; l.rushYds += r.yards; if (ballOn + r.yards >= 100) l.rushTd++ }
                 ts.rushYds += r.yards
+                ts.rushAtt++
             }
             PlayType.PASS_COMPLETE -> {
+                ts.passAtt++; ts.passComp++
                 r.passerId?.let { val l = line(it); l.passAtt++; l.passComp++; l.passYds += r.yards; if (ballOn + r.yards >= 100) l.passTd++ }
                 r.ballCarrierId?.let { val l = line(it); l.rec++; l.recYds += r.yards; if (ballOn + r.yards >= 100) l.recTd++ }
                 ts.passYds += r.yards
             }
-            PlayType.INCOMPLETE -> r.passerId?.let { line(it).passAtt++ }
-            PlayType.INTERCEPTION -> r.passerId?.let { val l = line(it); l.passAtt++; l.ints++ }
+            PlayType.INCOMPLETE -> { ts.passAtt++; r.passerId?.let { line(it).passAtt++ } }
+            PlayType.INTERCEPTION -> { ts.passAtt++; r.passerId?.let { val l = line(it); l.passAtt++; l.ints++ } }
             PlayType.SACK -> ts.passYds += r.yards
             PlayType.FUMBLE_LOST -> if (r.passerId != null && r.ballCarrierId != r.passerId) {
                 r.passerId.let { val l = line(it); l.passAtt++; l.passComp++ }
@@ -610,10 +702,12 @@ class GameSim(val setup: GameSetup) {
         // The unit coming off the field gets a breather.
         if (possession == TeamSide.HOME) homeFatigue = max(0.0, homeFatigue - 0.25) else awayFatigue = max(0.0, awayFatigue - 0.25)
         if (overtime > 0) otPossessionEnded()
+        openDrive()
     }
 
     private fun addScore(side: TeamSide, pts: Int) {
         if (side == TeamSide.HOME) homeScore += pts else awayScore += pts
+        periodPoints[if (overtime > 0) 4 else (quarter - 1).coerceIn(0, 3)][side.ordinal] += pts
     }
 
     private fun scoreLine(what: String, side: TeamSide) {
@@ -625,6 +719,7 @@ class GameSim(val setup: GameSetup) {
         addScore(possession, 6)
         events += GameEvent.TOUCHDOWN
         scoreLine("touchdown", possession)
+        closeDrive("Touchdown", 100)
         phase = Phase.PAT
         clockRunning = false
     }
@@ -632,6 +727,7 @@ class GameSim(val setup: GameSetup) {
     private fun safety(events: MutableSet<GameEvent>) {
         addScore(possession.other(), 2)
         events += GameEvent.SAFETY
+        closeDrive("Safety", 0)
         scoreLine("safety", possession.other())
         kickingTeam = possession
         phase = Phase.KICKOFF
@@ -642,6 +738,7 @@ class GameSim(val setup: GameSetup) {
 
     private fun pat(two: Boolean): SnapOutcome {
         val side = possession
+        val b = snapshot(false)
         val events = mutableSetOf<GameEvent>()
         val text: String
         if (overtime >= 3 || two) {
@@ -656,6 +753,7 @@ class GameSim(val setup: GameSetup) {
             if (good) { addScore(side, 2); events += GameEvent.TWO_POINT_GOOD }
             text = if (good) "Two-point try is GOOD!" else "Two-point try fails."
             if (good) scoreLine("2-pt conversion", side)
+            if (overtime >= 3) closeDrive(if (good) "2-pt conversion" else "Failed 2-pt", if (good) 100 else 97)
         } else {
             val k = team(side).kicker.ratings
             val good = rng.nextDouble() < (0.9 + (k.kickAccuracy - 60) / 400.0).coerceIn(0.85, 0.995)
@@ -663,6 +761,7 @@ class GameSim(val setup: GameSetup) {
             text = if (good) "Extra point is good." else "Extra point is NO GOOD!"
         }
         log += text
+        record(b, PlayKind.PAT, text, events)
         if (overtime > 0) {
             phase = Phase.SCRIMMAGE
             changePossession(75)
@@ -676,6 +775,7 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun kickoff(): SnapOutcome {
+        val b = snapshot(false)
         val receiving = kickingTeam.other()
         val k = team(kickingTeam).kicker.ratings
         val events = mutableSetOf(GameEvent.KICKOFF)
@@ -697,8 +797,10 @@ class GameSim(val setup: GameSetup) {
         }
         down = 1; distance = 10; drivePlays = 0
         phase = Phase.SCRIMMAGE
+        openDrive()
         if (ballOn >= 100) touchdown(events)
         log += text
+        record(b, PlayKind.KICKOFF, text, events, driveIdx = drives.lastOrNull()?.index ?: -1)
         val end = endOfPeriodIfNeeded(null)
         return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), ballOn, receiving, false)
     }
@@ -708,6 +810,8 @@ class GameSim(val setup: GameSetup) {
         val p = offenseTeam.punter.ratings
         val events = mutableSetOf(GameEvent.PUNT)
         val before = ballOn
+        val b = snapshot()
+        closeDrive("Punt")
         val kicker = possession
         var dist = (40 + (p.kickPower - 70) / 3.0 + rng.nextDouble() * 12 - 6).toInt()
         val landing = ballOn + dist
@@ -724,6 +828,7 @@ class GameSim(val setup: GameSetup) {
         clock = max(0, clock - 7)
         clockRunning = false
         log += text
+        record(b, PlayKind.PUNT, text, events)
         val end = endOfPeriodIfNeeded(null)
         return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), before, kicker, false)
     }
@@ -736,6 +841,8 @@ class GameSim(val setup: GameSetup) {
         val good = rng.nextDouble() < p
         val before = ballOn
         val side = possession
+        val b = snapshot()
+        closeDrive(if (good) "Field goal" else "Missed FG")
         val events = mutableSetOf<GameEvent>()
         val text: String
         clock = max(0, clock - 5)
@@ -757,6 +864,7 @@ class GameSim(val setup: GameSetup) {
             if (overtime > 0) changePossession(75) else changePossession(max(20, 100 - (before - 7)))
         }
         log += text
+        record(b, PlayKind.FIELD_GOAL, text, events)
         val end = endOfPeriodIfNeeded(null)
         return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), before, side, false)
     }
@@ -771,6 +879,7 @@ class GameSim(val setup: GameSetup) {
         }
         if (overtime > 0) return null
         if (clock > 0 || phase == Phase.PAT) return null
+        val b = snapshot(false)
         val events = mutableSetOf(GameEvent.END_QUARTER)
         val text: String
         when (quarter) {
@@ -780,6 +889,7 @@ class GameSim(val setup: GameSetup) {
                 text = "End of the ${if (quarter == 2) "1st" else "3rd"} quarter."
             }
             2 -> {
+                closeDrive("End of half")
                 quarter = 3
                 clock = 900
                 homeTimeouts = 3; awayTimeouts = 3
@@ -792,11 +902,13 @@ class GameSim(val setup: GameSetup) {
             }
             else -> {
                 if (homeScore != awayScore) {
+                    closeDrive("End of game")
                     phase = Phase.OVER
                     overAnnounced = true
                     events += GameEvent.GAME_OVER
                     text = "Final."
                 } else {
+                    closeDrive("End of regulation")
                     startOvertime()
                     text = "Tied at the end of regulation. Overtime!"
                 }
@@ -804,6 +916,7 @@ class GameSim(val setup: GameSetup) {
         }
         clockRunning = false
         log += text
+        record(b, PlayKind.PERIOD, text, events)
         return SnapOutcome(listOfNotNull(prefix, text).joinToString(" "), null, events, ballOn, possession, false)
     }
 
@@ -815,6 +928,7 @@ class GameSim(val setup: GameSetup) {
         phase = Phase.SCRIMMAGE
         ballOn = 75; down = 1; distance = 10
         homeTimeouts = 1; awayTimeouts = 1
+        openDrive()
     }
 
     private fun otPossessionEnded() {
@@ -823,6 +937,7 @@ class GameSim(val setup: GameSetup) {
             if (homeScore != awayScore) {
                 phase = Phase.OVER
                 log += "Final in overtime."
+                closeDrive("End of game")
                 return
             }
             overtime++

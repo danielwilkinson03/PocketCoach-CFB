@@ -6,9 +6,11 @@ plays are decided and shown, the clock, and what each role controls.
 Visual style, sound and vibration live in `look-and-feel.md`; this file sets the
 gameplay rules behind them.
 
-Design goal (Daniel): **as realistic as possible, strategy first.** Reading the
-field and picking the right call should matter more than luck, but football's
-randomness (a dropped pass, a missed tackle) is still there.
+Design goal (Daniel): **as realistic as possible, like real college football.**
+Strategy is key: reading the field and picking the right call usually wins the
+snap. But sometimes a player is so good it doesn't matter what was called (an
+elite receiver wins against perfect coverage), and sometimes stuff just happens
+(a tipped ball, a fumble, a missed tackle).
 
 ## Before kickoff: how much do you play? (decided)
 Before every game the player picks one of three modes:
@@ -88,7 +90,10 @@ Each snap is simulated player by player, not rolled as one number:
    carrier vs tacklers, using player ratings (`world-data.md`).
 3. **Energy, injuries, weather and crowd:** tired players perform worse; road
    crowds can cause false starts and slow communication on big downs.
-4. **A small amount of chance:** drops, tipped balls, fumbles, penalties.
+4. **Star power:** big talent gaps can override the call matchup. A great player
+   can beat a bad call; a mismatch in the trenches shows up whatever is called.
+5. **Real chance:** drops, tipped balls, fumbles, penalties and the odd broken
+   play, at realistic rates.
 
 The result is a full set of player movements, which is exactly what the dots
 show. Nothing on screen is invented after the fact.
@@ -101,14 +106,18 @@ show. Nothing on screen is invented after the fact.
 - **Replay** button on the last play; big plays (touchdowns, turnovers, long
   gains) offer an automatic slow replay.
 
-## Clock and tempo
-Defaults chosen for realism; Daniel can change these.
-- The **game clock stops while you choose a play**, then runs off the realistic
-  amount for the play and tempo (huddle, hurry-up or milking the clock). Clock
-  rules follow college football (clock stops on first downs late in halves, etc.).
-- A **play clock** counts down in real time while you choose, with the heartbeat
-  vibration under 5 seconds. Letting it hit zero is a delay of game.
-  A setting offers Relaxed (longer play clock) or Off for casual play.
+## Clock and tempo (decided)
+- **Both clocks run in real time**, like a real game: while you choose a play the
+  **play clock** counts down (40 seconds, or 25 after certain stoppages), and the
+  **game clock** keeps running whenever real college rules say it would (for
+  example after a run that stays in bounds). Choosing quickly saves clock;
+  dawdling burns it. The hurry-up / milk-the-clock tempo affects this too.
+- The play clock running out is a delay of game. Heartbeat vibration under
+  5 seconds (see `look-and-feel.md`).
+- **Pause** stops both clocks but **hides the play menus and the field**, so
+  pausing can't be used to study the defense or think for free.
+- Clock rules follow college football (clock stops on incompletions, out of
+  bounds, and briefly on first downs, etc.).
 - **Timeouts:** 3 per half, used by whoever controls game management (see Roles).
 
 ## Roles in the game (decided)
@@ -134,12 +143,11 @@ Kickoffs, punts and field goals are mostly automatic. The player decides
 whether to go for it, punt or kick (whoever has big decisions), and can call a
 fake or onside kick as a special play.
 
-## Assistant advice
-Default: **off**. A setting turns on a "coach in your headset" line that
-suggests a concept each snap ("They're showing blitz. Try a screen."). It can be
-ignored. Useful for new players and early seasons.
-
-## Still open
-- Daniel has not yet answered: should the clock and play clock work as above, and
-  should headset advice be on or off by default? The defaults above stand until
-  he says otherwise.
+## Assistant advice (decided)
+Advice comes from the other coaches on your staff, like a real headset:
+- **As OC or DC:** your **head coach** chimes in with suggestions ("They're
+  showing blitz. Try a screen." or "Let's run the ball and burn clock.").
+- **As HC:** your **coordinators** suggest on big decisions and game plan ("I like
+  going for it here, coach." or "Their corner keeps cheating inside.").
+- Advice is optional to follow. Its quality depends on that coach's ratings, so a
+  good staff gives better advice. A setting can turn it off.

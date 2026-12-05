@@ -195,6 +195,7 @@ object Exhibition {
             neutralSite = cfg.venue == Venue.NEUTRAL,
             adviceQuality = TeamFactory.coachRating(me.prestige, cfg.seed),
             start = sc?.let { startFor(it, userSide) },
+            scouting = true,
         )
     }
 

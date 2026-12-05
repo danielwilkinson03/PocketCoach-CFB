@@ -161,6 +161,7 @@ object Historic {
             neutralSite = g.neutral,
             adviceQuality = (userRating - 15).coerceIn(50, 85),
             start = start(g),
+            scouting = true,
         )
     }
 

@@ -203,6 +203,8 @@ class Career(
     var desk: NewsDesk = NewsDesk(),
     /** Your play-calling tendencies from recent games, which opponents study (save version 5+). */
     var userFilm: com.pocketcoach.engine.sim.TendencyFilm? = null,
+    /** Press conferences and player storylines (save version 6+). */
+    var media: MediaState = MediaState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -216,7 +218,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 5
+        const val CURRENT_SAVE_VERSION = 6
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
     }
 }

@@ -28,8 +28,8 @@ class GameTeam(
     val offTendencies: Set<OffTendency>,
     /** Can change at halftime (adjustments). */
     var gamePlan: Set<GamePlanPoint> = emptySet(),
-    /** -1 low, 0 OK, 1 high team chemistry. */
-    val chemistry: Int = 0,
+    /** -1 low, 0 OK, 1 high team chemistry (a fired-up opponent plays at +1). */
+    var chemistry: Int = 0,
 ) {
     private val byId = players.associateBy { it.id }
 

@@ -39,6 +39,7 @@ sealed interface Screen {
     data object Staff : Screen
     data object Carousel : Screen
     data object Nil : Screen
+    data object Facilities : Screen
     data class News(val back: Screen = Hub()) : Screen
     data class PreviewShow(val back: Screen = Hub()) : Screen
 }

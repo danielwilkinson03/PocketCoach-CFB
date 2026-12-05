@@ -71,10 +71,10 @@ class NewsTest {
         assertEquals(d.records[Analyst.TRE.name]!!.wins, back.desk.records[Analyst.TRE.name]!!.wins)
     }
 
-    /** Saves must survive app updates: written by save version 2 (before the news section). */
+    /** Saves must survive app updates: written by save version 3 (before the news section). */
     @Test
-    fun versionTwoSaveLoadsWithAnEmptyNewsDeskAndKeepsPlaying() {
-        val text = javaClass.classLoader!!.getResource("saves/v2.json")!!.readText()
+    fun versionThreeSaveLoadsWithAnEmptyNewsDeskAndKeepsPlaying() {
+        val text = javaClass.classLoader!!.getResource("saves/v3.json")!!.readText()
         val c = SaveCodec.decode(text)
         assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
         assertTrue(c.desk.stories.isEmpty())

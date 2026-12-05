@@ -31,7 +31,10 @@ object SaveCodec {
         { it },
         // 3 -> 4: news section (stories, poll movement, preview-show pick records). Starts empty.
         { it },
-        // 4 -> 5: press conferences and player storylines ("media"); the default is an empty media state.
+        // 4 -> 5: opponents learn your tendencies. New fields (userFilm, liveGame.scouting) default to off/empty,
+        // so a game in progress from version 4 or older replays exactly as it was played.
+        { it },
+        // 5 -> 6: press conferences and player storylines ("media"); the default is an empty media state.
         { it },
     )
 

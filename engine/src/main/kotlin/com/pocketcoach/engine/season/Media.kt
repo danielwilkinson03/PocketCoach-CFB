@@ -96,7 +96,7 @@ class Storyline(
     val latest get() = chapters.lastOrNull() ?: ""
 }
 
-/** Press conferences and player storylines (save version 5+). */
+/** Press conferences and player storylines (save version 6+). */
 @Serializable
 class MediaState(
     var press: PressConference? = null,

@@ -27,6 +27,9 @@ object SaveCodec {
         // offseason steps and games in progress. Every new field has a
         // default that keeps an old save playing exactly as before (12-week season, generated teams).
         { it },
+        // 2 -> 3: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
+        // progress fills in the user's games from here on and simulates box scores for the rest).
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

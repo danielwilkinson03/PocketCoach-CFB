@@ -197,6 +197,8 @@ object SeasonEngine {
         game.homeScore = sim.homeScore
         game.awayScore = sim.awayScore
         applyResult(c, game)
+        NationalStats.recordUserGame(c, sim, game)
+        c.news.addAll(0, Honors.recordWatch(c, game.week))
         val won = game.winnerId() == c.userTeamId
         WeekPlanner.afterGame(c, sim, won)
         val opp = c.info(game.opponentOf(c.userTeamId))
@@ -245,6 +247,7 @@ object SeasonEngine {
             c.phase == SeasonPhase.CONF_CHAMP -> {
                 c.phase = SeasonPhase.POSTSEASON
                 Postseason.selectPlayoffAndBowls(c)
+                Honors.announceAwards(c)
                 if (c.userGameThisWeek() == null) Postseason.simRestOfPostseason(c)
             }
             c.phase == SeasonPhase.POSTSEASON -> {
@@ -332,6 +335,7 @@ object SeasonEngine {
     fun reviewSeason(c: Career) {
         if (c.history.any { it.season == c.season }) return
         c.phase = SeasonPhase.REVIEW
+        Honors.closeSeason(c)
         Goals.evaluate(c)
         val met = c.goals.count { it.met == true }
         val total = c.goals.size
@@ -354,6 +358,7 @@ object SeasonEngine {
             else -> "No postseason"
         }
         c.history += SeasonRecord(c.season, c.userTeamId, c.role, us.wins, us.losses, finish, met, total)
+        Honors.coachRing(c)
         c.offers = Jobs.offers(c).toMutableList()
         // Players reveal their development traits at season end.
         c.roster = c.roster.map { it.copy(devTraitRevealed = true) }.toMutableList()

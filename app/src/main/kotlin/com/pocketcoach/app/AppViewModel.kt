@@ -39,6 +39,7 @@ sealed interface Screen {
     data object Staff : Screen
     data object Carousel : Screen
     data object Nil : Screen
+    data class Honors(val tab: com.pocketcoach.app.ui.HonorsTab = com.pocketcoach.app.ui.HonorsTab.AWARDS) : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {

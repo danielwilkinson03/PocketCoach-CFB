@@ -1,0 +1,49 @@
+# Weekly practice and depth chart (design)
+
+Status: Agreed with the owner (December 2026).
+
+## Goal
+The week between games takes **2 to 4 minutes** on the phone. Every week has real decisions, and any part can be handed to the staff when the player just wants to get to the game.
+
+## Week hub screen
+One portrait screen with four big tiles, then a **Play Game** button:
+
+1. **Practice**
+2. **Game Plan**
+3. **Depth Chart**
+4. **Locker Room**
+
+Each tile shows a one-line status (for example "Plan set: Normal / Hard / Normal / Light") and has a **Let staff handle it** button. Untouched tiles are auto-filled by staff when the player taps Play Game.
+
+## Practice and fatigue
+- A Monday to Thursday plan, set **per position group** (QB, RB, WR, TE, OL, DL, LB, DB, special teams). Each group gets **Light**, **Normal**, **Hard** or **Rest** for each day.
+- Quick controls: "copy to all groups" and "same as last week", so a normal week takes a few taps.
+- **Rest individual players:** tap a player to rest them while their group still practices (for example practice the QBs but rest the starter). Resting a whole group is just setting it to Rest.
+- Harder days: faster development, more fatigue, higher injury risk. Resting: full recovery, no development, and a small rust penalty if a starter misses the whole week.
+- A team **energy bar** and per-group energy bars preview game-day energy for the chosen plan.
+- The player also picks a **focus** for the week (for example passing game, run defense) which gets most of the development gains.
+- Energy recovers between weeks; bye weeks recover more.
+
+## Game plan
+- A short scouting report on the opponent in plain sentences (for example "Blitzes often on 3rd down", "Weak against the run").
+- The player picks **2 or 3** points to prepare for. Each gives a small bonus on matching plays in the game.
+- More practice time on the game plan means a bigger bonus but less development.
+
+## Depth chart
+- A vertical list per position group, large rows dragged with the thumb.
+- Each row: name, class year, overall rating, energy, injury tag, morale face.
+- **Best lineup** button auto-sorts by rating, skipping injured players.
+- Warnings when a starter is injured or very tired.
+
+## Player morale and chemistry
+Goal: adds story and stakes without pulling focus from football. At most **one event per week** to respond to, and every event can be answered in one tap.
+- Each player shows a happy / neutral / upset face. Upset players play slightly worse and may transfer after the season.
+- Main causes: playing time compared to their rating and expectations, winning, and benching a star.
+- **Team chemistry** meter (low / OK / high). High chemistry gives a small boost in close games; low chemistry raises fumbles, penalties and missed assignments slightly. It rises with wins and fair playing time, falls with losing streaks and unhappy stars.
+- **Position group chemistry** (for example offensive line, secondary): grows when the same players start together week after week, so constant depth chart shuffling has a cost.
+- **Chemistry events**, shown in the Locker Room tile as a short card with 2 or 3 choices. Examples: a senior asks for more snaps; two receivers argue over targets; a team captain calls a players-only meeting after a loss; a freshman thinks about transferring. Each choice has a clear small effect.
+- Events are optional. Ignoring one lets staff pick a neutral answer.
+
+## Role limits
+- **Head coach:** controls all four tiles for the whole team.
+- **OC or DC:** controls practice focus, game plan and depth chart for their side of the ball only. The computer head coach sets practice intensity and handles the other side.

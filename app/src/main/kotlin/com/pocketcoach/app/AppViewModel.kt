@@ -47,6 +47,8 @@ sealed interface Screen {
     data object Scenarios : Screen
     data object HistoricList : Screen
     data class HistoricBrief(val id: String, val daily: Boolean = false) : Screen
+    data class Pros(val back: Screen = Hub(HubTab.CAREER)) : Screen
+    data class ProPlayer(val id: Int, val back: Screen) : Screen
     data class Clinic(val back: Screen) : Screen
     data class ClinicLesson(val id: String, val back: Screen) : Screen
     data class ClinicDrill(val kind: com.pocketcoach.engine.clinic.DrillKind, val back: Screen) : Screen

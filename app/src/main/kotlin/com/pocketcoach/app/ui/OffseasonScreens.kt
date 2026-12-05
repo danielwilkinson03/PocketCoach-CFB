@@ -88,10 +88,10 @@ fun OffseasonScreen(vm: AppViewModel) {
         ScreenHeader("${c.season + 1} offseason: ${c.offseasonStep.label}", onBack = null, right = { SmallButton("News") { vm.go(Screen.News(Screen.Offseason)) } })
         // Calendar strip.
         Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            listOf(OffseasonStep.PORTAL_KEEP, OffseasonStep.PORTAL, OffseasonStep.SIGNING, OffseasonStep.SPRING).forEach { s ->
+            listOf(OffseasonStep.PORTAL_KEEP, OffseasonStep.PORTAL, OffseasonStep.SIGNING, OffseasonStep.SPRING, OffseasonStep.DRAFT).forEach { s ->
                 val now = s == c.offseasonStep
                 val done = s.ordinal < c.offseasonStep.ordinal
-                MiniChip((if (done) "✓ " else "") + s.label.substringBefore(" ").replace("Keep", "Keep"), now, Modifier.weight(1f)) {}
+                MiniChip((if (done) "✓ " else "") + (if (s == OffseasonStep.DRAFT) "Draft" else s.label.substringBefore(" ")), now, Modifier.weight(1f)) {}
             }
         }
         when (c.offseasonStep) {
@@ -99,6 +99,7 @@ fun OffseasonScreen(vm: AppViewModel) {
             OffseasonStep.PORTAL -> PortalStep(vm, c)
             OffseasonStep.SIGNING -> SigningStep(vm, c)
             OffseasonStep.SPRING -> SpringStep(vm, c)
+            OffseasonStep.DRAFT -> DraftStep(vm, c)
             OffseasonStep.NONE -> Box(Modifier.weight(1f)) { BigButton("Back to the season", Modifier.fillMaxWidth().padding(14.dp)) { vm.go(Screen.Hub()) } }
         }
         @Suppress("UNUSED_VARIABLE") val unused = st
@@ -110,6 +111,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.KeepStep(vm: AppViewM
     val st = Recruiting.state(c)
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
         c.news.take(4).forEach { Text("• $it", style = PcType.small) }
+        NflJanuary(vm, c)
         if (c.role == Role.HC) {
             Gap()
             BigButton("Coaching staff", Modifier.fillMaxWidth(), sub = staffLine(c)) { vm.go(Screen.Staff) }
@@ -222,7 +224,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.SpringStep(vm: AppVie
             Text("Incoming signees join after spring; set the depth chart in week 1.", style = PcType.small.copy(color = Pc.Muted))
         }
     }
-    Box(Modifier.padding(14.dp)) { BigButton("Spring game and start ${c.season + 1}", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext(focus) } }
+    Box(Modifier.padding(14.dp)) { BigButton("Spring game, then NFL Draft night", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext(focus) } }
 }
 
 /** Coaching staff: your coordinators (or head coach), the budget, and the hiring pool. */
@@ -263,6 +265,7 @@ fun StaffScreen(vm: AppViewModel) {
 private fun CoachCard(co: Coach, actions: @Composable () -> Unit) {
     PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
         Text("${co.role.longLabel}: ${co.name}", style = PcType.bodyStrong)
+        if (co.alumNote.isNotBlank()) Text(co.alumNote, style = PcType.small.copy(color = Pc.Gold))
         Text("${co.scheme.label} · age ${co.age} · ${if (co.salaryK > 0) Recruiting.money(co.salaryK) + "/yr" else ""}", style = PcType.small)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Play calling ${co.calling}", style = PcType.small.copy(color = Pc.Gold))

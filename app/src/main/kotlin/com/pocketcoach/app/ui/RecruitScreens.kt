@@ -157,6 +157,7 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
                 p.motives.forEach { m ->
                     val g = Recruiting.grade(c, c.userTeamId, p, m)
                     Text("${m.label}: your grade ${letter(g)}", style = PcType.bodyStrong)
+                    if (m == com.pocketcoach.engine.season.Motive.PRO_PIPELINE) Text("${c.userTeam.school}: ${com.pocketcoach.engine.season.Pros.pipelineText(c, c.userTeamId)}", style = PcType.small)
                     Meter(g, height = 6.dp, color = if (g >= 75) Pc.Good else if (g >= 50) Pc.Gold else Pc.Bad)
                     Gap(4.dp)
                 }

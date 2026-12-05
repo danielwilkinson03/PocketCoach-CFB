@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays,
             safeties, tells, disguises, beatingLooks, selfScout,
             callingDefense, bigDecisions, quickPlay, historicMoments,
-            week, newsDesk, recruiting, nilPortal, facilities, media, career,
+            week, newsDesk, recruiting, nilPortal, facilities, media, career, nflDraft,
         )
     }
 
@@ -761,6 +761,7 @@ object ClinicLessons {
                     "Transfer portal" to "Keep your players, add transfers.",
                     "Signing Day" to "Final recruiting battles, then the class is set.",
                     "Spring practice" to "Pick a growth focus and settle position battles.",
+                    "NFL Draft" to "Watch your players get picked, then the new season starts.",
                 )),
             ),
             ClinicPage(
@@ -776,6 +777,41 @@ object ClinicLessons {
                 "What makes job offers better?",
                 listOf("Reputation", "Simming every game", "A bigger NIL budget"), 0,
                 "Schools make offers based on your reputation compared to their prestige.",
+            ),
+        ),
+    )
+
+    private val nflDraft = ClinicLesson(
+        id = "nfl_draft", chapter = ClinicChapter.PROGRAM, title = "The NFL Draft and your pros",
+        summary = "Juniors turning pro, draft night, NFL careers and alumni coming home.",
+        pages = listOf(
+            ClinicPage(
+                "Juniors deciding",
+                listOf(
+                    "In January, NFL scouts grade every senior and junior. Your juniors with a draft grade show where they're projected.",
+                    "Before the January 15 deadline, ask a junior to come back or let him decide. First-round talents almost always go; mid-round players often stay if your team is close and he's happy.",
+                ),
+            ),
+            ClinicPage(
+                "Draft night",
+                listOf(
+                    "After spring practice comes the 7-round, 257-pick draft. Tap through pick by pick, jump to your next player, or skip to the end.",
+                    "Seniors who go undrafted may still sign with an NFL team as free agents.",
+                ),
+            ),
+            ClinicPage(
+                "Why it matters",
+                listOf(
+                    "Recruits who care about the NFL grade your school on its recent draft picks (the NFL pipeline motive). Sending players to the pros helps you recruit.",
+                    "Your former players get full NFL careers: stats, Pro Bowls, Super Bowls, the Hall of Fame. Retired alumni can come home as coaches in your hiring pool or as NIL donors.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Which junior are you most likely to talk into staying?",
+                listOf("A projected top-10 pick", "A projected 4th-rounder", "Nobody ever stays"), 1,
+                "Mid-round players often come back for a senior year. First-rounders almost always leave.",
             ),
         ),
     )

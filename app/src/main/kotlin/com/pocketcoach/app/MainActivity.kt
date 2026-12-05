@@ -72,6 +72,8 @@ fun App(vm: AppViewModel) {
         Screen.HistoricList -> Screen.Title
         is Screen.HistoricBrief -> if (s.daily) Screen.Title else Screen.HistoricList
         is Screen.Exhibition -> if (s.scenarioId != null) Screen.Scenarios else Screen.Title
+        is Screen.Pros -> s.back
+        is Screen.ProPlayer -> s.back
         is Screen.Clinic -> s.back
         is Screen.ClinicLesson -> s.back
         is Screen.ClinicDrill -> s.back
@@ -104,6 +106,8 @@ fun App(vm: AppViewModel) {
         Screen.HistoricList -> com.pocketcoach.app.ui.HistoricListScreen(vm)
         is Screen.HistoricBrief -> com.pocketcoach.app.ui.HistoricBriefScreen(vm, s.id, s.daily)
         is Screen.Exhibition -> com.pocketcoach.app.ui.ExhibitionScreen(vm, s.scenarioId)
+        is Screen.Pros -> com.pocketcoach.app.ui.ProsScreen(vm, s.back)
+        is Screen.ProPlayer -> com.pocketcoach.app.ui.ProPlayerScreen(vm, s.id, s.back)
         is Screen.Clinic -> com.pocketcoach.app.ui.ClinicHomeScreen(vm, s.back)
         is Screen.ClinicLesson -> com.pocketcoach.app.ui.ClinicLessonScreen(vm, s.id, s.back)
         is Screen.ClinicDrill -> com.pocketcoach.app.ui.ClinicDrillScreen(vm, s.kind, s.back)

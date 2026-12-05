@@ -70,6 +70,12 @@ fun TitleScreen(vm: AppViewModel) {
             }
         }
         Gap(14.dp)
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Clinic(Screen.Title)) }) {
+            Text("COACH'S CLINIC", style = PcType.label.copy(color = Pc.Gold))
+            Text("Learn to read defenses, call plays and run a program.", style = PcType.small)
+            Text("${vm.clinic.doneCount} of ${vm.clinic.total} lessons finished", style = PcType.small.copy(color = Pc.Muted))
+        }
+        Gap(14.dp)
         Text(
             "Test build. Real teams, logos and schedules come from a swappable data folder; player names on rosters are real 2026 rosters, recruits are made up.",
             style = PcType.small.copy(color = Pc.Muted),

@@ -10,6 +10,12 @@ Update this file whenever a feature lands or a stub is replaced.
 - Pause menu in a standalone game has Quit to menu.
 - Known: in the Hold the lead scenario, the computer's two-minute offense is weak (on autopilot the leader almost always wins). Smarter late-game computer offense is a separate fix.
 
+## Coach's clinic (December 2026)
+- **Coach's clinic tutorial**: 14 short lessons in 6 chapters (the basics, game day, reading the defense, calling the defense, your week, building a program), each a few pages with a quick-check quiz. Pictures are drawn from the real game: pre-snap looks use the same alignment rules as the game field, play art comes from the playbook, and the "what beats what" chart is the game's real matchup table.
+- **Film room**: endless drills. Read the defense (real looks and disguise rates), Disguise school (half the looks are fakes; spot the late tell) and Read the offense (for DCs: run or pass from the formation). Best streaks are saved.
+- Open it from the title screen, the Career tab, or the new-coach tip on the Week screen. Progress is kept outside save slots.
+- New features add their own lesson in `ClinicLessons.kt` (rule in CLAUDE.md); finished players see them tagged NEW.
+
 ## Facility upgrades (December 2026)
 - **Facilities screen** (Career tab, and in the offseason for head coaches): weight room, training room, indoor practice facility, football building and stadium, each 1-5 stars with a condition meter. Grade and national rank, facilities fund, yearly donations, a once-a-year donor campaign, upgrade and renovate buttons, "let the athletic director decide".
 - **Real effects**: recruiting (your grade drives the Facilities motive; visits get a bonus), offseason growth (weight room), practice growth (indoor facility), practice and game injuries and healing (training room, weight room), donations (stadium). Details in `docs/design/season-and-career.md`.

@@ -29,9 +29,12 @@ object DataPackLoader {
         text("rosters.json")?.let { json.decodeFromString(MapSerializer(String.serializer(), ListSerializer(PackPlayer.serializer())), it) } ?: emptyMap()
     }
     private val bowlCache by lazy { text("bowls.json")?.let { json.decodeFromString(PackBowls.serializer(), it) } }
+    private val proCache by lazy { text("nfl.json")?.let { json.decodeFromString(com.pocketcoach.engine.model.ProLeaguePack.serializer(), it) } ?: com.pocketcoach.engine.model.ProLeaguePack() }
 
     fun load(): DataPack = packCache
     fun schedule(): PackSchedule? = scheduleCache
     fun rosters(): Map<String, List<PackPlayer>> = rosterCache
     fun bowls(): PackBowls? = bowlCache
+    /** The pro league (NFL teams) for the draft and pro careers. */
+    fun proLeague(): com.pocketcoach.engine.model.ProLeaguePack = proCache
 }

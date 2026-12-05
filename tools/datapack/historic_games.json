@@ -1,0 +1,441 @@
+{
+ "_about": "Hand-picked famous games for Historic Moments. The fetch script finds each game on ESPN by season and the two teams, then build_historic.py takes the real situation (score, clock, ball, down, timeouts), the real players and the real drive from ESPN's play-by-play. 'drive' picks the moment: the last drive by driveTeam in that period (period 5 = first overtime). 'user' is the side the player coaches. 'rating' is each team's overall that season (hand-set, EA style). 'stars' lifts named players above their position's base rating. 'clock' (optional) picks the drive that starts at that clock instead of the last one. Star values can be [rating, position, team] to add a player the box score doesn't list (older games have no defensive stats). 'pos' fixes positions the box score can't tell (tight ends).",
+ "games": [
+  {
+   "id": "rose_2006",
+   "title": "The Rose Bowl comeback",
+   "season": 2005,
+   "seasontype": 3,
+   "teams": [
+    "texas",
+    "usc"
+   ],
+   "user": "texas",
+   "drive": {
+    "team": "texas",
+    "period": 4
+   },
+   "blurb": "National title game. USC's 34-game win streak and two Heisman winners against Vince Young.",
+   "rating": {
+    "texas": 95,
+    "usc": 96
+   },
+   "stars": {
+    "Vince Young": 98,
+    "Jamaal Charles": 86,
+    "Limas Sweed": 85,
+    "Michael Huff": [
+     93,
+     "S",
+     "texas"
+    ],
+    "Matt Leinart": 96,
+    "Reggie Bush": 99,
+    "LenDale White": 90,
+    "Dwayne Jarrett": 92
+   },
+   "pos": {
+    "David Thomas": "TE"
+   }
+  },
+  {
+   "id": "fiesta_2007",
+   "title": "Statue of Liberty",
+   "season": 2006,
+   "seasontype": 3,
+   "teams": [
+    "boise-state",
+    "oklahoma"
+   ],
+   "user": "boise-state",
+   "drive": {
+    "team": "boise-state",
+    "period": 4,
+    "clock": "0:54"
+   },
+   "blurb": "Unbeaten Boise State, a 7.5-point underdog, needs a miracle after Oklahoma's pick-six.",
+   "rating": {
+    "boise-state": 84,
+    "oklahoma": 89
+   },
+   "stars": {
+    "Jared Zabransky": 85,
+    "Ian Johnson": 88,
+    "Adrian Peterson": 97
+   },
+   "pos": {
+    "Derek Schouman": "TE"
+   }
+  },
+  {
+   "id": "app_state_2007",
+   "title": "The Horror",
+   "season": 2007,
+   "seasontype": 2,
+   "teams": [
+    "appalachian-state",
+    "michigan"
+   ],
+   "user": "appalachian-state",
+   "drive": {
+    "team": "michigan",
+    "period": 4
+   },
+   "blurb": "No. 5 Michigan trails FCS champion Appalachian State in the Big House and gets one last shot.",
+   "rating": {
+    "appalachian-state": 76,
+    "michigan": 90
+   },
+   "stars": {
+    "Armanti Edwards": 86,
+    "Chad Henne": 88,
+    "Mike Hart": 89,
+    "Mario Manningham": 88
+   }
+  },
+  {
+   "id": "kick_six_2013",
+   "title": "Kick Six",
+   "season": 2013,
+   "seasontype": 2,
+   "teams": [
+    "auburn",
+    "alabama"
+   ],
+   "user": "auburn",
+   "drive": {
+    "team": "alabama",
+    "period": 4
+   },
+   "blurb": "Iron Bowl, tied in the final minutes. No. 1 Alabama has the ball. Stop them.",
+   "rating": {
+    "auburn": 88,
+    "alabama": 95
+   },
+   "stars": {
+    "Nick Marshall": 87,
+    "Tre Mason": 90,
+    "AJ McCarron": 90,
+    "T.J. Yeldon": 88,
+    "Amari Cooper": 91,
+    "C.J. Mosley": [
+     93,
+     "LB",
+     "alabama"
+    ],
+    "Chris Davis": [
+     80,
+     "CB",
+     "auburn"
+    ]
+   },
+   "pos": {
+    "C.J. Uzomah": "TE"
+   }
+  },
+  {
+   "id": "prayer_2013",
+   "title": "Prayer at Jordan-Hare",
+   "season": 2013,
+   "seasontype": 2,
+   "teams": [
+    "auburn",
+    "georgia"
+   ],
+   "user": "auburn",
+   "drive": {
+    "team": "auburn",
+    "period": 4
+   },
+   "blurb": "Georgia erased a 20-point deficit and took the lead. Auburn has one last drive.",
+   "rating": {
+    "auburn": 88,
+    "georgia": 87
+   },
+   "stars": {
+    "Nick Marshall": 87,
+    "Tre Mason": 90,
+    "Aaron Murray": 89,
+    "Todd Gurley": 92
+   },
+   "pos": {
+    "C.J. Uzomah": "TE"
+   }
+  },
+  {
+   "id": "renfrow_2017",
+   "title": "Clemson's title drive",
+   "season": 2016,
+   "seasontype": 3,
+   "teams": [
+    "clemson",
+    "alabama"
+   ],
+   "user": "clemson",
+   "drive": {
+    "team": "clemson",
+    "period": 4,
+    "clock": "2:07"
+   },
+   "blurb": "National title rematch. Alabama just retook the lead. Deshaun Watson gets the ball with about two minutes left.",
+   "rating": {
+    "clemson": 94,
+    "alabama": 97
+   },
+   "stars": {
+    "Deshaun Watson": 97,
+    "Mike Williams": 92,
+    "Hunter Renfrow": 85,
+    "Wayne Gallman": 86,
+    "Jalen Hurts": 88,
+    "Jonathan Allen": [
+     96,
+     "DE",
+     "alabama"
+    ]
+   },
+   "pos": {
+    "Jordan Leggett": "TE",
+    "O.J. Howard": "TE",
+    "Hale Hentges": "TE"
+   }
+  },
+  {
+   "id": "second_and_26",
+   "title": "2nd and 26",
+   "season": 2017,
+   "seasontype": 3,
+   "teams": [
+    "alabama",
+    "georgia"
+   ],
+   "user": "alabama",
+   "drive": {
+    "team": "alabama",
+    "period": 5
+   },
+   "blurb": "Overtime of the national title game. Georgia kicked a field goal. A freshman QB is in for Alabama.",
+   "rating": {
+    "alabama": 96,
+    "georgia": 94
+   },
+   "stars": {
+    "Tua Tagovailoa": 92,
+    "DeVonta Smith": 86,
+    "Najee Harris": 87,
+    "Jake Fromm": 87,
+    "Nick Chubb": 92,
+    "Roquan Smith": [
+     95,
+     "LB",
+     "georgia"
+    ]
+   },
+   "pos": {
+    "Isaac Nauta": "TE",
+    "Raekwon Davis": "DT",
+    "Hale Hentges": "TE",
+    "Bo Scarbrough": "RB",
+    "Jalen Hurts": "QB"
+   }
+  },
+  {
+   "id": "bush_push_2005",
+   "title": "The Bush Push",
+   "season": 2005,
+   "seasontype": 2,
+   "teams": [
+    "usc",
+    "notre-dame"
+   ],
+   "user": "usc",
+   "drive": {
+    "team": "usc",
+    "period": 4
+   },
+   "blurb": "No. 1 USC trails in South Bend with about two minutes left.",
+   "rating": {
+    "usc": 96,
+    "notre-dame": 88
+   },
+   "stars": {
+    "Matt Leinart": 96,
+    "Reggie Bush": 99,
+    "LenDale White": 90,
+    "Dwayne Jarrett": 92,
+    "Brady Quinn": 91,
+    "Jeff Samardzija": 88
+   },
+   "pos": {
+    "Anthony Fasano": "TE"
+   }
+  },
+  {
+   "id": "crabtree_2008",
+   "title": "Crabtree's catch",
+   "season": 2008,
+   "seasontype": 2,
+   "teams": [
+    "texas-tech",
+    "texas"
+   ],
+   "user": "texas-tech",
+   "drive": {
+    "team": "texas-tech",
+    "period": 4
+   },
+   "blurb": "No. 1 Texas just took the lead in Lubbock. Graham Harrell has 1:29 and one timeout.",
+   "rating": {
+    "texas-tech": 90,
+    "texas": 94
+   },
+   "stars": {
+    "Graham Harrell": 92,
+    "Michael Crabtree": 97,
+    "Colt McCoy": 93,
+    "Brian Orakpo": [
+     92,
+     "DE",
+     "texas"
+    ]
+   }
+  },
+  {
+   "id": "bcs_2014",
+   "title": "Jameis to Benjamin",
+   "season": 2013,
+   "seasontype": 3,
+   "teams": [
+    "florida-state",
+    "auburn"
+   ],
+   "user": "florida-state",
+   "drive": {
+    "team": "florida-state",
+    "period": 4
+   },
+   "blurb": "Last BCS title game. Auburn retook the lead with 1:19 left.",
+   "rating": {
+    "florida-state": 97,
+    "auburn": 88
+   },
+   "stars": {
+    "Jameis Winston": 95,
+    "Kelvin Benjamin": 90,
+    "Rashad Greene": 88,
+    "Devonta Freeman": 87,
+    "Nick Marshall": 87,
+    "Tre Mason": 90
+   },
+   "pos": {
+    "C.J. Uzomah": "TE"
+   }
+  },
+  {
+   "id": "bcs_2011",
+   "title": "Dyer's run",
+   "season": 2010,
+   "seasontype": 3,
+   "teams": [
+    "auburn",
+    "oregon"
+   ],
+   "user": "auburn",
+   "drive": {
+    "team": "auburn",
+    "period": 4
+   },
+   "blurb": "Oregon tied it late. Cam Newton and Auburn get the ball back with the title on the line.",
+   "rating": {
+    "auburn": 94,
+    "oregon": 94
+   },
+   "stars": {
+    "Cam Newton": 99,
+    "Michael Dyer": 85,
+    "Nick Fairley": [
+     96,
+     "DT",
+     "auburn"
+    ],
+    "LaMichael James": 93,
+    "Darron Thomas": 87
+   },
+   "pos": {
+    "Philip Lutzenkirchen": "TE"
+   }
+  },
+  {
+   "id": "rose_2024",
+   "title": "Michigan's Rose Bowl drive",
+   "season": 2023,
+   "seasontype": 3,
+   "teams": [
+    "michigan",
+    "alabama"
+   ],
+   "user": "michigan",
+   "drive": {
+    "team": "michigan",
+    "period": 4,
+    "clock": "4:41"
+   },
+   "blurb": "Playoff semifinal. Michigan trails Alabama late and needs a touchdown.",
+   "rating": {
+    "michigan": 95,
+    "alabama": 93
+   },
+   "stars": {
+    "J.J. McCarthy": 90,
+    "Blake Corum": 91,
+    "Roman Wilson": 86,
+    "Jalen Milroe": 89,
+    "Dallas Turner": [
+     93,
+     "DE",
+     "alabama"
+    ]
+   },
+   "pos": {
+    "Colston Loveland": "TE",
+    "AJ Barner": "TE",
+    "Kalel Mullings": "RB",
+    "Mike Sainristil": "CB",
+    "Justin Eboigbe": "DT"
+   }
+  },
+  {
+   "id": "rocky_top_2022",
+   "title": "Tennessee topples Bama",
+   "season": 2022,
+   "seasontype": 2,
+   "teams": [
+    "tennessee",
+    "alabama"
+   ],
+   "user": "tennessee",
+   "drive": {
+    "team": "tennessee",
+    "period": 4
+   },
+   "blurb": "Tied 49-49 in Neyland Stadium with seconds left. Tennessee has the ball.",
+   "rating": {
+    "tennessee": 91,
+    "alabama": 95
+   },
+   "stars": {
+    "Hendon Hooker": 93,
+    "Jalin Hyatt": 92,
+    "Bryce Young": 95,
+    "Will Anderson Jr.": [
+     98,
+     "DE",
+     "alabama"
+    ]
+   },
+   "pos": {
+    "Cameron Latu": "TE"
+   }
+  }
+ ]
+}

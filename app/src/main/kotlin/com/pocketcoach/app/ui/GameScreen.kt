@@ -65,6 +65,7 @@ import com.pocketcoach.engine.sim.SnapOutcome
 import com.pocketcoach.engine.sim.Tempo
 import com.pocketcoach.engine.sim.TeamSide
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.math.max
 
 /** One thing to draw on the field: label, offense?, position (yards from the line of scrimmage). */
@@ -73,8 +74,10 @@ internal data class Dot(val label: String, val offense: Boolean, val p: Pt, val 
 @Composable
 fun GameScreen(vm: AppViewModel) {
     val sim = vm.game ?: return
-    val c = vm.career ?: return
-    val fast = c.settings.playSpeedFast
+    val fast = vm.playFast
+    val isHc = vm.userIsHc
+    // The call sheet belongs to the career; standalone games don't use it.
+    val sheetCareer = if (vm.exhibition == null) vm.career else null
 
     var refresh by remember { mutableIntStateOf(0) }
     var pending by remember { mutableStateOf<Pending?>(null) }
@@ -83,7 +86,7 @@ fun GameScreen(vm: AppViewModel) {
     var animOffense by remember { mutableStateOf(TeamSide.AWAY) }
     var frame by remember { mutableFloatStateOf(0f) }
     var skip by remember { mutableStateOf(false) }
-    var lastText by remember { mutableStateOf("Kickoff! Good luck, coach.") }
+    var lastText by remember { mutableStateOf(if (sim.setup.start != null && sim.actions.isEmpty()) "${sim.log.lastOrNull() ?: ""} Your call, coach." else "Kickoff! Good luck, coach.") }
     val log = remember { mutableStateListOf<String>() }
     var paused by remember { mutableStateOf(false) }
     var playClock by remember { mutableIntStateOf(40) }
@@ -94,6 +97,19 @@ fun GameScreen(vm: AppViewModel) {
     var lastPicture by remember { mutableStateOf<List<Dot>>(emptyList()) }
     var pendingPlay by remember { mutableStateOf<SnapOutcome?>(null) }
     var pendingGood by remember { mutableStateOf(false) }
+    // Call grade (Historic Moments and scenarios): worked out in the background while the play runs.
+    var grade by remember { mutableStateOf<com.pocketcoach.engine.exhibition.CallGrader.Result?>(null) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    fun gradeCall(work: (com.pocketcoach.engine.sim.GameStart) -> com.pocketcoach.engine.exhibition.CallGrader.Result) {
+        if (!vm.gradeCalls || !com.pocketcoach.engine.exhibition.CallGrader.canGrade(sim)) return
+        val snap = com.pocketcoach.engine.exhibition.CallGrader.snapshot(sim)
+        grade = null
+        scope.launch {
+            val r = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { runCatching { work(snap) }.getOrNull() } ?: return@launch
+            grade = r
+            vm.addGrade(r)
+        }
+    }
     /** A play being watched again (instant replay). Clocks stop while it's open. */
     var replayRec by remember { mutableStateOf<com.pocketcoach.engine.sim.PlayRecord?>(null) }
     val frozen = paused || replayRec != null
@@ -209,7 +225,7 @@ fun GameScreen(vm: AppViewModel) {
         if (frozen || anim != null || halftime) return@LaunchedEffect
         if (pending !is Pending.Auto) return@LaunchedEffect
         delay(if (fast) 250 else 550)
-        val watch = !sim.userCallsCurrentSide && sim.mode == PlayMode.FULL && c.role == com.pocketcoach.engine.model.Role.HC
+        val watch = !sim.userCallsCurrentSide && sim.mode == PlayMode.FULL && isHc
         doSnap { sim.simNext(withAnimation = watch) }
     }
 
@@ -271,6 +287,15 @@ fun GameScreen(vm: AppViewModel) {
                     modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Pc.NavyDark.copy(alpha = 0.82f)).padding(8.dp),
                     maxLines = 3,
                 )
+                grade?.let { gr ->
+                    Text(
+                        gr.text,
+                        style = PcType.small.copy(color = gradeColor(gr.grade)),
+                        modifier = Modifier.align(Alignment.BottomStart).padding(start = 8.dp, end = 8.dp, bottom = 64.dp).fillMaxWidth(0.72f).clip(CardShape)
+                            .background(Pc.NavyDark.copy(alpha = 0.85f)).padding(horizontal = 10.dp, vertical = 8.dp),
+                        maxLines = 2,
+                    )
+                }
                 val lastReplay = if (a == null) sim.plays.lastOrNull { it.kind == com.pocketcoach.engine.sim.PlayKind.SCRIMMAGE || it.kind == com.pocketcoach.engine.sim.PlayKind.PENALTY }?.takeIf { it.canReplay } else null
                 if (lastReplay != null && !sim.isOver) {
                     Text(
@@ -293,7 +318,7 @@ fun GameScreen(vm: AppViewModel) {
             Column(Modifier.fillMaxWidth().heightIn(min = 200.dp).background(Pc.Navy).verticalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 6.dp)) {
                 if (a != null) Text("…", style = PcType.body) else when (val p = pending) {
                     is Pending.OffenseCall -> {
-                        p.advice?.let { AdviceLine(if (c.role == com.pocketcoach.engine.model.Role.HC) "OC" else "HC", it) }
+                        p.advice?.let { AdviceLine(if (isHc) "OC" else "HC", it) }
                         if (sim.userSide == TeamSide.AWAY && !sim.setup.neutralSite) {
                             SilentCountChip(sim.silentCount, p.noise) {
                                 sim.setSilentCount(!sim.silentCount)
@@ -305,32 +330,44 @@ fun GameScreen(vm: AppViewModel) {
                         if (showRead) ReadLine(p.look.describe().joinToString(" · ")) { showRead = false } else ReadToggle { showRead = true }
                         val sit = CallSheets.situation(sim)
                         val elapsedNow = { (if (sim.clockRunning) 40 else 25) - playClock }
-                        CallSheetStrip(sheetOffense(c, sit, sim.ballOn >= 85), sit) { id ->
-                            // Two-minute calls go at hurry-up tempo, like a real sheet's no-huddle section.
-                            doSnap { sim.submitOffense(id, false, if (sit == SheetSituation.TWO_MINUTE) Tempo.HURRY else Tempo.NORMAL, elapsedNow()) }
+                        val callOff = { id: String, flipped: Boolean, tempo: Tempo ->
+                            gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeOffense(sim, snap, id, flipped, tempo) }
+                            doSnap { sim.submitOffense(id, flipped, tempo, elapsedNow()) }
+                        }
+                        if (sheetCareer != null) {
+                            CallSheetStrip(sheetOffense(sheetCareer, sit, sim.ballOn >= 85), sit) { id ->
+                                // Two-minute calls go at hurry-up tempo, like a real sheet's no-huddle section.
+                                callOff(id, false, if (sit == SheetSituation.TWO_MINUTE) Tempo.HURRY else Tempo.NORMAL)
+                            }
                         }
                         Box(Modifier.crowdShake(p.noise)) { OffenseCarousel(
                             nearGoal = sim.ballOn >= 85,
                             custom = sim.customOffense,
-                            isPinned = { id -> CallSheets.isPinned(c.callSheet, true, sit, id) },
-                            onPin = { id -> pinToSheet(vm, true, sit, id) { lastText = it } },
+                            isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, true, sit, id) } ?: false },
+                            onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, true, sit, id) { lastText = it } },
                         ) { play, flipped, tempo ->
-                            doSnap { sim.submitOffense(play.id, flipped, tempo, elapsedNow()) }
+                            callOff(play.id, flipped, tempo)
                         } }
                     }
                     is Pending.DefenseCall -> {
-                        p.advice?.let { AdviceLine(if (c.role == com.pocketcoach.engine.model.Role.HC) "DC" else "HC", it) }
+                        p.advice?.let { AdviceLine(if (isHc) "DC" else "HC", it) }
                         ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""}") {}
                         val sit = CallSheets.situation(sim)
                         val elapsedNow = { (if (sim.clockRunning) 40 else 25) - playClock }
-                        CallSheetStrip(sheetDefense(c, sit, sim.ballOn >= 90), sit) { id -> doSnap { sim.submitDefense(id, elapsedNow()) } }
+                        val callDef = { id: String ->
+                            gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeDefense(sim, snap, id) }
+                            doSnap { sim.submitDefense(id, elapsedNow()) }
+                        }
+                        if (sheetCareer != null) {
+                            CallSheetStrip(sheetDefense(sheetCareer, sit, sim.ballOn >= 90), sit) { id -> callDef(id) }
+                        }
                         DefenseCarousel(
                             goalLine = sim.ballOn >= 90,
                             custom = sim.customDefense,
-                            isPinned = { id -> CallSheets.isPinned(c.callSheet, false, sit, id) },
-                            onPin = { id -> pinToSheet(vm, false, sit, id) { lastText = it } },
+                            isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, false, sit, id) } ?: false },
+                            onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, false, sit, id) { lastText = it } },
                         ) { def ->
-                            doSnap { sim.submitDefense(def.id, elapsedNow()) }
+                            callDef(def.id)
                         }
                     }
                     is Pending.FourthDown -> {
@@ -388,7 +425,7 @@ fun GameScreen(vm: AppViewModel) {
                         BigButton("Final: see box score", Modifier.fillMaxWidth(), gold = true) { vm.go(Screen.PostGame) }
                     }
                 }
-                if (c.role == com.pocketcoach.engine.model.Role.HC && !sim.isOver) {
+                if (isHc && !sim.isOver) {
                     val left = sim.timeouts(sim.userSide)
                     Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
                         MiniChip("Timeout ($left left)", false, Modifier) {
@@ -403,7 +440,7 @@ fun GameScreen(vm: AppViewModel) {
             }
         }
         if (halftime && !paused && anim == null) {
-            HalftimeOverlay(sim, c.role == com.pocketcoach.engine.model.Role.HC) { off, def, plan ->
+            HalftimeOverlay(sim, isHc) { off, def, plan ->
                 sim.halftimeChanges(off, def, plan)
                 vm.recordGame()
                 halftime = false
@@ -417,6 +454,7 @@ fun GameScreen(vm: AppViewModel) {
                 onResume = { paused = false },
                 onFullGame = { sim.changeMode(PlayMode.FULL); vm.recordGame(); paused = false; refreshPending() },
                 onSimRest = { paused = false; vm.simRestOfGame() },
+                onQuit = if (vm.exhibition != null) ({ paused = false; vm.quitExhibition() }) else null,
             )
         }
         replayRec?.let { r ->
@@ -622,7 +660,7 @@ internal fun CallGrid(labels: List<String>, extra: String?, onPick: (Int) -> Uni
 }
 
 @Composable
-private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.PlayRecord) -> Unit, onResume: () -> Unit, onFullGame: () -> Unit, onSimRest: () -> Unit) {
+private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.PlayRecord) -> Unit, onResume: () -> Unit, onFullGame: () -> Unit, onSimRest: () -> Unit, onQuit: (() -> Unit)? = null) {
     // Pausing hides the field and play menus so it can't be used to study the defense.
     var tab by remember { mutableStateOf<StatsTab?>(null) }
     Column(Modifier.fillMaxSize().background(Pc.NavyDark).clickable(enabled = false) {}.padding(horizontal = 16.dp, vertical = 12.dp)) {
@@ -644,6 +682,13 @@ private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.Pla
                     Gap()
                 }
                 BigButton("Sim the rest of the game", Modifier.fillMaxWidth(), onClick = onSimRest)
+                if (onQuit != null) {
+                    Gap()
+                    var sure by remember { mutableStateOf(false) }
+                    BigButton(if (sure) "Tap again to quit" else "Quit to menu", Modifier.fillMaxWidth(), sub = if (sure) "This game won't be saved" else null) {
+                        if (sure) onQuit() else sure = true
+                    }
+                }
                 Gap()
                 Text("Box score, play-by-play and the drive chart are in the tabs above. Tap any play with ▶ to watch it again.", style = PcType.small.copy(color = Pc.Muted))
             }

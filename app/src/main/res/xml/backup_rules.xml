@@ -13,4 +13,5 @@
     <exclude domain="file" path="career_slot3.json.tmp" />
     <exclude domain="file" path="career_slot4.json.tmp" />
     <exclude domain="file" path="career_slot5.json.tmp" />
+    <exclude domain="file" path="exhibition.json.tmp" />
 </full-backup-content>

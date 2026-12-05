@@ -91,6 +91,11 @@ object RosterGen {
         return players
     }
 
+    /** The same player re-rated around [talent] (a named star in a historic game). Keeps name, number and size. */
+    fun rerate(p: Player, talent: Int, seed: Long): Player =
+        player(p.id, p.position, talent.coerceIn(30, 99), p.year, p.homeState, Random(seed))
+            .copy(firstName = p.firstName, lastName = p.lastName, height = p.height, weight = p.weight, jersey = p.jersey)
+
     private fun classWeight(y: ClassYear) = when (y) { ClassYear.FR -> -5; ClassYear.SO -> 0; ClassYear.JR -> 2; ClassYear.SR -> 3 }
 
     fun generate(prestige: Int, homeState: String, seed: Long, idBase: Int): List<Player> {

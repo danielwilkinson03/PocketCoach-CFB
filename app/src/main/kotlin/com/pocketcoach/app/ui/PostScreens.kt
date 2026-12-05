@@ -39,6 +39,8 @@ fun PostGameScreen(vm: AppViewModel) {
     val home = sim.setup.home.info
     val away = sim.setup.away.info
     val userWon = sim.score(sim.userSide) > sim.score(sim.userSide.other())
+    val scenario = com.pocketcoach.engine.exhibition.Exhibition.scenario(vm.exhibition?.scenarioId)
+    val hg = com.pocketcoach.engine.exhibition.Historic.game(vm.exhibition?.historicId)
     var tab by remember { mutableStateOf(StatsTab.BOX) }
     var replay by remember { mutableStateOf<PlayRecord?>(null) }
     Box(Modifier.fillMaxSize()) {
@@ -51,7 +53,14 @@ fun PostGameScreen(vm: AppViewModel) {
                     TeamBadge(home, 44.dp)
                 }
                 Text(if (userWon) "WIN" else "LOSS", style = PcType.title.copy(color = if (userWon) Pc.Good else Pc.Bad))
-                vm.career?.let { c ->
+                if (hg != null) Text(hg.title.uppercase(), style = PcType.label.copy(color = Pc.Gold))
+                if (scenario != null) {
+                    Text(
+                        "${scenario.title.uppercase()}: ${if (userWon) "CHALLENGE BEATEN" else "CHALLENGE FAILED"}",
+                        style = PcType.label.copy(color = if (userWon) Pc.Gold else Pc.Text2),
+                    )
+                }
+                if (vm.exhibition == null) vm.career?.let { c ->
                     val s = com.pocketcoach.engine.season.Rivalries.series(c, home.id, away.id)
                     if (s != null && s.trophy.isNotEmpty()) {
                         val opp = if (home.id == c.userTeamId) away else home
@@ -63,6 +72,8 @@ fun PostGameScreen(vm: AppViewModel) {
                 }
             }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
+                if (hg != null) RealOutcomeCard(vm.pack, hg, userWon, vm.gameGrades)
+                else if (vm.exhibition != null) GradesCard(vm.gameGrades)
                 val hl = sim.highlights(5)
                 if (hl.isNotEmpty()) {
                     SectionLabel("Game highlights")
@@ -96,7 +107,12 @@ fun PostGameScreen(vm: AppViewModel) {
                 Gap(8.dp)
                 GameStats(sim, tab) { replay = it }
             }
-            Box(Modifier.padding(14.dp)) {
+            if (vm.exhibition != null) {
+                Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    BigButton(if (scenario != null || vm.exhibition?.historicId != null) "Try again" else "Rematch", Modifier.weight(1f)) { vm.playAgain() }
+                    BigButton("Done", Modifier.weight(1f), gold = true) { vm.finishGame() }
+                }
+            } else Box(Modifier.padding(14.dp)) {
                 BigButton("Continue", Modifier.fillMaxWidth(), gold = true) { vm.finishGame() }
             }
         }

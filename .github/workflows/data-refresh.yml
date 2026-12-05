@@ -2,6 +2,7 @@ name: Refresh real-world data snapshot
 
 # Push any commit to a branch named data-refresh/<anything> to fetch a fresh snapshot.
 # The results are committed back to that same branch for review.
+# A branch name containing "historic" (data-refresh/historic-...) fetches the Historic Moments games instead.
 on:
   push:
     branches: ["data-refresh/**"]
@@ -25,14 +26,18 @@ jobs:
         if: "!contains(github.event.head_commit.message, '[venues-only]') && !contains(github.event.head_commit.message, '[history-only]')"
         run: |
           mkdir -p tools/datapack/raw
-          python tools/datapack/fetch_espn.py 2>&1 | tee tools/datapack/raw/log.txt || true
+          if [[ "${GITHUB_REF_NAME}" == *historic* ]]; then
+            python tools/datapack/fetch_historic.py 2>&1 | tee tools/datapack/raw/historic_log.txt || true
+          else
+            python tools/datapack/fetch_espn.py 2>&1 | tee tools/datapack/raw/log.txt || true
+          fi
       - name: Fetch stadiums and climate
-        if: "!contains(github.event.head_commit.message, '[history-only]')"
+        if: "!contains(github.ref_name, 'historic') && !contains(github.event.head_commit.message, '[history-only]')"
         timeout-minutes: 50
         run: |
           python tools/datapack/fetch_venues.py 2>&1 | tee tools/datapack/raw/venues_log.txt || true
       - name: Fetch program history and rivalry records (Wikipedia)
-        if: "!contains(github.event.head_commit.message, '[venues-only]')"
+        if: "!contains(github.event.head_commit.message, '[venues-only]') && !contains(github.ref_name, 'historic')"
         run: |
           mkdir -p tools/datapack/raw/history
           python tools/datapack/fetch_history.py 2>&1 | tee tools/datapack/raw/history/log.txt || true

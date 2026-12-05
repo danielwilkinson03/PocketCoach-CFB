@@ -40,6 +40,9 @@ sealed interface Screen {
     data object Carousel : Screen
     data object Nil : Screen
     data object Highlights : Screen
+    data class Clinic(val back: Screen) : Screen
+    data class ClinicLesson(val id: String, val back: Screen) : Screen
+    data class ClinicDrill(val kind: com.pocketcoach.engine.clinic.DrillKind, val back: Screen) : Screen
     data object Facilities : Screen
 }
 
@@ -47,6 +50,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val store = SaveStore(app)
     val haptics = Haptics(app)
     val sound = Sound(app)
+    val clinic = ClinicProgress(app)
 
     /** Which save slot is open. */
     var slot by mutableIntStateOf(store.lastSlot)

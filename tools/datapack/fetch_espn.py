@@ -11,6 +11,7 @@ import json
 import os
 import sys
 import time
+import urllib.parse
 import urllib.request
 
 SEASON = int(os.environ.get("SEASON", "2026"))
@@ -65,6 +66,7 @@ def slim_schedule(sched):
                 "seasonType": (ev.get("seasonType") or {}).get("type"),
                 "neutral": comp.get("neutralSite"), "conf": comp.get("conferenceCompetition"),
                 "venue": venue.get("fullName"), "city": addr.get("city"), "state": addr.get("state"),
+                "attendance": comp.get("attendance"),
                 "notes": [n.get("headline") for n in comp.get("notes", [])],
                 "status": ((comp.get("status") or {}).get("type") or {}).get("name"),
                 "teams": teams,
@@ -152,6 +154,7 @@ def main():
         time.sleep(0.1)
     save("team_details.json", details)
     save("schedules.json", schedules)
+
     save("rosters.json", rosters)
     print("done")
 

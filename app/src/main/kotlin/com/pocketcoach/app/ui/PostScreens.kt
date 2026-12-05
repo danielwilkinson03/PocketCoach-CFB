@@ -40,6 +40,7 @@ fun PostGameScreen(vm: AppViewModel) {
     val away = sim.setup.away.info
     val userWon = sim.score(sim.userSide) > sim.score(sim.userSide.other())
     val scenario = com.pocketcoach.engine.exhibition.Exhibition.scenario(vm.exhibition?.scenarioId)
+    val hg = com.pocketcoach.engine.exhibition.Historic.game(vm.exhibition?.historicId)
     var tab by remember { mutableStateOf(StatsTab.BOX) }
     var replay by remember { mutableStateOf<PlayRecord?>(null) }
     Box(Modifier.fillMaxSize()) {
@@ -52,7 +53,6 @@ fun PostGameScreen(vm: AppViewModel) {
                     TeamBadge(home, 44.dp)
                 }
                 Text(if (userWon) "WIN" else "LOSS", style = PcType.title.copy(color = if (userWon) Pc.Good else Pc.Bad))
-                val hg = com.pocketcoach.engine.exhibition.Historic.game(vm.exhibition?.historicId)
                 if (hg != null) Text(hg.title.uppercase(), style = PcType.label.copy(color = Pc.Gold))
                 if (scenario != null) {
                     Text(

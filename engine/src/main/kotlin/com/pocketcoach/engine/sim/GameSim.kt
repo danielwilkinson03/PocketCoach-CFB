@@ -13,7 +13,13 @@ enum class PlayMode(val label: String, val blurb: String) {
     QUICK_SIM("Quick sim", "Instant result with a box score."),
 }
 
-enum class FourthDownChoice(val label: String) { GO("Go for it"), PUNT("Punt"), FIELD_GOAL("Kick field goal") }
+enum class FourthDownChoice(val label: String) {
+    GO("Go for it"), PUNT("Punt"), FIELD_GOAL("Kick field goal"),
+    // New choices go at the end: saved games store the position.
+    FAKE_PUNT("Fake punt"), FAKE_FIELD_GOAL("Fake field goal");
+
+    val isFake get() = this == FAKE_PUNT || this == FAKE_FIELD_GOAL
+}
 enum class PatChoice(val label: String) { KICK("Kick extra point"), TWO("Go for two") }
 
 enum class GameEvent { TOUCHDOWN, FIELD_GOAL, FIELD_GOAL_MISSED, TURNOVER, FIRST_DOWN, SACK, BIG_PLAY, BIG_HIT, SAFETY, PUNT, KICKOFF, END_QUARTER, HALFTIME, GAME_OVER, PENALTY, INCOMPLETE, TIMEOUT, TWO_POINT_GOOD, PAT_GOOD, PAT_MISSED }
@@ -45,6 +51,7 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
     companion object {
         const val OFF = 1; const val DEF = 2; const val FOURTH = 3; const val PAT = 4; const val TIMEOUT = 5
         const val EXPIRE = 6; const val DELAY = 7; const val SIM = 8; const val END = 9; const val HALF = 10; const val MODE = 11
+        const val KICK = 12
     }
 }
 
@@ -55,6 +62,8 @@ sealed interface Pending {
     /** [suggestOnly]: you are the OC; the head coach decides, but listens to you (more as your reputation grows). */
     data class FourthDown(val fieldGoalDistance: Int, val advice: String, val suggestOnly: Boolean = false) : Pending
     data class Pat(val advice: String) : Pending
+    /** Head coach picks the kickoff: deep, squib or onside. */
+    data class Kickoff(val advice: String) : Pending
     /** Nothing for the user: call [GameSim.simNext]. */
     data object Auto : Pending
     data object Over : Pending
@@ -105,6 +114,7 @@ class GameSim(val setup: GameSetup) {
                     GameAction.HALF -> g.halftimeChanges(a.flag, a.n == 1,
                         a.id.split(",").filter { it.isNotBlank() }.mapNotNull { n -> GamePlanPoint.entries.firstOrNull { it.name == n } }.toSet())
                     GameAction.MODE -> g.changeMode(PlayMode.entries[a.n])
+                    GameAction.KICK -> g.decideKickoff(KickoffChoice.entries[a.n])
                 }
             }
             return g
@@ -115,6 +125,11 @@ class GameSim(val setup: GameSetup) {
     private val resolver = PlayResolver(rng)
     /** Advice has its own dice so asking for it never changes what happens on the field. */
     private val adviceRng = Random(setup.seed xor 0x5EED5EEDL)
+    /** Trick plays, fakes and onside kicks roll their own dice, so adding them didn't change any other result. */
+    private val trickRng = Random(setup.seed xor 0x7A1C4F00L)
+    /** How often each team has run each trick (and fake) this game: defenses catch on. */
+    private val tricksRun = mutableMapOf<Pair<TeamSide, TrickPlay>, Int>()
+    private val fakesRun = mutableMapOf<TeamSide, Int>()
 
     /** Can switch from Key moments to Full game mid-game. */
     var mode: PlayMode = setup.mode
@@ -218,6 +233,10 @@ class GameSim(val setup: GameSetup) {
         if (phase == Phase.PAT) {
             return if (userOnOffense && setup.userBigDecisions) Pending.Pat(patAdvice()) else Pending.Auto
         }
+        if (phase == Phase.KICKOFF && kickingTeam == setup.userSide && setup.userBigDecisions &&
+            (mode == PlayMode.FULL || quarter >= 4 || overtime > 0)) {
+            return Pending.Kickoff(kickoffAdvice())
+        }
         if (phase != Phase.SCRIMMAGE) return Pending.Auto
         if (down == 4 && !forcedGo && overtime < 3) {
             if (userOnOffense && setup.userBigDecisions) return Pending.FourthDown(fgDistance(), fourthAdvice())
@@ -251,9 +270,13 @@ class GameSim(val setup: GameSetup) {
                 shownLook = AiCoach.disguise(cat, defenseTeam, rng)
             }
         } else {
-            if (aiOffCall == null) aiOffCall = AiCoach.offenseCall(this, rng, lastBigGain)
+            if (aiOffCall == null) aiOffCall = aiOffense()
         }
     }
+
+    /** Computer offense call: now and then a trick play, otherwise its normal play calling. */
+    private fun aiOffense(): OffenseCall =
+        AiCoach.maybeTrick(this, trickRng) { t -> tricksRun[possession to t] ?: 0 } ?: AiCoach.offenseCall(this, rng, lastBigGain)
 
     private fun clearPrepared() {
         aiDefCall = null; shownLook = null; aiOffCall = null; cachedAdvice = null
@@ -297,11 +320,22 @@ class GameSim(val setup: GameSetup) {
     private fun fourthAdvice(): String {
         val choice = AiCoach.fourthDown(this)
         val good = adviceIsGood()
-        val pick = if (good) choice else FourthDownChoice.entries.random(adviceRng)
+        val pick = if (good) choice else listOf(FourthDownChoice.GO, FourthDownChoice.PUNT, FourthDownChoice.FIELD_GOAL).random(adviceRng)
         return when (pick) {
             FourthDownChoice.GO -> "I like going for it here, coach."
             FourthDownChoice.PUNT -> "Let's flip the field and punt it."
             FourthDownChoice.FIELD_GOAL -> "Take the points. Kick it."
+            FourthDownChoice.FAKE_PUNT -> "Their punt return team is selling out. We could fake it."
+            FourthDownChoice.FAKE_FIELD_GOAL -> "They're rushing everybody on kicks. A fake field goal could catch them."
+        }
+    }
+
+    private fun kickoffAdvice(): String {
+        val good = adviceIsGood()
+        return when (if (good) AiCoach.plannedKickoff(this) else KickoffChoice.DEEP) {
+            KickoffChoice.ONSIDE -> "We need the ball back, coach. Onside."
+            KickoffChoice.SQUIB -> "Squib it. Don't give them a return."
+            KickoffChoice.DEEP -> "Kick it deep."
         }
     }
 
@@ -318,6 +352,13 @@ class GameSim(val setup: GameSetup) {
         prepareSnap()
         applyPreSnapRunoff(tempo, elapsed)
         return runScrimmage(OffenseCall(Playbook.off(playId), flipped), aiDefCall!!, shownLook!!, true)
+    }
+
+    /** Head coach's kickoff choice. */
+    fun decideKickoff(choice: KickoffChoice): SnapOutcome {
+        actions += GameAction(GameAction.KICK, n = choice.ordinal)
+        atHalftime = false
+        return kickoff(choice)
     }
 
     /** User called a defensive play from the playbook. */
@@ -341,7 +382,8 @@ class GameSim(val setup: GameSetup) {
         if (!setup.userBigDecisions) {
             // OC suggestion: the head coach makes the call.
             val own = AiCoach.fourthDown(this)
-            val listens = choice == own || rng.nextInt(100) < setup.ocTrust
+            // Head coaches are slower to sign off on a fake.
+            val listens = choice == own || rng.nextInt(100) < (if (choice.isFake) setup.ocTrust * 6 / 10 else setup.ocTrust)
             choice = if (listens) choice else own
             lastSuggestion = if (listens) "Head coach agrees: ${choice.label.lowercase()}." else "Head coach overrules you: ${choice.label.lowercase()}."
             log += lastSuggestion!!
@@ -354,6 +396,8 @@ class GameSim(val setup: GameSetup) {
         FourthDownChoice.GO -> { forcedGo = true; null }
         FourthDownChoice.PUNT -> punt()
         FourthDownChoice.FIELD_GOAL -> fieldGoal()
+        FourthDownChoice.FAKE_PUNT -> fakeKick(punt = true)
+        FourthDownChoice.FAKE_FIELD_GOAL -> fakeKick(punt = false)
     }
 
     private var forcedGo = false
@@ -431,11 +475,14 @@ class GameSim(val setup: GameSetup) {
     private fun simNextInner(withAnimation: Boolean): SnapOutcome {
         return when (phase) {
             Phase.OVER -> SnapOutcome("Final.", null, setOf(GameEvent.GAME_OVER), ballOn, possession, false)
-            Phase.KICKOFF -> kickoff()
+            Phase.KICKOFF -> kickoff(null)
             Phase.PAT -> pat(AiCoach.goForTwo(score(possession) - score(possession.other()), quarter, clock))
             Phase.SCRIMMAGE -> {
                 if (down == 4 && !forcedGo && overtime < 3) {
                     val choice = AiCoach.fourthDown(this)
+                    if (choice != FourthDownChoice.GO && AiCoach.wantsFake(this, choice, fakesRun[possession] ?: 0, trickRng)) {
+                        return fakeKick(punt = choice == FourthDownChoice.PUNT)
+                    }
                     if (choice == FourthDownChoice.PUNT) return punt()
                     if (choice == FourthDownChoice.FIELD_GOAL) return fieldGoal()
                 }
@@ -452,7 +499,7 @@ class GameSim(val setup: GameSetup) {
                         endOfPeriodIfNeeded("Time expires.")?.let { return it }
                     }
                 }
-                val off = aiOffCall ?: AiCoach.offenseCall(this, rng, lastBigGain)
+                val off = aiOffCall ?: aiOffense()
                 val def = aiDefCall ?: AiCoach.defPlayFor(AiCoach.defenseCall(this, rng), defenseTeam, rng)
                 val look = shownLook ?: AiCoach.disguise(def.category, defenseTeam, rng)
                 runScrimmage(off, def, look, false, withAnimation)
@@ -483,6 +530,7 @@ class GameSim(val setup: GameSetup) {
         offenseFatigue = if (possession == TeamSide.HOME) homeFatigue * 0.5 else awayFatigue * 0.5,
         defenseFatigue = if (possession == TeamSide.HOME) awayFatigue else homeFatigue,
         withAnimation = anim,
+        trickSeen = off.play.trick?.let { tricksRun[possession to it] } ?: 0,
     )
 
     private fun runScrimmage(off: OffenseCall, def: DefPlay, look: DefLook, user: Boolean, withAnimation: Boolean = true): SnapOutcome {
@@ -490,6 +538,8 @@ class GameSim(val setup: GameSetup) {
         val beforePoss = possession
         val ctx = context(off, def, withAnimation)
         val r = resolver.resolve(ctx, look)
+        // A pre-snap flag means the defense never saw the trick.
+        off.play.trick?.let { t -> if (r.durationSeconds > 0) tricksRun[possession to t] = (tricksRun[possession to t] ?: 0) + 1 }
         clearPrepared()
         forcedGo = false
         fourthSuggested = false
@@ -648,9 +698,10 @@ class GameSim(val setup: GameSetup) {
             // Two-point try: one snap from the 3.
             val savedBall = ballOn; val savedDown = down; val savedDist = distance
             ballOn = 97; down = 1; distance = 3
-            val off = AiCoach.offenseCall(this, rng, false)
+            val off = AiCoach.maybeTrick(this, trickRng, twoPoint = true) { t -> tricksRun[possession to t] ?: 0 } ?: AiCoach.offenseCall(this, rng, false)
             val def = Playbook.def(listOf("gl_62", "gl_zone", "c1_press", "c0_blitz")[rng.nextInt(4)])
             val r = resolver.resolve(context(off, def, false), DefLook.of(def.category, defenseTeam.defTendencies))
+            off.play.trick?.let { t -> tricksRun[side to t] = (tricksRun[side to t] ?: 0) + 1 }
             val good = r.type != PlayType.PENALTY && r.type != PlayType.INTERCEPTION && r.type != PlayType.FUMBLE_LOST && ballOn + r.yards >= 100
             ballOn = savedBall; down = savedDown; distance = savedDist
             if (good) { addScore(side, 2); events += GameEvent.TWO_POINT_GOOD }
@@ -675,7 +726,10 @@ class GameSim(val setup: GameSetup) {
         return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), 97, side, false)
     }
 
-    private fun kickoff(): SnapOutcome {
+    /** [choice] null = the computer coach decides. */
+    private fun kickoff(choice: KickoffChoice?): SnapOutcome {
+        val pick = choice ?: AiCoach.kickoffChoice(this, trickRng)
+        if (pick != KickoffChoice.DEEP) return specialKickoff(pick)
         val receiving = kickingTeam.other()
         val k = team(kickingTeam).kicker.ratings
         val events = mutableSetOf(GameEvent.KICKOFF)
@@ -701,6 +755,123 @@ class GameSim(val setup: GameSetup) {
         log += text
         val end = endOfPeriodIfNeeded(null)
         return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), ballOn, receiving, false)
+    }
+
+    /** Who kicks off next (meaningful while a kickoff is pending). */
+    val kickingSide get() = kickingTeam
+
+    /** True when the receiving team is expecting an onside kick (trailing team, late). */
+    fun onsideExpected(): Boolean {
+        val diff = score(kickingTeam) - score(kickingTeam.other())
+        return (quarter == 4 && diff < 0 && clock <= 360) || (overtime == 0 && quarter == 4 && diff <= -9 && clock <= 600)
+    }
+
+    /** Squib and onside kicks. Kickoffs are from the 35. */
+    private fun specialKickoff(pick: KickoffChoice): SnapOutcome {
+        val kicking = kickingTeam
+        val receiving = kicking.other()
+        val k = team(kicking).kicker.ratings
+        val events = mutableSetOf(GameEvent.KICKOFF)
+        val text: String
+        clock = max(0, clock - (if (pick == KickoffChoice.ONSIDE) 3 else 5))
+        if (pick == KickoffChoice.ONSIDE) {
+            // Real rates: about 1 in 8 when they know it's coming, about half when it's a surprise.
+            val expected = onsideExpected()
+            val p = ((if (expected) 0.12 else 0.5) + (k.kickAccuracy - 70) / 400.0).coerceIn(0.05, 0.65)
+            val spot = 45 + trickRng.nextInt(0, 6) // from the kicking team's goal
+            if (trickRng.nextDouble() < p) {
+                possession = kicking
+                ballOn = spot
+                text = "ONSIDE KICK... ${team(kicking).info.abbr} RECOVERS! Ball at the ${yardText(ballOn)}."
+                events += GameEvent.TURNOVER
+            } else {
+                possession = receiving
+                ballOn = 100 - spot
+                text = if (expected) "Onside kick, but ${team(receiving).info.abbr}'s hands team is ready. Ball at the ${yardText(ballOn)}."
+                else "Surprise onside kick... ${team(receiving).info.abbr} smothers it. Great field position at the ${yardText(ballOn)}."
+            }
+            clockRunning = false
+        } else {
+            // Squib: no touchback, no long return, but a shorter field for them.
+            possession = receiving
+            ballOn = 26 + trickRng.nextInt(0, 13)
+            text = "Squib kick, ${team(receiving).info.abbr} ball at the ${yardText(ballOn)}."
+            clockRunning = true
+        }
+        down = 1; distance = 10; drivePlays = 0
+        phase = Phase.SCRIMMAGE
+        lastBigGain = false
+        log += text
+        val end = endOfPeriodIfNeeded(null)
+        return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), ballOn, possession, false)
+    }
+
+    /**
+     * Fake punt or fake field goal. A surprised return team gets burned often (most fakes on short yardage work);
+     * an alert one blows it up. The more often a team fakes, the more alert everyone is.
+     */
+    private fun fakeKick(punt: Boolean): SnapOutcome {
+        fourthSuggested = false
+        val side = possession
+        val before = ballOn
+        val off = offenseTeam
+        val events = mutableSetOf<GameEvent>()
+        val diff = score(side) - score(side.other())
+        val obvious = (distance <= 2 && ballOn in 35..65) || (quarter == 4 && diff < 0 && clock < 480)
+        val seen = fakesRun[side] ?: 0
+        fakesRun[side] = seen + 1
+        val alertP = (0.16 + (if (obvious) 0.18 else 0.0) + (defenseTeam.defenseCoach - 60) / 300.0 + 0.25 * seen).coerceIn(0.05, 0.8)
+        val alert = trickRng.nextDouble() < alertP
+        // Who carries or throws it.
+        val roll = trickRng.nextDouble()
+        val isPass = if (punt) roll < 0.35 else roll < 0.6
+        val upback = !isPass && punt && roll < 0.75
+        val ballHandler = when {
+            punt && upback -> off.rb // the up-back takes a direct snap
+            punt -> off.punter
+            else -> off.starters(com.pocketcoach.engine.model.Position.QB, 2).getOrNull(1) ?: off.punter // holder: backup QB
+        }
+        val target = off.tes.first()
+        var p = (if (punt) 0.64 else 0.55) - 0.055 * (distance - 1) - (if (ballOn >= 90) 0.05 else 0.0)
+        if (alert) p *= 0.4
+        val success = trickRng.nextDouble() < p.coerceIn(0.03, 0.85)
+        val what = if (punt) "FAKE PUNT!" else "FAKE FIELD GOAL!"
+        val who = if (isPass) "${ballHandler.shortName} throws to ${target.shortName}" else "${ballHandler.shortName} takes off"
+        var text: String
+        stats(side).plays++
+        clock = max(0, clock - 6)
+        if (success) {
+            var gain = distance + (trickRng.nextDouble() * trickRng.nextDouble() * 30).toInt()
+            if (trickRng.nextDouble() < 0.07) gain = 100 - ballOn
+            gain = gain.coerceAtMost(100 - ballOn)
+            ballOn += gain
+            if (isPass) stats(side).passYds += gain else stats(side).rushYds += gain
+            if (ballOn >= 100) {
+                text = "$what $who... TOUCHDOWN!"
+                touchdown(events)
+            } else {
+                text = "$what $who for $gain yards. First down!"
+                newFirstDown(events)
+                if (gain >= 20) events += GameEvent.BIG_PLAY
+                clockRunning = !inTwoMinute()
+            }
+        } else {
+            val intercepted = isPass && trickRng.nextDouble() < 0.12
+            val loss = if (isPass) 0 else (distance - 1 - trickRng.nextInt(0, 6)).coerceAtLeast(-6).coerceAtMost(distance - 1)
+            val spot = (ballOn + loss).coerceIn(1, 99)
+            events += GameEvent.TURNOVER
+            stats(side).turnovers++
+            text = when {
+                intercepted -> "$what $who... INTERCEPTED. ${if (alert) "They were waiting for it." else ""}".trim()
+                isPass -> "$what $who, incomplete. ${if (alert) "The return team stayed home." else ""} Turnover on downs.".replace("  ", " ")
+                else -> "$what $who but he's stopped short${if (alert) ", they saw it coming" else ""}. Turnover on downs."
+            }
+            changePossession(100 - (if (intercepted) (spot + 12).coerceAtMost(99) else spot))
+            clockRunning = false
+        }
+        log += text
+        val end = endOfPeriodIfNeeded(null)
+        return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), before, side, true)
     }
 
     private fun punt(): SnapOutcome {

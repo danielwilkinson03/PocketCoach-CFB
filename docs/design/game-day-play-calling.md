@@ -148,6 +148,41 @@ Kickoffs, punts and field goals are mostly automatic. The player decides
 whether to go for it, punt or kick (whoever has big decisions), and can call a
 fake or onside kick as a special play.
 
+- **Fakes (built, December 2026)**: the 4th-down card also offers Fake punt
+  (up-back direct snap, punter run or pass) and Fake field goal (holder runs or
+  throws). A surprised return team gets burned most of the time on short
+  yardage; an alert one blows it up. Return teams are more alert in obvious
+  spots (4th and short near midfield, trailing late) and every fake a team has
+  already run this game makes the next one easier to spot. As OC, the head
+  coach is slower to sign off on a suggested fake.
+- **Kickoff choice (built)**: head coach picks Kick deep, Squib or Onside
+  (every kickoff in Full game, 4th quarter and overtime in Key moments).
+  Onside kicks are recovered about 1 time in 8 when expected and about half the
+  time as a surprise. Computer coaches onside kick when they have to, squib at
+  the end of a half and very rarely try a surprise onside.
+
+## Trick plays (built, December 2026)
+Daniel approved "multiple fakes and trick plays, also in create-a-play".
+Ten tricks, each a `TrickPlay` that any play can carry (built-in or drawn in
+create-a-play): flea flicker, halfback pass, WR pass, double pass, Philly
+Special, hook and ladder, reverse, double reverse, end-around, Statue of
+Liberty. There is a built-in play for each under the "Trick play" tab.
+
+- Every handoff, pitch and lateral is drawn in the dots, and the throw comes
+  from whoever really throws it (back, receiver or tight end). Their throwing
+  is weaker than a QB's, and they lock onto their first target.
+- How it works: the defense either **bites** (over-commits to the fake: run
+  blitzes and man coverage bite hardest; prevent and two-deep shells barely
+  bite; hook and ladder is the opposite, best against soft zones) or
+  **sniffs it out** (aware defenders and good coordinators read it, and every
+  repeat of the same trick in a game makes it much likelier). Bitten tricks
+  produce big plays; sniffed ones lose yards, get covered or get picked.
+- Extra handoffs and laterals are real fumble chances, more for players with
+  poor hands or ball security.
+- Computer offenses run about one trick a game, rarely the same one twice,
+  more when trailing big, Philly Special near the goal line and on two-point
+  tries, hook and ladder on the last snap when behind.
+
 ## Assistant advice (decided)
 Advice comes from the other coaches on your staff, like a real headset:
 - **As OC or DC:** your **head coach** chimes in with suggestions ("They're

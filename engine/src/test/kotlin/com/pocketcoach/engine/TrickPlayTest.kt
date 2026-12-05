@@ -11,6 +11,15 @@ import com.pocketcoach.engine.sim.PlayType
 import com.pocketcoach.engine.sim.Playbook
 import com.pocketcoach.engine.sim.TeamFactory
 import com.pocketcoach.engine.sim.TrickPlay
+import com.pocketcoach.engine.sim.FourthDownChoice
+import com.pocketcoach.engine.sim.GameSetup
+import com.pocketcoach.engine.sim.GameSim
+import com.pocketcoach.engine.sim.KickoffChoice
+import com.pocketcoach.engine.sim.Pending
+import com.pocketcoach.engine.sim.PatChoice
+import com.pocketcoach.engine.sim.PlayMode
+import com.pocketcoach.engine.sim.TeamSide
+import com.pocketcoach.engine.sim.Tempo
 import kotlin.math.abs
 import kotlin.random.Random
 import kotlin.test.Test
@@ -125,5 +134,64 @@ class TrickPlayTest {
         }
         println("Philly Special from the 3 scores ${tds * 100.0 / tries}%")
         assertTrue(tds * 100.0 / tries > 35.0, "Philly Special scores near the goal line (${tds * 100.0 / tries}%)")
+    }
+
+    @Test
+    fun computerCoachesUseTricksAndFakesRarely() {
+        var tricks = 0; var fakes = 0; var onsides = 0; var squibs = 0; var games = 0
+        val trickNames = Playbook.offense.filter { it.trick != null }.map { it.name + ":" }
+        repeat(150) { i ->
+            val h = TeamFactory.aiTeam(pack.teams.first { it.id == "texas" }, 1L, 2026, idBase = 100_000)
+            val a = TeamFactory.aiTeam(pack.teams.first { it.id == "oklahoma" }, 1L, 2026, idBase = 200_000)
+            val g = GameSim(GameSetup(h, a, TeamSide.HOME, false, false, false, PlayMode.QUICK_SIM, 9000L + i))
+            g.simToEnd()
+            assertTrue(g.isOver)
+            games++
+            tricks += g.log.count { line -> trickNames.any { line.startsWith(it) } || line.startsWith("They sniffed out") }
+            fakes += g.log.count { it.startsWith("FAKE ") }
+            onsides += g.log.count { it.contains("nside kick") }
+            squibs += g.log.count { it.startsWith("Squib") }
+        }
+        println("Per game: trick plays ${tricks.toDouble() / games}, fakes ${fakes.toDouble() / games}, onside kicks ${onsides.toDouble() / games}, squibs ${squibs.toDouble() / games}")
+        assertTrue(tricks.toDouble() / games in 0.5..5.0, "trick plays per game ${tricks.toDouble() / games}")
+        assertTrue(fakes.toDouble() / games < 0.6, "fakes per game ${fakes.toDouble() / games}")
+        assertTrue(onsides > 0, "someone tried an onside kick")
+    }
+
+    /** A head coach who fakes kicks, onside kicks and calls trick plays: the game finishes and replays exactly from its saved inputs. */
+    @Test
+    fun fakesAndOnsideKicksReplayExactly() {
+        for (seed in 0 until 6) {
+            val h = TeamFactory.aiTeam(pack.teams.first { it.id == "alabama" }, 2L, 2026, idBase = 100_000)
+            val a = TeamFactory.aiTeam(pack.teams.first { it.id == "georgia" }, 2L, 2026, idBase = 200_000)
+            val setup = GameSetup(h, a, TeamSide.HOME, true, true, true, PlayMode.FULL, 777L + seed)
+            val g = GameSim(setup)
+            val rng = Random(seed)
+            val tricks = Playbook.offense.filter { it.trick != null }
+            var steps = 0
+            var fakeTries = 0; var kickChoices = 0
+            while (!g.isOver && steps++ < 4000) {
+                when (g.pending()) {
+                    is Pending.OffenseCall -> {
+                        val play = if (rng.nextInt(4) == 0) tricks.random(rng) else Playbook.offense.random(rng)
+                        g.submitOffense(play.id, rng.nextBoolean(), Tempo.NORMAL, rng.nextInt(5, 30))
+                    }
+                    is Pending.DefenseCall -> g.submitDefense(Playbook.defense.random(rng).id, rng.nextInt(5, 30))
+                    is Pending.FourthDown -> {
+                        val c = if (rng.nextBoolean()) listOf(FourthDownChoice.FAKE_PUNT, FourthDownChoice.FAKE_FIELD_GOAL).random(rng) else FourthDownChoice.entries.random(rng)
+                        if (c.isFake) fakeTries++
+                        g.decideFourth(c)
+                    }
+                    is Pending.Pat -> g.decidePat(PatChoice.entries.random(rng))
+                    is Pending.Kickoff -> { kickChoices++; g.decideKickoff(KickoffChoice.entries.random(rng)) }
+                    Pending.Auto -> g.simNext(withAnimation = false)
+                    Pending.Over -> {}
+                }
+            }
+            assertTrue(g.isOver, "game $seed finished")
+            assertTrue(fakeTries > 0 && kickChoices > 0, "exercised fakes ($fakeTries) and kickoff choices ($kickChoices)")
+            val again = GameSim.replay(setup, g.actions.toList())
+            assertTrue(again.homeScore == g.homeScore && again.awayScore == g.awayScore && again.log == g.log, "game $seed replays the same")
+        }
     }
 }

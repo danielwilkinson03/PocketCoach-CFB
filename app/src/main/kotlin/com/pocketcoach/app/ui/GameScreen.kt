@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import com.pocketcoach.engine.sim.GameEvent
 import com.pocketcoach.engine.sim.GameSim
+import com.pocketcoach.engine.sim.KickoffChoice
 import com.pocketcoach.engine.sim.PatChoice
 import com.pocketcoach.engine.sim.Pending
 import com.pocketcoach.engine.sim.PlayAnim
@@ -299,6 +300,15 @@ fun GameScreen(vm: AppViewModel) {
                         BigButton("Field goal", Modifier.fillMaxWidth(), enabled = p.fieldGoalDistance <= 65, sub = "${p.fieldGoalDistance} yards") {
                             fourth(FourthDownChoice.FIELD_GOAL)
                         }
+                        Gap(8.dp)
+                        Text("OR FAKE IT", style = PcType.label)
+                        Gap(4.dp)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            BigButton("Fake punt", Modifier.weight(1f), sub = "Run or pass") { fourth(FourthDownChoice.FAKE_PUNT) }
+                            BigButton("Fake field goal", Modifier.weight(1f), enabled = p.fieldGoalDistance <= 55, sub = "Holder runs or throws") {
+                                fourth(FourthDownChoice.FAKE_FIELD_GOAL)
+                            }
+                        }
                     }
                     is Pending.Pat -> {
                         Text("AFTER THE TOUCHDOWN", style = PcType.title.copy(color = Pc.Gold))
@@ -307,6 +317,14 @@ fun GameScreen(vm: AppViewModel) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             BigButton("Kick PAT", Modifier.weight(1f)) { doSnap { sim.decidePat(PatChoice.KICK) } }
                             BigButton("Go for two", Modifier.weight(1f)) { doSnap { sim.decidePat(PatChoice.TWO) } }
+                        }
+                    }
+                    is Pending.Kickoff -> {
+                        Text("KICKOFF", style = PcType.title.copy(color = Pc.Gold))
+                        AdviceLine("Staff", p.advice)
+                        Gap(6.dp)
+                        KickoffChoice.entries.forEach { k ->
+                            BigButton(k.label, Modifier.fillMaxWidth().padding(bottom = 6.dp), sub = k.blurb) { doSnap { sim.decideKickoff(k) } }
                         }
                     }
                     Pending.Auto, null -> {

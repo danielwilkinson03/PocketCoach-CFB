@@ -735,6 +735,9 @@ object Pros {
             (first?.let { " No. 1 overall: ${it.name}, ${it.position.label}, ${c.info(it.school).school} (${teamName(it.team)})." } ?: ""))
         st.recap.addAll(0, news)
         while (st.recap.size > 30) st.recap.removeAt(st.recap.lastIndex)
+        val top10 = cls.picks.filter { it.pick <= 10 }.joinToString("; ") { "${it.pick}. ${teamName(it.team)}: ${it.position.label} ${it.name}, ${c.info(it.school).school}" }
+        News.nflStory(c, "draft", "$draftYear NFL Draft: ${first?.let { "${it.name} goes No. 1" } ?: "the picks are in"}",
+            "Top 10: $top10." + (if (yours > 0) " ${c.userTeam.school} had $yours player${if (yours == 1) "" else "s"} drafted." else ""), listOfNotNull(first?.school, c.userTeamId), big = true)
         return news
     }
 
@@ -890,6 +893,10 @@ object Pros {
         buildBoard(c)
         val st = state(c)
         st.recap = news.toMutableList()
+        st.lastSeason?.takeIf { it.year == c.season }?.let { r ->
+            News.nflStory(c, "superbowl", "${teamName(r.champion)} win the Super Bowl", "The ${teamName(r.champion)} beat the ${teamName(r.runnerUp)} ${r.score}. " +
+                news.drop(1).take(4).joinToString(" "), listOf(c.userTeamId))
+        }
         val mine = yourJuniors(c)
         if (mine.isNotEmpty()) st.recap += "${mine.size} of your juniors have NFL draft grades. They decide by January 15."
         return news

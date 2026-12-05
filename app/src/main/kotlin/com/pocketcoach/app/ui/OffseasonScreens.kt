@@ -85,7 +85,7 @@ fun OffseasonScreen(vm: AppViewModel) {
     @Suppress("UNUSED_VARIABLE") val v = vm.version
     val st = Recruiting.state(c)
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader("${c.season + 1} offseason: ${c.offseasonStep.label}", onBack = null)
+        ScreenHeader("${c.season + 1} offseason: ${c.offseasonStep.label}", onBack = null, right = { SmallButton("News") { vm.go(Screen.News(Screen.Offseason)) } })
         // Calendar strip.
         Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             listOf(OffseasonStep.PORTAL_KEEP, OffseasonStep.PORTAL, OffseasonStep.SIGNING, OffseasonStep.SPRING, OffseasonStep.DRAFT).forEach { s ->

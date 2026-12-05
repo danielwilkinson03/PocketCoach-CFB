@@ -29,7 +29,9 @@ object SaveCodec {
         { it },
         // 2 -> 3: facility upgrades. Facilities are built from the school's data pack grade on first use.
         { it },
-        // 3 -> 4: NFL draft and pro careers (Career.pros), the DRAFT offseason step, alumni coaches and donors.
+        // 3 -> 4: news section (stories, poll movement, preview-show pick records). Starts empty.
+        { it },
+        // 4 -> 5: NFL draft and pro careers (Career.pros), the DRAFT offseason step, alumni coaches and donors.
         // New fields all have defaults; the school's NFL history is filled in at the next offseason.
         { it },
     )

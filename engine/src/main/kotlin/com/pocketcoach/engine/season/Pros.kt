@@ -44,6 +44,8 @@ class DraftProspect(
     var askedToStay: Boolean = false,
     val height: Int = 0,
     val weight: Int = 0,
+    /** College honors (Heisman, All-America...), from the awards system. */
+    val honors: String = "",
 ) {
     val name get() = "$first $last"
     val projRound get() = Pros.roundOf(projPick)
@@ -123,6 +125,8 @@ class ProPlayer(
     var returned: String = "",
     /** Generated as part of the school's history before your career started. */
     val legacy: Boolean = false,
+    /** College honors he brought into the league. */
+    val collegeHonors: String = "",
 ) {
     val name get() = "$first $last"
     val draftText get() = if (round == 0) "Undrafted ($draftYear)" else "$draftYear: round $round, pick $pick"
@@ -543,11 +547,13 @@ object Pros {
         if (st.boardSeason == c.season && st.board.isNotEmpty()) return
         val rng = Random(c.worldSeed + c.season * 6151L)
         val packSeason = DataPackLoader.load().season
-        data class Cand(val p: Player, val school: String, val mine: Boolean, val base: Double)
+        data class Cand(val p: Player, val school: String, val mine: Boolean, val base: Double, val honors: String)
         val cands = mutableListOf<Cand>()
+        val legacies = Honors.state(c).legacies.associateBy { it.key }
         fun add(p: Player, school: String, mine: Boolean) {
             if (p.year != ClassYear.SR && p.year != ClassYear.JR) return
-            cands += Cand(p, school, mine, baseGrade(p, rng))
+            val leg = legacies[PlayerKeys.of(school, p)]
+            cands += Cand(p, school, mine, baseGrade(p, rng) + honorBonus(leg), leg?.honors?.takeLast(3)?.joinToString(", ") ?: "")
         }
         st.userBoost = 0.0
         for (t in c.teams) {
@@ -576,7 +582,7 @@ object Pros {
                 cd.mine -> if (roundOf(pick) <= 5) null else false
                 else -> rng.nextDouble() < declareChance(pick)
             }
-            prospect(i + 1, cd.p, cd.school, value(cd), pick, declared, cd.mine)
+            prospect(i + 1, cd.p, cd.school, value(cd), pick, declared, cd.mine, cd.honors)
         }.toMutableList()
         st.boardSeason = c.season
         st.cutoffs = thresholds.toMutableMap()
@@ -585,9 +591,15 @@ object Pros {
 
     private const val BOARD_SIZE = 560
 
-    private fun prospect(id: Int, p: Player, school: String, value: Double, pick: Int, declared: Boolean?, mine: Boolean) =
+    private fun prospect(id: Int, p: Player, school: String, value: Double, pick: Int, declared: Boolean?, mine: Boolean, honors: String = "") =
         DraftProspect(id, p.firstName, p.lastName, p.position, school, p.year, p.overall, p.potential, p.ratings.speed, p.devTrait,
-            value, pick, declared, if (mine) p.id else null, height = p.height, weight = p.weight)
+            value, pick, declared, if (mine) p.id else null, height = p.height, weight = p.weight, honors = honors)
+
+    /** Award winners and All-Americans rise on draft boards (a Heisman is worth a lot, but tape still rules). */
+    private fun honorBonus(l: Legacy?): Double {
+        if (l == null) return 0.0
+        return (l.heismans * 2.5 + l.allAmericaFirst * 1.5 + (l.allAmerica - l.allAmericaFirst).coerceAtLeast(0) * 0.7 + l.nationalAwards * 0.8).coerceAtMost(4.0)
+    }
 
     /**
      * After a job change: the board's entries for your new school are replaced by the roster you inherited,
@@ -601,10 +613,12 @@ object Pros {
         val floor = st.board.minOf { it.value }
         var nextId = (st.board.maxOf { it.id }) + 1
         for (p in c.roster.filter { it.year == ClassYear.SR || it.year == ClassYear.JR }) {
-            val v = baseGrade(p, rng) - (st.cutoffs[p.position] ?: 84.0) + PREMIUM[p.position]!!
+            val leg = Honors.honorsFor(c, c.userTeamId, p)
+            val v = baseGrade(p, rng) + honorBonus(leg) - (st.cutoffs[p.position] ?: 84.0) + PREMIUM[p.position]!!
             if (v < floor) continue
             val pick = st.board.count { it.declared != false && it.value > v } + 1
-            st.board += prospect(nextId++, p, c.userTeamId, v, pick, if (p.year == ClassYear.SR) true else if (roundOf(pick) <= 5) null else false, true)
+            st.board += prospect(nextId++, p, c.userTeamId, v, pick, if (p.year == ClassYear.SR) true else if (roundOf(pick) <= 5) null else false, true,
+                leg?.honors?.takeLast(3)?.joinToString(", ") ?: "")
         }
         rerank(st)
     }
@@ -750,7 +764,7 @@ object Pros {
             st.nextId++, d.first, d.last, d.position, d.school, coached, year, round, pick, team,
             age = if (d.year == ClassYear.JR) 21 + rng.nextInt(0, 2) else 22 + rng.nextInt(0, 2),
             rating = rating, ceiling = (rating + room).coerceAtMost(99), contractYearsLeft = if (round == 1) 5 else 4,
-            salaryK = rookieSalary(if (round == 0) 999 else pick), legacy = legacy,
+            salaryK = rookieSalary(if (round == 0) 999 else pick), legacy = legacy, collegeHonors = d.honors,
         )
         st.players += p
         return p

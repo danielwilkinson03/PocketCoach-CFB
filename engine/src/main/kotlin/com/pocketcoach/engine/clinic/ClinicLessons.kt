@@ -975,7 +975,7 @@ object ClinicLessons {
                 "Draft night",
                 listOf(
                     "After spring practice comes the 7-round, 257-pick draft. Tap through pick by pick, jump to your next player, or skip to the end.",
-                    "Seniors who go undrafted may still sign with an NFL team as free agents.",
+                    "Award winners and All-Americans rise on draft boards. Seniors who go undrafted may still sign with an NFL team as free agents.",
                 ),
             ),
             ClinicPage(

@@ -56,6 +56,7 @@ fun NflJanuary(vm: AppViewModel, c: Career) {
             PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = d.declared == null) {
                 Text("${d.position.label} ${d.name} (${d.overall})", style = FoType.bodyStrong)
                 Text("Projected ${Pros.roundText(d.projPick)} · No. ${d.projPick} on the board", style = FoType.small.copy(color = Fo.Gold))
+                if (d.honors.isNotBlank()) Text(d.honors, style = FoType.small)
                 Gap(4.dp)
                 when (d.declared) {
                     null -> Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -161,6 +162,9 @@ internal fun PickHero(c: Career, p: DraftPick) {
             Column(Modifier.weight(1f)) {
                 Text("${p.position.label} ${p.name}", style = FoType.title.copy(color = onColor(color)))
                 Text(c.info(p.school).school + if (p.coached) " · YOUR PLAYER" else "", style = FoType.small.copy(color = onColor(color)))
+                val honors = c.pros.board.firstOrNull { it.name == p.name && it.school == p.school }?.honors
+                    ?: c.pros.players.firstOrNull { p.proId > 0 && it.id == p.proId }?.collegeHonors
+                if (!honors.isNullOrBlank()) Text(honors, style = FoType.small.copy(color = onColor(color)))
             }
         }
     }
@@ -293,6 +297,7 @@ fun ProPlayerScreen(vm: AppViewModel, id: Int, back: Screen) {
                 val honors = Pros.honorSummary(p)
                 if (honors.isNotBlank()) { Gap(4.dp); Text(honors, style = FoType.small.copy(color = Fo.Gold)) }
                 if (p.returned.isNotBlank()) Text(p.returned, style = FoType.small.copy(color = Fo.Good))
+                if (p.collegeHonors.isNotBlank()) Text("In college: ${p.collegeHonors}", style = FoType.small)
                 Gap(4.dp)
                 KeyValue("Games (starts)", "${p.games} (${p.starts})")
                 KeyValue("Career earnings", moneyText(p.earningsK))

@@ -72,10 +72,13 @@ fun PlayArtCanvas(lines: List<ArtLine>, offense: Boolean, modifier: Modifier = M
     Canvas(modifier.background(Color(0xFF13284A))) {
         // Visible window: 50 yards wide, from 9 yards behind the line to 26 yards downfield.
         val minY = -8.5f; val maxY = if (offense) 24f else 22f
-        val scale = minOf(size.width / 50f, size.height / (maxY - minY))
+        // Like a printed playbook, the diagram squeezes depth so the whole field width fits a wide card.
+        val xs = size.width / 54f
+        val ys = minOf(size.height / (maxY - minY), xs * 1.4f)
+        val scale = minOf(xs, ys) * 1.15f
         val ox = size.width / 2f
-        val oy = size.height - (-minY) * scale
-        fun p(pt: Pt) = Offset(ox + pt.x * scale, oy - pt.y.coerceIn(minY, maxY + 6f) * scale)
+        val oy = size.height - (-minY) * ys
+        fun p(pt: Pt) = Offset(ox + pt.x.coerceIn(-26.5f, 26.5f) * xs, oy - pt.y.coerceIn(minY, maxY + 6f) * ys)
 
         // Chalk yard lines every 5 yards and the line of scrimmage.
         var y = -5f
@@ -84,7 +87,7 @@ fun PlayArtCanvas(lines: List<ArtLine>, offense: Boolean, modifier: Modifier = M
             y += 5f
         }
         drawLine(Color(0xFF4FA8FF).copy(alpha = 0.7f), p(Pt(-26f, 0f)), p(Pt(26f, 0f)), 3f)
-        val r = 0.95f * scale
+        val r = 0.8f * scale
 
         // Opponent shown faintly for context (the defense's base look on offense art, and vice versa).
         for (g in ghost) {
@@ -200,7 +203,7 @@ private fun CarouselCard(
                 Text("▶", style = PcType.title.copy(color = Pc.Gold))
             }
         }
-        art(Modifier.fillMaxWidth().height(132.dp))
+        art(Modifier.fillMaxWidth().height(150.dp))
         Text(blurb, style = PcType.small.copy(fontSize = 12.sp), maxLines = 2, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
     }

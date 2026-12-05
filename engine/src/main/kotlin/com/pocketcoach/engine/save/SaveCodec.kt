@@ -42,7 +42,10 @@ object SaveCodec {
         // 7 -> 8: rivalry series, trophies, win streaks and program history (Career.legacy). Built from the
         // data pack the first time the save is used, counting games already played this season.
         { it },
-        // 8 -> 9: instant replay and highlights (starred plays, national Top 5). New fields default to empty;
+        // 8 -> 9: personal call sheet, saved practice plans and sim-ahead stop settings. All have defaults
+        // (empty sheet, no saved plans, every stop on), so nothing in the old JSON needs changing.
+        { it },
+        // 9 -> 10: instant replay and highlights (starred plays, national Top 5). New fields default to empty;
         // a game saved mid-game keeps replaying with its original dice (LiveGameLog.separateAnimRng = false).
         { it },
     )

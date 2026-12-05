@@ -163,7 +163,7 @@ class ProState(
     var nextId: Int = 1,
     /** Headlines from the latest NFL season and draft. */
     var recap: MutableList<String> = mutableListOf(),
-    /** How much of your roster's in-season growth scouts discount (see [Pros.buildBoard]). */
+    /** No longer used (every team now grows in season by the same rules); kept so older saves still load. */
     var userBoost: Double = 0.0,
 )
 
@@ -547,19 +547,18 @@ object Pros {
         val cands = mutableListOf<Cand>()
         fun add(p: Player, school: String, mine: Boolean) {
             if (p.year != ClassYear.SR && p.year != ClassYear.JR) return
-            cands += Cand(p, school, mine, baseGrade(p, rng) - (if (mine) st.userBoost else 0.0))
+            cands += Cand(p, school, mine, baseGrade(p, rng))
         }
-        fun top(l: List<Player>) = l.filter { it.year == ClassYear.SR || it.year == ClassYear.JR }.sortedByDescending { it.overall }.take(25).map { it.overall }.average().takeIf { !it.isNaN() } ?: 0.0
+        st.userBoost = 0.0
         for (t in c.teams) {
             val info = c.info(t.id)
             val rating = TeamFactory.ratingFor(info, t.prestige, t.rating)
-            val roster = SeasonEngine.userRoster(info, rating, c.season, packSeason, c.worldSeed xor t.id.hashCode().toLong() xor (c.season * 131L), 0)
-            if (t.id == c.userTeamId) {
-                // Computer rosters don't grow during the season, yours does with practice. Scouts grade your players
-                // against the same yardstick: most of that in-season growth is discounted (good development still shows).
-                st.userBoost = (max(0.0, top(c.roster) - top(roster)) * 0.7)
-                continue
-            }
+            if (t.id == c.userTeamId) continue
+            // Computer players grew through the season by the same rules as yours (see Development), so scouts
+            // grade everyone on one yardstick and your good development shows on the board.
+            val seed = c.worldSeed xor t.id.hashCode().toLong() xor (c.season * 131L)
+            val fresh = SeasonEngine.userRoster(info, rating, c.season, packSeason, seed, 0)
+            val roster = Development.growComputerRoster(fresh, seed, c.schedule.count { it.involves(t.id) })
             roster.forEach { add(it, t.id, false) }
         }
         c.roster.forEach { add(it, c.userTeamId, true) }
@@ -659,7 +658,7 @@ object Pros {
         if (p.year != ClassYear.SR && p.year != ClassYear.JR) return null
         state(c).board.firstOrNull { it.playerId == p.id && it.school == c.userTeamId }?.let { return "Projected ${roundText(it.projPick)} (No. ${it.projPick} on the board)" }
         val cut = state(c).cutoffs[p.position] ?: 84.0
-        val g = p.overall - state(c).userBoost + (p.potential - p.overall).coerceAtLeast(0) * 0.2 + (if (p.year == ClassYear.JR) 1 else 0) - cut + PREMIUM[p.position]!!
+        val g = p.overall + (p.potential - p.overall).coerceAtLeast(0) * 0.2 + (if (p.year == ClassYear.JR) 1 else 0) - cut + PREMIUM[p.position]!!
         return when {
             g >= 6 -> "NFL scouts: first-round talent"
             g >= 3 -> "NFL scouts: day-two pick (rounds 2-3)"

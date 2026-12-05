@@ -95,6 +95,7 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
             c.phase == SeasonPhase.POSTSEASON -> "Postseason"
             else -> "Week ${c.week}"
         }
+        SimReportCard(vm)
         Text(weekLabel.uppercase(), style = PcType.label)
         ClinicTipCard(vm, Screen.Hub())
         PressCard(vm, c)
@@ -132,6 +133,7 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
                 Gap(4.dp)
                 ForecastLine(wx, crowd, userHome = home, neutral = game.neutral)
             }
+            WeekTodoCard(vm, c)
             SectionLabel("Coach's week")
             val p = c.prep
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -170,8 +172,11 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
                     onStaff = { vm.update { cc -> cc.event?.let { WeekPlanner.answerEvent(cc, it.choices.size / 2) }; cc.prep.lockerSet = true } },
                 )
             }
+            Gap(8.dp)
+            SmallButton("Call sheet (${c.callSheet.offense.values.sumOf { it.size } + c.callSheet.defense.values.sumOf { it.size }} plays pinned)", Modifier.fillMaxWidth()) { vm.go(Screen.CallSheet(Screen.Hub())) }
             Gap(14.dp)
             BigButton("Play game", Modifier.fillMaxWidth(), gold = true, sub = "Untouched tiles are filled in by your staff") { vm.go(Screen.PreGame) }
+            SimAheadButtons(vm, c)
         } else {
             PcCard(Modifier.fillMaxWidth().padding(top = 6.dp)) {
                 Text(if (c.phase == SeasonPhase.POSTSEASON) "No game for you this week." else if (c.phase == SeasonPhase.CONF_CHAMP) "No title game for you this week." else "Bye week.", style = PcType.title)
@@ -181,6 +186,7 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
             SmallButton("Recruiting board (${com.pocketcoach.engine.season.Recruiting.state(c).hoursLeft} hours left)", Modifier.fillMaxWidth()) { vm.go(Screen.Hub(HubTab.RECRUIT)) }
             Gap(8.dp)
             BigButton("Advance week", Modifier.fillMaxWidth(), gold = true) { vm.advanceWeek() }
+            SimAheadButtons(vm, c)
         }
 
         if (com.pocketcoach.engine.season.News.hasShow(c)) {
@@ -443,6 +449,7 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
                 }
             }
             Text("Real = what the sport uses that year: 12 teams in 2026, 24 teams from 2027.", style = PcType.small.copy(color = Pc.Muted))
+            SimStopSettings(vm, c)
         }
         SectionLabel("Your players in the NFL")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Pros()) }) {

@@ -58,6 +58,8 @@ import com.pocketcoach.engine.sim.Pending
 import com.pocketcoach.engine.sim.PlayAnim
 import com.pocketcoach.engine.sim.PlayMode
 import com.pocketcoach.engine.sim.Pt
+import com.pocketcoach.engine.sim.CallSheets
+import com.pocketcoach.engine.sim.SheetSituation
 import com.pocketcoach.engine.sim.SnapOutcome
 import com.pocketcoach.engine.sim.Tempo
 import com.pocketcoach.engine.sim.TeamSide
@@ -300,17 +302,32 @@ fun GameScreen(vm: AppViewModel) {
                             }
                         }
                         if (showRead) ReadLine(p.look.describe().joinToString(" · ")) { showRead = false } else ReadToggle { showRead = true }
-                        Box(Modifier.crowdShake(p.noise)) { OffenseCarousel(nearGoal = sim.ballOn >= 85) { play, flipped, tempo ->
-                            val elapsed = (if (sim.clockRunning) 40 else 25) - playClock
-                            doSnap { sim.submitOffense(play.id, flipped, tempo, elapsed) }
+                        val sit = CallSheets.situation(sim)
+                        val elapsedNow = { (if (sim.clockRunning) 40 else 25) - playClock }
+                        CallSheetStrip(sheetOffense(c, sit, sim.ballOn >= 85), sit) { id ->
+                            // Two-minute calls go at hurry-up tempo, like a real sheet's no-huddle section.
+                            doSnap { sim.submitOffense(id, false, if (sit == SheetSituation.TWO_MINUTE) Tempo.HURRY else Tempo.NORMAL, elapsedNow()) }
+                        }
+                        Box(Modifier.crowdShake(p.noise)) { OffenseCarousel(
+                            nearGoal = sim.ballOn >= 85,
+                            isPinned = { id -> CallSheets.isPinned(c.callSheet, true, sit, id) },
+                            onPin = { id -> pinToSheet(vm, true, sit, id) { lastText = it } },
+                        ) { play, flipped, tempo ->
+                            doSnap { sim.submitOffense(play.id, flipped, tempo, elapsedNow()) }
                         } }
                     }
                     is Pending.DefenseCall -> {
                         p.advice?.let { AdviceLine(if (c.role == com.pocketcoach.engine.model.Role.HC) "DC" else "HC", it) }
                         ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""}") {}
-                        DefenseCarousel(goalLine = sim.ballOn >= 90) { def ->
-                            val elapsed = (if (sim.clockRunning) 40 else 25) - playClock
-                            doSnap { sim.submitDefense(def.id, elapsed) }
+                        val sit = CallSheets.situation(sim)
+                        val elapsedNow = { (if (sim.clockRunning) 40 else 25) - playClock }
+                        CallSheetStrip(sheetDefense(c, sit, sim.ballOn >= 90), sit) { id -> doSnap { sim.submitDefense(id, elapsedNow()) } }
+                        DefenseCarousel(
+                            goalLine = sim.ballOn >= 90,
+                            isPinned = { id -> CallSheets.isPinned(c.callSheet, false, sit, id) },
+                            onPin = { id -> pinToSheet(vm, false, sit, id) { lastText = it } },
+                        ) { def ->
+                            doSnap { sim.submitDefense(def.id, elapsedNow()) }
                         }
                     }
                     is Pending.FourthDown -> {
@@ -390,6 +407,15 @@ fun GameScreen(vm: AppViewModel) {
             }
         }
     }
+}
+
+/** Pin or unpin a play on the call sheet mid-game (the save keeps it). */
+private fun pinToSheet(vm: AppViewModel, offense: Boolean, s: SheetSituation, id: String, say: (String) -> Unit) {
+    var ok = true
+    var nowPinned = false
+    vm.update { ok = CallSheets.toggle(it.callSheet, offense, s, id); nowPinned = CallSheets.isPinned(it.callSheet, offense, s, id) }
+    vm.haptics.tick()
+    say(if (!ok) "Your ${s.short} box is full. Remove a play first." else if (nowPinned) "Pinned to your call sheet for ${s.short}." else "Removed from your call sheet.")
 }
 
 private fun lerpPt(a: Pt, b: Pt, f: Float) = Pt(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f)

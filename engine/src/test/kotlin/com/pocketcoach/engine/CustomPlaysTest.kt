@@ -126,6 +126,24 @@ class CustomPlaysTest {
     }
 
     @Test
+    fun trickPlaysCarryThrough() {
+        val philly = flood().copy(trick = com.pocketcoach.engine.sim.TrickPlay.PHILLY_SPECIAL,
+            routes = flood().routes + (Slots.QB to listOf(Pt(0f, 0f), Pt(3f, 1f), Pt(8f, 2f))))
+        val p = CustomPlays.toOffPlay(philly)
+        assertEquals(com.pocketcoach.engine.sim.TrickPlay.PHILLY_SPECIAL, p.trick)
+        assertEquals(OffConcept.TRICK, p.concept)
+        assertTrue(Slots.QB in p.routes, "QB route kept on the Philly Special")
+        assertTrue(Slots.QB !in CustomPlays.toOffPlay(flood().copy(routes = philly.routes)).routes, "no QB route without it")
+        // A run trick on a pass play is ignored rather than breaking the play.
+        val wrong = CustomPlays.toOffPlay(flood().copy(trick = com.pocketcoach.engine.sim.TrickPlay.REVERSE))
+        assertNull(wrong.trick)
+        val rev = CustomPlays.toOffPlay(counterTrey().copy(trick = com.pocketcoach.engine.sim.TrickPlay.REVERSE))
+        assertEquals(com.pocketcoach.engine.sim.TrickPlay.REVERSE, rev.trick)
+        // The carousel never comes up empty, even for a tab with no plays.
+        assertTrue(PlayArt.carousel(OffConcept.TRICK, false).isNotEmpty())
+    }
+
+    @Test
     fun problemsAreCaught() {
         val blank = CustomPlays.blankOffense("cp_1", "x", Formation.DOUBLES)
         assertTrue(CustomPlays.problems(blank).isNotEmpty(), "a pass with no routes")

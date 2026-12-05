@@ -65,6 +65,7 @@ import com.pocketcoach.engine.sim.RouteDef
 import com.pocketcoach.engine.sim.Routes
 import com.pocketcoach.engine.sim.RunScheme
 import com.pocketcoach.engine.sim.Slots
+import com.pocketcoach.engine.sim.TrickPlay
 import com.pocketcoach.engine.sim.routePoints
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -308,7 +309,7 @@ fun OffenseEditor(initial: CustomOffense, onSave: (CustomOffense) -> Unit, onCan
                                 val p = curPlay
                                 val s = curSel
                                 when (curTool) {
-                                    OffTool.ROUTE -> if (s != null && s in eligible) {
+                                    OffTool.ROUTE -> if (s != null && (s in eligible || (s == Slots.QB && p.trick == TrickPlay.PHILLY_SPECIAL))) {
                                         live.clear(); live.add(Pt(0f, 0f))
                                     }
                                     OffTool.MOTION -> if (s != null && s in eligible) {
@@ -434,6 +435,18 @@ fun OffenseEditor(initial: CustomOffense, onSave: (CustomOffense) -> Unit, onCan
                         MiniChip("Pistol", qy <= -2f && qy > -4.5f, Modifier.weight(1f)) { change(moveQb(play, -4f)) }
                         MiniChip("Shotgun", qy <= -4.5f, Modifier.weight(1f)) { change(moveQb(play, -5f)) }
                     }
+                    if (play.trick == TrickPlay.PHILLY_SPECIAL) {
+                        Text("Philly Special: the quarterback slips out as a receiver. Draw his route or pick one.", style = PcType.small, modifier = Modifier.padding(top = 6.dp))
+                        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            MiniChip("✎ Draw", tool == OffTool.ROUTE, Modifier) { tool = OffTool.ROUTE }
+                            listOf(Routes.flat, Routes.arrow, Routes.swing, Routes.wheel, Routes.seam).forEach { r ->
+                                MiniChip(r.name, false, Modifier) {
+                                    val start = play.spots.getValue(Slots.QB)
+                                    change(play.copy(routes = play.routes + (Slots.QB to routePoints(r, start, false).map { Pt(it.x - start.x, it.y - start.y) })))
+                                }
+                            }
+                        }
+                    }
                     Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         MiniChip("QB keeps it (run)", play.run?.carrier == Slots.QB, Modifier.weight(1f)) {
                             change(play.copy(run = CustomRun(Slots.QB, play.run?.holeX ?: 2f, play.run?.scheme ?: RunScheme.GAP), reads = emptyList()))
@@ -476,12 +489,24 @@ fun OffenseEditor(initial: CustomOffense, onSave: (CustomOffense) -> Unit, onCan
                     MiniChip(if (play.playAction) "✓ Play action fake" else "Play action fake", play.playAction, Modifier.weight(1f)) { change(play.copy(playAction = !play.playAction)) }
                 }
             }
+            // Trick plays: only the ones that fit a pass (or a run) are offered.
+            Text("Trick play", style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.padding(top = 6.dp))
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                val trick = play.trick?.takeIf { it.isPass == (run == null) }
+                MiniChip("None", trick == null, Modifier) { change(play.copy(trick = null)) }
+                TrickPlay.entries.filter { it.isPass == (run == null) }.forEach { t ->
+                    MiniChip(t.label, trick == t, Modifier) { change(play.copy(trick = t)) }
+                }
+            }
+            play.trick?.takeIf { it.isPass == (run == null) }?.let { t ->
+                Text(t.blurb + trickNote(t), style = PcType.small.copy(fontSize = 12.sp, color = Pc.Muted))
+            }
             Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                val options = listOf<OffConcept?>(null) + OffConcept.entries.filter { it.isPass == (run == null) }
-                val cur = play.conceptOverride?.takeIf { it.isPass == (run == null) }
-                MiniChip("Call type: ${cur?.label ?: "${CustomPlays.autoConcept(offPlay.copy()).label} (auto)"}", cur != null, Modifier.weight(1.6f)) {
-                    val next = options[(options.indexOf(cur) + 1) % options.size]
-                    change(play.copy(conceptOverride = next))
+                val options = listOf<OffConcept?>(null) + OffConcept.entries.filter { it.isPass == (run == null) && it != OffConcept.TRICK }
+                val cur = play.conceptOverride?.takeIf { it.isPass == (run == null) && it != OffConcept.TRICK }
+                val isTrick = offPlay.concept == OffConcept.TRICK
+                MiniChip(if (isTrick) "Call type: Trick play" else "Call type: ${cur?.label ?: "${CustomPlays.autoConcept(offPlay.copy()).label} (auto)"}", cur != null && !isTrick, Modifier.weight(1.6f)) {
+                    if (!isTrick) change(play.copy(conceptOverride = options[(options.indexOf(cur) + 1) % options.size]))
                 }
                 MiniChip("⇆ Mirror", false, Modifier.weight(1f)) { change(mirror(play)) }
             }
@@ -518,6 +543,15 @@ private fun mirror(p: CustomOffense): CustomOffense {
         run = p.run?.let { it.copy(holeX = -it.holeX) },
         motion = p.motion?.let { it.copy(from = m(it.from)) },
     )
+}
+
+private fun trickNote(t: TrickPlay) = when (t) {
+    TrickPlay.HB_PASS -> " The running back throws to your routes."
+    TrickPlay.WR_PASS, TrickPlay.DOUBLE_PASS -> " The X receiver throws to your routes."
+    TrickPlay.PHILLY_SPECIAL -> " The tight end throws; tap the QB to give him a route."
+    TrickPlay.HOOK_AND_LADDER -> " Your first read pitches to the nearest teammate running past."
+    TrickPlay.REVERSE, TrickPlay.DOUBLE_REVERSE -> " The Z receiver ends up with the ball."
+    else -> ""
 }
 
 private fun schemeHelp(s: RunScheme) = when (s) {

@@ -135,6 +135,7 @@ object PlayArt {
         val all = custom + Playbook.offense
         val base = all.filter { (concept == null || it.concept == concept) && (nearGoal || it.formation != Formation.GOAL_LINE) }
             .ifEmpty { all.filter { concept == null || it.concept == concept } }
+            .ifEmpty { all.filter { nearGoal || it.formation != Formation.GOAL_LINE } }
         return if (formation != null) base.filter { it.formation == formation }.ifEmpty { base } else base
     }
 }

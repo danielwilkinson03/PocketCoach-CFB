@@ -36,6 +36,8 @@ data class CustomOffense(
     val playAction: Boolean = false,
     /** Null = worked out from the drawing. */
     val conceptOverride: OffConcept? = null,
+    /** A trick play on top of the design. Pass tricks need a pass play, run tricks a run. */
+    val trick: TrickPlay? = null,
 )
 
 @Serializable
@@ -106,7 +108,7 @@ object CustomPlays {
         return CustomOffense(
             id, name, play.formation, spots, routes,
             play.run?.let { CustomRun(it.carrier, it.holeX, it.scheme) },
-            play.reads.filter { it in routes }, playAction = play.concept == OffConcept.PLAY_ACTION,
+            play.reads.filter { it in routes }, playAction = play.concept == OffConcept.PLAY_ACTION, trick = play.trick,
         )
     }
 
@@ -132,7 +134,10 @@ object CustomPlays {
         val spots = Slots.line.plus(listOf(Slots.QB)).plus(Slots.skill).associateWith { k ->
             FormationSpot(base[k]?.label ?: "WR", c.spots[k] ?: base.getValue(k).at)
         }
-        val routes = c.routes.filterKeys { it in eligible && it != c.run?.carrier }.mapValues { (k, pts) ->
+        val trick = c.trick?.takeIf { it.isPass == (c.run == null) }
+        // On the Philly Special the quarterback slips out as a receiver.
+        val canRun = if (trick == TrickPlay.PHILLY_SPECIAL) eligible + Slots.QB else eligible
+        val routes = c.routes.filterKeys { it in canRun && it != c.run?.carrier }.mapValues { (k, pts) ->
             val start = spots.getValue(k).at
             val name = routeName(pts, start.x)
             RouteDef(name, listOf(Pt(0f, 0f)) + pts.drop(1), routeDepth(pts), absolute = true)
@@ -140,8 +145,8 @@ object CustomPlays {
         val run = c.run?.let { RunDef(it.carrier, it.holeX, it.scheme) }
         val reads = c.reads.filter { it in routes }.ifEmpty { if (run == null) routes.keys.sortedByDescending { routes.getValue(it).depth }.take(3) else emptyList() }
         val motion = c.motion?.takeIf { it.slot in spots && it.slot !in Slots.line }?.let { PreSnapMotion(it.slot, it.from) }
-        val partial = OffPlay(c.id, c.name.ifBlank { "Custom play" }, OffConcept.QUICK_PASS, c.base, routes, run, reads, "", spots, motion, c.playAction && run == null)
-        val concept = c.conceptOverride?.takeIf { it.isPass == (run == null) } ?: autoConcept(partial)
+        val partial = OffPlay(c.id, c.name.ifBlank { "Custom play" }, OffConcept.QUICK_PASS, c.base, routes, run, reads, "", trick, spots, motion, c.playAction && run == null)
+        val concept = if (trick != null) OffConcept.TRICK else c.conceptOverride?.takeIf { it.isPass == (run == null) && it != OffConcept.TRICK } ?: autoConcept(partial)
         return partial.copy(concept = concept, blurb = describe(partial.copy(concept = concept)))
     }
 
@@ -236,6 +241,7 @@ object CustomPlays {
     }
 
     private fun describe(p: OffPlay): String {
+        p.trick?.let { return "Your design: ${it.label.lowercase()}. ${it.blurb}" }
         val run = p.run
         val motion = p.motion?.let { " ${p.lineup()[it.slot]?.label ?: "Player"} in motion." } ?: ""
         if (run != null) {

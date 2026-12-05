@@ -59,6 +59,17 @@ Prevent, plus Goal line when near the end zone.
   football game. For players who want full control on a key snap.
 - **Tempo:** a small toggle for Hurry-up / Normal / Milk the clock (offense only).
 
+## Create-a-play (decided, December 2026)
+
+Daniel asked for a play editor with standard playbook tools and symbols. Built as **My Playbook** (Team tab):
+
+- **Offense**: start from any of the 8 formations (everyone blocks) or copy any playbook play. Drag players to move them (they must stay behind the line), tap a player to give him a job: draw a route with your thumb, pick one from the route tree, block, or carry the ball. Pre-snap motion (zigzag), quarterback alignment (under center, pistol, shotgun), run lane and scheme (zone, gap, outside, option, draw), play action, first read and progression numbers, trick plays (flea flicker, halfback pass, Philly Special, reverses and more), mirror, undo.
+- **Defense**: start from any defense; tap a defender and choose Rush (Blitz), Zone (drag the bubble or pick deep middle/half/third/quarter, hook, curl, flat, robber) or Man. Alignment follows the offense automatically (like real alignment rules), so pre-snap reads and disguises keep working.
+- **Symbols**: circles offense, X's defense, arrows routes, gold first read, red runs and rushes, T blocks, zigzag motion, blue deep zones, yellow hooks, purple flats, dashed man.
+- **In the game**: drawn plays sit under a ★ My plays tab and in their concept tab. They are resolved player by player like any play: routes are matched against the real coverage, a drawn design gets the classic edges (crossers beat man, three or four verticals stress Cover 3 but stall against quarters, quick throws beat the blitz, high-low beats Cover 2), motion plays out before the snap and gives a small edge, especially against man.
+- **Call type** (the QB's drop and timing, the tab, the defense's pre-snap look) is worked out from the drawing and can be overridden.
+- Plays are saved with the career (save version 3). A game in progress keeps the playbook it kicked off with, so editing plays never changes a saved game.
+
 ## Reading the defense (and the offense)
 This is the heart of the game. What you see before the snap is real information.
 

@@ -117,6 +117,8 @@ data class OffPlay(
     /** QB's progression, first look first. */
     val reads: List<String> = emptyList(),
     val blurb: String = "",
+    /** A trick play built on top of this design (flea flicker, reverse...), or null for a normal play. */
+    val trick: TrickPlay? = null,
     /** Custom plays: where everyone lines up (after any motion). Null = the formation's standard spots. */
     val spots: Map<String, FormationSpot>? = null,
     /** Custom plays: one player in pre-snap motion, from where he first lines up. He ends at his [spots] position. */

@@ -3,6 +3,16 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Next version (in progress)
+
+### New or changed
+- **Create-a-play**: My Playbook on the Team tab. Draw your own offensive plays (move players, draw routes by thumb or pick from the route tree, blocks, ball carrier and run lane, run scheme, pre-snap motion, play action, progression, trick plays) and defenses (rush/blitz, zones you drag, man). They appear under ★ My plays on game day and run through the same player-by-player sim and dot animation. Save version 3.
+
+### Simplified or not built yet
+- Defensive alignment in the editor is automatic (defenders line up by rule against the offense); you design their jobs, not where they stand.
+- Linemen blocking schemes follow the play automatically (pass pro on passes, toward the lane on runs); individual line assignments can't be drawn.
+- Computer coaches never call your custom plays (including your own staff when they call plays for you).
+
 ## Version 0.2 (December 2026): Daniel's first feedback
 
 ### New or changed

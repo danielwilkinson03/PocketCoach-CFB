@@ -161,4 +161,28 @@ class WeatherAndCrowdTest {
         println("Biggest crowd: ${big.name} ${big.capacity}")
         assertTrue(big.capacity > 90_000)
     }
+
+    /** A whole real season: kickoff times and weather look like real college football. */
+    @Test
+    fun realSeasonConditionsLookRight() {
+        if (DataPackLoader.venues().isEmpty()) return
+        val c = com.pocketcoach.engine.season.SeasonEngine.newCareer(pack, com.pocketcoach.engine.season.CareerMode.PICK_ANY, "wisconsin",
+            com.pocketcoach.engine.model.Role.HC, com.pocketcoach.engine.season.Difficulty.NORMAL, 42)
+        val all = c.schedule.map { it to com.pocketcoach.engine.season.GameDay.conditions(c, it) }
+        val night = all.count { it.second.kickoff == KickoffSlot.NIGHT }
+        val known = all.count { it.second.kickoffLocal.isNotBlank() }
+        val indoor = all.count { it.second.indoor }
+        val wet = all.count { it.second.wet }
+        val snow = all.count { it.second.sky == Sky.SNOW }
+        println("${all.size} games: $known real kickoff times, $night night games, $indoor indoors, $wet wet, $snow snow")
+        c.gamesFor("wisconsin").forEach { g ->
+            val wx = com.pocketcoach.engine.season.GameDay.conditions(c, g)
+            val crowd = com.pocketcoach.engine.season.GameDay.crowd(c, g, wx)
+            println("  wk${g.week} ${g.awayId} at ${g.homeId}: ${wx.kickoffLocal} ${wx.kickoff} ${wx.summary()} | crowd ${crowd.base} ${crowd.reasons}")
+        }
+        assertTrue(known > all.size / 2, "most games have real kickoff times")
+        assertTrue(night in all.size / 6..all.size * 2 / 3, "night games $night")
+        assertTrue(indoor in 5..all.size / 8, "some dome games $indoor")
+        assertTrue(snow < all.size / 20, "snow is rare in a regular season: $snow")
+    }
 }

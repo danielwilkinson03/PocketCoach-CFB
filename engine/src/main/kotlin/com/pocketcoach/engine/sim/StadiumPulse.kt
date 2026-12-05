@@ -104,7 +104,7 @@ class StadiumPulse(val setup: CrowdSetup, val neutral: Boolean) {
             indoor: Boolean, cupcake: Boolean, lateSeason: Boolean,
         ): CrowdSetup {
             val reasons = mutableListOf<String>()
-            var b = 18.0 + homeBrand * 0.22
+            var b = 22.0 + homeBrand * 0.22
             if (capacity > 0) {
                 b += min(20.0, capacity / 100_000.0 * 18.0)
                 if (capacity >= 85_000) reasons += "Crowd of ${"%,d".format(capacity)}"

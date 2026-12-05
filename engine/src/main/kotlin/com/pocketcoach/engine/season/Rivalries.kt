@@ -186,6 +186,12 @@ object Rivalries {
             longestTeam = r.longestTeam, longest = r.longest, longestYears = r.longestYears,
             holder = if (r.trophy.isNotEmpty() || r.group.isNotEmpty()) r.lastWinner else "",
             lastYear = r.lastYear, lastScore = r.lastScore, bigWinTeam = r.bigWinTeam, bigWinMargin = r.bigWinMargin, bigWinText = r.bigWinText,
+        ) else if (real) SeriesState(
+            // No real series record, but who won last (and holds the trophy) is still known.
+            a, b, r.name, r.trophy, r.group, r.firstYear, allTime = false,
+            streakTeam = r.streakTeam, streak = r.streak, longestTeam = r.longestTeam, longest = r.longest, longestYears = r.longestYears,
+            holder = if (r.trophy.isNotEmpty() || r.group.isNotEmpty()) r.lastWinner else "",
+            lastYear = r.lastYear, lastScore = r.lastScore, bigWinTeam = r.bigWinTeam, bigWinMargin = r.bigWinMargin, bigWinText = r.bigWinText,
         ) else SeriesState(a, b, r.name, r.trophy, r.group, allTime = false)
     }
 
@@ -330,11 +336,12 @@ object Rivalries {
             val lead = when {
                 mine > theirs -> "${c.info(us).school} leads $mine-$theirs$tie"
                 theirs > mine -> "${c.info(them).school} leads $theirs-$mine$tie"
+                s.meetingsTotal == 0 && s.lastYear > 0 -> "Last met ${s.lastYear}"
                 s.meetingsTotal == 0 -> "First meeting"
                 else -> "Series tied $mine-$theirs$tie"
             }
             val since = if (!s.allTime && s.meetings.isNotEmpty()) " (since ${s.meetings.first().season})" else ""
-            val streak = if (s.streak >= 2) ", ${c.info(s.streakTeam).school} has won ${s.streak} straight" else ""
+            val streak = if (s.streak >= 2 && s.streakTeam.isNotEmpty()) ", ${c.info(s.streakTeam).school} has won ${s.streak} straight" else ""
             return "$lead$since$streak"
         }
         val cv = coachVs(c, them) ?: return null

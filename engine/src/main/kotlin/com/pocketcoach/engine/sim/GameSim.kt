@@ -37,6 +37,15 @@ data class GameSetup(
     val adviceQuality: Int = 70,
 )
 
+/** One input to a game, recorded so a game in progress can be saved and rebuilt. */
+@kotlinx.serialization.Serializable
+data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, val flag: Boolean = false, val n: Int = 0) {
+    companion object {
+        const val OFF = 1; const val DEF = 2; const val FOURTH = 3; const val PAT = 4; const val TIMEOUT = 5
+        const val EXPIRE = 6; const val DELAY = 7; const val SIM = 8; const val END = 9; const val HALF = 10; const val MODE = 11
+    }
+}
+
 /** What the game needs next from the screen. */
 sealed interface Pending {
     data class OffenseCall(val look: DefLook, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?) : Pending
@@ -74,6 +83,31 @@ class TeamStats {
  * The screen asks [pending] what is needed, then submits calls; AI-controlled snaps go through [simNext].
  */
 class GameSim(val setup: GameSetup) {
+    object Replay {
+        /** Rebuild a game from its setup and recorded inputs. Same seed + same inputs = the same game. */
+        fun replay(setup: GameSetup, actions: List<GameAction>): GameSim {
+            val g = GameSim(setup)
+            for (a in actions) {
+                g.pending()
+                when (a.kind) {
+                    GameAction.OFF -> g.submitOffense(a.id, a.flag, Tempo.entries[a.n], a.elapsed)
+                    GameAction.DEF -> g.submitDefense(a.id, a.elapsed)
+                    GameAction.FOURTH -> g.decideFourth(FourthDownChoice.entries[a.n])
+                    GameAction.PAT -> g.decidePat(PatChoice.entries[a.n])
+                    GameAction.TIMEOUT -> g.callTimeout(TeamSide.entries[a.n])
+                    GameAction.EXPIRE -> g.expireClock()
+                    GameAction.DELAY -> g.delayOfGame()
+                    GameAction.SIM -> g.simNext(a.flag)
+                    GameAction.END -> g.simToEnd()
+                    GameAction.HALF -> g.halftimeChanges(a.flag, a.n == 1,
+                        a.id.split(",").filter { it.isNotBlank() }.mapNotNull { n -> GamePlanPoint.entries.firstOrNull { it.name == n } }.toSet())
+                    GameAction.MODE -> g.changeMode(PlayMode.entries[a.n])
+                }
+            }
+            return g
+        }
+    }
+
     private val rng = Random(setup.seed)
     private val resolver = PlayResolver(rng)
     /** Advice has its own dice so asking for it never changes what happens on the field. */
@@ -95,6 +129,13 @@ class GameSim(val setup: GameSetup) {
     var clockRunning = false; private set
     var overtime = 0; private set
     val log = mutableListOf<String>()
+    /** Every input so far, so a game in progress can be saved and rebuilt exactly (see [replay]). */
+    val actions = mutableListOf<GameAction>()
+    /** Who the user calls for: can change at halftime (head coach only). */
+    var callsOffense = setup.userCallsOffense; private set
+    var callsDefense = setup.userCallsDefense; private set
+    /** True between the end of the 2nd quarter and the second-half kickoff. */
+    var atHalftime = false; private set
     val playerStats = mutableMapOf<Int, StatLine>()
     val homeStats = TeamStats()
     val awayStats = TeamStats()
@@ -129,7 +170,7 @@ class GameSim(val setup: GameSetup) {
     val isOver get() = phase == Phase.OVER
     val userSide get() = setup.userSide
     val userOnOffense get() = possession == setup.userSide
-    val userCallsCurrentSide get() = if (userOnOffense) setup.userCallsOffense else setup.userCallsDefense
+    val userCallsCurrentSide get() = if (userOnOffense) callsOffense else callsDefense
     val isRedZone get() = ballOn >= 80
     val goalToGo get() = ballOn + distance >= 100
 
@@ -154,7 +195,7 @@ class GameSim(val setup: GameSetup) {
 
     private fun userControlsSnap(): Boolean {
         if (mode == PlayMode.QUICK_SIM) return false
-        val mine = if (userOnOffense) setup.userCallsOffense else setup.userCallsDefense
+        val mine = if (userOnOffense) callsOffense else callsDefense
         if (!mine) return false
         return mode == PlayMode.FULL || isKeyMoment()
     }
@@ -267,6 +308,7 @@ class GameSim(val setup: GameSetup) {
 
     /** User called an offensive play from the playbook. [elapsed] = real seconds spent choosing. */
     fun submitOffense(playId: String, flipped: Boolean, tempo: Tempo, elapsed: Int): SnapOutcome {
+        actions += GameAction(GameAction.OFF, playId, elapsed, flipped, tempo.ordinal)
         prepareSnap()
         applyPreSnapRunoff(tempo, elapsed)
         return runScrimmage(OffenseCall(Playbook.off(playId), flipped), aiDefCall!!, shownLook!!, true)
@@ -274,6 +316,7 @@ class GameSim(val setup: GameSetup) {
 
     /** User called a defensive play from the playbook. */
     fun submitDefense(defPlayId: String, elapsed: Int): SnapOutcome {
+        actions += GameAction(GameAction.DEF, defPlayId, elapsed)
         prepareSnap()
         applyPreSnapRunoff(AiCoach.tempo(this), elapsed)
         val play = Playbook.def(defPlayId)
@@ -281,7 +324,9 @@ class GameSim(val setup: GameSetup) {
         return runScrimmage(aiOffCall!!, play, look, true)
     }
 
-    fun decideFourth(choice: FourthDownChoice): SnapOutcome? = when (choice) {
+    fun decideFourth(choice: FourthDownChoice): SnapOutcome? = also { actions += GameAction(GameAction.FOURTH, n = choice.ordinal) }.let { decideFourthInner(choice) }
+
+    private fun decideFourthInner(choice: FourthDownChoice): SnapOutcome? = when (choice) {
         FourthDownChoice.GO -> { forcedGo = true; null }
         FourthDownChoice.PUNT -> punt()
         FourthDownChoice.FIELD_GOAL -> fieldGoal()
@@ -290,11 +335,33 @@ class GameSim(val setup: GameSetup) {
     private var forcedGo = false
     private var overAnnounced = false
 
-    fun decidePat(choice: PatChoice): SnapOutcome = pat(choice == PatChoice.TWO)
+    fun decidePat(choice: PatChoice): SnapOutcome {
+        actions += GameAction(GameAction.PAT, n = choice.ordinal)
+        return pat(choice == PatChoice.TWO)
+    }
+
+    /** Head coach halftime: change who calls offense/defense and the game plan. */
+    fun halftimeChanges(callOffense: Boolean, callDefense: Boolean, plan: Set<GamePlanPoint>) {
+        actions += GameAction(GameAction.HALF, plan.joinToString(",") { it.name }, flag = callOffense, n = if (callDefense) 1 else 0)
+        if (setup.userBigDecisions) { callsOffense = callOffense; callsDefense = callDefense }
+        team(setup.userSide).gamePlan = plan.take(3).toSet()
+        atHalftime = false
+    }
+
+    /** Switch between Full game and Key moments (or Quick sim the rest). */
+    fun changeMode(m: PlayMode) {
+        actions += GameAction(GameAction.MODE, n = m.ordinal)
+        mode = m
+    }
 
     /** Timeout for the user's team. Returns false if none left. */
     fun callTimeout(side: TeamSide): Boolean {
         if (timeouts(side) <= 0 || phase == Phase.OVER) return false
+        actions += GameAction(GameAction.TIMEOUT, n = side.ordinal)
+        return timeoutInner(side)
+    }
+
+    private fun timeoutInner(side: TeamSide): Boolean {
         if (side == TeamSide.HOME) homeTimeouts-- else awayTimeouts--
         clockRunning = false
         log += "Timeout, ${team(side).info.abbr}."
@@ -303,6 +370,7 @@ class GameSim(val setup: GameSetup) {
 
     /** Real-time clock ran out while choosing. */
     fun expireClock(): SnapOutcome {
+        actions += GameAction(GameAction.EXPIRE)
         clock = 0
         clockRunning = false
         return endOfPeriodIfNeeded("Time runs out.") ?: SnapOutcome("Time runs out.", null, emptySet(), ballOn, possession, true)
@@ -310,6 +378,7 @@ class GameSim(val setup: GameSetup) {
 
     /** Play clock hit zero: delay of game. */
     fun delayOfGame(): SnapOutcome {
+        actions += GameAction(GameAction.DELAY)
         val before = ballOn
         ballOn = max(1, ballOn - 5)
         distance += before - ballOn
@@ -330,6 +399,12 @@ class GameSim(val setup: GameSetup) {
 
     /** Advance one step that needs nothing from the user (AI snap, kick, PAT). */
     fun simNext(withAnimation: Boolean = true): SnapOutcome {
+        actions += GameAction(GameAction.SIM, flag = withAnimation)
+        atHalftime = false
+        return simNextInner(withAnimation)
+    }
+
+    private fun simNextInner(withAnimation: Boolean): SnapOutcome {
         return when (phase) {
             Phase.OVER -> SnapOutcome("Final.", null, setOf(GameEvent.GAME_OVER), ballOn, possession, false)
             Phase.KICKOFF -> kickoff()
@@ -342,7 +417,7 @@ class GameSim(val setup: GameSetup) {
                 }
                 forcedGo = false
                 // AI clock management at the end of halves.
-                AiCoach.maybeTimeout(this)?.let { side -> callTimeout(side) }
+                AiCoach.maybeTimeout(this)?.let { side -> timeoutInner(side) }
                 prepareSnap()
                 val tempo = AiCoach.tempo(this)
                 if (clockRunning && overtime == 0) {
@@ -363,10 +438,15 @@ class GameSim(val setup: GameSetup) {
 
     /** Play out the rest of the game with no user input. */
     fun simToEnd() {
+        actions += GameAction(GameAction.END)
+        simToEndInner()
+    }
+
+    private fun simToEndInner() {
         var guard = 0
         while (!isOver && guard++ < 2000) {
             if (phase == Phase.SCRIMMAGE && down == 4) forcedGo = false
-            simNext(withAnimation = false)
+            simNextInner(false)
         }
         if (!isOver) phase = Phase.OVER
     }
@@ -680,6 +760,7 @@ class GameSim(val setup: GameSetup) {
                 phase = Phase.KICKOFF
                 homeFatigue = 0.0; awayFatigue = 0.0
                 events += GameEvent.HALFTIME
+                atHalftime = true
                 text = "Halftime."
             }
             else -> {
@@ -765,6 +846,9 @@ class GameSim(val setup: GameSetup) {
     }
 
     companion object {
+        /** Rebuild a game from its setup and recorded inputs. */
+        fun replay(setup: GameSetup, actions: List<GameAction>): GameSim = Replay.replay(setup, actions)
+
         fun fmtClock(s: Int) = "%d:%02d".format(s / 60, s % 60)
 
         fun fgChance(dist: Int, power: Int, accuracy: Int): Double {

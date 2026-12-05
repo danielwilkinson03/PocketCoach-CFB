@@ -21,6 +21,10 @@ enum class Difficulty(val label: String) { RELAXED("Relaxed"), NORMAL("Normal"),
 @Serializable
 enum class SeasonPhase { REGULAR, CONF_CHAMP, POSTSEASON, REVIEW, OFFSEASON }
 
+/** Offseason calendar after the season review: portal (keep, then 3 days), signing day, spring practice. */
+@Serializable
+enum class OffseasonStep(val label: String) { NONE("Season"), PORTAL_KEEP("Keep your players"), PORTAL("Transfer portal"), SIGNING("Signing Day"), SPRING("Spring practice") }
+
 @Serializable
 enum class Intensity(val label: String, val load: Int, val dev: Int, val injury: Double) {
     REST("Rest", 0, 0, 0.0), LIGHT("Light", 3, 1, 0.001), NORMAL("Normal", 6, 2, 0.004), HARD("Hard", 10, 4, 0.012);
@@ -180,6 +184,15 @@ class Career(
     var lastWeekSummary: MutableList<String> = mutableListOf(),
     /** Regular-season weeks (12 in saves from version 1; 13 with the real calendar and bye weeks). */
     var regularWeeks: Int = 12,
+    /** Recruiting, portal and NIL for the current cycle (save version 2+). */
+    var recruiting: RecruitingState? = null,
+    var offseasonStep: OffseasonStep = OffseasonStep.NONE,
+    /** Your coaching staff (save version 2+); empty in older saves until the next season starts. */
+    var staff: MutableList<Coach> = mutableListOf(),
+    /** Coaches available to hire this offseason. */
+    var coachPool: MutableList<Coach> = mutableListOf(),
+    /** A game in progress: the setup seed and every call made so far, replayed on load. */
+    var liveGame: LiveGameLog? = null,
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -197,3 +210,14 @@ class Career(
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
     }
 }
+
+/** A game in progress, saved so closing the app mid-game loses nothing. Rebuilt with [com.pocketcoach.engine.sim.GameSim.replay]. */
+@Serializable
+class LiveGameLog(
+    val season: Int,
+    val week: Int,
+    val mode: com.pocketcoach.engine.sim.PlayMode,
+    val hcOffense: Boolean,
+    val hcDefense: Boolean,
+    val actions: MutableList<com.pocketcoach.engine.sim.GameAction> = mutableListOf(),
+)

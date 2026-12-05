@@ -23,7 +23,8 @@ object SaveCodec {
 
     /** Each entry upgrades a save from version (index + 1) to (index + 2). */
     private val migrations: List<(JsonObject) -> JsonObject> = listOf(
-        // 1 -> 2: real data pack (team ratings, venues, real rosters), recruiting and NIL. Every new field has a
+        // 1 -> 2: real data pack (team ratings, venues, real rosters), recruiting, portal and NIL, coaching staff,
+        // offseason steps and games in progress. Every new field has a
         // default that keeps an old save playing exactly as before (12-week season, generated teams).
         { it },
     )

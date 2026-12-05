@@ -26,7 +26,8 @@ class GameTeam(
     val defenseCoach: Int,
     val defTendencies: Set<DefTendency>,
     val offTendencies: Set<OffTendency>,
-    val gamePlan: Set<GamePlanPoint> = emptySet(),
+    /** Can change at halftime (adjustments). */
+    var gamePlan: Set<GamePlanPoint> = emptySet(),
     /** -1 low, 0 OK, 1 high team chemistry. */
     val chemistry: Int = 0,
 ) {

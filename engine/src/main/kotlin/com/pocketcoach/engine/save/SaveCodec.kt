@@ -27,6 +27,8 @@ object SaveCodec {
         // offseason steps and games in progress. Every new field has a
         // default that keeps an old save playing exactly as before (12-week season, generated teams).
         { it },
+        // 2 -> 3: custom playbook (plays drawn in the play editor). Defaults to empty.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

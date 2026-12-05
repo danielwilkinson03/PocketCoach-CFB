@@ -137,7 +137,7 @@ object SeasonEngine {
     }
 
     /** Build the setup for this week's game for the user. */
-    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSetup {
+    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays): GameSetup {
         val game = c.userGameThisWeek() ?: error("No game this week")
         val userHome = game.homeId == c.userTeamId
         val me = userGameTeam(c, c.prep.gamePlan)
@@ -156,13 +156,14 @@ object SeasonEngine {
             neutralSite = game.neutral,
             adviceQuality = if (c.settings.advice) Staff.adviceQuality(c) else 0,
             ocTrust = (35 + c.reputation / 2).coerceIn(30, 85),
+            customPlays = playbook,
         )
     }
 
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
     fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {
         val sim = GameSim(gameSetup(c, mode, hcOffense, hcDefense))
-        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense)
+        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, playbook = c.customPlays)
         return sim
     }
 
@@ -170,7 +171,7 @@ object SeasonEngine {
     fun resumeLiveGame(c: Career): GameSim? {
         val log = c.liveGame ?: return null
         if (log.season != c.season || log.week != c.week || c.userGameThisWeek() == null) { c.liveGame = null; return null }
-        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense), log.actions) }.getOrNull()
+        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.playbook ?: c.customPlays), log.actions) }.getOrNull()
     }
 
     /** Copy the game's inputs into the save (call after each snap, before autosaving). */

@@ -37,6 +37,8 @@ data class GameSetup(
     val adviceQuality: Int = 70,
     /** How often the computer head coach takes the OC's 4th-down suggestion (percent). */
     val ocTrust: Int = 60,
+    /** Plays the user drew in the play editor, callable by id like playbook plays. */
+    val customPlays: CustomPlaybook = CustomPlaybook(),
 )
 
 /** One input to a game, recorded so a game in progress can be saved and rebuilt. */
@@ -112,6 +114,14 @@ class GameSim(val setup: GameSetup) {
     }
 
     private val rng = Random(setup.seed)
+    private val customOff: Map<String, OffPlay> = setup.customPlays.offensePlays().associateBy { it.id }
+    private val customDef: Map<String, DefPlay> = setup.customPlays.defensePlays().associateBy { it.id }
+
+    /** A playbook play or one of the user's own. */
+    fun offPlay(id: String): OffPlay = customOff[id] ?: Playbook.off(id)
+    fun defPlay(id: String): DefPlay = customDef[id] ?: Playbook.def(id)
+    val customOffense: List<OffPlay> get() = customOff.values.toList()
+    val customDefense: List<DefPlay> get() = customDef.values.toList()
     private val resolver = PlayResolver(rng)
     /** Advice has its own dice so asking for it never changes what happens on the field. */
     private val adviceRng = Random(setup.seed xor 0x5EED5EEDL)
@@ -317,7 +327,7 @@ class GameSim(val setup: GameSetup) {
         actions += GameAction(GameAction.OFF, playId, elapsed, flipped, tempo.ordinal)
         prepareSnap()
         applyPreSnapRunoff(tempo, elapsed)
-        return runScrimmage(OffenseCall(Playbook.off(playId), flipped), aiDefCall!!, shownLook!!, true)
+        return runScrimmage(OffenseCall(offPlay(playId), flipped), aiDefCall!!, shownLook!!, true)
     }
 
     /** User called a defensive play from the playbook. */
@@ -325,7 +335,7 @@ class GameSim(val setup: GameSetup) {
         actions += GameAction(GameAction.DEF, defPlayId, elapsed)
         prepareSnap()
         applyPreSnapRunoff(AiCoach.tempo(this), elapsed)
-        val play = Playbook.def(defPlayId)
+        val play = defPlay(defPlayId)
         val look = DefLook.of(play.category, defenseTeam.defTendencies)
         return runScrimmage(aiOffCall!!, play, look, true)
     }

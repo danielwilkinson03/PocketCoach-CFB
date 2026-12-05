@@ -106,6 +106,14 @@ show. Nothing on screen is invented after the fact.
 - **Replay** button on the last play; big plays (touchdowns, turnovers, long
   gains) offer an automatic slow replay.
 
+## Instant replay, highlights and the box score (decided, December 2026)
+
+- **Instant replay of any play.** Every scrimmage snap's dots are recorded, including plays the sim ran on its own. A REPLAY button on the field re-shows the last play; the pause menu's play-by-play has a ▶ on every play. The replay viewer has play/pause, ¼× and ½× slow motion and a scrubber. The game and play clocks stop while a replay is open.
+- **Drawing a play never changes the game.** Movement details use their own dice, reseeded per play, so recording or watching a play can't change what happens next. Games saved mid-game by older builds keep replaying with their original dice.
+- **Saved highlights.** Tap ☆ in any replay to keep the play in My highlights (up to 40; the oldest drop off). Kept plays are stored compactly in the save.
+- **National Top 5 plays of the week.** After each week the six biggest games (ranked teams, upsets, close games, rivalries) are played out snap by snap with the real play engine, and the best play from each that fits the real final score is kept. Your own game's best plays compete with them. Shown on the week hub (Highlights card) and the Highlights screen.
+- **Pause menu stats.** Tabs for the live box score (line score by quarter, team stats including 3rd/4th down, penalties and time of possession, player passing/rushing/receiving, scoring), play-by-play (newest first, grouped by drive) and a drive chart (each possession on a 100-yard strip with its result). The same tabs and the game's top highlights are on the final box score screen. Pausing still hides the field and play menus.
+
 ## Clock and tempo (decided)
 - **Both clocks run in real time**, like a real game: while you choose a play the
   **play clock** counts down (40 seconds, or 25 after certain stoppages), and the

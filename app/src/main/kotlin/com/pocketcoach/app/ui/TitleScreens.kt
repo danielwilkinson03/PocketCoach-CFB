@@ -1,0 +1,172 @@
+package com.pocketcoach.app.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.pocketcoach.app.AppViewModel
+import com.pocketcoach.app.Screen
+import com.pocketcoach.engine.model.Role
+import com.pocketcoach.engine.season.CareerMode
+import com.pocketcoach.engine.season.Difficulty
+import com.pocketcoach.engine.season.SeasonEngine
+
+@Composable
+fun TitleScreen(vm: AppViewModel) {
+    Column(
+        Modifier.fillMaxSize().padding(20.dp),
+        verticalArrangement = Arrangement.Bottom,
+    ) {
+        Spacer(Modifier.weight(1f))
+        Text("POCKETCOACH", style = PcType.headline.copy(fontSize = 44.sp, color = Pc.Gold))
+        Text("COLLEGE FOOTBALL", style = PcType.title.copy(fontSize = 26.sp))
+        Gap(6.dp)
+        Text("Recruit. Practice. Call the plays.", style = PcType.body.copy(color = Pc.Text2))
+        Spacer(Modifier.weight(1f))
+        val c = vm.career
+        if (c != null) {
+            BigButton(
+                "Continue",
+                Modifier.fillMaxWidth(),
+                gold = true,
+                sub = "${c.userTeam.school} · ${c.role.longLabel} · ${c.season} week ${c.week.coerceAtMost(12)}",
+            ) { vm.continueCareer() }
+            Gap()
+        }
+        BigButton("New career", Modifier.fillMaxWidth(), gold = c == null) { vm.go(Screen.NewCareer) }
+        Gap(8.dp)
+        Text(
+            "Early test build. Team names and colors come from a swappable data file. All players are made up.",
+            style = PcType.small.copy(color = Pc.Muted),
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@Composable
+fun ScreenHeader(title: String, onBack: (() -> Unit)?, right: @Composable (() -> Unit)? = null) {
+    Row(
+        Modifier.fillMaxWidth().background(Pc.NavyDark).padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (onBack != null) {
+            SmallButton("‹ Back", onClick = onBack)
+            HGap(8.dp)
+        } else HGap(8.dp)
+        Text(title.uppercase(), style = PcType.title, modifier = Modifier.weight(1f))
+        right?.invoke()
+    }
+}
+
+@Composable
+fun NewCareerScreen(vm: AppViewModel) {
+    var mode by rememberSaveable { mutableStateOf(CareerMode.PICK_ANY) }
+    var difficulty by rememberSaveable { mutableStateOf(Difficulty.NORMAL) }
+    var role by rememberSaveable { mutableStateOf(Role.OC) }
+    var teamId by rememberSaveable { mutableStateOf<String?>(null) }
+    var conf by rememberSaveable { mutableStateOf("SEC") }
+    var careerPick by rememberSaveable { mutableStateOf(-1) }
+    val seed = remember { System.currentTimeMillis() }
+    val careerOptions = remember { SeasonEngine.careerStartOptions(vm.pack, seed) }
+    val confs = remember { vm.pack.teams.map { it.conference }.distinct() }
+
+    Column(Modifier.fillMaxSize()) {
+        ScreenHeader("New career", onBack = { vm.go(Screen.Title) })
+        Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
+            SectionLabel("Mode")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                CareerMode.entries.forEach { m ->
+                    SmallButton(m.label, Modifier.weight(1f), selected = mode == m) { mode = m }
+                }
+            }
+            Text(mode.blurb, style = PcType.small, modifier = Modifier.padding(top = 6.dp))
+            SectionLabel("Job security")
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Difficulty.entries.forEach { d -> SmallButton(d.label, selected = difficulty == d) { difficulty = d } }
+            }
+            if (mode == CareerMode.PICK_ANY) {
+                SectionLabel("Role")
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Role.entries.forEach { r -> SmallButton(r.longLabel.replace(" Coordinator", " Coord."), Modifier.weight(1f), selected = role == r) { role = r } }
+                }
+                SectionLabel("Team")
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    confs.forEach { cf -> SmallButton(cf, selected = conf == cf) { conf = cf } }
+                }
+                Gap(6.dp)
+                LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(vm.pack.teams.filter { it.conference == conf }.sortedByDescending { it.prestige }, key = { it.id }) { t ->
+                        PcCard(Modifier.fillMaxWidth(), highlight = teamId == t.id, onClick = { teamId = t.id; vm.haptics.tick() }) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                TeamBadge(t.abbr, teamColor(t.primaryColor))
+                                HGap()
+                                Column(Modifier.weight(1f)) {
+                                    Text(t.school, style = PcType.bodyStrong)
+                                    Text(t.nickname, style = PcType.small)
+                                }
+                                Text(prestigeStars(t.prestige), style = PcType.body.copy(color = Pc.Gold))
+                            }
+                        }
+                    }
+                }
+            } else {
+                SectionLabel("Your first job offers")
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    careerOptions.forEachIndexed { i, (t, r) ->
+                        PcCard(Modifier.fillMaxWidth(), highlight = careerPick == i, onClick = { careerPick = i; vm.haptics.tick() }) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                TeamBadge(t.abbr, teamColor(t.primaryColor))
+                                HGap()
+                                Column(Modifier.weight(1f)) {
+                                    Text(t.school, style = PcType.bodyStrong)
+                                    Text("${r.longLabel} · ${t.conference}", style = PcType.small)
+                                }
+                                Text(prestigeStars(t.prestige), style = PcType.body.copy(color = Pc.Gold))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        Box(Modifier.padding(14.dp)) {
+            val ready = if (mode == CareerMode.PICK_ANY) teamId != null else careerPick >= 0
+            BigButton("Start career", Modifier.fillMaxWidth(), gold = true, enabled = ready) {
+                if (mode == CareerMode.PICK_ANY) vm.startCareer(mode, teamId!!, role, difficulty)
+                else {
+                    val (t, r) = careerOptions[careerPick]
+                    vm.startCareer(mode, t.id, r, difficulty)
+                }
+            }
+        }
+    }
+}
+
+fun prestigeStars(p: Int): String {
+    val n = ((p + 10) / 22).coerceIn(1, 5)
+    return "★".repeat(n) + "☆".repeat(5 - n)
+}
+

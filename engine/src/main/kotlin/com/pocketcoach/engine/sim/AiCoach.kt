@@ -1,0 +1,145 @@
+package com.pocketcoach.engine.sim
+
+import kotlin.random.Random
+
+/** Computer coaches: play calls, disguises, 4th downs, two-point tries, tempo and timeouts. */
+object AiCoach {
+
+    private fun <T> weighted(rng: Random, items: List<Pair<T, Double>>): T {
+        val total = items.sumOf { it.second.coerceAtLeast(0.0) }
+        var r = rng.nextDouble() * total
+        for ((v, w) in items) {
+            r -= w.coerceAtLeast(0.0)
+            if (r <= 0) return v
+        }
+        return items.last().first
+    }
+
+    fun formationFor(c: OffConcept, team: GameTeam, rng: Random): Formation {
+        val options = Matchups.formationsFor(c)
+        if (OffTendency.RUNS_FROM_I_FORM in team.offTendencies && !c.isPass && rng.nextDouble() < 0.7) return Formation.I_FORM
+        if (OffTendency.PASS_HEAVY_SHOTGUN in team.offTendencies && c.isPass && rng.nextDouble() < 0.7) return Formation.SHOTGUN
+        // Mostly the natural formation, sometimes another to stay unpredictable.
+        return if (rng.nextDouble() < 0.6) options.first() else options[rng.nextInt(options.size)]
+    }
+
+    fun offenseCall(g: GameSim, rng: Random, lastBigGain: Boolean): OffenseCall {
+        val team = g.offenseTeam
+        val down = g.down
+        val dist = g.distance
+        val diff = g.score(g.possession) - g.score(g.possession.other())
+        val late = g.quarter >= 4 && g.clock < 360
+        val w = mutableMapOf(
+            OffConcept.INSIDE_RUN to 1.6, OffConcept.OUTSIDE_RUN to 1.1, OffConcept.QUICK_PASS to 1.2,
+            OffConcept.MEDIUM_PASS to 1.0, OffConcept.DEEP_SHOT to 0.45, OffConcept.SCREEN to 0.35,
+            OffConcept.PLAY_ACTION to 0.55, OffConcept.QB_OPTION to (if (team.qb.ratings.speed >= 75) 0.5 else 0.15),
+        )
+        if (dist >= 8 && down >= 2) {
+            w[OffConcept.INSIDE_RUN] = 0.35; w[OffConcept.OUTSIDE_RUN] = 0.3
+            w[OffConcept.MEDIUM_PASS] = 1.8; w[OffConcept.DEEP_SHOT] = 0.9; w[OffConcept.SCREEN] = 0.6
+        }
+        if (dist <= 2) { w[OffConcept.INSIDE_RUN] = 2.6; w[OffConcept.QB_OPTION] = (w[OffConcept.QB_OPTION] ?: 0.2) + 0.4; w[OffConcept.DEEP_SHOT] = 0.3 }
+        if (late && diff < 0) { w[OffConcept.INSIDE_RUN] = 0.3; w[OffConcept.OUTSIDE_RUN] = 0.3; w[OffConcept.MEDIUM_PASS] = 2.0; w[OffConcept.DEEP_SHOT] = 1.2 }
+        if (late && diff > 0) { w[OffConcept.INSIDE_RUN] = 3.0; w[OffConcept.OUTSIDE_RUN] = 1.5; w[OffConcept.DEEP_SHOT] = 0.1 }
+        if (lastBigGain && OffTendency.LOVES_DEEP_SHOTS in team.offTendencies) w[OffConcept.DEEP_SHOT] = (w[OffConcept.DEEP_SHOT] ?: 0.5) + 1.5
+        if (g.ballOn >= 90) { w[OffConcept.DEEP_SHOT] = 0.05; w[OffConcept.PLAY_ACTION] = 1.0 }
+        val concept = weighted(rng, w.toList())
+        val aim = if (rng.nextDouble() < 0.4) Aim.entries[rng.nextInt(3)] else null
+        return OffenseCall(concept, aim, formationFor(concept, team, rng))
+    }
+
+    fun defenseCall(g: GameSim, rng: Random): DefCall {
+        val team = g.defenseTeam
+        val down = g.down
+        val dist = g.distance
+        val diff = g.score(g.possession.other()) - g.score(g.possession) // defense's lead
+        val w = mutableMapOf(
+            DefCall.BASE_ZONE to 1.6, DefCall.TWO_DEEP to 1.2, DefCall.MAN_PRESS to 0.9, DefCall.BLITZ to 0.5,
+            DefCall.RUN_STUFF to 0.7, DefCall.PREVENT to 0.05,
+        )
+        if (down >= 3 && dist >= 7) {
+            w[DefCall.BLITZ] = if (DefTendency.BLITZ_HAPPY_ON_3RD in team.defTendencies) 2.6 else 1.0
+            w[DefCall.RUN_STUFF] = 0.15; w[DefCall.TWO_DEEP] = 1.6
+        }
+        if (dist <= 2) { w[DefCall.RUN_STUFF] = 2.2; w[DefCall.BLITZ] = 0.8 }
+        if (g.ballOn >= 95) { w.clear(); w[DefCall.GOAL_LINE] = 2.0; w[DefCall.MAN_PRESS] = 1.0; w[DefCall.BLITZ] = 0.6 }
+        if (g.quarter >= 4 && g.clock < 120 && diff in 1..8) w[DefCall.PREVENT] = 2.0
+        // Smarter coordinators lean on what they've seen from the offense this game.
+        val smart = team.defenseCoach / 100.0
+        if (g.offenseTeam.offTendencies.contains(OffTendency.RUNS_FROM_I_FORM) && rng.nextDouble() < smart * 0.3) {
+            w[DefCall.RUN_STUFF] = (w[DefCall.RUN_STUFF] ?: 0.5) + 0.8
+        }
+        return weighted(rng, w.toList())
+    }
+
+    /** Better coordinators disguise more often. Tells stay reliable but not perfect. */
+    fun disguise(real: DefCall, team: GameTeam, rng: Random): DefLook {
+        val p = 0.08 + team.defenseCoach / 100.0 * 0.22
+        if (real == DefCall.GOAL_LINE || rng.nextDouble() >= p) return DefLook.of(real, team.defTendencies)
+        val fakes = when (real) {
+            DefCall.BLITZ -> listOf(DefCall.TWO_DEEP, DefCall.BASE_ZONE)
+            DefCall.TWO_DEEP -> listOf(DefCall.BASE_ZONE, DefCall.BLITZ)
+            DefCall.BASE_ZONE -> listOf(DefCall.TWO_DEEP, DefCall.BLITZ, DefCall.MAN_PRESS)
+            DefCall.MAN_PRESS -> listOf(DefCall.BASE_ZONE, DefCall.TWO_DEEP)
+            DefCall.RUN_STUFF -> listOf(DefCall.BASE_ZONE)
+            DefCall.PREVENT -> listOf(DefCall.TWO_DEEP)
+            DefCall.GOAL_LINE -> listOf(DefCall.GOAL_LINE)
+        }
+        val shown = fakes[rng.nextInt(fakes.size)]
+        val hint = if (rng.nextDouble() < 0.4) when (real) {
+            DefCall.BLITZ -> "A linebacker is inching toward the line"
+            DefCall.TWO_DEEP -> "A safety is drifting back as the count goes"
+            DefCall.BASE_ZONE -> "One safety is sliding to the middle"
+            DefCall.MAN_PRESS -> "Corners are eyeing their receivers, not the QB"
+            DefCall.RUN_STUFF -> "Safety is creeping into the box late"
+            else -> null
+        } else null
+        return DefLook.of(shown, team.defTendencies, hint)
+    }
+
+    fun fourthDown(g: GameSim): FourthDownChoice {
+        val fg = g.fgDistance()
+        val k = g.offenseTeam.kicker.ratings
+        val fgP = GameSim.fgChance(fg, k.kickPower, k.kickAccuracy)
+        val diff = g.score(g.possession) - g.score(g.possession.other())
+        val late = g.quarter == 4 && g.clock < 300
+        if (g.overtime > 0) return if (diff < 0 && fgP > 0.4 && diff >= -3) FourthDownChoice.FIELD_GOAL
+            else if (diff < -3 || g.distance <= 2 || fgP < 0.4) FourthDownChoice.GO else FourthDownChoice.FIELD_GOAL
+        if (late && diff < 0 && (diff < -3 || fgP < 0.3)) return FourthDownChoice.GO
+        if (g.distance <= 1 && g.ballOn >= 40) return FourthDownChoice.GO
+        if (g.distance <= 3 && g.ballOn in 55..70 && fgP < 0.5) return FourthDownChoice.GO
+        if (fgP >= 0.45) return FourthDownChoice.FIELD_GOAL
+        return FourthDownChoice.PUNT
+    }
+
+    fun goForTwo(diffAfterTd: Int, quarter: Int, clock: Int): Boolean {
+        if (quarter < 4) return false
+        return diffAfterTd in listOf(-2, -5, -10, 1, 5) && clock < 600
+    }
+
+    fun tempo(g: GameSim): Tempo {
+        val diff = g.score(g.possession) - g.score(g.possession.other())
+        val twoMin = (g.quarter == 2 || g.quarter == 4) && g.clock <= 150
+        return when {
+            twoMin && (diff <= 0 || g.quarter == 2) -> Tempo.HURRY
+            g.quarter == 4 && diff < 0 && g.clock < 420 -> Tempo.HURRY
+            g.quarter == 4 && diff > 0 && g.clock < 480 -> Tempo.MILK
+            else -> Tempo.NORMAL
+        }
+    }
+
+    /** Computer-controlled timeouts late in halves. */
+    fun maybeTimeout(g: GameSim): TeamSide? {
+        if (!g.clockRunning) return null
+        val offense = g.possession
+        val defense = offense.other()
+        val diff = g.score(offense) - g.score(defense)
+        val userOwnsTimeouts = g.setup.userBigDecisions
+        fun aiOwns(side: TeamSide) = !(userOwnsTimeouts && side == g.userSide)
+        if ((g.quarter == 2 || g.quarter == 4) && g.clock <= 90) {
+            if (diff <= 0 && g.timeouts(offense) > 0 && aiOwns(offense)) return offense
+            if (g.quarter == 4 && diff > 0 && diff <= 16 && g.timeouts(defense) > 0 && aiOwns(defense)) return defense
+        }
+        return null
+    }
+}

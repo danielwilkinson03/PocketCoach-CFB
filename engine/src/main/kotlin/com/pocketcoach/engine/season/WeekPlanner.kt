@@ -1,0 +1,311 @@
+package com.pocketcoach.engine.season
+
+import com.pocketcoach.engine.data.RosterGen
+import com.pocketcoach.engine.model.Morale
+import com.pocketcoach.engine.model.Player
+import com.pocketcoach.engine.model.Position
+import com.pocketcoach.engine.model.PositionGroup
+import com.pocketcoach.engine.model.Role
+import com.pocketcoach.engine.model.Side
+import com.pocketcoach.engine.sim.DefTendency
+import com.pocketcoach.engine.sim.GamePlanPoint
+import com.pocketcoach.engine.sim.GameSim
+import com.pocketcoach.engine.sim.OffTendency
+import com.pocketcoach.engine.sim.TeamFactory
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.random.Random
+
+/** The week between games: practice, game plan, depth chart and the locker room. */
+object WeekPlanner {
+
+    // ---------- role limits ----------
+
+    fun controlsGroup(role: Role, g: PositionGroup): Boolean = when (role) {
+        Role.HC -> true
+        Role.OC -> g in setOf(PositionGroup.QB, PositionGroup.RB, PositionGroup.WR, PositionGroup.TE, PositionGroup.OL)
+        Role.DC -> g in setOf(PositionGroup.DL, PositionGroup.LB, PositionGroup.DB)
+    }
+
+    fun controlsPosition(role: Role, p: Position): Boolean = when (role) {
+        Role.HC -> true
+        Role.OC -> p.side == Side.OFFENSE
+        Role.DC -> p.side == Side.DEFENSE
+    }
+
+    /** As OC or DC, the computer head coach sets practice intensity. */
+    fun canSetIntensity(role: Role) = role == Role.HC
+
+    // ---------- practice ----------
+
+    fun weekLoad(c: Career, g: PositionGroup): Int = c.prep.practice[g]?.sumOf { it.load } ?: 0
+
+    /** Predicted game-day energy for a group with the current plan. */
+    fun projectedEnergy(c: Career, g: PositionGroup): Int {
+        val players = c.roster.filter { it.position.group == g && !it.injured }
+        if (players.isEmpty()) return 100
+        return players.map { projectedEnergy(c, it) }.average().toInt()
+    }
+
+    fun projectedEnergy(c: Career, p: Player): Int {
+        val load = if (p.id in c.prep.rested) 0 else weekLoad(c, p.position.group)
+        val carry = (100 - p.energy) * 0.3
+        return (106 - load - carry).toInt().coerceIn(40, 100)
+    }
+
+    fun teamEnergy(c: Career): Int = PositionGroup.entries.map { projectedEnergy(c, it) }.average().toInt()
+
+    fun applyPractice(c: Career) {
+        val rng = Random(c.worldSeed + c.season * 211L + c.week)
+        val injured = mutableListOf<String>()
+        c.roster = c.roster.map { p ->
+            if (p.injured) return@map p
+            val days = c.prep.practice[p.position.group] ?: emptyList()
+            val rested = p.id in c.prep.rested
+            var r = p.ratings
+            var injuryWeeks = 0
+            if (!rested) {
+                val devPoints = days.sumOf { it.dev } * (if (p.position.group in c.prep.focus.groups) 1.5 else 1.0)
+                val room = (p.potential - p.overall).coerceAtLeast(0)
+                val traitMult = when (p.devTrait) {
+                    com.pocketcoach.engine.model.DevTrait.FAST -> 1.4
+                    com.pocketcoach.engine.model.DevTrait.ELITE -> 1.8
+                    com.pocketcoach.engine.model.DevTrait.LATE_BLOOMER -> 0.8
+                    com.pocketcoach.engine.model.DevTrait.NORMAL -> 1.0
+                }
+                if (room > 0 && rng.nextDouble() < devPoints / 30.0 * traitMult) r = SeasonEngine.boost(r, p.position, 1)
+                val injuryRisk = days.sumOf { it.injury } * (110 - p.ratings.injury) / 60.0
+                if (rng.nextDouble() < injuryRisk) {
+                    injuryWeeks = 1 + rng.nextInt(3)
+                    injured += "${p.name} (${p.position.label}) hurt in practice, out $injuryWeeks week${if (injuryWeeks > 1) "s" else ""}."
+                }
+            }
+            p.copy(ratings = r, energy = projectedEnergy(c, p), injuryWeeks = injuryWeeks)
+        }.toMutableList()
+        if (injured.isNotEmpty()) {
+            c.news.addAll(0, injured)
+            bestLineupIfStarterHurt(c)
+        }
+    }
+
+    private fun bestLineupIfStarterHurt(c: Career) {
+        for ((pos, ids) in c.depth) {
+            val first = ids.firstOrNull() ?: continue
+            if (c.roster.firstOrNull { it.id == first }?.injured == true) {
+                val healthy = ids.filter { id -> c.roster.firstOrNull { it.id == id }?.injured == false }
+                val hurt = ids - healthy.toSet()
+                c.depth[pos] = (healthy + hurt).toMutableList()
+            }
+        }
+    }
+
+    fun staffPractice(c: Career) {
+        c.prep.practice = WeekPrep.defaultPractice()
+        c.prep.focus = Focus.FUNDAMENTALS
+        c.prep.rested.clear()
+        // Rest anyone who is worn down.
+        c.roster.filter { it.energy < 70 && !it.injured }.forEach { c.prep.rested += it.id }
+        c.prep.practiceSet = true
+    }
+
+    // ---------- game plan ----------
+
+    data class ScoutLine(val text: String, val point: GamePlanPoint)
+
+    fun scoutingReport(c: Career): List<ScoutLine> {
+        val game = c.userGameThisWeek() ?: return emptyList()
+        val oppId = game.opponentOf(c.userTeamId)
+        val seed = TeamFactory.teamSeed(c.worldSeed, if (oppId == "fcs") "fcs" else oppId, c.season)
+        val lines = mutableListOf<ScoutLine>()
+        if (c.role != Role.DC) {
+            for (t in TeamFactory.defTendencies(seed)) {
+                val point = when (t) {
+                    DefTendency.LEFT_CB_SHADES_INSIDE, DefTendency.RIGHT_CB_SHADES_INSIDE -> GamePlanPoint.ATTACK_SHADING_CORNER
+                    DefTendency.SAFETY_BITES_RUN -> GamePlanPoint.PLAY_ACTION_SHOTS
+                    DefTendency.BLITZ_HAPPY_ON_3RD -> GamePlanPoint.BEAT_THE_BLITZ
+                    DefTendency.SOFT_VS_RUN -> GamePlanPoint.POUND_THE_RUN
+                }
+                lines += ScoutLine(t.scoutLine, point)
+            }
+        }
+        if (c.role != Role.OC) {
+            for (t in TeamFactory.offTendencies(seed)) {
+                val point = when (t) {
+                    OffTendency.RUNS_FROM_I_FORM -> GamePlanPoint.STOP_THE_I_FORM_RUN
+                    OffTendency.PASS_HEAVY_SHOTGUN -> GamePlanPoint.SIT_ON_SHOTGUN_PASSES
+                    OffTendency.LOVES_DEEP_SHOTS -> GamePlanPoint.BRACKET_DEEP_SHOTS
+                    OffTendency.SCREENS_VS_PRESSURE -> GamePlanPoint.SNIFF_OUT_SCREENS
+                }
+                lines += ScoutLine(t.scoutLine, point)
+            }
+        }
+        return lines
+    }
+
+    /** Plan points this role may choose from. */
+    fun planOptions(role: Role): List<GamePlanPoint> {
+        val off = listOf(GamePlanPoint.BEAT_THE_BLITZ, GamePlanPoint.ATTACK_SHADING_CORNER, GamePlanPoint.PLAY_ACTION_SHOTS, GamePlanPoint.POUND_THE_RUN)
+        val def = listOf(GamePlanPoint.STOP_THE_I_FORM_RUN, GamePlanPoint.SIT_ON_SHOTGUN_PASSES, GamePlanPoint.BRACKET_DEEP_SHOTS, GamePlanPoint.SNIFF_OUT_SCREENS)
+        return when (role) { Role.OC -> off; Role.DC -> def; Role.HC -> off + def }
+    }
+
+    const val MAX_PLAN_POINTS = 3
+
+    fun staffGamePlan(c: Career) {
+        val picks = scoutingReport(c).map { it.point }.distinct().take(MAX_PLAN_POINTS)
+        c.prep.gamePlan = picks.ifEmpty { planOptions(c.role).take(2) }.toMutableSet()
+        c.prep.planSet = true
+    }
+
+    // ---------- depth chart ----------
+
+    fun bestLineup(c: Career) {
+        val best = TeamFactory.bestDepth(c.roster)
+        for ((pos, ids) in best) {
+            if (controlsPosition(c.role, pos) || !c.prep.depthSet) c.depth[pos] = ids.toMutableList()
+        }
+        c.prep.depthSet = true
+    }
+
+    fun move(c: Career, pos: Position, playerId: Int, up: Boolean) {
+        val list = c.depth.getOrPut(pos) { mutableListOf() }
+        val i = list.indexOf(playerId)
+        if (i < 0) return
+        val j = if (up) i - 1 else i + 1
+        if (j !in list.indices) return
+        list[i] = list[j].also { list[j] = list[i] }
+        c.prep.depthSet = true
+    }
+
+    fun ordered(c: Career, pos: Position): List<Player> {
+        val ids = c.depth[pos] ?: emptyList()
+        val byId = c.roster.associateBy { it.id }
+        val listed = ids.mapNotNull { byId[it] }
+        return listed + c.roster.filter { it.position == pos && it.id !in ids }
+    }
+
+    fun warnings(c: Career): List<String> {
+        val w = mutableListOf<String>()
+        for (pos in Position.entries) {
+            val n = RosterGen.startersAt(pos).let { if (pos == Position.CB) 2 else it }
+            ordered(c, pos).take(n).forEach { p ->
+                if (p.injured) w += "Starter ${p.shortName} (${pos.label}) is injured."
+                else if (projectedEnergy(c, p) < 65) w += "Starter ${p.shortName} (${pos.label}) is very tired."
+            }
+        }
+        return w
+    }
+
+    /** Position-group chemistry, 0..100: grows when the same starters play together week after week. */
+    fun groupChemistry(c: Career, g: PositionGroup): Int {
+        val starters = Position.entries.filter { it.group == g }.flatMap { pos ->
+            ordered(c, pos).take(RosterGen.startersAt(pos))
+        }
+        if (starters.isEmpty()) return 50
+        return (40 + starters.map { min(it.startStreak, 6) }.average() * 10).toInt().coerceIn(0, 100)
+    }
+
+    // ---------- after the game ----------
+
+    fun afterGame(c: Career, sim: GameSim, won: Boolean) {
+        val rng = Random(c.worldSeed + c.season * 7L + c.week * 3L)
+        val starterIds = Position.entries.flatMap { pos -> ordered(c, pos).filter { !it.injured }.take(RosterGen.startersAt(pos)) }.map { it.id }.toSet()
+        val injuries = mutableListOf<String>()
+        c.roster = c.roster.map { p ->
+            val starter = p.id in starterIds
+            var energy = if (starter) max(40, p.energy - 30) else max(60, p.energy - 8)
+            var injury = p.injuryWeeks
+            if (starter && injury == 0 && rng.nextDouble() < 0.018 * (110 - p.ratings.injury) / 50.0) {
+                injury = 1 + rng.nextInt(4)
+                injuries += "${p.name} (${p.position.label}) injured in the game, out $injury week${if (injury > 1) "s" else ""}."
+            }
+            // Morale: playing time vs talent, and winning.
+            val betterThanStarter = !starter && ordered(c, p.position).take(RosterGen.startersAt(p.position)).any { it.overall + 5 < p.overall }
+            val morale = when {
+                betterThanStarter -> Morale.UPSET
+                starter && won -> Morale.HAPPY
+                !won && p.morale == Morale.HAPPY -> Morale.NEUTRAL
+                else -> if (p.morale == Morale.UPSET && starter) Morale.NEUTRAL else p.morale
+            }
+            p.copy(energy = energy, injuryWeeks = injury, morale = morale, startStreak = if (starter) p.startStreak + 1 else 0)
+        }.toMutableList()
+        val upsetStars = c.roster.count { it.morale == Morale.UPSET && it.overall >= 75 }
+        c.chemistry = (c.chemistry + (if (won) 3 else -3) - upsetStars).coerceIn(0, 100)
+        c.news.addAll(0, injuries)
+        if (injuries.isNotEmpty()) bestLineupIfStarterHurt(c)
+        SeasonEngine.refreshUserRatings(c)
+    }
+
+    fun recoverAndHeal(c: Career) {
+        c.roster = c.roster.map { p ->
+            p.copy(energy = min(100, p.energy + 25), injuryWeeks = max(0, p.injuryWeeks - 1))
+        }.toMutableList()
+    }
+
+    // ---------- locker room ----------
+
+    fun maybeEvent(c: Career, rng: Random) {
+        c.event = null
+        if (rng.nextDouble() > 0.45) return
+        val upset = c.roster.filter { it.morale == Morale.UPSET }.maxByOrNull { it.overall }
+        val senior = c.roster.filter { it.year == com.pocketcoach.engine.model.ClassYear.SR }.randomOrNull(rng)
+        val wr = c.roster.filter { it.position == Position.WR }.sortedByDescending { it.overall }
+        val options = mutableListOf<ChemistryEvent>()
+        if (upset != null) options += ChemistryEvent(
+            "${upset.name} wants more snaps",
+            "The ${upset.position.label} (${upset.overall} overall) is frustrated sitting behind a lower-rated starter.",
+            listOf(
+                ChemistryChoice("Promise him a bigger role", "He's happier. The starter may grumble.", 1, 2),
+                ChemistryChoice("Tell him to earn it in practice", "No change, but he respects honesty.", 0, 0),
+                ChemistryChoice("Shut it down", "Locker room sees discipline; he sulks.", 1, -2),
+            ),
+            upset.id,
+        )
+        if (senior != null) options += ChemistryEvent(
+            "${senior.name} calls a players-only meeting",
+            "The senior ${senior.position.label} wants to rally the team.",
+            listOf(
+                ChemistryChoice("Back him publicly", "Team chemistry rises.", 4, 1),
+                ChemistryChoice("Stay out of it", "Small boost if it goes well.", 2, 0),
+            ),
+            senior.id,
+        )
+        if (wr.size >= 2) options += ChemistryEvent(
+            "Receivers arguing over targets",
+            "${wr[0].shortName} and ${wr[1].shortName} both want the ball more.",
+            listOf(
+                ChemistryChoice("Feature ${wr[0].shortName}", "${wr[0].shortName} is happy, ${wr[1].shortName} less so.", 0, 2),
+                ChemistryChoice("Spread it around", "Both are fine; chemistry steady.", 1, 0),
+                ChemistryChoice("Tell them to cut it out", "Chemistry dips a little.", -1, 0),
+            ),
+            wr[0].id,
+        )
+        c.event = options.randomOrNull(rng)
+    }
+
+    fun answerEvent(c: Career, choiceIndex: Int) {
+        val e = c.event ?: return
+        val choice = e.choices.getOrNull(choiceIndex) ?: return
+        c.chemistry = (c.chemistry + choice.teamChem * 2).coerceIn(0, 100)
+        e.playerId?.let { id ->
+            c.roster = c.roster.map { p ->
+                if (p.id != id) p else p.copy(
+                    morale = when {
+                        choice.playerMorale > 0 -> Morale.HAPPY
+                        choice.playerMorale < 0 -> Morale.UPSET
+                        else -> p.morale
+                    }
+                )
+            }.toMutableList()
+        }
+        c.news.add(0, "Locker room: ${e.title}. You chose: ${choice.label}.")
+        c.event = null
+        c.prep.lockerSet = true
+    }
+
+    fun chemistryLabel(v: Int) = when {
+        v >= 70 -> "High"
+        v <= 35 -> "Low"
+        else -> "OK"
+    }
+}

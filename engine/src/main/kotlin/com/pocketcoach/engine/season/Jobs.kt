@@ -1,0 +1,32 @@
+package com.pocketcoach.engine.season
+
+import com.pocketcoach.engine.model.Role
+import kotlin.random.Random
+
+/** The coaching carousel: offers after the season, based on reputation vs school prestige. */
+object Jobs {
+    fun offers(c: Career): List<JobOffer> {
+        val rng = Random(c.worldSeed + c.season * 53L)
+        val current = c.userSeason.prestige
+        val rep = c.reputation
+        val pool = c.teams.filter { it.id != c.userTeamId }
+        val result = mutableListOf<JobOffer>()
+        if (c.fired) {
+            pool.filter { it.prestige < current - 10 }.shuffled(rng).take(3).forEach {
+                result += JobOffer(it.id, if (c.role == Role.HC) Role.OC else c.role, "A fresh start after a tough exit.")
+            }
+            return result
+        }
+        // Coordinators who win get head coaching offers at smaller schools.
+        if (c.role != Role.HC && rep >= 50) {
+            pool.filter { it.prestige <= rep - 15 }.shuffled(rng).take(1).forEach {
+                result += JobOffer(it.id, Role.HC, "They want you to run the whole program.")
+            }
+        }
+        // Bigger programs in the same role.
+        pool.filter { it.prestige in (current + 3)..(rep + 25) }.shuffled(rng).take(if (rep >= 40) 2 else 1).forEach {
+            result += JobOffer(it.id, c.role, "A step up: bigger stage, bigger expectations.")
+        }
+        return result.distinctBy { it.teamId }.take(3)
+    }
+}

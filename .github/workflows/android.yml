@@ -1,0 +1,88 @@
+name: Build and test
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Run tests and build debug APK
+        run: |
+          set -o pipefail
+          ./gradlew :engine:test :app:assembleDebug 2>&1 | tee build.log
+
+      - name: Report compile errors as annotations
+        if: failure()
+        run: |
+          grep -E "^e: |FAILED|What went wrong|error:" build.log | head -40 | while IFS= read -r line; do
+            echo "::error::${line}"
+          done
+          grep -A6 "What went wrong" build.log | head -30 | while IFS= read -r line; do
+            echo "::error::${line}"
+          done
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocketcoach-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Publish latest debug APK as a GitHub release (main only)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk PocketCoachCFB-debug.apk
+          gh release delete latest-debug --yes --cleanup-tag || true
+          gh release create latest-debug PocketCoachCFB-debug.apk \
+            --prerelease \
+            --title "Latest debug build" \
+            --notes "Debug build of main at ${GITHUB_SHA}. For testing on a phone with adb install -r."
+
+  screenshots:
+    # Renders game screens on the build server and pushes the images to the ci-screenshots branch,
+    # so the look can be reviewed without a phone. Does not block the APK build.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Record screenshots
+        run: ./gradlew :app:recordPaparazziDebug
+      - name: Push screenshots to ci-screenshots branch
+        run: |
+          mkdir -p /tmp/shots
+          cp app/src/test/snapshots/images/*.png /tmp/shots/
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan ci-screenshots
+          git rm -rf --cached . > /dev/null
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          mkdir -p "${GITHUB_REF_NAME}"
+          cp /tmp/shots/*.png "${GITHUB_REF_NAME}/"
+          echo "Screenshots from ${GITHUB_SHA}" > "${GITHUB_REF_NAME}/README.md"
+          git add -A
+          git commit -m "Screenshots for ${GITHUB_REF_NAME} at ${GITHUB_SHA}"
+          git push -f origin ci-screenshots

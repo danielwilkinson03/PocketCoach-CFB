@@ -47,6 +47,7 @@ object SeasonEngine {
             nextPlayerId = roster.maxOf { it.id } + 1,
             reputation = if (mode == CareerMode.CAREER) 25 else info.prestige / 2 + 20,
         )
+        c.settings.playoffSize = 0
         startSeason(c)
         return c
     }

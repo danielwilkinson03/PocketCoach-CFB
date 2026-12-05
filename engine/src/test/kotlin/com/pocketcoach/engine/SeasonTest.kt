@@ -87,6 +87,8 @@ class SeasonTest {
         assertEquals(SeasonPhase.REVIEW, c.phase)
         assertNotNull(c.champion, "a champion was crowned")
         assertEquals(12, c.playoffSeeds.size)
+        assertTrue(c.schedule.any { it.label == "Playoff quarterfinal" && it.venue.contains("Bowl") }, "quarterfinals in the New Year's Six bowls")
+        assertTrue(c.schedule.any { it.label.contains("Citrus") }, "real bowls")
         assertEquals(1, c.history.size)
         val totalWins = c.teams.sumOf { it.wins }
         val totalLosses = c.teams.sumOf { it.losses }
@@ -100,6 +102,12 @@ class SeasonTest {
         assertTrue(c.roster.size >= com.pocketcoach.engine.data.RosterGen.rosterShape.values.sum(), "roster refilled ($rosterBefore before, ${c.roster.size} after)")
         playSeason(c)
         assertEquals(2, c.history.size)
+        // 2027: the real 24-team playoff, no Power 4 title games.
+        assertEquals(24, c.playoffSeeds.size)
+        assertNotNull(c.champion)
+        assertTrue(c.schedule.none { it.label == "SEC Championship" })
+        assertTrue(c.schedule.any { it.label == "Playoff second round" })
+        println("Season 2: champion ${c.champion}")
     }
 
     @Test

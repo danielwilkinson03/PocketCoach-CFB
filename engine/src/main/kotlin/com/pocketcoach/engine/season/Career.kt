@@ -130,6 +130,7 @@ class SeasonRecord(
 
 @Serializable
 class Settings(
+    /** 0 = the real format for the season year (12 teams through 2026, 24 from 2027); or 4, 12, 24. */
     var playoffSize: Int = 12,
     var defaultMode: PlayMode = PlayMode.FULL,
     var hcCallsOffense: Boolean = true,

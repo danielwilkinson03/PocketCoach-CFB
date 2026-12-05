@@ -91,44 +91,68 @@ def slim_details(d):
     return out
 
 
-def main():
-    teams = get(f"{SITE}/teams?groups=80&limit=400")
-    save("teams.json", teams)
-    try:
-        team_list = [t["team"] for t in teams["sports"][0]["leagues"][0]["teams"]]
-    except Exception as e:  # noqa: BLE001
-        print(f"teams parse failed: {e}; got {str(teams)[:500]}")
-        team_list = []
-    print(f"{len(team_list)} FBS teams")
+def slim_roster(r):
+    out = []
+    for grp in (r or {}).get("athletes", []):
+        items = grp.get("items", []) if isinstance(grp, dict) and "items" in grp else [grp]
+        for a in items:
+            try:
+                out.append({
+                    "first": a.get("firstName"), "last": a.get("lastName"),
+                    "pos": (a.get("position") or {}).get("abbreviation"),
+                    "jersey": a.get("jersey"), "year": (a.get("experience") or {}).get("abbreviation"),
+                    "ht": a.get("height"), "wt": a.get("weight"),
+                    "city": (a.get("birthPlace") or {}).get("city"), "state": (a.get("birthPlace") or {}).get("state"),
+                })
+            except Exception as e:  # noqa: BLE001
+                print(f"  roster entry skipped: {e}", file=sys.stderr)
+    return out
 
-    save("standings.json", get(f"https://site.api.espn.com/apis/v2/sports/football/college-football/standings?group=80&season={SEASON}"))
+
+def main():
+    fpi = get(f"https://site.web.api.espn.com/apis/fitt/v3/sports/football/college-football/powerindex?region=us&lang=en&season={SEASON}&limit=200")
+    save("fpi.json", fpi)
+    standings = get(f"https://site.api.espn.com/apis/v2/sports/football/college-football/standings?group=80&season={SEASON}")
+    save("standings.json", standings)
+    save("standings_sunbelt.json", get(f"https://site.api.espn.com/apis/v2/sports/football/college-football/standings?group=37&season={SEASON}"))
     save("rankings.json", get(f"{SITE}/rankings"))
-    save("groups.json", get(f"{SITE}/groups?groups=80"))
-    save("fpi.json", get(f"https://site.web.api.espn.com/apis/fitt/v3/sports/football/college-football/powerindex?region=us&lang=en&season={SEASON}&limit=200"))
     save("scoreboard_post.json", get(f"{SITE}/scoreboard?seasontype=3&groups=80&limit=200&dates={SEASON}"))
+    save("scoreboard_ccg.json", get(f"{SITE}/scoreboard?seasontype=2&week=15&groups=80&limit=200&dates={SEASON}"))
     save("calendar.json", get(f"{SITE}/scoreboard?groups=80&limit=1&dates={SEASON}"))
 
-    details = {}
-    schedules = {}
-    for t in team_list:
-        tid = t["id"]
+    # The FBS team list: everyone in the Football Power Index plus the standings.
+    teams = {}
+    for t in (fpi or {}).get("teams", []):
+        tm = t["team"]
+        teams[tm["id"]] = tm
+    for c in (standings or {}).get("children", []):
+        for e in (c.get("standings") or {}).get("entries", []):
+            teams.setdefault(e["team"]["id"], e["team"])
+    print(f"{len(teams)} FBS teams")
+    save("teams.json", teams)
+
+    details, schedules, rosters = {}, {}, {}
+    for tid in teams:
         details[tid] = slim_details(get(f"{SITE}/teams/{tid}"))
-        schedules[tid] = slim_schedule(get(f"{SITE}/teams/{tid}/schedule?season={SEASON}"))
-        if SEASON_TYPE_POST:
-            post = slim_schedule(get(f"{SITE}/teams/{tid}/schedule?season={SEASON}&seasontype=3"))
-            schedules[tid] += [e for e in post if e["id"] not in {x["id"] for x in schedules[tid]}]
-        for logo in t.get("logos", []):
-            rel = logo.get("rel", [])
-            kind = "dark" if "dark" in rel else "default"
+        sched = slim_schedule(get(f"{SITE}/teams/{tid}/schedule?season={SEASON}"))
+        post = slim_schedule(get(f"{SITE}/teams/{tid}/schedule?season={SEASON}&seasontype=3"))
+        seen = {e["id"] for e in sched}
+        schedules[tid] = sched + [e for e in post if e["id"] not in seen]
+        rosters[tid] = slim_roster(get(f"{SITE}/teams/{tid}/roster?season={SEASON}"))
+        for kind, folder in (("default", "500"), ("dark", "500-dark")):
             path = os.path.join(LOGOS, f"{tid}_{kind}.png")
-            if not os.path.exists(path):
-                data = get(logo["href"], binary=True)
-                if data:
-                    with open(path, "wb") as f:
-                        f.write(data)
-        time.sleep(0.15)
+            if os.path.exists(path):
+                continue
+            data = get(f"https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/{folder}/{tid}.png&w=256&h=256", binary=True)
+            if not data:
+                data = get(f"https://a.espncdn.com/i/teamlogos/ncaa/{folder}/{tid}.png", binary=True)
+            if data:
+                with open(path, "wb") as f:
+                    f.write(data)
+        time.sleep(0.1)
     save("team_details.json", details)
     save("schedules.json", schedules)
+    save("rosters.json", rosters)
     print("done")
 
 

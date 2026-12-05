@@ -48,6 +48,8 @@ data class PlayContext(
     val offenseFatigue: Double,
     val defenseFatigue: Double,
     val withAnimation: Boolean = true,
+    /** Trailing (or tied) in the last two minutes of a half: ball carriers fight to get out of bounds. */
+    val hurryUp: Boolean = false,
     /**
      * Positive when the defense has seen this exact call over and over (defenders jump it);
      * negative when the offense keeps seeing the same coverage. Taken off the offense's edge.
@@ -77,6 +79,12 @@ class PlayResolver(private val rng: Random) {
 
     @Suppress("unused")
     private fun sigmoid(x: Double) = 1.0 / (1.0 + exp(-x))
+
+    /**
+     * Talent gaps matter, but with diminishing returns: a huge mismatch helps a lot less than
+     * twice as much as a big one (real blowouts top out around 50-7, not 140-0).
+     */
+    private fun soft(x: Double, cap: Double) = cap * kotlin.math.tanh(x / cap)
 
     // ---------- lineup ----------
 
@@ -260,7 +268,7 @@ class PlayResolver(private val rng: Random) {
         return when (play.id) {
             "smash" -> if (c2) 1.0 else if (c4) -0.3 else 0.0
             "mesh" -> if (man) 1.0 else -0.2
-            "slants" -> if (man || blitz) 0.6 else 0.0
+            "slants" -> if (man || blitz) 0.6 else if (c2 || d.id == "tampa2" || d.category == DefCall.BASE_ZONE) -0.4 else 0.0
             "snag" -> if (c3 || c2) 0.5 else -0.2
             "stick", "spacing", "curl_flat" -> if (!man) 0.6 else -0.4
             "quick_outs" -> if (c3 || c4) 0.6 else if (c2) -0.6 else 0.0
@@ -331,7 +339,7 @@ class PlayResolver(private val rng: Random) {
         val boxCount = def.count { it.start.y < 6f && abs(it.start.x) < 9f }
         val blockerCount = blockers.size
         val numbers = (blockerCount - boxCount) * 0.25
-        val trench = (block - front) / 8.0 + numbers
+        val trench = soft((block - front) / 36.0, 0.7) + numbers
 
         val side = holeX.sign
         val shadeBonus = if (abs(holeX) > 5f && ((side < 0 && DefTendency.LEFT_CB_SHADES_INSIDE in ctx.defense.defTendencies) ||
@@ -342,8 +350,10 @@ class PlayResolver(private val rng: Random) {
             RunScheme.GAP -> (cr.strength * 0.35 + cr.vision * 0.2 + cr.speed * 0.25 + cr.elusiveness * 0.2)
             RunScheme.OUTSIDE -> (cr.speed * 0.45 + cr.acceleration * 0.2 + cr.elusiveness * 0.2 + cr.vision * 0.15)
             else -> (cr.vision + cr.elusiveness + cr.speed + cr.strength) / 4.0
-        }.let { (it * cm - 70) / 12.0 }
+        }.let { it * cm }
         val tackleD = def.filter { it.label != "DL" }.map { it.player.ratings.tackling }.average()
+        // The carrier against the men trying to bring him down, not against an absolute scale.
+        val skillGap = soft((skill - tackleD) / 36.0, 0.7)
         val shortYardage = play.id == "qb_sneak" || play.id == "fb_dive"
         val spread = when (rd.scheme) {
             RunScheme.OUTSIDE -> 3.4
@@ -351,21 +361,21 @@ class PlayResolver(private val rng: Random) {
             else -> 2.8
         }
         val mean = if (shortYardage) 1.9 + 0.5 * trench + 0.3 * edge
-        else 3.5 + 1.15 * (edge + shadeBonus) + 0.9 * trench + 0.6 * skill - (tackleD - 70) / 25.0
+        else 4.1 + 1.1 * (edge + shadeBonus) + 0.85 * trench + 0.6 * skillGap
         var yards = (mean + gauss() * (if (shortYardage) 1.4 else spread)).roundToInt()
         val tflP = (if (rd.scheme == RunScheme.OUTSIDE) 0.08 else 0.055) - 0.02 * trench - 0.02 * edge
         if (!shortYardage && chance(tflP)) yards = -rng.nextInt(1, 4)
         val safetySpeed = def.filter { it.label == "S" }.map { it.player.ratings.speed }.average()
-        val breakP = (0.035 + 0.02 * (edge + shadeBonus) + (cr.speed - safetySpeed) / 350.0 + (cr.elusiveness - tackleD) / 450.0 + 0.01 * skill +
+        val breakP = (0.035 + 0.02 * (edge + shadeBonus) + soft((cr.speed - safetySpeed) / 350.0 + (cr.elusiveness - tackleD) / 450.0, 0.04) + 0.01 * skillGap +
             (if (rd.scheme == RunScheme.OUTSIDE) 0.01 else 0.0)).coerceIn(0.005, 0.18)
         val broke = !shortYardage && yards > 3 && chance(breakP)
         if (broke) yards += 8 + (rng.nextDouble() * rng.nextDouble() * 70).toInt()
         if (qbKeeps && carrier === qb && !shortYardage) yards += ((qb.player.ratings.speed - 70) / 10.0).roundToInt()
         yards = clampYards(ctx, yards)
 
-        val fumble = chance(0.011 * (110 - cr.carrying) / 45.0 * (if (ctx.defCall == DefCall.RUN_STUFF) 1.2 else 1.0))
+        val fumble = chance(0.011 * (1.0 + soft((70 - cr.carrying) / 60.0, 0.35)) * (if (ctx.defCall == DefCall.RUN_STUFF) 1.2 else 1.0))
         val td = ctx.ballOn + yards >= 100
-        val outOfBounds = !td && !fumble && abs(holeX) > 5f && yards > 4 && chance(0.25)
+        val outOfBounds = !td && !fumble && abs(holeX) > 5f && yards > 4 && chance(if (ctx.hurryUp) 0.5 else 0.25)
         val bigHit = chance(0.12) || (yards <= 0 && chance(0.3))
 
         val name = carrier.player.shortName
@@ -567,7 +577,7 @@ class PlayResolver(private val rng: Random) {
         val rush = rushGroup.map { it.player.ratings.passRush * fatigueMult(it.player, ctx.defenseFatigue) }.average()
         val unblocked = (rushGroup.size - blockers.size).coerceAtLeast(0)
         val extraBlock = (blockers.size - rushGroup.size).coerceAtLeast(0)
-        val timeToPressure = (2.7 + (protect - rush) / 12.0 - (rushGroup.size - 4) * 0.35 - unblocked * 0.45 + extraBlock * 0.15 + gauss() * 0.55)
+        val timeToPressure = (2.75 + soft((protect - rush) / 36.0, 0.3) - (rushGroup.size - 4) * 0.35 - unblocked * 0.45 + extraBlock * 0.15 + gauss() * 0.6)
             .coerceAtLeast(0.9)
         val needed = when (c) {
             OffConcept.QUICK_PASS -> 1.6
@@ -594,14 +604,14 @@ class PlayResolver(private val rng: Random) {
             val cm = fatigueMult(cover.player, ctx.defenseFatigue)
             val recvSkill = (rr.routeRunning * 0.4 + rr.speed * 0.35 + rr.release * 0.25) * rm
             val defSkill = (if (manDef != null) cvr.manCoverage * 0.6 + cvr.speed * 0.4 else cvr.zoneCoverage * 0.6 + cvr.awareness * 0.2 + cvr.speed * 0.2) * cm
-            var open = (recvSkill - defSkill) / 8.0 + edge
+            var open = soft((recvSkill - defSkill) / 28.0, 0.9) + edge
             if (zoneDef != null) {
                 // Holes in the zone: distance from the nearest landmark to where the ball arrives.
                 val gap = zones[zoneDef.key]!!.dist(spot)
                 open += ((gap - 4.5) / 6.0).coerceIn(-0.5, 1.0) * 0.6
             }
             if (uncovered) open += if (dp.category == DefCall.BLITZ) 1.6 else 1.2
-            if (recv.overall >= 85 && cover.player.overall <= 72) open += 1.0
+            if (recv.overall >= 85 && cover.player.overall <= 72) open += 0.4
             // A corner shading inside gets beaten outside and deep.
             val outsideBreak = r.def.name in setOf("Go", "Out", "Quick out", "Corner", "Comeback", "Wheel", "Hitch", "Fade")
             val leftShade = DefTendency.LEFT_CB_SHADES_INSIDE in ctx.defense.defTendencies && cover.key == "CB_L"
@@ -616,7 +626,7 @@ class PlayResolver(private val rng: Random) {
             listOf(Option(r, def.first { it.key == "LB_M" }, 0.0, 0))
         }
         // Progression: first read that looks open enough, else the best he sees, else the checkdown.
-        val noise = (100 - qr.decisions) / 25.0
+        val noise = 0.3 + (100 - qr.decisions) / 80.0
         val ordered = options.sortedBy { it.read }
         val threshold = 0.35
         val seen = ordered.map { it to it.open + gauss() * noise * 0.5 }
@@ -627,7 +637,8 @@ class PlayResolver(private val rng: Random) {
         val rusher = rushGroup.maxByOrNull { it.player.ratings.passRush + rng.nextInt(20) } ?: def.first()
         val qbPath = qbDropPath(ctx, qbSlot)
         if (pressured) {
-            val sackP = (0.55 - qr.decisions / 300.0 - (qr.speed - 60) / 300.0).coerceIn(0.15, 0.6)
+            val pocket = (qr.decisions + qr.speed) / 2.0
+            val sackP = (0.30 - soft((pocket - rush) / 300.0, 0.08)).coerceIn(0.15, 0.45)
             when {
                 chance(sackP) -> {
                     val tSack = (timeToPressure + 0.35).toFloat()
@@ -654,7 +665,7 @@ class PlayResolver(private val rng: Random) {
                         ballCarrierId = qb.id, passerId = qb.id, outOfBounds = oob,
                     )
                 }
-                chance(0.5) -> {
+                chance(0.25) -> {
                     val tThrow = timeToPressure.toFloat()
                     val side = if (pick.route.slot.start.x < 0) -1f else 1f
                     val away = Pt(side * 28f, max(2f, pick.route.at(tThrow).y))
@@ -676,6 +687,11 @@ class PlayResolver(private val rng: Random) {
         val depth = catchPt.y.roundToInt()
         val recv = pick.route.slot.player
         val acc = (if (depth >= 15) qr.deepAccuracy else qr.shortAccuracy) * qm - (if (pressured) 12 else 0)
+        // Accuracy and hands count with diminishing returns, so even elite passers miss about a third of the time.
+        // Both are measured against the defenders on the field, so two weak teams still play recognizable football.
+        val cvr = pick.cover.player.ratings
+        val accEdge = soft((acc - (cvr.zoneCoverage + cvr.manCoverage) / 2.0) * 0.0025, 0.06)
+        val handsEdge = soft((recv.ratings.catching - cvr.ballSkills) * 0.0015, 0.025)
         val baseP = when {
             screen -> 0.8
             depth < 6 -> 0.66
@@ -685,11 +701,11 @@ class PlayResolver(private val rng: Random) {
         }
         // Defenders who've seen this exact play all day jump the route.
         val jump = ctx.familiarity.coerceAtLeast(0.0)
-        val pComplete = (baseP - 0.08 + pick.open * 0.05 + (acc - 70) * 0.006 + (recv.ratings.catching - 70) * 0.004 - ctx.hostileCrowd * 0.02 - jump * 0.07)
-            .coerceIn(0.05, 0.95)
+        val pComplete = (baseP + 0.05 + soft(pick.open * 0.05, 0.06) + accEdge + handsEdge - ctx.hostileCrowd * 0.02 - jump * 0.07)
+            .coerceIn(0.05, 0.88)
         val cover = pick.cover
-        val pInt = ((0.022 + (if (depth >= 15) 0.02 else 0.0)) * (1.0 - pick.open * 0.22).coerceAtLeast(0.2) *
-            (115 - qr.decisions) / 55.0 * (0.7 + cover.player.ratings.ballSkills / 160.0) * (if (pressured) 1.6 else 1.0) * (1.0 + jump * 0.8))
+        val pInt = ((0.016 + (if (depth >= 15) 0.02 else 0.0)) * (1.0 - pick.open * 0.22).coerceAtLeast(0.2) *
+            (1.0 - soft((qr.decisions - 70) / 100.0, 0.3)) * (0.7 + cover.player.ratings.ballSkills / 160.0) * (if (pressured) 1.6 else 1.0) * (1.0 + jump * 0.8))
             .coerceIn(0.004, 0.15)
 
         val roll = rng.nextDouble()
@@ -712,14 +728,16 @@ class PlayResolver(private val rng: Random) {
                 depth < 6 -> 2.5 + gauss() * 3
                 depth < 15 -> 3.0 + gauss() * 3.5
                 else -> 4.0 + gauss() * 8
-            } + (rr.elusiveness + rr.speed - cover.player.ratings.tackling - cover.player.ratings.speed) / 25.0
+            } + soft((rr.elusiveness + rr.speed - cover.player.ratings.tackling - cover.player.ratings.speed) / 25.0, 1.5)
             if (chance(0.04 + pick.open * 0.02 + (rr.speed - 80) / 400.0)) yac += 10 + rng.nextDouble() * rng.nextDouble() * 60
             if (!dp.man && depth >= 15) yac -= 2
             var total = (depth + yac.coerceAtLeast(0.0)).roundToInt()
             total = clampYards(ctx, total)
             val fumble = chance(0.006)
             val td = ctx.ballOn + total >= 100
-            val oob = !fumble && !td && chance(if (abs(catchPt.x) > 15) 0.35 else 0.08)
+            val oob = !fumble && !td && chance(
+                if (ctx.hurryUp) (if (abs(catchPt.x) > 12) 0.65 else 0.2) else if (abs(catchPt.x) > 15) 0.35 else 0.08,
+            )
             val text = when {
                 fumble -> "${recv.shortName} catches it but fumbles! Defense recovers."
                 td -> "${play.name}: ${qb.shortName} finds ${recv.shortName}... TOUCHDOWN! ${100 - ctx.ballOn} yards."

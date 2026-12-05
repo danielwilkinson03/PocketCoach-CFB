@@ -34,7 +34,9 @@ object SaveCodec {
         // 4 -> 5: opponents learn your tendencies. New fields (userFilm, liveGame.scouting) default to off/empty,
         // so a game in progress from version 4 or older replays exactly as it was played.
         { it },
-        // 5 -> 6: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
+        // 5 -> 6: press conferences and player storylines ("media"); the default is an empty media state.
+        { it },
+        // 6 -> 7: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
     )

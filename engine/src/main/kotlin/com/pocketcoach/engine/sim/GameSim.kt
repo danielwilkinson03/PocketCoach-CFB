@@ -265,6 +265,7 @@ class GameSim(val setup: GameSetup) {
 
     /** Decide the AI side of the next snap once, so the look stays the same while the user thinks. */
     private fun prepareSnap() {
+        updateResting()
         if (userOnOffense) {
             if (aiDefCall == null) {
                 val cat = AiCoach.defenseCall(this, rng)
@@ -511,7 +512,7 @@ class GameSim(val setup: GameSetup) {
                 prepareSnap()
                 val tempo = AiCoach.tempo(this)
                 if (clockRunning && overtime == 0) {
-                    clock -= (when (tempo) { Tempo.HURRY -> 12; Tempo.NORMAL -> 26; Tempo.MILK -> 38 }).coerceAtMost(clock)
+                    clock -= (when (tempo) { Tempo.HURRY -> 13; Tempo.NORMAL -> 31; Tempo.MILK -> 39 }).coerceAtMost(clock)
                     if (clock <= 0) {
                         clockRunning = false
                         clearPrepared()
@@ -547,9 +548,33 @@ class GameSim(val setup: GameSetup) {
         offense = offenseTeam, defense = defenseTeam, call = off, defPlay = def, ballOn = ballOn, down = down,
         distance = distance, hostileCrowd = hostile(),
         offenseFatigue = if (possession == TeamSide.HOME) homeFatigue * 0.5 else awayFatigue * 0.5,
+        hurryUp = inTwoMinute() && score(possession) <= score(possession.other()),
         defenseFatigue = if (possession == TeamSide.HOME) awayFatigue else homeFatigue,
         withAnimation = anim,
     )
+
+    /**
+     * Coaches pull their starters once a game is out of reach (and send them back if it tightens up),
+     * so a blowout ends with backups on the field, like a real Saturday.
+     */
+    private fun updateResting() {
+        for (side in TeamSide.entries) {
+            val t = team(side)
+            val lead = score(side) - score(side.other())
+            val margin = abs(lead)
+            val q = if (overtime > 0) 0 else quarter
+            val pull = (q == 3 && margin >= 35) || (q == 3 && clock <= 300 && margin >= 28) || (q == 4 && margin >= 24) ||
+                (q == 4 && clock <= 420 && margin >= 21)
+            val back = margin < 17 || q < 3
+            if (!t.resting && pull && (lead > 0 || margin >= 28)) {
+                t.resting = true
+                log += "${t.info.abbr} sends in the backups."
+            } else if (t.resting && back) {
+                t.resting = false
+                log += "${t.info.abbr} puts the starters back in."
+            }
+        }
+    }
 
     private fun runScrimmage(off: OffenseCall, def: DefPlay, look: DefLook, user: Boolean, withAnimation: Boolean = true): SnapOutcome {
         val beforeBall = ballOn
@@ -990,6 +1015,12 @@ class GameSim(val setup: GameSetup) {
     companion object {
         /** Rebuild a game from its setup and recorded inputs. */
         fun replay(setup: GameSetup, actions: List<GameAction>): GameSim = Replay.replay(setup, actions)
+
+        /**
+         * Bump when a change makes the same inputs play out differently (play results, clock, AI calls).
+         * 2: realism rebalance (talent gaps, resting starters, clock and two-minute calls).
+         */
+        const val RULES_VERSION = 2
 
         fun fmtClock(s: Int) = "%d:%02d".format(s / 60, s % 60)
 

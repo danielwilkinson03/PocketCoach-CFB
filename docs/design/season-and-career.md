@@ -25,6 +25,11 @@ Offseason depth (decided): **full calendar from the start**. Every phase above i
 3. **Game day**: play the game calling plays for your side, or sim it.
 4. **Results**: scores around the country, updated Top 25, standings, hot seat change.
 
+## Press conferences and storylines
+- Short and optional, so they never get in the way of football: preseason media days (1 question) and a post-game presser (2 questions), each answered with one tap or skipped with no effect.
+- Answers have real effects: team chemistry, player morale, recruiting interest, reputation and hot seat. Guarantees and boasts are promises settled by the next game. Trash talk fires up the next opponent.
+- Up to 3 player storylines at a time (breakout, Heisman watch, injury comeback, homecoming, transfer rumors, Senior Day). Some ask for a one-tap decision; left alone for a week, the hands-off choice is taken.
+
 ## Roles
 | | OC | DC | HC |
 |---|---|---|---|

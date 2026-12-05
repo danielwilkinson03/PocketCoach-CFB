@@ -21,10 +21,10 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
 object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays,
+            welcome, savesSettings, gameDay, callingPlays, callSheet,
             safeties, tells, disguises, beatingLooks, selfScout,
             callingDefense, bigDecisions, quickPlay, historicMoments,
-            week, newsDesk, rivalries, recruiting, nilPortal, facilities, media, career, nflDraft,
+            week, newsDesk, shortcuts, rivalries, recruiting, nilPortal, facilities, media, career, nflDraft,
         )
     }
 
@@ -206,6 +206,36 @@ object ClinicLessons {
     )
 
     // ---------------- Reading the defense ----------------
+
+    private val callSheet = ClinicLesson(
+        id = "call_sheet", chapter = ClinicChapter.GAME_DAY, title = "Your call sheet",
+        summary = "Pin your best calls for each situation and call them in one tap.",
+        pages = listOf(
+            ClinicPage(
+                "Like the laminated sheet on the sideline",
+                listOf(
+                    "Real coordinators don't flip through the whole playbook between snaps. They plan calls for each situation during the week and print them on a call sheet.",
+                    "Yours has 8 boxes: 1st and 2nd down, 3rd and short, medium and long, backed up, red zone, goal line and the two-minute drill. Each box holds up to 5 plays, on offense and on defense.",
+                ),
+                OffArt("power_o"),
+            ),
+            ClinicPage(
+                "Using it in a game",
+                listOf(
+                    "Above the play carousel, a strip shows the box that fits the snap, like \"Call sheet · 3rd & short\". Tap a play there to call it straight away. Two-minute calls go at hurry-up tempo.",
+                    "Tap \"Pin to call sheet\" on any play card to add it to the current box, or tap again to remove it.",
+                    "To build the whole sheet, open Call sheet on the Week screen. \"Staff suggestions\" fills every box with standard calls you can change.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "It's 3rd and 2 at midfield in the 1st quarter. Which box of the sheet does the game show?",
+                listOf("1st and 2nd down", "3rd and short", "Two-minute drill"), 1,
+                "3rd (or 4th) down with 1 to 3 yards to go is 3rd and short. The two-minute box only shows in the last two minutes of each half.",
+            ),
+        ),
+    )
 
     private val safeties = ClinicLesson(
         id = "read_safeties", chapter = ClinicChapter.READING, title = "Count the safeties",
@@ -594,6 +624,42 @@ object ClinicLessons {
                 "You practice Hard every day all season. How much faster do your players grow than a rival's?",
                 listOf("Twice as fast or more", "Up to about 40% faster", "No faster at all"), 1,
                 "Practice gives a modest edge. Every team grows during the season, and most growth comes in the offseason.",
+            ),
+        ),
+    )
+
+    private val shortcuts = ClinicLesson(
+        id = "week_shortcuts", chapter = ClinicChapter.WEEK, title = "To-do list, plans and sim ahead",
+        summary = "Spend your time on what matters and skip ahead safely.",
+        pages = listOf(
+            ClinicPage(
+                "The week's to-do list",
+                listOf(
+                    "The Week screen tells you how many things need you: an injured starter, a locker room situation, a player story decision, a group that will be worn down, a recruit close to deciding.",
+                    "Below those are reminders your staff will cover if you skip them, like practice and the game plan. Tap any line to go there.",
+                ),
+            ),
+            ClinicPage(
+                "Saved practice plans",
+                listOf(
+                    "Practice has ready-made plans (Standard, Recovery, Physical, Bye week development). Set up a week you like and save it under a name like \"Rivalry week\" to load it later in one tap.",
+                    "As OC or DC the head coach sets intensity, so a plan only changes your focus and who rests.",
+                ),
+            ),
+            ClinicPage(
+                "Sim ahead",
+                listOf(
+                    "Sim ahead lets your staff run the week and quick-sims the games: next week, until you're needed, or to the end of the regular season.",
+                    "It stops early when a starter gets hurt, a top recruit on your board is about to commit, a locker room situation or player story decision comes up, or a big game is next (rivalry, ranked opponent, title game, bowl or playoff), so you can play that one yourself.",
+                    "Choose which of these stop it in Career, Settings. In the offseason, \"Sim to Signing Day\" lets staff handle raises and the portal.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You press \"Until I'm needed\" and next week is your rivalry game. What happens?",
+                listOf("The rivalry game is quick-simmed", "It stops before the rivalry game so you can play it", "It skips the rest of the season"), 1,
+                "With the big-game stop on, sim ahead stops before rivalry, ranked and postseason games.",
             ),
         ),
     )

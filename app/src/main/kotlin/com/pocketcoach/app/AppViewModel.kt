@@ -19,6 +19,9 @@ import com.pocketcoach.engine.season.Focus
 import com.pocketcoach.engine.season.JobOffer
 import com.pocketcoach.engine.season.SeasonEngine
 import com.pocketcoach.engine.season.SeasonPhase
+import com.pocketcoach.engine.season.SimAhead
+import com.pocketcoach.engine.season.SimReport
+import com.pocketcoach.engine.season.SimTarget
 import com.pocketcoach.engine.sim.GameSim
 import com.pocketcoach.engine.sim.PlayMode
 
@@ -48,6 +51,7 @@ sealed interface Screen {
     data object Scenarios : Screen
     data object HistoricList : Screen
     data class HistoricBrief(val id: String, val daily: Boolean = false) : Screen
+    data class CallSheet(val back: Screen) : Screen
     data class Pros(val back: Screen = Hub(HubTab.CAREER)) : Screen
     data class ProPlayer(val id: Int, val back: Screen) : Screen
     data class Clinic(val back: Screen) : Screen
@@ -347,6 +351,24 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         game = null
         sound.stop()
         afterWeek()
+    }
+
+    /** What the last sim-ahead did and why it stopped; shown on the week hub until dismissed. */
+    var simReport by mutableStateOf<SimReport?>(null)
+
+    /** Smart sim-ahead: staff run each week and games are quick-simmed until [target] or something needs you. */
+    fun simAhead(target: SimTarget) {
+        var report: SimReport? = null
+        update { report = SimAhead.run(it, target) }
+        simReport = report
+        haptics.tick()
+        afterWeek()
+    }
+
+    /** Offseason: let staff handle the portal and jump to Signing Day. */
+    fun simToSigningDay() {
+        update { SimAhead.toSigningDay(it) }
+        screen = Screen.Offseason
     }
 
     /** Bye or postseason week without a user game. */

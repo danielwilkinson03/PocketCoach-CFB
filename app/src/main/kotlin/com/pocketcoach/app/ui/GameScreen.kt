@@ -58,6 +58,8 @@ import com.pocketcoach.engine.sim.Pending
 import com.pocketcoach.engine.sim.PlayAnim
 import com.pocketcoach.engine.sim.PlayMode
 import com.pocketcoach.engine.sim.Pt
+import com.pocketcoach.engine.sim.CallSheets
+import com.pocketcoach.engine.sim.SheetSituation
 import com.pocketcoach.engine.sim.SnapOutcome
 import com.pocketcoach.engine.sim.Tempo
 import com.pocketcoach.engine.sim.TeamSide
@@ -73,6 +75,8 @@ fun GameScreen(vm: AppViewModel) {
     val sim = vm.game ?: return
     val fast = vm.playFast
     val isHc = vm.userIsHc
+    // The call sheet belongs to the career; standalone games don't use it.
+    val sheetCareer = if (vm.exhibition == null) vm.career else null
 
     var refresh by remember { mutableIntStateOf(0) }
     var pending by remember { mutableStateOf<Pending?>(null) }
@@ -311,19 +315,44 @@ fun GameScreen(vm: AppViewModel) {
                             }
                         }
                         if (showRead) ReadLine(p.look.describe().joinToString(" · ")) { showRead = false } else ReadToggle { showRead = true }
-                        Box(Modifier.crowdShake(p.noise)) { OffenseCarousel(nearGoal = sim.ballOn >= 85) { play, flipped, tempo ->
-                            val elapsed = (if (sim.clockRunning) 40 else 25) - playClock
-                            gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeOffense(sim, snap, play.id, flipped, tempo) }
-                            doSnap { sim.submitOffense(play.id, flipped, tempo, elapsed) }
+                        val sit = CallSheets.situation(sim)
+                        val elapsedNow = { (if (sim.clockRunning) 40 else 25) - playClock }
+                        val callOff = { id: String, flipped: Boolean, tempo: Tempo ->
+                            gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeOffense(sim, snap, id, flipped, tempo) }
+                            doSnap { sim.submitOffense(id, flipped, tempo, elapsedNow()) }
+                        }
+                        if (sheetCareer != null) {
+                            CallSheetStrip(sheetOffense(sheetCareer, sit, sim.ballOn >= 85), sit) { id ->
+                                // Two-minute calls go at hurry-up tempo, like a real sheet's no-huddle section.
+                                callOff(id, false, if (sit == SheetSituation.TWO_MINUTE) Tempo.HURRY else Tempo.NORMAL)
+                            }
+                        }
+                        Box(Modifier.crowdShake(p.noise)) { OffenseCarousel(
+                            nearGoal = sim.ballOn >= 85,
+                            isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, true, sit, id) } ?: false },
+                            onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, true, sit, id) { lastText = it } },
+                        ) { play, flipped, tempo ->
+                            callOff(play.id, flipped, tempo)
                         } }
                     }
                     is Pending.DefenseCall -> {
                         p.advice?.let { AdviceLine(if (isHc) "DC" else "HC", it) }
                         ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""}") {}
-                        DefenseCarousel(goalLine = sim.ballOn >= 90) { def ->
-                            val elapsed = (if (sim.clockRunning) 40 else 25) - playClock
-                            gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeDefense(sim, snap, def.id) }
-                            doSnap { sim.submitDefense(def.id, elapsed) }
+                        val sit = CallSheets.situation(sim)
+                        val elapsedNow = { (if (sim.clockRunning) 40 else 25) - playClock }
+                        val callDef = { id: String ->
+                            gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeDefense(sim, snap, id) }
+                            doSnap { sim.submitDefense(id, elapsedNow()) }
+                        }
+                        if (sheetCareer != null) {
+                            CallSheetStrip(sheetDefense(sheetCareer, sit, sim.ballOn >= 90), sit) { id -> callDef(id) }
+                        }
+                        DefenseCarousel(
+                            goalLine = sim.ballOn >= 90,
+                            isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, false, sit, id) } ?: false },
+                            onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, false, sit, id) { lastText = it } },
+                        ) { def ->
+                            callDef(def.id)
                         }
                     }
                     is Pending.FourthDown -> {
@@ -396,6 +425,15 @@ fun GameScreen(vm: AppViewModel) {
             )
         }
     }
+}
+
+/** Pin or unpin a play on the call sheet mid-game (the save keeps it). */
+private fun pinToSheet(vm: AppViewModel, offense: Boolean, s: SheetSituation, id: String, say: (String) -> Unit) {
+    var ok = true
+    var nowPinned = false
+    vm.update { ok = CallSheets.toggle(it.callSheet, offense, s, id); nowPinned = CallSheets.isPinned(it.callSheet, offense, s, id) }
+    vm.haptics.tick()
+    say(if (!ok) "Your ${s.short} box is full. Remove a play first." else if (nowPinned) "Pinned to your call sheet for ${s.short}." else "Removed from your call sheet.")
 }
 
 private fun lerpPt(a: Pt, b: Pt, f: Float) = Pt(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f)

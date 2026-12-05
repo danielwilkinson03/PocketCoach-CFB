@@ -8,7 +8,15 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Smart sim ahead**: Next week, Until I'm needed, or End of regular season, from the week hub (game weeks and bye weeks). Staff run the week and games are quick-simmed. It stops early when a starter gets hurt, a 4- or 5-star recruit on your board is about to commit, a locker-room situation comes up, or a big game is next (rivalry, ranked opponent, title game, bowl or playoff). Each stop can be switched off in Career > Settings. A report card lists the results and why it stopped. In the offseason, "Sim to Signing Day" lets staff handle raises and the portal.
 - **Week to-do list**: the week hub shows "N things need you this week": injured starters, locker-room situations, worn-down position groups, recruits close to deciding, unused recruiting hours when staff recruiting is off. Reminders the staff will cover (practice, game plan, call sheet) are listed underneath and tick off when done. Tap a line to go there.
 - **Saved practice plans**: built-in Standard, Recovery, Physical and Bye week development plans plus up to 6 of your own (picked from preset names, no typing). As OC or DC a plan only changes the focus and rest, since the head coach sets intensity.
-- Save format version 5 (old saves load with an empty call sheet, no saved plans and every sim stop on).
+- Save format version 6 (old saves load with an empty call sheet, no saved plans and every sim stop on).
+
+## Opponents learn your tendencies (December 2026)
+- The computer coordinator tracks your calls (run/pass by down and distance, formations, run direction, repeated plays) and adjusts its own calls to beat your habits. Better coordinators adjust more. A balanced play caller is barely affected; spamming one play gets punished (defenders jump it).
+- Defenses can check out of their call when your formation gives the play away. As DC, the computer offense attacks the defenses you keep calling.
+- Opponents get film: your tendencies carry from game to game (recent games count most, and they fade over the offseason).
+- Halftime self-scout report: predictability meter, your tells, what's working, what they've changed, and tips.
+- Your coordinator's advice line warns you when a habit is showing.
+- Save version 5. Games already in progress from older versions finish without learning, so they resume exactly where they were.
 
 ## News section and preview show (December 2026)
 - **News section**: a full, readable news feed for the whole career (save version 4). After every week the game writes stories from what really happened: recaps of ranked, rivalry, title and playoff games (with a standout player from the real roster), upsets, No. 1 changes and poll movers, win streaks and unbeaten watch, losing skids and coaching hot seats, conference races, the playoff picture, and top recruits committing. Filters: All, Top, Your team, Scores, Rankings, Coaching, Recruiting, and the Program log (your own program's history). Open it from the week hub, the season review or the offseason screen.

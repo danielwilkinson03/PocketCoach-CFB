@@ -108,7 +108,7 @@ fun ReviewScreen(vm: AppViewModel) {
     @Suppress("UNUSED_VARIABLE") val v = vm.version
     val h = c.history.lastOrNull()
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader("${c.season} season review", onBack = null)
+        ScreenHeader("${c.season} season review", onBack = null, right = { SmallButton("News") { vm.go(Screen.News(Screen.Review)) } })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
             PcCard(Modifier.fillMaxWidth(), highlight = true) {
                 Text("${c.userTeam.school}: ${c.userSeason.record}", style = PcType.title)

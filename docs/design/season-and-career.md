@@ -1,0 +1,66 @@
+# Season loop and coaching career
+
+Status: **AGREED** (Daniel, Dec 5 2026). Details not listed under Decisions were Claude's proposal and can still be tuned during building.
+
+## Game modes
+- **Career mode** (decided): start as an OC or DC at a low-prestige school. Earn better jobs by winning.
+- **Pick any job** (decided): choose any team and role (OC, DC, HC) from the start. Job offers still arrive later.
+- Both modes share the same season engine; only the starting point differs.
+
+## The yearly calendar
+1. **Coaching carousel** (right after the season): firings, job offers, accept/decline.
+2. **Transfer portal**: players leave and arrive.
+3. **National Signing Day**: recruiting classes are finalized (recruiting design lives in its own doc).
+4. **Spring practice / summer**: player progression, set starting depth chart.
+5. **Regular season**: 12 games, one per week, plus bye weeks.
+6. **Conference championship games** (when the playoff setting keeps them).
+7. **Playoff and bowls.**
+8. Season review (grades, goals met, awards), then back to step 1.
+
+Offseason depth (decided): **full calendar from the start**. Every phase above is its own screen with real choices: carousel (offers, hiring), portal (pursue and keep players), Signing Day (final recruiting battles), and spring practice (position battles, player growth focus, spring game).
+
+## The weekly loop (in season)
+1. **Week hub**: opponent preview, injuries, news, current ranking.
+2. **Practice and depth chart** (designed in its own doc).
+3. **Game day**: play the game calling plays for your side, or sim it.
+4. **Results**: scores around the country, updated Top 25, standings, hot seat change.
+
+## Roles
+| | OC | DC | HC |
+|---|---|---|---|
+| Calls plays | Offense | Defense | Offense, defense, both, or neither (choice per game) |
+| Depth chart | Offense | Defense | Both |
+| Recruiting | Helps on offensive positions | Helps on defensive positions | Runs the whole board |
+| Hires staff | No | No | Hires OC and DC |
+| Judged on | Offense ranking, points, QB growth | Defense ranking, points allowed, turnovers | Wins, rivals, playoff/bowl, recruiting |
+| Boss | Head coach | Head coach | Athletic director |
+
+The side you don't control is run by an AI coordinator with its own ratings and scheme.
+
+## Job security
+- Each season the boss sets **2-3 goals** sized to the program (e.g. "win 8 games", "beat our rival", "top-30 offense").
+- A **hot seat meter** moves with results during the season and with goals at season end.
+- Missing goals two years in a row puts you at real risk of being fired. If fired, you get offers from weaker programs.
+- **Difficulty setting** (decided): Relaxed / Normal / Ruthless / Firing off.
+
+## Moving up and moving schools
+- **Reputation** score grows with wins, titles, unit rankings and player development.
+- After the season, schools with openings send offers based on reputation vs. school prestige.
+- Coordinators who perform well get HC offers. HCs can be offered bigger jobs.
+- As HC, your coordinators may leave for HC jobs elsewhere; you hire replacements from a pool of AI coaches (ratings, scheme, salary vs. staff budget).
+
+## Conferences, rankings, postseason
+- Conferences and schedules come from the data folder (real 2026 alignments now, swappable for fictional data if licensing requires).
+- **Top 25 poll** each week that behaves like the real AP poll (preseason hype, big drops after losses).
+- **Playoff committee ranking** from late season, used to pick the playoff field.
+- **Playoff size is a setting**: 12 teams (the real 2026 format) or 24 teams (the announced format from 2027, with no conference title games), plus 4 for a classic feel. Default follows the real-world format for the season year.
+- Teams that miss the playoff but have 6+ wins go to bowls.
+
+## Dynasty
+- Unlimited seasons. Players graduate, leave for the pros or transfer; new recruits arrive.
+- Career history screen: record by year, titles, jobs held, players sent to the pros.
+
+## Decisions
+- [x] Career start: **both modes** (Daniel, Dec 5 2026).
+- [x] Offseason depth: **full calendar from the start** (Daniel, Dec 5 2026).
+- [x] Firing: **on, with a difficulty setting** (Daniel, Dec 5 2026).

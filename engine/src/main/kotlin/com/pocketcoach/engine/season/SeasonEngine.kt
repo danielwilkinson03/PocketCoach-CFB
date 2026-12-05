@@ -94,6 +94,7 @@ object SeasonEngine {
         Recruiting.state(c).let { st -> st.hoursPerWeek = (if (c.role == Role.HC) 50 else 25) + Staff.recruitingHours(c); st.hoursLeft = st.hoursPerWeek }
         updateRankings(c)
         News.seasonStart(c)
+        Media.mediaDays(c)
         c.news.add(0, "${c.season} season begins. ${c.userTeam.school} is ${rankText(c, c.userTeamId)} in the preseason poll.")
     }
 
@@ -144,6 +145,8 @@ object SeasonEngine {
         val userHome = game.homeId == c.userTeamId
         val me = userGameTeam(c, c.prep.gamePlan)
         val opp = opponentGameTeam(c, game.opponentOf(c.userTeamId))
+        // Bulletin-board material from your press conference fires them up.
+        if (Media.opponentFiredUp(c)) opp.chemistry = (opp.chemistry + 1).coerceAtMost(1)
         val callsOff = when (c.role) { Role.OC -> true; Role.DC -> false; Role.HC -> hcOffense }
         val callsDef = when (c.role) { Role.OC -> false; Role.DC -> true; Role.HC -> hcDefense }
         return GameSetup(
@@ -166,7 +169,7 @@ object SeasonEngine {
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
     fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {
         val sim = GameSim(gameSetup(c, mode, hcOffense, hcDefense))
-        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true)
+        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION)
         return sim
     }
 
@@ -174,6 +177,7 @@ object SeasonEngine {
     fun resumeLiveGame(c: Career): GameSim? {
         val log = c.liveGame ?: return null
         if (log.season != c.season || log.week != c.week || c.userGameThisWeek() == null) { c.liveGame = null; return null }
+        if (log.rules != GameSim.RULES_VERSION) { c.liveGame = null; return null }
         return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting), log.actions) }.getOrNull()
     }
 
@@ -211,7 +215,10 @@ object SeasonEngine {
         c.news.add(0, "${if (won) "W" else "L"} $us-$them ${if (game.homeId == c.userTeamId) "vs" else "at"} ${opp.school}")
         val oppRanked = (c.ts(opp.id)?.rank ?: 0) in 1..25
         c.hotSeat = (c.hotSeat + if (won) -3 else if (oppRanked) 2 else 5).coerceIn(0, 100)
+        val media = Media.context(c, game, sim)
+        Media.afterGame(c, media)
         endWeek(c)
+        Media.pressAfterGame(c, media)
     }
 
     /** Advance a week where the user has no game (bye) or after their game. */
@@ -244,6 +251,7 @@ object SeasonEngine {
         c.week++
         c.prep = WeekPrep(practice = c.prep.practice, focus = c.prep.focus)
         WeekPlanner.maybeEvent(c, rng)
+        Media.weekStart(c)
         when {
             c.phase == SeasonPhase.REGULAR && c.week > c.regularWeeks -> {
                 c.phase = SeasonPhase.CONF_CHAMP

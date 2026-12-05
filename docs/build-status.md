@@ -8,7 +8,16 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Smart sim ahead**: Next week, Until I'm needed, or End of regular season, from the week hub (game weeks and bye weeks). Staff run the week and games are quick-simmed. It stops early when a starter gets hurt, a 4- or 5-star recruit on your board is about to commit, a locker-room situation or player story decision comes up, or a big game is next (rivalry, ranked opponent, title game, bowl or playoff). Each stop can be switched off in Career > Settings. A report card lists the results and why it stopped. In the offseason, "Sim to Signing Day" lets staff handle raises and the portal.
 - **Week to-do list**: the week hub shows "N things need you this week": injured starters, locker-room situations, player story decisions, a pending press conference, worn-down position groups, recruits close to deciding, unused recruiting hours when staff recruiting is off. Reminders the staff will cover (practice, game plan, call sheet) are listed underneath and tick off when done. Tap a line to go there.
 - **Saved practice plans**: built-in Standard, Recovery, Physical and Bye week development plans plus up to 6 of your own (picked from preset names, no typing). As OC or DC a plan only changes the focus and rest, since the head coach sets intensity.
-- Save format version 7 (old saves load with an empty call sheet, no saved plans and every sim stop on).
+- Save format version 8 (old saves load with an empty call sheet, no saved plans and every sim stop on).
+
+## NFL draft and pro careers (December 2026)
+- **Juniors weighing the NFL** on the first offseason screen: projected round and board rank, "Ask him to stay" or "His decision" (deadline January 15). The NFL season's Super Bowl and your alumni's honors are shown there too.
+- **Draft night** after spring practice: 257 picks revealed one by one (Next pick, Next of yours, End of round, Skip to the end), team-colored "on the clock" card, your players highlighted with a vibration, then your class and undrafted signings.
+- **Your players in the NFL** (Career tab): active and retired alumni, coached-by-you filter, draft history (your schools or first round), Super Bowl champions, and a career page per player with season-by-season stats and honors.
+- **Alumni coming home**: retired pros in the coordinator hiring pool and as NIL donors.
+- **NFL pipeline** recruiting motive, and draft projections on the player screen.
+- NFL teams live in `datapack/nfl.json` (hand-made, not fetched from ESPN yet). Only schools you've coached at (and first-rounders) get pro careers; other schools' picks are kept for the latest draft only.
+- Save version 7 (old saves get their school's NFL history at the next offseason).
 
 ## Opponents learn your tendencies (December 2026)
 - The computer coordinator tracks your calls (run/pass by down and distance, formations, run direction, repeated plays) and adjusts its own calls to beat your habits. Better coordinators adjust more. A balanced play caller is barely affected; spamming one play gets punished (defenders jump it).
@@ -25,7 +34,7 @@ Update this file whenever a feature lands or a stub is replaced.
 - Simplified: computer games are not played snap by snap, so player stat lines in the news and the Heisman watch are estimated from player ratings and games played (consistent all season).
 
 ## Coach's clinic (December 2026)
-- **Coach's clinic tutorial**: 19 short lessons in 6 chapters (the basics, game day, reading the defense, calling the defense, your week, building a program), each a few pages with a quick-check quiz. Pictures are drawn from the real game: pre-snap looks use the same alignment rules as the game field, play art comes from the playbook, and the "what beats what" chart is the game's real matchup table.
+- **Coach's clinic tutorial**: 21 short lessons in 6 chapters (the basics, game day, reading the defense, calling the defense, your week, building a program), each a few pages with a quick-check quiz. Pictures are drawn from the real game: pre-snap looks use the same alignment rules as the game field, play art comes from the playbook, and the "what beats what" chart is the game's real matchup table.
 - **Film room**: endless drills. Read the defense (real looks and disguise rates), Disguise school (half the looks are fakes; spot the late tell) and Read the offense (for DCs: run or pass from the formation). Best streaks are saved.
 - Open it from the title screen, the Career tab, or the new-coach tip on the Week screen. Progress is kept outside save slots.
 - New features add their own lesson in `ClinicLessons.kt` (rule in CLAUDE.md); finished players see them tagged NEW.

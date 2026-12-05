@@ -26,6 +26,7 @@ enum class Motive(val label: String, val short: String) {
     COACH("Coach relationship", "Coach"),
     FACILITIES("Facilities", "Fac"),
     CONFERENCE("Conference prestige", "Conf"),
+    PRO_PIPELINE("NFL pipeline", "NFL"),
 }
 
 @Serializable
@@ -80,7 +81,7 @@ class Prospect(
 }
 
 @Serializable
-class Booster(val name: String, val business: String, var yearlyK: Int, val wish: BoosterWish, var wishMet: Boolean = false, var pitched: Boolean = false)
+class Booster(val name: String, val business: String, var yearlyK: Int, val wish: BoosterWish, var wishMet: Boolean = false, var pitched: Boolean = false, val proId: Int = 0)
 
 @Serializable
 enum class BoosterWish(val label: String) {
@@ -166,6 +167,7 @@ object Recruiting {
         st.hoursLeft = st.hoursPerWeek
         st.nilPoolK = nilPool(c)
         st.boosters += boosters(info.school, rng, c)
+        st.boosters += Pros.alumniBoosters(c, (c.userTeam.nilBudget.takeIf { it > 0 } ?: 3.0) * 1000 * 0.04, rng)
         // Old deals carry over from the previous cycle.
         c.recruiting?.deals?.filter { it.covers(c.season) || it.startSeason > c.season }?.let { st.deals += it }
         generatePool(c, st, rng)
@@ -362,6 +364,7 @@ object Recruiting {
             Motive.ACADEMICS -> (40 + (abs(schoolId.hashCode()) % 45) + info.brand / 10).coerceIn(30, 99)
             Motive.COACH -> if (schoolId == c.userTeamId) (c.reputation / 2 + 25 + p.calls * 6).coerceIn(20, 99) else 55 + (abs((schoolId + p.id).hashCode()) % 30)
             Motive.FACILITIES -> if (schoolId == c.userTeamId) Facilities.grade(c) else info.facilities
+            Motive.PRO_PIPELINE -> Pros.pipelineGrade(c, schoolId)
             Motive.CONFERENCE -> if (info.conference in Postseason.POWER4) 90 else if (info.conference == "Independent") 75 else 45
         }
     }
@@ -472,6 +475,7 @@ object Recruiting {
         if (st.hoursLeft < 5) return "Not enough hours"
         st.hoursLeft -= 5
         b.pitched = true
+        Pros.markReturned(c, b.proId, "Donor to the ${c.userTeam.abbr} NIL collective (${c.season})")
         return "${b.name} adds ${money(b.yearlyK)} a year to the NIL pool."
     }
 
@@ -660,7 +664,8 @@ object Recruiting {
         val rng = Random(c.worldSeed + c.season * 97L)
         val starterIds = Position.entries.flatMap { pos -> (c.depth[pos] ?: emptyList()).take(RosterGen.startersAt(pos)) }.toSet()
         val leaving = mutableListOf<Player>()
-        for (p in c.roster.filter { it.year != ClassYear.SR }) {
+        val turningPro = Pros.declaredJuniorIds(c)
+        for (p in c.roster.filter { it.year != ClassYear.SR && it.id !in turningPro }) {
             val refused = st.raises.any { it.playerId == p.id && it.answer == false }
             val paid = st.raises.any { it.playerId == p.id && it.answer == true }
             var chance = 4

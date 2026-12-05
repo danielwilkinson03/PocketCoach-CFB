@@ -269,6 +269,12 @@ object News {
 
     private fun once(c: Career, key: String): Boolean = c.desk.written.add(key)
 
+    /** A story from the NFL side (Super Bowl, early entries, draft night), written once per key. */
+    fun nflStory(c: Career, key: String, headline: String, body: String, teams: List<String>, big: Boolean = false) {
+        if (!once(c, "nfl:${c.season}:$key")) return
+        post(c, c.week, NewsCategory.PLAYERS, headline, body, teams, big)
+    }
+
     /** Start of a season: remember the preseason poll and reset the panel's records. */
     fun seasonStart(c: Career) {
         val d = c.desk

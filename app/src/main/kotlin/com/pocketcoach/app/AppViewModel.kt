@@ -43,6 +43,8 @@ sealed interface Screen {
     data object Carousel : Screen
     data object Nil : Screen
     data class CallSheet(val back: Screen) : Screen
+    data class Pros(val back: Screen = Hub(HubTab.CAREER)) : Screen
+    data class ProPlayer(val id: Int, val back: Screen) : Screen
     data class Clinic(val back: Screen) : Screen
     data class ClinicLesson(val id: String, val back: Screen) : Screen
     data class ClinicDrill(val kind: com.pocketcoach.engine.clinic.DrillKind, val back: Screen) : Screen

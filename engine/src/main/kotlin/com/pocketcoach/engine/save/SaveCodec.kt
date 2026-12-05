@@ -36,7 +36,10 @@ object SaveCodec {
         { it },
         // 5 -> 6: press conferences and player storylines ("media"); the default is an empty media state.
         { it },
-        // 6 -> 7: personal call sheet, saved practice plans and sim-ahead stop settings. All have defaults
+        // 6 -> 7: NFL draft and pro careers (Career.pros), the DRAFT offseason step, alumni coaches and donors.
+        // New fields all have defaults; the school's NFL history is filled in at the next offseason.
+        { it },
+        // 7 -> 8: personal call sheet, saved practice plans and sim-ahead stop settings. All have defaults
         // (empty sheet, no saved plans, every stop on), so nothing in the old JSON needs changing.
         { it },
     )

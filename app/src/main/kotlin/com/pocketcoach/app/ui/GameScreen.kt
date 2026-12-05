@@ -528,7 +528,9 @@ internal fun MiniChip(text: String, selected: Boolean, modifier: Modifier, onCli
     Box(
         modifier.heightIn(min = 40.dp).clip(CardShape).background(if (selected) Pc.Gold else Pc.Card).clickable(onClick = onClick).padding(horizontal = 8.dp),
         contentAlignment = Alignment.Center,
-    ) { Text(text, style = PcType.small.copy(color = if (selected) Pc.NavyDark else Pc.Text2, fontWeight = FontWeight.SemiBold), maxLines = 1) }
+    ) { Text(text, style = PcType.small.copy(color = if (selected) Pc.NavyDark else Pc.Text2, fontWeight = FontWeight.SemiBold),
+        // Two lines so labels still fit at the Largest text size instead of being cut off.
+        maxLines = 2, textAlign = TextAlign.Center, modifier = Modifier.padding(vertical = 4.dp)) }
 }
 
 /** Big 2-column grid of play-call buttons. Index -1 is the extra (More) button. */

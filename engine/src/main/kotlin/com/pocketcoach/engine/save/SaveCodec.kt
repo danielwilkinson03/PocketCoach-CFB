@@ -1,0 +1,40 @@
+package com.pocketcoach.engine.save
+
+import com.pocketcoach.engine.season.Career
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+
+/**
+ * Saves are JSON with a "saveVersion" number. When the format changes:
+ * 1. bump [Career.CURRENT_SAVE_VERSION],
+ * 2. add a step to [migrations] that upgrades the old JSON by one version,
+ * 3. add an old save file to engine/src/test/resources/saves/ and a test that loads it.
+ */
+object SaveCodec {
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+        allowStructuredMapKeys = true
+    }
+
+    /** Each entry upgrades a save from version (index + 1) to (index + 2). None yet: version 1 is the first. */
+    private val migrations: List<(JsonObject) -> JsonObject> = listOf()
+
+    fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)
+
+    fun decode(text: String): Career {
+        var obj = json.parseToJsonElement(text).jsonObject
+        var version = obj["saveVersion"]?.jsonPrimitive?.int ?: 1
+        require(version <= Career.CURRENT_SAVE_VERSION) { "Save is from a newer version of the game ($version)." }
+        while (version < Career.CURRENT_SAVE_VERSION) {
+            obj = migrations[version - 1](obj)
+            version++
+            obj = JsonObject(obj + ("saveVersion" to JsonPrimitive(version)))
+        }
+        return json.decodeFromJsonElement(Career.serializer(), obj)
+    }
+}

@@ -1,0 +1,182 @@
+package com.pocketcoach.engine.season
+
+import com.pocketcoach.engine.model.Player
+import com.pocketcoach.engine.model.Position
+import com.pocketcoach.engine.model.PositionGroup
+import com.pocketcoach.engine.model.Role
+import com.pocketcoach.engine.model.TeamInfo
+import com.pocketcoach.engine.sim.GamePlanPoint
+import com.pocketcoach.engine.sim.PlayMode
+import kotlinx.serialization.Serializable
+
+@Serializable
+enum class CareerMode(val label: String, val blurb: String) {
+    CAREER("Career mode", "Start as a coordinator at a small program and earn better jobs by winning."),
+    PICK_ANY("Pick any job", "Choose any team and role from day one."),
+}
+
+@Serializable
+enum class Difficulty(val label: String) { RELAXED("Relaxed"), NORMAL("Normal"), RUTHLESS("Ruthless"), NO_FIRING("Firing off") }
+
+@Serializable
+enum class SeasonPhase { REGULAR, CONF_CHAMP, POSTSEASON, REVIEW, OFFSEASON }
+
+@Serializable
+enum class Intensity(val label: String, val load: Int, val dev: Int, val injury: Double) {
+    REST("Rest", 0, 0, 0.0), LIGHT("Light", 3, 1, 0.001), NORMAL("Normal", 6, 2, 0.004), HARD("Hard", 10, 4, 0.012);
+
+    fun next() = entries[(ordinal + 1) % entries.size]
+}
+
+@Serializable
+enum class Focus(val label: String, val groups: Set<PositionGroup>) {
+    PASSING("Passing game", setOf(PositionGroup.QB, PositionGroup.WR, PositionGroup.TE)),
+    RUNNING("Run game", setOf(PositionGroup.RB, PositionGroup.OL, PositionGroup.TE)),
+    PASS_DEFENSE("Pass defense", setOf(PositionGroup.DB, PositionGroup.LB)),
+    RUN_DEFENSE("Run defense", setOf(PositionGroup.DL, PositionGroup.LB)),
+    FUNDAMENTALS("Fundamentals", PositionGroup.entries.toSet()),
+}
+
+@Serializable
+class TeamSeason(
+    val id: String,
+    var prestige: Int,
+    var offense: Int = 60,
+    var defense: Int = 60,
+    var wins: Int = 0,
+    var losses: Int = 0,
+    var confWins: Int = 0,
+    var confLosses: Int = 0,
+    var pointsFor: Int = 0,
+    var pointsAgainst: Int = 0,
+    var rank: Int = 0,
+    var confChampion: Boolean = false,
+) {
+    val strength get() = (offense + defense) / 2
+    val record get() = "$wins-$losses"
+}
+
+@Serializable
+class ScheduledGame(
+    val week: Int,
+    val homeId: String,
+    val awayId: String,
+    val conference: Boolean,
+    val label: String = "",
+    val neutral: Boolean = false,
+    var homeScore: Int? = null,
+    var awayScore: Int? = null,
+) {
+    val played get() = homeScore != null
+    fun involves(id: String) = homeId == id || awayId == id
+    fun opponentOf(id: String) = if (homeId == id) awayId else homeId
+    fun winnerId(): String? = if (!played) null else if (homeScore!! > awayScore!!) homeId else awayId
+}
+
+@Serializable
+class WeekPrep(
+    var practice: MutableMap<PositionGroup, MutableList<Intensity>> = defaultPractice(),
+    var focus: Focus = Focus.FUNDAMENTALS,
+    var gamePlan: MutableSet<GamePlanPoint> = mutableSetOf(),
+    var rested: MutableSet<Int> = mutableSetOf(),
+    var practiceSet: Boolean = false,
+    var planSet: Boolean = false,
+    var depthSet: Boolean = false,
+    var lockerSet: Boolean = false,
+) {
+    companion object {
+        fun defaultPractice(): MutableMap<PositionGroup, MutableList<Intensity>> =
+            PositionGroup.entries.associateWith { mutableListOf(Intensity.NORMAL, Intensity.HARD, Intensity.NORMAL, Intensity.LIGHT) }.toMutableMap()
+    }
+}
+
+@Serializable
+class ChemistryEvent(val title: String, val body: String, val choices: List<ChemistryChoice>, val playerId: Int? = null)
+
+@Serializable
+class ChemistryChoice(val label: String, val effect: String, val teamChem: Int, val playerMorale: Int)
+
+@Serializable
+class Goal(val text: String, val kind: GoalKind, val target: Int, var met: Boolean? = null)
+
+@Serializable
+enum class GoalKind { WINS, POINTS_FOR_PER_GAME, POINTS_AGAINST_PER_GAME, BOWL_ELIGIBLE, MAKE_PLAYOFF, CONF_WINS }
+
+@Serializable
+class JobOffer(val teamId: String, val role: Role, val pitch: String)
+
+@Serializable
+class SeasonRecord(
+    val season: Int,
+    val teamId: String,
+    val role: Role,
+    val wins: Int,
+    val losses: Int,
+    val finish: String,
+    val goalsMet: Int,
+    val goalsTotal: Int,
+)
+
+@Serializable
+class Settings(
+    var playoffSize: Int = 12,
+    var defaultMode: PlayMode = PlayMode.FULL,
+    var hcCallsOffense: Boolean = true,
+    var hcCallsDefense: Boolean = false,
+    var vibration: Boolean = true,
+    var advice: Boolean = true,
+    var playSpeedFast: Boolean = false,
+)
+
+/** The whole saved game. Mutable; the app bumps a version counter after changes. */
+@Serializable
+class Career(
+    var saveVersion: Int = CURRENT_SAVE_VERSION,
+    val worldSeed: Long,
+    val mode: CareerMode,
+    var season: Int,
+    var userTeamId: String,
+    var role: Role,
+    val difficulty: Difficulty,
+    /** Copy of the data pack's teams, so later data updates never break a save. */
+    val teamInfo: List<TeamInfo>,
+    val conferences: List<String>,
+    var teams: MutableList<TeamSeason>,
+    var schedule: MutableList<ScheduledGame>,
+    var week: Int = 1,
+    var phase: SeasonPhase = SeasonPhase.REGULAR,
+    var roster: MutableList<Player>,
+    var depth: MutableMap<Position, MutableList<Int>>,
+    var prep: WeekPrep = WeekPrep(),
+    var chemistry: Int = 55,
+    var event: ChemistryEvent? = null,
+    var goals: MutableList<Goal> = mutableListOf(),
+    var hotSeat: Int = 20,
+    var reputation: Int = 30,
+    var missedGoalSeasons: Int = 0,
+    var history: MutableList<SeasonRecord> = mutableListOf(),
+    var news: MutableList<String> = mutableListOf(),
+    var offers: MutableList<JobOffer> = mutableListOf(),
+    var fired: Boolean = false,
+    var nextPlayerId: Int = 1,
+    var settings: Settings = Settings(),
+    /** Team ids in the playoff, by seed. */
+    var playoffSeeds: MutableList<String> = mutableListOf(),
+    var champion: String? = null,
+    /** The user's own coordinators/head coach skill, used for advice and AI calls. */
+    var staffRating: Int = 65,
+    var lastWeekSummary: MutableList<String> = mutableListOf(),
+) {
+    fun info(id: String): TeamInfo = teamInfo.firstOrNull { it.id == id } ?: FCS_TEAM
+    fun ts(id: String): TeamSeason? = teams.firstOrNull { it.id == id }
+    val userTeam get() = info(userTeamId)
+    val userSeason get() = ts(userTeamId)!!
+
+    fun gamesFor(id: String) = schedule.filter { it.involves(id) }.sortedBy { it.week }
+    fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
+
+    companion object {
+        const val CURRENT_SAVE_VERSION = 1
+        val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
+    }
+}

@@ -1,0 +1,126 @@
+package com.pocketcoach.engine.season
+
+import kotlin.random.Random
+
+/** Conference title games, the playoff (12 teams, straight seeding) and bowls. */
+object Postseason {
+    fun scheduleConferenceChampionships(c: Career) {
+        for (conf in c.conferences) {
+            val table = SeasonEngine.standings(c, conf)
+            if (table.size < 2) continue
+            val (a, b) = table[0] to table[1]
+            c.schedule += ScheduledGame(CONF_CHAMP_WEEK, a.id, b.id, conference = false, label = "$conf Championship", neutral = true)
+        }
+        if (c.userGameThisWeek() == null) c.news.add(0, "${c.userTeam.school} did not reach the conference title game.")
+    }
+
+    fun markChampions(c: Career) {
+        for (g in c.schedule.filter { it.week == CONF_CHAMP_WEEK && it.played }) {
+            c.ts(g.winnerId()!!)?.confChampion = true
+        }
+        // Conferences without a title game: best record wins it.
+        for (conf in c.teamInfo.map { it.conference }.distinct()) {
+            if (conf in c.conferences || conf == "Independent") continue
+            SeasonEngine.standings(c, conf).firstOrNull()?.confChampion = true
+        }
+    }
+
+    fun selectPlayoffAndBowls(c: Career) {
+        markChampions(c)
+        SeasonEngine.updateRankings(c)
+        val ranked = c.teams.sortedWith(compareBy { if (it.rank == 0) 999 else it.rank }).let { list ->
+            // Unranked teams: by record.
+            list.filter { it.rank > 0 } + list.filter { it.rank == 0 }.sortedByDescending { it.wins - it.losses }
+        }
+        val size = c.settings.playoffSize
+        val champs = ranked.filter { it.confChampion }.take(5)
+        val atLarge = ranked.filter { it !in champs }.take(size - champs.size)
+        val field = (champs + atLarge).sortedWith(compareBy { ranked.indexOf(it) })
+        c.playoffSeeds = field.map { it.id }.toMutableList()
+        // Round 1 (12-team): 5v12, 6v11, 7v10, 8v9 at the higher seed.
+        val w = FIRST_POSTSEASON_WEEK
+        for ((hi, lo) in listOf(5 to 12, 6 to 11, 7 to 10, 8 to 9)) {
+            c.schedule += ScheduledGame(w, field[hi - 1].id, field[lo - 1].id, false, "Playoff first round")
+        }
+        // Bowls: everyone else with 6+ wins.
+        val bowlTeams = ranked.filter { it.id !in c.playoffSeeds && it.wins >= 6 }.toMutableList()
+        var n = 1
+        while (bowlTeams.size >= 2) {
+            val a = bowlTeams.removeAt(0)
+            val b = bowlTeams.removeAt(0)
+            c.schedule += ScheduledGame(w, a.id, b.id, false, "${BOWL_NAMES[(n - 1) % BOWL_NAMES.size]} Bowl", neutral = true)
+            n++
+        }
+        val seed = c.playoffSeeds.indexOf(c.userTeamId)
+        c.news.add(
+            0,
+            when {
+                seed in 0..3 -> "${c.userTeam.school} is the No. ${seed + 1} seed and has a first-round bye!"
+                seed >= 0 -> "${c.userTeam.school} made the playoff as the No. ${seed + 1} seed."
+                c.userGameThisWeek() != null -> "${c.userTeam.school} is going bowling: ${c.userGameThisWeek()!!.label}."
+                else -> "${c.userTeam.school} missed the postseason."
+            },
+        )
+    }
+
+    /** After each postseason week, set up the next playoff round. */
+    fun advancePlayoff(c: Career) {
+        val week = c.week // already advanced
+        val lastWeek = week - 1
+        val lastRound = c.schedule.filter { it.week == lastWeek && it.label.startsWith("Playoff") || it.week == lastWeek && it.label == "National Championship" }
+        if (lastRound.any { it.label == "National Championship" }) {
+            c.champion = lastRound.first { it.label == "National Championship" }.winnerId()
+            c.phase = SeasonPhase.REVIEW
+            c.news.add(0, "${c.info(c.champion!!).school} wins the national championship!")
+            return
+        }
+        val seeds = c.playoffSeeds
+        fun seedOf(id: String) = seeds.indexOf(id) + 1
+        val winners = lastRound.mapNotNull { it.winnerId() }.sortedBy { seedOf(it) }
+        when (lastRound.firstOrNull()?.label) {
+            "Playoff first round" -> {
+                // Quarterfinals: 1 vs 8/9 winner, 2 vs 7/10, 3 vs 6/11, 4 vs 5/12.
+                val pairs = listOf(1 to setOf(8, 9), 2 to setOf(7, 10), 3 to setOf(6, 11), 4 to setOf(5, 12))
+                for ((top, pair) in pairs) {
+                    val opp = winners.firstOrNull { seedOf(it) in pair } ?: continue
+                    c.schedule += ScheduledGame(week, seeds[top - 1], opp, false, "Playoff quarterfinal", neutral = true)
+                }
+            }
+            "Playoff quarterfinal" -> {
+                val qf = lastRound.sortedBy { minOf(seedOf(it.homeId), seedOf(it.awayId)) }
+                val w1 = qf.getOrNull(0)?.winnerId(); val w4 = qf.getOrNull(3)?.winnerId()
+                val w2 = qf.getOrNull(1)?.winnerId(); val w3 = qf.getOrNull(2)?.winnerId()
+                if (w1 != null && w4 != null) c.schedule += ScheduledGame(week, w1, w4, false, "Playoff semifinal", neutral = true)
+                if (w2 != null && w3 != null) c.schedule += ScheduledGame(week, w2, w3, false, "Playoff semifinal", neutral = true)
+            }
+            "Playoff semifinal" -> {
+                if (winners.size == 2) c.schedule += ScheduledGame(week, winners[0], winners[1], false, "National Championship", neutral = true)
+            }
+            else -> {
+                c.phase = SeasonPhase.REVIEW
+            }
+        }
+    }
+
+    /** User is out (or never in): play out remaining postseason weeks instantly. */
+    fun simRestOfPostseason(c: Career) {
+        var guard = 0
+        while (c.phase == SeasonPhase.POSTSEASON && c.userGameThisWeek() == null && guard++ < 10) {
+            val rng = Random(c.worldSeed + c.week * 7L + c.season)
+            for (g in c.schedule.filter { it.week == c.week && !it.played }) {
+                SeasonEngine.simOther(c, g, rng)
+                SeasonEngine.applyResult(c, g)
+            }
+            c.week++
+            advancePlayoff(c)
+        }
+        SeasonEngine.updateRankings(c)
+    }
+
+    private val BOWL_NAMES = listOf(
+        "Sunshine", "Harbor", "Prairie", "Lone Star", "Bayou", "Mountain", "Desert", "Peach Grove", "Lakeshore", "Gateway",
+        "Pinnacle", "Frontier", "Magnolia", "Liberty Hill", "Golden Coast", "Heartland", "Riverbend", "Cotton Fields", "Evergreen", "Big Sky",
+        "Coastal", "Capital City", "Red Rock", "Bluegrass", "Sun Valley", "Canyon", "Harvest", "Ironworks", "Seaside", "Timberline",
+        "Northern Lights", "Crossroads", "Boardwalk", "Sandhills", "Monument", "Copper", "Thunder Road", "Palmetto", "Silver State", "High Plains",
+    )
+}

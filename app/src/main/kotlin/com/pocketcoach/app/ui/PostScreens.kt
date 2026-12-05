@@ -74,6 +74,13 @@ fun PostGameScreen(vm: AppViewModel) {
                     }
                     Text("Your best plays can make the national Top 5 of the week.", style = PcType.small.copy(color = Pc.Muted))
                 }
+                SectionLabel("Conditions")
+                PcCard(Modifier.fillMaxWidth()) {
+                    Text(sim.conditions.summary(), style = PcType.small)
+                    if (!sim.setup.neutralSite) Text("Crowd at the final whistle: ${sim.pulse.level.label.lowercase()}.", style = PcType.small)
+                    val crowdFlags = sim.awayCrowdPenalties + sim.homeCrowdPenalties
+                    if (crowdFlags > 0) Text("Crowd-noise penalties: ${sim.setup.away.info.abbr} ${sim.awayCrowdPenalties}, ${sim.setup.home.info.abbr} ${sim.homeCrowdPenalties}.", style = PcType.small)
+                }
                 Gap(10.dp)
                 StatsTabs(tab) { tab = it }
                 Gap(8.dp)

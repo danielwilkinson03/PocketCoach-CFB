@@ -84,9 +84,38 @@ class Haptics(context: Context) {
         ) ?: wave(longArrayOf(0, 300, 40, 30), intArrayOf(0, 60, 0, 200))
     )
 
+    private var lastRumble = 0L
+
+    /** Road crowd at full roar: a low, rolling buzz under your thumbs (at most every few seconds). */
+    fun crowdRumble(noise: Float) {
+        val now = System.currentTimeMillis()
+        if (now - lastRumble < 4000) return
+        lastRumble = now
+        val s = ((noise - 0.6f) * 1.6f).coerceIn(0.3f, 1f)
+        play(
+            composition(
+                Triple(VibrationEffect.Composition.PRIMITIVE_LOW_TICK, s, 0),
+                Triple(VibrationEffect.Composition.PRIMITIVE_LOW_TICK, s * 0.8f, 60),
+                Triple(VibrationEffect.Composition.PRIMITIVE_LOW_TICK, s, 60),
+                Triple(VibrationEffect.Composition.PRIMITIVE_LOW_TICK, s * 0.7f, 60),
+                Triple(VibrationEffect.Composition.PRIMITIVE_LOW_TICK, s * 0.9f, 60),
+            ) ?: wave(longArrayOf(0, 40, 30, 40, 30, 40), intArrayOf(0, (80 * s).toInt() + 20, 0, (90 * s).toInt() + 20, 0, (70 * s).toInt() + 20))
+        )
+    }
+
+    /** False start: a sharp double buzz. */
+    fun flag() = play(
+        composition(
+            Triple(VibrationEffect.Composition.PRIMITIVE_CLICK, 0.8f, 0),
+            Triple(VibrationEffect.Composition.PRIMITIVE_CLICK, 0.8f, 70),
+        ) ?: wave(longArrayOf(0, 25, 60, 25), intArrayOf(0, 200, 0, 200))
+    )
+
     /** React to a finished play. [userTeamScored] / [userTeamLostBall] decide the mood. */
     fun react(events: Set<GameEvent>, userGood: Boolean) {
+        if (GameEvent.CROWD_SURGE in events) { lastRumble = 0L; crowdRumble(1f) }
         when {
+            GameEvent.FALSE_START in events -> flag()
             GameEvent.TOUCHDOWN in events && userGood -> touchdown()
             GameEvent.TURNOVER in events && !userGood -> turnoverAgainst()
             GameEvent.FIELD_GOAL in events -> kickGood()

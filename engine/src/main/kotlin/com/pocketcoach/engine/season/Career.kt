@@ -23,7 +23,7 @@ enum class SeasonPhase { REGULAR, CONF_CHAMP, POSTSEASON, REVIEW, OFFSEASON }
 
 /** Offseason calendar after the season review: portal (keep, then 3 days), signing day, spring practice. */
 @Serializable
-enum class OffseasonStep(val label: String) { NONE("Season"), PORTAL_KEEP("Keep your players"), PORTAL("Transfer portal"), SIGNING("Signing Day"), SPRING("Spring practice") }
+enum class OffseasonStep(val label: String) { NONE("Season"), PORTAL_KEEP("Keep your players"), PORTAL("Transfer portal"), SIGNING("Signing Day"), SPRING("Spring practice"), DRAFT("NFL Draft") }
 
 @Serializable
 enum class Intensity(val label: String, val load: Int, val dev: Int, val injury: Double) {
@@ -197,6 +197,8 @@ class Career(
     var coachPool: MutableList<Coach> = mutableListOf(),
     /** A game in progress: the setup seed and every call made so far, replayed on load. */
     var liveGame: LiveGameLog? = null,
+    /** NFL draft board, draft history and the pro careers of former players (save version 8+). */
+    var pros: ProState = ProState(),
     /** Your school's facilities and facilities fund (save version 3+); built from the data pack when missing. */
     var facilities: FacilityState? = null,
     /** News section: stories, last poll and the preview show's pick records (save version 4+). */
@@ -205,7 +207,7 @@ class Career(
     var userFilm: com.pocketcoach.engine.sim.TendencyFilm? = null,
     /** Press conferences and player storylines (save version 6+). */
     var media: MediaState = MediaState(),
-    /** Plays the user starred to keep (save version 7+), newest first. */
+    /** Plays the user starred to keep (save version 8+), newest first. */
     var savedHighlights: MutableList<com.pocketcoach.engine.sim.Clip> = mutableListOf(),
     /** The national Top 5 plays of the latest week, best first. */
     var topPlays: MutableList<com.pocketcoach.engine.sim.Clip> = mutableListOf(),
@@ -223,7 +225,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 7
+        const val CURRENT_SAVE_VERSION = 8
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
@@ -247,6 +249,6 @@ class LiveGameLog(
      * unfinished game from older rules is set aside and that week's game starts fresh. Old saves read as 1.
      */
     val rules: Int = 1,
-    /** Games started in save version 7+ draw plays with their own dice; older games replay the old way. */
+    /** Games started in save version 8+ draw plays with their own dice; older games replay the old way. */
     val separateAnimRng: Boolean = false,
 )

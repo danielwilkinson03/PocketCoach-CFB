@@ -36,7 +36,10 @@ object SaveCodec {
         { it },
         // 5 -> 6: press conferences and player storylines ("media"); the default is an empty media state.
         { it },
-        // 6 -> 7: instant replay and highlights (starred plays, national Top 5). New fields default to empty;
+        // 6 -> 7: NFL draft and pro careers (Career.pros), the DRAFT offseason step, alumni coaches and donors.
+        // New fields all have defaults; the school's NFL history is filled in at the next offseason.
+        { it },
+        // 7 -> 8: instant replay and highlights (starred plays, national Top 5). New fields default to empty;
         // a game saved mid-game keeps replaying with its original dice (LiveGameLog.separateAnimRng = false).
         { it },
     )

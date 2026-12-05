@@ -65,7 +65,7 @@ import kotlinx.coroutines.delay
 import kotlin.math.max
 
 /** One thing to draw on the field: label, offense?, position (yards from the line of scrimmage). */
-private data class Dot(val label: String, val offense: Boolean, val p: Pt, val highlight: Boolean = false)
+internal data class Dot(val label: String, val offense: Boolean, val p: Pt, val highlight: Boolean = false)
 
 @Composable
 fun GameScreen(vm: AppViewModel) {
@@ -348,7 +348,7 @@ fun GameScreen(vm: AppViewModel) {
 private fun lerpPt(a: Pt, b: Pt, f: Float) = Pt(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f)
 
 @Composable
-private fun ScoreBar(sim: GameSim, clock: Int, playClock: Int?, onPause: () -> Unit) {
+internal fun ScoreBar(sim: GameSim, clock: Int, playClock: Int?, onPause: () -> Unit) {
     val home = sim.setup.home.info
     val away = sim.setup.away.info
     Column(Modifier.fillMaxWidth().background(Pc.NavyDark)) {
@@ -384,7 +384,7 @@ private fun TeamScore(abbr: String, score: Int, color: Color, hasBall: Boolean, 
 }
 
 @Composable
-private fun FieldView(
+internal fun FieldView(
     dots: List<Dot>, ball: Pt?, ballOn: Int, firstDown: Float?, offColor: Color, defColor: Color, offAbbr: String, defAbbr: String,
 ) {
     val measurer = rememberTextMeasurer()
@@ -459,12 +459,12 @@ private fun DrawScope.endZoneText(measurer: androidx.compose.ui.text.TextMeasure
 }
 
 @Composable
-private fun AdviceLine(who: String, text: String) {
+internal fun AdviceLine(who: String, text: String) {
     Text("$who: \"$text\"", style = PcType.small.copy(color = Pc.Gold), maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(vertical = 2.dp))
 }
 
 @Composable
-private fun ReadLine(text: String, onHide: () -> Unit) {
+internal fun ReadLine(text: String, onHide: () -> Unit) {
     Text(text, style = PcType.small, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.clickable(onClick = onHide).padding(vertical = 2.dp))
 }
 
@@ -474,7 +474,7 @@ private fun ReadToggle(onShow: () -> Unit) {
 }
 
 @Composable
-private fun MiniChip(text: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+internal fun MiniChip(text: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     Box(
         modifier.heightIn(min = 40.dp).clip(CardShape).background(if (selected) Pc.Gold else Pc.Card).clickable(onClick = onClick).padding(horizontal = 8.dp),
         contentAlignment = Alignment.Center,
@@ -483,7 +483,7 @@ private fun MiniChip(text: String, selected: Boolean, modifier: Modifier, onClic
 
 /** Big 2-column grid of play-call buttons. Index -1 is the extra (More) button. */
 @Composable
-private fun CallGrid(labels: List<String>, extra: String?, onPick: (Int) -> Unit) {
+internal fun CallGrid(labels: List<String>, extra: String?, onPick: (Int) -> Unit) {
     val items = labels.mapIndexed { i, l -> i to l } + (if (extra != null) listOf(-1 to extra) else emptyList())
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         items.chunked(2).forEach { row ->

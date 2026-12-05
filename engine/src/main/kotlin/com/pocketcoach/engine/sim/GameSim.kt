@@ -35,6 +35,8 @@ data class GameSetup(
     val neutralSite: Boolean = false,
     /** Head coach rating used for advice to a coordinator, or coordinator rating advising a head coach. */
     val adviceQuality: Int = 70,
+    /** How often the computer head coach takes the OC's 4th-down suggestion (percent). */
+    val ocTrust: Int = 60,
 )
 
 /** One input to a game, recorded so a game in progress can be saved and rebuilt. */
@@ -50,7 +52,8 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
 sealed interface Pending {
     data class OffenseCall(val look: DefLook, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?) : Pending
     data class DefenseCall(val formation: Formation, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?, val flipped: Boolean = false) : Pending
-    data class FourthDown(val fieldGoalDistance: Int, val advice: String) : Pending
+    /** [suggestOnly]: you are the OC; the head coach decides, but listens to you (more as your reputation grows). */
+    data class FourthDown(val fieldGoalDistance: Int, val advice: String, val suggestOnly: Boolean = false) : Pending
     data class Pat(val advice: String) : Pending
     /** Nothing for the user: call [GameSim.simNext]. */
     data object Auto : Pending
@@ -218,6 +221,9 @@ class GameSim(val setup: GameSetup) {
         if (phase != Phase.SCRIMMAGE) return Pending.Auto
         if (down == 4 && !forcedGo && overtime < 3) {
             if (userOnOffense && setup.userBigDecisions) return Pending.FourthDown(fgDistance(), fourthAdvice())
+            if (userOnOffense && callsOffense && mode != PlayMode.QUICK_SIM && !fourthSuggested) {
+                return Pending.FourthDown(fgDistance(), "Head coach: \"What do you want to do here?\"", suggestOnly = true)
+            }
             // Computer head coach (or the opponent) decides: kicks run automatically.
             if (AiCoach.fourthDown(this) != FourthDownChoice.GO) return Pending.Auto
             forcedGo = true
@@ -326,7 +332,25 @@ class GameSim(val setup: GameSetup) {
 
     fun decideFourth(choice: FourthDownChoice): SnapOutcome? = also { actions += GameAction(GameAction.FOURTH, n = choice.ordinal) }.let { decideFourthInner(choice) }
 
-    private fun decideFourthInner(choice: FourthDownChoice): SnapOutcome? = when (choice) {
+    private var fourthSuggested = false
+    /** Last OC suggestion result, for the screen. */
+    var lastSuggestion: String? = null; private set
+
+    private fun decideFourthInner(pick: FourthDownChoice): SnapOutcome? {
+        var choice = pick
+        if (!setup.userBigDecisions) {
+            // OC suggestion: the head coach makes the call.
+            val own = AiCoach.fourthDown(this)
+            val listens = choice == own || rng.nextInt(100) < setup.ocTrust
+            choice = if (listens) choice else own
+            lastSuggestion = if (listens) "Head coach agrees: ${choice.label.lowercase()}." else "Head coach overrules you: ${choice.label.lowercase()}."
+            log += lastSuggestion!!
+            fourthSuggested = true
+        }
+        return decideFourthApply(choice)
+    }
+
+    private fun decideFourthApply(choice: FourthDownChoice): SnapOutcome? = when (choice) {
         FourthDownChoice.GO -> { forcedGo = true; null }
         FourthDownChoice.PUNT -> punt()
         FourthDownChoice.FIELD_GOAL -> fieldGoal()
@@ -468,6 +492,7 @@ class GameSim(val setup: GameSetup) {
         val r = resolver.resolve(ctx, look)
         clearPrepared()
         forcedGo = false
+        fourthSuggested = false
         val events = mutableSetOf<GameEvent>()
         val offStats = stats(possession)
         offStats.plays++
@@ -679,6 +704,7 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun punt(): SnapOutcome {
+        fourthSuggested = false
         val p = offenseTeam.punter.ratings
         val events = mutableSetOf(GameEvent.PUNT)
         val before = ballOn
@@ -703,6 +729,7 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun fieldGoal(): SnapOutcome {
+        fourthSuggested = false
         val k = offenseTeam.kicker.ratings
         val dist = fgDistance()
         val p = fgChance(dist, k.kickPower, k.kickAccuracy)

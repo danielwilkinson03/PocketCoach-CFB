@@ -155,6 +155,7 @@ object SeasonEngine {
             seed = c.worldSeed * 7 + c.season * 1000L + c.week,
             neutralSite = game.neutral,
             adviceQuality = if (c.settings.advice) Staff.adviceQuality(c) else 0,
+            ocTrust = (35 + c.reputation / 2).coerceIn(30, 85),
         )
     }
 

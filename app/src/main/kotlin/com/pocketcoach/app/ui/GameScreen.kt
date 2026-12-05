@@ -150,6 +150,15 @@ fun GameScreen(vm: AppViewModel) {
         handle(o, bu, bo)
     }
 
+    /** 4th-down kick choice. As OC it's only a suggestion and the head coach may still go for it. */
+    fun fourth(choice: FourthDownChoice) {
+        val bu = sim.score(sim.userSide); val bo = sim.score(sim.userSide.other())
+        val o = sim.decideFourth(choice)
+        sim.lastSuggestion?.let { lastText = it }
+        vm.recordGame()
+        if (o != null) handle(o, bu, bo) else refreshPending()
+    }
+
     LaunchedEffect(Unit) { refreshPending() }
 
     // Animation playback.
@@ -274,19 +283,21 @@ fun GameScreen(vm: AppViewModel) {
                         }
                     }
                     is Pending.FourthDown -> {
-                        Text("4TH DOWN DECISION", style = PcType.title.copy(color = Pc.Gold))
-                        AdviceLine("Staff", p.advice)
+                        Text(if (p.suggestOnly) "4TH DOWN: YOUR SUGGESTION" else "4TH DOWN DECISION", style = PcType.title.copy(color = Pc.Gold))
+                        AdviceLine(if (p.suggestOnly) "HC" else "Staff", p.advice)
                         Gap(6.dp)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             BigButton("Go for it", Modifier.weight(1f)) {
                                 val o = sim.decideFourth(FourthDownChoice.GO)
+                                sim.lastSuggestion?.let { lastText = it }
+                                vm.recordGame()
                                 if (o != null) doSnap { o } else refreshPending()
                             }
-                            BigButton("Punt", Modifier.weight(1f)) { doSnap { sim.decideFourth(FourthDownChoice.PUNT)!! } }
+                            BigButton("Punt", Modifier.weight(1f)) { fourth(FourthDownChoice.PUNT) }
                         }
                         Gap(8.dp)
                         BigButton("Field goal", Modifier.fillMaxWidth(), enabled = p.fieldGoalDistance <= 65, sub = "${p.fieldGoalDistance} yards") {
-                            doSnap { sim.decideFourth(FourthDownChoice.FIELD_GOAL)!! }
+                            fourth(FourthDownChoice.FIELD_GOAL)
                         }
                     }
                     is Pending.Pat -> {

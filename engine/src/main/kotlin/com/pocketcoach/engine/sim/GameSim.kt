@@ -993,8 +993,9 @@ class GameSim(val setup: GameSetup) {
         /**
          * Bump when a change makes the same inputs play out differently (play results, clock, AI calls).
          * 2: realism rebalance (talent gaps, resting starters, clock and two-minute calls).
+         * 3: computer teams develop during the season (opponent rosters change week to week).
          */
-        const val RULES_VERSION = 2
+        const val RULES_VERSION = 3
 
         fun fmtClock(s: Int) = "%d:%02d".format(s / 60, s % 60)
 

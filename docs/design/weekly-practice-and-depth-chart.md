@@ -19,9 +19,10 @@ Each tile shows a one-line status (for example "Plan set: Normal / Hard / Normal
 - A Monday to Thursday plan, set **per position group** (QB, RB, WR, TE, OL, DL, LB, DB, special teams). Each group gets **Light**, **Normal**, **Hard** or **Rest** for each day.
 - Quick controls: "copy to all groups" and "same as last week", so a normal week takes a few taps.
 - **Rest individual players:** tap a player to rest them while their group still practices (for example practice the QBs but rest the starter). Resting a whole group is just setting it to Rest.
-- Harder days: faster development, more fatigue, higher injury risk. Resting: full recovery, no development, and a small rust penalty if a starter misses the whole week.
+- Harder days: faster development, more fatigue, higher injury risk. Resting: full recovery, development from game reps only, and a small rust penalty if a starter misses the whole week.
+- In-season development is small and even-handed (`season/Development.kt`): a typical player gains about +1 to +2 overall over a season (freshmen and fast developers more, seniors less); most growth still happens in the offseason. Every computer team grows by the same rules with the staff's default week, so opponents improve during the year too. The user's practice plan is a modest edge, at most about 40% faster than the staff default.
 - A team **energy bar** and per-group energy bars preview game-day energy for the chosen plan.
-- The player also picks a **focus** for the week (for example passing game, run defense) which gets most of the development gains.
+- The player also picks a **focus** for the week (for example passing game, run defense) which gets a modest extra share of the development gains (Fundamentals spreads them evenly).
 - Energy recovers between weeks; bye weeks recover more.
 
 ## Game plan

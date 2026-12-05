@@ -179,9 +179,9 @@ object News {
         if (id == c.userTeamId) return c.roster
         if (id == "fcs") return emptyList()
         val ts = c.ts(id) ?: return emptyList()
-        val key = "${c.worldSeed}:${c.season}:$id"
+        val key = "${c.worldSeed}:${c.season}:$id:${ts.rating}:${Development.weeksFor(c, id)}"
         synchronized(rosterCache) {
-            return rosterCache.getOrPut(key) { TeamFactory.aiTeam(c.info(id), c.worldSeed, c.season, ts.prestige, ratingNow = ts.rating).players }
+            return rosterCache.getOrPut(key) { SeasonEngine.computerTeam(c, id).players }
         }
     }
 

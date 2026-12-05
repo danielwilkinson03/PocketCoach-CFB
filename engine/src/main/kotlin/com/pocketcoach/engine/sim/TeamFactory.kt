@@ -41,14 +41,16 @@ object TeamFactory {
         else -> info.overall
     }
 
-    fun aiTeam(info: TeamInfo, worldSeed: Long, season: Int, prestigeNow: Int = info.prestige, idBase: Int = 900_000, ratingNow: Int = 0): GameTeam {
+    /** A computer team's game roster. [growthWeeks] = game weeks of in-season development so far (see [com.pocketcoach.engine.season.Development]). */
+    fun aiTeam(info: TeamInfo, worldSeed: Long, season: Int, prestigeNow: Int = info.prestige, idBase: Int = 900_000, ratingNow: Int = 0, growthWeeks: Int = 0): GameTeam {
         val seed = teamSeed(worldSeed, info.id, season)
         val rating = ratingFor(info, prestigeNow, ratingNow)
         val real = com.pocketcoach.engine.data.DataPackLoader.rosters()[info.id]
         val baseSeason = com.pocketcoach.engine.data.DataPackLoader.load().season
-        val players = if (!real.isNullOrEmpty() && season >= baseSeason) {
+        val fresh = if (!real.isNullOrEmpty() && season >= baseSeason) {
             RosterGen.fromReal(real, rating + (info.offOverall - info.overall), rating + (info.defOverall - info.overall), info.state, seed, idBase, season - baseSeason)
         } else RosterGen.generate(prestigeNow, info.state, seed, idBase)
+        val players = com.pocketcoach.engine.season.Development.growComputerRoster(fresh, seed, growthWeeks)
         return GameTeam(
             info = info,
             players = players,

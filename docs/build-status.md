@@ -39,6 +39,10 @@ Update this file whenever a feature lands or a stub is replaced.
 - Save format version 3 (old saves build facilities from the school's real grade on load).
 - Not yet: the stadium's crowd bonus (`Facilities.stadiumCrowdBonus`) is ready but not wired into the game-day crowd model; computer schools' facility grades stay at their data pack values.
 
+## Save backup and accessibility (December 2026)
+- **Save backup**: every save slot and the app settings are included in Android's automatic Google backup, so they come back after reinstalling the app or moving to a new phone (if backup is on in the phone's settings). The Career tab can also save a copy of the current career to a file you choose, and the title screen can restore a backup file into an empty slot.
+- **Accessibility**: text size (Normal, Large, Largest, on top of the phone's own font size) and colorblind-friendly colors, on the title screen and the Career tab. Colorblind mode uses the Okabe-Ito palette in play art, adds shape cues (filled first read, solid/dashed/dotted zones) and keeps a key under the play art, and shows good/bad results in blue/orange instead of green/red.
+
 ## Version 0.2 (December 2026): Daniel's first feedback
 
 ### New or changed

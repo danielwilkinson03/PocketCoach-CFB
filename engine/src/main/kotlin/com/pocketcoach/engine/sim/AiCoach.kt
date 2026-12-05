@@ -57,6 +57,18 @@ object AiCoach {
         if (late && diff > 0) { w[OffConcept.INSIDE_RUN] = 3.0; w[OffConcept.OUTSIDE_RUN] = 1.5; w[OffConcept.DEEP_SHOT] = 0.1 }
         if (lastBigGain && OffTendency.LOVES_DEEP_SHOTS in team.offTendencies) w[OffConcept.DEEP_SHOT] = (w[OffConcept.DEEP_SHOT] ?: 0.5) + 1.5
         if (g.ballOn >= 90) { w[OffConcept.DEEP_SHOT] = 0.05; w[OffConcept.PLAY_ACTION] = 1.0 }
+        // Weather: keep it on the ground in rain and snow, stay away from deep balls in the wind.
+        val wx = g.conditions
+        if (wx.wet && !wx.indoor) {
+            w[OffConcept.INSIDE_RUN] = w.getValue(OffConcept.INSIDE_RUN) * 1.35
+            w[OffConcept.OUTSIDE_RUN] = w.getValue(OffConcept.OUTSIDE_RUN) * 1.1
+            w[OffConcept.DEEP_SHOT] = w.getValue(OffConcept.DEEP_SHOT) * 0.6
+        }
+        if (wx.windMph >= 15 && !wx.indoor) {
+            val cut = (1.0 - (wx.windMph - 10) / 30.0).coerceIn(0.3, 1.0)
+            w[OffConcept.DEEP_SHOT] = w.getValue(OffConcept.DEEP_SHOT) * cut
+            w[OffConcept.PLAY_ACTION] = w.getValue(OffConcept.PLAY_ACTION) * (0.5 + cut / 2)
+        }
         val concept = weighted(rng, w.toList())
         return playFor(concept, team, rng, nearGoal = g.ballOn >= 92, shortYardage = dist <= 1)
     }
@@ -119,8 +131,7 @@ object AiCoach {
 
     fun fourthDown(g: GameSim): FourthDownChoice {
         val fg = g.fgDistance()
-        val k = g.offenseTeam.kicker.ratings
-        val fgP = GameSim.fgChance(fg, k.kickPower, k.kickAccuracy)
+        val fgP = g.fgProbability(fg)
         val diff = g.score(g.possession) - g.score(g.possession.other())
         val late = g.quarter == 4 && g.clock < 300
         if (g.overtime > 0) return if (diff < 0 && fgP > 0.4 && diff >= -3) FourthDownChoice.FIELD_GOAL

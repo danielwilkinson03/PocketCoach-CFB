@@ -46,6 +46,12 @@ data class PlayContext(
     val offenseFatigue: Double,
     val defenseFatigue: Double,
     val withAnimation: Boolean = true,
+    /** Weather and setting (see [GameConditions]). */
+    val conditions: GameConditions = GameConditions(),
+    /** The offense is on the road. */
+    val offenseIsAway: Boolean = false,
+    /** The offense snaps on a silent count: fewer false starts, but the line gets off the ball late. */
+    val silentCount: Boolean = false,
 ) {
     val defCall get() = defPlay.category
 }
@@ -180,11 +186,22 @@ class PlayResolver(private val rng: Random) {
 
     fun resolve(ctx: PlayContext, look: DefLook): PlayResult {
         val bigDown = ctx.down >= 3
-        val falseStart = 0.012 + ctx.hostileCrowd * (if (bigDown) 0.03 else 0.012)
+        val noise = ctx.hostileCrowd
+        val silentCut = if (ctx.silentCount) 0.4 else 1.0
+        val falseStart = 0.010 + noise * (if (bigDown) 0.03 else 0.012) * silentCut
         if (chance(falseStart)) {
+            val loud = noise >= 0.55
             return PlayResult(
-                PlayType.PENALTY, -5, "False start on the offense, 5 yards.", clockStops = true,
-                durationSeconds = 0, anim = null, penalty = Penalty("False start", -5, onOffense = true),
+                PlayType.PENALTY, -5,
+                if (loud) "False start! The crowd noise gets to the line. 5 yards." else "False start on the offense, 5 yards.",
+                clockStops = true, durationSeconds = 0, anim = null, penalty = Penalty("False start", -5, onOffense = true),
+            )
+        }
+        // Can't hear the call: the play clock runs out while the offense sorts it out.
+        if (noise > 0.65 && chance((noise - 0.65) * 0.08 * (if (ctx.silentCount) 0.5 else 1.0))) {
+            return PlayResult(
+                PlayType.PENALTY, -5, "They can't hear the call over the crowd. Delay of game, 5 yards.", clockStops = true,
+                durationSeconds = 0, anim = null, penalty = Penalty("Delay of game", -5, onOffense = true),
             )
         }
         if (chance(0.008)) {
@@ -317,7 +334,8 @@ class PlayResolver(private val rng: Random) {
         val cm = fatigueMult(carrier.player, ctx.offenseFatigue)
 
         val blockers = off.filter { it.label == "OL" || it.label == "TE" || it.label == "FB" }
-        val block = blockers.map { (if (it.label == "OL") it.player.ratings.runBlock else it.player.ratings.blocking) * fatigueMult(it.player, ctx.offenseFatigue) }.average()
+        val block = blockers.map { (if (it.label == "OL") it.player.ratings.runBlock else it.player.ratings.blocking) * fatigueMult(it.player, ctx.offenseFatigue) }.average() -
+            (if (ctx.silentCount) 2.5 else 0.0)
         val front = def.filter { it.label == "DL" || it.label == "LB" }
             .map { (it.player.ratings.runStop * 0.6 + it.player.ratings.blockShedding * 0.4) * fatigueMult(it.player, ctx.defenseFatigue) }.average()
         // Numbers in the box: extra blockers (2-TE, fullback) help, an 8-man box hurts.
@@ -350,13 +368,13 @@ class PlayResolver(private val rng: Random) {
         if (!shortYardage && chance(tflP)) yards = -rng.nextInt(1, 4)
         val safetySpeed = def.filter { it.label == "S" }.map { it.player.ratings.speed }.average()
         val breakP = (0.035 + 0.02 * (edge + shadeBonus) + (cr.speed - safetySpeed) / 350.0 + (cr.elusiveness - tackleD) / 450.0 + 0.01 * skill +
-            (if (rd.scheme == RunScheme.OUTSIDE) 0.01 else 0.0)).coerceIn(0.005, 0.18)
+            (if (rd.scheme == RunScheme.OUTSIDE) 0.01 else 0.0)).coerceIn(0.005, 0.18) * ctx.conditions.footing
         val broke = !shortYardage && yards > 3 && chance(breakP)
         if (broke) yards += 8 + (rng.nextDouble() * rng.nextDouble() * 70).toInt()
         if (qbKeeps && carrier === qb && !shortYardage) yards += ((qb.player.ratings.speed - 70) / 10.0).roundToInt()
         yards = clampYards(ctx, yards)
 
-        val fumble = chance(0.011 * (110 - cr.carrying) / 45.0 * (if (ctx.defCall == DefCall.RUN_STUFF) 1.2 else 1.0))
+        val fumble = chance(0.011 * (110 - cr.carrying) / 45.0 * (if (ctx.defCall == DefCall.RUN_STUFF) 1.2 else 1.0) * ctx.conditions.fumbleMult(ctx.offenseIsAway))
         val td = ctx.ballOn + yards >= 100
         val outOfBounds = !td && !fumble && abs(holeX) > 5f && yards > 4 && chance(0.25)
         val bigHit = chance(0.12) || (yards <= 0 && chance(0.3))
@@ -556,8 +574,10 @@ class PlayResolver(private val rng: Random) {
         val rushGroup = def.filter { it.key in dp.rushers }
         val protect = blockers.map {
             (if (it.label == "OL") it.player.ratings.passBlock else it.player.ratings.blocking) * fatigueMult(it.player, ctx.offenseFatigue)
-        }.average() + (if (c == OffConcept.PLAY_ACTION) 3.0 else 0.0)
-        val rush = rushGroup.map { it.player.ratings.passRush * fatigueMult(it.player, ctx.defenseFatigue) }.average()
+        }.average() + (if (c == OffConcept.PLAY_ACTION) 3.0 else 0.0) - (if (ctx.silentCount) 3.0 else 0.0)
+        // A roaring home crowd gets its pass rush off the ball first.
+        val crowdJump = if (ctx.offenseIsAway) ctx.hostileCrowd * 3.0 else 0.0
+        val rush = rushGroup.map { it.player.ratings.passRush * fatigueMult(it.player, ctx.defenseFatigue) }.average() + crowdJump
         val unblocked = (rushGroup.size - blockers.size).coerceAtLeast(0)
         val extraBlock = (blockers.size - rushGroup.size).coerceAtLeast(0)
         val timeToPressure = (2.7 + (protect - rush) / 12.0 - (rushGroup.size - 4) * 0.35 - unblocked * 0.45 + extraBlock * 0.15 + gauss() * 0.55)
@@ -625,7 +645,7 @@ class PlayResolver(private val rng: Random) {
                 chance(sackP) -> {
                     val tSack = (timeToPressure + 0.35).toFloat()
                     val y = clampYards(ctx, qbPath.at(tSack).y.roundToInt().coerceAtMost(-2) - rng.nextInt(0, 3))
-                    val strip = chance(0.08)
+                    val strip = chance(0.08 * ctx.conditions.fumbleMult(ctx.offenseIsAway))
                     val text = if (strip) "${rusher.player.shortName} strip-sacks ${qb.shortName}! Defense recovers."
                     else "${qb.shortName} sacked by ${rusher.player.shortName} for a loss of ${-y}."
                     return PlayResult(
@@ -668,7 +688,10 @@ class PlayResolver(private val rng: Random) {
         val catchPt = pick.route.at(tThrow + air)
         val depth = catchPt.y.roundToInt()
         val recv = pick.route.slot.player
-        val acc = (if (depth >= 15) qr.deepAccuracy else qr.shortAccuracy) * qm - (if (pressured) 12 else 0)
+        // Rattled: a loud road crowd gets into a less aware quarterback's head.
+        val rattled = if (ctx.offenseIsAway) ctx.hostileCrowd * (100 - qr.awareness) / 100.0 * 10.0 else 0.0
+        val acc = (if (depth >= 15) qr.deepAccuracy else qr.shortAccuracy) * qm - (if (pressured) 12 else 0) -
+            ctx.conditions.accuracyPenalty(depth) - rattled
         val baseP = when {
             screen -> 0.8
             depth < 6 -> 0.66
@@ -676,7 +699,8 @@ class PlayResolver(private val rng: Random) {
             depth < 25 -> 0.38
             else -> 0.30
         }
-        val pComplete = (baseP - 0.08 + pick.open * 0.05 + (acc - 70) * 0.006 + (recv.ratings.catching - 70) * 0.004 - ctx.hostileCrowd * 0.02)
+        val pComplete = (baseP - 0.08 + pick.open * 0.05 + (acc - 70) * 0.006 + (recv.ratings.catching - 70) * 0.004 -
+            ctx.conditions.catchPenalty(ctx.offenseIsAway))
             .coerceIn(0.05, 0.95)
         val cover = pick.cover
         val pInt = ((0.022 + (if (depth >= 15) 0.02 else 0.0)) * (1.0 - pick.open * 0.22).coerceAtLeast(0.2) *
@@ -706,9 +730,9 @@ class PlayResolver(private val rng: Random) {
             } + (rr.elusiveness + rr.speed - cover.player.ratings.tackling - cover.player.ratings.speed) / 25.0
             if (chance(0.04 + pick.open * 0.02 + (rr.speed - 80) / 400.0)) yac += 10 + rng.nextDouble() * rng.nextDouble() * 60
             if (!dp.man && depth >= 15) yac -= 2
-            var total = (depth + yac.coerceAtLeast(0.0)).roundToInt()
+            var total = (depth + yac.coerceAtLeast(0.0) * ctx.conditions.footing).roundToInt()
             total = clampYards(ctx, total)
-            val fumble = chance(0.006)
+            val fumble = chance(0.006 * ctx.conditions.fumbleMult(ctx.offenseIsAway))
             val td = ctx.ballOn + total >= 100
             val oob = !fumble && !td && chance(if (abs(catchPt.x) > 15) 0.35 else 0.08)
             val text = when {

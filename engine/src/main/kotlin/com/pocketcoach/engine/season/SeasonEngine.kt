@@ -144,6 +144,7 @@ object SeasonEngine {
         val opp = opponentGameTeam(c, game.opponentOf(c.userTeamId))
         val callsOff = when (c.role) { Role.OC -> true; Role.DC -> false; Role.HC -> hcOffense }
         val callsDef = when (c.role) { Role.OC -> false; Role.DC -> true; Role.HC -> hcDefense }
+        val wx = GameDay.conditions(c, game)
         return GameSetup(
             home = if (userHome) me else opp,
             away = if (userHome) opp else me,
@@ -156,6 +157,8 @@ object SeasonEngine {
             neutralSite = game.neutral,
             adviceQuality = if (c.settings.advice) Staff.adviceQuality(c) else 0,
             ocTrust = (35 + c.reputation / 2).coerceIn(30, 85),
+            conditions = wx,
+            crowd = GameDay.crowd(c, game, wx),
         )
     }
 

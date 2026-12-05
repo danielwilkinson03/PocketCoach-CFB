@@ -53,6 +53,7 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Your players in the NFL** (Career tab): active and retired alumni, coached-by-you filter, draft history (your schools or first round), Super Bowl champions, and a career page per player with season-by-season stats and honors.
 - **Alumni coming home**: retired pros in the coordinator hiring pool and as NIL donors.
 - **NFL pipeline** recruiting motive, and draft projections on the player screen.
+- College awards (Heisman, All-America, national awards) raise draft stock and show on draft night and pro career pages.
 - NFL teams live in `datapack/nfl.json` (hand-made, not fetched from ESPN yet). Only schools you've coached at (and first-rounders) get pro careers; other schools' picks are kept for the latest draft only.
 - Save version 7 (old saves get their school's NFL history at the next offseason).
 

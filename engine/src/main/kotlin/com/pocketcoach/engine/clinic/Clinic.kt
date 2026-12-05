@@ -127,9 +127,9 @@ object ClinicMatchups {
 
     /** Best offensive concepts against a defensive call, best first. */
     fun bestAgainst(call: DefCall, n: Int = 2): List<OffConcept> =
-        OffConcept.entries.sortedByDescending { Matchups.edge(it, call) }.take(n)
+        OffConcept.entries.filter { it != OffConcept.TRICK }.sortedByDescending { Matchups.edge(it, call) }.take(n)
 
-    fun worstAgainst(call: DefCall): OffConcept = OffConcept.entries.minBy { Matchups.edge(it, call) }
+    fun worstAgainst(call: DefCall): OffConcept = OffConcept.entries.filter { it != OffConcept.TRICK }.minBy { Matchups.edge(it, call) }
 
     /** Best defensive calls against an offensive concept (lower edge is better for the defense). */
     fun bestDefenseAgainst(concept: OffConcept, n: Int = 2): List<DefCall> = calls.sortedBy { Matchups.edge(concept, it) }.take(n)

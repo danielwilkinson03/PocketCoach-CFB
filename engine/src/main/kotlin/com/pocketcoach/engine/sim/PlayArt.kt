@@ -25,13 +25,14 @@ object PlayArt {
 
     fun offense(play: OffPlay, flipped: Boolean): List<ArtLine> {
         val spots = play.lineup().mapValues { (_, s) -> if (flipped) FormationSpot(s.label, flipPt(s.at)) else s }
-        val out = mutableListOf<ArtLine>()
+        val out = linkedMapOf<String, ArtLine>()
+        var motionLine: ArtLine? = null
         val motion = play.motion
         if (motion != null) {
             val to = spots[motion.slot]?.at
             if (to != null) {
                 val from = if (flipped) flipPt(motion.from) else motion.from
-                out += ArtLine(spots.getValue(motion.slot).label, from, listOf(from, to), ArtKind.MOTION, "Motion", motion.slot)
+                motionLine = ArtLine(spots.getValue(motion.slot).label, from, listOf(from, to), ArtKind.MOTION, "Motion", motion.slot)
             }
         }
         val inMotion = motion?.slot
@@ -47,25 +48,94 @@ object PlayArt {
                         run.scheme == RunScheme.OUTSIDE || run.scheme == RunScheme.ZONE -> Pt(start.x + (if ((run.holeX < 0) != flipped) -1.6f else 1.6f), 1.3f)
                         else -> Pt(start.x, 1.6f)
                     }
-                    out += ArtLine(spot.label, start, listOf(start, if (run == null) Pt(start.x + dir.x, start.y + dir.y) else dir), ArtKind.LINE)
+                    out[key] = ArtLine(spot.label, start, listOf(start, if (run == null) Pt(start.x + dir.x, start.y + dir.y) else dir), ArtKind.LINE)
+                }
+                key == Slots.QB && play.routes.containsKey(key) -> {
+                    val def = play.routes.getValue(key)
+                    val base = Pt(if (flipped) -3.5f else 3.5f, -1.3f)
+                    out[key] = ArtLine("QB", start, listOf(start) + routePoints(def, base, flipped), if (key == firstRead) ArtKind.PRIMARY else ArtKind.ROUTE, def.name)
                 }
                 key == Slots.QB -> {
                     val path = if (run != null && run.carrier == Slots.QB) runPath(start, run, flipped)
                     else if (run != null) listOf(start, Pt(start.x + (if ((run.holeX < 0) != flipped) -1f else 1f), start.y - 0.5f))
                     else listOf(start, Pt(start.x, start.y - if (start.y < -3f) 2f else 5f))
-                    out += ArtLine("QB", start, path, if (run?.carrier == Slots.QB) ArtKind.RUN else ArtKind.QB)
+                    out[key] = ArtLine("QB", start, path, if (run?.carrier == Slots.QB) ArtKind.RUN else ArtKind.QB)
                 }
-                run != null && key == run.carrier -> out += ArtLine(spot.label, start, runPath(start, run, flipped), ArtKind.RUN, run.scheme.label)
+                run != null && key == run.carrier -> out[key] = ArtLine(spot.label, start, runPath(start, run, flipped), ArtKind.RUN, run.scheme.label)
                 play.routes.containsKey(key) -> {
                     val def = play.routes.getValue(key)
-                    out += ArtLine(spot.label, start, routePoints(def, start, flipped), if (key == firstRead) ArtKind.PRIMARY else ArtKind.ROUTE, def.name)
+                    out[key] = ArtLine(spot.label, start, routePoints(def, start, flipped), if (key == firstRead) ArtKind.PRIMARY else ArtKind.ROUTE, def.name)
                 }
-                else -> out += ArtLine(spot.label, start, routePoints(fallbackRoute, start, flipped), ArtKind.BLOCK, "Block")
+                else -> out[key] = ArtLine(spot.label, start, routePoints(fallbackRoute, start, flipped), ArtKind.BLOCK, "Block")
             }
-            val last = out.removeAt(out.size - 1)
-            out += last.copy(key = key, drawPlayer = key != inMotion)
         }
-        return out
+        play.trick?.let { trickArt(it, play, spots, flipped, out) }
+        return listOfNotNull(motionLine) + out.map { (k, l) -> l.copy(key = k, drawPlayer = k != inMotion) }
+    }
+
+    /** Trick plays: draw the handoffs, pitches and who ends up throwing or carrying. */
+    private fun trickArt(t: TrickPlay, play: OffPlay, spots: Map<String, FormationSpot>, flipped: Boolean, out: MutableMap<String, ArtLine>) {
+        val f = if (flipped) -1f else 1f
+        val qb = spots[Slots.QB]?.at ?: return
+        val rb = spots[Slots.RB]?.at ?: return
+        fun put(key: String, path: List<Pt>, kind: ArtKind, note: String) {
+            val s = spots[key] ?: return
+            out[key] = ArtLine(s.label, s.at, listOf(s.at) + path, kind, note)
+        }
+        fun sgn(x: Float) = if (x == 0f) f else kotlin.math.sign(x)
+        when (t) {
+            TrickPlay.FLEA_FLICKER -> {
+                put(Slots.RB, listOf(Pt(0.6f * f, qb.y - 1.4f), Pt(1.2f * f, -1.4f)), ArtKind.RUN, "Pitch back")
+                put(Slots.QB, listOf(Pt(0.6f * f, qb.y - 1.4f), Pt(0f, -7.5f)), ArtKind.QB, "Throws")
+            }
+            TrickPlay.HB_PASS -> {
+                put(Slots.QB, listOf(Pt(0.8f * f, qb.y - 0.6f)), ArtKind.QB, "Toss")
+                put(Slots.RB, listOf(Pt(4f * f, rb.y + 0.5f), Pt(8f * f, -3.5f), Pt(8.5f * f, -4.3f)), ArtKind.RUN, "Throws")
+            }
+            TrickPlay.WR_PASS -> {
+                val x = spots[Slots.X]?.at ?: return
+                val toward = -sgn(x.x)
+                put(Slots.X, listOf(Pt(x.x * 0.5f, qb.y + 0.5f), Pt(-toward, qb.y - 1f), Pt(toward * 7f, qb.y - 2.2f)), ArtKind.RUN, "Throws")
+            }
+            TrickPlay.DOUBLE_PASS -> {
+                val x = spots[Slots.X]?.at ?: return
+                put(Slots.X, listOf(Pt(x.x * 0.8f, -2.5f), Pt(x.x * 0.7f, qb.y - 0.8f)), ArtKind.RUN, "Throws")
+                put(Slots.QB, listOf(Pt(qb.x, qb.y - 0.6f), Pt(x.x * 0.6f, qb.y - 0.8f)), ArtKind.QB, "Lateral")
+            }
+            TrickPlay.PHILLY_SPECIAL -> {
+                val te = spots[Slots.TE]?.at ?: return
+                val toward = sgn(te.x)
+                put(Slots.RB, listOf(Pt(toward * 3.5f, rb.y + 0.3f)), ArtKind.RUN, "Direct snap")
+                put(Slots.TE, listOf(Pt(te.x * 0.8f, -2.5f), Pt(toward * 3.5f, rb.y + 0.3f), Pt(-toward * 5f, rb.y - 1.3f)), ArtKind.RUN, "Throws")
+            }
+            TrickPlay.HOOK_AND_LADDER -> {
+                out[play.reads.firstOrNull() ?: return]?.let { out[play.reads.first()] = it.copy(note = it.note + " + lateral") }
+            }
+            TrickPlay.REVERSE, TrickPlay.DOUBLE_REVERSE, TrickPlay.END_AROUND, TrickPlay.STATUE_OF_LIBERTY -> {
+                val run = play.run ?: return
+                val carrierKey = if (t == TrickPlay.STATUE_OF_LIBERTY) run.carrier else if (spots[run.carrier]?.label in setOf("WR", "TE")) run.carrier else Slots.Z
+                val c = spots[carrierKey]?.at ?: return
+                val side = if (t == TrickPlay.STATUE_OF_LIBERTY) sgn(if (flipped) -run.holeX else run.holeX) else -sgn(c.x)
+                val hole = Pt(side * 10f, 1f)
+                when (t) {
+                    TrickPlay.STATUE_OF_LIBERTY -> {
+                        put(Slots.QB, listOf(Pt(qb.x, qb.y - 3f)), ArtKind.QB, "Fake throw")
+                        put(carrierKey, listOf(Pt(-side * 0.4f, qb.y - 3.6f), Pt(side * 3f, qb.y - 2.5f), hole, Pt(side * 11f, 7f)), ArtKind.RUN, "Takes it")
+                    }
+                    TrickPlay.END_AROUND -> put(carrierKey, listOf(Pt(c.x * 0.5f, qb.y + 0.5f), Pt(-side, qb.y - 1f), hole, Pt(side * 11f, 7f)), ArtKind.RUN, "End-around")
+                    else -> {
+                        put(Slots.RB, listOf(Pt(-side * 0.6f, qb.y - 1.6f), Pt(-side * 3.5f, -3.8f)), ArtKind.RUN, "Handoff")
+                        if (t == TrickPlay.DOUBLE_REVERSE) {
+                            val x = spots.entries.firstOrNull { it.key == Slots.X && it.key != carrierKey }?.value?.at
+                            if (x != null) put(Slots.X, listOf(Pt(x.x * 0.5f, -2.5f), Pt(-side * 3.5f, -3.8f), Pt(side * 4f, -4.5f)), ArtKind.RUN, "Reverse")
+                            put(carrierKey, listOf(Pt(c.x * 0.5f, -2.5f), Pt(side * 4f, -4.5f), hole, Pt(side * 11f, 7f)), ArtKind.RUN, "Double reverse")
+                        } else {
+                            put(carrierKey, listOf(Pt(c.x * 0.5f, -2.5f), Pt(-side * 3.5f, -3.8f), hole, Pt(side * 11f, 7f)), ArtKind.RUN, "Reverse")
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private fun runPath(start: Pt, run: RunDef, flipped: Boolean): List<Pt> {

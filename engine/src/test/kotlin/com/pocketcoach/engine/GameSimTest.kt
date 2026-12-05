@@ -88,6 +88,7 @@ class UserDrivenGameTest {
                             if (o == null) assertTrue(g.pending() !is com.pocketcoach.engine.sim.Pending.FourthDown, "going for it must not ask again")
                         }
                         is com.pocketcoach.engine.sim.Pending.Pat -> g.decidePat(com.pocketcoach.engine.sim.PatChoice.entries.random(rng))
+                        is com.pocketcoach.engine.sim.Pending.Kickoff -> g.decideKickoff(com.pocketcoach.engine.sim.KickoffChoice.entries.random(rng))
                         com.pocketcoach.engine.sim.Pending.Auto -> g.simNext(withAnimation = rng.nextBoolean())
                         com.pocketcoach.engine.sim.Pending.Over -> {}
                     }

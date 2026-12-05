@@ -22,7 +22,7 @@ object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
             welcome, savesSettings, gameDay, callingPlays, callSheet, createPlay, replayAndStats,
-            safeties, tells, disguises, beatingLooks, selfScout,
+            safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions,
             week, newsDesk, shortcuts, rivalries, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
         )
@@ -483,6 +483,48 @@ object ClinicLessons {
                 "Prevent defense late in the half. Worst call?",
                 listOf("Deep shot", "Quick pass", "Inside run"), 0,
                 "Prevent puts everyone deep. Take the short stuff; deep shots run into a crowd.",
+            ),
+        ),
+    )
+
+    private val trickPlays = ClinicLesson(
+        id = "trick_plays", chapter = ClinicChapter.READING, title = "Trick plays and fakes",
+        summary = "Flea flickers, reverses, fake punts and onside kicks.", forRole = "OC / HC",
+        pages = listOf(
+            ClinicPage(
+                "When tricks work",
+                listOf(
+                    "The Trick play tab has ten tricks: flea flicker, halfback pass, WR pass, double pass, Philly Special, hook and ladder, reverse, double reverse, end-around and Statue of Liberty.",
+                    "A trick works when the defense over-commits. Call it against a loaded box, a blitz or press man. Against prevent or a two-deep shell it usually goes nowhere.",
+                ),
+                OffArt("flea_flicker"),
+            ),
+            ClinicPage(
+                "The risks",
+                listOf(
+                    "Smart defenders and good coordinators sniff tricks out, and every time you run the same trick in a game it gets easier to read. A sniffed-out trick loses yards or gets picked off.",
+                    "Every extra handoff or lateral is a fumble chance, and a back or receiver throwing is less accurate than your quarterback.",
+                ),
+                OffArt("reverse"),
+            ),
+            ClinicPage(
+                "Fakes and onside kicks",
+                listOf(
+                    "On 4th down the head coach can fake a punt or field goal. It works best on short yardage when the return team isn't expecting it.",
+                    "On kickoffs you can kick deep, squib or onside. Onside kicks work about half the time as a surprise, but only about 1 in 8 when they know it's coming.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "They show a run blitz with eight in the box. Best trick?",
+                listOf("Flea flicker", "Hook and ladder", "None, tricks never work"), 0,
+                "Eight in the box means the safeties are coming up for the run. The flea flicker throws it right over them.",
+            ),
+            ClinicQuestion(
+                "You already ran the reverse twice this game. What happens if you call it again?",
+                listOf("It's more likely to work", "The defense is more likely to sniff it out", "Nothing changes"), 1,
+                "Defenses catch on. Each repeat makes the same trick easier to read.",
             ),
         ),
     )

@@ -179,6 +179,7 @@ class CustomPlaysTest {
                     }
                     is Pending.DefenseCall -> g.submitDefense("cd_3", 10)
                     is Pending.FourthDown -> g.decideFourth(FourthDownChoice.PUNT)
+                    is Pending.Kickoff -> g.decideKickoff(com.pocketcoach.engine.sim.KickoffChoice.DEEP)
                     is Pending.Pat -> g.decidePat(PatChoice.KICK)
                     Pending.Auto -> g.simNext()
                     Pending.Over -> {}

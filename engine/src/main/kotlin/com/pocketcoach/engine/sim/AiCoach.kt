@@ -198,6 +198,80 @@ object AiCoach {
         return FourthDownChoice.PUNT
     }
 
+    /**
+     * Now and then a computer offense dials up a trick play: about once a game, more when trailing big, a
+     * Philly Special at the goal line, a hook and ladder on the last snap. Teams rarely repeat one. [seen]
+     * says how often this offense already ran a trick this game. Always rolls the same dice so games stay replayable.
+     */
+    fun maybeTrick(g: GameSim, rng: Random, twoPoint: Boolean = false, seen: (TrickPlay) -> Int): OffenseCall? {
+        val roll = rng.nextDouble()
+        val pickRoll = rng.nextDouble()
+        val flip = rng.nextBoolean()
+        val team = g.offenseTeam
+        val diff = g.score(g.possession) - g.score(g.possession.other())
+        val desperation = g.quarter == 4 && g.clock <= 15 && diff in -8..-1 && g.ballOn < 75
+        var p = 0.011 + (team.offenseCoach - 60) / 4000.0
+        if (twoPoint) p = 0.12
+        if (g.quarter >= 3 && diff <= -9) p += 0.012
+        if (desperation) p = 0.35
+        if (!twoPoint && (g.down == 4 || g.ballOn < 15)) p *= 0.3
+        if (roll >= p) return null
+        val near = twoPoint || g.ballOn >= 90
+        val options = Playbook.offense.filter { it.trick != null && (near || it.formation != Formation.GOAL_LINE) }
+        val weights = options.map { play ->
+            val t = play.trick!!
+            var w = when (t) {
+                TrickPlay.PHILLY_SPECIAL -> if (near) 3.0 else 0.1
+                TrickPlay.STATUE_OF_LIBERTY -> if (near) 1.0 else 0.5
+                TrickPlay.FLEA_FLICKER -> if (near) 0.0 else if (g.ballOn in 30..75) 2.0 else 0.6
+                TrickPlay.HB_PASS, TrickPlay.WR_PASS, TrickPlay.DOUBLE_PASS -> if (near) 0.5 else 1.0
+                TrickPlay.HOOK_AND_LADDER -> if (desperation) 6.0 else if (near) 0.1 else 0.3
+                TrickPlay.REVERSE, TrickPlay.DOUBLE_REVERSE, TrickPlay.END_AROUND -> if (near) 0.3 else 1.0
+            }
+            repeat(seen(t)) { w *= 0.35 }
+            play to w
+        }
+        val total = weights.sumOf { it.second }
+        if (total <= 0.0) return null
+        var r = pickRoll * total
+        for ((play, w) in weights) {
+            r -= w
+            if (r <= 0) return OffenseCall(play, flip)
+        }
+        return OffenseCall(weights.last().first, flip)
+    }
+
+    /** Computer coach fakes a punt or field goal: rare, on short yardage, more often when desperate. [seen] = fakes already run. */
+    fun wantsFake(g: GameSim, choice: FourthDownChoice, seen: Int, rng: Random): Boolean {
+        val roll = rng.nextDouble()
+        val diff = g.score(g.possession) - g.score(g.possession.other())
+        var p = when {
+            choice == FourthDownChoice.PUNT && g.distance <= 4 && g.ballOn in 25..65 -> 0.04
+            choice == FourthDownChoice.FIELD_GOAL && g.distance <= 4 && g.ballOn >= 70 -> 0.015
+            else -> 0.0
+        }
+        p *= 0.6 + g.offenseTeam.offenseCoach / 100.0
+        if (g.quarter == 4 && diff < 0 && g.clock < 480) p *= 3.0
+        repeat(seen) { p *= 0.4 }
+        return roll < p
+    }
+
+    /** What a sensible head coach kicks: onside when he has to, squib at the end of a half, otherwise deep. */
+    fun plannedKickoff(g: GameSim): KickoffChoice = when {
+        g.onsideExpected() -> KickoffChoice.ONSIDE
+        (g.quarter == 2 || g.quarter == 4) && g.clock in 1..25 -> KickoffChoice.SQUIB
+        else -> KickoffChoice.DEEP
+    }
+
+    /** Computer kickoff: the planned kick, with a rare surprise onside. */
+    fun kickoffChoice(g: GameSim, rng: Random): KickoffChoice {
+        val roll = rng.nextDouble()
+        val planned = plannedKickoff(g)
+        val diff = g.score(g.kickingSide) - g.score(g.kickingSide.other())
+        val surprise = if (diff <= 0) 0.006 else 0.002
+        return if (planned == KickoffChoice.DEEP && g.overtime == 0 && roll < surprise) KickoffChoice.ONSIDE else planned
+    }
+
     fun goForTwo(diffAfterTd: Int, quarter: Int, clock: Int): Boolean {
         if (quarter < 4) return false
         return diffAfterTd in listOf(-2, -5, -10, 1, 5) && clock < 600

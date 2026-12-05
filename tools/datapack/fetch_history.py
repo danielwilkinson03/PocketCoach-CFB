@@ -70,7 +70,7 @@ def espn(url, tries=3):
 def infoboxes(text):
     """Every {{Infobox ...}} template in the article, matched brace for brace."""
     out = []
-    for m in re.finditer(r"\{\{\s*Infobox", text):
+    for m in re.finditer(r"\{\{\s*[Ii]nfobox", text):
         depth, i = 0, m.start()
         while i < len(text) - 1:
             two = text[i:i + 2]
@@ -151,12 +151,24 @@ def infobox_teams(text):
     return " ".join(m.group(1) for m in re.finditer(r"\|\s*team\d\s*=\s*([^\n]*)", text))
 
 
+ALL_TEAMS = []
+
+
+def mentions(text, team):
+    """True if text names the school, not just a longer name that starts with it ("Utah" in "Utah State")."""
+    mine = names(team)
+    longer = {n for t in ALL_TEAMS for n in names(t)} - mine
+    for n in mine:
+        for m in re.finditer(r"(?<![A-Za-z])" + re.escape(n) + r"(?![A-Za-z])", text):
+            if not any(len(n2) > len(n) and text.startswith(n2, m.start()) for n2 in longer):
+                return True
+    return False
+
+
 def rivalry_ok(a, b):
     def ok(page):
         t = infobox_teams(page["text"])
-        if not t:
-            return False
-        return any(n in t for n in names(a)) and any(n in t for n in names(b))
+        return bool(t) and mentions(t, a) and mentions(t, b)
     return ok
 
 
@@ -164,6 +176,7 @@ def main():
     cur = json.load(open(os.path.join(HERE, "rivalries_curated.json")))
     teams = json.load(open(os.path.join(ROOT, "engine", "src", "main", "resources", "datapack", "teams.json")))["teams"]
     by_id = {t["id"]: t for t in teams}
+    ALL_TEAMS.extend(teams)
 
     # Keep pages a previous run already got; only fetch what's missing.
     old_riv, old_prog = {}, {}
@@ -202,6 +215,9 @@ def main():
     print(f"programs: {sum(1 for v in progs.values() if v)}/{len(progs)}")
 
     # Results of the last few seasons from ESPN, to work out each program's win streak going into 2026.
+    if os.path.exists(os.path.join(OUT, "recent_games.json")) and not os.environ.get("REFRESH_GAMES"):
+        print("recent games: kept from the last run")
+        return
     games = {}
     for t in teams:
         tid = t.get("espnId")

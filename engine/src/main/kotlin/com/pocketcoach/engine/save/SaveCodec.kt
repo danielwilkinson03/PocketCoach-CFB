@@ -39,6 +39,9 @@ object SaveCodec {
         // 6 -> 7: NFL draft and pro careers (Career.pros), the DRAFT offseason step, alumni coaches and donors.
         // New fields all have defaults; the school's NFL history is filled in at the next offseason.
         { it },
+        // 7 -> 8: rivalry series, trophies, win streaks and program history (Career.legacy). Built from the
+        // data pack the first time the save is used, counting games already played this season.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

@@ -20,6 +20,7 @@ enum class NewsCategory(val label: String) {
     PLAYOFF("Playoff race"),
     CONFERENCE("Conference race"),
     STREAK("Streaks"),
+    RIVALRY("Rivalries"),
     COACHING("Coaching"),
     PLAYERS("Players"),
     RECRUITING("Recruiting"),
@@ -268,6 +269,15 @@ object News {
         post(c, c.week, NewsCategory.YOUR_TEAM, headline, body, listOf(c.userTeamId), big)
 
     private fun once(c: Career, key: String): Boolean = c.desk.written.add(key)
+
+    /** A rivalry story: trophy changing hands, a long series streak, a program streak snapped. */
+    fun rivalry(c: Career, g: ScheduledGame, headline: String) {
+        val body = listOfNotNull(
+            g.rivalry.takeIf { it.isNotBlank() }?.let { "$it, ${c.season}." },
+            Rivalries.matchupLine(c, g.homeId, g.awayId)?.let { "$it." },
+        ).joinToString(" ").ifBlank { headline }
+        post(c, c.week, NewsCategory.RIVALRY, headline, body, listOf(g.homeId, g.awayId).filter { it != "fcs" }, big = g.involves(c.userTeamId))
+    }
 
     /** A story from the NFL side (Super Bowl, early entries, draft night), written once per key. */
     fun nflStory(c: Career, key: String, headline: String, body: String, teams: List<String>, big: Boolean = false) {

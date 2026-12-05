@@ -58,6 +58,9 @@ class Prospect(
     var calls: Int = 0,
     /** National ranking among all prospects (1 = best). */
     var nationalRank: Int = 0,
+    /** Weekly interest (0..100) in the user's school and in the best rival, oldest first. Added in save v1 without a format change. */
+    val trendYou: MutableList<Int> = mutableListOf(),
+    val trendTop: MutableList<Int> = mutableListOf(),
 ) {
     val position get() = player.position
     val name get() = player.name
@@ -497,6 +500,8 @@ object Recruiting {
     }
 
     /** End of an in-season week: staff work (if handed off), rivals recruit, commits and flips, hours reset. */
+    const val TREND_WEEKS = 16
+
     fun weekly(c: Career) {
         val st = state(c)
         val rng = Random(c.worldSeed + c.season * 53L + c.week)
@@ -522,6 +527,7 @@ object Recruiting {
                 }
             }
             checkCommit(c, p)
+            if (p.id in st.board) recordTrend(c, p)
             if (p.id in st.board && before != p.committedTo) {
                 log += when {
                     p.committedTo == c.userTeamId -> "${p.stars}★ ${p.position.label} ${p.name} committed to you!"
@@ -537,6 +543,14 @@ object Recruiting {
         st.weekLog.clear()
         st.weekLog += log.take(8)
         st.hoursLeft = st.hoursPerWeek
+    }
+
+    /** Keep the last weeks of interest so the prospect screen can chart the race. */
+    fun recordTrend(c: Career, p: Prospect) {
+        p.trendYou += (p.interest[c.userTeamId] ?: 0) / 10
+        p.trendTop += (p.interest.filterKeys { it != c.userTeamId }.values.maxOrNull() ?: 0) / 10
+        while (p.trendYou.size > TREND_WEEKS) p.trendYou.removeAt(0)
+        while (p.trendTop.size > TREND_WEEKS) p.trendTop.removeAt(0)
     }
 
     /** Staff spend the week's hours on the best available targets. */

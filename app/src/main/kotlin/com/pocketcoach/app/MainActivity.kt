@@ -22,6 +22,11 @@ import com.pocketcoach.app.ui.OffseasonScreen
 import com.pocketcoach.app.ui.Pc
 import com.pocketcoach.app.ui.PlayerDetailScreen
 import com.pocketcoach.app.ui.PocketCoachTheme
+import com.pocketcoach.app.ui.Fo
+import com.pocketcoach.app.ui.LocalStudio
+import com.pocketcoach.app.ui.LocalAccent
+import com.pocketcoach.app.ui.accentFor
+import androidx.compose.runtime.CompositionLocalProvider
 import com.pocketcoach.app.ui.PostGameScreen
 import com.pocketcoach.app.ui.PracticeScreen
 import com.pocketcoach.app.ui.PreGameScreen
@@ -46,7 +51,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             PocketCoachTheme {
-                Box(Modifier.fillMaxSize().background(Pc.NavyDark).safeDrawingPadding().background(Pc.Navy)) {
+                val game = vm.screen == Screen.Game
+                Box(Modifier.fillMaxSize().background(if (game) Pc.NavyDark else Fo.NavyDark).safeDrawingPadding().background(if (game) Pc.Navy else Fo.Navy)) {
                     App(vm)
                 }
             }
@@ -71,6 +77,15 @@ fun App(vm: AppViewModel) {
         else -> null
     }
     if (parent != null) BackHandler { vm.go(parent) }
+    // Every screen but the game itself uses the Front Office look, tinted with the user's team color.
+    val accent = vm.career?.userTeam?.primaryColor?.let { accentFor(it) } ?: Fo.Accent
+    CompositionLocalProvider(LocalStudio provides (s != Screen.Game), LocalAccent provides accent) {
+        Screens(vm, s)
+    }
+}
+
+@Composable
+private fun Screens(vm: AppViewModel, s: Screen) {
     when (s) {
         Screen.Title -> TitleScreen(vm)
         Screen.NewCareer -> NewCareerScreen(vm)

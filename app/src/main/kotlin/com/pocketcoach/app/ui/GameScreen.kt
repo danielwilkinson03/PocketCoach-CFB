@@ -3,6 +3,7 @@ package com.pocketcoach.app.ui
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -507,6 +508,15 @@ private fun ReadToggle(onShow: () -> Unit) {
 
 @Composable
 internal fun MiniChip(text: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    if (LocalStudio.current) {
+        // Front Office filter chip: outlined, selected one filled light.
+        Box(
+            modifier.heightIn(min = 36.dp).clip(PanelShape).background(if (selected) Fo.Text else Fo.Navy)
+                .border(1.dp, if (selected) Fo.Text else Fo.Line, PanelShape).clickable(onClick = onClick).padding(horizontal = 10.dp),
+            contentAlignment = Alignment.Center,
+        ) { Text(text, style = FoType.small.copy(color = if (selected) Fo.Navy else Fo.Text2, fontWeight = FontWeight.Medium), maxLines = 1) }
+        return
+    }
     Box(
         modifier.heightIn(min = 40.dp).clip(CardShape).background(if (selected) Pc.Gold else Pc.Card).clickable(onClick = onClick).padding(horizontal = 8.dp),
         contentAlignment = Alignment.Center,

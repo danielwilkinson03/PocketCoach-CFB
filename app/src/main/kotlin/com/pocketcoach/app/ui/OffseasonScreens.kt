@@ -45,14 +45,14 @@ fun CarouselScreen(vm: AppViewModel) {
     Column(Modifier.fillMaxSize()) {
         ScreenHeader("Coaching carousel", onBack = { vm.go(Screen.Review) })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (c.offers.isEmpty()) PcCard(Modifier.fillMaxWidth()) { Text("No job offers this year.", style = PcType.body) }
+            if (c.offers.isEmpty()) PcCard(Modifier.fillMaxWidth()) { Text("No job offers this year.", style = FoType.body) }
             if (!mustLeave) {
                 PcCard(Modifier.fillMaxWidth(), highlight = pick == -1, onClick = { pick = -1 }) {
-                    Text("Stay at ${c.userTeam.school}", style = PcType.bodyStrong)
-                    Text("Keep building your program. Your commits and NIL deals stay with you.", style = PcType.small)
+                    Text("Stay at ${c.userTeam.school}", style = FoType.bodyStrong)
+                    Text("Keep building your program. Your commits and NIL deals stay with you.", style = FoType.small)
                 }
             } else {
-                Text("You were fired. Pick a new job to keep your career going.", style = PcType.bodyStrong.copy(color = Pc.Bad))
+                Text("You were fired. Pick a new job to keep your career going.", style = FoType.bodyStrong.copy(color = Fo.Bad))
             }
             c.offers.forEachIndexed { i, o ->
                 val t = c.info(o.teamId)
@@ -61,9 +61,9 @@ fun CarouselScreen(vm: AppViewModel) {
                         TeamBadge(t)
                         HGap()
                         Column(Modifier.weight(1f)) {
-                            Text("${o.role.longLabel}, ${t.school}", style = PcType.bodyStrong)
-                            Text(o.pitch, style = PcType.small)
-                            Text("${t.conference} · team rating ${c.ts(o.teamId)?.rating ?: t.overall}", style = PcType.small.copy(color = Pc.Muted))
+                            Text("${o.role.longLabel}, ${t.school}", style = FoType.bodyStrong)
+                            Text(o.pitch, style = FoType.small)
+                            Text("${t.conference} · team rating ${c.ts(o.teamId)?.rating ?: t.overall}", style = FoType.small.copy(color = Fo.Muted))
                         }
                     }
                 }
@@ -109,28 +109,28 @@ fun OffseasonScreen(vm: AppViewModel) {
 private fun androidx.compose.foundation.layout.ColumnScope.KeepStep(vm: AppViewModel, c: com.pocketcoach.engine.season.Career) {
     val st = Recruiting.state(c)
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
-        c.news.take(4).forEach { Text("• $it", style = PcType.small) }
+        c.news.take(4).forEach { Text("• $it", style = FoType.small) }
         if (c.role == Role.HC) {
             Gap()
             BigButton("Coaching staff", Modifier.fillMaxWidth(), sub = staffLine(c)) { vm.go(Screen.Staff) }
         }
         SectionLabel("Players asking for more NIL")
-        Text("Before the portal opens (January 2), breakout players want raises. Say no and they may enter the portal.", style = PcType.small)
+        Text("Before the portal opens (January 2), breakout players want raises. Say no and they may enter the portal.", style = FoType.small)
         Gap(6.dp)
-        if (st.raises.isEmpty()) PcCard(Modifier.fillMaxWidth()) { Text("Nobody is asking this year.", style = PcType.small) }
+        if (st.raises.isEmpty()) PcCard(Modifier.fillMaxWidth()) { Text("Nobody is asking this year.", style = FoType.small) }
         st.raises.forEach { r ->
             val p = c.roster.firstOrNull { it.id == r.playerId } ?: return@forEach
             PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = r.answer == null) {
-                Text("${p.position.label} ${p.name} (${p.overall}, ${p.year.label})", style = PcType.bodyStrong)
-                Text("Wants ${Recruiting.money(r.askK)} next season. NIL left: ${Recruiting.money(Recruiting.nilLeftK(c))}.", style = PcType.small)
+                Text("${p.position.label} ${p.name} (${p.overall}, ${p.year.label})", style = FoType.bodyStrong)
+                Text("Wants ${Recruiting.money(r.askK)} next season. NIL left: ${Recruiting.money(Recruiting.nilLeftK(c))}.", style = FoType.small)
                 Gap(4.dp)
                 when (r.answer) {
                     null -> Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         SmallButton("Pay him", Modifier.weight(1f)) { vm.update { Recruiting.answerRaise(it, r, true) } }
                         SmallButton("Say no", Modifier.weight(1f)) { vm.update { Recruiting.answerRaise(it, r, false) } }
                     }
-                    true -> Text("Paid. He's staying.", style = PcType.small.copy(color = Pc.Good))
-                    false -> Text("Turned down. He might transfer.", style = PcType.small.copy(color = Pc.Bad))
+                    true -> Text("Paid. He's staying.", style = FoType.small.copy(color = Fo.Good))
+                    false -> Text("Turned down. He might transfer.", style = FoType.small.copy(color = Fo.Bad))
                 }
             }
         }
@@ -156,10 +156,10 @@ private fun androidx.compose.foundation.layout.ColumnScope.PortalStep(vm: AppVie
     }
     Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
         PcCard(Modifier.fillMaxWidth()) {
-            Text("Portal window, day ${st.portalRound.coerceAtMost(3)} of 3 · ${st.hoursLeft} hours", style = PcType.bodyStrong)
-            Text("Transfers show their real ratings. ${st.departing.size} of your players entered. Open roster spots: ${Recruiting.openSpots(c)}.", style = PcType.small)
+            Text("Portal window, day ${st.portalRound.coerceAtMost(3)} of 3 · ${st.hoursLeft} hours", style = FoType.bodyStrong)
+            Text("Transfers show their real ratings. ${st.departing.size} of your players entered. Open roster spots: ${Recruiting.openSpots(c)}.", style = FoType.small)
             val needs = Position.entries.filter { SeasonEngine.needAt(c, it) > 0 }
-            if (needs.isNotEmpty()) Text("Needs: ${needs.joinToString { it.label }}", style = PcType.small.copy(color = Pc.Gold))
+            if (needs.isNotEmpty()) Text("Needs: ${needs.joinToString { it.label }}", style = FoType.small.copy(color = Fo.Gold))
         }
         Row(Modifier.padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             SmallButton("Available", Modifier.weight(1f), selected = !showMine) { showMine = false }
@@ -190,9 +190,9 @@ private fun androidx.compose.foundation.layout.ColumnScope.SigningStep(vm: AppVi
     val mine = st.prospects.filter { it.committedTo == c.userTeamId }.sortedByDescending { it.stars * 100 + it.trueOverall }
     val battles = st.board.mapNotNull { id -> st.prospects.firstOrNull { it.id == id } }.filter { it.committedTo == null && !it.signed }
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
-        c.news.take(3).forEach { Text("• $it", style = PcType.small) }
+        c.news.take(3).forEach { Text("• $it", style = FoType.small) }
         SectionLabel("National Signing Day (first Wednesday of February)")
-        Text("Uncommitted prospects pick a school today. You have ${st.hoursLeft} hours for a last push: open a prospect to call or visit.", style = PcType.small)
+        Text("Uncommitted prospects pick a school today. You have ${st.hoursLeft} hours for a last push: open a prospect to call or visit.", style = FoType.small)
         Gap(6.dp)
         battles.forEach { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Offseason)) }; Gap(4.dp) }
         SectionLabel("Your class so far (${mine.count { !it.transfer }} recruits, ${mine.count { it.transfer }} transfers)")
@@ -205,9 +205,9 @@ private fun androidx.compose.foundation.layout.ColumnScope.SigningStep(vm: AppVi
 private fun androidx.compose.foundation.layout.ColumnScope.SpringStep(vm: AppViewModel, c: com.pocketcoach.engine.season.Career) {
     var focus by rememberSaveable { mutableStateOf(Focus.FUNDAMENTALS) }
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
-        c.news.take(2).forEach { Text("• $it", style = PcType.small.copy(color = Pc.Gold)) }
+        c.news.take(2).forEach { Text("• $it", style = FoType.small.copy(color = Fo.Gold)) }
         SectionLabel("Spring practice focus")
-        Text("Players in the focus groups grow extra this offseason (Fundamentals: a little for everyone).", style = PcType.small)
+        Text("Players in the focus groups grow extra this offseason (Fundamentals: a little for everyone).", style = FoType.small)
         Gap(6.dp)
         Focus.entries.forEach { f -> SmallButton(f.label, Modifier.fillMaxWidth().padding(vertical = 3.dp), selected = focus == f) { focus = f } }
         SectionLabel("Position battles to watch")
@@ -217,7 +217,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.SpringStep(vm: AppVie
                     .sortedByDescending { it.overall }.take(RosterGen.startersAt(pos) + 1)
                 if (top.size >= 2) KeyValue(pos.label, top.joinToString(" vs ") { "${it.lastName} ${it.overall}" })
             }
-            Text("Incoming signees join after spring; set the depth chart in week 1.", style = PcType.small.copy(color = Pc.Muted))
+            Text("Incoming signees join after spring; set the depth chart in week 1.", style = FoType.small.copy(color = Fo.Muted))
         }
     }
     Box(Modifier.padding(14.dp)) { BigButton("Spring game and start ${c.season + 1}", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext(focus) } }
@@ -243,15 +243,15 @@ fun StaffScreen(vm: AppViewModel) {
                     if (c.role == Role.HC && co.role != Role.HC) SmallButton("Fire", Modifier.fillMaxWidth()) { vm.update { Staff.fire(it, co) } }
                 }
             }
-            if (c.role != Role.HC) Text("The head coach hires and fires coordinators.", style = PcType.small.copy(color = Pc.Muted))
+            if (c.role != Role.HC) Text("The head coach hires and fires coordinators.", style = FoType.small.copy(color = Fo.Muted))
             if (c.role == Role.HC && c.coachPool.isNotEmpty()) {
                 SectionLabel("Available coaches")
-                msg?.let { Text(it, style = PcType.bodyStrong.copy(color = Pc.Bad)) }
+                msg?.let { Text(it, style = FoType.bodyStrong.copy(color = Fo.Bad)) }
                 c.coachPool.sortedWith(compareBy<Coach> { it.role.ordinal }.thenByDescending { it.overall }).forEach { co ->
                     CoachCard(co) { SmallButton("Hire as ${co.role.label}", Modifier.fillMaxWidth()) { vm.update { msg = Staff.hire(it, co) } } }
                 }
             } else if (c.role == Role.HC) {
-                Text("New coaches become available after the season.", style = PcType.small.copy(color = Pc.Muted))
+                Text("New coaches become available after the season.", style = FoType.small.copy(color = Fo.Muted))
             }
         }
     }
@@ -260,12 +260,12 @@ fun StaffScreen(vm: AppViewModel) {
 @Composable
 private fun CoachCard(co: Coach, actions: @Composable () -> Unit) {
     PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
-        Text("${co.role.longLabel}: ${co.name}", style = PcType.bodyStrong)
-        Text("${co.scheme.label} · age ${co.age} · ${if (co.salaryK > 0) Recruiting.money(co.salaryK) + "/yr" else ""}", style = PcType.small)
+        Text("${co.role.longLabel}: ${co.name}", style = FoType.bodyStrong)
+        Text("${co.scheme.label} · age ${co.age} · ${if (co.salaryK > 0) Recruiting.money(co.salaryK) + "/yr" else ""}", style = FoType.small)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Play calling ${co.calling}", style = PcType.small.copy(color = Pc.Gold))
-            Text("Recruiting ${co.recruiting}", style = PcType.small)
-            Text("Development ${co.development}", style = PcType.small)
+            Text("Play calling ${co.calling}", style = FoType.small.copy(color = Fo.Gold))
+            Text("Recruiting ${co.recruiting}", style = FoType.small)
+            Text("Development ${co.development}", style = FoType.small)
         }
         Gap(4.dp)
         actions()

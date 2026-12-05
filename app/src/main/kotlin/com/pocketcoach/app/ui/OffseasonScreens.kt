@@ -139,7 +139,11 @@ private fun androidx.compose.foundation.layout.ColumnScope.KeepStep(vm: AppViewM
             }
         }
     }
-    Box(Modifier.padding(14.dp)) { BigButton("Open the transfer portal", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext() } }
+    Column(Modifier.padding(14.dp)) {
+        BigButton("Open the transfer portal", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext() }
+        Gap(8.dp)
+        SmallButton("Sim to Signing Day (staff handle raises and the portal)", Modifier.fillMaxWidth()) { vm.simToSigningDay() }
+    }
 }
 
 private fun staffLine(c: com.pocketcoach.engine.season.Career): String {

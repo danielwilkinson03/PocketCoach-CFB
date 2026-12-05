@@ -1,10 +1,20 @@
 package com.pocketcoach.engine.sim
 
 /** What a line of play art shows. */
-enum class ArtKind { ROUTE, PRIMARY, BLOCK, RUN, QB, LINE, RUSH, ZONE_DEEP, ZONE_UNDER, ZONE_FLAT, MAN }
+enum class ArtKind { ROUTE, PRIMARY, BLOCK, RUN, QB, LINE, RUSH, ZONE_DEEP, ZONE_UNDER, ZONE_FLAT, MAN, MOTION }
 
 /** One player on a play diagram: where he lines up and the path drawn from there (yards from the ball). */
-data class ArtLine(val label: String, val start: Pt, val path: List<Pt>, val kind: ArtKind, val note: String = "")
+data class ArtLine(
+    val label: String,
+    val start: Pt,
+    val path: List<Pt>,
+    val kind: ArtKind,
+    val note: String = "",
+    /** Slot or defender key (used by the play editor to know who is who). */
+    val key: String = "",
+    /** False for the second line of a player who went in motion (his dot is drawn where he first lined up). */
+    val drawPlayer: Boolean = true,
+)
 
 /**
  * Play art for the play-call carousel, the way a printed playbook draws it: routes with the first read
@@ -14,8 +24,18 @@ object PlayArt {
     private val fallbackRoute = RouteDef("Block", listOf(Pt(0f, 0f), Pt(0f, 1.2f)), 0)
 
     fun offense(play: OffPlay, flipped: Boolean): List<ArtLine> {
-        val spots = formationSpots(play.formation).mapValues { (_, s) -> if (flipped) FormationSpot(s.label, flipPt(s.at)) else s }
+        val spots = play.lineup().mapValues { (_, s) -> if (flipped) FormationSpot(s.label, flipPt(s.at)) else s }
         val out = linkedMapOf<String, ArtLine>()
+        var motionLine: ArtLine? = null
+        val motion = play.motion
+        if (motion != null) {
+            val to = spots[motion.slot]?.at
+            if (to != null) {
+                val from = if (flipped) flipPt(motion.from) else motion.from
+                motionLine = ArtLine(spots.getValue(motion.slot).label, from, listOf(from, to), ArtKind.MOTION, "Motion", motion.slot)
+            }
+        }
+        val inMotion = motion?.slot
         val firstRead = play.reads.firstOrNull()
         val run = play.run
         for ((key, spot) in spots) {
@@ -50,7 +70,7 @@ object PlayArt {
             }
         }
         play.trick?.let { trickArt(it, play, spots, flipped, out) }
-        return out.values.toList()
+        return listOfNotNull(motionLine) + out.map { (k, l) -> l.copy(key = k, drawPlayer = k != inMotion) }
     }
 
     /** Trick plays: draw the handoffs, pitches and who ends up throwing or carrying. */
@@ -128,6 +148,9 @@ object PlayArt {
     }
 
     /** Base alignment for the defense diagram (a balanced 4-2-5 against a 2x2 set). [strength] = 1 right, -1 left. */
+    /** Where a defender stands in the diagrams and the play editor (strength right). */
+    fun defenseSpot(key: String, goalLine: Boolean = false): Pt = defStart(key, 1f, goalLine)
+
     private fun defStart(key: String, str: Float, goalLine: Boolean): Pt = when (key) {
         "DE_L" -> Pt(-5.6f, 1f); "DT_L" -> Pt(-1.6f, 1f); "DT_R" -> Pt(1.6f, 1f); "DE_R" -> Pt(5.6f, 1f)
         "LB_W" -> Pt(-4f * str, if (goalLine) 2.5f else 4.5f); "LB_M" -> Pt(0f, if (goalLine) 3f else 5f)
@@ -150,11 +173,14 @@ object PlayArt {
             "CB_L" to Pt(-20f, 0f), "CB_R" to Pt(20f, 0f), "NB" to Pt(12f * strength, 0f), "SS" to Pt(-12f * strength, 0f),
             "LB_W" to Pt(-1.8f, -5f), "LB_M" to Pt(1.8f, -5f), "FS" to Pt(7f * strength, 0f),
         )
-        return keys.map { key ->
+        return keys.map { key -> defenseLine(play, key, strength, gl, manTargets).copy(key = key) }
+    }
+
+    private fun defenseLine(play: DefPlay, key: String, strength: Float, gl: Boolean, manTargets: Map<String, Pt>): ArtLine {
             val start = defStart(key, strength, gl)
             val label = defLabel.getValue(key)
             val zone = play.zones[key]
-            when {
+            val line = when {
                 key in play.rushers -> {
                     val target = Pt((start.x * 0.25f).coerceIn(-2.5f, 2.5f), -5f)
                     val mid = Pt(start.x + (target.x - start.x) * 0.4f, -0.5f)
@@ -171,12 +197,15 @@ object PlayArt {
                 }
                 else -> ArtLine(label, start, listOf(start, Pt(start.x, start.y + 3f)), ArtKind.ZONE_UNDER, "Read")
             }
-        }
+            return line
     }
 
     /** Plays the carousel offers for a concept, with the formation's best plays first. */
-    fun carousel(concept: OffConcept?, nearGoal: Boolean, formation: Formation? = null): List<OffPlay> {
-        val base = if (concept != null) Playbook.forConcept(concept, nearGoal) else Playbook.offense.filter { nearGoal || it.formation != Formation.GOAL_LINE }
+    fun carousel(concept: OffConcept?, nearGoal: Boolean, formation: Formation? = null, custom: List<OffPlay> = emptyList()): List<OffPlay> {
+        val all = custom + Playbook.offense
+        val base = all.filter { (concept == null || it.concept == concept) && (nearGoal || it.formation != Formation.GOAL_LINE) }
+            .ifEmpty { all.filter { concept == null || it.concept == concept } }
+            .ifEmpty { all.filter { nearGoal || it.formation != Formation.GOAL_LINE } }
         return if (formation != null) base.filter { it.formation == formation }.ifEmpty { base } else base
     }
 }

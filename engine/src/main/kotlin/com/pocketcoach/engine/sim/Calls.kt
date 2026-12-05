@@ -56,7 +56,7 @@ data class OffenseCall(val play: OffPlay, val flipped: Boolean = false) {
     val aim: Aim?
         get() {
             val hole = play.run?.holeX
-            val x = hole ?: play.reads.firstOrNull()?.let { formationSpots(play.formation)[it]?.at?.x } ?: return null
+            val x = hole ?: play.reads.firstOrNull()?.let { play.lineup()[it]?.at?.x } ?: return null
             val signed = if (flipped) -x else x
             return when {
                 signed < -3f -> Aim.LEFT

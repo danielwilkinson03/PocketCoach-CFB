@@ -16,6 +16,9 @@ import com.pocketcoach.engine.season.Focus
 import com.pocketcoach.engine.season.JobOffer
 import com.pocketcoach.engine.season.SeasonEngine
 import com.pocketcoach.engine.season.SeasonPhase
+import com.pocketcoach.engine.season.SimAhead
+import com.pocketcoach.engine.season.SimReport
+import com.pocketcoach.engine.season.SimTarget
 import com.pocketcoach.engine.sim.GameSim
 import com.pocketcoach.engine.sim.PlayMode
 
@@ -40,6 +43,7 @@ sealed interface Screen {
     data object Carousel : Screen
     data object Legacy : Screen
     data object Nil : Screen
+    data class CallSheet(val back: Screen) : Screen
     data class Pros(val back: Screen = Hub(HubTab.CAREER)) : Screen
     data class ProPlayer(val id: Int, val back: Screen) : Screen
     data class Clinic(val back: Screen) : Screen
@@ -50,6 +54,9 @@ sealed interface Screen {
     data class PreviewShow(val back: Screen = Hub()) : Screen
     data object Press : Screen
     data object Storylines : Screen
+    /** Your own drawn plays. */
+    data object Playbook : Screen
+    data class PlayEditor(val offense: Boolean) : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
@@ -80,6 +87,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     var game by mutableStateOf<GameSim?>(null)
         private set
+
+    // ---------- play editor ----------
+
+    /** The play open in the editor (not saved until the editor's Save). */
+    var draftOffense by mutableStateOf<com.pocketcoach.engine.sim.CustomOffense?>(null)
+    var draftDefense by mutableStateOf<com.pocketcoach.engine.sim.CustomDefense?>(null)
+    var playbookOffenseTab by mutableStateOf(true)
+
+    fun editOffense(p: com.pocketcoach.engine.sim.CustomOffense) { draftOffense = p; go(Screen.PlayEditor(true)) }
+    fun editDefense(p: com.pocketcoach.engine.sim.CustomDefense) { draftDefense = p; go(Screen.PlayEditor(false)) }
 
     init {
         career = store.load(slot)
@@ -225,6 +242,24 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         game = null
         sound.stop()
         afterWeek()
+    }
+
+    /** What the last sim-ahead did and why it stopped; shown on the week hub until dismissed. */
+    var simReport by mutableStateOf<SimReport?>(null)
+
+    /** Smart sim-ahead: staff run each week and games are quick-simmed until [target] or something needs you. */
+    fun simAhead(target: SimTarget) {
+        var report: SimReport? = null
+        update { report = SimAhead.run(it, target) }
+        simReport = report
+        haptics.tick()
+        afterWeek()
+    }
+
+    /** Offseason: let staff handle the portal and jump to Signing Day. */
+    fun simToSigningDay() {
+        update { SimAhead.toSigningDay(it) }
+        screen = Screen.Offseason
     }
 
     /** Bye or postseason week without a user game. */

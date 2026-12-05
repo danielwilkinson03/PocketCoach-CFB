@@ -3,6 +3,12 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Coach's clinic (December 2026)
+- **Coach's clinic tutorial**: 13 short lessons in 6 chapters (the basics, game day, reading the defense, calling the defense, your week, building a program), each a few pages with a quick-check quiz. Pictures are drawn from the real game: pre-snap looks use the same alignment rules as the game field, play art comes from the playbook, and the "what beats what" chart is the game's real matchup table.
+- **Film room**: endless drills. Read the defense (real looks and disguise rates), Disguise school (half the looks are fakes; spot the late tell) and Read the offense (for DCs: run or pass from the formation). Best streaks are saved.
+- Open it from the title screen, the Career tab, or the new-coach tip on the Week screen. Progress is kept outside save slots.
+- New features add their own lesson in `ClinicLessons.kt` (rule in CLAUDE.md); finished players see them tagged NEW.
+
 ## Version 0.2 (December 2026): Daniel's first feedback
 
 ### New or changed

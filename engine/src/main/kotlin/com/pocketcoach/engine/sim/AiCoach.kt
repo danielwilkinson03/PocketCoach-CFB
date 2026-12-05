@@ -53,8 +53,22 @@ object AiCoach {
             w[OffConcept.MEDIUM_PASS] = 1.8; w[OffConcept.DEEP_SHOT] = 0.9; w[OffConcept.SCREEN] = 0.6
         }
         if (dist <= 2) { w[OffConcept.INSIDE_RUN] = 2.6; w[OffConcept.QB_OPTION] = (w[OffConcept.QB_OPTION] ?: 0.2) + 0.4; w[OffConcept.DEEP_SHOT] = 0.3 }
-        if (late && diff < 0) { w[OffConcept.INSIDE_RUN] = 0.3; w[OffConcept.OUTSIDE_RUN] = 0.3; w[OffConcept.MEDIUM_PASS] = 2.0; w[OffConcept.DEEP_SHOT] = 1.2 }
-        if (late && diff > 0) { w[OffConcept.INSIDE_RUN] = 3.0; w[OffConcept.OUTSIDE_RUN] = 1.5; w[OffConcept.DEEP_SHOT] = 0.1 }
+        val twoMinute = (g.quarter == 2 || g.quarter == 4) && g.clock <= 120
+        if ((late && diff < 0) || (twoMinute && diff <= 0) || (g.quarter == 2 && g.clock <= 90 && g.ballOn >= 35)) {
+            // Two-minute drill: chunk throws to the sideline, almost no runs, a shot when time is short and the field long.
+            val desperate = g.clock <= 40 && g.ballOn < 60
+            w[OffConcept.INSIDE_RUN] = if (dist <= 2) 0.6 else 0.12; w[OffConcept.OUTSIDE_RUN] = 0.12; w[OffConcept.QB_OPTION] = 0.05
+            w[OffConcept.QUICK_PASS] = 1.6; w[OffConcept.MEDIUM_PASS] = 2.6; w[OffConcept.SCREEN] = 0.2; w[OffConcept.PLAY_ACTION] = 0.15
+            w[OffConcept.DEEP_SHOT] = if (desperate) 2.5 else 0.9
+        }
+        // Protecting a lead: run the ball and keep the clock moving. A big second-half lead means vanilla football.
+        val protect = (late && diff > 0) || (g.quarter >= 3 && diff >= 17) || (g.quarter == 2 && diff >= 28 && !twoMinute)
+        if (protect) {
+            val big = diff >= 24 || late
+            w[OffConcept.INSIDE_RUN] = if (big) 3.4 else 2.6; w[OffConcept.OUTSIDE_RUN] = 1.4
+            w[OffConcept.DEEP_SHOT] = 0.08; w[OffConcept.PLAY_ACTION] = if (big) 0.25 else 0.45
+            if (dist < 8 || big) { w[OffConcept.MEDIUM_PASS] = 0.5; w[OffConcept.QUICK_PASS] = 0.8; w[OffConcept.SCREEN] = 0.25 }
+        }
         if (lastBigGain && OffTendency.LOVES_DEEP_SHOTS in team.offTendencies) w[OffConcept.DEEP_SHOT] = (w[OffConcept.DEEP_SHOT] ?: 0.5) + 1.5
         if (g.ballOn >= 90) { w[OffConcept.DEEP_SHOT] = 0.05; w[OffConcept.PLAY_ACTION] = 1.0 }
         val concept = weighted(rng, w.toList())
@@ -84,6 +98,8 @@ object AiCoach {
         if (dist <= 2) { w[DefCall.RUN_STUFF] = 2.2; w[DefCall.BLITZ] = 0.8 }
         if (g.ballOn >= 95) { w.clear(); w[DefCall.GOAL_LINE] = 2.0; w[DefCall.MAN_PRESS] = 1.0; w[DefCall.BLITZ] = 0.6 }
         if (g.quarter >= 4 && g.clock < 120 && diff in 1..8) w[DefCall.PREVENT] = 2.0
+        // Way ahead in the second half: no exotic blitzes, keep everything in front.
+        if (g.quarter >= 3 && diff >= 21) { w[DefCall.BLITZ] = 0.15; w[DefCall.MAN_PRESS] = 0.4; w[DefCall.BASE_ZONE] = 2.2; w[DefCall.TWO_DEEP] = 1.6 }
         // Smarter coordinators lean on what they've seen from the offense this game.
         val smart = team.defenseCoach / 100.0
         if (g.offenseTeam.offTendencies.contains(OffTendency.RUNS_FROM_I_FORM) && rng.nextDouble() < smart * 0.3) {
@@ -144,6 +160,8 @@ object AiCoach {
             twoMin && (diff <= 0 || g.quarter == 2) -> Tempo.HURRY
             g.quarter == 4 && diff < 0 && g.clock < 420 -> Tempo.HURRY
             g.quarter == 4 && diff > 0 && g.clock < 480 -> Tempo.MILK
+            g.quarter >= 3 && diff >= 17 -> Tempo.MILK
+            g.quarter == 2 && diff >= 28 -> Tempo.MILK
             else -> Tempo.NORMAL
         }
     }

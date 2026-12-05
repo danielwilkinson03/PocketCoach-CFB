@@ -312,6 +312,11 @@ private fun RankingsTab(c: Career) {
 private fun TeamTab(vm: AppViewModel, c: Career) {
     var group by rememberSaveable { mutableStateOf(PositionGroup.QB) }
     Column(Modifier.fillMaxSize()) {
+        val book = c.customPlays
+        BigButton(
+            "My playbook", Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 10.dp),
+            sub = "Draw your own plays · ${book.offense.size} offense, ${book.defense.size} defense",
+        ) { vm.go(Screen.Playbook) }
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             PositionGroup.entries.forEach { g -> SmallButton(g.label, selected = group == g) { group = g } }
         }

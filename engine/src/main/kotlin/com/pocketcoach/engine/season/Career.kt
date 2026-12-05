@@ -146,7 +146,7 @@ class Settings(
     var crowdVolume: Int = 80,
     var bandVolume: Int = 70,
     var sound: Boolean = true,
-    /** What stops "sim ahead" (save version 9+). */
+    /** What stops "sim ahead" (save version 10+). */
     var simStopInjury: Boolean = true,
     var simStopRecruit: Boolean = true,
     var simStopBigGame: Boolean = true,
@@ -202,9 +202,9 @@ class Career(
     var coachPool: MutableList<Coach> = mutableListOf(),
     /** A game in progress: the setup seed and every call made so far, replayed on load. */
     var liveGame: LiveGameLog? = null,
-    /** Your personal call sheet: pinned plays per situation (save version 9+). */
+    /** Your personal call sheet: pinned plays per situation (save version 10+). */
     var callSheet: com.pocketcoach.engine.sim.CallSheet = com.pocketcoach.engine.sim.CallSheet(),
-    /** Practice plans you saved to reuse (save version 9+). */
+    /** Practice plans you saved to reuse (save version 10+). */
     var practicePlans: MutableList<PracticePlan> = mutableListOf(),
     /** NFL draft board, draft history and the pro careers of former players (save version 7+). */
     var pros: ProState = ProState(),
@@ -218,7 +218,9 @@ class Career(
     var media: MediaState = MediaState(),
     /** Rivalry series, trophies, win streaks and program history (save version 8+; built from the data pack on first use). */
     var legacy: LegacyState = LegacyState(),
-    /** Plays the user starred to keep (save version 10+), newest first. */
+    /** Plays drawn in the play editor (save version 10+). */
+    var customPlays: com.pocketcoach.engine.sim.CustomPlaybook = com.pocketcoach.engine.sim.CustomPlaybook(),
+    /** Plays the user starred to keep (save version 11+), newest first. */
     var savedHighlights: MutableList<com.pocketcoach.engine.sim.Clip> = mutableListOf(),
     /** The national Top 5 plays of the latest week, best first. */
     var topPlays: MutableList<com.pocketcoach.engine.sim.Clip> = mutableListOf(),
@@ -236,7 +238,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 10
+        const val CURRENT_SAVE_VERSION = 11
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
@@ -260,6 +262,8 @@ class LiveGameLog(
      * unfinished game from older rules is set aside and that week's game starts fresh. Old saves read as 1.
      */
     val rules: Int = 1,
-    /** Games started in save version 10+ draw plays with their own dice; older games replay the old way. */
+    /** The custom playbook as it was at kickoff, so editing plays later never changes a saved game's replay. */
+    val playbook: com.pocketcoach.engine.sim.CustomPlaybook? = null,
+    /** Games started in save version 11+ draw plays with their own dice; older games replay the old way. */
     val separateAnimRng: Boolean = false,
 )

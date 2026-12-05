@@ -310,6 +310,7 @@ fun GameScreen(vm: AppViewModel) {
                         }
                         Box(Modifier.crowdShake(p.noise)) { OffenseCarousel(
                             nearGoal = sim.ballOn >= 85,
+                            custom = sim.customOffense,
                             isPinned = { id -> CallSheets.isPinned(c.callSheet, true, sit, id) },
                             onPin = { id -> pinToSheet(vm, true, sit, id) { lastText = it } },
                         ) { play, flipped, tempo ->
@@ -324,6 +325,7 @@ fun GameScreen(vm: AppViewModel) {
                         CallSheetStrip(sheetDefense(c, sit, sim.ballOn >= 90), sit) { id -> doSnap { sim.submitDefense(id, elapsedNow()) } }
                         DefenseCarousel(
                             goalLine = sim.ballOn >= 90,
+                            custom = sim.customDefense,
                             isPinned = { id -> CallSheets.isPinned(c.callSheet, false, sit, id) },
                             onPin = { id -> pinToSheet(vm, false, sit, id) { lastText = it } },
                         ) { def ->

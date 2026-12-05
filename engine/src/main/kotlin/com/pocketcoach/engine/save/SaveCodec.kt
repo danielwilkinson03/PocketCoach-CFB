@@ -45,7 +45,9 @@ object SaveCodec {
         // 8 -> 9: personal call sheet, saved practice plans and sim-ahead stop settings. All have defaults
         // (empty sheet, no saved plans, every stop on), so nothing in the old JSON needs changing.
         { it },
-        // 9 -> 10: instant replay and highlights (starred plays, national Top 5). New fields default to empty;
+        // 9 -> 10: custom playbook (plays drawn in the play editor). Defaults to empty.
+        { it },
+        // 10 -> 11: instant replay and highlights (starred plays, national Top 5). New fields default to empty;
         // a game saved mid-game keeps replaying with its original dice (LiveGameLog.separateAnimRng = false).
         { it },
     )

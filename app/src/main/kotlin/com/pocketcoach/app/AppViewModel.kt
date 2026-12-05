@@ -55,6 +55,9 @@ sealed interface Screen {
     data class PreviewShow(val back: Screen = Hub()) : Screen
     data object Press : Screen
     data object Storylines : Screen
+    /** Your own drawn plays. */
+    data object Playbook : Screen
+    data class PlayEditor(val offense: Boolean) : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
@@ -85,6 +88,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     var game by mutableStateOf<GameSim?>(null)
         private set
+
+    // ---------- play editor ----------
+
+    /** The play open in the editor (not saved until the editor's Save). */
+    var draftOffense by mutableStateOf<com.pocketcoach.engine.sim.CustomOffense?>(null)
+    var draftDefense by mutableStateOf<com.pocketcoach.engine.sim.CustomDefense?>(null)
+    var playbookOffenseTab by mutableStateOf(true)
+
+    fun editOffense(p: com.pocketcoach.engine.sim.CustomOffense) { draftOffense = p; go(Screen.PlayEditor(true)) }
+    fun editDefense(p: com.pocketcoach.engine.sim.CustomDefense) { draftDefense = p; go(Screen.PlayEditor(false)) }
 
     init {
         career = store.load(slot)

@@ -48,6 +48,8 @@ data class GameSetup(
     val scouting: Boolean = false,
     /** The user's tendencies from earlier games this season, as the opponent's film room sees them. */
     val userFilm: TendencyFilm? = null,
+    /** Plays the user drew in the play editor, callable by id like playbook plays. */
+    val customPlays: CustomPlaybook = CustomPlaybook(),
     /**
      * Movement dice separate from the game's dice, reseeded per play. Then drawing a play never changes the game,
      * so every snap can be recorded for instant replay. False only for games saved mid-game before this existed.
@@ -138,6 +140,14 @@ class GameSim(val setup: GameSetup) {
     }
 
     private val rng = Random(setup.seed)
+    private val customOff: Map<String, OffPlay> = setup.customPlays.offensePlays().associateBy { it.id }
+    private val customDef: Map<String, DefPlay> = setup.customPlays.defensePlays().associateBy { it.id }
+
+    /** A playbook play or one of the user's own. */
+    fun offPlay(id: String): OffPlay = customOff[id] ?: Playbook.off(id)
+    fun defPlay(id: String): DefPlay = customDef[id] ?: Playbook.def(id)
+    val customOffense: List<OffPlay> = customOff.values.toList()
+    val customDefense: List<DefPlay> = customDef.values.toList()
     private val animRng = SwappableRandom(Random(setup.seed))
     private val resolver = PlayResolver(rng, if (setup.separateAnimRng) animRng else rng)
     /** True while sim-to-end runs, so the instant result stays instant. */
@@ -474,7 +484,7 @@ class GameSim(val setup: GameSetup) {
         actions += GameAction(GameAction.OFF, playId, elapsed, flipped, tempo.ordinal)
         prepareSnap()
         applyPreSnapRunoff(tempo, elapsed)
-        val call = OffenseCall(Playbook.off(playId), flipped)
+        val call = OffenseCall(offPlay(playId), flipped)
         var def = aiDefCall!!
         var note: String? = null
         if (learningAgainstUser()) {
@@ -500,7 +510,7 @@ class GameSim(val setup: GameSetup) {
         actions += GameAction(GameAction.DEF, defPlayId, elapsed)
         prepareSnap()
         applyPreSnapRunoff(AiCoach.tempo(this), elapsed)
-        val play = Playbook.def(defPlayId)
+        val play = defPlay(defPlayId)
         val look = DefLook.of(play.category, defenseTeam.defTendencies)
         return runScrimmage(aiOffCall!!, play, look, true)
     }

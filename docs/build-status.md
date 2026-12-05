@@ -7,7 +7,17 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Instant replay**: every play's dots are recorded; REPLAY on the field shows the last play, and any play in the play-by-play can be watched again with slow motion and a scrubber. Clocks stop during a replay.
 - **Highlights**: star any replay to keep it (up to 40). National **Top 5 plays of the week** from the week's biggest games (played out snap by snap by the real engine) plus your own game, on the week hub and a Highlights screen.
 - **Pause menu stats**: live box score (line score, team stats with 3rd/4th downs, penalties, time of possession, player stats, scoring), play-by-play grouped by drive, and a drive chart. The final box score screen uses the same tabs and lists the game's top plays.
-- Save format version 10 (new fields only). Games saved mid-game in older builds resume on the exact same snap.
+- Save format version 11 (new fields only). Games saved mid-game in older builds resume on the exact same snap.
+
+## Next version (in progress)
+
+### New or changed
+- **Create-a-play**: My Playbook on the Team tab. Draw your own offensive plays (move players, draw routes by thumb or pick from the route tree, blocks, ball carrier and run lane, run scheme, pre-snap motion, play action, progression, trick plays) and defenses (rush/blitz, zones you drag, man). They appear under ★ My plays on game day and run through the same player-by-player sim and dot animation. Save version 10.
+
+### Simplified or not built yet
+- Defensive alignment in the editor is automatic (defenders line up by rule against the offense); you design their jobs, not where they stand.
+- Linemen blocking schemes follow the play automatically (pass pro on passes, toward the lane on runs); individual line assignments can't be drawn.
+- Computer coaches never call your custom plays (including your own staff when they call plays for you).
 
 ## Coach's tools (December 2026)
 - **Personal call sheet**: pin up to 5 plays per situation (1st/2nd down, 3rd and short/medium/long, backed up, red zone, goal line, two-minute drill), for offense and defense. In games a strip above the play carousel shows the box that fits the snap; one tap calls the play (two-minute calls go hurry-up). Pin or unpin any play from the carousel mid-game, or edit the whole sheet from the week hub (reorder, remove, "Staff suggestions" fills it with standard calls).

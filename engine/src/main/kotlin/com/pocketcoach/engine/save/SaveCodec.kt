@@ -42,7 +42,12 @@ object SaveCodec {
         // 7 -> 8: rivalry series, trophies, win streaks and program history (Career.legacy). Built from the
         // data pack the first time the save is used, counting games already played this season.
         { it },
-        // 8 -> 9: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
+        // 8 -> 9: personal call sheet, saved practice plans and sim-ahead stop settings. All have defaults
+        // (empty sheet, no saved plans, every stop on), so nothing in the old JSON needs changing.
+        { it },
+        // 9 -> 10: custom playbook (plays drawn in the play editor). Defaults to empty.
+        { it },
+        // 10 -> 11: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
     )

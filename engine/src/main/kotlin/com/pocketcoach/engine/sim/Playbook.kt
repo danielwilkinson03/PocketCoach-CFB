@@ -65,8 +65,11 @@ fun formationSpots(f: Formation): Map<String, FormationSpot> {
     return m
 }
 
-/** One receiver's route: a name and points relative to his start (dx outward, dy downfield). Depth class: 0 screen, 1 short, 2 medium, 3 deep. */
-data class RouteDef(val name: String, val points: List<Pt>, val depth: Int)
+/**
+ * One receiver's route: a name and points relative to his start (dx outward, dy downfield). Depth class: 0 screen, 1 short, 2 medium, 3 deep.
+ * [absolute] routes (drawn in the play editor) use dx = toward the offense's right instead of outward.
+ */
+data class RouteDef(val name: String, val points: List<Pt>, val depth: Int, val absolute: Boolean = false)
 
 object Routes {
     private fun r(name: String, depth: Int, vararg p: Pair<Float, Float>) = RouteDef(name, listOf(Pt(0f, 0f)) + p.map { Pt(it.first, it.second) }, depth)
@@ -97,6 +100,7 @@ object Routes {
     val release = r("Release", 1, 0f to 7f)
 }
 
+@kotlinx.serialization.Serializable
 enum class RunScheme(val label: String) { ZONE("Zone"), GAP("Gap"), OUTSIDE("Outside"), OPTION("Option"), DRAW("Draw") }
 
 /** Run design: which back carries, the hole (x, + = right), and the scheme. */
@@ -113,12 +117,31 @@ data class OffPlay(
     /** QB's progression, first look first. */
     val reads: List<String> = emptyList(),
     val blurb: String = "",
+    /** A trick play built on top of this design (flea flicker, reverse...), or null for a normal play. */
+    val trick: TrickPlay? = null,
+    /** Custom plays: where everyone lines up (after any motion). Null = the formation's standard spots. */
+    val spots: Map<String, FormationSpot>? = null,
+    /** Custom plays: one player in pre-snap motion, from where he first lines up. He ends at his [spots] position. */
+    val motion: PreSnapMotion? = null,
+    /** Custom plays: a run fake before the throw (plays from the playbook use the PLAY_ACTION concept instead). */
+    val playAction: Boolean = false,
 ) {
     val isPass get() = run == null
+    val isCustom get() = id.startsWith(CustomPlays.OFF_PREFIX)
+
+    /** Where everyone lines up at the snap. */
+    fun lineup(): Map<String, FormationSpot> = spots ?: formationSpots(formation)
 }
+
+/** Pre-snap motion: [slot] starts at [from] and jogs to his lineup spot before the snap. */
+data class PreSnapMotion(val slot: String, val from: Pt)
 
 /** Rotate a route for the receiver's side and the play's flip. */
 fun routePoints(def: RouteDef, start: Pt, flipped: Boolean): List<Pt> {
+    if (def.absolute) {
+        val m = if (flipped) -1f else 1f
+        return def.points.map { p -> Pt(start.x + p.x * m, start.y + p.y) }
+    }
     val side = if (start.x == 0f) (if (flipped) -1f else 1f) else start.x.sign
     return def.points.map { p -> Pt(start.x + p.x * side, start.y + p.y) }
 }
@@ -210,6 +233,7 @@ object Playbook {
 
     private val byId = offense.associateBy { it.id }
     fun off(id: String) = byId[id] ?: offense.first()
+    fun offOrNull(id: String): OffPlay? = byId[id]
     fun forConcept(c: OffConcept, nearGoal: Boolean = false) = offense.filter { it.concept == c && (nearGoal || it.formation != Formation.GOAL_LINE) }
     fun forFormation(f: Formation) = offense.filter { it.formation == f }
 
@@ -217,6 +241,7 @@ object Playbook {
 
     val defense: List<DefPlay> = DefPlays.all
     fun def(id: String) = defense.firstOrNull { it.id == id } ?: defense.first()
+    fun defOrNull(id: String): DefPlay? = defense.firstOrNull { it.id == id }
     fun forCategory(c: DefCall) = defense.filter { it.category == c }
 }
 

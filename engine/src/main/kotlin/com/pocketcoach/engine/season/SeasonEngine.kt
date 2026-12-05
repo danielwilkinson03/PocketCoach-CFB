@@ -88,10 +88,12 @@ object SeasonEngine {
         c.goals = Goals.forSeason(c).toMutableList()
         c.staffRating = TeamFactory.coachRating(c.info(c.userTeamId).prestige, c.worldSeed + c.season)
         Staff.ensureStaff(c)
+        Facilities.startOfSeason(c)
         c.offseasonStep = OffseasonStep.NONE
         c.liveGame = null
         Recruiting.state(c).let { st -> st.hoursPerWeek = (if (c.role == Role.HC) 50 else 25) + Staff.recruitingHours(c); st.hoursLeft = st.hoursPerWeek }
         updateRankings(c)
+        News.seasonStart(c)
         c.news.add(0, "${c.season} season begins. ${c.userTeam.school} is ${rankText(c, c.userTeamId)} in the preseason poll.")
     }
 
@@ -223,7 +225,9 @@ object SeasonEngine {
             if (lr in 1..10) summary += "Upset! No. $lr ${c.info(loser).school} falls to ${c.info(g.winnerId()!!).school}, ${max(g.homeScore!!, g.awayScore!!)}-${min(g.homeScore!!, g.awayScore!!)}."
         }
         c.lastWeekSummary = summary.take(5).toMutableList()
+        News.weekResults(c)
         updateRankings(c)
+        News.rankingsOut(c)
         WeekPlanner.recoverAndHeal(c)
         if (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP) {
             Recruiting.weekly(c)
@@ -491,7 +495,7 @@ object SeasonEngine {
                 else -> staying += p
             }
         }
-        val dev = Staff.developmentBonus(c)
+        val dev = Staff.developmentBonus(c) + Facilities.offseasonGrowthBonus(c)
         val grown = staying.map { val g = grow(it, rng); if (it.position.group in springFocus.groups || dev > 0) boostGrowth(g, it, (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev) else g }.toMutableList()
         // Signed recruits and incoming transfers.
         val newcomers = Recruiting.incoming(c)

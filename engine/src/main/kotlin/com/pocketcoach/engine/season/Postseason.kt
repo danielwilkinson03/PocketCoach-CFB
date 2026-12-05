@@ -179,6 +179,7 @@ object Postseason {
                 SeasonEngine.simOther(c, g, rng)
                 SeasonEngine.applyResult(c, g)
             }
+            News.weekResults(c)
             c.week++
             advancePlayoff(c)
         }

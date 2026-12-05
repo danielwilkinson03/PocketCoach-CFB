@@ -56,12 +56,14 @@ class HubActions(
     val advanceWeek: () -> Unit,
     val tick: () -> Unit = {},
     val drag: DragHandler? = null,
+    /** Present in the real app; null in screenshot tests. */
+    val vm: AppViewModel? = null,
 )
 
 /** Hooks the depth chart needs for drag and drop (vibration on pick-up). */
 class DragHandler(val onPick: () -> Unit)
 
-fun AppViewModel.hubActions() = HubActions(go = ::go, update = ::update, advanceWeek = ::advanceWeek, tick = { haptics.tick() })
+fun AppViewModel.hubActions() = HubActions(go = ::go, update = ::update, advanceWeek = ::advanceWeek, tick = { haptics.tick() }, vm = this)
 
 @Composable
 fun HubScreen(vm: AppViewModel, tab: HubTab) {
@@ -130,6 +132,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
     val game = c.userGameThisWeek()
     val report = remember(version, c.season, c.week) { com.pocketcoach.engine.season.Analysis.matchup(c) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        act.vm?.let { ClinicTipCard(it, Screen.Hub()) }
         if (game != null) {
             val oppId = game.opponentOf(c.userTeamId)
             val opp = c.info(oppId)
@@ -192,6 +195,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
             }
         }
         InboxPanel(c, act)
+        NewsPanel(c, act)
         Panel("Season", trailing = "Hot seat ${hotSeatLabel(c.hotSeat)}", trailingColor = hotSeatColor(c.hotSeat)) {
             c.goals.forEachIndexed { i, g -> PanelRow(g.text, status = Goals.progress(c, g), first = i == 0) }
         }
@@ -247,6 +251,30 @@ private fun PrepPanel(c: Career, act: HubActions) {
     }
 }
 
+/** This week's preview show and the newest headlines, each opening the full news section. */
+@Composable
+private fun NewsPanel(c: Career, act: HubActions) {
+    val stories = c.desk.stories.take(4)
+    val show = com.pocketcoach.engine.season.News.hasShow(c)
+    if (stories.isEmpty() && !show) return
+    val unread = c.desk.unread
+    Panel("News", trailing = if (unread > 0) "$unread new · All news" else "All news", onTrailing = { act.go(Screen.News()) }) {
+        if (show) {
+            PanelRow(
+                "Saturday Countdown", "${com.pocketcoach.engine.season.News.weekLabel(c, c.week)} preview show: matchups, upset alert, the panel's picks",
+                status = "On air", statusColor = Fo.Gold, first = true,
+            ) { act.go(Screen.PreviewShow(Screen.Hub())) }
+        }
+        stories.forEachIndexed { i, st ->
+            if (i > 0 || show) Hairline(Fo.LineSoft)
+            Row(Modifier.fillMaxWidth().clickable { act.go(Screen.News()) }.heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(st.category.label.uppercase(), style = FoType.small.copy(fontSize = 11.sp, color = if (st.big) Fo.Gold else Fo.Muted), modifier = Modifier.width(84.dp), maxLines = 1)
+                Text(st.headline, style = FoType.bodyStrong.copy(fontSize = 13.sp), maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+            }
+        }
+    }
+}
+
 /** Messages from staff and the wire, built from what happened this week. */
 @Composable
 private fun InboxPanel(c: Career, act: HubActions) {
@@ -257,7 +285,7 @@ private fun InboxPanel(c: Career, act: HubActions) {
         }
         c.event?.let { add(Triple("Locker room", it.title, Screen.LockerRoom)) }
         rst.weekLog.take(2).forEach { add(Triple("Recruiting coordinator", it, Screen.Hub(HubTab.RECRUIT))) }
-        (c.lastWeekSummary + c.news).take(3).forEach { add(Triple("Around the country", it, null)) }
+        if (c.desk.stories.isEmpty()) (c.lastWeekSummary + c.news).take(3).forEach { add(Triple("Around the country", it, null)) }
     }.take(5)
     if (items.isEmpty()) return
     Panel("Inbox") {
@@ -522,10 +550,20 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             }
             Text("Real = what the sport uses that year: 12 teams in 2026, 24 teams from 2027.", style = FoType.small.copy(color = Fo.Muted))
         }
+        SectionLabel("Coach's clinic")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Clinic(Screen.Hub(HubTab.CAREER))) }) {
+            Text("${vm.clinic.doneCount} of ${vm.clinic.total} lessons finished", style = FoType.bodyStrong)
+            Text("Lessons on every system, plus film-room reps for reading defenses.", style = FoType.small.copy(color = Fo.Muted))
+        }
         SectionLabel("Coaching staff")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Staff) }) {
             c.staff.sortedBy { it.role.ordinal }.forEach { co -> KeyValue("${co.role.label}: ${co.name}", "calling ${co.calling}") }
             Text("Tap to see your staff${if (c.role == com.pocketcoach.engine.model.Role.HC) " and hire coordinators" else ""}.", style = FoType.small.copy(color = Fo.Muted))
+        }
+        SectionLabel("Facilities")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Facilities) }) {
+            Text(facilitiesLine(c), style = FoType.bodyStrong)
+            Text("Tap to see your weight room, training room, indoor facility, football building and stadium${if (c.role == com.pocketcoach.engine.model.Role.HC) ", and fund upgrades" else ""}.", style = FoType.small.copy(color = Fo.Muted))
         }
         SectionLabel("Save")
         if (!confirmDelete) {

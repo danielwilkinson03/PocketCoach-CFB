@@ -51,6 +51,7 @@ object SeasonEngine {
         c.settings.playoffSize = 0
         startSeason(c)
         Pros.seedHistory(c, teamId)
+        Rivalries.state(c)
         return c
     }
 
@@ -223,6 +224,11 @@ object SeasonEngine {
         c.hotSeat = (c.hotSeat + if (won) -3 else if (oppRanked) 2 else 5).coerceIn(0, 100)
         val media = Media.context(c, game, sim)
         Media.afterGame(c, media)
+        // Rivalry games matter more to fans, boosters and the locker room.
+        if (game.rivalry.isNotEmpty() || Rivalries.series(c, game.homeId, game.awayId)?.trophy?.isNotEmpty() == true) {
+            c.hotSeat = (c.hotSeat + if (won) -2 else 4).coerceIn(0, 100)
+            c.chemistry = (c.chemistry + if (won) 3 else -2).coerceIn(0, 100)
+        }
         val line = TopPlays.gameLine(c, game)
         val userClips = sim.highlights(3).mapNotNull { r -> Clip.of(r, sim, c.season, c.week, line, userGame = true, id = clipId(c, r.index)) }
         endWeek(c, userClips)
@@ -254,7 +260,9 @@ object SeasonEngine {
             val lr = c.ts(loser)?.rank ?: 0
             if (lr in 1..10) summary += "Upset! No. $lr ${c.info(loser).school} falls to ${c.info(g.winnerId()!!).school}, ${max(g.homeScore!!, g.awayScore!!)}-${min(g.homeScore!!, g.awayScore!!)}."
         }
-        c.lastWeekSummary = summary.take(5).toMutableList()
+        summary += c.legacy.pending.take(3)
+        c.legacy.pending.clear()
+        c.lastWeekSummary = summary.take(7).toMutableList()
         News.weekResults(c)
         if (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP || userClips.isNotEmpty()) {
             c.topPlays = TopPlays.build(c, userClips).toMutableList()
@@ -294,6 +302,11 @@ object SeasonEngine {
     }
 
     fun applyResult(c: Career, g: ScheduledGame) {
+        val headlines = Rivalries.recordGame(c, g)
+        if (headlines.isNotEmpty()) {
+            if (g.involves(c.userTeamId)) headlines.forEach { c.news.add(0, it) } else c.legacy.pending += headlines
+            headlines.forEach { News.rivalry(c, g, it) }
+        }
         val h = c.ts(g.homeId)
         val a = c.ts(g.awayId)
         val hs = g.homeScore!!
@@ -371,6 +384,7 @@ object SeasonEngine {
     fun reviewSeason(c: Career) {
         if (c.history.any { it.season == c.season }) return
         c.phase = SeasonPhase.REVIEW
+        Rivalries.closeSeason(c)
         Goals.evaluate(c)
         val met = c.goals.count { it.met == true }
         val total = c.goals.size

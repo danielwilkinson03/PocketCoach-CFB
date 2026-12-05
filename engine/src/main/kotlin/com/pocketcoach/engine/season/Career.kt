@@ -207,7 +207,9 @@ class Career(
     var userFilm: com.pocketcoach.engine.sim.TendencyFilm? = null,
     /** Press conferences and player storylines (save version 6+). */
     var media: MediaState = MediaState(),
-    /** Plays the user starred to keep (save version 8+), newest first. */
+    /** Rivalry series, trophies, win streaks and program history (save version 8+; built from the data pack on first use). */
+    var legacy: LegacyState = LegacyState(),
+    /** Plays the user starred to keep (save version 9+), newest first. */
     var savedHighlights: MutableList<com.pocketcoach.engine.sim.Clip> = mutableListOf(),
     /** The national Top 5 plays of the latest week, best first. */
     var topPlays: MutableList<com.pocketcoach.engine.sim.Clip> = mutableListOf(),
@@ -225,7 +227,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 8
+        const val CURRENT_SAVE_VERSION = 9
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
@@ -249,6 +251,6 @@ class LiveGameLog(
      * unfinished game from older rules is set aside and that week's game starts fresh. Old saves read as 1.
      */
     val rules: Int = 1,
-    /** Games started in save version 8+ draw plays with their own dice; older games replay the old way. */
+    /** Games started in save version 9+ draw plays with their own dice; older games replay the old way. */
     val separateAnimRng: Boolean = false,
 )

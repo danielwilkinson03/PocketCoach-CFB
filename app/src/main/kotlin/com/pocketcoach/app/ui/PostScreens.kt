@@ -51,6 +51,16 @@ fun PostGameScreen(vm: AppViewModel) {
                     TeamBadge(home, 44.dp)
                 }
                 Text(if (userWon) "WIN" else "LOSS", style = PcType.title.copy(color = if (userWon) Pc.Good else Pc.Bad))
+                vm.career?.let { c ->
+                    val s = com.pocketcoach.engine.season.Rivalries.series(c, home.id, away.id)
+                    if (s != null && s.trophy.isNotEmpty()) {
+                        val opp = if (home.id == c.userTeamId) away else home
+                        Text(
+                            if (userWon) "🏆 The ${s.trophy} belongs to ${c.userTeam.school}" else "🏆 The ${s.trophy} goes to ${opp.school}",
+                            style = PcType.bodyStrong.copy(color = Pc.Gold),
+                        )
+                    }
+                }
             }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
                 val hl = sim.highlights(5)

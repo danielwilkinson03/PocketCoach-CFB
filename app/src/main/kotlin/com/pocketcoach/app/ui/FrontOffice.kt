@@ -339,9 +339,9 @@ fun TrendChart(series: List<Pair<Color, List<Int>>>, modifier: Modifier = Modifi
                 val y = size.height * (1f - v.coerceIn(0, 100) / 100f)
                 if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
             }
-            drawPath(path, color, style = Stroke(width = 4f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+            drawPath(path, color, style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
             val last = pts.last()
-            drawCircle(color, 6f, Offset((n - 1) * step, size.height * (1f - last.coerceIn(0, 100) / 100f)))
+            drawCircle(color, 3.5.dp.toPx(), Offset((n - 1) * step, size.height * (1f - last.coerceIn(0, 100) / 100f)))
         }
     }
 }

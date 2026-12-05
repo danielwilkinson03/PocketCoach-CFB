@@ -337,7 +337,7 @@ fun ScheduleTab(c: Career, act: HubActions) {
 @Composable
 fun RankingsTab(c: Career, act: HubActions) {
     var view by rememberSaveable { mutableStateOf("Top 25") }
-    val confs = listOf("Top 25") + c.teamInfo.map { it.conference }.distinct()
+    val confs = listOf("Top 25", c.userTeam.conference) + c.teamInfo.map { it.conference }.distinct().filter { it != c.userTeam.conference }.sorted()
     Column(Modifier.fillMaxSize()) {
         LeagueTabs(HubTab.RANKINGS, act)
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {

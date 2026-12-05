@@ -220,10 +220,13 @@ fun DepthChartContent(c: Career, act: HubActions, initial: Position? = null) {
             }
             val starters = com.pocketcoach.engine.data.RosterGen.startersAt(pos)
             val list = WeekPlanner.ordered(c, pos)
-            // The decision that matters: the last starting spot against the next men up.
-            val cands = list.drop((starters - 1).coerceAtLeast(0)).take(3)
+            // The decision that matters: a hurt starter, or else the last starting spot, against the next men up.
+            val hurt = list.take(starters).firstOrNull { it.injured }
+            val cands = if (hurt != null) listOf(hurt) + list.drop(starters).filter { !it.injured }.take(2)
+            else list.drop((starters - 1).coerceAtLeast(0)).take(3)
+            val slot = if (hurt != null) list.indexOf(hurt) else starters - 1
             if (cands.size >= 2) {
-                Panel(if (starters == 1) "Starter vs backups" else "Last starting spot vs backups", Modifier.padding(horizontal = 16.dp)) {
+                Panel(if (hurt != null) "Replace ${shortName(hurt.name)} (injured)" else if (starters == 1) "Starter vs backups" else "Last starting spot vs backups", Modifier.padding(horizontal = 16.dp)) {
                     val skills = positionSkills(cands.first()).map { it.first }
                     CompareGrid(
                         columns = cands.map { p -> Triple(shortName(p.name), "${p.year.label} · ${if (p.injured) "inj ${p.injuryWeeks}w" else "en ${WeekPlanner.projectedEnergy(c, p)}"}", p.overall) },
@@ -231,10 +234,15 @@ fun DepthChartContent(c: Career, act: HubActions, initial: Position? = null) {
                             listOf("Energy" to cands.map { p -> if (p.injured) 0 else WeekPlanner.projectedEnergy(c, p) }),
                         picked = 0,
                     )
-                    if (cands.size >= 2 && cands[1].overall > cands[0].overall && !cands[1].injured || cands[0].injured) {
+                    val best = cands.drop(1).filter { !it.injured }.maxByOrNull { it.overall }
+                    if (best != null && (cands[0].injured || best.overall > cands[0].overall)) {
                         Box(Modifier.padding(12.dp)) {
-                            BigButton("Start ${shortName(cands[1].name)}", Modifier.fillMaxWidth(), gold = true) {
-                                act.update { WeekPlanner.moveTo(it, pos, cands[1].id, starters - 1) }
+                            BigButton("Start ${shortName(best.name)}", Modifier.fillMaxWidth(), gold = true) {
+                                act.update {
+                                    // Swap: the backup takes this spot and the player he replaces drops to first backup.
+                                    WeekPlanner.moveTo(it, pos, best.id, slot)
+                                    WeekPlanner.moveTo(it, pos, cands[0].id, starters)
+                                }
                             }
                         }
                     }

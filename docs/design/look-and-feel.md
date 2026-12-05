@@ -77,11 +77,45 @@ feel), and the dots are the real simulation, not decoration:
 - Gameplay rules for this belong to the play-calling design; this section sets
   how it looks and that tells must be visible on the field.
 
-## Off-field screens (decided 2026-12-05)
-Recruiting, practice, depth chart, schedule and other menus use a **calmer
-"studio show" version** of the broadcast style:
-- Same navy backgrounds, Oswald + Inter fonts and team colors.
-- No score bar, no gold banners, fewer bold upper-case headings.
-- Built for scanning long lists: clear rows, generous spacing, sortable columns.
-- Gold is kept for the one most important action or highlight on a screen.
-- Game day switches to the full broadcast look, so games feel like an event.
+## Off-field screens: "Front Office" (decided 2026-12-05, replaces the "studio show" look)
+Daniel wanted the menus to feel like a full management sim, not a phone game. He picked
+direction D ("Front Office") with the analysis panels from direction F. Mockups:
+https://claude.ai/artifact/4iDPb34cRwvCMRjcRcDVy1
+
+Everything away from the field (home, squad, depth chart, recruiting, league, career,
+offseason, menus) uses it. Game day keeps the full broadcast look above, so games feel like an event.
+
+**Look**
+- Graphite, not navy: background `#111316`, top and bottom bars `#0D0F12`, panels `#181B1F`,
+  raised rows `#1F2328`, panel borders `#2A2F36`, row dividers `#22262C`.
+- Text `#ECEEF1`, secondary `#A3AAB4`, muted `#7D8590`.
+- Status colors: good `#6CC28A`, needs-you amber `#E5B04A`, bad `#E0645F`.
+  The other team in comparisons is blue `#6C8FD6`.
+- The user's team color (from the data folder, lightened until it reads on graphite) is the
+  accent: the one main action per screen, the selected tab underline, links, and "you" in charts.
+- Type: **IBM Plex Sans** for text and tables, Plex at condensed width for small caps labels and
+  column headers, **JetBrains Mono** for numbers in analysis panels. All free, open license.
+- Flat panels with 1 dp hairline borders and 4 dp corners. No big rounded cards, no gold
+  buttons, no emoji or star glyphs (star ratings are small squares).
+
+**Layout**
+- Top bar on every section: team logo, title, "season · week · record · rank", and a
+  **Continue** button (goes to game day, or to next week on a bye). Detail screens get a back arrow.
+- Bottom navigation with five thin line icons: Home, Squad, Recruiting, League, Career.
+  Schedule and rankings live together under League.
+- Text sub-tabs with an accent underline switch views inside a section (Roster / Depth chart /
+  Locker room, My board / Find prospects / NIL, Schedule / Rankings & standings).
+- Lists are tables: column headers in small caps, one row per player, team or prospect,
+  hairline dividers, rows at least 48 dp tall.
+- Home is: next match (with a ratings table for both teams), the matchup read, preparation
+  (practice, game plan, depth chart, locker room as rows with a "Staff do the rest" link),
+  an inbox from your staff and the wire, and season goals with the hot seat.
+
+**Analysis panels** (from direction F, shown where you make a decision)
+- Matchup on Home: model win probability, projected score, and unit edges (run game, pass
+  game, protection, run defense, pass defense, pass rush) as bars that grow toward whoever
+  has the edge. The worst mismatch is flagged in amber.
+- Depth chart: the starter (or last starting spot) side by side with the next two backups,
+  skill by skill, best value in each row lit, with a one-tap "Start" when a backup is better.
+- Prospect page: a line chart of his interest in you and in the top rival over recent weeks,
+  scouted skills as rating bars, and his wants graded for you and the leading school.

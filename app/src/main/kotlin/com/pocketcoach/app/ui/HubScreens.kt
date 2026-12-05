@@ -158,7 +158,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                             Text(info.school, style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         val ovr = t?.let { if (it.rating > 0) it.rating else it.strength }
-                        listOf(t?.record ?: "–" to 0.32f, (t?.rank?.takeIf { it in 1..25 }?.toString() ?: "–") to 0.26f, (ovr?.toString() ?: "–") to 0.28f,
+                        listOf((t?.record ?: "–") to 0.32f, (t?.rank?.takeIf { it in 1..25 }?.toString() ?: "–") to 0.26f, (ovr?.toString() ?: "–") to 0.28f,
                             (t?.offense?.toString() ?: "–") to 0.28f, (t?.defense?.toString() ?: "–") to 0.28f).forEachIndexed { k, (txt, w) ->
                             Text(txt, style = if (k == 2) FoType.bodyStrong.copy(fontWeight = FontWeight.SemiBold) else FoType.body.copy(color = if (k < 2) Fo.Text2 else Fo.Text),
                                 modifier = Modifier.weight(w), textAlign = TextAlign.End)

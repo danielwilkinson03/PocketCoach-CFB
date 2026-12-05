@@ -139,6 +139,14 @@ show. Nothing on screen is invented after the fact.
 - Clock rules follow college football (clock stops on incompletions, out of
   bounds, and briefly on first downs, etc.).
 - **Timeouts:** 3 per half, used by whoever controls game management (see Roles).
+- **Blowouts:** once a game is out of reach (about 35 up in the 3rd quarter, 24 up
+  in the 4th), coaches send in the backups and send the starters back if it gets
+  close again. A team protecting a big lead runs the ball and milks the clock; a
+  team trailing late goes to a sideline-throwing two-minute drill.
+- **Realism targets:** results are tuned to real college numbers and checked by
+  tests over hundreds of simulated games (`SimRealismTest`): about 26-28 points,
+  62% completions and 2-3 sacks per team in an even game; an elite team beats a
+  bottom team or FCS school by about 45 (like 52-3), not by 100+.
 
 ## Roles in the game (decided)
 | | Calls offense | Calls defense | Big decisions |

@@ -96,6 +96,7 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
         }
         Text(weekLabel.uppercase(), style = PcType.label)
         ClinicTipCard(vm, Screen.Hub())
+        PressCard(vm, c)
         if (game != null) {
             val oppId = game.opponentOf(c.userTeamId)
             val opp = c.info(oppId)
@@ -201,6 +202,7 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
             Text("Hot seat", style = PcType.small)
             Meter(c.hotSeat, color = if (c.hotSeat >= 70) Pc.Bad else if (c.hotSeat >= 45) Pc.Gold else Pc.Good)
         }
+        StorylinesCard(vm, c)
         SectionLabel("News around the country")
         NewsTeaser(vm, c)
         SectionLabel("Recruiting")
@@ -351,6 +353,10 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
                     }
                     Text("${p.overall}", style = PcType.headline.copy(color = Pc.Gold))
                 }
+            }
+            c.media.storylines.filter { it.playerId == p.id && it.season == c.season }.forEach { st ->
+                SectionLabel(st.kind.label)
+                PcCard(Modifier.fillMaxWidth()) { st.chapters.forEach { Text("• $it", style = PcType.small) } }
             }
             SectionLabel("Physical")
             PcCard(Modifier.fillMaxWidth()) {

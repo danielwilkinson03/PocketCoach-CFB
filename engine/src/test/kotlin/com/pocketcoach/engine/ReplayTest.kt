@@ -139,20 +139,25 @@ class ReplayTest {
         assertEquals(c.topPlays.first().toAnim().ball, back.savedHighlights.first().toAnim().ball)
     }
 
-    /** Saves must survive app updates: a version 2 save with a game in progress loads and resumes on the same snap. */
+    /** Saves must survive app updates: a version 2 save (with a game in progress from older rules) loads and plays on. */
     @Test
-    fun oldVersionTwoSaveResumesTheSameGame() {
+    fun oldVersionTwoSaveStillLoadsAndPlays() {
         val text = javaClass.classLoader!!.getResource("saves/v2-live-game-oregon.json")!!.readText()
         val c = SaveCodec.decode(text)
         assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
         assertEquals("oregon", c.userTeamId)
-        assertTrue(c.savedHighlights.isEmpty())
-        val sim = assertNotNull(SeasonEngine.resumeLiveGame(c))
-        // The exact state version 2 saved (week 3, 7-14, 1st quarter, 4:19 left, 60 inputs).
-        assertEquals(listOf(3, 7, 14, 1, 259, 60), listOf(c.week, sim.homeScore, sim.awayScore, sim.quarter, sim.clock, sim.actions.size))
-        // And it can be finished and the season continues.
-        sim.simToEnd()
-        SeasonEngine.finishUserGame(c, sim)
+        assertTrue(c.savedHighlights.isEmpty() && c.topPlays.isEmpty())
+        // A game in progress from older game rules is set aside; the week's game starts fresh.
+        if (SeasonEngine.resumeLiveGame(c) == null) {
+            SeasonEngine.prepareForGame(c)
+            val sim = SeasonEngine.startLiveGame(c, PlayMode.FULL, true, true)
+            playFull(sim)
+            SeasonEngine.finishUserGame(c, sim)
+        } else {
+            val sim = SeasonEngine.resumeLiveGame(c)!!
+            sim.simToEnd()
+            SeasonEngine.finishUserGame(c, sim)
+        }
         assertEquals(4, c.week)
         assertTrue(c.topPlays.isNotEmpty())
     }

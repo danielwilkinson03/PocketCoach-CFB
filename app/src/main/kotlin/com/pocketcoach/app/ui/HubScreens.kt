@@ -427,6 +427,8 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Text("${vm.clinic.doneCount} of ${vm.clinic.total} lessons finished", style = PcType.bodyStrong)
             Text("Lessons on every system, plus film-room reps for reading defenses.", style = PcType.small.copy(color = Pc.Muted))
         }
+        SectionLabel("Text and colors")
+        AccessibilityCard(vm)
         SectionLabel("Coaching staff")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Staff) }) {
             c.staff.sortedBy { it.role.ordinal }.forEach { co -> KeyValue("${co.role.label}: ${co.name}", "calling ${co.calling}") }
@@ -440,6 +442,10 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
         SectionLabel("Save")
         if (!confirmDelete) {
             SmallButton("Switch save file (slot ${vm.slot})", Modifier.fillMaxWidth()) { vm.toTitle() }
+            Gap(6.dp)
+            BackupToFileButton(vm, "PocketCoach-${c.userTeam.abbr}-${c.season}.json")
+            Text("Saves are also backed up to your Google account automatically, if backup is on in your phone's settings.",
+                style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.padding(vertical = 4.dp))
             Gap(6.dp)
             SmallButton("Delete this career", Modifier.fillMaxWidth()) { confirmDelete = true }
         } else {

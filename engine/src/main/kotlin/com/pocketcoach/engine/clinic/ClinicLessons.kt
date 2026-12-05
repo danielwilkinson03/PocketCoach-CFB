@@ -21,7 +21,7 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
 object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, callSheet, createPlay,
+            welcome, savesSettings, gameDay, callingPlays, callSheet, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, selfScout,
             callingDefense, bigDecisions,
             week, newsDesk, shortcuts, rivalries, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
@@ -154,7 +154,7 @@ object ClinicLessons {
                 "Pausing",
                 listOf(
                     "The pause button stops both clocks but hides the field and the play menus, so you can't study the defense for free.",
-                    "From the pause menu you can switch to Full game or sim the rest of the game. Closing the app mid-game is safe: it picks up on the same snap.",
+                    "From the pause menu you can switch to Full game or sim the rest of the game, or open the box score, play-by-play and drive chart. Closing the app mid-game is safe: it picks up on the same snap.",
                 ),
             ),
         ),
@@ -163,6 +163,44 @@ object ClinicLessons {
                 "You're up 4 with three minutes left. Which tempo helps most?",
                 listOf("Hurry-up", "Normal", "Milk clock"),
                 2, "Milk clock lets the play clock run down before the snap, so the game clock burns while you hold the lead.",
+            ),
+        ),
+    )
+
+    private val replayAndStats = ClinicLesson(
+        id = "replay_stats", chapter = ClinicChapter.GAME_DAY, title = "Replays, highlights and the box score",
+        summary = "Watch any play again, keep your best ones, and read the stats mid-game.",
+        pages = listOf(
+            ClinicPage(
+                "Instant replay",
+                listOf(
+                    "After a play, tap REPLAY on the field to watch it again. Big plays open in slow motion.",
+                    "Use the ¼× and ½× buttons and the slider to study how a route got open or where a blitz came from. Both clocks stop while you watch.",
+                    "In the pause menu's Plays tab, any play with a ▶ can be replayed, even ones the sim ran for you.",
+                ),
+            ),
+            ClinicPage(
+                "Keep your best plays",
+                listOf(
+                    "Tap Save to my highlights in any replay. Up to 40 plays stay in your save; the oldest drop off.",
+                    "Every week the Highlights card on the week screen shows the national Top 5 plays from the biggest games. Your own best plays can make the list.",
+                ),
+            ),
+            ClinicPage(
+                "Box score and drive chart",
+                listOf("Pause any time and open the tabs. The same tabs are on the final screen."),
+                Table(listOf(
+                    "Box score" to "Score by quarter, team stats, 3rd and 4th downs, penalties, time of possession, player stats.",
+                    "Plays" to "Every snap, newest first, grouped by drive.",
+                    "Drives" to "Each possession on a mini field: where it started, where it ended and how.",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "What happens to the clocks while you watch a replay mid-game?",
+                listOf("They keep running", "They stop", "Only the play clock runs"), 1,
+                "Both clocks stop during a replay, just like pausing.",
             ),
         ),
     )

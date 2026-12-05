@@ -47,7 +47,10 @@ object SaveCodec {
         { it },
         // 9 -> 10: custom playbook (plays drawn in the play editor). Defaults to empty.
         { it },
-        // 10 -> 11: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
+        // 10 -> 11: instant replay and highlights (starred plays, national Top 5). New fields default to empty;
+        // a game saved mid-game keeps replaying with its original dice (LiveGameLog.separateAnimRng = false).
+        { it },
+        // 11 -> 12: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
     )

@@ -7,8 +7,14 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Awards & history** screen (Career tab): Heisman watch and national stat leaders during the season, then awards night after the conference title games (Heisman with full voting, 18 more real player awards, 5 coaching awards including the Broyles for assistants), All-America 1st/2nd/3rd teams and all-conference honors for every conference.
 - **Record books** for every school and for all of FBS (single game, season, career; real NCAA FBS records to chase), **Ring of Honor** for every school (real Heisman winners plus your career's greats), **College Football Hall of Fame** (3-season wait), and your coaching Hall of Fame résumé.
 - Player cards show honors and career totals. Defensive stats (tackles, sacks, interceptions) are now tracked in games. New coach's clinic lesson: "Awards, records and legacy".
-- Save format version 11 (version 10 saves load and keep playing).
+- Save format version 12 (version 11 saves load and keep playing).
 - Simplified: computer-vs-computer games get box scores built from the final score, not snap by snap. School record books start empty at the start of a career (real school record books aren't in the free data); real national records held by a school's player are shown in its book.
+
+## Instant replay, highlights and live box score (December 2026)
+- **Instant replay**: every play's dots are recorded; REPLAY on the field shows the last play, and any play in the play-by-play can be watched again with slow motion and a scrubber. Clocks stop during a replay.
+- **Highlights**: star any replay to keep it (up to 40). National **Top 5 plays of the week** from the week's biggest games (played out snap by snap by the real engine) plus your own game, on the week hub and a Highlights screen.
+- **Pause menu stats**: live box score (line score, team stats with 3rd/4th downs, penalties, time of possession, player stats, scoring), play-by-play grouped by drive, and a drive chart. The final box score screen uses the same tabs and lists the game's top plays.
+- Save format version 11 (new fields only). Games saved mid-game in older builds resume on the exact same snap.
 
 ## Next version (in progress)
 
@@ -83,7 +89,7 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Press conferences and storylines (December 2026)
 - **Press conferences**: preseason media days (one question) and a short presser after every game (two one-tap questions, or walk off with "no more questions"). Questions fit what happened: big wins, close losses, blowouts, a QB who threw picks, a defense that got shredded, a star's big day, a rivalry or top-10 game next, a hot seat, recruits in the stands. Answers really matter: team chemistry (which the game sim uses), player morale (upset players play tired and are likelier to transfer), recruiting interest for your board, reputation and the hot seat. Guarantees and boasts are promises: win and you get a boost, lose and the hot seat jumps. Trash talk fires up next week's opponent (they play with high chemistry). Every answer is quoted in the news.
 - **Player storylines**: up to three live at once, shown on the Week tab, a Storylines screen and the player's page. Breakout watch (a young starter who keeps producing gets +3 ratings), Heisman watch (a star's big games add reputation; four of them makes him the front-runner and lifts recruiting), The road back (a starter returns from a long injury: chemistry and morale up), Homecoming (a road game in a starter's home state; win it and recruits from that state warm up), Transfer rumors (an unhappy player: sit down with him, give him a bigger role, or let him decide) and Senior Day (start a senior backup in the last home game).
-- Save format version 6 (adds the press and storyline state); older saves still load. Press quotes and storylines also appear in the news section under "Your team".
+- Save format version 7 (adds the press and storyline state); older saves still load. Press quotes and storylines also appear in the news section under "Your team".
 
 ## Version 0.2 (December 2026): Daniel's first feedback
 

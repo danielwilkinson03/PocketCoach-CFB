@@ -43,6 +43,7 @@ sealed interface Screen {
     data object Carousel : Screen
     data object Legacy : Screen
     data object Nil : Screen
+    data object Highlights : Screen
     data class CallSheet(val back: Screen) : Screen
     data class Pros(val back: Screen = Hub(HubTab.CAREER)) : Screen
     data class ProPlayer(val id: Int, val back: Screen) : Screen
@@ -244,6 +245,31 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         sound.stop()
         afterWeek()
     }
+
+    // ---------- highlights ----------
+
+    /** Star a play to keep it in My highlights. */
+    fun saveHighlight(clip: com.pocketcoach.engine.sim.Clip) {
+        haptics.tick()
+        update { SeasonEngine.saveHighlight(it, clip) }
+    }
+
+    fun removeHighlight(id: Long) {
+        update { c -> c.savedHighlights.removeAll { it.id == id } }
+    }
+
+    /** A clip of a play in the current game, for starring from a replay. */
+    fun clipOf(r: com.pocketcoach.engine.sim.PlayRecord): com.pocketcoach.engine.sim.Clip? {
+        val sim = game ?: return null
+        val c = career ?: return null
+        val home = sim.setup.home.info; val away = sim.setup.away.info
+        val line = "${away.school} ${if (sim.setup.neutralSite) "vs" else "at"} ${home.school}, ${c.season} ${com.pocketcoach.engine.season.TopPlays.weekLabel(c).lowercase()}"
+        return com.pocketcoach.engine.sim.Clip.of(r, sim, c.season, c.week, line, userGame = true, id = SeasonEngine.clipId(c, r.index))
+    }
+
+    fun clipIdOf(r: com.pocketcoach.engine.sim.PlayRecord): Long = career?.let { SeasonEngine.clipId(it, r.index) } ?: -1
+
+    fun isSaved(id: Long) = career?.savedHighlights?.any { it.id == id } == true
 
     /** What the last sim-ahead did and why it stopped; shown on the week hub until dismissed. */
     var simReport by mutableStateOf<SimReport?>(null)

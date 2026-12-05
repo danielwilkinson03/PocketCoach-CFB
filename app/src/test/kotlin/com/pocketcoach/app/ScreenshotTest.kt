@@ -322,4 +322,45 @@ class ScreenshotTest {
             }
         }
     }
+
+    /** A game well into the 2nd quarter, every snap recorded. */
+    private fun midGame(): GameSim {
+        val g = newGame()
+        var guard = 0
+        while ((g.quarter < 2 || g.clock > 300) && !g.isOver && guard++ < 600) {
+            when (g.pending()) {
+                is Pending.OffenseCall -> g.submitOffense(listOf("mesh", "inside_zone", "four_verts", "smash")[guard % 4], false, Tempo.NORMAL, 10)
+                is Pending.FourthDown -> g.decideFourth(com.pocketcoach.engine.sim.FourthDownChoice.PUNT)
+                is Pending.Pat -> g.decidePat(com.pocketcoach.engine.sim.PatChoice.KICK)
+                else -> g.simNext(false)
+            }
+        }
+        return g
+    }
+
+    private fun statsShot(tab: com.pocketcoach.app.ui.StatsTab) {
+        val g = midGame()
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.NavyDark).padding(16.dp)) {
+                    com.pocketcoach.app.ui.StatsTabs(tab) {}
+                    Column(Modifier.padding(top = 8.dp)) { com.pocketcoach.app.ui.GameStats(g, tab) {} }
+                }
+            }
+        }
+    }
+
+    @Test fun pauseBoxScore() = statsShot(com.pocketcoach.app.ui.StatsTab.BOX)
+    @Test fun pausePlayByPlay() = statsShot(com.pocketcoach.app.ui.StatsTab.PLAYS)
+    @Test fun pauseDriveChart() = statsShot(com.pocketcoach.app.ui.StatsTab.DRIVES)
+
+    @Test
+    fun instantReplay() {
+        val g = midGame()
+        val r = g.highlights(1).firstOrNull() ?: g.plays.last { it.canReplay }
+        val item = com.pocketcoach.app.ui.replayItemOf(r, g, null, 1L)!!
+        paparazzi.snapshot {
+            PocketCoachTheme { com.pocketcoach.app.ui.ReplayViewer(item, starred = false, onStar = {}, onClose = {}, handleBack = false) }
+        }
+    }
 }

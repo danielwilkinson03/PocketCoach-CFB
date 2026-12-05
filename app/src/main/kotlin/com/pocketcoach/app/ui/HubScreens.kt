@@ -193,6 +193,19 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
             Gap(14.dp)
             PreviewShowTeaser(vm, c)
         }
+        SectionLabel("Highlights")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Highlights) }) {
+            val top = c.topPlays.firstOrNull()
+            if (top != null) {
+                Text("TOP 5 PLAYS · ${c.topPlaysLabel.uppercase()}", style = PcType.label.copy(color = Pc.Gold))
+                Text("No. 1: ${top.title}", style = PcType.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(top.game, style = PcType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            } else {
+                Text("Top 5 plays of the week", style = PcType.bodyStrong)
+                Text("The first show arrives after this week's games.", style = PcType.small)
+            }
+            Text("${c.savedHighlights.size} saved plays · tap to watch", style = PcType.small.copy(color = Pc.Muted))
+        }
         SectionLabel("Season goals")
         PcCard(Modifier.fillMaxWidth()) {
             c.goals.forEach { g -> KeyValue(g.text, Goals.progress(c, g)) }

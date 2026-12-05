@@ -148,3 +148,20 @@ enum class Role(val label: String, val longLabel: String) {
     val callsOffenseByDefault get() = this == OC || this == HC
     val callsDefenseByDefault get() = this == DC
 }
+
+/** A pro team from the data pack's nfl.json (draft night and simulated pro careers). */
+@Serializable
+data class ProTeamInfo(
+    val id: String,
+    val city: String,
+    val name: String,
+    val conference: String,
+    val division: String,
+    val primaryColor: String,
+    val secondaryColor: String,
+) {
+    val fullName get() = "$city $name"
+}
+
+@Serializable
+data class ProLeaguePack(val league: String = "NFL", val note: String = "", val teams: List<ProTeamInfo> = emptyList())

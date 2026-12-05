@@ -36,6 +36,9 @@ object SaveCodec {
         { it },
         // 5 -> 6: press conferences and player storylines ("media"); the default is an empty media state.
         { it },
+        // 6 -> 7: NFL draft and pro careers (Career.pros), the DRAFT offseason step, alumni coaches and donors.
+        // New fields all have defaults; the school's NFL history is filled in at the next offseason.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

@@ -82,6 +82,10 @@ class OffseasonTest {
         assertTrue(incoming.isNotEmpty())
         val names = incoming.map { it.name }.toSet()
         SeasonEngine.advanceOffseason(c, Focus.PASSING)
+        // Draft night comes after spring practice, then the new season.
+        assertEquals(OffseasonStep.DRAFT, c.offseasonStep)
+        assertTrue(c.pros.drafts.isNotEmpty())
+        SeasonEngine.advanceOffseason(c)
         assertEquals(2027, c.season)
         assertEquals(OffseasonStep.NONE, c.offseasonStep)
         assertTrue(c.roster.size in 60..105, "roster within the limit (${c.roster.size})")

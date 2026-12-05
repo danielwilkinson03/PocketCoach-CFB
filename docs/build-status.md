@@ -3,6 +3,10 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Added after 0.2
+- **Weather and stadium pulse**: real kickoff times and stadium facts (domes, turf, altitude, crowd size), weather drawn from each stadium's real monthly climate (rain, downpours, snow, wind that changes with ends each quarter, cold, heat), shown on the week hub, game-day screen, under the score bar and on the field (rain/snow, night lights). Weather changes fumbles, drops, footing, deep accuracy, kick and punt distance, fatigue and computer play calling. A live home-crowd meter drives road false starts, "can't hear the call" delays, rattled quarterbacks, a home pass-rush jump, a shaking call screen and a crackling headset; road offenses can use a silent count. Crowd sound, rain and wind audio and vibration follow it. Post-game box score lists conditions and crowd-noise penalties. See `docs/design/game-day-play-calling.md`.
+  - Not yet: weather does not change during a game; stadium-specific traditions are not modeled.
+
 ## Version 0.2 (December 2026): Daniel's first feedback
 
 ### New or changed

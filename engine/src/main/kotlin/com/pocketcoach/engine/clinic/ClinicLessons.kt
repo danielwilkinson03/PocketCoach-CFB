@@ -531,6 +531,14 @@ object ClinicLessons {
                 ),
             ),
             ClinicPage(
+                "Player growth during the season",
+                listOf(
+                    "Like real college players, yours do most of their growing in the offseason. During the season a typical player gains only 1 or 2 overall, freshmen and fast developers a bit more, seniors less.",
+                    "Every team in the country grows by the same rules, so your opponents get better as the year goes on too.",
+                    "Your practice plan is a modest edge, not a shortcut: heavier weeks or a focus on a group grow players up to about 40% faster than the staff's normal week, at the cost of energy and injuries. A rested player still learns from game reps.",
+                ),
+            ),
+            ClinicPage(
                 "Game plan",
                 listOf(
                     "The scouting report lists the opponent's habits. Prepare up to 3 points, like \"Beat their blitz\". Calls that match get a small bonus in the game.",
@@ -550,6 +558,11 @@ object ClinicLessons {
                 "Your starters are exhausted before a big game. What helps most?",
                 listOf("Hard practice all week", "Light days or rest for tired groups", "Shuffle the whole depth chart"), 1,
                 "Light and rest days restore energy. Shuffling the depth chart costs group chemistry.",
+            ),
+            ClinicQuestion(
+                "You practice Hard every day all season. How much faster do your players grow than a rival's?",
+                listOf("Twice as fast or more", "Up to about 40% faster", "No faster at all"), 1,
+                "Practice gives a modest edge. Every team grows during the season, and most growth comes in the offseason.",
             ),
         ),
     )

@@ -64,18 +64,10 @@ object WeekPlanner {
             if (p.injured) return@map p
             val days = c.prep.practice[p.position.group] ?: emptyList()
             val rested = p.id in c.prep.rested
-            var r = p.ratings
             var injuryWeeks = 0
+            val practice = Development.practiceFactor(days, Development.focusCovers(c.prep.focus, p.position.group), rested)
+            val r = Development.growWeek(p, practice, growth, rng).ratings
             if (!rested) {
-                val devPoints = days.sumOf { it.dev } * (if (p.position.group in c.prep.focus.groups) 1.5 else 1.0)
-                val room = (p.potential - p.overall).coerceAtLeast(0)
-                val traitMult = when (p.devTrait) {
-                    com.pocketcoach.engine.model.DevTrait.FAST -> 1.4
-                    com.pocketcoach.engine.model.DevTrait.ELITE -> 1.8
-                    com.pocketcoach.engine.model.DevTrait.LATE_BLOOMER -> 0.8
-                    com.pocketcoach.engine.model.DevTrait.NORMAL -> 1.0
-                }
-                if (room > 0 && rng.nextDouble() < devPoints / 30.0 * traitMult * growth) r = SeasonEngine.boost(r, p.position, 1)
                 val injuryRisk = days.sumOf { it.injury } * (110 - p.ratings.injury) / 60.0 * injuryFactor
                 if (rng.nextDouble() < injuryRisk) {
                     injuryWeeks = 1 + rng.nextInt(3)

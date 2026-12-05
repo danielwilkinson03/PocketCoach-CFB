@@ -47,6 +47,9 @@ object SaveCodec {
         { it },
         // 9 -> 10: custom playbook (plays drawn in the play editor). Defaults to empty.
         { it },
+        // 10 -> 11: instant replay and highlights (starred plays, national Top 5). New fields default to empty;
+        // a game saved mid-game keeps replaying with its original dice (LiveGameLog.separateAnimRng = false).
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

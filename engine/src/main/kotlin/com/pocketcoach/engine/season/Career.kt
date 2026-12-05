@@ -220,6 +220,11 @@ class Career(
     var legacy: LegacyState = LegacyState(),
     /** Plays drawn in the play editor (save version 10+). */
     var customPlays: com.pocketcoach.engine.sim.CustomPlaybook = com.pocketcoach.engine.sim.CustomPlaybook(),
+    /** Plays the user starred to keep (save version 11+), newest first. */
+    var savedHighlights: MutableList<com.pocketcoach.engine.sim.Clip> = mutableListOf(),
+    /** The national Top 5 plays of the latest week, best first. */
+    var topPlays: MutableList<com.pocketcoach.engine.sim.Clip> = mutableListOf(),
+    var topPlaysLabel: String = "",
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -233,7 +238,9 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 10
+        const val CURRENT_SAVE_VERSION = 11
+        /** Most starred highlights kept; the oldest drop off. */
+        const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
     }
 }
@@ -257,4 +264,6 @@ class LiveGameLog(
     val rules: Int = 1,
     /** The custom playbook as it was at kickoff, so editing plays later never changes a saved game's replay. */
     val playbook: com.pocketcoach.engine.sim.CustomPlaybook? = null,
+    /** Games started in save version 11+ draw plays with their own dice; older games replay the old way. */
+    val separateAnimRng: Boolean = false,
 )

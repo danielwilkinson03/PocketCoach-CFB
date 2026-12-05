@@ -125,7 +125,7 @@ class SeasonTest {
         assertEquals(text, SaveCodec.encode(back))
         assertEquals(c.week, back.week)
         assertEquals(c.roster.map { it.name }, back.roster.map { it.name })
-        if (System.getenv("WRITE_SAVE_FIXTURE") != null) File("src/test/resources/saves/v1.json").writeText(text)
+        if (System.getenv("WRITE_SAVE_FIXTURE") != null) File("src/test/resources/saves/v${Career.CURRENT_SAVE_VERSION}.json").writeText(text)
     }
 
     /** Saves must survive app updates: this file was written by save version 1 and must always load. */

@@ -34,7 +34,9 @@ object SaveCodec {
         // 4 -> 5: opponents learn your tendencies. New fields (userFilm, liveGame.scouting) default to off/empty,
         // so a game in progress from version 4 or older replays exactly as it was played.
         { it },
-        // 5 -> 6: NFL draft and pro careers (Career.pros), the DRAFT offseason step, alumni coaches and donors.
+        // 5 -> 6: press conferences and player storylines ("media"); the default is an empty media state.
+        { it },
+        // 6 -> 7: NFL draft and pro careers (Career.pros), the DRAFT offseason step, alumni coaches and donors.
         // New fields all have defaults; the school's NFL history is filled in at the next offseason.
         { it },
     )

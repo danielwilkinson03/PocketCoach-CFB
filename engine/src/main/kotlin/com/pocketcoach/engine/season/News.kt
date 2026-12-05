@@ -263,6 +263,10 @@ object News {
         while (d.stories.size > MAX_STORIES) d.stories.removeAt(d.stories.lastIndex)
     }
 
+    /** A story about your own program (press conference quotes, player storylines). */
+    fun yourTeam(c: Career, headline: String, body: String, big: Boolean = false) =
+        post(c, c.week, NewsCategory.YOUR_TEAM, headline, body, listOf(c.userTeamId), big)
+
     private fun once(c: Career, key: String): Boolean = c.desk.written.add(key)
 
     /** A story from the NFL side (Super Bowl, early entries, draft night), written once per key. */

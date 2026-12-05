@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays,
             safeties, tells, disguises, beatingLooks, selfScout,
             callingDefense, bigDecisions,
-            week, newsDesk, recruiting, nilPortal, facilities, career, nflDraft,
+            week, newsDesk, recruiting, nilPortal, facilities, media, career, nflDraft,
         )
     }
 
@@ -140,6 +140,14 @@ object ClinicLessons {
                     "Both clocks run in real time. The play clock ticks while you choose, and the game clock keeps running when college rules say it would.",
                     "If the play clock hits zero it's a delay of game. Your phone pulses like a heartbeat in the last 5 seconds.",
                     "Pick fast to save clock when you're behind. Use Milk clock tempo to burn it when you're ahead.",
+                ),
+            ),
+            ClinicPage(
+                "Blowouts and comebacks",
+                listOf(
+                    "Talent matters, but like a real Saturday: a great team beats a bad one by about 40 to 50, not by 100.",
+                    "Once a game is out of reach (about 35 up in the 3rd quarter or 24 up in the 4th) coaches send in the backups. If it gets close again, the starters come back.",
+                    "A team way ahead runs the ball and milks the clock. A team behind late goes to a two-minute drill: quick throws to the sideline so receivers can step out of bounds.",
                 ),
             ),
             ClinicPage(
@@ -629,6 +637,41 @@ object ClinicLessons {
                 "Which building matters most to recruits judging your facilities?",
                 listOf("Training room", "Football building", "Indoor practice facility"), 1,
                 "The football building weighs most in the facilities grade recruits see, and it makes official visits go better.",
+            ),
+        ),
+    )
+
+    private val media = ClinicLesson(
+        id = "press-storylines", chapter = ClinicChapter.PROGRAM, title = "Press conferences and storylines",
+        summary = "What you say at the podium matters.",
+        pages = listOf(
+            ClinicPage(
+                "At the podium",
+                listOf(
+                    "Before each season (media days) and after every game, reporters wait for you on the Week tab. It's one or two questions, one tap each, or walk off and nothing changes.",
+                    "Answers move team chemistry (which changes how your team plays), player morale (upset players play tired and may transfer), recruiting interest, your reputation and the hot seat. Each answer says what it will do.",
+                ),
+                Table(listOf(
+                    "Take the blame" to "Players rally, boosters grumble",
+                    "Blame the players" to "Less heat on you, locker room sours",
+                    "Guarantee a win" to "Win next game: big boost. Lose: hot seat jumps",
+                    "Trash talk an opponent" to "Your team is fired up, and so are they",
+                )),
+            ),
+            ClinicPage(
+                "Storylines",
+                listOf(
+                    "Up to three player stories run at once: a breakout, a Heisman run, a comeback from injury, a homecoming, transfer rumors or Senior Day.",
+                    "Some ask you to decide (start a senior on Senior Day, how to handle an unhappy player). Leave it a week and the hands-off choice is made for you.",
+                    "Stories pay off: a breakout adds ratings, a Heisman front-runner lifts recruiting, a homecoming win warms up recruits from that state.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You guaranteed a win, then lost. What happens?",
+                listOf("Nothing", "Your hot seat jumps and reputation drops", "The opponent gets a penalty"), 1,
+                "A broken promise heats up your seat and costs reputation. Keep it and you get the opposite.",
             ),
         ),
     )

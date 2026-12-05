@@ -21,10 +21,10 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
 object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays,
+            welcome, savesSettings, gameDay, callingPlays, createPlay,
             safeties, tells, disguises, beatingLooks, selfScout,
             callingDefense, bigDecisions,
-            week, newsDesk, recruiting, nilPortal, facilities, media, career, nflDraft,
+            week, newsDesk, rivalries, recruiting, nilPortal, facilities, media, career, nflDraft,
         )
     }
 
@@ -201,6 +201,64 @@ object ClinicLessons {
                 listOf("The red one", "The gold one", "The dashed one"),
                 1, "Gold is the first read. Red is a run path; dashed lines on defense are man coverage.",
                 OffArt("stick"),
+            ),
+        ),
+    )
+
+    private val createPlay = ClinicLesson(
+        id = "create_play", chapter = ClinicChapter.GAME_DAY, title = "Draw your own plays",
+        summary = "My Playbook: routes, motion, runs, tricks and your own defenses.", forRole = "Everyone",
+        pages = listOf(
+            ClinicPage(
+                "Open My Playbook",
+                listOf(
+                    "On the Team tab, tap MY PLAYBOOK, then NEW PLAY. Start from a formation (everyone blocks) or copy a playbook play and change it.",
+                    "Your plays live in your save. On game day they sit under the ★ My plays tab and in their normal tab.",
+                ),
+                OffArt("curl_flat"),
+            ),
+            ClinicPage(
+                "Give everyone a job",
+                listOf(
+                    "Drag a player to move him (everyone stays behind the line). Tap a receiver or back, then tap ✎ Draw and trace his route with your thumb, or pick one from the route tree.",
+                    "Block, Carry ball and Make 1st read finish the job. Gold numbers show the quarterback's progression.",
+                    "Motion: pick 〰 Motion and drag the player to where he should be at the snap. The zigzag is his motion; it plays out before the snap.",
+                ),
+            ),
+            ClinicPage(
+                "Runs, fakes and tricks",
+                listOf(
+                    "Give a back the ball, then aim the run lane and pick the blocking: zone, gap, outside, option or draw.",
+                    "Passes can add a play action fake. Trick plays (flea flicker, halfback pass, Philly Special, reverses...) sit in their own row.",
+                    "Call type sets the quarterback's drop and timing. It is worked out from your drawing, and you can change it.",
+                ),
+            ),
+            ClinicPage(
+                "Design a defense",
+                listOf(
+                    "Start from any defense, tap a defender and choose Rush, Zone or Man. Drag a zone bubble, or tap deep third, hook, flat and the rest.",
+                    "Your defenders still line up by rule against the offense, so the pre-snap look and disguises work like always.",
+                ),
+                DefArt("fire_zone"),
+            ),
+            ClinicPage(
+                "Your design is judged for real",
+                listOf(
+                    "Every route is run against the real coverage. The classic answers count: crossing routes beat man, three or four verticals stress Cover 3 but stall against quarters, quick throws beat the blitz, a corner over a flat beats Cover 2.",
+                    "A route drawn into the teeth of a zone stays covered, so test your plays and keep the ones that work.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You drew a play with two receivers crossing underneath. Which coverage does it hurt most?",
+                listOf("Man coverage", "Prevent", "Cover 4 quarters"),
+                0, "Crossers run away from defenders in man, and the bodies crossing get in their way.",
+            ),
+            ClinicQuestion(
+                "Where do your drawn plays show up on game day?",
+                listOf("Only in practice", "Under ★ My plays (and their normal tab)", "Nowhere until you buy them"),
+                1, "Saved plays go straight into your play-call screen.",
             ),
         ),
     )
@@ -607,6 +665,41 @@ object ClinicLessons {
                 "Where do you open this week's preview show?",
                 listOf("The ON AIR card on the Week screen", "The pause menu", "The depth chart"), 0,
                 "Tap the gold ON AIR card on the Week screen (or Preview show at the top of the news section).",
+            ),
+        ),
+    )
+
+    private val rivalries = ClinicLesson(
+        id = "rivalries", chapter = ClinicChapter.WEEK, title = "Rivalries, trophies and streaks",
+        summary = "Some games count for more.",
+        pages = listOf(
+            ClinicPage(
+                "Rivalry week",
+                listOf(
+                    "Real rivalries carry their real names and trophies. The week card and game day show the trophy, who holds it, the all-time series and the current streak.",
+                    "Every series starts from its real record through the 2025 season, and every game you play is added to it.",
+                ),
+            ),
+            ClinicPage(
+                "Why they matter",
+                listOf(
+                    "Beating a rival cools your hot seat and lifts team chemistry. Losing to one heats the seat more than a normal loss and hurts the locker room.",
+                    "Win a trophy and it goes into your trophy case on the Career tab, under Trophies & history. Your career trophy wins follow you from job to job.",
+                ),
+            ),
+            ClinicPage(
+                "Streaks and program history",
+                listOf(
+                    "Every school starts on its real win streak and keeps its all-time record, national and conference titles, and bowl and playoff record. Your seasons are added to them.",
+                    "Long streaks, snapped streaks and trophies changing hands make the news.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "What happens to your hot seat when you lose a rivalry game?",
+                listOf("Nothing extra", "It heats up more than a normal loss", "It cools down"), 1,
+                "Fans and boosters care most about the rival. A rivalry loss adds extra heat; a win takes some off.",
             ),
         ),
     )

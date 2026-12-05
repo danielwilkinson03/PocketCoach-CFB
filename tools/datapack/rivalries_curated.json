@@ -1,0 +1,910 @@
+{
+ "note": "Hand-picked real rivalries. wiki = Wikipedia article for the series record; name = what the game calls it; trophy = the real trophy the winner takes home (empty if none). group = trophies shared by more than two schools.",
+ "rivalries": [
+  {
+   "teams": [
+    "michigan",
+    "ohio-state"
+   ],
+   "name": "The Game",
+   "trophy": "",
+   "wiki": "Michigan–Ohio State football rivalry"
+  },
+  {
+   "teams": [
+    "alabama",
+    "auburn"
+   ],
+   "name": "Iron Bowl",
+   "trophy": "",
+   "wiki": "Iron Bowl"
+  },
+  {
+   "teams": [
+    "florida",
+    "georgia"
+   ],
+   "name": "Florida–Georgia Game",
+   "trophy": "Okefenokee Oar",
+   "wiki": "Florida–Georgia football rivalry"
+  },
+  {
+   "teams": [
+    "oklahoma",
+    "texas"
+   ],
+   "name": "Red River Rivalry",
+   "trophy": "Golden Hat",
+   "wiki": "Red River Rivalry"
+  },
+  {
+   "teams": [
+    "army",
+    "navy"
+   ],
+   "name": "Army–Navy Game",
+   "trophy": "",
+   "wiki": "Army–Navy Game",
+   "group": "cic"
+  },
+  {
+   "teams": [
+    "notre-dame",
+    "usc"
+   ],
+   "name": "Notre Dame–USC",
+   "trophy": "Jeweled Shillelagh",
+   "wiki": "Notre Dame–USC football rivalry"
+  },
+  {
+   "teams": [
+    "florida",
+    "florida-state"
+   ],
+   "name": "Sunshine Showdown",
+   "trophy": "",
+   "wiki": "Florida–Florida State football rivalry"
+  },
+  {
+   "teams": [
+    "clemson",
+    "south-carolina"
+   ],
+   "name": "Palmetto Bowl",
+   "trophy": "Hardee's Trophy",
+   "wiki": "Clemson–South Carolina rivalry"
+  },
+  {
+   "teams": [
+    "georgia",
+    "georgia-tech"
+   ],
+   "name": "Clean, Old-Fashioned Hate",
+   "trophy": "Governor's Cup",
+   "wiki": "Clean, Old-Fashioned Hate"
+  },
+  {
+   "teams": [
+    "oregon",
+    "oregon-state"
+   ],
+   "name": "Oregon–Oregon State",
+   "trophy": "Platypus Trophy",
+   "wiki": "Oregon–Oregon State football rivalry"
+  },
+  {
+   "teams": [
+    "washington",
+    "washington-state"
+   ],
+   "name": "Apple Cup",
+   "trophy": "Apple Cup",
+   "wiki": "Apple Cup"
+  },
+  {
+   "teams": [
+    "lsu",
+    "texas-a-m"
+   ],
+   "name": "LSU–Texas A&M",
+   "trophy": "",
+   "wiki": "LSU–Texas A&M football rivalry"
+  },
+  {
+   "teams": [
+    "mississippi-state",
+    "ole-miss"
+   ],
+   "name": "Egg Bowl",
+   "trophy": "Golden Egg",
+   "wiki": "Egg Bowl"
+  },
+  {
+   "teams": [
+    "alabama",
+    "tennessee"
+   ],
+   "name": "Third Saturday in October",
+   "trophy": "",
+   "wiki": "Third Saturday in October"
+  },
+  {
+   "teams": [
+    "minnesota",
+    "wisconsin"
+   ],
+   "name": "Paul Bunyan's Axe",
+   "trophy": "Paul Bunyan's Axe",
+   "wiki": "Minnesota–Wisconsin football rivalry"
+  },
+  {
+   "teams": [
+    "iowa",
+    "iowa-state"
+   ],
+   "name": "Cy-Hawk Series",
+   "trophy": "Cy-Hawk Trophy",
+   "wiki": "Iowa–Iowa State football rivalry"
+  },
+  {
+   "teams": [
+    "michigan",
+    "michigan-state"
+   ],
+   "name": "Michigan–Michigan State",
+   "trophy": "Paul Bunyan Trophy",
+   "wiki": "Michigan–Michigan State football rivalry"
+  },
+  {
+   "teams": [
+    "indiana",
+    "purdue"
+   ],
+   "name": "Old Oaken Bucket",
+   "trophy": "Old Oaken Bucket",
+   "wiki": "Old Oaken Bucket"
+  },
+  {
+   "teams": [
+    "kansas",
+    "kansas-state"
+   ],
+   "name": "Sunflower Showdown",
+   "trophy": "Governor's Cup",
+   "wiki": "Sunflower Showdown"
+  },
+  {
+   "teams": [
+    "texas",
+    "texas-a-m"
+   ],
+   "name": "Lone Star Showdown",
+   "trophy": "",
+   "wiki": "Texas–Texas A&M football rivalry"
+  },
+  {
+   "teams": [
+    "byu",
+    "utah"
+   ],
+   "name": "Holy War",
+   "trophy": "",
+   "wiki": "Holy War (BYU–Utah)"
+  },
+  {
+   "teams": [
+    "arizona",
+    "arizona-state"
+   ],
+   "name": "Duel in the Desert",
+   "trophy": "Territorial Cup",
+   "wiki": "Territorial Cup"
+  },
+  {
+   "teams": [
+    "ucla",
+    "usc"
+   ],
+   "name": "UCLA–USC",
+   "trophy": "Victory Bell",
+   "wiki": "UCLA–USC rivalry"
+  },
+  {
+   "teams": [
+    "california",
+    "stanford"
+   ],
+   "name": "The Big Game",
+   "trophy": "Stanford Axe",
+   "wiki": "Big Game (American football)"
+  },
+  {
+   "teams": [
+    "pittsburgh",
+    "west-virginia"
+   ],
+   "name": "Backyard Brawl",
+   "trophy": "",
+   "wiki": "Backyard Brawl"
+  },
+  {
+   "teams": [
+    "nc-state",
+    "north-carolina"
+   ],
+   "name": "North Carolina–NC State",
+   "trophy": "",
+   "wiki": "North Carolina–NC State football rivalry"
+  },
+  {
+   "teams": [
+    "virginia",
+    "virginia-tech"
+   ],
+   "name": "Commonwealth Clash",
+   "trophy": "Commonwealth Cup",
+   "wiki": "Virginia–Virginia Tech football rivalry"
+  },
+  {
+   "teams": [
+    "kentucky",
+    "louisville"
+   ],
+   "name": "Governor's Cup",
+   "trophy": "Governor's Cup",
+   "wiki": "Kentucky–Louisville football rivalry"
+  },
+  {
+   "teams": [
+    "florida-state",
+    "miami"
+   ],
+   "name": "Florida State–Miami",
+   "trophy": "",
+   "wiki": "Florida State–Miami football rivalry"
+  },
+  {
+   "teams": [
+    "oklahoma",
+    "oklahoma-state"
+   ],
+   "name": "Bedlam",
+   "trophy": "",
+   "wiki": "Bedlam Series"
+  },
+  {
+   "teams": [
+    "auburn",
+    "georgia"
+   ],
+   "name": "Deep South's Oldest Rivalry",
+   "trophy": "",
+   "wiki": "Deep South's Oldest Rivalry"
+  },
+  {
+   "teams": [
+    "ohio-state",
+    "penn-state"
+   ],
+   "name": "Ohio State–Penn State",
+   "trophy": "",
+   "wiki": "Ohio State–Penn State football rivalry"
+  },
+  {
+   "teams": [
+    "kansas",
+    "missouri"
+   ],
+   "name": "Border War",
+   "trophy": "",
+   "wiki": "Border War (Kansas–Missouri rivalry)"
+  },
+  {
+   "teams": [
+    "iowa",
+    "nebraska"
+   ],
+   "name": "Heroes Game",
+   "trophy": "Heroes Trophy",
+   "wiki": "Iowa–Nebraska football rivalry"
+  },
+  {
+   "teams": [
+    "boise-state",
+    "fresno-state"
+   ],
+   "name": "Battle for the Milk Can",
+   "trophy": "Milk Can",
+   "wiki": "Boise State–Fresno State football rivalry"
+  },
+  {
+   "teams": [
+    "iowa",
+    "minnesota"
+   ],
+   "name": "Floyd of Rosedale",
+   "trophy": "Floyd of Rosedale",
+   "wiki": "Iowa–Minnesota football rivalry"
+  },
+  {
+   "teams": [
+    "michigan",
+    "minnesota"
+   ],
+   "name": "Little Brown Jug",
+   "trophy": "Little Brown Jug",
+   "wiki": "Little Brown Jug (college football trophy)"
+  },
+  {
+   "teams": [
+    "illinois",
+    "northwestern"
+   ],
+   "name": "Land of Lincoln Trophy",
+   "trophy": "Land of Lincoln Trophy",
+   "wiki": "Illinois–Northwestern football rivalry"
+  },
+  {
+   "teams": [
+    "iowa",
+    "wisconsin"
+   ],
+   "name": "Heartland Trophy",
+   "trophy": "Heartland Trophy",
+   "wiki": "Iowa–Wisconsin football rivalry"
+  },
+  {
+   "teams": [
+    "minnesota",
+    "nebraska"
+   ],
+   "name": "$5 Bits of Broken Chair",
+   "trophy": "$5 Bits of Broken Chair Trophy",
+   "wiki": "Minnesota–Nebraska football rivalry"
+  },
+  {
+   "teams": [
+    "minnesota",
+    "penn-state"
+   ],
+   "name": "Governor's Victory Bell",
+   "trophy": "Governor's Victory Bell",
+   "wiki": "Governor's Victory Bell"
+  },
+  {
+   "teams": [
+    "illinois",
+    "ohio-state"
+   ],
+   "name": "Illibuck",
+   "trophy": "Illibuck Trophy",
+   "wiki": "Illinois–Ohio State football rivalry"
+  },
+  {
+   "teams": [
+    "illinois",
+    "purdue"
+   ],
+   "name": "Purdue Cannon",
+   "trophy": "Purdue Cannon",
+   "wiki": "Illinois–Purdue football rivalry"
+  },
+  {
+   "teams": [
+    "michigan-state",
+    "penn-state"
+   ],
+   "name": "Land Grant Trophy",
+   "trophy": "Land Grant Trophy",
+   "wiki": "Michigan State–Penn State football rivalry"
+  },
+  {
+   "teams": [
+    "indiana",
+    "michigan-state"
+   ],
+   "name": "Old Brass Spittoon",
+   "trophy": "Old Brass Spittoon",
+   "wiki": "Indiana–Michigan State football rivalry"
+  },
+  {
+   "teams": [
+    "michigan-state",
+    "notre-dame"
+   ],
+   "name": "Megaphone Trophy",
+   "trophy": "Megaphone Trophy",
+   "wiki": "Michigan State–Notre Dame football rivalry"
+  },
+  {
+   "teams": [
+    "notre-dame",
+    "purdue"
+   ],
+   "name": "Shillelagh Trophy",
+   "trophy": "Shillelagh Trophy",
+   "wiki": "Notre Dame–Purdue football rivalry"
+  },
+  {
+   "teams": [
+    "navy",
+    "notre-dame"
+   ],
+   "name": "Navy–Notre Dame",
+   "trophy": "",
+   "wiki": "Navy–Notre Dame football rivalry"
+  },
+  {
+   "teams": [
+    "notre-dame",
+    "stanford"
+   ],
+   "name": "Legends Trophy",
+   "trophy": "Legends Trophy",
+   "wiki": "Notre Dame–Stanford football rivalry"
+  },
+  {
+   "teams": [
+    "byu",
+    "utah-state"
+   ],
+   "name": "Old Wagon Wheel",
+   "trophy": "Old Wagon Wheel",
+   "wiki": "BYU–Utah State football rivalry"
+  },
+  {
+   "teams": [
+    "utah",
+    "utah-state"
+   ],
+   "name": "Battle of the Brothers",
+   "trophy": "",
+   "wiki": "Utah–Utah State football rivalry"
+  },
+  {
+   "teams": [
+    "colorado",
+    "colorado-state"
+   ],
+   "name": "Rocky Mountain Showdown",
+   "trophy": "Centennial Cup",
+   "wiki": "Rocky Mountain Showdown"
+  },
+  {
+   "teams": [
+    "new-mexico",
+    "new-mexico-state"
+   ],
+   "name": "Rio Grande Rivalry",
+   "trophy": "Maloof Trophy",
+   "wiki": "New Mexico–New Mexico State football rivalry"
+  },
+  {
+   "teams": [
+    "nevada",
+    "unlv"
+   ],
+   "name": "Battle for the Fremont Cannon",
+   "trophy": "Fremont Cannon",
+   "wiki": "Nevada–UNLV football rivalry"
+  },
+  {
+   "teams": [
+    "colorado-state",
+    "wyoming"
+   ],
+   "name": "Border War",
+   "trophy": "Bronze Boot",
+   "wiki": "Colorado State–Wyoming football rivalry"
+  },
+  {
+   "teams": [
+    "smu",
+    "tcu"
+   ],
+   "name": "Battle for the Iron Skillet",
+   "trophy": "Iron Skillet",
+   "wiki": "Battle for the Iron Skillet"
+  },
+  {
+   "teams": [
+    "baylor",
+    "tcu"
+   ],
+   "name": "Revivalry",
+   "trophy": "",
+   "wiki": "Baylor–TCU football rivalry"
+  },
+  {
+   "teams": [
+    "houston",
+    "rice"
+   ],
+   "name": "Bayou Bucket",
+   "trophy": "Bayou Bucket",
+   "wiki": "Bayou Bucket Classic"
+  },
+  {
+   "teams": [
+    "southern-miss",
+    "tulane"
+   ],
+   "name": "Battle for the Bell",
+   "trophy": "The Bell",
+   "wiki": "Southern Miss–Tulane football rivalry"
+  },
+  {
+   "teams": [
+    "lsu",
+    "ole-miss"
+   ],
+   "name": "Magnolia Bowl",
+   "trophy": "Magnolia Bowl Trophy",
+   "wiki": "LSU–Ole Miss football rivalry"
+  },
+  {
+   "teams": [
+    "alabama",
+    "lsu"
+   ],
+   "name": "Alabama–LSU",
+   "trophy": "",
+   "wiki": "Alabama–LSU football rivalry"
+  },
+  {
+   "teams": [
+    "arkansas",
+    "lsu"
+   ],
+   "name": "Battle for the Boot",
+   "trophy": "Golden Boot",
+   "wiki": "Arkansas–LSU football rivalry"
+  },
+  {
+   "teams": [
+    "arkansas",
+    "texas-a-m"
+   ],
+   "name": "Southwest Classic",
+   "trophy": "Southwest Classic Trophy",
+   "wiki": "Arkansas–Texas A&M football rivalry"
+  },
+  {
+   "teams": [
+    "arkansas",
+    "missouri"
+   ],
+   "name": "Battle Line Rivalry",
+   "trophy": "Battle Line Trophy",
+   "wiki": "Arkansas–Missouri football rivalry"
+  },
+  {
+   "teams": [
+    "kentucky",
+    "tennessee"
+   ],
+   "name": "Kentucky–Tennessee",
+   "trophy": "",
+   "wiki": "Kentucky–Tennessee football rivalry"
+  },
+  {
+   "teams": [
+    "tennessee",
+    "vanderbilt"
+   ],
+   "name": "Tennessee–Vanderbilt",
+   "trophy": "",
+   "wiki": "Tennessee–Vanderbilt football rivalry"
+  },
+  {
+   "teams": [
+    "florida",
+    "tennessee"
+   ],
+   "name": "Florida–Tennessee",
+   "trophy": "",
+   "wiki": "Florida–Tennessee football rivalry"
+  },
+  {
+   "teams": [
+    "duke",
+    "north-carolina"
+   ],
+   "name": "Battle for the Victory Bell",
+   "trophy": "Victory Bell",
+   "wiki": "Victory Bell (Duke–North Carolina)"
+  },
+  {
+   "teams": [
+    "boston-college",
+    "notre-dame"
+   ],
+   "name": "Holy War",
+   "trophy": "Ireland Trophy",
+   "wiki": "Boston College–Notre Dame football rivalry"
+  },
+  {
+   "teams": [
+    "south-florida",
+    "ucf"
+   ],
+   "name": "War on I-4",
+   "trophy": "",
+   "wiki": "South Florida–UCF football rivalry"
+  },
+  {
+   "teams": [
+    "bowling-green",
+    "toledo"
+   ],
+   "name": "Battle of I-75",
+   "trophy": "Battle of I-75 Trophy",
+   "wiki": "Battle of I-75 (college football)"
+  },
+  {
+   "teams": [
+    "cincinnati",
+    "miami-oh"
+   ],
+   "name": "Battle for the Victory Bell",
+   "trophy": "Victory Bell",
+   "wiki": "Victory Bell (Cincinnati–Miami)"
+  },
+  {
+   "teams": [
+    "central-michigan",
+    "western-michigan"
+   ],
+   "name": "Central Michigan–Western Michigan",
+   "trophy": "",
+   "wiki": "Central Michigan–Western Michigan football rivalry"
+  },
+  {
+   "teams": [
+    "akron",
+    "kent-state"
+   ],
+   "name": "Battle for the Wagon Wheel",
+   "trophy": "Wagon Wheel",
+   "wiki": "Wagon Wheel (Akron–Kent State)"
+  },
+  {
+   "teams": [
+    "oregon",
+    "washington"
+   ],
+   "name": "Oregon–Washington",
+   "trophy": "",
+   "wiki": "Oregon–Washington football rivalry"
+  },
+  {
+   "teams": [
+    "iowa-state",
+    "kansas-state"
+   ],
+   "name": "Farmageddon",
+   "trophy": "",
+   "wiki": "Iowa State–Kansas State football rivalry"
+  },
+  {
+   "teams": [
+    "south-alabama",
+    "troy"
+   ],
+   "name": "Battle for the Belt",
+   "trophy": "The Belt",
+   "wiki": "Battle for the Belt"
+  },
+  {
+   "teams": [
+    "middle-tennessee",
+    "western-kentucky"
+   ],
+   "name": "100 Miles of Hate",
+   "trophy": "",
+   "wiki": "Middle Tennessee–Western Kentucky football rivalry"
+  },
+  {
+   "teams": [
+    "new-mexico-state",
+    "utep"
+   ],
+   "name": "Battle of I-10",
+   "trophy": "Silver Spade",
+   "wiki": "Battle of I-10"
+  },
+  {
+   "teams": [
+    "air-force",
+    "army"
+   ],
+   "name": "Air Force–Army",
+   "trophy": "",
+   "wiki": "Air Force–Army football rivalry",
+   "group": "cic"
+  },
+  {
+   "teams": [
+    "air-force",
+    "navy"
+   ],
+   "name": "Air Force–Navy",
+   "trophy": "",
+   "wiki": "Air Force–Navy football rivalry",
+   "group": "cic"
+  },
+  {
+   "teams": [
+    "louisiana",
+    "ul-monroe"
+   ],
+   "name": "Battle on the Bayou",
+   "trophy": "",
+   "wiki": "Louisiana–Louisiana–Monroe football rivalry"
+  },
+  {
+   "teams": [
+    "appalachian-state",
+    "georgia-southern"
+   ],
+   "name": "Deeper Than Hate",
+   "trophy": "",
+   "wiki": "Appalachian State–Georgia Southern football rivalry"
+  },
+  {
+   "teams": [
+    "east-carolina",
+    "marshall"
+   ],
+   "name": "East Carolina–Marshall",
+   "trophy": "",
+   "wiki": "East Carolina–Marshall football rivalry"
+  },
+  {
+   "teams": [
+    "memphis",
+    "ole-miss"
+   ],
+   "name": "Memphis–Ole Miss",
+   "trophy": "",
+   "wiki": "Memphis–Ole Miss football rivalry"
+  },
+  {
+   "teams": [
+    "hawaii",
+    "byu"
+   ],
+   "name": "Hawaiʻi–BYU",
+   "trophy": "",
+   "wiki": "BYU–Hawaii football rivalry"
+  },
+  {
+   "teams": [
+    "fresno-state",
+    "san-diego-state"
+   ],
+   "name": "Battle for the Old Oil Can",
+   "trophy": "Old Oil Can",
+   "wiki": "Fresno State–San Diego State football rivalry"
+  },
+  {
+   "teams": [
+    "san-jose-state",
+    "fresno-state"
+   ],
+   "name": "Valley Trophy",
+   "trophy": "Valley Trophy",
+   "wiki": "Fresno State–San Jose State football rivalry"
+  },
+  {
+   "teams": [
+    "texas",
+    "texas-tech"
+   ],
+   "name": "Chancellor's Spurs",
+   "trophy": "Chancellor's Spurs",
+   "wiki": "Texas–Texas Tech football rivalry"
+  },
+  {
+   "teams": [
+    "oklahoma-state",
+    "texas-tech"
+   ],
+   "name": "Oklahoma State–Texas Tech",
+   "trophy": "",
+   "wiki": "Oklahoma State–Texas Tech football rivalry"
+  },
+  {
+   "teams": [
+    "georgia",
+    "south-carolina"
+   ],
+   "name": "Georgia–South Carolina",
+   "trophy": "",
+   "wiki": "Georgia–South Carolina football rivalry"
+  },
+  {
+   "teams": [
+    "clemson",
+    "georgia"
+   ],
+   "name": "Clemson–Georgia",
+   "trophy": "",
+   "wiki": "Clemson–Georgia football rivalry"
+  },
+  {
+   "teams": [
+    "miami",
+    "florida"
+   ],
+   "name": "Florida–Miami",
+   "trophy": "",
+   "wiki": "Florida–Miami football rivalry"
+  },
+  {
+   "teams": [
+    "maryland",
+    "virginia"
+   ],
+   "name": "Maryland–Virginia",
+   "trophy": "",
+   "wiki": "Maryland–Virginia football rivalry"
+  },
+  {
+   "teams": [
+    "penn-state",
+    "pittsburgh"
+   ],
+   "name": "Keystone Classic",
+   "trophy": "",
+   "wiki": "Penn State–Pittsburgh football rivalry"
+  },
+  {
+   "teams": [
+    "boston-college",
+    "syracuse"
+   ],
+   "name": "Boston College–Syracuse",
+   "trophy": "",
+   "wiki": "Boston College–Syracuse football rivalry"
+  },
+  {
+   "teams": [
+    "nebraska",
+    "oklahoma"
+   ],
+   "name": "Nebraska–Oklahoma",
+   "trophy": "",
+   "wiki": "Nebraska–Oklahoma football rivalry"
+  },
+  {
+   "teams": [
+    "colorado",
+    "nebraska"
+   ],
+   "name": "Colorado–Nebraska",
+   "trophy": "",
+   "wiki": "Colorado–Nebraska football rivalry"
+  },
+  {
+   "teams": [
+    "tulane",
+    "lsu"
+   ],
+   "name": "Battle for the Rag",
+   "trophy": "",
+   "wiki": "LSU–Tulane football rivalry"
+  }
+ ],
+ "groups": {
+  "cic": {
+   "name": "Commander-in-Chief's Trophy",
+   "teams": [
+    "air-force",
+    "army",
+    "navy"
+   ],
+   "wiki": "Commander-in-Chief's Trophy"
+  }
+ }
+}

@@ -77,6 +77,7 @@ fun App(vm: AppViewModel) {
         is Screen.News -> s.back
         is Screen.PreviewShow -> s.back
         Screen.Press, Screen.Storylines -> Screen.Hub()
+        Screen.Legacy -> Screen.Hub(HubTab.CAREER)
         Screen.Playbook -> Screen.Hub(HubTab.TEAM)
         else -> null
     }
@@ -109,6 +110,7 @@ fun App(vm: AppViewModel) {
         is Screen.PreviewShow -> com.pocketcoach.app.ui.PreviewShowScreen(vm, s.back)
         Screen.Press -> com.pocketcoach.app.ui.PressScreen(vm)
         Screen.Storylines -> com.pocketcoach.app.ui.StorylinesScreen(vm)
+        Screen.Legacy -> com.pocketcoach.app.ui.LegacyScreen(vm)
         Screen.Playbook -> com.pocketcoach.app.ui.PlaybookScreen(vm)
         is Screen.PlayEditor -> com.pocketcoach.app.ui.PlayEditorScreen(vm, s.offense)
     }

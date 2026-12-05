@@ -68,7 +68,7 @@ Daniel asked for a play editor with standard playbook tools and symbols. Built a
 - **Symbols**: circles offense, X's defense, arrows routes, gold first read, red runs and rushes, T blocks, zigzag motion, blue deep zones, yellow hooks, purple flats, dashed man.
 - **In the game**: drawn plays sit under a ★ My plays tab and in their concept tab. They are resolved player by player like any play: routes are matched against the real coverage, a drawn design gets the classic edges (crossers beat man, three or four verticals stress Cover 3 but stall against quarters, quick throws beat the blitz, high-low beats Cover 2), motion plays out before the snap and gives a small edge, especially against man.
 - **Call type** (the QB's drop and timing, the tab, the defense's pre-snap look) is worked out from the drawing and can be overridden.
-- Plays are saved with the career (save version 6). A game in progress keeps the playbook it kicked off with, so editing plays never changes a saved game.
+- Plays are saved with the career (save version 8). A game in progress keeps the playbook it kicked off with, so editing plays never changes a saved game.
 
 ## Reading the defense (and the offense)
 This is the heart of the game. What you see before the snap is real information.
@@ -142,6 +142,52 @@ show. Nothing on screen is invented after the fact.
 - Clock rules follow college football (clock stops on incompletions, out of
   bounds, and briefly on first downs, etc.).
 - **Timeouts:** 3 per half, used by whoever controls game management (see Roles).
+- **Blowouts:** once a game is out of reach (about 35 up in the 3rd quarter, 24 up
+  in the 4th), coaches send in the backups and send the starters back if it gets
+  close again. A team protecting a big lead runs the ball and milks the clock; a
+  team trailing late goes to a sideline-throwing two-minute drill.
+- **Realism targets:** results are tuned to real college numbers and checked by
+  tests over hundreds of simulated games (`SimRealismTest`): about 26-28 points,
+  62% completions and 2-3 sacks per team in an even game; an elite team beats a
+  bottom team or FCS school by about 45 (like 52-3), not by 100+.
+
+## Weather and stadium pulse (decided, December 2026)
+Daniel approved weather and crowd noise plus extra road-game pressure, as realistic as possible
+while staying fun.
+
+**Weather** comes from each stadium's real local climate (Open-Meteo history, by month) and the
+real kickoff time from the schedule, so a November night game in Wisconsin can snow and a
+September noon game in Florida is hot. Domes have no weather. The forecast shows on the week hub
+and the game-day screen, with plain-English notes on what it will do.
+- Rain and downpours: slippery ball (more fumbles and drops), worse footing on grass (fewer big
+  runs and less yards after the catch), shorter kicks. Artificial turf drains better.
+- Snow: bad footing, cold ball, kicks die.
+- Wind: deep balls wobble, kicks and punts carry with it or die into it. Teams switch ends every
+  quarter, so a strong wind matters by quarter. The 4th-down field goal button shows the real
+  chance including wind.
+- Cold: shorter kicks; warm-weather visitors handle the ball worse in the cold.
+- Heat: players tire faster. Altitude: kicks carry farther and low-altitude visitors tire faster.
+- Night games: louder crowds. The field is drawn under the lights; rain and snow fall on it.
+- Computer coaches run more and throw deep less in bad weather.
+
+**Stadium pulse** is the home crowd's energy (0 to 100: Calm, Loud, Rocking, Deafening, Stadium
+shaking), shown live under the score bar. It starts from program brand, real crowd size, night
+games, rivalries, ranked matchups and domes, rises with home big plays, sacks, turnovers and
+third-down stops, and falls with road scores and blowouts (fans leave). The home crowd hushes for
+its own offense; neutral sites stay fair. When the visitors have the ball a loud crowd causes:
+- false starts and "can't hear the call" delay penalties, worst on third and fourth down,
+- a rattled quarterback (less accurate, more so with low awareness),
+- a better jump for the home pass rush,
+- a shaking play-call screen and a crackling headset (staff advice cuts out) for you on the road,
+- slightly shorter, shakier road field goals.
+
+**Silent count:** on the road you can switch it on from the play-call screen. It cuts false starts
+and delays by more than half, but the line gets off the ball a step late (slightly worse
+blocking). Computer road teams use it when it gets loud. Your staff tells you when to use it.
+
+Sound and vibration follow the pulse: the crowd bed swells and rumbles, roars when it peaks, rain
+hisses and wind gusts; the phone gives a rolling buzz when a road crowd is deafening and a sharp
+double buzz on a false start.
 
 ## Roles in the game (decided)
 | | Calls offense | Calls defense | Big decisions |

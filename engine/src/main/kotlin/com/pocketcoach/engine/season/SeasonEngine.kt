@@ -49,6 +49,7 @@ object SeasonEngine {
         )
         c.settings.playoffSize = 0
         startSeason(c)
+        Pros.seedHistory(c, teamId)
         return c
     }
 
@@ -94,6 +95,7 @@ object SeasonEngine {
         Recruiting.state(c).let { st -> st.hoursPerWeek = (if (c.role == Role.HC) 50 else 25) + Staff.recruitingHours(c); st.hoursLeft = st.hoursPerWeek }
         updateRankings(c)
         News.seasonStart(c)
+        Media.mediaDays(c)
         c.news.add(0, "${c.season} season begins. ${c.userTeam.school} is ${rankText(c, c.userTeamId)} in the preseason poll.")
     }
 
@@ -144,8 +146,11 @@ object SeasonEngine {
         val userHome = game.homeId == c.userTeamId
         val me = userGameTeam(c, c.prep.gamePlan)
         val opp = opponentGameTeam(c, game.opponentOf(c.userTeamId))
+        // Bulletin-board material from your press conference fires them up.
+        if (Media.opponentFiredUp(c)) opp.chemistry = (opp.chemistry + 1).coerceAtMost(1)
         val callsOff = when (c.role) { Role.OC -> true; Role.DC -> false; Role.HC -> hcOffense }
         val callsDef = when (c.role) { Role.OC -> false; Role.DC -> true; Role.HC -> hcDefense }
+        val wx = GameDay.conditions(c, game)
         return GameSetup(
             home = if (userHome) me else opp,
             away = if (userHome) opp else me,
@@ -158,6 +163,8 @@ object SeasonEngine {
             neutralSite = game.neutral,
             adviceQuality = if (c.settings.advice) Staff.adviceQuality(c) else 0,
             ocTrust = (35 + c.reputation / 2).coerceIn(30, 85),
+            conditions = wx,
+            crowd = GameDay.crowd(c, game, wx),
             scouting = scouting,
             userFilm = if (scouting) c.userFilm else null,
             customPlays = playbook,
@@ -167,7 +174,7 @@ object SeasonEngine {
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
     fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {
         val sim = GameSim(gameSetup(c, mode, hcOffense, hcDefense))
-        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, playbook = c.customPlays)
+        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION, playbook = c.customPlays)
         return sim
     }
 
@@ -175,6 +182,7 @@ object SeasonEngine {
     fun resumeLiveGame(c: Career): GameSim? {
         val log = c.liveGame ?: return null
         if (log.season != c.season || log.week != c.week || c.userGameThisWeek() == null) { c.liveGame = null; return null }
+        if (log.rules != GameSim.RULES_VERSION) { c.liveGame = null; return null }
         return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays), log.actions) }.getOrNull()
     }
 
@@ -212,7 +220,10 @@ object SeasonEngine {
         c.news.add(0, "${if (won) "W" else "L"} $us-$them ${if (game.homeId == c.userTeamId) "vs" else "at"} ${opp.school}")
         val oppRanked = (c.ts(opp.id)?.rank ?: 0) in 1..25
         c.hotSeat = (c.hotSeat + if (won) -3 else if (oppRanked) 2 else 5).coerceIn(0, 100)
+        val media = Media.context(c, game, sim)
+        Media.afterGame(c, media)
         endWeek(c)
+        Media.pressAfterGame(c, media)
     }
 
     /** Advance a week where the user has no game (bye) or after their game. */
@@ -245,6 +256,7 @@ object SeasonEngine {
         c.week++
         c.prep = WeekPrep(practice = c.prep.practice, focus = c.prep.focus)
         WeekPlanner.maybeEvent(c, rng)
+        Media.weekStart(c)
         when {
             c.phase == SeasonPhase.REGULAR && c.week > c.regularWeeks -> {
                 c.phase = SeasonPhase.CONF_CHAMP
@@ -381,6 +393,8 @@ object SeasonEngine {
     fun beginOffseason(c: Career, accept: JobOffer?) {
         if (c.phase == SeasonPhase.OFFSEASON) return
         val rng = Random(c.worldSeed + c.season * 31L)
+        // The NFL season ends, then scouts grade every senior and junior (your juniors decide by January 15).
+        c.news.addAll(0, Pros.openOffseason(c).filter { it.contains("your", ignoreCase = true) || it.startsWith("Super Bowl") })
         // Prestige moves with results; next year's strength drifts toward what the program can sustain.
         for (t in c.teams) {
             val delta = (t.wins - 6) / 2 + (if (t.rank in 1..10) 2 else 0) + (if (c.champion == t.id) 3 else 0)
@@ -414,6 +428,7 @@ object SeasonEngine {
                 st.board += st.prospects.filter { it.committedTo == c.userTeamId }.map { it.id }
                 st.boosters.clear()
             }
+            Pros.changedSchool(c, oldTeam)
             c.news.add(0, "You are the new ${c.role.longLabel} at ${info.school} (leaving ${c.info(oldTeam).school}).")
         }
         c.fired = false
@@ -433,6 +448,7 @@ object SeasonEngine {
                     val p = c.roster.firstOrNull { it.id == r.playerId }
                     Recruiting.answerRaise(c, r, p != null && r.askK <= Recruiting.nilLeftK(c) / 3 && p.overall >= c.userTeam.overall - 4)
                 }
+                Pros.decideAll(c)
                 val leaving = Recruiting.openPortal(c)
                 if (leaving.isNotEmpty()) c.news.add(0, "${leaving.size} of your players entered the transfer portal.")
                 c.offseasonStep = OffseasonStep.PORTAL
@@ -450,7 +466,11 @@ object SeasonEngine {
                 c.news.add(0, "Signing Day: your class has ${Recruiting.incoming(c).count { !it.transfer }} recruits (No. ${Recruiting.classRank(c)} nationally); ${signed.size} signed today.")
                 c.offseasonStep = OffseasonStep.SPRING
             }
-            OffseasonStep.SPRING -> finishOffseason(c, springFocus ?: Focus.FUNDAMENTALS)
+            OffseasonStep.SPRING -> {
+                finishSpring(c, springFocus ?: Focus.FUNDAMENTALS)
+                c.offseasonStep = OffseasonStep.DRAFT
+            }
+            OffseasonStep.DRAFT -> startNextSeason(c)
         }
     }
 
@@ -471,18 +491,31 @@ object SeasonEngine {
     /** How many more players a position needs next season to reach the roster minimum. */
     fun needAt(c: Career, pos: Position): Int {
         val st = Recruiting.state(c)
-        val staying = c.roster.count { it.position == pos && it.year != ClassYear.SR && it.id !in st.departing }
+        val turningPro = Pros.declaredJuniorIds(c)
+        val staying = c.roster.count { it.position == pos && it.year != ClassYear.SR && it.id !in st.departing && it.id !in turningPro }
         val coming = Recruiting.incoming(c).count { it.position == pos }
         return (RosterGen.rosterShape[pos] ?: 0) + RosterGen.startersAt(pos) - staying - coming
     }
 
-    /** Spring practice ends the offseason: roster turnover, growth (extra for the spring focus), next season. */
+    /** Spring practice ends the offseason: roster turnover, growth (extra for the spring focus), the draft, next season. */
     fun finishOffseason(c: Career, springFocus: Focus) {
+        finishSpring(c, springFocus)
+        startNextSeason(c)
+    }
+
+    /** Spring game, roster turnover and growth, then the NFL Draft (late April). */
+    fun finishSpring(c: Career, springFocus: Focus) {
         val rng = Random(c.worldSeed + c.season * 37L)
         advanceRoster(c, rng, springFocus)
         c.depth = TeamFactory.bestDepth(c.roster).mapValues { it.value.toMutableList() }.toMutableMap()
         val star = c.roster.filter { it.year == ClassYear.FR }.maxByOrNull { it.overall }
         if (star != null) c.news.add(0, "Spring game: freshman ${star.position.label} ${star.name} (${star.overall}) turns heads.")
+        Pros.runDraft(c).take(4).forEach { c.news.add(0, it) }
+    }
+
+    /** After draft night: the new season begins. */
+    fun startNextSeason(c: Career) {
+        Pros.finishDraft(c)
         // New season, new roster: last year's film still counts, but less.
         c.userFilm = c.userFilm?.faded(0.5)
         c.season++
@@ -494,10 +527,11 @@ object SeasonEngine {
         val st = Recruiting.state(c)
         val leaving = mutableListOf<Player>()
         val staying = mutableListOf<Player>()
+        val turningPro = Pros.declaredJuniorIds(c)
         for (p in c.roster) {
             when {
                 p.year == ClassYear.SR -> leaving += p
-                p.year == ClassYear.JR && p.overall >= 82 && rng.nextDouble() < 0.4 -> leaving += p
+                p.id in turningPro -> leaving += p
                 p.id in st.departing -> leaving += p
                 else -> staying += p
             }

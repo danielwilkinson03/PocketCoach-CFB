@@ -29,6 +29,9 @@ class Coach(
     /** Yearly salary in $K. */
     val salaryK: Int,
     val age: Int,
+    /** A former player of the school coming home (his pro career id), and a line about him. */
+    val proId: Int = 0,
+    val alumNote: String = "",
 ) {
     val overall get() = (calling * 0.5 + recruiting * 0.25 + development * 0.25).roundToInt()
 }
@@ -117,6 +120,11 @@ object Staff {
         for (role in listOf(Role.OC, Role.DC)) {
             if (role == c.role) continue
             repeat(6) { i -> c.coachPool += makeCoach(role, (level - 8 + i * 5).coerceAtMost(95), rng, c) }
+            // Retired NFL alumni of the school who want to coach at home.
+            Pros.alumniCoaches(c, role, rng).forEach { co ->
+                c.coachPool += co
+                news += "${co.name} (${co.alumNote}) wants to coach at ${c.userTeam.school}. He's in your hiring pool as ${co.role.label}."
+            }
         }
         return news
     }
@@ -130,6 +138,7 @@ object Staff {
         replacing?.let { c.staff.remove(it) }
         c.staff += coach
         c.coachPool.remove(coach)
+        Pros.markReturned(c, coach.proId, "Hired as ${c.userTeam.abbr} ${coach.role.label} (${c.season + 1})")
         c.staffRating = c.staff.map { it.calling }.average().roundToInt()
         c.news.add(0, "You hired ${coach.name} (${coach.scheme.label}) as ${coach.role.longLabel}.")
         return null

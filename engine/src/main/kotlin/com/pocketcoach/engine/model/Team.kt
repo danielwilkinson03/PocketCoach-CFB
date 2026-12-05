@@ -66,6 +66,8 @@ data class PackGame(
     val date: String = "",
     val label: String = "",
     val fcsName: String = "",
+    /** Real kickoff time in UTC ("2026-09-05T19:00Z"), when known. */
+    val kickoff: String = "",
 )
 
 @Serializable
@@ -86,6 +88,42 @@ data class PackPlayer(
     val st: String = "",
     val no: String = "",
 )
+
+/** Typical weather for one month at a stadium, averaged over recent seasons (Open-Meteo archive). */
+@Serializable
+data class MonthClimate(
+    /** Average daily high and low, Fahrenheit. */
+    val high: Int,
+    val low: Int,
+    /** Share of days with rain (0.08 in or more), heavy rain (0.5 in or more) and snow. */
+    val rain: Double = 0.0,
+    val heavy: Double = 0.0,
+    val snow: Double = 0.0,
+    /** Average daily peak wind, mph. */
+    val wind: Int = 10,
+)
+
+/** A real stadium: roof, playing surface, location, size and local climate. */
+@Serializable
+data class VenueInfo(
+    val name: String,
+    val city: String = "",
+    val state: String = "",
+    val indoor: Boolean = false,
+    /** Artificial turf (false = natural grass). */
+    val turf: Boolean = false,
+    val elevationFt: Int = 0,
+    val lat: Double = 0.0,
+    /** IANA time zone ("America/New_York"), for local kickoff times. */
+    val timezone: String = "",
+    /** Biggest real crowd seen there this season (a stand-in for capacity). */
+    val capacity: Int = 0,
+    /** Month number ("9" = September) to typical weather. */
+    val climate: Map<String, MonthClimate> = emptyMap(),
+)
+
+@Serializable
+data class PackVenues(val venues: List<VenueInfo>)
 
 @Serializable
 data class PackBowl(val name: String, val fullName: String = "", val kind: String, val venue: String = "", val city: String = "", val date: String = "")
@@ -111,6 +149,22 @@ enum class Role(val label: String, val longLabel: String) {
     val callsDefenseByDefault get() = this == DC
 }
 
+/** A pro team from the data pack's nfl.json (draft night and simulated pro careers). */
+@Serializable
+data class ProTeamInfo(
+    val id: String,
+    val city: String,
+    val name: String,
+    val conference: String,
+    val division: String,
+    val primaryColor: String,
+    val secondaryColor: String,
+) {
+    val fullName get() = "$city $name"
+}
+
+@Serializable
+data class ProLeaguePack(val league: String = "NFL", val note: String = "", val teams: List<ProTeamInfo> = emptyList())
 /** A real rivalry from datapack/rivalries.json: series record through [PackRivalries.lastSeason]. teams[0] is "A". */
 @Serializable
 data class PackRivalry(

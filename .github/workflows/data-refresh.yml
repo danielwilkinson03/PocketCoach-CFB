@@ -12,20 +12,27 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     if: "!contains(github.event.head_commit.message, '[snapshot]')"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Put "[venues-only]" in the commit message to refresh only stadiums and climate (reuses the snapshot on the branch).
       - name: Fetch snapshot
-        # Put [history-only] in the commit message to skip the ESPN fetch and only refresh Wikipedia history.
-        if: "!contains(github.event.head_commit.message, '[history-only]')"
+        # Put [history-only] or [venues-only] in the commit message to skip the slow ESPN fetch.
+        if: "!contains(github.event.head_commit.message, '[venues-only]') && !contains(github.event.head_commit.message, '[history-only]')"
         run: |
           mkdir -p tools/datapack/raw
           python tools/datapack/fetch_espn.py 2>&1 | tee tools/datapack/raw/log.txt || true
+      - name: Fetch stadiums and climate
+        if: "!contains(github.event.head_commit.message, '[history-only]')"
+        timeout-minutes: 50
+        run: |
+          python tools/datapack/fetch_venues.py 2>&1 | tee tools/datapack/raw/venues_log.txt || true
       - name: Fetch program history and rivalry records (Wikipedia)
+        if: "!contains(github.event.head_commit.message, '[venues-only]')"
         run: |
           mkdir -p tools/datapack/raw/history
           python tools/datapack/fetch_history.py 2>&1 | tee tools/datapack/raw/history/log.txt || true

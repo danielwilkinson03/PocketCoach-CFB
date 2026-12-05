@@ -11,7 +11,20 @@ Update this file whenever a feature lands or a stub is replaced.
 - Week card and game day show the rivalry name, who holds the trophy, the series record and streak. The final score screen says where the trophy goes. Trophy changes and long streaks make the news and the weekly summary.
 - Rivalry games matter more: winning lowers the hot seat and lifts team chemistry, losing does the opposite.
 - New Trophies & history screen (Career tab): trophy case, trophies to win back, your career trophy wins, streaks, every rivalry's series card, your record against each opponent, and program history.
-- Save version 6. Older saves build their history the first time they load and count games already played that season.
+- Save version 8. Older saves build their history the first time they load and count games already played that season.
+
+## Weather and stadium pulse (December 2026)
+- **Weather and stadium pulse**: real kickoff times and stadium facts (domes, turf, altitude, crowd size), weather drawn from each stadium's real monthly climate (rain, downpours, snow, wind that changes with ends each quarter, cold, heat), shown on the week hub, game-day screen, under the score bar and on the field (rain/snow, night lights). Weather changes fumbles, drops, footing, deep accuracy, kick and punt distance, fatigue and computer play calling. A live home-crowd meter drives road false starts, "can't hear the call" delays, rattled quarterbacks, a home pass-rush jump, a shaking call screen and a crackling headset; road offenses can use a silent count. Crowd sound, rain and wind audio and vibration follow it. Post-game box score lists conditions and crowd-noise penalties. See `docs/design/game-day-play-calling.md`.
+  - Not yet: weather does not change during a game; stadium-specific traditions are not modeled.
+
+## NFL draft and pro careers (December 2026)
+- **Juniors weighing the NFL** on the first offseason screen: projected round and board rank, "Ask him to stay" or "His decision" (deadline January 15). The NFL season's Super Bowl and your alumni's honors are shown there too.
+- **Draft night** after spring practice: 257 picks revealed one by one (Next pick, Next of yours, End of round, Skip to the end), team-colored "on the clock" card, your players highlighted with a vibration, then your class and undrafted signings.
+- **Your players in the NFL** (Career tab): active and retired alumni, coached-by-you filter, draft history (your schools or first round), Super Bowl champions, and a career page per player with season-by-season stats and honors.
+- **Alumni coming home**: retired pros in the coordinator hiring pool and as NIL donors.
+- **NFL pipeline** recruiting motive, and draft projections on the player screen.
+- NFL teams live in `datapack/nfl.json` (hand-made, not fetched from ESPN yet). Only schools you've coached at (and first-rounders) get pro careers; other schools' picks are kept for the latest draft only.
+- Save version 7 (old saves get their school's NFL history at the next offseason).
 
 ## Opponents learn your tendencies (December 2026)
 - The computer coordinator tracks your calls (run/pass by down and distance, formations, run direction, repeated plays) and adjusts its own calls to beat your habits. Better coordinators adjust more. A balanced play caller is barely affected; spamming one play gets punished (defenders jump it).
@@ -42,6 +55,11 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Save backup and accessibility (December 2026)
 - **Save backup**: every save slot and the app settings are included in Android's automatic Google backup, so they come back after reinstalling the app or moving to a new phone (if backup is on in the phone's settings). The Career tab can also save a copy of the current career to a file you choose, and the title screen can restore a backup file into an empty slot.
 - **Accessibility**: text size (Normal, Large, Largest, on top of the phone's own font size) and colorblind-friendly colors, on the title screen and the Career tab. Colorblind mode uses the Okabe-Ito palette in play art, adds shape cues (filled first read, solid/dashed/dotted zones) and keeps a key under the play art, and shows good/bad results in blue/orange instead of green/red.
+
+## Press conferences and storylines (December 2026)
+- **Press conferences**: preseason media days (one question) and a short presser after every game (two one-tap questions, or walk off with "no more questions"). Questions fit what happened: big wins, close losses, blowouts, a QB who threw picks, a defense that got shredded, a star's big day, a rivalry or top-10 game next, a hot seat, recruits in the stands. Answers really matter: team chemistry (which the game sim uses), player morale (upset players play tired and are likelier to transfer), recruiting interest for your board, reputation and the hot seat. Guarantees and boasts are promises: win and you get a boost, lose and the hot seat jumps. Trash talk fires up next week's opponent (they play with high chemistry). Every answer is quoted in the news.
+- **Player storylines**: up to three live at once, shown on the Week tab, a Storylines screen and the player's page. Breakout watch (a young starter who keeps producing gets +3 ratings), Heisman watch (a star's big games add reputation; four of them makes him the front-runner and lifts recruiting), The road back (a starter returns from a long injury: chemistry and morale up), Homecoming (a road game in a starter's home state; win it and recruits from that state warm up), Transfer rumors (an unhappy player: sit down with him, give him a bigger role, or let him decide) and Senior Day (start a senior backup in the last home game).
+- Save format version 6 (adds the press and storyline state); older saves still load. Press quotes and storylines also appear in the news section under "Your team".
 
 ## Version 0.2 (December 2026): Daniel's first feedback
 
@@ -80,7 +98,7 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Game plan**: scouting report built from the opponent's real tendencies; pick up to 3 points for small in-game bonuses.
 - **Depth chart**: reorder with up/down arrows, Best lineup button, injury and fatigue warnings. OC/DC only edit their side.
 - **Locker room**: team chemistry meter, position-group chemistry, at most one event per week with 2-3 one-tap choices, morale faces.
-- **Game day**: Full game / Key moments / Quick sim. HC chooses to call offense, defense, both or neither. Broadcast score bar, real-time game clock and play clock (delay of game when it hits zero), 8 offense concept buttons with optional aim and tempo, "More" picks a formation, 6-7 defense calls. The field shows the defense's real pre-snap look (safeties, box count, press, blitz walk-ups, corner shading) with disguises; as DC you read the offense's formation. Every play is simulated player by player and shown as moving dots that are the real result. Staff advice in your ear. HC makes 4th-down and two-point decisions and calls timeouts. Pause hides the field and menus. College overtime rules.
+- **Game day**: Full game / Key moments / Quick sim. HC chooses to call offense, defense, both or neither. Broadcast score bar, real-time game clock and play clock (delay of game when it hits zero), 8 offense concept buttons with optional aim and tempo, "More" picks a formation, 6-7 defense calls. The field shows the defense's real pre-snap look (safeties, box count, press, blitz walk-ups, corner shading) with disguises; as DC you read the offense's formation. Every play is simulated player by player and shown as moving dots that are the real result. Staff advice in your ear. HC makes 4th-down and two-point decisions and calls timeouts. Pause hides the field and menus. College overtime rules. Scores and stats match real college football (tested over hundreds of sims); starters rest in blowouts.
 - **Season**: 12-game schedule (non-conference first, then conference), other games simulated each week, weekly Top 25, conference standings, conference title games, 12-team playoff with straight seeding, bowls.
 - **Season review and offseason**: goals graded, hot seat, firing by difficulty, reputation, job offers (stay or move, coordinators can get HC offers), graduation, early departures, player growth, staff-signed freshman class, prestige changes, next season.
 - **Saves**: autosave after every change; save format version 1 with a migration framework and a test that loads a version 1 save.

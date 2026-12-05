@@ -23,7 +23,7 @@ enum class SeasonPhase { REGULAR, CONF_CHAMP, POSTSEASON, REVIEW, OFFSEASON }
 
 /** Offseason calendar after the season review: portal (keep, then 3 days), signing day, spring practice. */
 @Serializable
-enum class OffseasonStep(val label: String) { NONE("Season"), PORTAL_KEEP("Keep your players"), PORTAL("Transfer portal"), SIGNING("Signing Day"), SPRING("Spring practice") }
+enum class OffseasonStep(val label: String) { NONE("Season"), PORTAL_KEEP("Keep your players"), PORTAL("Transfer portal"), SIGNING("Signing Day"), SPRING("Spring practice"), DRAFT("NFL Draft") }
 
 @Serializable
 enum class Intensity(val label: String, val load: Int, val dev: Int, val injury: Double) {
@@ -197,13 +197,17 @@ class Career(
     var coachPool: MutableList<Coach> = mutableListOf(),
     /** A game in progress: the setup seed and every call made so far, replayed on load. */
     var liveGame: LiveGameLog? = null,
+    /** NFL draft board, draft history and the pro careers of former players (save version 7+). */
+    var pros: ProState = ProState(),
     /** Your school's facilities and facilities fund (save version 3+); built from the data pack when missing. */
     var facilities: FacilityState? = null,
     /** News section: stories, last poll and the preview show's pick records (save version 4+). */
     var desk: NewsDesk = NewsDesk(),
     /** Your play-calling tendencies from recent games, which opponents study (save version 5+). */
     var userFilm: com.pocketcoach.engine.sim.TendencyFilm? = null,
-    /** Rivalry series, trophies, win streaks and program history (save version 6+; built from the data pack on first use). */
+    /** Press conferences and player storylines (save version 6+). */
+    var media: MediaState = MediaState(),
+    /** Rivalry series, trophies, win streaks and program history (save version 8+; built from the data pack on first use). */
     var legacy: LegacyState = LegacyState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -218,7 +222,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 6
+        const val CURRENT_SAVE_VERSION = 8
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
     }
 }
@@ -234,4 +238,10 @@ class LiveGameLog(
     val actions: MutableList<com.pocketcoach.engine.sim.GameAction> = mutableListOf(),
     /** Computer coaches learn your tendencies. False for games started before save version 5, so they replay unchanged. */
     val scouting: Boolean = false,
+    /**
+     * Which version of the game-sim rules recorded these inputs ([com.pocketcoach.engine.sim.GameSim.RULES_VERSION]).
+     * A rules change (like the realism rebalance) makes old inputs replay into a different game, so an
+     * unfinished game from older rules is set aside and that week's game starts fresh. Old saves read as 1.
+     */
+    val rules: Int = 1,
 )

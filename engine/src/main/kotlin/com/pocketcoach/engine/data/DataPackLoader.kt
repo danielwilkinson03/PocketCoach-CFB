@@ -6,6 +6,8 @@ import com.pocketcoach.engine.model.PackPlayer
 import com.pocketcoach.engine.model.PackPrograms
 import com.pocketcoach.engine.model.PackRivalries
 import com.pocketcoach.engine.model.PackSchedule
+import com.pocketcoach.engine.model.PackVenues
+import com.pocketcoach.engine.model.VenueInfo
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
@@ -31,14 +33,27 @@ object DataPackLoader {
         text("rosters.json")?.let { json.decodeFromString(MapSerializer(String.serializer(), ListSerializer(PackPlayer.serializer())), it) } ?: emptyMap()
     }
     private val bowlCache by lazy { text("bowls.json")?.let { json.decodeFromString(PackBowls.serializer(), it) } }
+    private val proCache by lazy { text("nfl.json")?.let { json.decodeFromString(com.pocketcoach.engine.model.ProLeaguePack.serializer(), it) } ?: com.pocketcoach.engine.model.ProLeaguePack() }
+
+    private val venueCache by lazy {
+        text("venues.json")?.let { json.decodeFromString(PackVenues.serializer(), it).venues } ?: emptyList()
+    }
+    private val venueByName by lazy { venueCache.associateBy { it.name.lowercase() } }
 
     private val rivalryCache by lazy { text("rivalries.json")?.let { json.decodeFromString(PackRivalries.serializer(), it) } }
     private val programCache by lazy { text("programs.json")?.let { json.decodeFromString(PackPrograms.serializer(), it) } }
 
     fun load(): DataPack = packCache
+    fun venues(): List<VenueInfo> = venueCache
+    /** A stadium by name ("Sanford Stadium"), or the main stadium in a city as a fallback. */
+    fun venue(name: String, city: String = ""): VenueInfo? =
+        venueByName[name.lowercase()].takeIf { name.isNotBlank() }
+            ?: venueCache.filter { city.isNotBlank() && it.city.equals(city, ignoreCase = true) }.maxByOrNull { it.capacity }
     fun rivalries(): PackRivalries? = rivalryCache
     fun programs(): PackPrograms? = programCache
     fun schedule(): PackSchedule? = scheduleCache
     fun rosters(): Map<String, List<PackPlayer>> = rosterCache
     fun bowls(): PackBowls? = bowlCache
+    /** The pro league (NFL teams) for the draft and pro careers. */
+    fun proLeague(): com.pocketcoach.engine.model.ProLeaguePack = proCache
 }

@@ -34,7 +34,12 @@ object SaveCodec {
         // 4 -> 5: opponents learn your tendencies. New fields (userFilm, liveGame.scouting) default to off/empty,
         // so a game in progress from version 4 or older replays exactly as it was played.
         { it },
-        // 5 -> 6: rivalry series, trophies, win streaks and program history (Career.legacy). Built from the
+        // 5 -> 6: press conferences and player storylines ("media"); the default is an empty media state.
+        { it },
+        // 6 -> 7: NFL draft and pro careers (Career.pros), the DRAFT offseason step, alumni coaches and donors.
+        // New fields all have defaults; the school's NFL history is filled in at the next offseason.
+        { it },
+        // 7 -> 8: rivalry series, trophies, win streaks and program history (Career.legacy). Built from the
         // data pack the first time the save is used, counting games already played this season.
         { it },
     )

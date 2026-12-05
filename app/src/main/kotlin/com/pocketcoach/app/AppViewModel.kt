@@ -40,12 +40,16 @@ sealed interface Screen {
     data object Carousel : Screen
     data object Legacy : Screen
     data object Nil : Screen
+    data class Pros(val back: Screen = Hub(HubTab.CAREER)) : Screen
+    data class ProPlayer(val id: Int, val back: Screen) : Screen
     data class Clinic(val back: Screen) : Screen
     data class ClinicLesson(val id: String, val back: Screen) : Screen
     data class ClinicDrill(val kind: com.pocketcoach.engine.clinic.DrillKind, val back: Screen) : Screen
     data object Facilities : Screen
     data class News(val back: Screen = Hub()) : Screen
     data class PreviewShow(val back: Screen = Hub()) : Screen
+    data object Press : Screen
+    data object Storylines : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {

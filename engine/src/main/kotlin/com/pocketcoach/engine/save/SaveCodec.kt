@@ -29,6 +29,8 @@ object SaveCodec {
         { it },
         // 2 -> 3: facility upgrades. Facilities are built from the school's data pack grade on first use.
         { it },
+        // 3 -> 4: news section (stories, poll movement, preview-show pick records). Starts empty.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

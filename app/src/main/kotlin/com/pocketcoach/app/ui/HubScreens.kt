@@ -109,7 +109,7 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
                     HGap()
                     Column(Modifier.weight(1f)) {
                         Text((if (game.neutral) "vs " else if (home) "vs " else "at ") + opp.school, style = PcType.title)
-                        if (game.rivalry.isNotBlank()) Text(game.rivalry.uppercase(), style = PcType.label.copy(color = Pc.Gold))
+                        RivalryBanner(c, c.userTeamId, oppId, game.rivalry)
                         val where = listOf(game.venue, game.city).filter { it.isNotBlank() }.joinToString(", ")
                         if (where.isNotBlank()) Text(where, style = PcType.small.copy(color = Pc.Muted), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(
@@ -399,6 +399,16 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             PcCard(Modifier.fillMaxWidth()) {
                 c.history.forEach { h -> KeyValue("${h.season} ${c.info(h.teamId).abbr} (${h.role.label})", "${h.wins}-${h.losses} · ${h.finish}") }
             }
+        }
+        SectionLabel("Trophies & history")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Legacy) }) {
+            val st = com.pocketcoach.engine.season.Rivalries.state(c)
+            val p = com.pocketcoach.engine.season.Rivalries.program(c, c.userTeamId)
+            val held = st.series.count { it.trophy.isNotEmpty() && it.holder == c.userTeamId } + st.groups.count { it.holder == c.userTeamId }
+            if (p != null) KeyValue(if (p.allTime) "All-time record" else "Record since ${p.firstSeason}", p.record)
+            KeyValue("Trophies in the case", "$held")
+            KeyValue("Your career trophy wins", "${st.trophyCase.size}")
+            Text("Tap for the trophy case, rivalry series records, streaks and program history.", style = PcType.small.copy(color = Pc.Muted))
         }
         SectionLabel("Settings")
         PcCard(Modifier.fillMaxWidth()) {

@@ -6,6 +6,16 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Trick plays and fakes (December 2026)
 - **Trick plays and fakes**: 10 trick plays in a new "Trick play" tab (flea flicker, halfback pass, WR pass, double pass, Philly Special, hook and ladder, reverse, double reverse, end-around, Statue of Liberty), drawn with every handoff and lateral. Defenses bite or sniff them out, and repeating a trick makes it easier to read. Fake punt and fake field goal on the 4th-down card; head coach picks deep, squib or onside kickoffs. Computer coaches use all of these, rarely. Any custom play can carry a trick (see create-a-play).
 
+## Rivalry trophies and historic records (December 2026)
+- About 100 real rivalries with their names and real trophies (Paul Bunyan's Axe, Floyd of Rosedale, Old Oaken Bucket, Golden Egg, Territorial Cup, Victory Bell and more), plus the three-way Commander-in-Chief's Trophy for the service academies.
+- Real all-time series records, current and longest streaks, biggest wins, first and last meetings, and who holds each trophy going into 2026 (Wikipedia, as of August 2026). 11 series have no readable record; those count from your first season but still know who won last.
+- Real program history for all 138 schools: all-time record, national titles, conference titles, bowl and playoff records, and each team's win streak going into 2026 (Indiana starts on 16 straight).
+- Every game in your career updates series, trophies, streaks and program totals; season end adds conference titles, playoff trips and national titles.
+- Week card and game day show the rivalry name, who holds the trophy, the series record and streak. The final score screen says where the trophy goes. Trophy changes and long streaks make the news and the weekly summary.
+- Rivalry games matter more: winning lowers the hot seat and lifts team chemistry, losing does the opposite.
+- New Trophies & history screen (Career tab): trophy case, trophies to win back, your career trophy wins, streaks, every rivalry's series card, your record against each opponent, and program history.
+- Save version 8. Older saves build their history the first time they load and count games already played that season.
+
 ## Weather and stadium pulse (December 2026)
 - **Weather and stadium pulse**: real kickoff times and stadium facts (domes, turf, altitude, crowd size), weather drawn from each stadium's real monthly climate (rain, downpours, snow, wind that changes with ends each quarter, cold, heat), shown on the week hub, game-day screen, under the score bar and on the field (rain/snow, night lights). Weather changes fumbles, drops, footing, deep accuracy, kick and punt distance, fatigue and computer play calling. A live home-crowd meter drives road false starts, "can't hear the call" delays, rattled quarterbacks, a home pass-rush jump, a shaking call screen and a crackling headset; road offenses can use a silent count. Crowd sound, rain and wind audio and vibration follow it. Post-game box score lists conditions and crowd-noise penalties. See `docs/design/game-day-play-calling.md`.
   - Not yet: weather does not change during a game; stadium-specific traditions are not modeled.

@@ -1224,8 +1224,10 @@ class GameSim(val setup: GameSetup) {
         /**
          * Bump when a change makes the same inputs play out differently (play results, clock, AI calls).
          * 2: realism rebalance (talent gaps, resting starters, clock and two-minute calls).
+         * 3: game-day weather and stadium pulse (crowd noise, silent count, weather effects on plays and kicks).
+         * 4: trick plays, fakes and kickoff choices (computer coaches call them).
          */
-        const val RULES_VERSION = 2
+        const val RULES_VERSION = 4
 
         fun fmtClock(s: Int) = "%d:%02d".format(s / 60, s % 60)
 

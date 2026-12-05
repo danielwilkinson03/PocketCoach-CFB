@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions,
-            week, newsDesk, recruiting, nilPortal, facilities, media, career, nflDraft,
+            week, newsDesk, rivalries, recruiting, nilPortal, facilities, media, career, nflDraft,
         )
     }
 
@@ -649,6 +649,41 @@ object ClinicLessons {
                 "Where do you open this week's preview show?",
                 listOf("The ON AIR card on the Week screen", "The pause menu", "The depth chart"), 0,
                 "Tap the gold ON AIR card on the Week screen (or Preview show at the top of the news section).",
+            ),
+        ),
+    )
+
+    private val rivalries = ClinicLesson(
+        id = "rivalries", chapter = ClinicChapter.WEEK, title = "Rivalries, trophies and streaks",
+        summary = "Some games count for more.",
+        pages = listOf(
+            ClinicPage(
+                "Rivalry week",
+                listOf(
+                    "Real rivalries carry their real names and trophies. The week card and game day show the trophy, who holds it, the all-time series and the current streak.",
+                    "Every series starts from its real record through the 2025 season, and every game you play is added to it.",
+                ),
+            ),
+            ClinicPage(
+                "Why they matter",
+                listOf(
+                    "Beating a rival cools your hot seat and lifts team chemistry. Losing to one heats the seat more than a normal loss and hurts the locker room.",
+                    "Win a trophy and it goes into your trophy case on the Career tab, under Trophies & history. Your career trophy wins follow you from job to job.",
+                ),
+            ),
+            ClinicPage(
+                "Streaks and program history",
+                listOf(
+                    "Every school starts on its real win streak and keeps its all-time record, national and conference titles, and bowl and playoff record. Your seasons are added to them.",
+                    "Long streaks, snapped streaks and trophies changing hands make the news.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "What happens to your hot seat when you lose a rivalry game?",
+                listOf("Nothing extra", "It heats up more than a normal loss", "It cools down"), 1,
+                "Fans and boosters care most about the rival. A rivalry loss adds extra heat; a win takes some off.",
             ),
         ),
     )

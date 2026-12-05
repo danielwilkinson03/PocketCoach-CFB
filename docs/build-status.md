@@ -25,7 +25,7 @@ Update this file whenever a feature lands or a stub is replaced.
 - Simplified: computer games are not played snap by snap, so player stat lines in the news and the Heisman watch are estimated from player ratings and games played (consistent all season).
 
 ## Coach's clinic (December 2026)
-- **Coach's clinic tutorial**: 17 short lessons in 6 chapters (the basics, game day, reading the defense, calling the defense, your week, building a program), each a few pages with a quick-check quiz. Pictures are drawn from the real game: pre-snap looks use the same alignment rules as the game field, play art comes from the playbook, and the "what beats what" chart is the game's real matchup table.
+- **Coach's clinic tutorial**: 19 short lessons in 6 chapters (the basics, game day, reading the defense, calling the defense, your week, building a program), each a few pages with a quick-check quiz. Pictures are drawn from the real game: pre-snap looks use the same alignment rules as the game field, play art comes from the playbook, and the "what beats what" chart is the game's real matchup table.
 - **Film room**: endless drills. Read the defense (real looks and disguise rates), Disguise school (half the looks are fakes; spot the late tell) and Read the offense (for DCs: run or pass from the formation). Best streaks are saved.
 - Open it from the title screen, the Career tab, or the new-coach tip on the Week screen. Progress is kept outside save slots.
 - New features add their own lesson in `ClinicLessons.kt` (rule in CLAUDE.md); finished players see them tagged NEW.
@@ -35,6 +35,10 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Real effects**: recruiting (your grade drives the Facilities motive; visits get a bonus), offseason growth (weight room), practice growth (indoor facility), practice and game injuries and healing (training room, weight room), donations (stadium). Details in `docs/design/season-and-career.md`.
 - Save format version 3 (old saves build facilities from the school's real grade on load).
 - Not yet: the stadium's crowd bonus (`Facilities.stadiumCrowdBonus`) is ready but not wired into the game-day crowd model; computer schools' facility grades stay at their data pack values.
+
+## Save backup and accessibility (December 2026)
+- **Save backup**: every save slot and the app settings are included in Android's automatic Google backup, so they come back after reinstalling the app or moving to a new phone (if backup is on in the phone's settings). The Career tab can also save a copy of the current career to a file you choose, and the title screen can restore a backup file into an empty slot.
+- **Accessibility**: text size (Normal, Large, Largest, on top of the phone's own font size) and colorblind-friendly colors, on the title screen and the Career tab. Colorblind mode uses the Okabe-Ito palette in play art, adds shape cues (filled first read, solid/dashed/dotted zones) and keeps a key under the play art, and shows good/bad results in blue/orange instead of green/red.
 
 ## Version 0.2 (December 2026): Daniel's first feedback
 

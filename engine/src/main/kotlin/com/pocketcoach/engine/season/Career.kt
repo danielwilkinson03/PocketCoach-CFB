@@ -203,6 +203,8 @@ class Career(
     var desk: NewsDesk = NewsDesk(),
     /** Your play-calling tendencies from recent games, which opponents study (save version 5+). */
     var userFilm: com.pocketcoach.engine.sim.TendencyFilm? = null,
+    /** Press conferences and player storylines (save version 6+). */
+    var media: MediaState = MediaState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -216,7 +218,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 5
+        const val CURRENT_SAVE_VERSION = 6
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
     }
 }
@@ -232,4 +234,10 @@ class LiveGameLog(
     val actions: MutableList<com.pocketcoach.engine.sim.GameAction> = mutableListOf(),
     /** Computer coaches learn your tendencies. False for games started before save version 5, so they replay unchanged. */
     val scouting: Boolean = false,
+    /**
+     * Which version of the game-sim rules recorded these inputs ([com.pocketcoach.engine.sim.GameSim.RULES_VERSION]).
+     * A rules change (like the realism rebalance) makes old inputs replay into a different game, so an
+     * unfinished game from older rules is set aside and that week's game starts fresh. Old saves read as 1.
+     */
+    val rules: Int = 1,
 )

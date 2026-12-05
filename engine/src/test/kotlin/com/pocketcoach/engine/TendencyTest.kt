@@ -160,18 +160,24 @@ class TendencyTest {
         assertTrue(odds[com.pocketcoach.engine.sim.OffConcept.INSIDE_RUN.ordinal] > prior[com.pocketcoach.engine.sim.OffConcept.INSIDE_RUN.ordinal] + 0.2)
     }
 
-    /** Saves must survive app updates: this file was written by save version 2 with a game in progress. */
+    /**
+     * Saves must survive app updates: this file was written by save version 2 with a game in progress.
+     * The career loads; the unfinished game was recorded under older sim rules, so it is set aside and
+     * that week's game starts fresh instead of replaying into a different game.
+     */
     @Test
-    fun versionTwoSaveWithGameInProgressStillLoadsAndReplaysTheSame() {
+    fun versionTwoSaveWithGameInProgressStillLoads() {
         val text = javaClass.classLoader!!.getResource("saves/v2-live-game.json")!!.readText()
         val c = SaveCodec.decode(text)
         assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
         assertEquals(null, c.userFilm)
         val live = assertNotNull(c.liveGame)
         assertFalse(live.scouting, "old games keep playing without learning")
-        val sim = assertNotNull(SeasonEngine.resumeLiveGame(c))
-        // State when the save was written by version 2: 0-0, Q1 7:39, ball on the 20, 40 inputs.
-        assertEquals("0-0 q1 459 20 40", "${sim.homeScore}-${sim.awayScore} q${sim.quarter} ${sim.clock} ${sim.ballOn} ${sim.actions.size}")
-        assertTrue(abs(sim.quarter - 1) == 0)
+        assertEquals(1, live.rules)
+        assertEquals(null, SeasonEngine.resumeLiveGame(c), "old-rules game is not replayed")
+        assertEquals(null, c.liveGame, "and is cleared so the week's game starts fresh")
+        val fresh = SeasonEngine.startLiveGame(c, live.mode, live.hcOffense, live.hcDefense)
+        assertEquals(GameSim.RULES_VERSION, c.liveGame!!.rules)
+        assertEquals("0-0 q1", "${fresh.homeScore}-${fresh.awayScore} q${fresh.quarter}")
     }
 }

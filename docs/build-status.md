@@ -3,6 +3,16 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Rivalry trophies and historic records (December 2026)
+- About 100 real rivalries with their names and real trophies (Paul Bunyan's Axe, Floyd of Rosedale, Old Oaken Bucket, Golden Egg, Territorial Cup, Victory Bell and more), plus the three-way Commander-in-Chief's Trophy for the service academies.
+- Real all-time series records, current and longest streaks, biggest wins, first and last meetings, and who holds each trophy going into 2026 (Wikipedia, as of August 2026). 11 series have no readable record; those count from your first season but still know who won last.
+- Real program history for all 138 schools: all-time record, national titles, conference titles, bowl and playoff records, and each team's win streak going into 2026 (Indiana starts on 16 straight).
+- Every game in your career updates series, trophies, streaks and program totals; season end adds conference titles, playoff trips and national titles.
+- Week card and game day show the rivalry name, who holds the trophy, the series record and streak. The final score screen says where the trophy goes. Trophy changes and long streaks make the news and the weekly summary.
+- Rivalry games matter more: winning lowers the hot seat and lifts team chemistry, losing does the opposite.
+- New Trophies & history screen (Career tab): trophy case, trophies to win back, your career trophy wins, streaks, every rivalry's series card, your record against each opponent, and program history.
+- Save version 6. Older saves build their history the first time they load and count games already played that season.
+
 ## Opponents learn your tendencies (December 2026)
 - The computer coordinator tracks your calls (run/pass by down and distance, formations, run direction, repeated plays) and adjusts its own calls to beat your habits. Better coordinators adjust more. A balanced play caller is barely affected; spamming one play gets punished (defenders jump it).
 - Defenses can check out of their call when your formation gives the play away. As DC, the computer offense attacks the defenses you keep calling.

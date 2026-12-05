@@ -42,5 +42,11 @@ Ratings run 1 to 99. The exact list per position is final once the game engine n
 - A new season's data reaches players through a normal app update.
 - Ask the owner before moving to any paid data plan.
 
+## Rivalries and program history
+- Approved by the owner in December 2026 ("real trophies and historic records, win streaks").
+- The rivalries and their trophies are a hand-picked list (`tools/datapack/rivalries_curated.json`). Series records, streaks, biggest wins, last meetings and program history (all-time record, national and conference titles, bowl and playoff records) come from Wikipedia as it stood in August 2026, so the game starts with records through the 2025 season and plays 2026 itself. Win streaks going into 2026 come from ESPN's results for 2023-2025. Both are free; facts only, no article text is shipped.
+- They live in the data pack (`rivalries.json`, `programs.json`) like every other real name, so they can be swapped with the rest.
+- Player and team record books and awards are a separate feature (Honors); this part only covers rivalries, trophies, streaks and program totals.
+
 ## Saves
 Team data and generated players are copied into each saved game, so a later data update never breaks an existing dynasty.

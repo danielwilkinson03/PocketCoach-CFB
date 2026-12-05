@@ -23,6 +23,21 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Optional fixed debug signing key from the DEBUG_KEYSTORE_B64 repository secret (base64 of a debug.keystore
+      # with the standard "android" passwords). With it, every debug build has the same signature, so new versions
+      # install over old ones on the phone and keep saves. Without it, Gradle makes a one-off debug key.
+      - name: Fixed debug signing key (from repository secret)
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            mkdir -p ~/.android
+            echo "$DEBUG_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+            echo "Using the fixed debug key."
+          else
+            echo "No DEBUG_KEYSTORE_B64 secret: this build uses a one-off debug key."
+          fi
+
       - name: Run tests and build debug APK
         run: |
           set -o pipefail

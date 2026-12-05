@@ -16,6 +16,7 @@ A college football coaching sim for Android phones. The player runs full seasons
 - APK output: `app/build/outputs/apk/debug/app-debug.apk`. Every push to `main` also publishes it as the GitHub release `latest-debug` (file `PocketCoachCFB-debug.apk`).
 - Run tests before every commit: at least the engine tests locally, and wait for the GitHub build to pass before merging.
 - Refresh real-world data (teams, ratings, rosters, schedules, bowls, logos) from ESPN's free public endpoints: push any commit to a branch named `data-refresh/<anything>`; the `data-refresh.yml` workflow runs `tools/datapack/fetch_espn.py` and commits the raw snapshot to `tools/datapack/raw/` on that branch. Then fetch that branch and run `python3 tools/datapack/build_datapack.py tools/datapack/raw` locally to rewrite the data pack, run the engine tests, and commit the pack (not the raw snapshot) on your feature branch.
+- Debug signing: if the repository secret `DEBUG_KEYSTORE_B64` is set (base64 of a debug.keystore with the standard "android" passwords), CI signs every debug build with it, so new APKs install over the old app and keep saves. The key lives only on the owner's laptop and in that secret, never in the repo.
 - Install to device: from a local session on the owner's laptop, download the `latest-debug` release APK (`gh release download latest-debug -R danielwilkinson03/PocketCoach-CFB`) and run `adb install -r PocketCoachCFB-debug.apk` with the Pixel 9 Pro connected.
 
 ## Layout

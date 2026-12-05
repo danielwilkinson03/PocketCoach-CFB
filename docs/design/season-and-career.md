@@ -49,6 +49,24 @@ The side you don't control is run by an AI coordinator with its own ratings and 
 - Coordinators who perform well get HC offers. HCs can be offered bigger jobs.
 - As HC, your coordinators may leave for HC jobs elsewhere; you hire replacements from a pool of AI coaches (ratings, scheme, salary vs. staff budget).
 
+## Facilities
+
+Approved December 2026. Each school has five facility areas, each with a level (1 to 5 stars) and a condition that wears down 5-9% a year (rivals keep building, so standing still means slipping):
+
+| Area | What it does |
+|---|---|
+| Weight room | +1 offseason growth at level 4, +2 at level 5; fewer game injuries |
+| Training room | Fewer practice injuries; injured players can heal a week early (level 3+) |
+| Indoor practice facility | More growth from weekly practice (0.95x at level 1 to 1.15x at level 5) |
+| Football building | Weighs most in the facilities grade recruits see; official visits go better |
+| Stadium | More yearly donations; better game-day visits; louder home crowd (for the crowd model) |
+
+- Starting levels come from the data pack's facilities grade, so real programs start where they really are. Your grade (1-99, shown as a letter and a national rank) replaces the data pack grade for the Facilities recruiting motive.
+- Money: a facilities fund fed by yearly donations (school size, last season's wins, stadium size) plus one donor campaign a year (bigger with reputation, winning and a ranking). Upgrades cost level x a per-area price ($3M to $18M per step at Power 4 schools, about half at smaller programs). Renovations restore condition for a fraction of that.
+- Projects open when the next season starts; stadium upgrades take two offseasons. One project per area at a time. A worn-out area (under 40%) works like one level lower.
+- Only the head coach spends. As OC or DC the athletic director does it each summer (fix the most worn area, then upgrade what recruits care about most). The head coach can also hand it to the AD.
+- Facilities belong to the school: taking a new job means that school's facilities and fund.
+
 ## Conferences, rankings, postseason
 - Conferences and schedules come from the data folder (real 2026 alignments now, swappable for fictional data if licensing requires).
 - **Top 25 poll** each week that behaves like the real AP poll (preseason hype, big drops after losses).

@@ -43,6 +43,7 @@ sealed interface Screen {
     data object Carousel : Screen
     data object Nil : Screen
     data class CallSheet(val back: Screen) : Screen
+    data object Facilities : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {

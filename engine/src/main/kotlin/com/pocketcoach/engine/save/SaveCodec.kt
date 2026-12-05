@@ -27,7 +27,9 @@ object SaveCodec {
         // offseason steps and games in progress. Every new field has a
         // default that keeps an old save playing exactly as before (12-week season, generated teams).
         { it },
-        // 2 -> 3: personal call sheet, saved practice plans and sim-ahead stop settings. All have defaults
+        // 2 -> 3: facility upgrades. Facilities are built from the school's data pack grade on first use.
+        { it },
+        // 3 -> 4: personal call sheet, saved practice plans and sim-ahead stop settings. All have defaults
         // (empty sheet, no saved plans, every stop on), so nothing in the old JSON needs changing.
         { it },
     )

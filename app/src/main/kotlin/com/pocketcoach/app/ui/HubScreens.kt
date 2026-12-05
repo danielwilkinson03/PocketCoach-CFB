@@ -420,6 +420,11 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             c.staff.sortedBy { it.role.ordinal }.forEach { co -> KeyValue("${co.role.label}: ${co.name}", "calling ${co.calling}") }
             Text("Tap to see your staff${if (c.role == com.pocketcoach.engine.model.Role.HC) " and hire coordinators" else ""}.", style = PcType.small.copy(color = Pc.Muted))
         }
+        SectionLabel("Facilities")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Facilities) }) {
+            Text(facilitiesLine(c), style = PcType.bodyStrong)
+            Text("Tap to see your weight room, training room, indoor facility, football building and stadium${if (c.role == com.pocketcoach.engine.model.Role.HC) ", and fund upgrades" else ""}.", style = PcType.small.copy(color = Pc.Muted))
+        }
         SectionLabel("Save")
         if (!confirmDelete) {
             SmallButton("Switch save file (slot ${vm.slot})", Modifier.fillMaxWidth()) { vm.toTitle() }

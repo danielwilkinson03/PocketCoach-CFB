@@ -8,7 +8,13 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Smart sim ahead**: Next week, Until I'm needed, or End of regular season, from the week hub (game weeks and bye weeks). Staff run the week and games are quick-simmed. It stops early when a starter gets hurt, a 4- or 5-star recruit on your board is about to commit, a locker-room situation comes up, or a big game is next (rivalry, ranked opponent, title game, bowl or playoff). Each stop can be switched off in Career > Settings. A report card lists the results and why it stopped. In the offseason, "Sim to Signing Day" lets staff handle raises and the portal.
 - **Week to-do list**: the week hub shows "N things need you this week": injured starters, locker-room situations, worn-down position groups, recruits close to deciding, unused recruiting hours when staff recruiting is off. Reminders the staff will cover (practice, game plan, call sheet) are listed underneath and tick off when done. Tap a line to go there.
 - **Saved practice plans**: built-in Standard, Recovery, Physical and Bye week development plans plus up to 6 of your own (picked from preset names, no typing). As OC or DC a plan only changes the focus and rest, since the head coach sets intensity.
-- Save format version 3 (old saves load with an empty call sheet, no saved plans and every sim stop on).
+- Save format version 4 (old saves load with an empty call sheet, no saved plans and every sim stop on).
+
+## Facility upgrades (December 2026)
+- **Facilities screen** (Career tab, and in the offseason for head coaches): weight room, training room, indoor practice facility, football building and stadium, each 1-5 stars with a condition meter. Grade and national rank, facilities fund, yearly donations, a once-a-year donor campaign, upgrade and renovate buttons, "let the athletic director decide".
+- **Real effects**: recruiting (your grade drives the Facilities motive; visits get a bonus), offseason growth (weight room), practice growth (indoor facility), practice and game injuries and healing (training room, weight room), donations (stadium). Details in `docs/design/season-and-career.md`.
+- Save format version 3 (old saves build facilities from the school's real grade on load).
+- Not yet: the stadium's crowd bonus (`Facilities.stadiumCrowdBonus`) is ready but not wired into the game-day crowd model; computer schools' facility grades stay at their data pack values.
 
 ## Version 0.2 (December 2026): Daniel's first feedback
 

@@ -31,6 +31,16 @@ import com.pocketcoach.app.ui.TitleScreen
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
 
+    override fun onStop() {
+        super.onStop()
+        vm.sound.stop()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (vm.screen == Screen.Game) vm.sound.resumeBed()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -54,6 +64,10 @@ fun App(vm: AppViewModel) {
         is Screen.Hub -> if (s.tab != HubTab.WEEK) Screen.Hub() else null
         Screen.Practice, Screen.GamePlan, Screen.DepthChart, Screen.LockerRoom, Screen.PreGame -> Screen.Hub()
         is Screen.PlayerDetail -> s.back
+        is Screen.Prospect -> s.back
+        Screen.Nil -> Screen.Hub(HubTab.RECRUIT)
+        Screen.Staff -> if (vm.career?.phase == com.pocketcoach.engine.season.SeasonPhase.OFFSEASON) Screen.Offseason else Screen.Hub(HubTab.CAREER)
+        Screen.Carousel -> Screen.Review
         else -> null
     }
     if (parent != null) BackHandler { vm.go(parent) }
@@ -71,5 +85,9 @@ fun App(vm: AppViewModel) {
         Screen.Review -> ReviewScreen(vm)
         Screen.Offseason -> OffseasonScreen(vm)
         is Screen.PlayerDetail -> PlayerDetailScreen(vm, s.id, s.back)
+        is Screen.Prospect -> com.pocketcoach.app.ui.ProspectScreen(vm, s.id, s.back)
+        Screen.Nil -> com.pocketcoach.app.ui.NilScreen(vm)
+        Screen.Staff -> com.pocketcoach.app.ui.StaffScreen(vm)
+        Screen.Carousel -> com.pocketcoach.app.ui.CarouselScreen(vm)
     }
 }

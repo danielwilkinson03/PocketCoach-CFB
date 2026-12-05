@@ -491,7 +491,7 @@ object SeasonEngine {
             }
         }
         val dev = Staff.developmentBonus(c)
-        val grown = staying.map { val g = grow(it, rng); if (it.position.group in springFocus.groups || dev > 0) boostGrowth(g, it, (if (it.position.group in springFocus.groups) 2 else 0) + dev) else g }.toMutableList()
+        val grown = staying.map { val g = grow(it, rng); if (it.position.group in springFocus.groups || dev > 0) boostGrowth(g, it, (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev) else g }.toMutableList()
         // Signed recruits and incoming transfers.
         val newcomers = Recruiting.incoming(c)
         for (p in newcomers) {

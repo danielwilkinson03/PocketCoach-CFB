@@ -16,6 +16,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -29,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.HubTab
 import com.pocketcoach.app.Screen
@@ -52,7 +55,7 @@ fun HubScreen(vm: AppViewModel, tab: HubTab) {
             Modifier.fillMaxWidth().background(Pc.NavyDark).padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TeamBadge(c.userTeam.abbr, tc, 36.dp)
+            TeamBadge(c.userTeam, 36.dp)
             HGap()
             Column(Modifier.weight(1f)) {
                 Text(c.userTeam.school.uppercase(), style = PcType.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -62,6 +65,7 @@ fun HubScreen(vm: AppViewModel, tab: HubTab) {
         Box(Modifier.weight(1f)) {
             when (tab) {
                 HubTab.WEEK -> WeekTab(vm, c)
+                HubTab.RECRUIT -> RecruitTab(vm, c)
                 HubTab.SCHEDULE -> ScheduleTab(c)
                 HubTab.RANKINGS -> RankingsTab(c)
                 HubTab.TEAM -> TeamTab(vm, c)
@@ -74,7 +78,7 @@ fun HubScreen(vm: AppViewModel, tab: HubTab) {
                     Modifier.weight(1f).heightIn(min = 56.dp).clickable { vm.go(Screen.Hub(t)) },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(t.label.uppercase(), style = PcType.label.copy(color = if (t == tab) Pc.Gold else Pc.Text2))
+                    Text(t.label.uppercase(), style = PcType.label.copy(color = if (t == tab) Pc.Gold else Pc.Text2, fontSize = 12.sp), maxLines = 1)
                 }
             }
         }
@@ -98,10 +102,13 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
             val home = game.homeId == c.userTeamId
             PcCard(Modifier.fillMaxWidth().padding(top = 6.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    TeamBadge(opp.abbr, teamColor(opp.primaryColor), 48.dp)
+                    TeamBadge(opp, 48.dp)
                     HGap()
                     Column(Modifier.weight(1f)) {
                         Text((if (game.neutral) "vs " else if (home) "vs " else "at ") + opp.school, style = PcType.title)
+                        if (game.rivalry.isNotBlank()) Text(game.rivalry.uppercase(), style = PcType.label.copy(color = Pc.Gold))
+                        val where = listOf(game.venue, game.city).filter { it.isNotBlank() }.joinToString(", ")
+                        if (where.isNotBlank()) Text(where, style = PcType.small.copy(color = Pc.Muted), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(
                             listOfNotNull(
                                 ots?.let { "${it.record}" },
@@ -160,10 +167,12 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
             BigButton("Play game", Modifier.fillMaxWidth(), gold = true, sub = "Untouched tiles are filled in by your staff") { vm.go(Screen.PreGame) }
         } else {
             PcCard(Modifier.fillMaxWidth().padding(top = 6.dp)) {
-                Text(if (c.phase == SeasonPhase.POSTSEASON) "No game for you this week." else "Bye week.", style = PcType.title)
-                Text("Rest up. Energy recovers.", style = PcType.small)
+                Text(if (c.phase == SeasonPhase.POSTSEASON) "No game for you this week." else if (c.phase == SeasonPhase.CONF_CHAMP) "No title game for you this week." else "Bye week.", style = PcType.title)
+                Text("Rest up: energy recovers. A good week to work the recruiting trail.", style = PcType.small)
             }
             Gap()
+            SmallButton("Recruiting board (${com.pocketcoach.engine.season.Recruiting.state(c).hoursLeft} hours left)", Modifier.fillMaxWidth()) { vm.go(Screen.Hub(HubTab.RECRUIT)) }
+            Gap(8.dp)
             BigButton("Advance week", Modifier.fillMaxWidth(), gold = true) { vm.advanceWeek() }
         }
 
@@ -181,9 +190,11 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
             }
         }
         SectionLabel("Recruiting")
-        PcCard(Modifier.fillMaxWidth()) {
-            Text("Your staff is recruiting for you in this test build.", style = PcType.small)
-            Text("The full recruiting board, transfer portal and NIL bidding come in a later build.", style = PcType.small.copy(color = Pc.Muted))
+        val rst = com.pocketcoach.engine.season.Recruiting.state(c)
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Hub(HubTab.RECRUIT)) }) {
+            Text("${rst.hoursLeft} hours left this week · ${rst.prospects.count { it.committedTo == c.userTeamId && !it.transfer }} commits · class No. ${com.pocketcoach.engine.season.Recruiting.classRank(c)}", style = PcType.bodyStrong)
+            rst.weekLog.take(3).forEach { Text("• $it", style = PcType.small.copy(color = Pc.Gold)) }
+            Text("Tap to open your board.", style = PcType.small.copy(color = Pc.Muted))
         }
     }
 }
@@ -209,19 +220,28 @@ private fun WeekTile(title: String, modifier: Modifier, status: String, done: Bo
 private fun ScheduleTab(c: Career) {
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         item { SectionLabel("${c.season} schedule") }
-        items(c.gamesFor(c.userTeamId)) { g ->
+        val games = c.gamesFor(c.userTeamId)
+        val byes = (1..c.regularWeeks).filter { w -> games.none { it.week == w } }.toSet()
+        val rows: List<Any> = ((games.map { it.week } + byes).distinct().sorted()).flatMap { w -> if (w in byes) listOf(w) else games.filter { it.week == w } }
+        items(rows) { row ->
+            if (row is Int) {
+                Text("W$row  ·  BYE WEEK", style = PcType.label.copy(color = Pc.Muted), modifier = Modifier.padding(vertical = 6.dp))
+                return@items
+            }
+            val g = row as com.pocketcoach.engine.season.ScheduledGame
             val oppId = g.opponentOf(c.userTeamId)
             val opp = c.info(oppId)
             val home = g.homeId == c.userTeamId
             PcCard(Modifier.fillMaxWidth(), highlight = g.week == c.week && !g.played) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (g.week <= 12) "W${g.week}" else "PS", style = PcType.label, modifier = Modifier.width(40.dp))
-                    TeamBadge(opp.abbr, teamColor(opp.primaryColor), 32.dp)
+                    Text(if (g.week <= c.regularWeeks) "W${g.week}" else if (g.week == c.regularWeeks + 1 && g.label.contains("Championship")) "CCG" else "PS", style = PcType.label, modifier = Modifier.width(40.dp))
+                    TeamBadge(opp, 32.dp)
                     HGap()
                     Column(Modifier.weight(1f)) {
                         val r = c.ts(oppId)?.rank ?: 0
                         Text((if (g.neutral) "vs " else if (home) "vs " else "at ") + (if (r in 1..25) "#$r " else "") + opp.school, style = PcType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        if (g.label.isNotBlank()) Text(g.label, style = PcType.small)
+                        val tag = listOf(g.rivalry, g.label).filter { it.isNotBlank() }.distinct().joinToString(" · ")
+                        if (tag.isNotBlank()) Text(tag, style = PcType.small.copy(color = if (g.rivalry.isNotBlank()) Pc.Gold else Pc.Text2))
                     }
                     if (g.played) {
                         val us = if (home) g.homeScore!! else g.awayScore!!
@@ -250,7 +270,7 @@ private fun RankingsTab(c: Career) {
                 PcCard(Modifier.fillMaxWidth(), highlight = mine) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(if (t.rank in 1..25) "${t.rank}" else "–", style = PcType.title, modifier = Modifier.width(36.dp))
-                        TeamBadge(info.abbr, teamColor(info.primaryColor), 30.dp)
+                        TeamBadge(info, 30.dp)
                         HGap()
                         Text(info.school, style = PcType.bodyStrong, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(if (view == "Top 25") t.record else "${t.confWins}-${t.confLosses} (${t.record})", style = PcType.body)
@@ -357,7 +377,6 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             KeyValue("Mode", c.mode.label)
             KeyValue("Job security setting", c.difficulty.label)
             KeyValue("Reputation", "${c.reputation} / 100")
-            KeyValue("Staff rating", "${c.staffRating}")
             Gap(6.dp)
             Text("Hot seat", style = PcType.small)
             Meter(c.hotSeat, color = if (c.hotSeat >= 70) Pc.Bad else if (c.hotSeat >= 45) Pc.Gold else Pc.Good)
@@ -373,10 +392,31 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             ToggleRow("Vibration", c.settings.vibration) { on -> vm.update { it.settings.vibration = on } }
             ToggleRow("Staff advice during games", c.settings.advice) { on -> vm.update { it.settings.advice = on } }
             ToggleRow("Fast play animation", c.settings.playSpeedFast) { on -> vm.update { it.settings.playSpeedFast = on } }
-            Text("Playoff format: ${c.settings.playoffSize} teams (4 and 24 team options come later).", style = PcType.small)
+            ToggleRow("Crowd and band sound", c.settings.sound) { on -> vm.update { it.settings.sound = on } }
+            Text("Crowd volume", style = PcType.small)
+            Slider(value = c.settings.crowdVolume / 100f, onValueChange = { f -> vm.update { it.settings.crowdVolume = (f * 100).toInt() } },
+                colors = SliderDefaults.colors(thumbColor = Pc.Gold, activeTrackColor = Pc.Gold))
+            Text("Band volume", style = PcType.small)
+            Slider(value = c.settings.bandVolume / 100f, onValueChange = { f -> vm.update { it.settings.bandVolume = (f * 100).toInt() } },
+                colors = SliderDefaults.colors(thumbColor = Pc.Gold, activeTrackColor = Pc.Gold))
+            Gap(6.dp)
+            Text("Playoff format", style = PcType.small)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(vertical = 4.dp)) {
+                listOf(0 to "Real", 4 to "4", 12 to "12", 24 to "24").forEach { (n, label) ->
+                    MiniChip(label, c.settings.playoffSize == n, Modifier.weight(1f)) { vm.update { it.settings.playoffSize = n } }
+                }
+            }
+            Text("Real = what the sport uses that year: 12 teams in 2026, 24 teams from 2027.", style = PcType.small.copy(color = Pc.Muted))
+        }
+        SectionLabel("Coaching staff")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Staff) }) {
+            c.staff.sortedBy { it.role.ordinal }.forEach { co -> KeyValue("${co.role.label}: ${co.name}", "calling ${co.calling}") }
+            Text("Tap to see your staff${if (c.role == com.pocketcoach.engine.model.Role.HC) " and hire coordinators" else ""}.", style = PcType.small.copy(color = Pc.Muted))
         }
         SectionLabel("Save")
         if (!confirmDelete) {
+            SmallButton("Switch save file (slot ${vm.slot})", Modifier.fillMaxWidth()) { vm.toTitle() }
+            Gap(6.dp)
             SmallButton("Delete this career", Modifier.fillMaxWidth()) { confirmDelete = true }
         } else {
             PcCard(Modifier.fillMaxWidth(), highlight = true) {
@@ -384,7 +424,7 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
                 Gap(8.dp)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     SmallButton("Keep it", Modifier.weight(1f)) { confirmDelete = false }
-                    SmallButton("Delete", Modifier.weight(1f)) { vm.deleteCareer() }
+                    SmallButton("Delete", Modifier.weight(1f)) { vm.deleteSlot(vm.slot) }
                 }
             }
         }

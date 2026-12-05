@@ -142,6 +142,10 @@ class Settings(
     var vibration: Boolean = true,
     var advice: Boolean = true,
     var playSpeedFast: Boolean = false,
+    /** Crowd and band volume, 0..100. */
+    var crowdVolume: Int = 80,
+    var bandVolume: Int = 70,
+    var sound: Boolean = true,
 )
 
 /** The whole saved game. Mutable; the app bumps a version counter after changes. */

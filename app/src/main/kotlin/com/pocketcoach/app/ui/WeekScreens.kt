@@ -272,9 +272,9 @@ fun PreGameScreen(vm: AppViewModel) {
         ScreenHeader("Game day", onBack = { vm.go(Screen.Hub()) })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                TeamBadge(c.userTeam.abbr, teamColor(c.userTeam.primaryColor), 56.dp)
+                TeamBadge(c.userTeam, 56.dp)
                 Text(if (game.homeId == c.userTeamId) "vs" else "at", style = PcType.title, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
-                TeamBadge(opp.abbr, teamColor(opp.primaryColor), 56.dp)
+                TeamBadge(opp, 56.dp)
             }
             Gap(6.dp)
             Text("${c.userTeam.school} ${if (game.homeId == c.userTeamId) "vs" else "at"} ${opp.school}", style = PcType.bodyStrong, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())

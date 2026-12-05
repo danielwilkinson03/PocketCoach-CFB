@@ -14,20 +14,23 @@ import androidx.compose.ui.unit.dp
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import com.pocketcoach.app.ui.AdviceLine
-import com.pocketcoach.app.ui.CallGrid
+import com.pocketcoach.app.ui.ArtLegend
+import com.pocketcoach.app.ui.DefenseCarousel
+import com.pocketcoach.app.ui.OffenseCarousel
+import com.pocketcoach.app.ui.PlayArtCanvas
+import com.pocketcoach.app.ui.TeamBadge
 import com.pocketcoach.app.ui.Dot
 import com.pocketcoach.app.ui.FieldView
-import com.pocketcoach.app.ui.MiniChip
 import com.pocketcoach.app.ui.Pc
 import com.pocketcoach.app.ui.PocketCoachTheme
 import com.pocketcoach.app.ui.ReadLine
 import com.pocketcoach.app.ui.ScoreBar
 import com.pocketcoach.app.ui.teamColor
 import com.pocketcoach.engine.data.DataPackLoader
-import com.pocketcoach.engine.sim.Aim
 import com.pocketcoach.engine.sim.GameSetup
 import com.pocketcoach.engine.sim.GameSim
-import com.pocketcoach.engine.sim.OffConcept
+import com.pocketcoach.engine.sim.PlayArt
+import com.pocketcoach.engine.sim.Playbook
 import com.pocketcoach.engine.sim.Pending
 import com.pocketcoach.engine.sim.PlayMode
 import com.pocketcoach.engine.sim.Pt
@@ -67,19 +70,65 @@ class ScreenshotTest {
                     Box(Modifier.fillMaxWidth().weight(1f).padding(8.dp).clip(RoundedCornerShape(10.dp))) {
                         FieldView(
                             p.picture.map { Dot(it.first, it.second, it.third) }, Pt(0f, -0.7f), g.ballOn, g.distance.toFloat(),
-                            teamColor(g.offenseTeam.info.primaryColor), teamColor(g.defenseTeam.info.primaryColor), g.offenseTeam.info.abbr, g.defenseTeam.info.abbr,
+                            teamColor(g.offenseTeam.info.primaryColor), teamColor(g.defenseTeam.info.primaryColor), g.setup.home.info, false,
                         )
                     }
                     Column(Modifier.padding(10.dp)) {
                         p.advice?.let { AdviceLine("HC", it) }
                         ReadLine(p.look.describe().joinToString(" · ")) {}
-                        Row(Modifier.padding(vertical = 4.dp)) {
-                            Aim.entries.forEach { a -> MiniChip("Aim ${a.label}", a == Aim.LEFT, Modifier.weight(1f)) {} }
+                        OffenseCarousel(nearGoal = false) { _, _, _ -> }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun defenseCallPanel() {
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
+                    DefenseCarousel(goalLine = false) {}
+                    ArtLegend(false)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun playArtGallery() {
+        val ids = listOf("inside_zone", "power_o", "mesh", "smash", "four_verts", "pa_post", "rb_screen", "zone_read")
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy).padding(6.dp)) {
+                    ids.chunked(2).forEach { row ->
+                        Row(Modifier.weight(1f)) {
+                            row.forEach { id ->
+                                val play = Playbook.off(id)
+                                Column(Modifier.weight(1f).padding(3.dp)) {
+                                    androidx.compose.material3.Text(play.name, style = com.pocketcoach.app.ui.PcType.small)
+                                    PlayArtCanvas(PlayArt.offense(play, false), true, Modifier.fillMaxSize())
+                                }
+                            }
                         }
-                        Row(Modifier.padding(bottom = 4.dp)) {
-                            Tempo.entries.forEach { t -> MiniChip(t.label, t == Tempo.NORMAL, Modifier.weight(1f)) {} }
-                        }
-                        CallGrid(OffConcept.entries.map { it.label }, "More") {}
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun logosAndField() {
+        val pack = DataPackLoader.load()
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy).padding(8.dp)) {
+                    pack.teams.filter { it.conference == "SEC" }.chunked(4).forEach { row ->
+                        Row { row.forEach { t -> Box(Modifier.weight(1f).padding(4.dp)) { TeamBadge(t, 56.dp) } } }
+                    }
+                    Box(Modifier.fillMaxWidth().weight(1f).padding(top = 8.dp).clip(RoundedCornerShape(10.dp))) {
+                        val home = pack.teams.first { it.id == "boise-state" }
+                        FieldView(emptyList(), Pt(0f, 20f), 35, null, teamColor(home.primaryColor), teamColor("#000000"), home, true)
                     }
                 }
             }
@@ -89,7 +138,7 @@ class ScreenshotTest {
     @Test
     fun playInMotion() {
         val g = newGame()
-        val o = g.submitOffense(OffConcept.MEDIUM_PASS, Aim.RIGHT, Tempo.NORMAL, 10)
+        val o = g.submitOffense("smash", false, Tempo.NORMAL, 10)
         val a = o.anim ?: return
         for (frac in listOf(0.0f, 0.4f, 0.75f, 1.0f)) {
             val i = ((a.frameCount - 1) * frac).toInt()
@@ -98,7 +147,7 @@ class ScreenshotTest {
                     Box(Modifier.fillMaxSize().background(Pc.Navy).padding(8.dp)) {
                         FieldView(
                             a.tracks.map { Dot(it.label, it.offense, it.points[i], it.highlight) }, a.ball[i], o.ballOnBefore, a.firstDownY,
-                            teamColor(g.setup.away.info.primaryColor), teamColor(g.setup.home.info.primaryColor), g.setup.away.info.abbr, g.setup.home.info.abbr,
+                            teamColor(g.setup.away.info.primaryColor), teamColor(g.setup.home.info.primaryColor), g.setup.home.info, false,
                         )
                     }
                 }

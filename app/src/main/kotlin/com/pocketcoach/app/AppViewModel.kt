@@ -12,13 +12,14 @@ import com.pocketcoach.engine.model.Role
 import com.pocketcoach.engine.season.Career
 import com.pocketcoach.engine.season.CareerMode
 import com.pocketcoach.engine.season.Difficulty
+import com.pocketcoach.engine.season.Focus
 import com.pocketcoach.engine.season.JobOffer
 import com.pocketcoach.engine.season.SeasonEngine
 import com.pocketcoach.engine.season.SeasonPhase
 import com.pocketcoach.engine.sim.GameSim
 import com.pocketcoach.engine.sim.PlayMode
 
-enum class HubTab(val label: String) { WEEK("Week"), SCHEDULE("Schedule"), RANKINGS("Rankings"), TEAM("Team"), CAREER("Career") }
+enum class HubTab(val label: String) { WEEK("Week"), RECRUIT("Recruit"), SCHEDULE("Schedule"), RANKINGS("Top 25"), TEAM("Team"), CAREER("Career") }
 
 sealed interface Screen {
     data object Title : Screen
@@ -34,11 +35,24 @@ sealed interface Screen {
     data object Review : Screen
     data object Offseason : Screen
     data class PlayerDetail(val id: Int, val back: Screen) : Screen
+    data class Prospect(val id: Int, val back: Screen) : Screen
+    data object Staff : Screen
+    data object Carousel : Screen
+    data object Nil : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     val store = SaveStore(app)
     val haptics = Haptics(app)
+    val sound = Sound(app)
+
+    /** Which save slot is open. */
+    var slot by mutableIntStateOf(store.lastSlot)
+        private set
+
+    /** Slot list for the title screen; refreshed after saves and deletes. */
+    var slots by mutableStateOf(store.slots())
+        private set
     val pack: DataPack by lazy { DataPackLoader.load() }
 
     var career by mutableStateOf<Career?>(null)
@@ -54,11 +68,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var game by mutableStateOf<GameSim?>(null)
         private set
 
-    val hasSave get() = store.exists()
-
     init {
-        career = store.load()
-        career?.let { haptics.enabled = it.settings.vibration }
+        career = store.load(slot)
+        career?.let { applySettings(it) }
+    }
+
+    private fun applySettings(c: Career) {
+        haptics.enabled = c.settings.vibration
+        sound.crowdVolume = c.settings.crowdVolume / 100f
+        sound.bandVolume = c.settings.bandVolume / 100f
+        sound.enabled = c.settings.sound
     }
 
     fun go(s: Screen) {
@@ -70,14 +89,26 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun update(block: (Career) -> Unit) {
         val c = career ?: return
         block(c)
-        haptics.enabled = c.settings.vibration
+        applySettings(c)
         version++
-        store.save(c)
+        store.save(slot, c)
+        slots = store.slots()
     }
 
-    fun continueCareer() {
-        val c = career ?: store.load() ?: return
+    /** Open a save slot. A game left in progress picks up exactly where it was. */
+    fun continueCareer(s: Int = slot) {
+        val c = (if (s == slot) career else null) ?: store.load(s) ?: return
+        slot = s
+        store.lastSlot = s
         career = c
+        applySettings(c)
+        version++
+        val resumed = SeasonEngine.resumeLiveGame(c)
+        if (resumed != null) {
+            game = resumed
+            screen = if (resumed.isOver) Screen.PostGame else Screen.Game
+            return
+        }
         screen = when (c.phase) {
             SeasonPhase.REVIEW -> Screen.Review
             SeasonPhase.OFFSEASON -> Screen.Offseason
@@ -85,19 +116,39 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Slot chosen on the title screen for the next new career. */
+    var newCareerSlot by mutableIntStateOf(1)
+        private set
+
+    fun newCareerIn(s: Int) {
+        newCareerSlot = s
+        go(Screen.NewCareer)
+    }
+
     fun startCareer(mode: CareerMode, teamId: String, role: Role, difficulty: Difficulty) {
         val seed = System.currentTimeMillis()
         val c = SeasonEngine.newCareer(pack, mode, teamId, role, difficulty, seed)
+        slot = newCareerSlot
+        store.lastSlot = slot
         career = c
-        store.save(c)
+        game = null
+        store.save(slot, c)
+        slots = store.slots()
+        applySettings(c)
         version++
         screen = Screen.Hub()
     }
 
-    fun deleteCareer() {
-        store.delete()
-        career = null
+    fun deleteSlot(s: Int) {
+        store.delete(s)
+        if (s == slot) { career = null; game = null }
+        slots = store.slots()
+        screen = Screen.Title
+    }
+
+    fun toTitle() {
         game = null
+        slots = store.slots()
         screen = Screen.Title
     }
 
@@ -111,18 +162,28 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             SeasonEngine.prepareForGame(it)
         }
         val c = career ?: return
-        val sim = GameSim(SeasonEngine.gameSetup(c, mode, hcOffense, hcDefense))
+        val sim = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense)
         game = sim
         if (mode == PlayMode.QUICK_SIM) {
             sim.simToEnd()
+            recordGame()
             screen = Screen.PostGame
         } else {
+            recordGame()
+            sound.gameStart(c.userGameThisWeek()?.homeId == c.userTeamId)
             screen = Screen.Game
         }
     }
 
+    /** Save the game in progress (its inputs) so closing the app mid-game loses nothing. */
+    fun recordGame() {
+        val sim = game ?: return
+        update { SeasonEngine.recordLiveGame(it, sim) }
+    }
+
     fun simRestOfGame() {
         game?.simToEnd()
+        recordGame()
         screen = Screen.PostGame
     }
 
@@ -130,6 +191,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val sim = game ?: return
         update { SeasonEngine.finishUserGame(it, sim) }
         game = null
+        sound.stop()
         afterWeek()
     }
 
@@ -149,13 +211,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun toOffseason() {
-        update { it.phase = SeasonPhase.OFFSEASON }
+    /** Leave the season review: take a job (or stay) and start the offseason calendar. */
+    fun beginOffseason(offer: JobOffer?) {
+        update { SeasonEngine.beginOffseason(it, offer) }
         screen = Screen.Offseason
     }
 
-    fun startNextSeason(offer: JobOffer?) {
-        update { SeasonEngine.runOffseason(it, offer) }
-        screen = Screen.Hub()
+    /** Next offseason step (portal, Signing Day, spring). Spring ends with the new season. */
+    fun offseasonNext(springFocus: Focus? = null) {
+        update { SeasonEngine.advanceOffseason(it, springFocus) }
+        val c = career ?: return
+        screen = if (c.phase == SeasonPhase.REGULAR) Screen.Hub() else Screen.Offseason
     }
 }

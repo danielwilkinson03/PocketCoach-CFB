@@ -1,5 +1,14 @@
 package com.pocketcoach.app.ui
 
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Image
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import com.pocketcoach.engine.data.DataPackLoader
+import com.pocketcoach.engine.model.TeamInfo
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -98,14 +107,38 @@ fun SectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(text.uppercase(), style = PcType.label, modifier = modifier.padding(top = 14.dp, bottom = 6.dp))
 }
 
-@Composable
-fun TeamBadge(abbr: String, color: Color, size: Dp = 40.dp) {
-    Box(
-        Modifier.size(size).clip(CircleShape).background(color),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(abbr.take(4), style = PcType.label.copy(color = onColor(color), fontSize = (size.value / 3.4f).sp))
+/** Team logos from the data pack (decoded once, then cached). Dark-background versions are preferred on our navy screens. */
+object Logos {
+    private val cache = HashMap<String, ImageBitmap?>()
+    fun get(path: String): ImageBitmap? {
+        if (path.isBlank()) return null
+        return cache.getOrPut(path) {
+            runCatching { DataPackLoader.bytes(path)?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() } }.getOrNull()
+        }
     }
+    fun forTeam(info: TeamInfo, onDark: Boolean = true): ImageBitmap? =
+        (if (onDark) get(info.logoDark) ?: get(info.logo) else get(info.logo) ?: get(info.logoDark))
+}
+
+/** A team's logo, or its abbreviation on a team-color disc when the pack has no logo. */
+@Composable
+fun TeamBadge(info: TeamInfo, size: Dp = 40.dp, onDark: Boolean = true) {
+    val logo = remember(info.id, onDark) { Logos.forTeam(info, onDark) }
+    if (logo != null) {
+        Image(logo, contentDescription = info.school, modifier = Modifier.size(size), contentScale = ContentScale.Fit)
+    } else {
+        val color = teamColor(info.primaryColor)
+        Box(Modifier.size(size).clip(CircleShape).background(color), contentAlignment = Alignment.Center) {
+            Text(info.abbr.take(4), style = PcType.label.copy(color = onColor(color), fontSize = (size.value / 3.4f).sp))
+        }
+    }
+}
+
+/** Star tier row like a recruiting or team rating ("★★★★½"). */
+fun starText(stars: Double): String {
+    val full = stars.toInt().coerceIn(0, 5)
+    val half = stars - full >= 0.5
+    return "★".repeat(full) + (if (half) "½" else "") 
 }
 
 @Composable

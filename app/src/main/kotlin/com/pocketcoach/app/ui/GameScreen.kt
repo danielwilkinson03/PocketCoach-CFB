@@ -46,13 +46,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.Screen
-import com.pocketcoach.engine.sim.Aim
-import com.pocketcoach.engine.sim.DefCall
+import com.pocketcoach.engine.model.TeamInfo
 import com.pocketcoach.engine.sim.FourthDownChoice
-import com.pocketcoach.engine.sim.Formation
+import com.pocketcoach.engine.sim.GamePlanPoint
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import com.pocketcoach.engine.sim.GameEvent
 import com.pocketcoach.engine.sim.GameSim
-import com.pocketcoach.engine.sim.OffConcept
 import com.pocketcoach.engine.sim.PatChoice
 import com.pocketcoach.engine.sim.Pending
 import com.pocketcoach.engine.sim.PlayAnim
@@ -85,11 +85,8 @@ fun GameScreen(vm: AppViewModel) {
     var paused by remember { mutableStateOf(false) }
     var playClock by remember { mutableIntStateOf(40) }
     var shownClock by remember { mutableIntStateOf(sim.clock) }
-    var aim by remember { mutableStateOf<Aim?>(null) }
-    var tempo by remember { mutableStateOf(Tempo.NORMAL) }
-    var showMore by remember { mutableStateOf(false) }
-    var formation by remember { mutableStateOf<Formation?>(null) }
     var showRead by remember { mutableStateOf(true) }
+    var halftime by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var lastPicture by remember { mutableStateOf<List<Dot>>(emptyList()) }
     var pendingPlay by remember { mutableStateOf<SnapOutcome?>(null) }
@@ -106,6 +103,9 @@ fun GameScreen(vm: AppViewModel) {
 
     fun refreshPending() {
         pending = sim.pending()
+        val close = kotlin.math.abs(sim.homeScore - sim.awayScore) <= 8
+        vm.sound.situation((if (sim.down == 3) 0.45f else if (sim.down == 4) 0.6f else 0.1f) + (if (sim.quarter >= 4 && close) 0.35f else 0f) + (if (sim.isRedZone) 0.15f else 0f))
+        if (pending is Pending.OffenseCall || pending is Pending.DefenseCall) vm.sound.betweenPlays()
         val p = pending
         playClock = if (sim.clockRunning) 40 else 25
         shownClock = sim.clock
@@ -133,6 +133,7 @@ fun GameScreen(vm: AppViewModel) {
             lastText = o.text
             log.add(0, o.text)
             vm.haptics.react(o.events, good)
+            vm.sound.react(o.events, good)
             refreshPending()
         }
         if (GameEvent.GAME_OVER in o.events || sim.isOver) {
@@ -144,9 +145,8 @@ fun GameScreen(vm: AppViewModel) {
         if (busy) return
         val bu = sim.score(sim.userSide); val bo = sim.score(sim.userSide.other())
         val o = block()
-        aim = null
-        formation = null
-        showMore = false
+        vm.recordGame()
+        if (sim.atHalftime) halftime = true
         handle(o, bu, bo)
     }
 
@@ -172,6 +172,7 @@ fun GameScreen(vm: AppViewModel) {
             lastText = o.text
             log.add(0, o.text)
             vm.haptics.react(o.events, pendingGood)
+            vm.sound.react(o.events, pendingGood)
         }
         anim = null
         pendingPlay = null
@@ -180,8 +181,8 @@ fun GameScreen(vm: AppViewModel) {
     }
 
     // AI-controlled snaps run on their own, a beat apart. HC "watch mode" shows the dots.
-    LaunchedEffect(pending, paused, anim, refresh) {
-        if (paused || anim != null) return@LaunchedEffect
+    LaunchedEffect(pending, paused, anim, refresh, halftime) {
+        if (paused || anim != null || halftime) return@LaunchedEffect
         if (pending !is Pending.Auto) return@LaunchedEffect
         delay(if (fast) 250 else 550)
         val watch = !sim.userCallsCurrentSide && sim.mode == PlayMode.FULL && c.role == com.pocketcoach.engine.model.Role.HC
@@ -236,7 +237,8 @@ fun GameScreen(vm: AppViewModel) {
                 firstDown = if (sim.goalToGo) null else sim.distance.toFloat()
             }
             Box(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 8.dp, vertical = 6.dp).clip(RoundedCornerShape(10.dp))) {
-                FieldView(dots, ball, ballOn, firstDown, teamColor(offInfo.primaryColor), teamColor(defInfo.primaryColor), offInfo.abbr, defInfo.abbr)
+                val offSide = if (anim != null) animOffense else sim.possession
+                FieldView(dots, ball, ballOn, firstDown, teamColor(offInfo.primaryColor), teamColor(defInfo.primaryColor), sim.setup.home.info, offSide == TeamSide.HOME)
                 Text(
                     lastText,
                     style = PcType.bodyStrong.copy(fontSize = 14.sp),
@@ -253,35 +255,22 @@ fun GameScreen(vm: AppViewModel) {
                 }
             }
             // Bottom panel
-            Column(Modifier.fillMaxWidth().heightIn(min = 200.dp).background(Pc.Navy).padding(horizontal = 10.dp, vertical = 6.dp)) {
+            Column(Modifier.fillMaxWidth().heightIn(min = 200.dp).background(Pc.Navy).verticalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 6.dp)) {
                 if (a != null) Text("…", style = PcType.body) else when (val p = pending) {
                     is Pending.OffenseCall -> {
                         p.advice?.let { AdviceLine(if (c.role == com.pocketcoach.engine.model.Role.HC) "OC" else "HC", it) }
                         if (showRead) ReadLine(p.look.describe().joinToString(" · ")) { showRead = false } else ReadToggle { showRead = true }
-                        if (showMore) {
-                            FormationPicker(formation) { formation = it }
-                        } else {
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(vertical = 4.dp)) {
-                                Aim.entries.forEach { a2 -> MiniChip("Aim ${a2.label}", aim == a2, Modifier.weight(1f)) { aim = if (aim == a2) null else a2 } }
-                            }
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(bottom = 4.dp)) {
-                                Tempo.entries.forEach { t -> MiniChip(t.label, tempo == t, Modifier.weight(1f)) { tempo = t } }
-                            }
-                        }
-                        CallGrid(OffConcept.entries.map { it.label }, extra = if (showMore) "Back" else "More") { idx ->
-                            if (idx < 0) { showMore = !showMore; return@CallGrid }
-                            val concept = OffConcept.entries[idx]
+                        OffenseCarousel(nearGoal = sim.ballOn >= 85) { play, flipped, tempo ->
                             val elapsed = (if (sim.clockRunning) 40 else 25) - playClock
-                            doSnap { sim.submitOffense(concept, aim, tempo, elapsed, formation) }
+                            doSnap { sim.submitOffense(play.id, flipped, tempo, elapsed) }
                         }
                     }
                     is Pending.DefenseCall -> {
                         p.advice?.let { AdviceLine(if (c.role == com.pocketcoach.engine.model.Role.HC) "DC" else "HC", it) }
-                        ReadLine("Offense: ${p.formation.label}") {}
-                        val calls = DefCall.entries.filter { it != DefCall.GOAL_LINE || sim.ballOn >= 90 }
-                        CallGrid(calls.map { it.label }, extra = null) { idx ->
+                        ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""}") {}
+                        DefenseCarousel(goalLine = sim.ballOn >= 90) { def ->
                             val elapsed = (if (sim.clockRunning) 40 else 25) - playClock
-                            doSnap { sim.submitDefense(calls[idx], elapsed) }
+                            doSnap { sim.submitDefense(def.id, elapsed) }
                         }
                     }
                     is Pending.FourthDown -> {
@@ -312,7 +301,7 @@ fun GameScreen(vm: AppViewModel) {
                     Pending.Auto, null -> {
                         val who = if (sim.userCallsCurrentSide) "Sim is playing a routine stretch…" else if (sim.userOnOffense) "Your offense is on the field (staff calling)…" else "Opponent has the ball…"
                         Text(who.uppercase(), style = PcType.label)
-                        Column(Modifier.verticalScroll(rememberScrollState())) {
+                        Column {
                             log.take(5).forEach { Text("• $it", style = PcType.small, maxLines = 2, overflow = TextOverflow.Ellipsis) }
                         }
                     }
@@ -334,11 +323,19 @@ fun GameScreen(vm: AppViewModel) {
                 }
             }
         }
+        if (halftime && !paused && anim == null) {
+            HalftimeOverlay(sim, c.role == com.pocketcoach.engine.model.Role.HC) { off, def, plan ->
+                sim.halftimeChanges(off, def, plan)
+                vm.recordGame()
+                halftime = false
+                refreshPending()
+            }
+        }
         if (paused) {
             PauseOverlay(
                 sim = sim,
                 onResume = { paused = false },
-                onFullGame = { sim.mode = PlayMode.FULL; paused = false; refreshPending() },
+                onFullGame = { sim.changeMode(PlayMode.FULL); vm.recordGame(); paused = false; refreshPending() },
                 onSimRest = { paused = false; vm.simRestOfGame() },
             )
         }
@@ -383,12 +380,22 @@ private fun TeamScore(abbr: String, score: Int, color: Color, hasBall: Boolean, 
     }
 }
 
+/** Field turf for the few schools with famous colored fields; everyone else plays on green. */
+private fun turfFor(home: TeamInfo): Color = when (home.id) {
+    "boise-state" -> Color(0xFF1F4FB8)
+    "coastal-carolina" -> Color(0xFF138A8A)
+    else -> Pc.Field
+}
+
 @Composable
 internal fun FieldView(
-    dots: List<Dot>, ball: Pt?, ballOn: Int, firstDown: Float?, offColor: Color, defColor: Color, offAbbr: String, defAbbr: String,
+    dots: List<Dot>, ball: Pt?, ballOn: Int, firstDown: Float?, offColor: Color, defColor: Color, home: TeamInfo, homeOnOffense: Boolean,
 ) {
     val measurer = rememberTextMeasurer()
-    Canvas(Modifier.fillMaxSize().background(Pc.Field)) {
+    val logo = remember(home.id) { Logos.forTeam(home, onDark = false) ?: Logos.forTeam(home) }
+    val homeColor = teamColor(home.primaryColor)
+    val homeAlt = teamColor(home.secondaryColor)
+    Canvas(Modifier.fillMaxSize().background(turfFor(home))) {
         val scale = size.width / 53.3f
         val losY = size.height * 0.68f
         // Camera follows the ball downfield.
@@ -396,18 +403,30 @@ internal fun FieldView(
         val camY = ball?.let { max(0f, it.y - visibleUp * 0.55f) } ?: 0f
         fun sx(x: Float) = size.width / 2f + x * scale
         fun sy(y: Float) = losY - (y - camY) * scale
+        // Absolute yard (0 = offense's own goal line) to screen y.
+        fun ay(abs: Float) = sy(abs - ballOn)
 
-        // End zones (absolute 0 = offense's goal line, 100 = the goal they attack).
-        val ownGoalY = sy(-ballOn.toFloat())
-        val oppGoalY = sy((100 - ballOn).toFloat())
-        drawRect(defColor.copy(alpha = 0.55f), Offset(0f, oppGoalY - 10 * scale), Size(size.width, 10 * scale))
-        drawRect(offColor.copy(alpha = 0.55f), Offset(0f, ownGoalY), Size(size.width, 10 * scale))
-        endZoneText(measurer, defAbbr, oppGoalY - 5 * scale)
-        endZoneText(measurer, offAbbr, ownGoalY + 5 * scale)
+        // The home team's field: both end zones in their colors, school name and nickname painted in.
+        val ownGoalY = ay(0f)
+        val oppGoalY = ay(100f)
+        drawRect(homeColor, Offset(0f, oppGoalY - 10 * scale), Size(size.width, 10 * scale))
+        drawRect(homeColor, Offset(0f, ownGoalY), Size(size.width, 10 * scale))
+        val topText = if (homeOnOffense) home.nickname else home.school
+        val bottomText = if (homeOnOffense) home.school else home.nickname
+        endZoneText(measurer, topText.uppercase(), oppGoalY - 5 * scale, if (homeAlt == homeColor) Color.White else homeAlt)
+        endZoneText(measurer, bottomText.uppercase(), ownGoalY + 5 * scale, if (homeAlt == homeColor) Color.White else homeAlt)
+
+        // Midfield logo.
+        val midY = ay(50f)
+        if (logo != null && midY > -10 * scale && midY < size.height + 10 * scale) {
+            val w = (13 * scale).toInt()
+            val h = (w * logo.height / logo.width.toFloat()).toInt()
+            drawImage(logo, dstOffset = IntOffset((size.width / 2 - w / 2).toInt(), (midY - h / 2).toInt()), dstSize = IntSize(w, h), alpha = 0.85f)
+        }
 
         // Yard lines every 5, numbers every 10.
         for (abs in 0..100 step 5) {
-            val y = sy((abs - ballOn).toFloat())
+            val y = ay(abs.toFloat())
             if (y < -20 || y > size.height + 20) continue
             drawLine(Color.White.copy(alpha = if (abs % 10 == 0) 0.55f else 0.3f), Offset(0f, y), Offset(size.width, y), strokeWidth = if (abs == 0 || abs == 100) 4f else 2f)
             if (abs % 10 == 0 && abs in 10..90) {
@@ -418,11 +437,13 @@ internal fun FieldView(
                 drawText(m, topLeft = Offset(size.width - m.size.width - 8f, y - m.size.height / 2f))
             }
         }
-        // Hash marks.
-        for (yd in -ballOn..(100 - ballOn)) {
-            val y = sy(yd.toFloat())
+        // Hash marks (college hashes are 40 feet apart: 6.7 yards from the middle).
+        for (yd in 1..99) {
+            val y = ay(yd.toFloat())
             if (y < 0 || y > size.height) continue
-            listOf(-3.1f, 3.1f).forEach { hx -> drawLine(Color.White.copy(alpha = 0.25f), Offset(sx(hx) - 4, y), Offset(sx(hx) + 4, y), 2f) }
+            listOf(-6.7f, 6.7f).forEach { hx -> drawLine(Color.White.copy(alpha = 0.25f), Offset(sx(hx) - 4, y), Offset(sx(hx) + 4, y), 2f) }
+            drawLine(Color.White.copy(alpha = 0.2f), Offset(0f, y), Offset(6f, y), 2f)
+            drawLine(Color.White.copy(alpha = 0.2f), Offset(size.width - 6f, y), Offset(size.width, y), 2f)
         }
         // Line of scrimmage and first-down line.
         drawLine(Pc.Los, Offset(0f, sy(0f)), Offset(size.width, sy(0f)), strokeWidth = 5f)
@@ -452,9 +473,9 @@ internal fun FieldView(
     }
 }
 
-private fun DrawScope.endZoneText(measurer: androidx.compose.ui.text.TextMeasurer, text: String, centerY: Float) {
+private fun DrawScope.endZoneText(measurer: androidx.compose.ui.text.TextMeasurer, text: String, centerY: Float, color: Color = Color.White) {
     if (centerY < -40 || centerY > size.height + 40) return
-    val m = measurer.measure(text, TextStyle(color = Color.White.copy(alpha = 0.8f), fontSize = 22.sp, fontWeight = FontWeight.Bold, fontFamily = Oswald, letterSpacing = 6.sp))
+    val m = measurer.measure(text, TextStyle(color = color.copy(alpha = 0.9f), fontSize = 22.sp, fontWeight = FontWeight.Bold, fontFamily = Oswald, letterSpacing = 6.sp))
     drawText(m, topLeft = Offset(size.width / 2f - m.size.width / 2f, centerY - m.size.height / 2f))
 }
 
@@ -503,14 +524,6 @@ internal fun CallGrid(labels: List<String>, extra: String?, onPick: (Int) -> Uni
 }
 
 @Composable
-private fun FormationPicker(selected: Formation?, onPick: (Formation?) -> Unit) {
-    Text("Full playbook: pick a formation, then the play.", style = PcType.small, modifier = Modifier.padding(vertical = 2.dp))
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(vertical = 4.dp)) {
-        Formation.entries.forEach { f -> MiniChip(f.label.substringBefore(" "), selected == f, Modifier.weight(1f)) { onPick(if (selected == f) null else f) } }
-    }
-}
-
-@Composable
 private fun PauseOverlay(sim: GameSim, onResume: () -> Unit, onFullGame: () -> Unit, onSimRest: () -> Unit) {
     // Pausing hides the field and play menus so it can't be used to study the defense.
     Column(
@@ -527,5 +540,43 @@ private fun PauseOverlay(sim: GameSim, onResume: () -> Unit, onFullGame: () -> U
             Gap()
         }
         BigButton("Sim the rest of the game", Modifier.fillMaxWidth(), onClick = onSimRest)
+    }
+}
+
+@Composable
+private fun HalftimeOverlay(sim: GameSim, isHc: Boolean, onDone: (Boolean, Boolean, Set<GamePlanPoint>) -> Unit) {
+    var off by remember { mutableStateOf(sim.callsOffense) }
+    var def by remember { mutableStateOf(sim.callsDefense) }
+    val plan = remember { mutableStateListOf<GamePlanPoint>().apply { addAll(sim.team(sim.userSide).gamePlan) } }
+    val us = sim.team(sim.userSide).info
+    val them = sim.team(sim.userSide.other())
+    val stUs = sim.stats(sim.userSide)
+    val stThem = sim.stats(sim.userSide.other())
+    Column(
+        Modifier.fillMaxSize().background(Pc.NavyDark).clickable(enabled = false) {}.verticalScroll(rememberScrollState()).padding(20.dp),
+    ) {
+        Text("HALFTIME", style = PcType.headline.copy(color = Pc.Gold))
+        Text("${us.abbr} ${sim.score(sim.userSide)} · ${them.info.abbr} ${sim.score(sim.userSide.other())}", style = PcType.title)
+        Gap(6.dp)
+        KeyValue("Total yards", "${stUs.totalYds} - ${stThem.totalYds}")
+        KeyValue("Turnovers", "${stUs.turnovers} - ${stThem.turnovers}")
+        if (isHc) {
+            SectionLabel("Who calls the plays in the second half")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                SmallButton(if (off) "You call offense" else "OC calls offense", Modifier.weight(1f), selected = off) { off = !off }
+                SmallButton(if (def) "You call defense" else "DC calls defense", Modifier.weight(1f), selected = def) { def = !def }
+            }
+        }
+        SectionLabel("Adjustments (up to 3)")
+        Text("What did you see in the first half? Adjust the game plan.", style = PcType.small)
+        Gap(6.dp)
+        GamePlanPoint.entries.forEach { gp ->
+            val on = gp in plan
+            SmallButton(gp.label, Modifier.fillMaxWidth().padding(vertical = 3.dp), selected = on) {
+                if (on) plan.remove(gp) else if (plan.size < 3) plan.add(gp)
+            }
+        }
+        Gap(14.dp)
+        BigButton("Start the second half", Modifier.fillMaxWidth(), gold = true) { onDone(off, def, plan.toSet()) }
     }
 }

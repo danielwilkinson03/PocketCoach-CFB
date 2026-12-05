@@ -1,6 +1,7 @@
 package com.pocketcoach.app.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,30 +37,39 @@ import com.pocketcoach.engine.season.SeasonEngine
 
 @Composable
 fun TitleScreen(vm: AppViewModel) {
-    Column(
-        Modifier.fillMaxSize().padding(20.dp),
-        verticalArrangement = Arrangement.Bottom,
-    ) {
-        Spacer(Modifier.weight(1f))
+    var confirm by rememberSaveable { mutableStateOf(0) }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
+        Gap(30.dp)
         Text("POCKETCOACH", style = PcType.headline.copy(fontSize = 44.sp, color = Pc.Gold))
         Text("COLLEGE FOOTBALL", style = PcType.title.copy(fontSize = 26.sp))
         Gap(6.dp)
         Text("Recruit. Practice. Call the plays.", style = PcType.body.copy(color = Pc.Text2))
-        Spacer(Modifier.weight(1f))
-        val c = vm.career
-        if (c != null) {
-            BigButton(
-                "Continue",
-                Modifier.fillMaxWidth(),
-                gold = true,
-                sub = "${c.userTeam.school} · ${c.role.longLabel} · ${c.season} week ${c.week.coerceAtMost(12)}",
-            ) { vm.continueCareer() }
-            Gap()
+        Gap(26.dp)
+        Text("SAVE FILES", style = PcType.label)
+        Gap(6.dp)
+        vm.slots.forEachIndexed { i, info ->
+            val slot = i + 1
+            if (info == null) {
+                PcCard(Modifier.fillMaxWidth().padding(vertical = 4.dp), onClick = { vm.newCareerIn(slot) }) {
+                    Text("Slot $slot · Empty", style = PcType.bodyStrong.copy(color = Pc.Text2))
+                    Text("Tap to start a new career", style = PcType.small.copy(color = Pc.Muted))
+                }
+            } else {
+                PcCard(Modifier.fillMaxWidth().padding(vertical = 4.dp), highlight = slot == vm.slot, onClick = { vm.continueCareer(slot) }) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Slot $slot · ${info.title}", style = PcType.bodyStrong)
+                            Text(info.detail, style = PcType.small)
+                        }
+                        Text(if (confirm == slot) "Tap again to delete" else "Delete", style = PcType.small.copy(color = Pc.Bad),
+                            modifier = Modifier.clickable { if (confirm == slot) { vm.deleteSlot(slot); confirm = 0 } else confirm = slot }.padding(10.dp))
+                    }
+                }
+            }
         }
-        BigButton("New career", Modifier.fillMaxWidth(), gold = c == null) { vm.go(Screen.NewCareer) }
-        Gap(8.dp)
+        Gap(14.dp)
         Text(
-            "Early test build. Team names and colors come from a swappable data file. All players are made up.",
+            "Test build. Real teams, logos and schedules come from a swappable data folder; player names on rosters are real 2026 rosters, recruits are made up.",
             style = PcType.small.copy(color = Pc.Muted),
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
@@ -119,16 +129,16 @@ fun NewCareerScreen(vm: AppViewModel) {
                 }
                 Gap(6.dp)
                 LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    items(vm.pack.teams.filter { it.conference == conf }.sortedByDescending { it.prestige }, key = { it.id }) { t ->
+                    items(vm.pack.teams.filter { it.conference == conf }.sortedByDescending { it.overall }, key = { it.id }) { t ->
                         PcCard(Modifier.fillMaxWidth(), highlight = teamId == t.id, onClick = { teamId = t.id; vm.haptics.tick() }) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                TeamBadge(t.abbr, teamColor(t.primaryColor))
+                                TeamBadge(t)
                                 HGap()
                                 Column(Modifier.weight(1f)) {
-                                    Text(t.school, style = PcType.bodyStrong)
-                                    Text(t.nickname, style = PcType.small)
+                                    Text(t.school + if (t.apRank in 1..25) "  #${t.apRank}" else "", style = PcType.bodyStrong)
+                                    Text("${t.nickname} · OVR ${t.overall} · OFF ${t.offOverall} · DEF ${t.defOverall}", style = PcType.small)
                                 }
-                                Text(prestigeStars(t.prestige), style = PcType.body.copy(color = Pc.Gold))
+                                Text(starText(t.starTier), style = PcType.body.copy(color = Pc.Gold))
                             }
                         }
                     }
@@ -139,7 +149,7 @@ fun NewCareerScreen(vm: AppViewModel) {
                     careerOptions.forEachIndexed { i, (t, r) ->
                         PcCard(Modifier.fillMaxWidth(), highlight = careerPick == i, onClick = { careerPick = i; vm.haptics.tick() }) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                TeamBadge(t.abbr, teamColor(t.primaryColor))
+                                TeamBadge(t)
                                 HGap()
                                 Column(Modifier.weight(1f)) {
                                     Text(t.school, style = PcType.bodyStrong)

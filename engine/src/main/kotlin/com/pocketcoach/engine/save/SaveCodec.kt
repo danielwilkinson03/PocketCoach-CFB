@@ -39,7 +39,10 @@ object SaveCodec {
         // 6 -> 7: NFL draft and pro careers (Career.pros), the DRAFT offseason step, alumni coaches and donors.
         // New fields all have defaults; the school's NFL history is filled in at the next offseason.
         { it },
-        // 7 -> 8: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
+        // 7 -> 8: rivalry series, trophies, win streaks and program history (Career.legacy). Built from the
+        // data pack the first time the save is used, counting games already played this season.
+        { it },
+        // 8 -> 9: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
     )

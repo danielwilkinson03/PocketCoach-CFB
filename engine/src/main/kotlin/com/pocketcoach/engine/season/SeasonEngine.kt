@@ -50,6 +50,7 @@ object SeasonEngine {
         c.settings.playoffSize = 0
         startSeason(c)
         Pros.seedHistory(c, teamId)
+        Rivalries.state(c)
         return c
     }
 
@@ -136,8 +137,23 @@ object SeasonEngine {
         if (opponentId == "fcs") {
             return TeamFactory.aiTeam(Career.FCS_TEAM, c.worldSeed + c.week, c.season, 8)
         }
-        val ts = c.ts(opponentId)!!
-        return TeamFactory.aiTeam(c.info(opponentId), c.worldSeed, c.season, ts.prestige, ratingNow = ts.rating)
+        return computerTeam(c, opponentId)
+    }
+
+    /** A computer team as it stands this week, in-season development included. */
+    fun computerTeam(c: Career, id: String): GameTeam {
+        val ts = c.ts(id)!!
+        return TeamFactory.aiTeam(c.info(id), c.worldSeed, c.season, ts.prestige, ratingNow = ts.rating, growthWeeks = Development.weeksFor(c, id))
+    }
+
+    /** Re-rate computer teams after their in-season growth (used for the scores of games you don't play, and rankings). */
+    fun refreshComputerRatings(c: Career) {
+        for (t in c.teams) {
+            if (t.id == c.userTeamId) continue
+            val gt = computerTeam(c, t.id)
+            t.offense = gt.offenseRating
+            t.defense = gt.defenseRating
+        }
     }
 
     /** Build the setup for this week's game for the user. */
@@ -223,6 +239,11 @@ object SeasonEngine {
         c.hotSeat = (c.hotSeat + if (won) -3 else if (oppRanked) 2 else 5).coerceIn(0, 100)
         val media = Media.context(c, game, sim)
         Media.afterGame(c, media)
+        // Rivalry games matter more to fans, boosters and the locker room.
+        if (game.rivalry.isNotEmpty() || Rivalries.series(c, game.homeId, game.awayId)?.trophy?.isNotEmpty() == true) {
+            c.hotSeat = (c.hotSeat + if (won) -2 else 4).coerceIn(0, 100)
+            c.chemistry = (c.chemistry + if (won) 3 else -2).coerceIn(0, 100)
+        }
         endWeek(c)
         Media.pressAfterGame(c, media)
     }
@@ -231,6 +252,7 @@ object SeasonEngine {
     fun endWeek(c: Career) {
         val rng = Random(c.worldSeed + c.season * 977L + c.week * 13L)
         val summary = mutableListOf<String>()
+        refreshComputerRatings(c)
         for (g in c.schedule.filter { it.week == c.week && !it.played }) {
             simOther(c, g, rng)
             applyResult(c, g)
@@ -241,7 +263,9 @@ object SeasonEngine {
             val lr = c.ts(loser)?.rank ?: 0
             if (lr in 1..10) summary += "Upset! No. $lr ${c.info(loser).school} falls to ${c.info(g.winnerId()!!).school}, ${max(g.homeScore!!, g.awayScore!!)}-${min(g.homeScore!!, g.awayScore!!)}."
         }
-        c.lastWeekSummary = summary.take(5).toMutableList()
+        summary += c.legacy.pending.take(3)
+        c.legacy.pending.clear()
+        c.lastWeekSummary = summary.take(7).toMutableList()
         News.weekResults(c)
         updateRankings(c)
         News.rankingsOut(c)
@@ -278,6 +302,11 @@ object SeasonEngine {
     }
 
     fun applyResult(c: Career, g: ScheduledGame) {
+        val headlines = Rivalries.recordGame(c, g)
+        if (headlines.isNotEmpty()) {
+            if (g.involves(c.userTeamId)) headlines.forEach { c.news.add(0, it) } else c.legacy.pending += headlines
+            headlines.forEach { News.rivalry(c, g, it) }
+        }
         val h = c.ts(g.homeId)
         val a = c.ts(g.awayId)
         val hs = g.homeScore!!
@@ -355,6 +384,7 @@ object SeasonEngine {
     fun reviewSeason(c: Career) {
         if (c.history.any { it.season == c.season }) return
         c.phase = SeasonPhase.REVIEW
+        Rivalries.closeSeason(c)
         Honors.closeSeason(c)
         Goals.evaluate(c)
         val met = c.goals.count { it.met == true }

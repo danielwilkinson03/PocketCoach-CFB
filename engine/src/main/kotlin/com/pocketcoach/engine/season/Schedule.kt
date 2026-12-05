@@ -3,51 +3,6 @@ package com.pocketcoach.engine.season
 import com.pocketcoach.engine.data.DataPackLoader
 import kotlin.random.Random
 
-/** Rivalry games that carry a name or trophy (shown on the schedule and played up in the game). */
-object Rivalries {
-    private val named: Map<Set<String>, String> = mapOf(
-        setOf("ohio-state", "michigan") to "The Game",
-        setOf("alabama", "auburn") to "Iron Bowl",
-        setOf("georgia", "florida") to "World's Largest Outdoor Cocktail Party",
-        setOf("texas", "oklahoma") to "Red River Rivalry",
-        setOf("army", "navy") to "Army-Navy Game",
-        setOf("usc", "notre-dame") to "Jeweled Shillelagh",
-        setOf("florida", "florida-state") to "Sunshine Showdown",
-        setOf("clemson", "south-carolina") to "Palmetto Bowl",
-        setOf("georgia", "georgia-tech") to "Clean, Old-Fashioned Hate",
-        setOf("oregon", "oregon-state") to "Civil War",
-        setOf("washington", "washington-state") to "Apple Cup",
-        setOf("lsu", "texas-a-m") to "Battle for the Rifle",
-        setOf("ole-miss", "mississippi-state") to "Egg Bowl",
-        setOf("tennessee", "alabama") to "Third Saturday in October",
-        setOf("minnesota", "wisconsin") to "Paul Bunyan's Axe",
-        setOf("iowa", "iowa-state") to "Cy-Hawk Trophy",
-        setOf("michigan", "michigan-state") to "Paul Bunyan Trophy",
-        setOf("indiana", "purdue") to "Old Oaken Bucket",
-        setOf("kansas", "kansas-state") to "Sunflower Showdown",
-        setOf("texas", "texas-a-m") to "Lone Star Showdown",
-        setOf("byu", "utah") to "Holy War",
-        setOf("arizona", "arizona-state") to "Territorial Cup",
-        setOf("ucla", "usc") to "Victory Bell",
-        setOf("stanford", "california") to "The Big Game",
-        setOf("pittsburgh", "west-virginia") to "Backyard Brawl",
-        setOf("north-carolina", "nc-state") to "Battle of the Tobacco Road",
-        setOf("virginia", "virginia-tech") to "Commonwealth Clash",
-        setOf("louisville", "kentucky") to "Governor's Cup",
-        setOf("miami", "florida-state") to "Miami vs. Florida State",
-        setOf("oklahoma", "oklahoma-state") to "Bedlam",
-        setOf("auburn", "georgia") to "Deep South's Oldest Rivalry",
-        setOf("penn-state", "ohio-state") to "Penn State vs. Ohio State",
-        setOf("missouri", "kansas") to "Border War",
-        setOf("nebraska", "iowa") to "Heroes Game",
-        setOf("boise-state", "fresno-state") to "Milk Can",
-        setOf("air-force", "army") to "Commander-in-Chief's Trophy",
-        setOf("air-force", "navy") to "Commander-in-Chief's Trophy",
-    )
-
-    fun nameFor(a: String, b: String): String = named[setOf(a, b)] ?: ""
-}
-
 /**
  * Season schedules. The first season is the real 2026 schedule from the data pack (real opponents,
  * dates, neutral sites and bye weeks). Later seasons keep each team's real opponents and calendar but

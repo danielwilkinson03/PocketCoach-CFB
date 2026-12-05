@@ -207,7 +207,9 @@ class Career(
     var userFilm: com.pocketcoach.engine.sim.TendencyFilm? = null,
     /** Press conferences and player storylines (save version 6+). */
     var media: MediaState = MediaState(),
-    /** Awards, record books, Rings of Honor and the Hall of Fame (save version 8+). */
+    /** Rivalry series, trophies, win streaks and program history (save version 8+; built from the data pack on first use). */
+    var legacy: LegacyState = LegacyState(),
+    /** Awards, record books, Rings of Honor and the Hall of Fame (save version 9+). */
     var honors: HonorsState = HonorsState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -222,7 +224,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 8
+        const val CURRENT_SAVE_VERSION = 9
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
     }
 }

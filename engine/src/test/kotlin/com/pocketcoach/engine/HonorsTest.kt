@@ -106,10 +106,10 @@ class HonorsTest {
 }
 
 class HonorsSaveMigrationTest {
-    /** A real version 7 save (mid-season, week 9, written by the game before awards existed) loads and finishes the season with awards. */
+    /** A real version 8 save (mid-season, week 9, written by the game before awards existed) loads and finishes the season with awards. */
     @Test
     fun previousVersionSaveLoadsAndGetsAwards() {
-        val text = javaClass.classLoader!!.getResource("saves/v7.json")!!.readText()
+        val text = javaClass.classLoader!!.getResource("saves/v8.json")!!.readText()
         val c = SaveCodec.decode(text)
         assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
         assertEquals("oregon", c.userTeamId)

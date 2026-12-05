@@ -482,6 +482,10 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
                 KeyValueRow("Morale", moraleFace(p.morale), moraleColor(p.morale))
                 Hairline(Fo.LineSoft)
                 KeyValueRow("Development", if (p.devTraitRevealed) p.devTrait.name.lowercase().replace('_', ' ').replaceFirstChar { it.uppercase() } else "Not known yet")
+                com.pocketcoach.engine.season.Pros.projection(c, p)?.let {
+                    Hairline(Fo.LineSoft)
+                    Text(it, style = FoType.small.copy(fontSize = 13.sp, color = Fo.Gold), modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp))
+                }
             }
             Panel("Position skills") {
                 positionSkills(p).forEachIndexed { i, (k, v) -> RatingRow(k, v, first = i == 0) }
@@ -559,6 +563,14 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
                 }
             }
             Text("Real = what the sport uses that year: 12 teams in 2026, 24 teams from 2027.", style = FoType.small.copy(color = Fo.Muted))
+        }
+        SectionLabel("Your players in the NFL")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Pros()) }) {
+            val pros = com.pocketcoach.engine.season.Pros.alumni(c)
+            KeyValue("Active NFL players", "${pros.count { it.active }}")
+            KeyValue("Coached by you", "${pros.count { it.coached }}")
+            c.pros.lastSeason?.let { KeyValue("Super Bowl ${it.year}", com.pocketcoach.engine.season.Pros.teamName(it.champion)) }
+            Text("Tap for draft history, pro careers and alumni who came home.", style = FoType.small.copy(color = Fo.Muted))
         }
         SectionLabel("Coach's clinic")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Clinic(Screen.Hub(HubTab.CAREER))) }) {

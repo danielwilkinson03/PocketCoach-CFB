@@ -228,6 +228,7 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
                         Text(letter(g), style = FoType.data.copy(fontWeight = FontWeight.Bold, color = if (g >= 75) accent else if (g >= 50) Fo.Text else Fo.Bad), modifier = Modifier.width(48.dp), textAlign = TextAlign.Center)
                         if (leaderId != null) Text(letter(Recruiting.grade(c, leaderId, p, m)), style = FoType.data.copy(color = Fo.Them), modifier = Modifier.width(48.dp), textAlign = TextAlign.Center)
                     }
+                    if (m == com.pocketcoach.engine.season.Motive.PRO_PIPELINE) Text("${c.userTeam.school}: ${com.pocketcoach.engine.season.Pros.pipelineText(c, c.userTeamId)}", style = FoType.small, modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp))
                 }
             }
             Panel("Recruit him · ${st.hoursLeft} hours left") {

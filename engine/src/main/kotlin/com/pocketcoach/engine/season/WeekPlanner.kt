@@ -58,6 +58,8 @@ object WeekPlanner {
     fun applyPractice(c: Career) {
         val rng = Random(c.worldSeed + c.season * 211L + c.week)
         val injured = mutableListOf<String>()
+        val growth = Facilities.practiceGrowthFactor(c)
+        val injuryFactor = Facilities.practiceInjuryFactor(c)
         c.roster = c.roster.map { p ->
             if (p.injured) return@map p
             val days = c.prep.practice[p.position.group] ?: emptyList()
@@ -73,8 +75,8 @@ object WeekPlanner {
                     com.pocketcoach.engine.model.DevTrait.LATE_BLOOMER -> 0.8
                     com.pocketcoach.engine.model.DevTrait.NORMAL -> 1.0
                 }
-                if (room > 0 && rng.nextDouble() < devPoints / 30.0 * traitMult) r = SeasonEngine.boost(r, p.position, 1)
-                val injuryRisk = days.sumOf { it.injury } * (110 - p.ratings.injury) / 60.0
+                if (room > 0 && rng.nextDouble() < devPoints / 30.0 * traitMult * growth) r = SeasonEngine.boost(r, p.position, 1)
+                val injuryRisk = days.sumOf { it.injury } * (110 - p.ratings.injury) / 60.0 * injuryFactor
                 if (rng.nextDouble() < injuryRisk) {
                     injuryWeeks = 1 + rng.nextInt(3)
                     injured += "${p.name} (${p.position.label}) hurt in practice, out $injuryWeeks week${if (injuryWeeks > 1) "s" else ""}."
@@ -222,11 +224,12 @@ object WeekPlanner {
         val rng = Random(c.worldSeed + c.season * 7L + c.week * 3L)
         val starterIds = Position.entries.flatMap { pos -> ordered(c, pos).filter { !it.injured }.take(RosterGen.startersAt(pos)) }.map { it.id }.toSet()
         val injuries = mutableListOf<String>()
+        val injuryFactor = Facilities.gameInjuryFactor(c)
         c.roster = c.roster.map { p ->
             val starter = p.id in starterIds
             var energy = if (starter) max(40, p.energy - 30) else max(60, p.energy - 8)
             var injury = p.injuryWeeks
-            if (starter && injury == 0 && rng.nextDouble() < 0.018 * (110 - p.ratings.injury) / 50.0) {
+            if (starter && injury == 0 && rng.nextDouble() < 0.018 * (110 - p.ratings.injury) / 50.0 * injuryFactor) {
                 injury = 1 + rng.nextInt(4)
                 injuries += "${p.name} (${p.position.label}) injured in the game, out $injury week${if (injury > 1) "s" else ""}."
             }
@@ -248,8 +251,11 @@ object WeekPlanner {
     }
 
     fun recoverAndHeal(c: Career) {
+        val rng = Random(c.worldSeed + c.season * 89L + c.week)
+        val fastHeal = Facilities.fastHealChance(c)
         c.roster = c.roster.map { p ->
-            p.copy(energy = min(100, p.energy + 25), injuryWeeks = max(0, p.injuryWeeks - 1))
+            val extra = if (p.injuryWeeks > 1 && rng.nextDouble() < fastHeal) 1 else 0
+            p.copy(energy = min(100, p.energy + 25), injuryWeeks = max(0, p.injuryWeeks - 1 - extra))
         }.toMutableList()
     }
 

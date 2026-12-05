@@ -10,7 +10,13 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Alumni coming home**: retired pros in the coordinator hiring pool and as NIL donors.
 - **NFL pipeline** recruiting motive, and draft projections on the player screen.
 - NFL teams live in `datapack/nfl.json` (hand-made, not fetched from ESPN yet). Only schools you've coached at (and first-rounders) get pro careers; other schools' picks are kept for the latest draft only.
-- Save version 3 (old saves get their school's NFL history at the next offseason).
+- Save version 4 (old saves get their school's NFL history at the next offseason).
+
+## Facility upgrades (December 2026)
+- **Facilities screen** (Career tab, and in the offseason for head coaches): weight room, training room, indoor practice facility, football building and stadium, each 1-5 stars with a condition meter. Grade and national rank, facilities fund, yearly donations, a once-a-year donor campaign, upgrade and renovate buttons, "let the athletic director decide".
+- **Real effects**: recruiting (your grade drives the Facilities motive; visits get a bonus), offseason growth (weight room), practice growth (indoor facility), practice and game injuries and healing (training room, weight room), donations (stadium). Details in `docs/design/season-and-career.md`.
+- Save format version 3 (old saves build facilities from the school's real grade on load).
+- Not yet: the stadium's crowd bonus (`Facilities.stadiumCrowdBonus`) is ready but not wired into the game-day crowd model; computer schools' facility grades stay at their data pack values.
 
 ## Version 0.2 (December 2026): Daniel's first feedback
 

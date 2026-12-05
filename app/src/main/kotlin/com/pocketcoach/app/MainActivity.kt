@@ -70,6 +70,7 @@ fun App(vm: AppViewModel) {
         Screen.Carousel -> Screen.Review
         is Screen.Pros -> s.back
         is Screen.ProPlayer -> s.back
+        Screen.Facilities -> vm.career?.let { com.pocketcoach.app.ui.facilitiesBack(it) }
         else -> null
     }
     if (parent != null) BackHandler { vm.go(parent) }
@@ -93,5 +94,6 @@ fun App(vm: AppViewModel) {
         Screen.Carousel -> com.pocketcoach.app.ui.CarouselScreen(vm)
         is Screen.Pros -> com.pocketcoach.app.ui.ProsScreen(vm, s.back)
         is Screen.ProPlayer -> com.pocketcoach.app.ui.ProPlayerScreen(vm, s.id, s.back)
+        Screen.Facilities -> com.pocketcoach.app.ui.FacilitiesScreen(vm)
     }
 }

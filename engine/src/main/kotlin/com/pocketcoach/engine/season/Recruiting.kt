@@ -363,7 +363,7 @@ object Recruiting {
             Motive.CONTENDER -> ((rating - 60) * 2.8).toInt().coerceIn(10, 99) + (if ((ts?.rank ?: 0) in 1..10) 5 else 0)
             Motive.ACADEMICS -> (40 + (abs(schoolId.hashCode()) % 45) + info.brand / 10).coerceIn(30, 99)
             Motive.COACH -> if (schoolId == c.userTeamId) (c.reputation / 2 + 25 + p.calls * 6).coerceIn(20, 99) else 55 + (abs((schoolId + p.id).hashCode()) % 30)
-            Motive.FACILITIES -> info.facilities
+            Motive.FACILITIES -> if (schoolId == c.userTeamId) Facilities.grade(c) else info.facilities
             Motive.PRO_PIPELINE -> Pros.pipelineGrade(c, schoolId)
             Motive.CONFERENCE -> if (info.conference in Postseason.POWER4) 90 else if (info.conference == "Independent") 75 else 45
         }
@@ -444,7 +444,7 @@ object Recruiting {
                 p.userNil = nilOfferK ?: p.userNil.takeIf { it > 0 } ?: suggestedNil(p)
                 90
             }
-            RecruitAction.VISIT -> { p.visited = true; if (home) 230 else 160 }
+            RecruitAction.VISIT -> { p.visited = true; ((if (home) 230 else 160) * Facilities.visitFactor(c, home)).roundToInt() }
             RecruitAction.RAISE_NIL -> { p.userNil = nilOfferK ?: (p.userNil * 1.2).roundToInt().coerceAtLeast(p.userNil + 10); 25 }
         }
         val gain = (add * (0.45 + fit)).roundToInt()

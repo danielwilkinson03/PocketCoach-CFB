@@ -27,7 +27,9 @@ object SaveCodec {
         // offseason steps and games in progress. Every new field has a
         // default that keeps an old save playing exactly as before (12-week season, generated teams).
         { it },
-        // 2 -> 3: NFL draft and pro careers (Career.pros), the DRAFT offseason step, alumni coaches and donors.
+        // 2 -> 3: facility upgrades. Facilities are built from the school's data pack grade on first use.
+        { it },
+        // 3 -> 4: NFL draft and pro careers (Career.pros), the DRAFT offseason step, alumni coaches and donors.
         // New fields all have defaults; the school's NFL history is filled in at the next offseason.
         { it },
     )

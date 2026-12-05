@@ -65,6 +65,8 @@ def slim_schedule(sched):
                 "seasonType": (ev.get("seasonType") or {}).get("type"),
                 "neutral": comp.get("neutralSite"), "conf": comp.get("conferenceCompetition"),
                 "venue": venue.get("fullName"), "city": addr.get("city"), "state": addr.get("state"),
+                "venueId": venue.get("id"), "indoor": venue.get("indoor"), "grass": venue.get("grass"),
+                "attendance": comp.get("attendance"),
                 "notes": [n.get("headline") for n in comp.get("notes", [])],
                 "status": ((comp.get("status") or {}).get("type") or {}).get("name"),
                 "teams": teams,
@@ -152,6 +154,20 @@ def main():
         time.sleep(0.1)
     save("team_details.json", details)
     save("schedules.json", schedules)
+
+    # Home stadiums: roof (dome or open air), grass or turf, capacity, elevation. Feeds weather and crowd noise.
+    venue_ids = {e.get("venueId") for evs in schedules.values() for e in evs if e.get("venueId")}
+    venues = {}
+    for vid in sorted(venue_ids):
+        v = get(f"https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/venues/{vid}")
+        if v:
+            addr = v.get("address") or {}
+            venues[vid] = {"name": v.get("fullName"), "capacity": v.get("capacity"), "indoor": v.get("indoor"),
+                           "grass": v.get("grass"), "city": addr.get("city"), "state": addr.get("state"),
+                           "elevation": v.get("elevation")}
+        time.sleep(0.05)
+    print(f"{len(venues)} venues")
+    save("venues.json", venues)
     save("rosters.json", rosters)
     print("done")
 

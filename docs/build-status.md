@@ -6,6 +6,15 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Trick plays and fakes (December 2026)
 - **Trick plays and fakes**: 10 trick plays in a new "Trick play" tab (flea flicker, halfback pass, WR pass, double pass, Philly Special, hook and ladder, reverse, double reverse, end-around, Statue of Liberty), drawn with every handoff and lateral. Defenses bite or sniff them out, and repeating a trick makes it easier to read. Fake punt and fake field goal on the 4th-down card; head coach picks deep, squib or onside kickoffs. Computer coaches use all of these, rarely. Any custom play can carry a trick (see create-a-play).
 
+## NFL draft and pro careers (December 2026)
+- **Juniors weighing the NFL** on the first offseason screen: projected round and board rank, "Ask him to stay" or "His decision" (deadline January 15). The NFL season's Super Bowl and your alumni's honors are shown there too.
+- **Draft night** after spring practice: 257 picks revealed one by one (Next pick, Next of yours, End of round, Skip to the end), team-colored "on the clock" card, your players highlighted with a vibration, then your class and undrafted signings.
+- **Your players in the NFL** (Career tab): active and retired alumni, coached-by-you filter, draft history (your schools or first round), Super Bowl champions, and a career page per player with season-by-season stats and honors.
+- **Alumni coming home**: retired pros in the coordinator hiring pool and as NIL donors.
+- **NFL pipeline** recruiting motive, and draft projections on the player screen.
+- NFL teams live in `datapack/nfl.json` (hand-made, not fetched from ESPN yet). Only schools you've coached at (and first-rounders) get pro careers; other schools' picks are kept for the latest draft only.
+- Save version 7 (old saves get their school's NFL history at the next offseason).
+
 ## Opponents learn your tendencies (December 2026)
 - The computer coordinator tracks your calls (run/pass by down and distance, formations, run direction, repeated plays) and adjusts its own calls to beat your habits. Better coordinators adjust more. A balanced play caller is barely affected; spamming one play gets punished (defenders jump it).
 - Defenses can check out of their call when your formation gives the play away. As DC, the computer offense attacks the defenses you keep calling.

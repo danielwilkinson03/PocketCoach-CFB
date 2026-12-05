@@ -197,12 +197,14 @@ class Career(
     var coachPool: MutableList<Coach> = mutableListOf(),
     /** A game in progress: the setup seed and every call made so far, replayed on load. */
     var liveGame: LiveGameLog? = null,
-    /** NFL draft board, draft history and the pro careers of former players (save version 5+). */
+    /** NFL draft board, draft history and the pro careers of former players (save version 6+). */
     var pros: ProState = ProState(),
     /** Your school's facilities and facilities fund (save version 3+); built from the data pack when missing. */
     var facilities: FacilityState? = null,
     /** News section: stories, last poll and the preview show's pick records (save version 4+). */
     var desk: NewsDesk = NewsDesk(),
+    /** Your play-calling tendencies from recent games, which opponents study (save version 5+). */
+    var userFilm: com.pocketcoach.engine.sim.TendencyFilm? = null,
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -216,7 +218,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 5
+        const val CURRENT_SAVE_VERSION = 6
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
     }
 }
@@ -230,4 +232,6 @@ class LiveGameLog(
     val hcOffense: Boolean,
     val hcDefense: Boolean,
     val actions: MutableList<com.pocketcoach.engine.sim.GameAction> = mutableListOf(),
+    /** Computer coaches learn your tendencies. False for games started before save version 5, so they replay unchanged. */
+    val scouting: Boolean = false,
 )

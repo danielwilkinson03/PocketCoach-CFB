@@ -22,7 +22,7 @@ object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
             welcome, gameDay, callingPlays,
-            safeties, tells, disguises, beatingLooks,
+            safeties, tells, disguises, beatingLooks, selfScout,
             callingDefense, bigDecisions,
             week, newsDesk, recruiting, nilPortal, facilities, career, nflDraft,
         )
@@ -312,6 +312,48 @@ object ClinicLessons {
                 "Prevent defense late in the half. Worst call?",
                 listOf("Deep shot", "Quick pass", "Inside run"), 0,
                 "Prevent puts everyone deep. Take the short stuff; deep shots run into a crowd.",
+            ),
+        ),
+    )
+
+    private val selfScout = ClinicLesson(
+        id = "self_scout", chapter = ClinicChapter.READING, title = "They scout you too",
+        summary = "Habits get punished. The halftime self-scout shows yours.",
+        pages = listOf(
+            ClinicPage(
+                "The other sideline is watching",
+                listOf(
+                    "The computer coordinator tracks what you call on each down and distance, from each formation, and which plays you repeat.",
+                    "It leans its calls toward whatever beats your habits. Better coordinators lean harder, and they bring film from your last few games.",
+                    "It never sees the play you picked, only your history. Mix it up and it has nothing to go on.",
+                ),
+            ),
+            ClinicPage(
+                "How habits cost you",
+                listOf(
+                    "Run every 1st down and they load the box on 1st down. Throw every 3rd and long and they drop into two-deep.",
+                    "If a formation always means run (or always pass), a sharp defense can check out of its call after you line up.",
+                    "Call the same play over and over and defenders start jumping it. On defense, repeat a coverage and their quarterback reads it.",
+                ),
+            ),
+            ClinicPage(
+                "Self-scout at halftime",
+                listOf(
+                    "At halftime you get a predictability meter: green is hard to read, red means they know what's coming.",
+                    "It lists your tells, what's working, what they've changed, and how to break the habit. Your coordinator also warns you during the game.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You've run from the Pistol every time today. What might the defense do?",
+                listOf("Nothing, it can't see formations", "Check to a run defense after you line up", "Call prevent"), 1,
+                "A formation that always means run is a tell. Throw from it now and then to keep them honest.",
+            ),
+            ClinicQuestion(
+                "What's the best way to keep the computer from reading you?",
+                listOf("Call the same play until it stops working", "Mix your calls by down and formation", "Always run on 1st down"), 1,
+                "It only learns from your history. A balanced caller gives it nothing to lean on.",
             ),
         ),
     )

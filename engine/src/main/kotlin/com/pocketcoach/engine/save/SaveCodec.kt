@@ -31,7 +31,10 @@ object SaveCodec {
         { it },
         // 3 -> 4: news section (stories, poll movement, preview-show pick records). Starts empty.
         { it },
-        // 4 -> 5: NFL draft and pro careers (Career.pros), the DRAFT offseason step, alumni coaches and donors.
+        // 4 -> 5: opponents learn your tendencies. New fields (userFilm, liveGame.scouting) default to off/empty,
+        // so a game in progress from version 4 or older replays exactly as it was played.
+        { it },
+        // 5 -> 6: NFL draft and pro careers (Career.pros), the DRAFT offseason step, alumni coaches and donors.
         // New fields all have defaults; the school's NFL history is filled in at the next offseason.
         { it },
     )

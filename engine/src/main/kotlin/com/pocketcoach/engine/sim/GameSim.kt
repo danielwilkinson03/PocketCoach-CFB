@@ -22,7 +22,7 @@ enum class FourthDownChoice(val label: String) {
 }
 enum class PatChoice(val label: String) { KICK("Kick extra point"), TWO("Go for two") }
 
-enum class GameEvent { TOUCHDOWN, FIELD_GOAL, FIELD_GOAL_MISSED, TURNOVER, FIRST_DOWN, SACK, BIG_PLAY, BIG_HIT, SAFETY, PUNT, KICKOFF, END_QUARTER, HALFTIME, GAME_OVER, PENALTY, INCOMPLETE, TIMEOUT, TWO_POINT_GOOD, PAT_GOOD, PAT_MISSED }
+enum class GameEvent { FALSE_START, CROWD_SURGE, TOUCHDOWN, FIELD_GOAL, FIELD_GOAL_MISSED, TURNOVER, FIRST_DOWN, SACK, BIG_PLAY, BIG_HIT, SAFETY, PUNT, KICKOFF, END_QUARTER, HALFTIME, GAME_OVER, PENALTY, INCOMPLETE, TIMEOUT, TWO_POINT_GOOD, PAT_GOOD, PAT_MISSED }
 
 /** Who has the ball. */
 enum class TeamSide { HOME, AWAY; fun other() = if (this == HOME) AWAY else HOME }
@@ -43,6 +43,10 @@ data class GameSetup(
     val adviceQuality: Int = 70,
     /** How often the computer head coach takes the OC's 4th-down suggestion (percent). */
     val ocTrust: Int = 60,
+    /** Weather and setting for this game. */
+    val conditions: GameConditions = GameConditions(),
+    /** The home crowd before kickoff (stadium pulse). */
+    val crowd: CrowdSetup = CrowdSetup(),
     /**
      * The computer coaches study the user's calls and adjust (and bring film from earlier games).
      * Off for games started before this existed, so a saved game in progress replays exactly as it was played.
@@ -58,13 +62,15 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
     companion object {
         const val OFF = 1; const val DEF = 2; const val FOURTH = 3; const val PAT = 4; const val TIMEOUT = 5
         const val EXPIRE = 6; const val DELAY = 7; const val SIM = 8; const val END = 9; const val HALF = 10; const val MODE = 11
-        const val KICK = 12
+        const val SILENT = 12
+        const val KICK = 13
     }
 }
 
 /** What the game needs next from the screen. */
 sealed interface Pending {
-    data class OffenseCall(val look: DefLook, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?) : Pending
+    /** [noise]: crowd noise against your offense, 0..1.15 (the screen shakes and the headset crackles when it's loud). */
+    data class OffenseCall(val look: DefLook, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?, val noise: Float = 0f) : Pending
     data class DefenseCall(val formation: Formation, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?, val flipped: Boolean = false) : Pending
     /** [suggestOnly]: you are the OC; the head coach decides, but listens to you (more as your reputation grows). */
     data class FourthDown(val fieldGoalDistance: Int, val advice: String, val suggestOnly: Boolean = false) : Pending
@@ -121,6 +127,7 @@ class GameSim(val setup: GameSetup) {
                     GameAction.HALF -> g.halftimeChanges(a.flag, a.n == 1,
                         a.id.split(",").filter { it.isNotBlank() }.mapNotNull { n -> GamePlanPoint.entries.firstOrNull { it.name == n } }.toSet())
                     GameAction.MODE -> g.changeMode(PlayMode.entries[a.n])
+                    GameAction.SILENT -> g.setSilentCount(a.flag)
                     GameAction.KICK -> g.decideKickoff(KickoffChoice.entries[a.n])
                 }
             }
@@ -173,6 +180,14 @@ class GameSim(val setup: GameSetup) {
     val homeStats = TeamStats()
     val awayStats = TeamStats()
     val scoringSummary = mutableListOf<String>()
+    /** Home crowd energy (stadium pulse). */
+    val pulse = StadiumPulse(setup.crowd, setup.neutralSite)
+    val conditions get() = setup.conditions
+    /** The user's offense snaps on a silent count (matters on the road). */
+    var silentCount = false; private set
+    /** Penalties the crowd caused, by team (false starts and delays). */
+    var homeCrowdPenalties = 0; private set
+    var awayCrowdPenalties = 0; private set
 
     private enum class Phase { KICKOFF, SCRIMMAGE, PAT, OVER }
     private var phase = Phase.KICKOFF
@@ -239,13 +254,25 @@ class GameSim(val setup: GameSetup) {
         return mode == PlayMode.FULL || isKeyMoment()
     }
 
-    private fun hostile(): Double {
-        if (setup.neutralSite) return 0.1
-        val roadOffense = possession == TeamSide.AWAY
-        var h = if (roadOffense) 0.55 else 0.05
-        if (quarter >= 4 && abs(homeScore - awayScore) <= 8) h += 0.25
-        if (down >= 3) h += 0.1
-        return min(1.0, h)
+    /** Crowd noise against the offense right now, 0..1.15. */
+    fun crowdNoise(): Double = pulse.noiseAgainst(possession, down)
+
+    /** Does the offense use a silent count this snap? The user decides for their team; road AI teams go silent when it's loud. */
+    private fun offenseSilent(): Boolean =
+        if (possession == setup.userSide && callsOffense && mode != PlayMode.QUICK_SIM) silentCount else crowdNoise() >= 0.45
+
+    /** Toggle the silent count for your offense. */
+    fun setSilentCount(on: Boolean) {
+        actions += GameAction(GameAction.SILENT, flag = on)
+        silentCount = on
+    }
+
+    /** Field goal chance from [dist] yards right now: kicker, wind direction, cold, rain, altitude and crowd. */
+    fun fgProbability(dist: Int = fgDistance()): Double {
+        val k = offenseTeam.kicker.ratings
+        val tail = conditions.tailwind(possession, quarter, overtime)
+        val noise = if (possession == TeamSide.AWAY) crowdNoise() else 0.0
+        return fgChance(dist, k.kickPower, k.kickAccuracy, conditions.kickRange(tail) - noise * 2.0, conditions.kickSpread + noise * 0.5)
     }
 
     fun pending(): Pending {
@@ -273,7 +300,7 @@ class GameSim(val setup: GameSetup) {
         val ctx = context(aiOffCall ?: OffenseCall(Playbook.off("inside_zone")), aiDefCall ?: Playbook.def("c3_sky"), false)
         return if (userOnOffense) {
             if (cachedAdvice == null) cachedAdvice = offenseAdvice(shownLook!!) ?: ""
-            Pending.OffenseCall(shownLook!!, resolver.preSnapPicture(ctx, shownLook!!), cachedAdvice!!.ifEmpty { null })
+            Pending.OffenseCall(shownLook!!, resolver.preSnapPicture(ctx, shownLook!!), cachedAdvice!!.ifEmpty { null }, crowdNoise().toFloat())
         } else {
             val f = aiOffCall!!.formation
             val picture = resolver.preSnapPicture(ctx.copy(call = aiOffCall!!), DefLook.of(DefCall.BASE_ZONE, emptySet()))
@@ -313,6 +340,17 @@ class GameSim(val setup: GameSetup) {
     private fun adviceIsGood() = adviceRng.nextInt(100) < setup.adviceQuality
 
     private fun offenseAdvice(look: DefLook): String? {
+        val noise = crowdNoise()
+        if (possession == TeamSide.AWAY && noise >= 0.5 && !silentCount) return "It's deafening in here. Go to the silent count."
+        // Headset static: the louder it gets, the less of the call comes through.
+        if (possession == TeamSide.AWAY && noise >= 0.75 && adviceRng.nextDouble() < noise - 0.55) {
+            val heard = offenseAdviceText(look) ?: "Stay patient, coach."
+            return "📻 " + heard.split(" ").joinToString(" ") { if (adviceRng.nextDouble() < 0.45) "…" else it }.replace(Regex("(… )+…"), "…") + " (static)"
+        }
+        return offenseAdviceText(look)
+    }
+
+    private fun offenseAdviceText(look: DefLook): String? {
         if (!adviceIsGood()) return listOf("Stay patient, coach. Take what they give us.", "Let's keep them guessing.", null).random(adviceRng)
         tendencyWarning()?.let { return it }
         return when (look.shownCall) {
@@ -367,6 +405,11 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun fourthAdvice(): String {
+        val p = fgProbability()
+        val tail = conditions.tailwind(possession, quarter, overtime)
+        if (fgDistance() in 35..60 && conditions.windMph >= 12 && tail != 0 && adviceIsGood()) {
+            return if (tail > 0) "Wind's at our back. Kicker likes it: about ${(p * 100).toInt()}%." else "Kicking into a ${conditions.windMph} mph wind. About ${(p * 100).toInt()}%. Think about it."
+        }
         val choice = AiCoach.fourthDown(this)
         val good = adviceIsGood()
         val pick = if (good) choice else listOf(FourthDownChoice.GO, FourthDownChoice.PUNT, FourthDownChoice.FIELD_GOAL).random(adviceRng)
@@ -593,12 +636,15 @@ class GameSim(val setup: GameSetup) {
 
     private fun context(off: OffenseCall, def: DefPlay, anim: Boolean) = PlayContext(
         offense = offenseTeam, defense = defenseTeam, call = off, defPlay = def, ballOn = ballOn, down = down,
-        distance = distance, hostileCrowd = hostile(),
+        distance = distance, hostileCrowd = crowdNoise(),
         offenseFatigue = if (possession == TeamSide.HOME) homeFatigue * 0.5 else awayFatigue * 0.5,
         hurryUp = inTwoMinute() && score(possession) <= score(possession.other()),
         defenseFatigue = if (possession == TeamSide.HOME) awayFatigue else homeFatigue,
         withAnimation = anim,
         trickSeen = off.play.trick?.let { tricksRun[possession to it] } ?: 0,
+        conditions = conditions,
+        offenseIsAway = possession == TeamSide.AWAY && !setup.neutralSite,
+        silentCount = offenseSilent(),
     )
 
     /**
@@ -665,7 +711,8 @@ class GameSim(val setup: GameSetup) {
         offStats.plays++
         drivePlays++
         // Defense tires on long drives.
-        if (possession == TeamSide.HOME) awayFatigue = min(1.0, awayFatigue + 0.06) else homeFatigue = min(1.0, homeFatigue + 0.06)
+        val tire = 0.06 * conditions.fatigueMult(defenseIsAway = possession == TeamSide.HOME)
+        if (possession == TeamSide.HOME) awayFatigue = min(1.0, awayFatigue + tire) else homeFatigue = min(1.0, homeFatigue + tire)
 
         clock = max(0, clock - r.durationSeconds)
         var text = r.text
@@ -728,6 +775,12 @@ class GameSim(val setup: GameSetup) {
                 }
             }
         }
+        val crowdFlag = r.penalty?.let { it.onOffense && (it.text == "False start" || it.text == "Delay of game") } == true
+        if (crowdFlag) {
+            events += GameEvent.FALSE_START
+            if (ctx.hostileCrowd >= 0.4) { if (beforePoss == TeamSide.HOME) homeCrowdPenalties++ else awayCrowdPenalties++ }
+        }
+        if (pulse.react(events, beforePoss, beforeDown, crowdFlag, quarter, homeScore, awayScore)) events += GameEvent.CROWD_SURGE
         log += text
         val end = endOfPeriodIfNeeded(null)
         val allEvents = events + (end?.events ?: emptySet())
@@ -826,7 +879,7 @@ class GameSim(val setup: GameSetup) {
             if (good) scoreLine("2-pt conversion", side)
         } else {
             val k = team(side).kicker.ratings
-            val good = rng.nextDouble() < (0.9 + (k.kickAccuracy - 60) / 400.0).coerceIn(0.85, 0.995)
+            val good = rng.nextDouble() < ((0.9 + (k.kickAccuracy - 60) / 400.0).coerceIn(0.85, 0.995) - conditions.kickSpread * 0.012)
             if (good) { addScore(side, 1); events += GameEvent.PAT_GOOD } else events += GameEvent.PAT_MISSED
             text = if (good) "Extra point is good." else "Extra point is NO GOOD!"
         }
@@ -852,7 +905,9 @@ class GameSim(val setup: GameSetup) {
         val events = mutableSetOf(GameEvent.KICKOFF)
         val text: String
         possession = receiving
-        val touchback = rng.nextDouble() < 0.55 + (k.kickPower - 70) / 200.0
+        val kickTail = conditions.tailwind(kickingTeam, quarter, overtime)
+        val touchback = rng.nextDouble() < 0.55 + (k.kickPower - 70) / 200.0 + kickTail * conditions.windMph * 0.012 + conditions.elevationFt / 40000.0 -
+            (if (conditions.cold) 0.08 else 0.0)
         if (touchback) {
             ballOn = 25
             text = "Kickoff, touchback. ${team(receiving).info.abbr} ball at the 25."
@@ -868,7 +923,7 @@ class GameSim(val setup: GameSetup) {
         }
         down = 1; distance = 10; drivePlays = 0
         phase = Phase.SCRIMMAGE
-        if (ballOn >= 100) touchdown(events)
+        if (ballOn >= 100) { touchdown(events); pulse.react(events, receiving, 1, false, quarter, homeScore, awayScore) }
         log += text
         val end = endOfPeriodIfNeeded(null)
         return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), ballOn, receiving, false)
@@ -997,7 +1052,8 @@ class GameSim(val setup: GameSetup) {
         val events = mutableSetOf(GameEvent.PUNT)
         val before = ballOn
         val kicker = possession
-        var dist = (40 + (p.kickPower - 70) / 3.0 + rng.nextDouble() * 12 - 6).toInt()
+        val puntTail = conditions.tailwind(possession, quarter, overtime)
+        var dist = (40 + (p.kickPower - 70) / 3.0 + rng.nextDouble() * 12 - 6 + conditions.puntYards(puntTail)).toInt().coerceAtLeast(18)
         val landing = ballOn + dist
         val text: String
         if (landing >= 100) {
@@ -1011,6 +1067,7 @@ class GameSim(val setup: GameSetup) {
         }
         clock = max(0, clock - 7)
         clockRunning = false
+        pulse.react(events, kicker, 4, false, quarter, homeScore, awayScore)
         log += text
         val end = endOfPeriodIfNeeded(null)
         return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), before, kicker, false)
@@ -1018,9 +1075,8 @@ class GameSim(val setup: GameSetup) {
 
     private fun fieldGoal(): SnapOutcome {
         fourthSuggested = false
-        val k = offenseTeam.kicker.ratings
         val dist = fgDistance()
-        val p = fgChance(dist, k.kickPower, k.kickAccuracy)
+        val p = fgProbability(dist)
         val good = rng.nextDouble() < p
         val before = ballOn
         val side = possession
@@ -1044,6 +1100,7 @@ class GameSim(val setup: GameSetup) {
             text = "$dist-yard field goal is NO GOOD."
             if (overtime > 0) changePossession(75) else changePossession(max(20, 100 - (before - 7)))
         }
+        if (pulse.react(events, side, 4, false, quarter, homeScore, awayScore)) events += GameEvent.CROWD_SURGE
         log += text
         val end = endOfPeriodIfNeeded(null)
         return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), before, side, false)
@@ -1172,9 +1229,10 @@ class GameSim(val setup: GameSetup) {
 
         fun fmtClock(s: Int) = "%d:%02d".format(s / 60, s % 60)
 
-        fun fgChance(dist: Int, power: Int, accuracy: Int): Double {
-            val range = 50 + (power - 70) / 3.0 + (accuracy - 70) / 6.0
-            return (1.0 / (1.0 + exp((dist - range) / 4.5))).coerceIn(0.02, 0.99)
+        /** [rangeAdj]: extra yards of range (wind, altitude, cold); [spread]: extra miss chance from wind and rain. */
+        fun fgChance(dist: Int, power: Int, accuracy: Int, rangeAdj: Double = 0.0, spread: Double = 0.0): Double {
+            val range = 50 + (power - 70) / 3.0 + (accuracy - 70) / 6.0 + rangeAdj
+            return (1.0 / (1.0 + exp((dist - range) / (4.5 + spread)))).coerceIn(0.02, 0.99)
         }
     }
 }

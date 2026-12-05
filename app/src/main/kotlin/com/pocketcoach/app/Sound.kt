@@ -49,6 +49,24 @@ class Sound(@Suppress("UNUSED_PARAMETER") context: Context) {
 
     private var userHome = true
 
+    // Stadium pulse and weather (read by the audio thread).
+    @Volatile private var pulse = 0.4f
+    @Volatile private var hushed = false
+    @Volatile private var rain = 0f
+    @Volatile private var wind = 0f
+
+    /** Live stadium pulse 0..1. The home crowd hushes while its own offense is at the line. */
+    fun crowdPulse(level: Float, homeOffense: Boolean) {
+        pulse = level.coerceIn(0f, 1f)
+        hushed = homeOffense
+    }
+
+    /** Weather bed: [rainLevel] 0..1 (drizzle to downpour), [windMph]. Indoors pass 0, 0. */
+    fun weather(rainLevel: Float, windMph: Int) {
+        rain = rainLevel.coerceIn(0f, 1f)
+        wind = (windMph / 30f).coerceIn(0f, 1f)
+    }
+
     /** Crowd level for the situation: 0 = calm, 1 = third down in a one-score fourth quarter. */
     fun situation(tension: Float) { this.tension = tension.coerceIn(0f, 1f) }
 
@@ -56,7 +74,9 @@ class Sound(@Suppress("UNUSED_PARAMETER") context: Context) {
     fun react(ev: Set<GameEvent>, userGood: Boolean) {
         if (!enabled || !running) return
         val homeGood = if (userHome) userGood else !userGood
+        if (GameEvent.CROWD_SURGE in ev) events += Roar(1.0f, 3.5f)
         when {
+            GameEvent.FALSE_START in ev -> if (homeGood) events += Roar(0.7f, 2f) else events += Boo(0.4f)
             GameEvent.TOUCHDOWN in ev -> if (homeGood) { events += Roar(1.0f, 4f); events += Band(Riffs.touchdown, bandVolume) } else events += Groan(0.6f)
             GameEvent.TURNOVER in ev -> if (homeGood) events += Roar(1.0f, 3.5f) else events += Groan(0.8f)
             GameEvent.FIELD_GOAL in ev -> if (homeGood) { events += Roar(0.7f, 2f); events += Band(Riffs.fieldGoal, bandVolume) } else events += Groan(0.35f)
@@ -111,12 +131,17 @@ class Sound(@Suppress("UNUSED_PARAMETER") context: Context) {
         var lp1 = 0f; var lp2 = 0f
         var level = 0f
         var murmurPhase = 0.0
+        var r1 = 0f; var r2 = 0f; var w1 = 0f; var w2 = 0f
+        var gustPhase = 0.0
+        var rumblePhase = 0.0
         val rng = Random(7)
         while (running) {
             while (true) { active += events.poll() ?: break }
             for (i in buf.indices) {
                 // Crowd bed: brown-ish noise with a slow murmur swell; louder with tension.
-                val target = (baseLevel + tension * 0.45f).coerceAtMost(0.9f)
+                // The stadium pulse sets how loud the bed is; a home offense at the line gets a hush.
+                val pulseLift = pulse * 0.4f * (if (hushed) 0.35f else 1f)
+                val target = ((baseLevel + tension * 0.45f) * (if (hushed) 0.7f else 1f) + pulseLift).coerceAtMost(1.0f)
                 level += (target - level) * 0.00005f
                 val white = rng.nextFloat() * 2f - 1f
                 lp1 += (white - lp1) * 0.08f
@@ -124,6 +149,26 @@ class Sound(@Suppress("UNUSED_PARAMETER") context: Context) {
                 murmurPhase += 2 * PI * 0.23 / rate
                 val murmur = 0.8f + 0.2f * sin(murmurPhase).toFloat()
                 var s = lp2 * level * murmur * 1.6f * crowdVolume
+                // A deep rumble when the stands are shaking.
+                if (pulse > 0.75f && !hushed) {
+                    rumblePhase += 2 * PI * 42 / rate
+                    s += sin(rumblePhase).toFloat() * (pulse - 0.75f) * 0.25f * crowdVolume
+                }
+                // Rain: bright hiss. Wind: low whoosh that gusts.
+                if (rain > 0f) {
+                    val wr = rng.nextFloat() * 2f - 1f
+                    r1 += (wr - r1) * 0.6f
+                    r2 = wr - r1
+                    s += r2 * rain * 0.12f
+                }
+                if (wind > 0.25f) {
+                    gustPhase += 2 * PI * 0.11 / rate
+                    val gust = 0.5f + 0.5f * sin(gustPhase).toFloat()
+                    val ww = rng.nextFloat() * 2f - 1f
+                    w1 += (ww - w1) * 0.02f
+                    w2 += (w1 - w2) * 0.05f
+                    s += w2 * (wind - 0.25f) * gust * 2.2f
+                }
                 val it = active.iterator()
                 while (it.hasNext()) {
                     val v = it.next().next()

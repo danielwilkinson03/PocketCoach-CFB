@@ -197,7 +197,9 @@ class Career(
     var coachPool: MutableList<Coach> = mutableListOf(),
     /** A game in progress: the setup seed and every call made so far, replayed on load. */
     var liveGame: LiveGameLog? = null,
-    /** Plays the user starred to keep (save version 3+), newest first. */
+    /** Your school's facilities and facilities fund (save version 3+); built from the data pack when missing. */
+    var facilities: FacilityState? = null,
+    /** Plays the user starred to keep (save version 4+), newest first. */
     var savedHighlights: MutableList<com.pocketcoach.engine.sim.Clip> = mutableListOf(),
     /** The national Top 5 plays of the latest week, best first. */
     var topPlays: MutableList<com.pocketcoach.engine.sim.Clip> = mutableListOf(),
@@ -215,7 +217,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 3
+        const val CURRENT_SAVE_VERSION = 4
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
@@ -231,6 +233,6 @@ class LiveGameLog(
     val hcOffense: Boolean,
     val hcDefense: Boolean,
     val actions: MutableList<com.pocketcoach.engine.sim.GameAction> = mutableListOf(),
-    /** Games started in save version 3+ draw plays with their own dice; older games replay the old way. */
+    /** Games started in save version 4+ draw plays with their own dice; older games replay the old way. */
     val separateAnimRng: Boolean = false,
 )

@@ -27,7 +27,9 @@ object SaveCodec {
         // offseason steps and games in progress. Every new field has a
         // default that keeps an old save playing exactly as before (12-week season, generated teams).
         { it },
-        // 2 -> 3: instant replay and highlights (starred plays, national Top 5). New fields default to empty;
+        // 2 -> 3: facility upgrades. Facilities are built from the school's data pack grade on first use.
+        { it },
+        // 3 -> 4: instant replay and highlights (starred plays, national Top 5). New fields default to empty;
         // a game saved mid-game keeps replaying with its original dice (LiveGameLog.separateAnimRng = false).
         { it },
     )

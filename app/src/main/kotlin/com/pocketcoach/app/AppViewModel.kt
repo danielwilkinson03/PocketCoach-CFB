@@ -40,6 +40,7 @@ sealed interface Screen {
     data object Carousel : Screen
     data object Nil : Screen
     data object Highlights : Screen
+    data object Facilities : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {

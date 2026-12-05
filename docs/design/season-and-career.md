@@ -1,6 +1,6 @@
 # Season loop and coaching career
 
-Status: **DRAFT**. Written on Claude's recommendations while Daniel decides the open questions at the bottom. Items marked *(pending)* change if Daniel picks differently.
+Status: **AGREED** (Daniel, Dec 5 2026). Details not listed under Decisions were Claude's proposal and can still be tuned during building.
 
 ## Game modes
 - **Career mode** (decided): start as an OC or DC at a low-prestige school. Earn better jobs by winning.
@@ -41,7 +41,7 @@ The side you don't control is run by an AI coordinator with its own ratings and 
 - Each season the boss sets **2-3 goals** sized to the program (e.g. "win 8 games", "beat our rival", "top-30 offense").
 - A **hot seat meter** moves with results during the season and with goals at season end.
 - Missing goals two years in a row puts you at real risk of being fired. If fired, you get offers from weaker programs.
-- **Difficulty setting** *(pending)*: Relaxed / Normal / Ruthless / Firing off.
+- **Difficulty setting** (decided): Relaxed / Normal / Ruthless / Firing off.
 
 ## Moving up and moving schools
 - **Reputation** score grows with wins, titles, unit rankings and player development.
@@ -60,7 +60,7 @@ The side you don't control is run by an AI coordinator with its own ratings and 
 - Unlimited seasons. Players graduate, leave for the pros or transfer; new recruits arrive.
 - Career history screen: record by year, titles, jobs held, players sent to the pros.
 
-## Open questions for Daniel
+## Decisions
 - [x] Career start: **both modes** (Daniel, Dec 5 2026).
 - [x] Offseason depth: **full calendar from the start** (Daniel, Dec 5 2026).
-- [ ] Firing harshness (recommended: on, with a difficulty setting).
+- [x] Firing: **on, with a difficulty setting** (Daniel, Dec 5 2026).

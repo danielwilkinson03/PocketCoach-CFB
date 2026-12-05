@@ -115,4 +115,21 @@ class ProsTest {
         val returning = c.coachPool.count { it.proId > 0 } + Recruiting.state(c).boosters.count { it.proId > 0 }
         assertTrue(returning > 0 || alumni.none { !it.active && it.school == c.userTeamId && it.age <= 64 }, "alumni come home")
     }
+
+    /** A save from before the NFL update (version 2) loads, plays on, and gets a full draft night. */
+    @Test
+    fun versionTwoSaveGetsTheNfl() {
+        val text = javaClass.classLoader!!.getResource("saves/v2-before-pros.json")!!.readText()
+        val c = SaveCodec.decode(text)
+        assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
+        assertEquals("texas", c.userTeamId)
+        assertTrue(c.pros.players.isEmpty())
+        simSeason(c)
+        SeasonEngine.beginOffseason(c, null)
+        assertTrue(Pros.alumni(c).isNotEmpty(), "school history filled in at the first offseason")
+        while (c.offseasonStep != OffseasonStep.DRAFT) SeasonEngine.advanceOffseason(c)
+        assertEquals(Pros.TOTAL_PICKS, c.pros.drafts.last().picks.size)
+        SeasonEngine.advanceOffseason(c)
+        assertEquals(SeasonPhase.REGULAR, c.phase)
+    }
 }

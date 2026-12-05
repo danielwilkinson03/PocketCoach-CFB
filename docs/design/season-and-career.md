@@ -12,6 +12,7 @@ Status: **AGREED** (Daniel, Dec 5 2026). Details not listed under Decisions were
 2. **Transfer portal**: players leave and arrive.
 3. **National Signing Day**: recruiting classes are finalized (recruiting design lives in its own doc).
 4. **Spring practice / summer**: player progression, set starting depth chart.
+4b. **NFL Draft night** (late April, after spring practice): 7 rounds, 257 picks, revealed one at a time.
 5. **Regular season**: 12 games, one per week, plus bye weeks.
 6. **Conference championship games** (when the playoff setting keeps them).
 7. **Playoff and bowls.**
@@ -60,7 +61,18 @@ The side you don't control is run by an AI coordinator with its own ratings and 
 - Unlimited seasons. Players graduate, leave for the pros or transfer; new recruits arrive.
 - Career history screen: record by year, titles, jobs held, players sent to the pros.
 
+## NFL draft and pro careers
+Daniel approved this in the Dec 2026 feature picks: draft night, realistic simulated NFL careers for former players, and retired pros coming back as coaches or donors.
+- **January**: the NFL season ends (Super Bowl, standings that set the draft order). Scouts grade every senior and junior in the country. Computer schools' juniors decide by where they're projected; yours wait for you until the January 15 deadline: ask him to stay (odds depend on his projection, team chemistry, your reputation, his morale and whether you're the head coach) or let him decide.
+- **Draft night** (after spring practice): the real 7-round, 257-pick format with compensatory picks. NFL teams pick by value and need, so positions come off the board in realistic numbers (quarterbacks and pass rushers early, specialists rarely). Top programs send 10-17 players, Group of 6 schools one or none. Undrafted players from your schools may sign as free agents.
+- **Pro careers**: every pick from a school you've coached (plus every first-rounder) gets an NFL career simulated each year: development and decline by position and age, starts, injuries, position-specific stats, Pro Bowls, All-Pro teams, MVP and Player of the Year, Rookie of the Year, Super Bowl rings, contracts and free agency, retirement, and the Pro Football Hall of Fame (five years after retiring).
+- **School history**: when you take over a school, about 14 years of its NFL history is filled in, so it has active pros and retired legends from day one.
+- **Coming home**: retired alumni can show up in your coordinator hiring pool (great recruiters, play calling grows with years away from the game) or join the NIL collective as donors (bigger gifts the more they earned).
+- **Recruiting impact**: a new recruit motive, "NFL pipeline", grades schools on picks in the last four drafts.
+- Your scouting report on any junior or senior shows his draft projection.
+
 ## Decisions
 - [x] Career start: **both modes** (Daniel, Dec 5 2026).
 - [x] Offseason depth: **full calendar from the start** (Daniel, Dec 5 2026).
 - [x] Firing: **on, with a difficulty setting** (Daniel, Dec 5 2026).
+- [x] NFL draft night, simulated pro careers, alumni returning as coaches or donors (Daniel, Dec 5 2026).

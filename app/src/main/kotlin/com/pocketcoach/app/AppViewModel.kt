@@ -39,6 +39,8 @@ sealed interface Screen {
     data object Staff : Screen
     data object Carousel : Screen
     data object Nil : Screen
+    data class Pros(val back: Screen = Hub(HubTab.CAREER)) : Screen
+    data class ProPlayer(val id: Int, val back: Screen) : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {

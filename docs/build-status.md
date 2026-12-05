@@ -3,6 +3,15 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## NFL draft and pro careers (December 2026)
+- **Juniors weighing the NFL** on the first offseason screen: projected round and board rank, "Ask him to stay" or "His decision" (deadline January 15). The NFL season's Super Bowl and your alumni's honors are shown there too.
+- **Draft night** after spring practice: 257 picks revealed one by one (Next pick, Next of yours, End of round, Skip to the end), team-colored "on the clock" card, your players highlighted with a vibration, then your class and undrafted signings.
+- **Your players in the NFL** (Career tab): active and retired alumni, coached-by-you filter, draft history (your schools or first round), Super Bowl champions, and a career page per player with season-by-season stats and honors.
+- **Alumni coming home**: retired pros in the coordinator hiring pool and as NIL donors.
+- **NFL pipeline** recruiting motive, and draft projections on the player screen.
+- NFL teams live in `datapack/nfl.json` (hand-made, not fetched from ESPN yet). Only schools you've coached at (and first-rounders) get pro careers; other schools' picks are kept for the latest draft only.
+- Save version 3 (old saves get their school's NFL history at the next offseason).
+
 ## Version 0.2 (December 2026): Daniel's first feedback
 
 ### New or changed

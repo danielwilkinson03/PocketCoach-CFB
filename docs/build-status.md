@@ -3,10 +3,16 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Facility upgrades (December 2026)
+- **Facilities screen** (Career tab, and in the offseason for head coaches): weight room, training room, indoor practice facility, football building and stadium, each 1-5 stars with a condition meter. Grade and national rank, facilities fund, yearly donations, a once-a-year donor campaign, upgrade and renovate buttons, "let the athletic director decide".
+- **Real effects**: recruiting (your grade drives the Facilities motive; visits get a bonus), offseason growth (weight room), practice growth (indoor facility), practice and game injuries and healing (training room, weight room), donations (stadium). Details in `docs/design/season-and-career.md`.
+- Save format version 3 (old saves build facilities from the school's real grade on load).
+- Not yet: the stadium's crowd bonus (`Facilities.stadiumCrowdBonus`) is ready but not wired into the game-day crowd model; computer schools' facility grades stay at their data pack values.
+
 ## Press conferences and storylines (December 2026)
 - **Press conferences**: preseason media days (one question) and a short presser after every game (two one-tap questions, or walk off with "no more questions"). Questions fit what happened: big wins, close losses, blowouts, a QB who threw picks, a defense that got shredded, a star's big day, a rivalry or top-10 game next, a hot seat, recruits in the stands. Answers really matter: team chemistry (which the game sim uses), player morale (upset players play tired and are likelier to transfer), recruiting interest for your board, reputation and the hot seat. Guarantees and boasts are promises: win and you get a boost, lose and the hot seat jumps. Trash talk fires up next week's opponent (they play with high chemistry). Every answer is quoted in the news.
 - **Player storylines**: up to three live at once, shown on the Week tab, a Storylines screen and the player's page. Breakout watch (a young starter who keeps producing gets +3 ratings), Heisman watch (a star's big games add reputation; four of them makes him the front-runner and lifts recruiting), The road back (a starter returns from a long injury: chemistry and morale up), Homecoming (a road game in a starter's home state; win it and recruits from that state warm up), Transfer rumors (an unhappy player: sit down with him, give him a bigger role, or let him decide) and Senior Day (start a senior backup in the last home game).
-- Save format version 3 (adds the press and storyline state); version 1 and 2 saves still load.
+- Save format version 4 (adds the press and storyline state); version 1, 2 and 3 saves still load.
 
 ## Version 0.2 (December 2026): Daniel's first feedback
 

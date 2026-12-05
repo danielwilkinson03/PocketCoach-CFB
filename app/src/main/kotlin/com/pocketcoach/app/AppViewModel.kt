@@ -39,6 +39,7 @@ sealed interface Screen {
     data object Staff : Screen
     data object Carousel : Screen
     data object Nil : Screen
+    data object Facilities : Screen
     data object Press : Screen
     data object Storylines : Screen
 }

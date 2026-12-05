@@ -154,4 +154,20 @@ class ScreenshotTest {
             }
         }
     }
+
+    @Test
+    fun facilitiesScreen() {
+        val pack = DataPackLoader.load()
+        val c = com.pocketcoach.engine.season.SeasonEngine.newCareer(pack, com.pocketcoach.engine.season.CareerMode.PICK_ANY, "mississippi-state",
+            com.pocketcoach.engine.model.Role.HC, com.pocketcoach.engine.season.Difficulty.NORMAL, 3L)
+        com.pocketcoach.engine.season.Facilities.state(c).fundK = 30_000
+        com.pocketcoach.engine.season.Facilities.start(c, com.pocketcoach.engine.season.FacilityArea.WEIGHT_ROOM, com.pocketcoach.engine.season.ProjectKind.UPGRADE)
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Box(Modifier.fillMaxSize().background(Pc.Navy)) {
+                    com.pocketcoach.app.ui.FacilitiesContent(c, onBack = {}, update = {})
+                }
+            }
+        }
+    }
 }

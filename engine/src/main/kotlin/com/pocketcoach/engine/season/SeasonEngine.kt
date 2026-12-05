@@ -88,6 +88,7 @@ object SeasonEngine {
         c.goals = Goals.forSeason(c).toMutableList()
         c.staffRating = TeamFactory.coachRating(c.info(c.userTeamId).prestige, c.worldSeed + c.season)
         Staff.ensureStaff(c)
+        Facilities.startOfSeason(c)
         c.offseasonStep = OffseasonStep.NONE
         c.liveGame = null
         Recruiting.state(c).let { st -> st.hoursPerWeek = (if (c.role == Role.HC) 50 else 25) + Staff.recruitingHours(c); st.hoursLeft = st.hoursPerWeek }
@@ -498,7 +499,7 @@ object SeasonEngine {
                 else -> staying += p
             }
         }
-        val dev = Staff.developmentBonus(c)
+        val dev = Staff.developmentBonus(c) + Facilities.offseasonGrowthBonus(c)
         val grown = staying.map { val g = grow(it, rng); if (it.position.group in springFocus.groups || dev > 0) boostGrowth(g, it, (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev) else g }.toMutableList()
         // Signed recruits and incoming transfers.
         val newcomers = Recruiting.incoming(c)

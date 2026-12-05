@@ -1,0 +1,9959 @@
+{
+ "venues": [
+  {
+   "name": "AT&T Stadium",
+   "city": "Arlington",
+   "state": "TX",
+   "indoor": true,
+   "turf": true,
+   "elevationFt": 604,
+   "lat": 32.736,
+   "timezone": "America/Chicago",
+   "capacity": 63416,
+   "climate": {
+    "8": {
+     "high": 94,
+     "low": 77,
+     "rain": 0.14,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 91,
+     "low": 72,
+     "rain": 0.2,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 81,
+     "low": 61,
+     "rain": 0.17,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "11": {
+     "high": 66,
+     "low": 49,
+     "rain": 0.18,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "12": {
+     "high": 61,
+     "low": 43,
+     "rain": 0.2,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "1": {
+     "high": 56,
+     "low": 37,
+     "rain": 0.11,
+     "heavy": 0.02,
+     "snow": 0.04,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Acrisure Bounce House",
+   "city": "Orlando",
+   "state": "FL",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 98,
+   "lat": 28.538,
+   "timezone": "America/New_York",
+   "capacity": 45906,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 75,
+     "rain": 0.76,
+     "heavy": 0.43,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 86,
+     "low": 73,
+     "rain": 0.68,
+     "heavy": 0.36,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 81,
+     "low": 66,
+     "rain": 0.17,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 77,
+     "low": 62,
+     "rain": 0.21,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 71,
+     "low": 55,
+     "rain": 0.1,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 67,
+     "low": 49,
+     "rain": 0.22,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Acrisure Stadium",
+   "city": "Pittsburgh",
+   "state": "PA",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 764,
+   "lat": 40.441,
+   "timezone": "America/New_York",
+   "capacity": 51416,
+   "climate": {
+    "8": {
+     "high": 84,
+     "low": 64,
+     "rain": 0.29,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 76,
+     "low": 58,
+     "rain": 0.36,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 64,
+     "low": 45,
+     "rain": 0.15,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 53,
+     "low": 37,
+     "rain": 0.23,
+     "heavy": 0.06,
+     "snow": 0.04,
+     "wind": 11
+    },
+    "12": {
+     "high": 43,
+     "low": 30,
+     "rain": 0.27,
+     "heavy": 0.03,
+     "snow": 0.09,
+     "wind": 11
+    },
+    "1": {
+     "high": 36,
+     "low": 25,
+     "rain": 0.29,
+     "heavy": 0.07,
+     "snow": 0.29,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Aggie Memorial Stadium",
+   "city": "Las Cruces",
+   "state": "NM",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 3908,
+   "lat": 32.312,
+   "timezone": "America/Denver",
+   "capacity": 25024,
+   "climate": {
+    "8": {
+     "high": 90,
+     "low": 67,
+     "rain": 0.1,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 91,
+     "low": 65,
+     "rain": 0.03,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 79,
+     "low": 54,
+     "rain": 0.09,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 65,
+     "low": 40,
+     "rain": 0.03,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 60,
+     "low": 36,
+     "rain": 0.08,
+     "heavy": 0.01,
+     "snow": 0.01,
+     "wind": 10
+    },
+    "1": {
+     "high": 56,
+     "low": 33,
+     "rain": 0.02,
+     "heavy": 0.0,
+     "snow": 0.02,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Alamodome",
+   "city": "San Antonio",
+   "state": "TX",
+   "indoor": true,
+   "turf": true,
+   "elevationFt": 650,
+   "lat": 29.424,
+   "timezone": "America/Chicago",
+   "capacity": 33403,
+   "climate": {
+    "8": {
+     "high": 95,
+     "low": 76,
+     "rain": 0.29,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 94,
+     "low": 74,
+     "rain": 0.11,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "10": {
+     "high": 85,
+     "low": 64,
+     "rain": 0.18,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 71,
+     "low": 53,
+     "rain": 0.27,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 67,
+     "low": 49,
+     "rain": 0.22,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 64,
+     "low": 44,
+     "rain": 0.09,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Albertsons Stadium",
+   "city": "Boise",
+   "state": "ID",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 2700,
+   "lat": 43.614,
+   "timezone": "America/Boise",
+   "capacity": 35084,
+   "climate": {
+    "8": {
+     "high": 90,
+     "low": 60,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 83,
+     "low": 56,
+     "rain": 0.04,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 67,
+     "low": 44,
+     "rain": 0.1,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 47,
+     "low": 30,
+     "rain": 0.23,
+     "heavy": 0.01,
+     "snow": 0.11,
+     "wind": 11
+    },
+    "12": {
+     "high": 40,
+     "low": 26,
+     "rain": 0.28,
+     "heavy": 0.03,
+     "snow": 0.22,
+     "wind": 10
+    },
+    "1": {
+     "high": 40,
+     "low": 27,
+     "rain": 0.4,
+     "heavy": 0.02,
+     "snow": 0.31,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Allegacy Federal Credit Union Stadium",
+   "city": "Winston-Salem",
+   "state": "NC",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 961,
+   "lat": 36.1,
+   "timezone": "America/New_York",
+   "capacity": 34952,
+   "climate": {
+    "8": {
+     "high": 88,
+     "low": 67,
+     "rain": 0.43,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 80,
+     "low": 61,
+     "rain": 0.29,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 71,
+     "low": 49,
+     "rain": 0.09,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 62,
+     "low": 41,
+     "rain": 0.16,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 51,
+     "low": 33,
+     "rain": 0.24,
+     "heavy": 0.08,
+     "snow": 0.01,
+     "wind": 10
+    },
+    "1": {
+     "high": 47,
+     "low": 30,
+     "rain": 0.24,
+     "heavy": 0.09,
+     "snow": 0.04,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Allegiant Stadium",
+   "city": "Las Vegas",
+   "state": "NV",
+   "indoor": true,
+   "turf": false,
+   "elevationFt": 2001,
+   "lat": 36.175,
+   "timezone": "America/Los_Angeles",
+   "capacity": 33894,
+   "climate": {
+    "8": {
+     "high": 104,
+     "low": 78,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 14
+    },
+    "9": {
+     "high": 96,
+     "low": 72,
+     "rain": 0.04,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "10": {
+     "high": 85,
+     "low": 62,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 64,
+     "low": 44,
+     "rain": 0.02,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 60,
+     "low": 40,
+     "rain": 0.03,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "1": {
+     "high": 55,
+     "low": 37,
+     "rain": 0.13,
+     "heavy": 0.0,
+     "snow": 0.02,
+     "wind": 10
+    }
+   }
+  },
+  {
+   "name": "Allen E. Paulson Stadium",
+   "city": "Statesboro",
+   "state": "GA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 253,
+   "lat": 32.449,
+   "timezone": "America/New_York",
+   "capacity": 26236,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 73,
+     "rain": 0.33,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 84,
+     "low": 67,
+     "rain": 0.29,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 77,
+     "low": 57,
+     "rain": 0.09,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 69,
+     "low": 52,
+     "rain": 0.21,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 61,
+     "low": 43,
+     "rain": 0.16,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 58,
+     "low": 39,
+     "rain": 0.16,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Alumni Stadium (Chestnut Hill, MA)",
+   "city": "Chestnut Hill",
+   "state": "MA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 197,
+   "lat": 42.331,
+   "timezone": "America/New_York",
+   "capacity": 40611,
+   "climate": {
+    "8": {
+     "high": 79,
+     "low": 63,
+     "rain": 0.38,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 73,
+     "low": 57,
+     "rain": 0.26,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 64,
+     "low": 47,
+     "rain": 0.19,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 53,
+     "low": 36,
+     "rain": 0.19,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "12": {
+     "high": 43,
+     "low": 29,
+     "rain": 0.26,
+     "heavy": 0.1,
+     "snow": 0.06,
+     "wind": 12
+    },
+    "1": {
+     "high": 39,
+     "low": 26,
+     "rain": 0.31,
+     "heavy": 0.09,
+     "snow": 0.11,
+     "wind": 14
+    }
+   }
+  },
+  {
+   "name": "AmFirst Stadium",
+   "city": "Jacksonville",
+   "state": "AL",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 709,
+   "lat": 33.814,
+   "timezone": "America/Chicago",
+   "capacity": 20476,
+   "climate": {
+    "8": {
+     "high": 90,
+     "low": 69,
+     "rain": 0.38,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 84,
+     "low": 64,
+     "rain": 0.2,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 74,
+     "low": 53,
+     "rain": 0.1,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 65,
+     "low": 46,
+     "rain": 0.24,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 56,
+     "low": 39,
+     "rain": 0.27,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 52,
+     "low": 34,
+     "rain": 0.27,
+     "heavy": 0.11,
+     "snow": 0.02,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Amon G. Carter Stadium",
+   "city": "Fort Worth",
+   "state": "TX",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 653,
+   "lat": 32.725,
+   "timezone": "America/Chicago",
+   "capacity": 46139,
+   "climate": {
+    "8": {
+     "high": 95,
+     "low": 77,
+     "rain": 0.33,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 91,
+     "low": 72,
+     "rain": 0.27,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 82,
+     "low": 62,
+     "rain": 0.14,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "11": {
+     "high": 66,
+     "low": 49,
+     "rain": 0.19,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "12": {
+     "high": 61,
+     "low": 43,
+     "rain": 0.19,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "1": {
+     "high": 56,
+     "low": 36,
+     "rain": 0.13,
+     "heavy": 0.02,
+     "snow": 0.02,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Autzen Stadium",
+   "city": "Eugene",
+   "state": "OR",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 430,
+   "lat": 44.052,
+   "timezone": "America/Los_Angeles",
+   "capacity": 59262,
+   "climate": {
+    "8": {
+     "high": 83,
+     "low": 54,
+     "rain": 0.05,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 77,
+     "low": 52,
+     "rain": 0.16,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 66,
+     "low": 45,
+     "rain": 0.27,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "11": {
+     "high": 51,
+     "low": 36,
+     "rain": 0.51,
+     "heavy": 0.2,
+     "snow": 0.08,
+     "wind": 9
+    },
+    "12": {
+     "high": 48,
+     "low": 35,
+     "rain": 0.57,
+     "heavy": 0.28,
+     "snow": 0.08,
+     "wind": 9
+    },
+    "1": {
+     "high": 48,
+     "low": 36,
+     "rain": 0.67,
+     "heavy": 0.27,
+     "snow": 0.11,
+     "wind": 10
+    }
+   }
+  },
+  {
+   "name": "Aviva Stadium",
+   "city": "Dublin",
+   "state": "",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 220,
+   "lat": 32.54,
+   "timezone": "America/New_York",
+   "capacity": 0,
+   "climate": {
+    "8": {
+     "high": 92,
+     "low": 73,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 85,
+     "low": 67,
+     "rain": 0.2,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 77,
+     "low": 56,
+     "rain": 0.08,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 69,
+     "low": 51,
+     "rain": 0.21,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 60,
+     "low": 42,
+     "rain": 0.17,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 58,
+     "low": 37,
+     "rain": 0.2,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Bank of America Stadium",
+   "city": "Charlotte",
+   "state": "NC",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 751,
+   "lat": 35.227,
+   "timezone": "America/New_York",
+   "capacity": 39377,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 68,
+     "rain": 0.33,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 81,
+     "low": 62,
+     "rain": 0.23,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 72,
+     "low": 51,
+     "rain": 0.1,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 63,
+     "low": 44,
+     "rain": 0.19,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 53,
+     "low": 35,
+     "rain": 0.24,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 50,
+     "low": 33,
+     "rain": 0.22,
+     "heavy": 0.13,
+     "snow": 0.04,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Beaver Stadium",
+   "city": "University Park",
+   "state": "PA",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 1142,
+   "lat": 40.802,
+   "timezone": "America/New_York",
+   "capacity": 114419,
+   "climate": {
+    "8": {
+     "high": 81,
+     "low": 61,
+     "rain": 0.24,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 73,
+     "low": 54,
+     "rain": 0.28,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 62,
+     "low": 42,
+     "rain": 0.16,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 51,
+     "low": 34,
+     "rain": 0.2,
+     "heavy": 0.06,
+     "snow": 0.06,
+     "wind": 11
+    },
+    "12": {
+     "high": 40,
+     "low": 26,
+     "rain": 0.3,
+     "heavy": 0.08,
+     "snow": 0.17,
+     "wind": 10
+    },
+    "1": {
+     "high": 35,
+     "low": 24,
+     "rain": 0.22,
+     "heavy": 0.07,
+     "snow": 0.18,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Ben Hill Griffin Stadium",
+   "city": "Gainesville",
+   "state": "FL",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 177,
+   "lat": 29.652,
+   "timezone": "America/New_York",
+   "capacity": 90683,
+   "climate": {
+    "8": {
+     "high": 91,
+     "low": 74,
+     "rain": 0.71,
+     "heavy": 0.19,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 87,
+     "low": 71,
+     "rain": 0.57,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 81,
+     "low": 62,
+     "rain": 0.13,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 75,
+     "low": 57,
+     "rain": 0.17,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "12": {
+     "high": 68,
+     "low": 49,
+     "rain": 0.15,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "1": {
+     "high": 65,
+     "low": 43,
+     "rain": 0.2,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 9
+    }
+   }
+  },
+  {
+   "name": "Bill Snyder Family Stadium",
+   "city": "Manhattan",
+   "state": "KS",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 1020,
+   "lat": 39.184,
+   "timezone": "America/Chicago",
+   "capacity": 52134,
+   "climate": {
+    "8": {
+     "high": 91,
+     "low": 70,
+     "rain": 0.33,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 85,
+     "low": 63,
+     "rain": 0.14,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "10": {
+     "high": 72,
+     "low": 51,
+     "rain": 0.1,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 14
+    },
+    "11": {
+     "high": 54,
+     "low": 37,
+     "rain": 0.22,
+     "heavy": 0.08,
+     "snow": 0.04,
+     "wind": 14
+    },
+    "12": {
+     "high": 44,
+     "low": 27,
+     "rain": 0.15,
+     "heavy": 0.04,
+     "snow": 0.05,
+     "wind": 13
+    },
+    "1": {
+     "high": 34,
+     "low": 18,
+     "rain": 0.18,
+     "heavy": 0.07,
+     "snow": 0.27,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Bobby Dodd Stadium",
+   "city": "Atlanta",
+   "state": "GA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 1050,
+   "lat": 33.749,
+   "timezone": "America/New_York",
+   "capacity": 52113,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 70,
+     "rain": 0.33,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 82,
+     "low": 64,
+     "rain": 0.22,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 73,
+     "low": 52,
+     "rain": 0.09,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 64,
+     "low": 46,
+     "rain": 0.16,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 55,
+     "low": 38,
+     "rain": 0.27,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "1": {
+     "high": 51,
+     "low": 34,
+     "rain": 0.24,
+     "heavy": 0.13,
+     "snow": 0.02,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Boone Pickens Stadium",
+   "city": "Stillwater",
+   "state": "OK",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 896,
+   "lat": 36.116,
+   "timezone": "America/Chicago",
+   "capacity": 52168,
+   "climate": {
+    "8": {
+     "high": 92,
+     "low": 73,
+     "rain": 0.14,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 88,
+     "low": 67,
+     "rain": 0.11,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 76,
+     "low": 55,
+     "rain": 0.13,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 60,
+     "low": 42,
+     "rain": 0.18,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "12": {
+     "high": 52,
+     "low": 35,
+     "rain": 0.14,
+     "heavy": 0.03,
+     "snow": 0.01,
+     "wind": 12
+    },
+    "1": {
+     "high": 45,
+     "low": 27,
+     "rain": 0.11,
+     "heavy": 0.02,
+     "snow": 0.11,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Bridgeforth Stadium",
+   "city": "Harrisonburg",
+   "state": "VA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 1326,
+   "lat": 38.45,
+   "timezone": "America/New_York",
+   "capacity": 25225,
+   "climate": {
+    "8": {
+     "high": 87,
+     "low": 64,
+     "rain": 0.19,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 77,
+     "low": 57,
+     "rain": 0.23,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 67,
+     "low": 44,
+     "rain": 0.12,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "11": {
+     "high": 56,
+     "low": 36,
+     "rain": 0.13,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "12": {
+     "high": 46,
+     "low": 29,
+     "rain": 0.27,
+     "heavy": 0.05,
+     "snow": 0.05,
+     "wind": 9
+    },
+    "1": {
+     "high": 40,
+     "low": 25,
+     "rain": 0.16,
+     "heavy": 0.07,
+     "snow": 0.18,
+     "wind": 10
+    }
+   }
+  },
+  {
+   "name": "Broadview Stadium",
+   "city": "Buffalo",
+   "state": "NY",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 600,
+   "lat": 42.886,
+   "timezone": "America/New_York",
+   "capacity": 11449,
+   "climate": {
+    "8": {
+     "high": 77,
+     "low": 62,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 72,
+     "low": 58,
+     "rain": 0.27,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 60,
+     "low": 47,
+     "rain": 0.26,
+     "heavy": 0.06,
+     "snow": 0.03,
+     "wind": 14
+    },
+    "11": {
+     "high": 49,
+     "low": 37,
+     "rain": 0.31,
+     "heavy": 0.06,
+     "snow": 0.1,
+     "wind": 16
+    },
+    "12": {
+     "high": 40,
+     "low": 30,
+     "rain": 0.42,
+     "heavy": 0.08,
+     "snow": 0.22,
+     "wind": 15
+    },
+    "1": {
+     "high": 34,
+     "low": 25,
+     "rain": 0.36,
+     "heavy": 0.07,
+     "snow": 0.29,
+     "wind": 16
+    }
+   }
+  },
+  {
+   "name": "Brooks Stadium (SC)",
+   "city": "Conway",
+   "state": "SC",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 33,
+   "lat": 33.836,
+   "timezone": "America/New_York",
+   "capacity": 22116,
+   "climate": {
+    "8": {
+     "high": 87,
+     "low": 72,
+     "rain": 0.48,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 83,
+     "low": 67,
+     "rain": 0.32,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 75,
+     "low": 56,
+     "rain": 0.11,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 67,
+     "low": 50,
+     "rain": 0.21,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 59,
+     "low": 41,
+     "rain": 0.19,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 56,
+     "low": 38,
+     "rain": 0.2,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Bryant-Denny Stadium",
+   "city": "Tuscaloosa",
+   "state": "AL",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 223,
+   "lat": 33.21,
+   "timezone": "America/Chicago",
+   "capacity": 100077,
+   "climate": {
+    "8": {
+     "high": 92,
+     "low": 72,
+     "rain": 0.29,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 86,
+     "low": 67,
+     "rain": 0.14,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 77,
+     "low": 55,
+     "rain": 0.06,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "11": {
+     "high": 67,
+     "low": 49,
+     "rain": 0.27,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "12": {
+     "high": 59,
+     "low": 41,
+     "rain": 0.24,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 55,
+     "low": 36,
+     "rain": 0.31,
+     "heavy": 0.18,
+     "snow": 0.02,
+     "wind": 10
+    }
+   }
+  },
+  {
+   "name": "CEFCU Stadium",
+   "city": "San Jose",
+   "state": "CA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 85,
+   "lat": 37.339,
+   "timezone": "America/Los_Angeles",
+   "capacity": 18256,
+   "climate": {
+    "8": {
+     "high": 85,
+     "low": 58,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 14
+    },
+    "9": {
+     "high": 83,
+     "low": 58,
+     "rain": 0.02,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "10": {
+     "high": 79,
+     "low": 55,
+     "rain": 0.03,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 65,
+     "low": 45,
+     "rain": 0.21,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "12": {
+     "high": 59,
+     "low": 45,
+     "rain": 0.3,
+     "heavy": 0.16,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "1": {
+     "high": 58,
+     "low": 43,
+     "rain": 0.38,
+     "heavy": 0.18,
+     "snow": 0.0,
+     "wind": 10
+    }
+   }
+  },
+  {
+   "name": "Caesars Superdome",
+   "city": "New Orleans",
+   "state": "LA",
+   "indoor": true,
+   "turf": true,
+   "elevationFt": 0,
+   "lat": 29.955,
+   "timezone": "America/Chicago",
+   "capacity": 0,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 78,
+     "rain": 0.57,
+     "heavy": 0.29,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 86,
+     "low": 74,
+     "rain": 0.36,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 79,
+     "low": 65,
+     "rain": 0.11,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 70,
+     "low": 59,
+     "rain": 0.32,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "12": {
+     "high": 64,
+     "low": 52,
+     "rain": 0.17,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "1": {
+     "high": 61,
+     "low": 47,
+     "rain": 0.31,
+     "heavy": 0.18,
+     "snow": 0.0,
+     "wind": 14
+    }
+   }
+  },
+  {
+   "name": "California Memorial Stadium",
+   "city": "Berkeley",
+   "state": "CA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 171,
+   "lat": 37.872,
+   "timezone": "America/Los_Angeles",
+   "capacity": 54283,
+   "climate": {
+    "8": {
+     "high": 76,
+     "low": 56,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 76,
+     "low": 56,
+     "rain": 0.03,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 73,
+     "low": 53,
+     "rain": 0.03,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 61,
+     "low": 45,
+     "rain": 0.2,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 56,
+     "low": 43,
+     "rain": 0.33,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 57,
+     "low": 43,
+     "rain": 0.4,
+     "heavy": 0.24,
+     "snow": 0.0,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Camp Randall Stadium",
+   "city": "Madison",
+   "state": "WI",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 876,
+   "lat": 43.073,
+   "timezone": "America/Chicago",
+   "capacity": 72651,
+   "climate": {
+    "8": {
+     "high": 80,
+     "low": 64,
+     "rain": 0.24,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 74,
+     "low": 57,
+     "rain": 0.23,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 61,
+     "low": 45,
+     "rain": 0.16,
+     "heavy": 0.04,
+     "snow": 0.01,
+     "wind": 13
+    },
+    "11": {
+     "high": 47,
+     "low": 33,
+     "rain": 0.22,
+     "heavy": 0.07,
+     "snow": 0.07,
+     "wind": 13
+    },
+    "12": {
+     "high": 35,
+     "low": 22,
+     "rain": 0.14,
+     "heavy": 0.04,
+     "snow": 0.13,
+     "wind": 12
+    },
+    "1": {
+     "high": 30,
+     "low": 17,
+     "rain": 0.11,
+     "heavy": 0.04,
+     "snow": 0.2,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Camping World Stadium",
+   "city": "Orlando",
+   "state": "FL",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 98,
+   "lat": 28.538,
+   "timezone": "America/New_York",
+   "capacity": 0,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 75,
+     "rain": 0.76,
+     "heavy": 0.43,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 86,
+     "low": 73,
+     "rain": 0.68,
+     "heavy": 0.36,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 81,
+     "low": 66,
+     "rain": 0.17,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 77,
+     "low": 62,
+     "rain": 0.21,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 71,
+     "low": 55,
+     "rain": 0.1,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 67,
+     "low": 49,
+     "rain": 0.22,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Canvas Stadium",
+   "city": "Fort Collins",
+   "state": "CO",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 5004,
+   "lat": 40.585,
+   "timezone": "America/Denver",
+   "capacity": 41000,
+   "climate": {
+    "8": {
+     "high": 85,
+     "low": 57,
+     "rain": 0.1,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 82,
+     "low": 52,
+     "rain": 0.12,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 67,
+     "low": 40,
+     "rain": 0.06,
+     "heavy": 0.0,
+     "snow": 0.03,
+     "wind": 10
+    },
+    "11": {
+     "high": 48,
+     "low": 26,
+     "rain": 0.09,
+     "heavy": 0.01,
+     "snow": 0.14,
+     "wind": 10
+    },
+    "12": {
+     "high": 43,
+     "low": 22,
+     "rain": 0.03,
+     "heavy": 0.0,
+     "snow": 0.08,
+     "wind": 10
+    },
+    "1": {
+     "high": 34,
+     "low": 16,
+     "rain": 0.18,
+     "heavy": 0.0,
+     "snow": 0.22,
+     "wind": 9
+    }
+   }
+  },
+  {
+   "name": "Carter-Finley Stadium",
+   "city": "Raleigh",
+   "state": "NC",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 315,
+   "lat": 35.772,
+   "timezone": "America/New_York",
+   "capacity": 56919,
+   "climate": {
+    "8": {
+     "high": 88,
+     "low": 69,
+     "rain": 0.33,
+     "heavy": 0.29,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 81,
+     "low": 63,
+     "rain": 0.29,
+     "heavy": 0.16,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 71,
+     "low": 52,
+     "rain": 0.1,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "11": {
+     "high": 63,
+     "low": 45,
+     "rain": 0.16,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 54,
+     "low": 36,
+     "rain": 0.2,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 51,
+     "low": 34,
+     "rain": 0.18,
+     "heavy": 0.07,
+     "snow": 0.02,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Casino Del Sol Stadium",
+   "city": "Tucson",
+   "state": "AZ",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 2490,
+   "lat": 32.222,
+   "timezone": "America/Phoenix",
+   "capacity": 49820,
+   "climate": {
+    "8": {
+     "high": 99,
+     "low": 77,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 97,
+     "low": 72,
+     "rain": 0.08,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "10": {
+     "high": 88,
+     "low": 62,
+     "rain": 0.05,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 73,
+     "low": 47,
+     "rain": 0.07,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 68,
+     "low": 44,
+     "rain": 0.09,
+     "heavy": 0.05,
+     "snow": 0.01,
+     "wind": 8
+    },
+    "1": {
+     "high": 62,
+     "low": 38,
+     "rain": 0.13,
+     "heavy": 0.04,
+     "snow": 0.02,
+     "wind": 9
+    }
+   }
+  },
+  {
+   "name": "Centennial Bank Stadium",
+   "city": "Jonesboro",
+   "state": "AR",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 325,
+   "lat": 35.842,
+   "timezone": "America/Chicago",
+   "capacity": 19087,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 71,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 83,
+     "low": 65,
+     "rain": 0.18,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 73,
+     "low": 54,
+     "rain": 0.14,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 61,
+     "low": 44,
+     "rain": 0.2,
+     "heavy": 0.07,
+     "snow": 0.02,
+     "wind": 11
+    },
+    "12": {
+     "high": 53,
+     "low": 37,
+     "rain": 0.3,
+     "heavy": 0.15,
+     "snow": 0.01,
+     "wind": 12
+    },
+    "1": {
+     "high": 46,
+     "low": 31,
+     "rain": 0.27,
+     "heavy": 0.16,
+     "snow": 0.04,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Center Parc Stadium",
+   "city": "Atlanta",
+   "state": "GA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 1050,
+   "lat": 33.749,
+   "timezone": "America/New_York",
+   "capacity": 19452,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 70,
+     "rain": 0.33,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 82,
+     "low": 64,
+     "rain": 0.22,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 73,
+     "low": 52,
+     "rain": 0.09,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 64,
+     "low": 46,
+     "rain": 0.16,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 55,
+     "low": 38,
+     "rain": 0.27,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "1": {
+     "high": 51,
+     "low": 34,
+     "rain": 0.24,
+     "heavy": 0.13,
+     "snow": 0.02,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Clarence T.C. Ching Athletics Complex",
+   "city": "Honolulu",
+   "state": "HI",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 16,
+   "lat": 21.307,
+   "timezone": "Pacific/Honolulu",
+   "capacity": 15014,
+   "climate": {
+    "8": {
+     "high": 85,
+     "low": 74,
+     "rain": 0.29,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 14
+    },
+    "9": {
+     "high": 85,
+     "low": 74,
+     "rain": 0.09,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 14
+    },
+    "10": {
+     "high": 84,
+     "low": 73,
+     "rain": 0.14,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 81,
+     "low": 71,
+     "rain": 0.13,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 14
+    },
+    "12": {
+     "high": 79,
+     "low": 69,
+     "rain": 0.09,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "1": {
+     "high": 79,
+     "low": 67,
+     "rain": 0.09,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Cotton Bowl",
+   "city": "Dallas",
+   "state": "TX",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 420,
+   "lat": 32.783,
+   "timezone": "America/Chicago",
+   "capacity": 92100,
+   "climate": {
+    "8": {
+     "high": 95,
+     "low": 77,
+     "rain": 0.29,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 91,
+     "low": 71,
+     "rain": 0.19,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 82,
+     "low": 61,
+     "rain": 0.16,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "11": {
+     "high": 66,
+     "low": 49,
+     "rain": 0.19,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "12": {
+     "high": 60,
+     "low": 43,
+     "rain": 0.24,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "1": {
+     "high": 55,
+     "low": 36,
+     "rain": 0.13,
+     "heavy": 0.04,
+     "snow": 0.04,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Cramton Bowl",
+   "city": "Montgomery",
+   "state": "AL",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 240,
+   "lat": 32.367,
+   "timezone": "America/Chicago",
+   "capacity": 0,
+   "climate": {
+    "8": {
+     "high": 92,
+     "low": 73,
+     "rain": 0.19,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 87,
+     "low": 68,
+     "rain": 0.21,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 78,
+     "low": 56,
+     "rain": 0.08,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 69,
+     "low": 50,
+     "rain": 0.24,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 61,
+     "low": 42,
+     "rain": 0.23,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 57,
+     "low": 38,
+     "rain": 0.31,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "DATCU Stadium",
+   "city": "Denton",
+   "state": "TX",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 659,
+   "lat": 33.215,
+   "timezone": "America/Chicago",
+   "capacity": 23443,
+   "climate": {
+    "8": {
+     "high": 94,
+     "low": 77,
+     "rain": 0.1,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 90,
+     "low": 70,
+     "rain": 0.18,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 80,
+     "low": 60,
+     "rain": 0.17,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 65,
+     "low": 48,
+     "rain": 0.22,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 59,
+     "low": 42,
+     "rain": 0.18,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "1": {
+     "high": 54,
+     "low": 35,
+     "rain": 0.11,
+     "heavy": 0.04,
+     "snow": 0.04,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "DKR-Texas Memorial Stadium",
+   "city": "Austin",
+   "state": "TX",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 489,
+   "lat": 30.267,
+   "timezone": "America/Chicago",
+   "capacity": 105044,
+   "climate": {
+    "8": {
+     "high": 95,
+     "low": 76,
+     "rain": 0.33,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 92,
+     "low": 73,
+     "rain": 0.16,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 84,
+     "low": 63,
+     "rain": 0.17,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 70,
+     "low": 52,
+     "rain": 0.28,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "12": {
+     "high": 65,
+     "low": 47,
+     "rain": 0.24,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 61,
+     "low": 41,
+     "rain": 0.16,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "David Booth Kansas Memorial Stadium",
+   "city": "Lawrence",
+   "state": "KS",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 863,
+   "lat": 38.972,
+   "timezone": "America/Chicago",
+   "capacity": 32000,
+   "climate": {
+    "8": {
+     "high": 90,
+     "low": 70,
+     "rain": 0.29,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 83,
+     "low": 62,
+     "rain": 0.16,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 71,
+     "low": 51,
+     "rain": 0.11,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 54,
+     "low": 37,
+     "rain": 0.21,
+     "heavy": 0.06,
+     "snow": 0.04,
+     "wind": 12
+    },
+    "12": {
+     "high": 45,
+     "low": 29,
+     "rain": 0.19,
+     "heavy": 0.02,
+     "snow": 0.05,
+     "wind": 12
+    },
+    "1": {
+     "high": 36,
+     "low": 19,
+     "rain": 0.16,
+     "heavy": 0.07,
+     "snow": 0.22,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Davis Wade Stadium",
+   "city": "Starkville",
+   "state": "MS",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 331,
+   "lat": 33.45,
+   "timezone": "America/Chicago",
+   "capacity": 60417,
+   "climate": {
+    "8": {
+     "high": 91,
+     "low": 72,
+     "rain": 0.14,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 86,
+     "low": 66,
+     "rain": 0.19,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 78,
+     "low": 55,
+     "rain": 0.09,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 67,
+     "low": 48,
+     "rain": 0.21,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 58,
+     "low": 40,
+     "rain": 0.28,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 54,
+     "low": 35,
+     "rain": 0.27,
+     "heavy": 0.2,
+     "snow": 0.02,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Delaware Stadium",
+   "city": "Newark",
+   "state": "DE",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 125,
+   "lat": 39.684,
+   "timezone": "America/New_York",
+   "capacity": 19182,
+   "climate": {
+    "8": {
+     "high": 86,
+     "low": 68,
+     "rain": 0.14,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 78,
+     "low": 60,
+     "rain": 0.28,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 67,
+     "low": 49,
+     "rain": 0.17,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 57,
+     "low": 40,
+     "rain": 0.22,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 46,
+     "low": 31,
+     "rain": 0.27,
+     "heavy": 0.13,
+     "snow": 0.05,
+     "wind": 10
+    },
+    "1": {
+     "high": 43,
+     "low": 30,
+     "rain": 0.27,
+     "heavy": 0.07,
+     "snow": 0.13,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Doak Campbell Stadium",
+   "city": "Tallahassee",
+   "state": "FL",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 203,
+   "lat": 30.438,
+   "timezone": "America/New_York",
+   "capacity": 67277,
+   "climate": {
+    "8": {
+     "high": 91,
+     "low": 74,
+     "rain": 0.62,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 86,
+     "low": 70,
+     "rain": 0.38,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 80,
+     "low": 59,
+     "rain": 0.05,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 73,
+     "low": 55,
+     "rain": 0.19,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 65,
+     "low": 46,
+     "rain": 0.19,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 61,
+     "low": 42,
+     "rain": 0.2,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Donald W. Reynolds Razorback Stadium",
+   "city": "Fayetteville",
+   "state": "AR",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 1401,
+   "lat": 36.063,
+   "timezone": "America/Chicago",
+   "capacity": 72890,
+   "climate": {
+    "8": {
+     "high": 90,
+     "low": 70,
+     "rain": 0.14,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 84,
+     "low": 63,
+     "rain": 0.16,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 73,
+     "low": 53,
+     "rain": 0.18,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 60,
+     "low": 41,
+     "rain": 0.18,
+     "heavy": 0.07,
+     "snow": 0.03,
+     "wind": 11
+    },
+    "12": {
+     "high": 51,
+     "low": 35,
+     "rain": 0.22,
+     "heavy": 0.06,
+     "snow": 0.02,
+     "wind": 12
+    },
+    "1": {
+     "high": 45,
+     "low": 27,
+     "rain": 0.2,
+     "heavy": 0.04,
+     "snow": 0.13,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Dowdy-Ficklen Stadium",
+   "city": "Greenville",
+   "state": "NC",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 59,
+   "lat": 35.613,
+   "timezone": "America/New_York",
+   "capacity": 43772,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 71,
+     "rain": 0.38,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 82,
+     "low": 65,
+     "rain": 0.26,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 73,
+     "low": 53,
+     "rain": 0.1,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 64,
+     "low": 46,
+     "rain": 0.17,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 56,
+     "low": 37,
+     "rain": 0.16,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 52,
+     "low": 35,
+     "rain": 0.2,
+     "heavy": 0.02,
+     "snow": 0.02,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Doyt L. Perry Stadium",
+   "city": "Bowling Green",
+   "state": "OH",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 696,
+   "lat": 41.375,
+   "timezone": "America/New_York",
+   "capacity": 22265,
+   "climate": {
+    "8": {
+     "high": 83,
+     "low": 64,
+     "rain": 0.14,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 77,
+     "low": 58,
+     "rain": 0.17,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 65,
+     "low": 46,
+     "rain": 0.16,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 14
+    },
+    "11": {
+     "high": 53,
+     "low": 36,
+     "rain": 0.14,
+     "heavy": 0.07,
+     "snow": 0.03,
+     "wind": 14
+    },
+    "12": {
+     "high": 42,
+     "low": 29,
+     "rain": 0.28,
+     "heavy": 0.05,
+     "snow": 0.05,
+     "wind": 14
+    },
+    "1": {
+     "high": 35,
+     "low": 23,
+     "rain": 0.16,
+     "heavy": 0.07,
+     "snow": 0.27,
+     "wind": 14
+    }
+   }
+  },
+  {
+   "name": "Elliott T. Bowers Stadium",
+   "city": "Huntsville",
+   "state": "TX",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 371,
+   "lat": 30.724,
+   "timezone": "America/Chicago",
+   "capacity": 12182,
+   "climate": {
+    "8": {
+     "high": 93,
+     "low": 75,
+     "rain": 0.38,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 92,
+     "low": 72,
+     "rain": 0.17,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 83,
+     "low": 62,
+     "rain": 0.12,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 69,
+     "low": 52,
+     "rain": 0.27,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 64,
+     "low": 47,
+     "rain": 0.2,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 60,
+     "low": 42,
+     "rain": 0.29,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "EverBank Stadium",
+   "city": "Jacksonville",
+   "state": "FL",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 16,
+   "lat": 30.332,
+   "timezone": "America/New_York",
+   "capacity": 0,
+   "climate": {
+    "8": {
+     "high": 87,
+     "low": 75,
+     "rain": 0.71,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 85,
+     "low": 72,
+     "rain": 0.5,
+     "heavy": 0.18,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "10": {
+     "high": 78,
+     "low": 63,
+     "rain": 0.11,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 73,
+     "low": 59,
+     "rain": 0.2,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "12": {
+     "high": 66,
+     "low": 50,
+     "rain": 0.12,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 63,
+     "low": 44,
+     "rain": 0.13,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Falcon Stadium",
+   "city": "USAF Academy",
+   "state": "CO",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 6030,
+   "lat": 38.758,
+   "timezone": "America/Denver",
+   "capacity": 39441,
+   "climate": {
+    "8": {
+     "high": 82,
+     "low": 58,
+     "rain": 0.1,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 14
+    },
+    "9": {
+     "high": 79,
+     "low": 54,
+     "rain": 0.08,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 14
+    },
+    "10": {
+     "high": 66,
+     "low": 41,
+     "rain": 0.04,
+     "heavy": 0.01,
+     "snow": 0.03,
+     "wind": 14
+    },
+    "11": {
+     "high": 47,
+     "low": 27,
+     "rain": 0.06,
+     "heavy": 0.02,
+     "snow": 0.16,
+     "wind": 14
+    },
+    "12": {
+     "high": 43,
+     "low": 22,
+     "rain": 0.1,
+     "heavy": 0.0,
+     "snow": 0.12,
+     "wind": 13
+    },
+    "1": {
+     "high": 34,
+     "low": 16,
+     "rain": 0.11,
+     "heavy": 0.0,
+     "snow": 0.18,
+     "wind": 14
+    }
+   }
+  },
+  {
+   "name": "Fargodome",
+   "city": "Fargo",
+   "state": "ND",
+   "indoor": true,
+   "turf": true,
+   "elevationFt": 906,
+   "lat": 46.877,
+   "timezone": "America/Chicago",
+   "capacity": 18586,
+   "climate": {
+    "8": {
+     "high": 79,
+     "low": 60,
+     "rain": 0.24,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "9": {
+     "high": 75,
+     "low": 56,
+     "rain": 0.16,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "10": {
+     "high": 59,
+     "low": 41,
+     "rain": 0.13,
+     "heavy": 0.0,
+     "snow": 0.04,
+     "wind": 13
+    },
+    "11": {
+     "high": 38,
+     "low": 24,
+     "rain": 0.1,
+     "heavy": 0.02,
+     "snow": 0.12,
+     "wind": 13
+    },
+    "12": {
+     "high": 27,
+     "low": 14,
+     "rain": 0.16,
+     "heavy": 0.04,
+     "snow": 0.18,
+     "wind": 12
+    },
+    "1": {
+     "high": 18,
+     "low": 6,
+     "rain": 0.07,
+     "heavy": 0.0,
+     "snow": 0.11,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Fenway Park",
+   "city": "Boston",
+   "state": "MA",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 46,
+   "lat": 42.358,
+   "timezone": "America/New_York",
+   "capacity": 0,
+   "climate": {
+    "8": {
+     "high": 79,
+     "low": 63,
+     "rain": 0.38,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 73,
+     "low": 57,
+     "rain": 0.26,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 64,
+     "low": 47,
+     "rain": 0.19,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 53,
+     "low": 36,
+     "rain": 0.19,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "12": {
+     "high": 43,
+     "low": 29,
+     "rain": 0.26,
+     "heavy": 0.1,
+     "snow": 0.06,
+     "wind": 12
+    },
+    "1": {
+     "high": 39,
+     "low": 26,
+     "rain": 0.31,
+     "heavy": 0.09,
+     "snow": 0.11,
+     "wind": 14
+    }
+   }
+  },
+  {
+   "name": "First Community Stadium",
+   "city": "Houston",
+   "state": "TX",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 39,
+   "lat": 29.763,
+   "timezone": "America/Chicago",
+   "capacity": 19437,
+   "climate": {
+    "8": {
+     "high": 91,
+     "low": 76,
+     "rain": 0.57,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 90,
+     "low": 73,
+     "rain": 0.22,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 82,
+     "low": 64,
+     "rain": 0.2,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 71,
+     "low": 55,
+     "rain": 0.32,
+     "heavy": 0.19,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "12": {
+     "high": 67,
+     "low": 50,
+     "rain": 0.28,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 62,
+     "low": 45,
+     "rain": 0.36,
+     "heavy": 0.18,
+     "snow": 0.0,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "FirstBank Stadium",
+   "city": "Nashville",
+   "state": "TN",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 558,
+   "lat": 36.166,
+   "timezone": "America/Chicago",
+   "capacity": 35000,
+   "climate": {
+    "8": {
+     "high": 90,
+     "low": 69,
+     "rain": 0.33,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 82,
+     "low": 63,
+     "rain": 0.3,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 73,
+     "low": 51,
+     "rain": 0.12,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 62,
+     "low": 44,
+     "rain": 0.27,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 52,
+     "low": 35,
+     "rain": 0.31,
+     "heavy": 0.12,
+     "snow": 0.02,
+     "wind": 11
+    },
+    "1": {
+     "high": 47,
+     "low": 31,
+     "rain": 0.27,
+     "heavy": 0.11,
+     "snow": 0.07,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Flagler Credit Union Stadium",
+   "city": "Boca Raton",
+   "state": "FL",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 13,
+   "lat": 26.359,
+   "timezone": "America/New_York",
+   "capacity": 23736,
+   "climate": {
+    "8": {
+     "high": 88,
+     "low": 77,
+     "rain": 0.67,
+     "heavy": 0.19,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "9": {
+     "high": 87,
+     "low": 75,
+     "rain": 0.71,
+     "heavy": 0.31,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 83,
+     "low": 72,
+     "rain": 0.34,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "11": {
+     "high": 80,
+     "low": 70,
+     "rain": 0.28,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "12": {
+     "high": 76,
+     "low": 64,
+     "rain": 0.3,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "1": {
+     "high": 74,
+     "low": 60,
+     "rain": 0.2,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Folsom Field",
+   "city": "Boulder",
+   "state": "CO",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 5328,
+   "lat": 40.015,
+   "timezone": "America/Denver",
+   "capacity": 52489,
+   "climate": {
+    "8": {
+     "high": 83,
+     "low": 57,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 79,
+     "low": 51,
+     "rain": 0.11,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 65,
+     "low": 40,
+     "rain": 0.09,
+     "heavy": 0.01,
+     "snow": 0.04,
+     "wind": 9
+    },
+    "11": {
+     "high": 47,
+     "low": 24,
+     "rain": 0.21,
+     "heavy": 0.02,
+     "snow": 0.21,
+     "wind": 8
+    },
+    "12": {
+     "high": 43,
+     "low": 23,
+     "rain": 0.12,
+     "heavy": 0.01,
+     "snow": 0.12,
+     "wind": 10
+    },
+    "1": {
+     "high": 34,
+     "low": 15,
+     "rain": 0.16,
+     "heavy": 0.0,
+     "snow": 0.24,
+     "wind": 9
+    }
+   }
+  },
+  {
+   "name": "Ford Center At The Star",
+   "city": "Frisco",
+   "state": "TX",
+   "indoor": true,
+   "turf": true,
+   "elevationFt": 696,
+   "lat": 33.151,
+   "timezone": "America/Chicago",
+   "capacity": 0,
+   "climate": {
+    "8": {
+     "high": 94,
+     "low": 77,
+     "rain": 0.24,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 90,
+     "low": 71,
+     "rain": 0.19,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "10": {
+     "high": 80,
+     "low": 61,
+     "rain": 0.18,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 14
+    },
+    "11": {
+     "high": 65,
+     "low": 49,
+     "rain": 0.21,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "12": {
+     "high": 59,
+     "low": 43,
+     "rain": 0.22,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "1": {
+     "high": 54,
+     "low": 36,
+     "rain": 0.16,
+     "heavy": 0.04,
+     "snow": 0.04,
+     "wind": 14
+    }
+   }
+  },
+  {
+   "name": "Ford Field",
+   "city": "Detroit",
+   "state": "MI",
+   "indoor": true,
+   "turf": true,
+   "elevationFt": 600,
+   "lat": 42.331,
+   "timezone": "America/Detroit",
+   "capacity": 12656,
+   "climate": {
+    "8": {
+     "high": 81,
+     "low": 62,
+     "rain": 0.19,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 75,
+     "low": 59,
+     "rain": 0.16,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "10": {
+     "high": 63,
+     "low": 46,
+     "rain": 0.22,
+     "heavy": 0.03,
+     "snow": 0.01,
+     "wind": 14
+    },
+    "11": {
+     "high": 50,
+     "low": 37,
+     "rain": 0.2,
+     "heavy": 0.03,
+     "snow": 0.04,
+     "wind": 15
+    },
+    "12": {
+     "high": 40,
+     "low": 29,
+     "rain": 0.28,
+     "heavy": 0.04,
+     "snow": 0.11,
+     "wind": 14
+    },
+    "1": {
+     "high": 33,
+     "low": 23,
+     "rain": 0.16,
+     "heavy": 0.04,
+     "snow": 0.31,
+     "wind": 14
+    }
+   }
+  },
+  {
+   "name": "Galaxy Stadium",
+   "city": "Lubbock",
+   "state": "TX",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 3202,
+   "lat": 33.578,
+   "timezone": "America/Chicago",
+   "capacity": 60229,
+   "climate": {
+    "8": {
+     "high": 90,
+     "low": 70,
+     "rain": 0.19,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "9": {
+     "high": 87,
+     "low": 65,
+     "rain": 0.12,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "10": {
+     "high": 77,
+     "low": 54,
+     "rain": 0.16,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 14
+    },
+    "11": {
+     "high": 62,
+     "low": 41,
+     "rain": 0.14,
+     "heavy": 0.02,
+     "snow": 0.03,
+     "wind": 14
+    },
+    "12": {
+     "high": 57,
+     "low": 36,
+     "rain": 0.06,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "1": {
+     "high": 53,
+     "low": 31,
+     "rain": 0.04,
+     "heavy": 0.0,
+     "snow": 0.02,
+     "wind": 15
+    }
+   }
+  },
+  {
+   "name": "Gerald J. Ford Stadium",
+   "city": "Dallas",
+   "state": "TX",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 420,
+   "lat": 32.783,
+   "timezone": "America/Chicago",
+   "capacity": 33571,
+   "climate": {
+    "8": {
+     "high": 95,
+     "low": 77,
+     "rain": 0.29,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 91,
+     "low": 71,
+     "rain": 0.19,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 82,
+     "low": 61,
+     "rain": 0.16,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "11": {
+     "high": 66,
+     "low": 49,
+     "rain": 0.19,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "12": {
+     "high": 60,
+     "low": 43,
+     "rain": 0.24,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "1": {
+     "high": 55,
+     "low": 36,
+     "rain": 0.13,
+     "heavy": 0.04,
+     "snow": 0.04,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Gies Memorial Stadium",
+   "city": "Champaign",
+   "state": "IL",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 738,
+   "lat": 40.116,
+   "timezone": "America/Chicago",
+   "capacity": 60670,
+   "climate": {
+    "8": {
+     "high": 85,
+     "low": 66,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 78,
+     "low": 59,
+     "rain": 0.18,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 66,
+     "low": 47,
+     "rain": 0.17,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "11": {
+     "high": 52,
+     "low": 37,
+     "rain": 0.16,
+     "heavy": 0.04,
+     "snow": 0.06,
+     "wind": 13
+    },
+    "12": {
+     "high": 42,
+     "low": 28,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.08,
+     "wind": 14
+    },
+    "1": {
+     "high": 35,
+     "low": 22,
+     "rain": 0.18,
+     "heavy": 0.04,
+     "snow": 0.22,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Gillette Stadium",
+   "city": "Foxborough",
+   "state": "MA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 289,
+   "lat": 42.065,
+   "timezone": "America/New_York",
+   "capacity": 61293,
+   "climate": {
+    "8": {
+     "high": 80,
+     "low": 63,
+     "rain": 0.29,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 73,
+     "low": 57,
+     "rain": 0.3,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 64,
+     "low": 47,
+     "rain": 0.18,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 52,
+     "low": 36,
+     "rain": 0.18,
+     "heavy": 0.08,
+     "snow": 0.01,
+     "wind": 12
+    },
+    "12": {
+     "high": 43,
+     "low": 28,
+     "rain": 0.24,
+     "heavy": 0.1,
+     "snow": 0.06,
+     "wind": 11
+    },
+    "1": {
+     "high": 39,
+     "low": 26,
+     "rain": 0.33,
+     "heavy": 0.13,
+     "snow": 0.13,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Glass Bowl",
+   "city": "Toledo",
+   "state": "OH",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 610,
+   "lat": 41.664,
+   "timezone": "America/New_York",
+   "capacity": 29216,
+   "climate": {
+    "8": {
+     "high": 82,
+     "low": 64,
+     "rain": 0.14,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 76,
+     "low": 59,
+     "rain": 0.2,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 64,
+     "low": 47,
+     "rain": 0.16,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "11": {
+     "high": 52,
+     "low": 37,
+     "rain": 0.16,
+     "heavy": 0.06,
+     "snow": 0.04,
+     "wind": 14
+    },
+    "12": {
+     "high": 41,
+     "low": 30,
+     "rain": 0.27,
+     "heavy": 0.04,
+     "snow": 0.06,
+     "wind": 13
+    },
+    "1": {
+     "high": 35,
+     "low": 23,
+     "rain": 0.18,
+     "heavy": 0.07,
+     "snow": 0.27,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "H. A. Chapman Stadium",
+   "city": "Tulsa",
+   "state": "OK",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 722,
+   "lat": 36.154,
+   "timezone": "America/Chicago",
+   "capacity": 28520,
+   "climate": {
+    "8": {
+     "high": 92,
+     "low": 73,
+     "rain": 0.19,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 87,
+     "low": 66,
+     "rain": 0.12,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 75,
+     "low": 55,
+     "rain": 0.15,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 61,
+     "low": 42,
+     "rain": 0.19,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "12": {
+     "high": 52,
+     "low": 35,
+     "rain": 0.15,
+     "heavy": 0.04,
+     "snow": 0.01,
+     "wind": 12
+    },
+    "1": {
+     "high": 45,
+     "low": 27,
+     "rain": 0.18,
+     "heavy": 0.04,
+     "snow": 0.11,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Hancock Whitney Stadium",
+   "city": "Mobile",
+   "state": "AL",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 10,
+   "lat": 30.694,
+   "timezone": "America/Chicago",
+   "capacity": 22269,
+   "climate": {
+    "8": {
+     "high": 93,
+     "low": 76,
+     "rain": 0.48,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 88,
+     "low": 71,
+     "rain": 0.28,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 81,
+     "low": 60,
+     "rain": 0.08,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 71,
+     "low": 55,
+     "rain": 0.26,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 63,
+     "low": 47,
+     "rain": 0.25,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 60,
+     "low": 42,
+     "rain": 0.29,
+     "heavy": 0.18,
+     "snow": 0.0,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Hard Rock Stadium",
+   "city": "Miami Gardens",
+   "state": "FL",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 7,
+   "lat": 25.942,
+   "timezone": "America/New_York",
+   "capacity": 66790,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 75,
+     "rain": 0.9,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 88,
+     "low": 74,
+     "rain": 0.7,
+     "heavy": 0.3,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 84,
+     "low": 71,
+     "rain": 0.4,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 82,
+     "low": 68,
+     "rain": 0.28,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 76,
+     "low": 62,
+     "rain": 0.28,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 75,
+     "low": 58,
+     "rain": 0.13,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 10
+    }
+   }
+  },
+  {
+   "name": "Hiram Bithorn Stadium",
+   "city": "San Juan",
+   "state": "",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 108,
+   "lat": 26.189,
+   "timezone": "America/Chicago",
+   "capacity": 0,
+   "climate": {
+    "8": {
+     "high": 96,
+     "low": 78,
+     "rain": 0.43,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "9": {
+     "high": 94,
+     "low": 76,
+     "rain": 0.22,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "10": {
+     "high": 88,
+     "low": 69,
+     "rain": 0.18,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 14
+    },
+    "11": {
+     "high": 78,
+     "low": 62,
+     "rain": 0.24,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "12": {
+     "high": 75,
+     "low": 57,
+     "rain": 0.12,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "1": {
+     "high": 73,
+     "low": 54,
+     "rain": 0.13,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 14
+    }
+   }
+  },
+  {
+   "name": "Hornet Stadium",
+   "city": "Sacramento",
+   "state": "CA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 30,
+   "lat": 38.582,
+   "timezone": "America/Los_Angeles",
+   "capacity": 18523,
+   "climate": {
+    "8": {
+     "high": 97,
+     "low": 61,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 91,
+     "low": 60,
+     "rain": 0.04,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 82,
+     "low": 54,
+     "rain": 0.03,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "11": {
+     "high": 63,
+     "low": 42,
+     "rain": 0.2,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "12": {
+     "high": 56,
+     "low": 40,
+     "rain": 0.33,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "1": {
+     "high": 56,
+     "low": 42,
+     "rain": 0.38,
+     "heavy": 0.22,
+     "snow": 0.0,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Houchens Industries-L.T. Smith Stadium",
+   "city": "Bowling Green",
+   "state": "KY",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 528,
+   "lat": 36.99,
+   "timezone": "America/Chicago",
+   "capacity": 17247,
+   "climate": {
+    "8": {
+     "high": 90,
+     "low": 68,
+     "rain": 0.33,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 82,
+     "low": 61,
+     "rain": 0.23,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 71,
+     "low": 50,
+     "rain": 0.12,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 60,
+     "low": 41,
+     "rain": 0.24,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 50,
+     "low": 34,
+     "rain": 0.29,
+     "heavy": 0.09,
+     "snow": 0.02,
+     "wind": 11
+    },
+    "1": {
+     "high": 45,
+     "low": 29,
+     "rain": 0.24,
+     "heavy": 0.09,
+     "snow": 0.11,
+     "wind": 10
+    }
+   }
+  },
+  {
+   "name": "Huntington Bank Stadium",
+   "city": "Minneapolis",
+   "state": "MN",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 830,
+   "lat": 44.98,
+   "timezone": "America/Chicago",
+   "capacity": 53004,
+   "climate": {
+    "8": {
+     "high": 81,
+     "low": 63,
+     "rain": 0.19,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 77,
+     "low": 57,
+     "rain": 0.19,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 62,
+     "low": 43,
+     "rain": 0.12,
+     "heavy": 0.04,
+     "snow": 0.04,
+     "wind": 11
+    },
+    "11": {
+     "high": 43,
+     "low": 28,
+     "rain": 0.19,
+     "heavy": 0.02,
+     "snow": 0.08,
+     "wind": 11
+    },
+    "12": {
+     "high": 31,
+     "low": 17,
+     "rain": 0.17,
+     "heavy": 0.03,
+     "snow": 0.17,
+     "wind": 10
+    },
+    "1": {
+     "high": 24,
+     "low": 10,
+     "rain": 0.07,
+     "heavy": 0.04,
+     "snow": 0.2,
+     "wind": 9
+    }
+   }
+  },
+  {
+   "name": "Huskie Stadium",
+   "city": "Dekalb",
+   "state": "IL",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 879,
+   "lat": 41.929,
+   "timezone": "America/Chicago",
+   "capacity": 17582,
+   "climate": {
+    "8": {
+     "high": 83,
+     "low": 64,
+     "rain": 0.1,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 76,
+     "low": 58,
+     "rain": 0.2,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "10": {
+     "high": 64,
+     "low": 45,
+     "rain": 0.18,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 14
+    },
+    "11": {
+     "high": 49,
+     "low": 34,
+     "rain": 0.19,
+     "heavy": 0.02,
+     "snow": 0.06,
+     "wind": 14
+    },
+    "12": {
+     "high": 37,
+     "low": 24,
+     "rain": 0.18,
+     "heavy": 0.02,
+     "snow": 0.13,
+     "wind": 14
+    },
+    "1": {
+     "high": 31,
+     "low": 19,
+     "rain": 0.13,
+     "heavy": 0.07,
+     "snow": 0.2,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Husky Stadium",
+   "city": "Seattle",
+   "state": "WA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 184,
+   "lat": 47.606,
+   "timezone": "America/Los_Angeles",
+   "capacity": 71056,
+   "climate": {
+    "8": {
+     "high": 75,
+     "low": 58,
+     "rain": 0.19,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 70,
+     "low": 55,
+     "rain": 0.14,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 61,
+     "low": 49,
+     "rain": 0.32,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 49,
+     "low": 40,
+     "rain": 0.49,
+     "heavy": 0.12,
+     "snow": 0.03,
+     "wind": 12
+    },
+    "12": {
+     "high": 47,
+     "low": 38,
+     "rain": 0.56,
+     "heavy": 0.22,
+     "snow": 0.09,
+     "wind": 13
+    },
+    "1": {
+     "high": 46,
+     "low": 36,
+     "rain": 0.49,
+     "heavy": 0.07,
+     "snow": 0.02,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Independence Stadium",
+   "city": "Shreveport",
+   "state": "LA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 144,
+   "lat": 32.525,
+   "timezone": "America/Chicago",
+   "capacity": 0,
+   "climate": {
+    "8": {
+     "high": 93,
+     "low": 75,
+     "rain": 0.38,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 89,
+     "low": 69,
+     "rain": 0.16,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 81,
+     "low": 59,
+     "rain": 0.13,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 67,
+     "low": 50,
+     "rain": 0.21,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 61,
+     "low": 44,
+     "rain": 0.25,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 56,
+     "low": 38,
+     "rain": 0.31,
+     "heavy": 0.11,
+     "snow": 0.04,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "InfoCision Stadium",
+   "city": "Akron",
+   "state": "OH",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 955,
+   "lat": 41.081,
+   "timezone": "America/New_York",
+   "capacity": 10032,
+   "climate": {
+    "8": {
+     "high": 82,
+     "low": 63,
+     "rain": 0.24,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 75,
+     "low": 58,
+     "rain": 0.21,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 63,
+     "low": 46,
+     "rain": 0.2,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 51,
+     "low": 37,
+     "rain": 0.23,
+     "heavy": 0.07,
+     "snow": 0.07,
+     "wind": 12
+    },
+    "12": {
+     "high": 41,
+     "low": 29,
+     "rain": 0.28,
+     "heavy": 0.05,
+     "snow": 0.14,
+     "wind": 12
+    },
+    "1": {
+     "high": 35,
+     "low": 23,
+     "rain": 0.27,
+     "heavy": 0.07,
+     "snow": 0.31,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "JMA Wireless Dome",
+   "city": "Syracuse",
+   "state": "NY",
+   "indoor": true,
+   "turf": true,
+   "elevationFt": 397,
+   "lat": 43.048,
+   "timezone": "America/New_York",
+   "capacity": 44693,
+   "climate": {
+    "8": {
+     "high": 78,
+     "low": 61,
+     "rain": 0.38,
+     "heavy": 0.19,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 73,
+     "low": 56,
+     "rain": 0.32,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 62,
+     "low": 46,
+     "rain": 0.3,
+     "heavy": 0.04,
+     "snow": 0.01,
+     "wind": 10
+    },
+    "11": {
+     "high": 49,
+     "low": 36,
+     "rain": 0.32,
+     "heavy": 0.12,
+     "snow": 0.14,
+     "wind": 12
+    },
+    "12": {
+     "high": 39,
+     "low": 27,
+     "rain": 0.4,
+     "heavy": 0.09,
+     "snow": 0.29,
+     "wind": 11
+    },
+    "1": {
+     "high": 34,
+     "low": 24,
+     "rain": 0.49,
+     "heavy": 0.13,
+     "snow": 0.47,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Jack Trice Stadium",
+   "city": "Ames",
+   "state": "IA",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 942,
+   "lat": 42.035,
+   "timezone": "America/Chicago",
+   "capacity": 52724,
+   "climate": {
+    "8": {
+     "high": 83,
+     "low": 66,
+     "rain": 0.14,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 78,
+     "low": 58,
+     "rain": 0.14,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "10": {
+     "high": 65,
+     "low": 46,
+     "rain": 0.13,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 14
+    },
+    "11": {
+     "high": 49,
+     "low": 32,
+     "rain": 0.12,
+     "heavy": 0.04,
+     "snow": 0.03,
+     "wind": 14
+    },
+    "12": {
+     "high": 37,
+     "low": 23,
+     "rain": 0.12,
+     "heavy": 0.03,
+     "snow": 0.16,
+     "wind": 14
+    },
+    "1": {
+     "high": 29,
+     "low": 15,
+     "rain": 0.13,
+     "heavy": 0.02,
+     "snow": 0.2,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Jerry Richardson Stadium",
+   "city": "Charlotte",
+   "state": "NC",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 751,
+   "lat": 35.227,
+   "timezone": "America/New_York",
+   "capacity": 14311,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 68,
+     "rain": 0.33,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 81,
+     "low": 62,
+     "rain": 0.23,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 72,
+     "low": 51,
+     "rain": 0.1,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 63,
+     "low": 44,
+     "rain": 0.19,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 53,
+     "low": 35,
+     "rain": 0.24,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 50,
+     "low": 33,
+     "rain": 0.22,
+     "heavy": 0.13,
+     "snow": 0.04,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Joan C. Edwards Stadium",
+   "city": "Huntington",
+   "state": "WV",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 568,
+   "lat": 38.419,
+   "timezone": "America/New_York",
+   "capacity": 25710,
+   "climate": {
+    "8": {
+     "high": 88,
+     "low": 67,
+     "rain": 0.19,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 80,
+     "low": 60,
+     "rain": 0.21,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 69,
+     "low": 48,
+     "rain": 0.12,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 58,
+     "low": 40,
+     "rain": 0.2,
+     "heavy": 0.08,
+     "snow": 0.04,
+     "wind": 10
+    },
+    "12": {
+     "high": 49,
+     "low": 32,
+     "rain": 0.29,
+     "heavy": 0.06,
+     "snow": 0.03,
+     "wind": 10
+    },
+    "1": {
+     "high": 41,
+     "low": 26,
+     "rain": 0.27,
+     "heavy": 0.13,
+     "snow": 0.13,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Joe Aillet Stadium",
+   "city": "Ruston",
+   "state": "LA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 335,
+   "lat": 32.523,
+   "timezone": "America/Chicago",
+   "capacity": 20444,
+   "climate": {
+    "8": {
+     "high": 92,
+     "low": 73,
+     "rain": 0.43,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 88,
+     "low": 68,
+     "rain": 0.19,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 79,
+     "low": 58,
+     "rain": 0.1,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 68,
+     "low": 49,
+     "rain": 0.22,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "12": {
+     "high": 61,
+     "low": 43,
+     "rain": 0.25,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 56,
+     "low": 37,
+     "rain": 0.29,
+     "heavy": 0.16,
+     "snow": 0.02,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Johnny \"Red\" Floyd Stadium",
+   "city": "Murfreesboro",
+   "state": "TN",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 610,
+   "lat": 35.846,
+   "timezone": "America/Chicago",
+   "capacity": 16227,
+   "climate": {
+    "8": {
+     "high": 91,
+     "low": 69,
+     "rain": 0.29,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 83,
+     "low": 62,
+     "rain": 0.33,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 74,
+     "low": 51,
+     "rain": 0.11,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 63,
+     "low": 44,
+     "rain": 0.27,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 53,
+     "low": 36,
+     "rain": 0.28,
+     "heavy": 0.11,
+     "snow": 0.02,
+     "wind": 11
+    },
+    "1": {
+     "high": 47,
+     "low": 31,
+     "rain": 0.29,
+     "heavy": 0.11,
+     "snow": 0.09,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Jordan-Hare Stadium",
+   "city": "Auburn",
+   "state": "AL",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 705,
+   "lat": 32.61,
+   "timezone": "America/Chicago",
+   "capacity": 88043,
+   "climate": {
+    "8": {
+     "high": 92,
+     "low": 72,
+     "rain": 0.19,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 85,
+     "low": 67,
+     "rain": 0.26,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 76,
+     "low": 55,
+     "rain": 0.09,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 67,
+     "low": 49,
+     "rain": 0.2,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 59,
+     "low": 41,
+     "rain": 0.24,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 56,
+     "low": 36,
+     "rain": 0.27,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Juan Ramón Loubriel Stadium",
+   "city": "Bayamon",
+   "state": "",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 0,
+   "lat": 0.0,
+   "timezone": "",
+   "capacity": 0,
+   "climate": {}
+  },
+  {
+   "name": "Kelly/Shorts Stadium",
+   "city": "Mount Pleasant",
+   "state": "MI",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 771,
+   "lat": 43.598,
+   "timezone": "America/Detroit",
+   "capacity": 25352,
+   "climate": {
+    "8": {
+     "high": 80,
+     "low": 60,
+     "rain": 0.19,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 75,
+     "low": 55,
+     "rain": 0.16,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 62,
+     "low": 44,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.02,
+     "wind": 12
+    },
+    "11": {
+     "high": 48,
+     "low": 33,
+     "rain": 0.18,
+     "heavy": 0.03,
+     "snow": 0.07,
+     "wind": 12
+    },
+    "12": {
+     "high": 37,
+     "low": 26,
+     "rain": 0.26,
+     "heavy": 0.02,
+     "snow": 0.25,
+     "wind": 12
+    },
+    "1": {
+     "high": 32,
+     "low": 22,
+     "rain": 0.27,
+     "heavy": 0.04,
+     "snow": 0.29,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Kenan Stadium",
+   "city": "Chapel Hill",
+   "state": "NC",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 486,
+   "lat": 35.913,
+   "timezone": "America/New_York",
+   "capacity": 50500,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 69,
+     "rain": 0.29,
+     "heavy": 0.19,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 81,
+     "low": 63,
+     "rain": 0.31,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 72,
+     "low": 52,
+     "rain": 0.11,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "11": {
+     "high": 63,
+     "low": 44,
+     "rain": 0.18,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "12": {
+     "high": 54,
+     "low": 36,
+     "rain": 0.2,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "1": {
+     "high": 50,
+     "low": 33,
+     "rain": 0.2,
+     "heavy": 0.07,
+     "snow": 0.04,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Kidd Brewer Stadium",
+   "city": "Boone",
+   "state": "NC",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 3219,
+   "lat": 36.217,
+   "timezone": "America/New_York",
+   "capacity": 33664,
+   "climate": {
+    "8": {
+     "high": 79,
+     "low": 62,
+     "rain": 0.48,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 71,
+     "low": 55,
+     "rain": 0.32,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 62,
+     "low": 44,
+     "rain": 0.13,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 53,
+     "low": 37,
+     "rain": 0.23,
+     "heavy": 0.1,
+     "snow": 0.02,
+     "wind": 12
+    },
+    "12": {
+     "high": 44,
+     "low": 29,
+     "rain": 0.33,
+     "heavy": 0.13,
+     "snow": 0.04,
+     "wind": 12
+    },
+    "1": {
+     "high": 39,
+     "low": 24,
+     "rain": 0.24,
+     "heavy": 0.09,
+     "snow": 0.24,
+     "wind": 16
+    }
+   }
+  },
+  {
+   "name": "Kinnick Stadium",
+   "city": "Iowa City",
+   "state": "IA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 669,
+   "lat": 41.661,
+   "timezone": "America/Chicago",
+   "capacity": 69250,
+   "climate": {
+    "8": {
+     "high": 84,
+     "low": 66,
+     "rain": 0.19,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 78,
+     "low": 58,
+     "rain": 0.17,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 66,
+     "low": 46,
+     "rain": 0.15,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 14
+    },
+    "11": {
+     "high": 50,
+     "low": 33,
+     "rain": 0.18,
+     "heavy": 0.04,
+     "snow": 0.07,
+     "wind": 14
+    },
+    "12": {
+     "high": 38,
+     "low": 24,
+     "rain": 0.22,
+     "heavy": 0.05,
+     "snow": 0.17,
+     "wind": 13
+    },
+    "1": {
+     "high": 31,
+     "low": 17,
+     "rain": 0.13,
+     "heavy": 0.07,
+     "snow": 0.18,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Kroger Field",
+   "city": "Lexington",
+   "state": "KY",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 968,
+   "lat": 37.989,
+   "timezone": "America/New_York",
+   "capacity": 61897,
+   "climate": {
+    "8": {
+     "high": 88,
+     "low": 66,
+     "rain": 0.19,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 80,
+     "low": 60,
+     "rain": 0.18,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 68,
+     "low": 48,
+     "rain": 0.14,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 57,
+     "low": 39,
+     "rain": 0.23,
+     "heavy": 0.09,
+     "snow": 0.04,
+     "wind": 11
+    },
+    "12": {
+     "high": 47,
+     "low": 32,
+     "rain": 0.27,
+     "heavy": 0.11,
+     "snow": 0.05,
+     "wind": 11
+    },
+    "1": {
+     "high": 40,
+     "low": 26,
+     "rain": 0.27,
+     "heavy": 0.11,
+     "snow": 0.18,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Kyle Field",
+   "city": "College Station",
+   "state": "TX",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 338,
+   "lat": 30.628,
+   "timezone": "America/Chicago",
+   "capacity": 109570,
+   "climate": {
+    "8": {
+     "high": 95,
+     "low": 76,
+     "rain": 0.19,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 94,
+     "low": 73,
+     "rain": 0.14,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 85,
+     "low": 63,
+     "rain": 0.14,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 71,
+     "low": 53,
+     "rain": 0.26,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "12": {
+     "high": 65,
+     "low": 47,
+     "rain": 0.2,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "1": {
+     "high": 60,
+     "low": 42,
+     "rain": 0.27,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 14
+    }
+   }
+  },
+  {
+   "name": "L&N Federal Credit Union Stadium",
+   "city": "Louisville",
+   "state": "KY",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 466,
+   "lat": 38.254,
+   "timezone": "America/Kentucky/Louisville",
+   "capacity": 50199,
+   "climate": {
+    "8": {
+     "high": 88,
+     "low": 68,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 81,
+     "low": 61,
+     "rain": 0.18,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 70,
+     "low": 49,
+     "rain": 0.15,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 58,
+     "low": 40,
+     "rain": 0.22,
+     "heavy": 0.09,
+     "snow": 0.03,
+     "wind": 10
+    },
+    "12": {
+     "high": 48,
+     "low": 33,
+     "rain": 0.29,
+     "heavy": 0.09,
+     "snow": 0.03,
+     "wind": 10
+    },
+    "1": {
+     "high": 41,
+     "low": 26,
+     "rain": 0.27,
+     "heavy": 0.11,
+     "snow": 0.13,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "LaVell Edwards Stadium",
+   "city": "Provo",
+   "state": "UT",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 4551,
+   "lat": 40.234,
+   "timezone": "America/Denver",
+   "capacity": 65179,
+   "climate": {
+    "8": {
+     "high": 86,
+     "low": 59,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 80,
+     "low": 55,
+     "rain": 0.1,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "10": {
+     "high": 65,
+     "low": 43,
+     "rain": 0.14,
+     "heavy": 0.02,
+     "snow": 0.03,
+     "wind": 6
+    },
+    "11": {
+     "high": 44,
+     "low": 25,
+     "rain": 0.18,
+     "heavy": 0.03,
+     "snow": 0.08,
+     "wind": 5
+    },
+    "12": {
+     "high": 40,
+     "low": 22,
+     "rain": 0.28,
+     "heavy": 0.04,
+     "snow": 0.16,
+     "wind": 5
+    },
+    "1": {
+     "high": 36,
+     "low": 21,
+     "rain": 0.36,
+     "heavy": 0.13,
+     "snow": 0.36,
+     "wind": 6
+    }
+   }
+  },
+  {
+   "name": "Lambeau Field",
+   "city": "Green Bay",
+   "state": "WI",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 591,
+   "lat": 44.519,
+   "timezone": "America/Chicago",
+   "capacity": 75939,
+   "climate": {
+    "8": {
+     "high": 79,
+     "low": 61,
+     "rain": 0.33,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 74,
+     "low": 56,
+     "rain": 0.18,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 61,
+     "low": 44,
+     "rain": 0.23,
+     "heavy": 0.05,
+     "snow": 0.02,
+     "wind": 13
+    },
+    "11": {
+     "high": 46,
+     "low": 32,
+     "rain": 0.18,
+     "heavy": 0.07,
+     "snow": 0.06,
+     "wind": 13
+    },
+    "12": {
+     "high": 34,
+     "low": 22,
+     "rain": 0.15,
+     "heavy": 0.02,
+     "snow": 0.17,
+     "wind": 12
+    },
+    "1": {
+     "high": 29,
+     "low": 18,
+     "rain": 0.16,
+     "heavy": 0.02,
+     "snow": 0.18,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Lane Stadium",
+   "city": "Blacksburg",
+   "state": "VA",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 2077,
+   "lat": 37.23,
+   "timezone": "America/New_York",
+   "capacity": 65632,
+   "climate": {
+    "8": {
+     "high": 86,
+     "low": 63,
+     "rain": 0.33,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 77,
+     "low": 56,
+     "rain": 0.23,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 67,
+     "low": 44,
+     "rain": 0.11,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 57,
+     "low": 37,
+     "rain": 0.16,
+     "heavy": 0.07,
+     "snow": 0.01,
+     "wind": 10
+    },
+    "12": {
+     "high": 47,
+     "low": 29,
+     "rain": 0.27,
+     "heavy": 0.09,
+     "snow": 0.03,
+     "wind": 10
+    },
+    "1": {
+     "high": 41,
+     "low": 25,
+     "rain": 0.24,
+     "heavy": 0.07,
+     "snow": 0.11,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Lincoln Financial Field",
+   "city": "Philadelphia",
+   "state": "PA",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 39,
+   "lat": 39.952,
+   "timezone": "America/New_York",
+   "capacity": 61714,
+   "climate": {
+    "8": {
+     "high": 87,
+     "low": 68,
+     "rain": 0.05,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 78,
+     "low": 61,
+     "rain": 0.27,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 68,
+     "low": 49,
+     "rain": 0.15,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 57,
+     "low": 40,
+     "rain": 0.21,
+     "heavy": 0.09,
+     "snow": 0.01,
+     "wind": 11
+    },
+    "12": {
+     "high": 46,
+     "low": 31,
+     "rain": 0.29,
+     "heavy": 0.12,
+     "snow": 0.05,
+     "wind": 11
+    },
+    "1": {
+     "high": 44,
+     "low": 30,
+     "rain": 0.31,
+     "heavy": 0.07,
+     "snow": 0.11,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Los Angeles Memorial Coliseum",
+   "city": "Los Angeles",
+   "state": "CA",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 292,
+   "lat": 34.052,
+   "timezone": "America/Los_Angeles",
+   "capacity": 75500,
+   "climate": {
+    "8": {
+     "high": 88,
+     "low": 63,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 87,
+     "low": 64,
+     "rain": 0.1,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "10": {
+     "high": 83,
+     "low": 59,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 73,
+     "low": 49,
+     "rain": 0.07,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "12": {
+     "high": 67,
+     "low": 48,
+     "rain": 0.13,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "1": {
+     "high": 64,
+     "low": 45,
+     "rain": 0.2,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 9
+    }
+   }
+  },
+  {
+   "name": "Lucas Oil Stadium",
+   "city": "Indianapolis",
+   "state": "IN",
+   "indoor": true,
+   "turf": true,
+   "elevationFt": 715,
+   "lat": 39.768,
+   "timezone": "America/Indiana/Indianapolis",
+   "capacity": 0,
+   "climate": {
+    "8": {
+     "high": 85,
+     "low": 66,
+     "rain": 0.19,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 79,
+     "low": 59,
+     "rain": 0.14,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 67,
+     "low": 47,
+     "rain": 0.16,
+     "heavy": 0.01,
+     "snow": 0.01,
+     "wind": 11
+    },
+    "11": {
+     "high": 54,
+     "low": 37,
+     "rain": 0.22,
+     "heavy": 0.03,
+     "snow": 0.04,
+     "wind": 12
+    },
+    "12": {
+     "high": 43,
+     "low": 29,
+     "rain": 0.23,
+     "heavy": 0.05,
+     "snow": 0.06,
+     "wind": 11
+    },
+    "1": {
+     "high": 36,
+     "low": 23,
+     "rain": 0.2,
+     "heavy": 0.09,
+     "snow": 0.24,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "M. M. Roberts Stadium",
+   "city": "Hattiesburg",
+   "state": "MS",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 171,
+   "lat": 31.327,
+   "timezone": "America/Chicago",
+   "capacity": 27608,
+   "climate": {
+    "8": {
+     "high": 92,
+     "low": 74,
+     "rain": 0.48,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 89,
+     "low": 69,
+     "rain": 0.16,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 81,
+     "low": 57,
+     "rain": 0.09,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "11": {
+     "high": 70,
+     "low": 51,
+     "rain": 0.26,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "12": {
+     "high": 63,
+     "low": 44,
+     "rain": 0.2,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "1": {
+     "high": 59,
+     "low": 39,
+     "rain": 0.36,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    }
+   }
+  },
+  {
+   "name": "Mackay Stadium",
+   "city": "Reno",
+   "state": "NV",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 4505,
+   "lat": 39.53,
+   "timezone": "America/Los_Angeles",
+   "capacity": 21679,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 58,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 80,
+     "low": 54,
+     "rain": 0.11,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 69,
+     "low": 45,
+     "rain": 0.06,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "11": {
+     "high": 48,
+     "low": 30,
+     "rain": 0.14,
+     "heavy": 0.01,
+     "snow": 0.07,
+     "wind": 6
+    },
+    "12": {
+     "high": 44,
+     "low": 29,
+     "rain": 0.16,
+     "heavy": 0.09,
+     "snow": 0.1,
+     "wind": 5
+    },
+    "1": {
+     "high": 40,
+     "low": 24,
+     "rain": 0.31,
+     "heavy": 0.04,
+     "snow": 0.31,
+     "wind": 6
+    }
+   }
+  },
+  {
+   "name": "Malone Stadium",
+   "city": "Monroe",
+   "state": "LA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 75,
+   "lat": 32.509,
+   "timezone": "America/Chicago",
+   "capacity": 20653,
+   "climate": {
+    "8": {
+     "high": 93,
+     "low": 75,
+     "rain": 0.33,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 89,
+     "low": 69,
+     "rain": 0.11,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 81,
+     "low": 58,
+     "rain": 0.11,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 68,
+     "low": 50,
+     "rain": 0.21,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 61,
+     "low": 43,
+     "rain": 0.2,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 56,
+     "low": 37,
+     "rain": 0.29,
+     "heavy": 0.18,
+     "snow": 0.02,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Martin Stadium",
+   "city": "Pullman",
+   "state": "WA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 2352,
+   "lat": 46.731,
+   "timezone": "America/Los_Angeles",
+   "capacity": 28288,
+   "climate": {
+    "8": {
+     "high": 80,
+     "low": 57,
+     "rain": 0.05,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 74,
+     "low": 54,
+     "rain": 0.14,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 61,
+     "low": 44,
+     "rain": 0.15,
+     "heavy": 0.01,
+     "snow": 0.02,
+     "wind": 11
+    },
+    "11": {
+     "high": 43,
+     "low": 30,
+     "rain": 0.29,
+     "heavy": 0.08,
+     "snow": 0.17,
+     "wind": 13
+    },
+    "12": {
+     "high": 38,
+     "low": 28,
+     "rain": 0.37,
+     "heavy": 0.04,
+     "snow": 0.31,
+     "wind": 13
+    },
+    "1": {
+     "high": 37,
+     "low": 27,
+     "rain": 0.36,
+     "heavy": 0.02,
+     "snow": 0.31,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Maverik Stadium",
+   "city": "Logan",
+   "state": "UT",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 4534,
+   "lat": 41.735,
+   "timezone": "America/Denver",
+   "capacity": 22037,
+   "climate": {
+    "8": {
+     "high": 86,
+     "low": 53,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 79,
+     "low": 49,
+     "rain": 0.12,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "10": {
+     "high": 65,
+     "low": 37,
+     "rain": 0.13,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 6
+    },
+    "11": {
+     "high": 42,
+     "low": 19,
+     "rain": 0.22,
+     "heavy": 0.03,
+     "snow": 0.1,
+     "wind": 5
+    },
+    "12": {
+     "high": 36,
+     "low": 14,
+     "rain": 0.25,
+     "heavy": 0.03,
+     "snow": 0.24,
+     "wind": 5
+    },
+    "1": {
+     "high": 32,
+     "low": 14,
+     "rain": 0.4,
+     "heavy": 0.11,
+     "snow": 0.4,
+     "wind": 5
+    }
+   }
+  },
+  {
+   "name": "McLane Stadium",
+   "city": "Waco",
+   "state": "TX",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 469,
+   "lat": 31.549,
+   "timezone": "America/Chicago",
+   "capacity": 46765,
+   "climate": {
+    "8": {
+     "high": 96,
+     "low": 77,
+     "rain": 0.14,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 92,
+     "low": 73,
+     "rain": 0.17,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 84,
+     "low": 63,
+     "rain": 0.16,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "11": {
+     "high": 69,
+     "low": 51,
+     "rain": 0.19,
+     "heavy": 0.09,
+     "snow": 0.01,
+     "wind": 12
+    },
+    "12": {
+     "high": 63,
+     "low": 45,
+     "rain": 0.2,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "1": {
+     "high": 59,
+     "low": 40,
+     "rain": 0.16,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 14
+    }
+   }
+  },
+  {
+   "name": "Memorial Stadium",
+   "city": "Columbia",
+   "state": "MO",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 705,
+   "lat": 38.952,
+   "timezone": "America/Chicago",
+   "capacity": 63690,
+   "climate": {
+    "8": {
+     "high": 88,
+     "low": 69,
+     "rain": 0.19,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 81,
+     "low": 61,
+     "rain": 0.12,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 70,
+     "low": 49,
+     "rain": 0.22,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 55,
+     "low": 37,
+     "rain": 0.2,
+     "heavy": 0.06,
+     "snow": 0.06,
+     "wind": 11
+    },
+    "12": {
+     "high": 45,
+     "low": 30,
+     "rain": 0.17,
+     "heavy": 0.04,
+     "snow": 0.04,
+     "wind": 11
+    },
+    "1": {
+     "high": 36,
+     "low": 21,
+     "rain": 0.22,
+     "heavy": 0.02,
+     "snow": 0.27,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Memorial Stadium (Bloomington, IN)",
+   "city": "Bloomington",
+   "state": "IN",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 771,
+   "lat": 39.165,
+   "timezone": "America/Indiana/Indianapolis",
+   "capacity": 55313,
+   "climate": {
+    "8": {
+     "high": 86,
+     "low": 66,
+     "rain": 0.24,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 79,
+     "low": 60,
+     "rain": 0.2,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 67,
+     "low": 48,
+     "rain": 0.15,
+     "heavy": 0.02,
+     "snow": 0.01,
+     "wind": 10
+    },
+    "11": {
+     "high": 55,
+     "low": 38,
+     "rain": 0.22,
+     "heavy": 0.04,
+     "snow": 0.03,
+     "wind": 11
+    },
+    "12": {
+     "high": 45,
+     "low": 30,
+     "rain": 0.28,
+     "heavy": 0.06,
+     "snow": 0.04,
+     "wind": 11
+    },
+    "1": {
+     "high": 37,
+     "low": 24,
+     "rain": 0.18,
+     "heavy": 0.09,
+     "snow": 0.22,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Memorial Stadium (Clemson, SC)",
+   "city": "Clemson",
+   "state": "SC",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 725,
+   "lat": 34.683,
+   "timezone": "America/New_York",
+   "capacity": 81500,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 69,
+     "rain": 0.33,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 82,
+     "low": 64,
+     "rain": 0.2,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 73,
+     "low": 52,
+     "rain": 0.13,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "11": {
+     "high": 63,
+     "low": 46,
+     "rain": 0.2,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "12": {
+     "high": 53,
+     "low": 37,
+     "rain": 0.3,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "1": {
+     "high": 51,
+     "low": 34,
+     "rain": 0.22,
+     "heavy": 0.11,
+     "snow": 0.02,
+     "wind": 10
+    }
+   }
+  },
+  {
+   "name": "Memorial Stadium (Lincoln, NE)",
+   "city": "Lincoln",
+   "state": "NE",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 1204,
+   "lat": 40.8,
+   "timezone": "America/Chicago",
+   "capacity": 86217,
+   "climate": {
+    "8": {
+     "high": 88,
+     "low": 67,
+     "rain": 0.19,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 83,
+     "low": 61,
+     "rain": 0.1,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "10": {
+     "high": 69,
+     "low": 47,
+     "rain": 0.09,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 15
+    },
+    "11": {
+     "high": 52,
+     "low": 34,
+     "rain": 0.14,
+     "heavy": 0.03,
+     "snow": 0.02,
+     "wind": 14
+    },
+    "12": {
+     "high": 41,
+     "low": 24,
+     "rain": 0.1,
+     "heavy": 0.03,
+     "snow": 0.06,
+     "wind": 13
+    },
+    "1": {
+     "high": 32,
+     "low": 17,
+     "rain": 0.16,
+     "heavy": 0.04,
+     "snow": 0.22,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Memorial Stadium (Norman, OK)",
+   "city": "Norman",
+   "state": "OK",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 1171,
+   "lat": 35.223,
+   "timezone": "America/Chicago",
+   "capacity": 83487,
+   "climate": {
+    "8": {
+     "high": 92,
+     "low": 73,
+     "rain": 0.14,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 88,
+     "low": 67,
+     "rain": 0.12,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 77,
+     "low": 56,
+     "rain": 0.12,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 61,
+     "low": 43,
+     "rain": 0.19,
+     "heavy": 0.11,
+     "snow": 0.01,
+     "wind": 13
+    },
+    "12": {
+     "high": 54,
+     "low": 36,
+     "rain": 0.15,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "1": {
+     "high": 48,
+     "low": 29,
+     "rain": 0.09,
+     "heavy": 0.02,
+     "snow": 0.07,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Mercedes-Benz Stadium",
+   "city": "Atlanta",
+   "state": "GA",
+   "indoor": true,
+   "turf": true,
+   "elevationFt": 1050,
+   "lat": 33.749,
+   "timezone": "America/New_York",
+   "capacity": 72541,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 70,
+     "rain": 0.33,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 82,
+     "low": 64,
+     "rain": 0.22,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 73,
+     "low": 52,
+     "rain": 0.09,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 64,
+     "low": 46,
+     "rain": 0.16,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 55,
+     "low": 38,
+     "rain": 0.27,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "1": {
+     "high": 51,
+     "low": 34,
+     "rain": 0.24,
+     "heavy": 0.13,
+     "snow": 0.02,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "MetLife Stadium",
+   "city": "East Rutherford",
+   "state": "NJ",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 79,
+   "lat": 40.834,
+   "timezone": "America/New_York",
+   "capacity": 0,
+   "climate": {
+    "8": {
+     "high": 84,
+     "low": 66,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 76,
+     "low": 58,
+     "rain": 0.28,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 66,
+     "low": 48,
+     "rain": 0.18,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 55,
+     "low": 38,
+     "rain": 0.23,
+     "heavy": 0.04,
+     "snow": 0.01,
+     "wind": 11
+    },
+    "12": {
+     "high": 44,
+     "low": 30,
+     "rain": 0.31,
+     "heavy": 0.12,
+     "snow": 0.08,
+     "wind": 10
+    },
+    "1": {
+     "high": 42,
+     "low": 29,
+     "rain": 0.22,
+     "heavy": 0.07,
+     "snow": 0.13,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Michie Stadium",
+   "city": "West Point",
+   "state": "NY",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 154,
+   "lat": 41.391,
+   "timezone": "America/New_York",
+   "capacity": 33575,
+   "climate": {
+    "8": {
+     "high": 81,
+     "low": 65,
+     "rain": 0.33,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 74,
+     "low": 58,
+     "rain": 0.27,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 65,
+     "low": 48,
+     "rain": 0.2,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 53,
+     "low": 38,
+     "rain": 0.26,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 43,
+     "low": 29,
+     "rain": 0.33,
+     "heavy": 0.1,
+     "snow": 0.03,
+     "wind": 10
+    },
+    "1": {
+     "high": 41,
+     "low": 28,
+     "rain": 0.29,
+     "heavy": 0.07,
+     "snow": 0.07,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Michigan Stadium",
+   "city": "Ann Arbor",
+   "state": "MI",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 883,
+   "lat": 42.278,
+   "timezone": "America/Detroit",
+   "capacity": 111276,
+   "climate": {
+    "8": {
+     "high": 81,
+     "low": 61,
+     "rain": 0.19,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 74,
+     "low": 56,
+     "rain": 0.18,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 62,
+     "low": 44,
+     "rain": 0.25,
+     "heavy": 0.04,
+     "snow": 0.01,
+     "wind": 12
+    },
+    "11": {
+     "high": 49,
+     "low": 35,
+     "rain": 0.18,
+     "heavy": 0.03,
+     "snow": 0.1,
+     "wind": 13
+    },
+    "12": {
+     "high": 39,
+     "low": 28,
+     "rain": 0.26,
+     "heavy": 0.02,
+     "snow": 0.14,
+     "wind": 12
+    },
+    "1": {
+     "high": 33,
+     "low": 22,
+     "rain": 0.18,
+     "heavy": 0.04,
+     "snow": 0.31,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Milan Puskar Stadium",
+   "city": "Morgantown",
+   "state": "WV",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 889,
+   "lat": 39.63,
+   "timezone": "America/New_York",
+   "capacity": 57756,
+   "climate": {
+    "8": {
+     "high": 84,
+     "low": 64,
+     "rain": 0.38,
+     "heavy": 0.19,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 76,
+     "low": 58,
+     "rain": 0.32,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 65,
+     "low": 46,
+     "rain": 0.22,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 56,
+     "low": 38,
+     "rain": 0.23,
+     "heavy": 0.04,
+     "snow": 0.09,
+     "wind": 10
+    },
+    "12": {
+     "high": 46,
+     "low": 31,
+     "rain": 0.28,
+     "heavy": 0.05,
+     "snow": 0.06,
+     "wind": 11
+    },
+    "1": {
+     "high": 39,
+     "low": 26,
+     "rain": 0.36,
+     "heavy": 0.07,
+     "snow": 0.38,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Mountain America Stadium",
+   "city": "Tempe",
+   "state": "AZ",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 1181,
+   "lat": 33.415,
+   "timezone": "America/Phoenix",
+   "capacity": 54166,
+   "climate": {
+    "8": {
+     "high": 107,
+     "low": 84,
+     "rain": 0.1,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 102,
+     "low": 77,
+     "rain": 0.06,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "10": {
+     "high": 91,
+     "low": 65,
+     "rain": 0.04,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 74,
+     "low": 49,
+     "rain": 0.03,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "12": {
+     "high": 68,
+     "low": 45,
+     "rain": 0.1,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "1": {
+     "high": 63,
+     "low": 41,
+     "rain": 0.07,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 8
+    }
+   }
+  },
+  {
+   "name": "Navy-Marine Corps Memorial Stadium",
+   "city": "Annapolis",
+   "state": "MD",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 39,
+   "lat": 38.979,
+   "timezone": "America/New_York",
+   "capacity": 33166,
+   "climate": {
+    "8": {
+     "high": 85,
+     "low": 70,
+     "rain": 0.29,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 78,
+     "low": 63,
+     "rain": 0.32,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 67,
+     "low": 50,
+     "rain": 0.17,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 57,
+     "low": 42,
+     "rain": 0.2,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 47,
+     "low": 33,
+     "rain": 0.25,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 44,
+     "low": 31,
+     "rain": 0.22,
+     "heavy": 0.09,
+     "snow": 0.07,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Neyland Stadium",
+   "city": "Knoxville",
+   "state": "TN",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 906,
+   "lat": 35.961,
+   "timezone": "America/New_York",
+   "capacity": 101915,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 68,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 82,
+     "low": 62,
+     "rain": 0.22,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 72,
+     "low": 49,
+     "rain": 0.11,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "11": {
+     "high": 62,
+     "low": 43,
+     "rain": 0.22,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "12": {
+     "high": 52,
+     "low": 34,
+     "rain": 0.34,
+     "heavy": 0.06,
+     "snow": 0.02,
+     "wind": 9
+    },
+    "1": {
+     "high": 46,
+     "low": 30,
+     "rain": 0.24,
+     "heavy": 0.11,
+     "snow": 0.09,
+     "wind": 10
+    }
+   }
+  },
+  {
+   "name": "Nippert Stadium",
+   "city": "Cincinnati",
+   "state": "OH",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 627,
+   "lat": 39.127,
+   "timezone": "America/New_York",
+   "capacity": 38088,
+   "climate": {
+    "8": {
+     "high": 87,
+     "low": 67,
+     "rain": 0.14,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 80,
+     "low": 60,
+     "rain": 0.2,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 68,
+     "low": 48,
+     "rain": 0.18,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 56,
+     "low": 39,
+     "rain": 0.21,
+     "heavy": 0.06,
+     "snow": 0.02,
+     "wind": 11
+    },
+    "12": {
+     "high": 45,
+     "low": 31,
+     "rain": 0.27,
+     "heavy": 0.09,
+     "snow": 0.06,
+     "wind": 11
+    },
+    "1": {
+     "high": 38,
+     "low": 25,
+     "rain": 0.24,
+     "heavy": 0.11,
+     "snow": 0.13,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Nissan Stadium",
+   "city": "Nashville",
+   "state": "TN",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 558,
+   "lat": 36.166,
+   "timezone": "America/Chicago",
+   "capacity": 57390,
+   "climate": {
+    "8": {
+     "high": 90,
+     "low": 69,
+     "rain": 0.33,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 82,
+     "low": 63,
+     "rain": 0.3,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 73,
+     "low": 51,
+     "rain": 0.12,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 62,
+     "low": 44,
+     "rain": 0.27,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 52,
+     "low": 35,
+     "rain": 0.31,
+     "heavy": 0.12,
+     "snow": 0.02,
+     "wind": 11
+    },
+    "1": {
+     "high": 47,
+     "low": 31,
+     "rain": 0.27,
+     "heavy": 0.11,
+     "snow": 0.07,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Northwestern Medicine Field at Martin Stadium",
+   "city": "Evanston",
+   "state": "IL",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 614,
+   "lat": 42.041,
+   "timezone": "America/Chicago",
+   "capacity": 12023,
+   "climate": {
+    "8": {
+     "high": 81,
+     "low": 66,
+     "rain": 0.24,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 74,
+     "low": 60,
+     "rain": 0.22,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "10": {
+     "high": 63,
+     "low": 47,
+     "rain": 0.26,
+     "heavy": 0.05,
+     "snow": 0.01,
+     "wind": 14
+    },
+    "11": {
+     "high": 50,
+     "low": 37,
+     "rain": 0.2,
+     "heavy": 0.03,
+     "snow": 0.04,
+     "wind": 14
+    },
+    "12": {
+     "high": 38,
+     "low": 27,
+     "rain": 0.24,
+     "heavy": 0.03,
+     "snow": 0.11,
+     "wind": 13
+    },
+    "1": {
+     "high": 32,
+     "low": 21,
+     "rain": 0.16,
+     "heavy": 0.07,
+     "snow": 0.24,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Notre Dame Stadium",
+   "city": "Notre Dame",
+   "state": "IN",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 745,
+   "lat": 41.7,
+   "timezone": "America/Indiana/Indianapolis",
+   "capacity": 77622,
+   "climate": {
+    "8": {
+     "high": 82,
+     "low": 63,
+     "rain": 0.14,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 76,
+     "low": 57,
+     "rain": 0.19,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 63,
+     "low": 45,
+     "rain": 0.29,
+     "heavy": 0.11,
+     "snow": 0.02,
+     "wind": 13
+    },
+    "11": {
+     "high": 50,
+     "low": 36,
+     "rain": 0.23,
+     "heavy": 0.07,
+     "snow": 0.13,
+     "wind": 13
+    },
+    "12": {
+     "high": 39,
+     "low": 28,
+     "rain": 0.26,
+     "heavy": 0.03,
+     "snow": 0.18,
+     "wind": 13
+    },
+    "1": {
+     "high": 34,
+     "low": 23,
+     "rain": 0.22,
+     "heavy": 0.07,
+     "snow": 0.36,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Ohio Stadium",
+   "city": "Columbus",
+   "state": "OH",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 771,
+   "lat": 39.961,
+   "timezone": "America/New_York",
+   "capacity": 105708,
+   "climate": {
+    "8": {
+     "high": 85,
+     "low": 64,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 78,
+     "low": 58,
+     "rain": 0.22,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 66,
+     "low": 46,
+     "rain": 0.15,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 54,
+     "low": 37,
+     "rain": 0.19,
+     "heavy": 0.07,
+     "snow": 0.03,
+     "wind": 11
+    },
+    "12": {
+     "high": 44,
+     "low": 30,
+     "rain": 0.27,
+     "heavy": 0.05,
+     "snow": 0.05,
+     "wind": 11
+    },
+    "1": {
+     "high": 37,
+     "low": 23,
+     "rain": 0.22,
+     "heavy": 0.07,
+     "snow": 0.2,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Our Lady of Lourdes Stadium",
+   "city": "Lafayette",
+   "state": "LA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 36,
+   "lat": 30.224,
+   "timezone": "America/Chicago",
+   "capacity": 21211,
+   "climate": {
+    "8": {
+     "high": 90,
+     "low": 75,
+     "rain": 0.57,
+     "heavy": 0.29,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 88,
+     "low": 71,
+     "rain": 0.27,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 81,
+     "low": 62,
+     "rain": 0.06,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 71,
+     "low": 55,
+     "rain": 0.26,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 65,
+     "low": 48,
+     "rain": 0.23,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 61,
+     "low": 43,
+     "rain": 0.27,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Peden Stadium",
+   "city": "Athens",
+   "state": "OH",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 719,
+   "lat": 39.329,
+   "timezone": "America/New_York",
+   "capacity": 21368,
+   "climate": {
+    "8": {
+     "high": 87,
+     "low": 65,
+     "rain": 0.19,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 79,
+     "low": 59,
+     "rain": 0.22,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 67,
+     "low": 46,
+     "rain": 0.14,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 56,
+     "low": 38,
+     "rain": 0.22,
+     "heavy": 0.07,
+     "snow": 0.01,
+     "wind": 10
+    },
+    "12": {
+     "high": 46,
+     "low": 31,
+     "rain": 0.29,
+     "heavy": 0.03,
+     "snow": 0.02,
+     "wind": 10
+    },
+    "1": {
+     "high": 38,
+     "low": 24,
+     "rain": 0.29,
+     "heavy": 0.09,
+     "snow": 0.2,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Pitbull Stadium",
+   "city": "Miami",
+   "state": "FL",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 7,
+   "lat": 25.774,
+   "timezone": "America/New_York",
+   "capacity": 18202,
+   "climate": {
+    "8": {
+     "high": 88,
+     "low": 77,
+     "rain": 0.86,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 87,
+     "low": 76,
+     "rain": 0.64,
+     "heavy": 0.2,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 84,
+     "low": 73,
+     "rain": 0.39,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "11": {
+     "high": 81,
+     "low": 71,
+     "rain": 0.23,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "12": {
+     "high": 76,
+     "low": 66,
+     "rain": 0.29,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "1": {
+     "high": 75,
+     "low": 62,
+     "rain": 0.22,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Pratt & Whitney Stadium",
+   "city": "East Hartford",
+   "state": "CT",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 52,
+   "lat": 41.782,
+   "timezone": "America/New_York",
+   "capacity": 36901,
+   "climate": {
+    "8": {
+     "high": 83,
+     "low": 63,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 75,
+     "low": 57,
+     "rain": 0.26,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 66,
+     "low": 47,
+     "rain": 0.19,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 53,
+     "low": 36,
+     "rain": 0.22,
+     "heavy": 0.04,
+     "snow": 0.01,
+     "wind": 11
+    },
+    "12": {
+     "high": 43,
+     "low": 28,
+     "rain": 0.29,
+     "heavy": 0.11,
+     "snow": 0.1,
+     "wind": 10
+    },
+    "1": {
+     "high": 41,
+     "low": 27,
+     "rain": 0.27,
+     "heavy": 0.11,
+     "snow": 0.11,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Protective Stadium",
+   "city": "Birmingham",
+   "state": "AL",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 614,
+   "lat": 33.521,
+   "timezone": "America/Chicago",
+   "capacity": 24647,
+   "climate": {
+    "8": {
+     "high": 90,
+     "low": 71,
+     "rain": 0.38,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 85,
+     "low": 66,
+     "rain": 0.21,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 75,
+     "low": 54,
+     "rain": 0.05,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 65,
+     "low": 47,
+     "rain": 0.23,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 57,
+     "low": 40,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 53,
+     "low": 35,
+     "rain": 0.31,
+     "heavy": 0.11,
+     "snow": 0.02,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Raymond James Stadium",
+   "city": "Tampa",
+   "state": "FL",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 3,
+   "lat": 27.948,
+   "timezone": "America/New_York",
+   "capacity": 41847,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 76,
+     "rain": 0.76,
+     "heavy": 0.33,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 87,
+     "low": 74,
+     "rain": 0.6,
+     "heavy": 0.19,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 82,
+     "low": 67,
+     "rain": 0.15,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "11": {
+     "high": 78,
+     "low": 63,
+     "rain": 0.14,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "12": {
+     "high": 71,
+     "low": 56,
+     "rain": 0.16,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "1": {
+     "high": 68,
+     "low": 51,
+     "rain": 0.18,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Reliant Stadium",
+   "city": "Houston",
+   "state": "TX",
+   "indoor": true,
+   "turf": true,
+   "elevationFt": 39,
+   "lat": 29.763,
+   "timezone": "America/Chicago",
+   "capacity": 0,
+   "climate": {
+    "8": {
+     "high": 91,
+     "low": 76,
+     "rain": 0.57,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 90,
+     "low": 73,
+     "rain": 0.22,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 82,
+     "low": 64,
+     "rain": 0.2,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 71,
+     "low": 55,
+     "rain": 0.32,
+     "heavy": 0.19,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "12": {
+     "high": 67,
+     "low": 50,
+     "rain": 0.28,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 62,
+     "low": 45,
+     "rain": 0.36,
+     "heavy": 0.18,
+     "snow": 0.0,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Reser Stadium",
+   "city": "Corvallis",
+   "state": "OR",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 233,
+   "lat": 44.565,
+   "timezone": "America/Los_Angeles",
+   "capacity": 39257,
+   "climate": {
+    "8": {
+     "high": 83,
+     "low": 56,
+     "rain": 0.05,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 77,
+     "low": 53,
+     "rain": 0.13,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 66,
+     "low": 47,
+     "rain": 0.27,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 50,
+     "low": 38,
+     "rain": 0.48,
+     "heavy": 0.17,
+     "snow": 0.03,
+     "wind": 11
+    },
+    "12": {
+     "high": 48,
+     "low": 36,
+     "rain": 0.54,
+     "heavy": 0.22,
+     "snow": 0.04,
+     "wind": 11
+    },
+    "1": {
+     "high": 46,
+     "low": 35,
+     "rain": 0.69,
+     "heavy": 0.22,
+     "snow": 0.11,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Rice-Eccles Stadium",
+   "city": "Salt Lake City",
+   "state": "UT",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 4262,
+   "lat": 40.761,
+   "timezone": "America/Denver",
+   "capacity": 52901,
+   "climate": {
+    "8": {
+     "high": 90,
+     "low": 60,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 82,
+     "low": 56,
+     "rain": 0.1,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "10": {
+     "high": 67,
+     "low": 43,
+     "rain": 0.13,
+     "heavy": 0.05,
+     "snow": 0.05,
+     "wind": 11
+    },
+    "11": {
+     "high": 46,
+     "low": 28,
+     "rain": 0.21,
+     "heavy": 0.06,
+     "snow": 0.14,
+     "wind": 10
+    },
+    "12": {
+     "high": 39,
+     "low": 24,
+     "rain": 0.31,
+     "heavy": 0.02,
+     "snow": 0.28,
+     "wind": 9
+    },
+    "1": {
+     "high": 38,
+     "low": 23,
+     "rain": 0.47,
+     "heavy": 0.09,
+     "snow": 0.44,
+     "wind": 10
+    }
+   }
+  },
+  {
+   "name": "Robert W. Plaster Stadium",
+   "city": "Springfield",
+   "state": "MO",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 1299,
+   "lat": 37.215,
+   "timezone": "America/Chicago",
+   "capacity": 16010,
+   "climate": {
+    "8": {
+     "high": 88,
+     "low": 68,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 82,
+     "low": 61,
+     "rain": 0.12,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 72,
+     "low": 50,
+     "rain": 0.15,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 57,
+     "low": 39,
+     "rain": 0.17,
+     "heavy": 0.1,
+     "snow": 0.01,
+     "wind": 11
+    },
+    "12": {
+     "high": 48,
+     "low": 32,
+     "rain": 0.19,
+     "heavy": 0.05,
+     "snow": 0.03,
+     "wind": 12
+    },
+    "1": {
+     "high": 41,
+     "low": 24,
+     "rain": 0.2,
+     "heavy": 0.02,
+     "snow": 0.18,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Rose Bowl",
+   "city": "Pasadena",
+   "state": "CA",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 863,
+   "lat": 34.148,
+   "timezone": "America/Los_Angeles",
+   "capacity": 81258,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 65,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 87,
+     "low": 64,
+     "rain": 0.1,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 82,
+     "low": 59,
+     "rain": 0.03,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "11": {
+     "high": 70,
+     "low": 49,
+     "rain": 0.09,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "12": {
+     "high": 65,
+     "low": 48,
+     "rain": 0.15,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 5
+    },
+    "1": {
+     "high": 62,
+     "low": 45,
+     "rain": 0.2,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 7
+    }
+   }
+  },
+  {
+   "name": "Ross-Ade Stadium",
+   "city": "West Lafayette",
+   "state": "IN",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 610,
+   "lat": 40.426,
+   "timezone": "America/Indiana/Indianapolis",
+   "capacity": 52273,
+   "climate": {
+    "8": {
+     "high": 84,
+     "low": 66,
+     "rain": 0.29,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 78,
+     "low": 59,
+     "rain": 0.18,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 66,
+     "low": 47,
+     "rain": 0.15,
+     "heavy": 0.05,
+     "snow": 0.01,
+     "wind": 13
+    },
+    "11": {
+     "high": 53,
+     "low": 36,
+     "rain": 0.17,
+     "heavy": 0.06,
+     "snow": 0.06,
+     "wind": 13
+    },
+    "12": {
+     "high": 42,
+     "low": 28,
+     "rain": 0.23,
+     "heavy": 0.05,
+     "snow": 0.04,
+     "wind": 13
+    },
+    "1": {
+     "high": 34,
+     "low": 22,
+     "rain": 0.16,
+     "heavy": 0.07,
+     "snow": 0.31,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Ryan Field",
+   "city": "Evanston",
+   "state": "IL",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 614,
+   "lat": 42.041,
+   "timezone": "America/Chicago",
+   "capacity": 35000,
+   "climate": {
+    "8": {
+     "high": 81,
+     "low": 66,
+     "rain": 0.24,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 74,
+     "low": 60,
+     "rain": 0.22,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "10": {
+     "high": 63,
+     "low": 47,
+     "rain": 0.26,
+     "heavy": 0.05,
+     "snow": 0.01,
+     "wind": 14
+    },
+    "11": {
+     "high": 50,
+     "low": 37,
+     "rain": 0.2,
+     "heavy": 0.03,
+     "snow": 0.04,
+     "wind": 14
+    },
+    "12": {
+     "high": 38,
+     "low": 27,
+     "rain": 0.24,
+     "heavy": 0.03,
+     "snow": 0.11,
+     "wind": 13
+    },
+    "1": {
+     "high": 32,
+     "low": 21,
+     "rain": 0.16,
+     "heavy": 0.07,
+     "snow": 0.24,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Rynearson Stadium",
+   "city": "Ypsilanti",
+   "state": "MI",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 719,
+   "lat": 42.241,
+   "timezone": "America/Detroit",
+   "capacity": 10373,
+   "climate": {
+    "8": {
+     "high": 81,
+     "low": 62,
+     "rain": 0.1,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 75,
+     "low": 58,
+     "rain": 0.18,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 62,
+     "low": 45,
+     "rain": 0.17,
+     "heavy": 0.03,
+     "snow": 0.01,
+     "wind": 12
+    },
+    "11": {
+     "high": 50,
+     "low": 36,
+     "rain": 0.21,
+     "heavy": 0.03,
+     "snow": 0.09,
+     "wind": 13
+    },
+    "12": {
+     "high": 40,
+     "low": 29,
+     "rain": 0.25,
+     "heavy": 0.05,
+     "snow": 0.1,
+     "wind": 12
+    },
+    "1": {
+     "high": 33,
+     "low": 23,
+     "rain": 0.16,
+     "heavy": 0.04,
+     "snow": 0.31,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "S.B. Ballard Stadium",
+   "city": "Norfolk",
+   "state": "VA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 7,
+   "lat": 36.847,
+   "timezone": "America/New_York",
+   "capacity": 21944,
+   "climate": {
+    "8": {
+     "high": 86,
+     "low": 71,
+     "rain": 0.29,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 79,
+     "low": 67,
+     "rain": 0.2,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "10": {
+     "high": 69,
+     "low": 55,
+     "rain": 0.13,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 62,
+     "low": 48,
+     "rain": 0.19,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "12": {
+     "high": 53,
+     "low": 39,
+     "rain": 0.16,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "1": {
+     "high": 50,
+     "low": 36,
+     "rain": 0.2,
+     "heavy": 0.07,
+     "snow": 0.07,
+     "wind": 15
+    }
+   }
+  },
+  {
+   "name": "SECU Stadium",
+   "city": "College Park",
+   "state": "MD",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 69,
+   "lat": 38.981,
+   "timezone": "America/New_York",
+   "capacity": 46185,
+   "climate": {
+    "8": {
+     "high": 86,
+     "low": 69,
+     "rain": 0.38,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 78,
+     "low": 61,
+     "rain": 0.32,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 67,
+     "low": 49,
+     "rain": 0.16,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 58,
+     "low": 41,
+     "rain": 0.21,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 47,
+     "low": 32,
+     "rain": 0.25,
+     "heavy": 0.1,
+     "snow": 0.01,
+     "wind": 10
+    },
+    "1": {
+     "high": 44,
+     "low": 30,
+     "rain": 0.22,
+     "heavy": 0.07,
+     "snow": 0.09,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "SHI Stadium",
+   "city": "Piscataway",
+   "state": "NJ",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 98,
+   "lat": 40.499,
+   "timezone": "America/New_York",
+   "capacity": 48650,
+   "climate": {
+    "8": {
+     "high": 85,
+     "low": 67,
+     "rain": 0.19,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 77,
+     "low": 60,
+     "rain": 0.28,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 67,
+     "low": 49,
+     "rain": 0.2,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 56,
+     "low": 39,
+     "rain": 0.24,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 45,
+     "low": 30,
+     "rain": 0.31,
+     "heavy": 0.13,
+     "snow": 0.05,
+     "wind": 11
+    },
+    "1": {
+     "high": 44,
+     "low": 30,
+     "rain": 0.24,
+     "heavy": 0.09,
+     "snow": 0.09,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Sanford Stadium",
+   "city": "Athens",
+   "state": "GA",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 748,
+   "lat": 33.961,
+   "timezone": "America/New_York",
+   "capacity": 93033,
+   "climate": {
+    "8": {
+     "high": 90,
+     "low": 69,
+     "rain": 0.24,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 83,
+     "low": 64,
+     "rain": 0.26,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 74,
+     "low": 52,
+     "rain": 0.09,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "11": {
+     "high": 64,
+     "low": 46,
+     "rain": 0.16,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "12": {
+     "high": 55,
+     "low": 38,
+     "rain": 0.27,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 52,
+     "low": 34,
+     "rain": 0.24,
+     "heavy": 0.13,
+     "snow": 0.02,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Scheumann Stadium",
+   "city": "Muncie",
+   "state": "IN",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 932,
+   "lat": 40.193,
+   "timezone": "America/Indiana/Indianapolis",
+   "capacity": 12518,
+   "climate": {
+    "8": {
+     "high": 83,
+     "low": 65,
+     "rain": 0.29,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "9": {
+     "high": 77,
+     "low": 58,
+     "rain": 0.21,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 65,
+     "low": 47,
+     "rain": 0.18,
+     "heavy": 0.01,
+     "snow": 0.01,
+     "wind": 13
+    },
+    "11": {
+     "high": 53,
+     "low": 37,
+     "rain": 0.22,
+     "heavy": 0.04,
+     "snow": 0.06,
+     "wind": 14
+    },
+    "12": {
+     "high": 42,
+     "low": 28,
+     "rain": 0.27,
+     "heavy": 0.05,
+     "snow": 0.09,
+     "wind": 14
+    },
+    "1": {
+     "high": 34,
+     "low": 23,
+     "rain": 0.2,
+     "heavy": 0.09,
+     "snow": 0.22,
+     "wind": 14
+    }
+   }
+  },
+  {
+   "name": "Scott Stadium",
+   "city": "Charlottesville",
+   "state": "VA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 466,
+   "lat": 38.029,
+   "timezone": "America/New_York",
+   "capacity": 62779,
+   "climate": {
+    "8": {
+     "high": 90,
+     "low": 67,
+     "rain": 0.19,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 80,
+     "low": 60,
+     "rain": 0.27,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 70,
+     "low": 47,
+     "rain": 0.13,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "11": {
+     "high": 60,
+     "low": 39,
+     "rain": 0.13,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "12": {
+     "high": 49,
+     "low": 30,
+     "rain": 0.26,
+     "heavy": 0.06,
+     "snow": 0.03,
+     "wind": 8
+    },
+    "1": {
+     "high": 45,
+     "low": 27,
+     "rain": 0.22,
+     "heavy": 0.07,
+     "snow": 0.11,
+     "wind": 10
+    }
+   }
+  },
+  {
+   "name": "Simmons Bank Liberty Stadium",
+   "city": "Memphis",
+   "state": "TN",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 256,
+   "lat": 35.15,
+   "timezone": "America/Chicago",
+   "capacity": 45632,
+   "climate": {
+    "8": {
+     "high": 91,
+     "low": 72,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 84,
+     "low": 66,
+     "rain": 0.14,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 75,
+     "low": 55,
+     "rain": 0.1,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 63,
+     "low": 45,
+     "rain": 0.23,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 54,
+     "low": 38,
+     "rain": 0.27,
+     "heavy": 0.14,
+     "snow": 0.01,
+     "wind": 12
+    },
+    "1": {
+     "high": 48,
+     "low": 33,
+     "rain": 0.27,
+     "heavy": 0.16,
+     "snow": 0.07,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Snapdragon Stadium",
+   "city": "San Diego",
+   "state": "CA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 66,
+   "lat": 32.716,
+   "timezone": "America/Los_Angeles",
+   "capacity": 28474,
+   "climate": {
+    "8": {
+     "high": 78,
+     "low": 65,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 77,
+     "low": 64,
+     "rain": 0.06,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "10": {
+     "high": 75,
+     "low": 59,
+     "rain": 0.02,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 69,
+     "low": 50,
+     "rain": 0.08,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 65,
+     "low": 48,
+     "rain": 0.1,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "1": {
+     "high": 63,
+     "low": 46,
+     "rain": 0.2,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Spartan Stadium",
+   "city": "East Lansing",
+   "state": "MI",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 856,
+   "lat": 42.737,
+   "timezone": "America/Detroit",
+   "capacity": 72083,
+   "climate": {
+    "8": {
+     "high": 80,
+     "low": 61,
+     "rain": 0.24,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 75,
+     "low": 56,
+     "rain": 0.2,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 62,
+     "low": 44,
+     "rain": 0.29,
+     "heavy": 0.05,
+     "snow": 0.01,
+     "wind": 12
+    },
+    "11": {
+     "high": 49,
+     "low": 34,
+     "rain": 0.21,
+     "heavy": 0.06,
+     "snow": 0.11,
+     "wind": 13
+    },
+    "12": {
+     "high": 38,
+     "low": 27,
+     "rain": 0.29,
+     "heavy": 0.02,
+     "snow": 0.18,
+     "wind": 12
+    },
+    "1": {
+     "high": 32,
+     "low": 22,
+     "rain": 0.27,
+     "heavy": 0.04,
+     "snow": 0.33,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Stanford Stadium",
+   "city": "Stanford",
+   "state": "CA",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 75,
+   "lat": 37.424,
+   "timezone": "America/Los_Angeles",
+   "capacity": 37648,
+   "climate": {
+    "8": {
+     "high": 83,
+     "low": 59,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 81,
+     "low": 58,
+     "rain": 0.07,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 77,
+     "low": 56,
+     "rain": 0.02,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "11": {
+     "high": 63,
+     "low": 47,
+     "rain": 0.13,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "12": {
+     "high": 59,
+     "low": 45,
+     "rain": 0.32,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 6
+    },
+    "1": {
+     "high": 58,
+     "low": 45,
+     "rain": 0.42,
+     "heavy": 0.22,
+     "snow": 0.0,
+     "wind": 9
+    }
+   }
+  },
+  {
+   "name": "State Farm Stadium",
+   "city": "Glendale",
+   "state": "AZ",
+   "indoor": true,
+   "turf": false,
+   "elevationFt": 1152,
+   "lat": 33.539,
+   "timezone": "America/Phoenix",
+   "capacity": 0,
+   "climate": {
+    "8": {
+     "high": 107,
+     "low": 84,
+     "rain": 0.05,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "9": {
+     "high": 101,
+     "low": 77,
+     "rain": 0.09,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "10": {
+     "high": 90,
+     "low": 65,
+     "rain": 0.04,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 73,
+     "low": 49,
+     "rain": 0.02,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "12": {
+     "high": 67,
+     "low": 45,
+     "rain": 0.08,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "1": {
+     "high": 62,
+     "low": 41,
+     "rain": 0.09,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    }
+   }
+  },
+  {
+   "name": "Sun Bowl",
+   "city": "El Paso",
+   "state": "TX",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 3717,
+   "lat": 31.759,
+   "timezone": "America/Denver",
+   "capacity": 24580,
+   "climate": {
+    "8": {
+     "high": 90,
+     "low": 68,
+     "rain": 0.14,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 90,
+     "low": 66,
+     "rain": 0.07,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 79,
+     "low": 55,
+     "rain": 0.09,
+     "heavy": 0.01,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 65,
+     "low": 41,
+     "rain": 0.06,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 60,
+     "low": 36,
+     "rain": 0.05,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 56,
+     "low": 33,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.04,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "TDECU Stadium",
+   "city": "Houston",
+   "state": "TX",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 39,
+   "lat": 29.763,
+   "timezone": "America/Chicago",
+   "capacity": 42544,
+   "climate": {
+    "8": {
+     "high": 91,
+     "low": 76,
+     "rain": 0.57,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 90,
+     "low": 73,
+     "rain": 0.22,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 82,
+     "low": 64,
+     "rain": 0.2,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 71,
+     "low": 55,
+     "rain": 0.32,
+     "heavy": 0.19,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "12": {
+     "high": 67,
+     "low": 50,
+     "rain": 0.28,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 62,
+     "low": 45,
+     "rain": 0.36,
+     "heavy": 0.18,
+     "snow": 0.0,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "TQL Stadium",
+   "city": "Cincinnati",
+   "state": "OH",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 627,
+   "lat": 39.127,
+   "timezone": "America/New_York",
+   "capacity": 19188,
+   "climate": {
+    "8": {
+     "high": 87,
+     "low": 67,
+     "rain": 0.14,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 80,
+     "low": 60,
+     "rain": 0.2,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 68,
+     "low": 48,
+     "rain": 0.18,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 56,
+     "low": 39,
+     "rain": 0.21,
+     "heavy": 0.06,
+     "snow": 0.02,
+     "wind": 11
+    },
+    "12": {
+     "high": 45,
+     "low": 31,
+     "rain": 0.27,
+     "heavy": 0.09,
+     "snow": 0.06,
+     "wind": 11
+    },
+    "1": {
+     "high": 38,
+     "low": 25,
+     "rain": 0.24,
+     "heavy": 0.11,
+     "snow": 0.13,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Tiger Stadium (LA)",
+   "city": "Baton Rouge",
+   "state": "LA",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 46,
+   "lat": 30.443,
+   "timezone": "America/Chicago",
+   "capacity": 102321,
+   "climate": {
+    "8": {
+     "high": 91,
+     "low": 76,
+     "rain": 0.62,
+     "heavy": 0.24,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 88,
+     "low": 71,
+     "rain": 0.24,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 81,
+     "low": 61,
+     "rain": 0.1,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 71,
+     "low": 55,
+     "rain": 0.26,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 65,
+     "low": 48,
+     "rain": 0.2,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 61,
+     "low": 43,
+     "rain": 0.29,
+     "heavy": 0.18,
+     "snow": 0.0,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "UFCU Stadium",
+   "city": "San Marcos",
+   "state": "TX",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 617,
+   "lat": 29.883,
+   "timezone": "America/Chicago",
+   "capacity": 23627,
+   "climate": {
+    "8": {
+     "high": 94,
+     "low": 75,
+     "rain": 0.38,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 92,
+     "low": 72,
+     "rain": 0.13,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 84,
+     "low": 63,
+     "rain": 0.17,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 70,
+     "low": 52,
+     "rain": 0.31,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 65,
+     "low": 48,
+     "rain": 0.26,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 61,
+     "low": 42,
+     "rain": 0.16,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "University Stadium (NM)",
+   "city": "Albuquerque",
+   "state": "NM",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 4958,
+   "lat": 35.084,
+   "timezone": "America/Denver",
+   "capacity": 37440,
+   "climate": {
+    "8": {
+     "high": 87,
+     "low": 64,
+     "rain": 0.14,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 86,
+     "low": 60,
+     "rain": 0.06,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "10": {
+     "high": 73,
+     "low": 48,
+     "rain": 0.12,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "11": {
+     "high": 55,
+     "low": 33,
+     "rain": 0.14,
+     "heavy": 0.01,
+     "snow": 0.11,
+     "wind": 10
+    },
+    "12": {
+     "high": 49,
+     "low": 30,
+     "rain": 0.06,
+     "heavy": 0.01,
+     "snow": 0.04,
+     "wind": 9
+    },
+    "1": {
+     "high": 44,
+     "low": 26,
+     "rain": 0.11,
+     "heavy": 0.0,
+     "snow": 0.16,
+     "wind": 10
+    }
+   }
+  },
+  {
+   "name": "Valley Children's Stadium",
+   "city": "Fresno",
+   "state": "CA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 308,
+   "lat": 36.748,
+   "timezone": "America/Los_Angeles",
+   "capacity": 43086,
+   "climate": {
+    "8": {
+     "high": 101,
+     "low": 68,
+     "rain": 0.0,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 94,
+     "low": 66,
+     "rain": 0.03,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 84,
+     "low": 56,
+     "rain": 0.02,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "11": {
+     "high": 65,
+     "low": 42,
+     "rain": 0.13,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "12": {
+     "high": 58,
+     "low": 41,
+     "rain": 0.19,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "1": {
+     "high": 56,
+     "low": 39,
+     "rain": 0.29,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 9
+    }
+   }
+  },
+  {
+   "name": "Vaught-Hemingway Stadium",
+   "city": "Oxford",
+   "state": "MS",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 505,
+   "lat": 34.367,
+   "timezone": "America/Chicago",
+   "capacity": 70033,
+   "climate": {
+    "8": {
+     "high": 91,
+     "low": 71,
+     "rain": 0.19,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 85,
+     "low": 65,
+     "rain": 0.17,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 76,
+     "low": 55,
+     "rain": 0.1,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 65,
+     "low": 46,
+     "rain": 0.22,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 56,
+     "low": 39,
+     "rain": 0.28,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 51,
+     "low": 33,
+     "rain": 0.24,
+     "heavy": 0.13,
+     "snow": 0.09,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Veterans Memorial Stadium (AL)",
+   "city": "Troy",
+   "state": "AL",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 541,
+   "lat": 31.809,
+   "timezone": "America/Chicago",
+   "capacity": 26634,
+   "climate": {
+    "8": {
+     "high": 91,
+     "low": 72,
+     "rain": 0.29,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 7
+    },
+    "9": {
+     "high": 86,
+     "low": 67,
+     "rain": 0.27,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 77,
+     "low": 55,
+     "rain": 0.09,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 69,
+     "low": 50,
+     "rain": 0.23,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 61,
+     "low": 43,
+     "rain": 0.2,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 58,
+     "low": 38,
+     "rain": 0.29,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Waldo Stadium",
+   "city": "Kalamazoo",
+   "state": "MI",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 784,
+   "lat": 42.292,
+   "timezone": "America/Detroit",
+   "capacity": 29700,
+   "climate": {
+    "8": {
+     "high": 81,
+     "low": 62,
+     "rain": 0.14,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 75,
+     "low": 56,
+     "rain": 0.16,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 62,
+     "low": 44,
+     "rain": 0.24,
+     "heavy": 0.05,
+     "snow": 0.02,
+     "wind": 11
+    },
+    "11": {
+     "high": 48,
+     "low": 35,
+     "rain": 0.27,
+     "heavy": 0.06,
+     "snow": 0.19,
+     "wind": 12
+    },
+    "12": {
+     "high": 38,
+     "low": 28,
+     "rain": 0.31,
+     "heavy": 0.03,
+     "snow": 0.25,
+     "wind": 12
+    },
+    "1": {
+     "high": 32,
+     "low": 23,
+     "rain": 0.36,
+     "heavy": 0.04,
+     "snow": 0.42,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Walens Family Field at Fifth Third Stadium",
+   "city": "Kennesaw",
+   "state": "GA",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 1089,
+   "lat": 34.023,
+   "timezone": "America/New_York",
+   "capacity": 11040,
+   "climate": {
+    "8": {
+     "high": 88,
+     "low": 68,
+     "rain": 0.33,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 81,
+     "low": 63,
+     "rain": 0.28,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 72,
+     "low": 52,
+     "rain": 0.09,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 63,
+     "low": 46,
+     "rain": 0.18,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "12": {
+     "high": 54,
+     "low": 38,
+     "rain": 0.28,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 50,
+     "low": 34,
+     "rain": 0.29,
+     "heavy": 0.11,
+     "snow": 0.02,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Wallace Wade Stadium",
+   "city": "Durham",
+   "state": "NC",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 404,
+   "lat": 35.994,
+   "timezone": "America/New_York",
+   "capacity": 35018,
+   "climate": {
+    "8": {
+     "high": 88,
+     "low": 69,
+     "rain": 0.29,
+     "heavy": 0.19,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 81,
+     "low": 63,
+     "rain": 0.32,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 71,
+     "low": 51,
+     "rain": 0.06,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 63,
+     "low": 44,
+     "rain": 0.16,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 53,
+     "low": 35,
+     "rain": 0.22,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "1": {
+     "high": 50,
+     "low": 33,
+     "rain": 0.22,
+     "heavy": 0.09,
+     "snow": 0.04,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "War Memorial Stadium",
+   "city": "Laramie",
+   "state": "WY",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 7166,
+   "lat": 41.311,
+   "timezone": "America/Denver",
+   "capacity": 24105,
+   "climate": {
+    "8": {
+     "high": 77,
+     "low": 52,
+     "rain": 0.1,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "9": {
+     "high": 74,
+     "low": 47,
+     "rain": 0.07,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "10": {
+     "high": 58,
+     "low": 34,
+     "rain": 0.1,
+     "heavy": 0.01,
+     "snow": 0.06,
+     "wind": 13
+    },
+    "11": {
+     "high": 39,
+     "low": 21,
+     "rain": 0.12,
+     "heavy": 0.0,
+     "snow": 0.23,
+     "wind": 14
+    },
+    "12": {
+     "high": 34,
+     "low": 17,
+     "rain": 0.1,
+     "heavy": 0.0,
+     "snow": 0.17,
+     "wind": 15
+    },
+    "1": {
+     "high": 27,
+     "low": 9,
+     "rain": 0.22,
+     "heavy": 0.0,
+     "snow": 0.44,
+     "wind": 14
+    }
+   }
+  },
+  {
+   "name": "Warren McGuirk Alumni Stadium",
+   "city": "Amherst",
+   "state": "MA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 269,
+   "lat": 42.367,
+   "timezone": "America/New_York",
+   "capacity": 17119,
+   "climate": {
+    "8": {
+     "high": 80,
+     "low": 61,
+     "rain": 0.33,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 73,
+     "low": 54,
+     "rain": 0.26,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 64,
+     "low": 44,
+     "rain": 0.22,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 51,
+     "low": 34,
+     "rain": 0.26,
+     "heavy": 0.1,
+     "snow": 0.07,
+     "wind": 10
+    },
+    "12": {
+     "high": 40,
+     "low": 26,
+     "rain": 0.31,
+     "heavy": 0.12,
+     "snow": 0.11,
+     "wind": 9
+    },
+    "1": {
+     "high": 38,
+     "low": 24,
+     "rain": 0.24,
+     "heavy": 0.16,
+     "snow": 0.16,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Wembley Stadium",
+   "city": "London",
+   "state": "",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 1053,
+   "lat": 39.886,
+   "timezone": "America/New_York",
+   "capacity": 46523,
+   "climate": {
+    "8": {
+     "high": 83,
+     "low": 64,
+     "rain": 0.19,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 77,
+     "low": 58,
+     "rain": 0.2,
+     "heavy": 0.04,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 65,
+     "low": 46,
+     "rain": 0.15,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "11": {
+     "high": 53,
+     "low": 37,
+     "rain": 0.18,
+     "heavy": 0.07,
+     "snow": 0.04,
+     "wind": 14
+    },
+    "12": {
+     "high": 43,
+     "low": 29,
+     "rain": 0.28,
+     "heavy": 0.05,
+     "snow": 0.08,
+     "wind": 14
+    },
+    "1": {
+     "high": 35,
+     "low": 23,
+     "rain": 0.24,
+     "heavy": 0.09,
+     "snow": 0.2,
+     "wind": 15
+    }
+   }
+  },
+  {
+   "name": "Williams Stadium (VA)",
+   "city": "Lynchburg",
+   "state": "VA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 630,
+   "lat": 37.414,
+   "timezone": "America/New_York",
+   "capacity": 18330,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 67,
+     "rain": 0.19,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 79,
+     "low": 60,
+     "rain": 0.24,
+     "heavy": 0.11,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "10": {
+     "high": 69,
+     "low": 48,
+     "rain": 0.12,
+     "heavy": 0.02,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 59,
+     "low": 40,
+     "rain": 0.13,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 49,
+     "low": 31,
+     "rain": 0.26,
+     "heavy": 0.08,
+     "snow": 0.02,
+     "wind": 9
+    },
+    "1": {
+     "high": 45,
+     "low": 29,
+     "rain": 0.27,
+     "heavy": 0.07,
+     "snow": 0.11,
+     "wind": 12
+    }
+   }
+  },
+  {
+   "name": "Williams-Brice Stadium",
+   "city": "Columbia",
+   "state": "SC",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 292,
+   "lat": 34.001,
+   "timezone": "America/New_York",
+   "capacity": 79193,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 71,
+     "rain": 0.29,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 8
+    },
+    "9": {
+     "high": 83,
+     "low": 65,
+     "rain": 0.17,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 74,
+     "low": 54,
+     "rain": 0.09,
+     "heavy": 0.03,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "11": {
+     "high": 66,
+     "low": 48,
+     "rain": 0.22,
+     "heavy": 0.08,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "12": {
+     "high": 57,
+     "low": 39,
+     "rain": 0.24,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "1": {
+     "high": 55,
+     "low": 36,
+     "rain": 0.2,
+     "heavy": 0.07,
+     "snow": 0.02,
+     "wind": 11
+    }
+   }
+  },
+  {
+   "name": "Yager Stadium",
+   "city": "Oxford",
+   "state": "OH",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 929,
+   "lat": 39.507,
+   "timezone": "America/New_York",
+   "capacity": 18515,
+   "climate": {
+    "8": {
+     "high": 84,
+     "low": 65,
+     "rain": 0.19,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 78,
+     "low": 59,
+     "rain": 0.23,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 66,
+     "low": 46,
+     "rain": 0.15,
+     "heavy": 0.0,
+     "snow": 0.01,
+     "wind": 12
+    },
+    "11": {
+     "high": 53,
+     "low": 37,
+     "rain": 0.21,
+     "heavy": 0.03,
+     "snow": 0.03,
+     "wind": 13
+    },
+    "12": {
+     "high": 43,
+     "low": 29,
+     "rain": 0.29,
+     "heavy": 0.06,
+     "snow": 0.06,
+     "wind": 13
+    },
+    "1": {
+     "high": 36,
+     "low": 23,
+     "rain": 0.22,
+     "heavy": 0.09,
+     "snow": 0.2,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Yankee Stadium",
+   "city": "Bronx",
+   "state": "NY",
+   "indoor": false,
+   "turf": false,
+   "elevationFt": 92,
+   "lat": 40.938,
+   "timezone": "America/New_York",
+   "capacity": 0,
+   "climate": {
+    "8": {
+     "high": 83,
+     "low": 66,
+     "rain": 0.29,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "9": {
+     "high": 75,
+     "low": 59,
+     "rain": 0.27,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 66,
+     "low": 49,
+     "rain": 0.19,
+     "heavy": 0.06,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "11": {
+     "high": 54,
+     "low": 39,
+     "rain": 0.23,
+     "heavy": 0.07,
+     "snow": 0.01,
+     "wind": 11
+    },
+    "12": {
+     "high": 44,
+     "low": 31,
+     "rain": 0.3,
+     "heavy": 0.12,
+     "snow": 0.06,
+     "wind": 11
+    },
+    "1": {
+     "high": 42,
+     "low": 29,
+     "rain": 0.27,
+     "heavy": 0.07,
+     "snow": 0.13,
+     "wind": 13
+    }
+   }
+  },
+  {
+   "name": "Yulman Stadium",
+   "city": "New Orleans",
+   "state": "LA",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 0,
+   "lat": 29.955,
+   "timezone": "America/Chicago",
+   "capacity": 27539,
+   "climate": {
+    "8": {
+     "high": 89,
+     "low": 78,
+     "rain": 0.57,
+     "heavy": 0.29,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 86,
+     "low": 74,
+     "rain": 0.36,
+     "heavy": 0.1,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "10": {
+     "high": 79,
+     "low": 65,
+     "rain": 0.11,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 70,
+     "low": 59,
+     "rain": 0.32,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 13
+    },
+    "12": {
+     "high": 64,
+     "low": 52,
+     "rain": 0.17,
+     "heavy": 0.13,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "1": {
+     "high": 61,
+     "low": 47,
+     "rain": 0.31,
+     "heavy": 0.18,
+     "snow": 0.0,
+     "wind": 14
+    }
+   }
+  },
+  {
+   "name": "Zoeller Field at Dix Stadium",
+   "city": "Kent",
+   "state": "OH",
+   "indoor": false,
+   "turf": true,
+   "elevationFt": 1066,
+   "lat": 41.154,
+   "timezone": "America/New_York",
+   "capacity": 13022,
+   "climate": {
+    "8": {
+     "high": 82,
+     "low": 63,
+     "rain": 0.29,
+     "heavy": 0.0,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "9": {
+     "high": 75,
+     "low": 58,
+     "rain": 0.26,
+     "heavy": 0.07,
+     "snow": 0.0,
+     "wind": 9
+    },
+    "10": {
+     "high": 63,
+     "low": 46,
+     "rain": 0.24,
+     "heavy": 0.01,
+     "snow": 0.01,
+     "wind": 11
+    },
+    "11": {
+     "high": 51,
+     "low": 37,
+     "rain": 0.21,
+     "heavy": 0.08,
+     "snow": 0.07,
+     "wind": 12
+    },
+    "12": {
+     "high": 41,
+     "low": 29,
+     "rain": 0.32,
+     "heavy": 0.06,
+     "snow": 0.14,
+     "wind": 12
+    },
+    "1": {
+     "high": 35,
+     "low": 23,
+     "rain": 0.31,
+     "heavy": 0.07,
+     "snow": 0.38,
+     "wind": 13
+    }
+   }
+  }
+ ]
+}

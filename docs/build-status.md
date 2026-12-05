@@ -14,6 +14,10 @@ Update this file whenever a feature lands or a stub is replaced.
 - Simplified: older box scores have no defensive stats, so most defenders and all offensive linemen are generated names around the real players. Positions are worked out from stats (a few fixed by hand). Team colors and logos are today's.
 - Known: Hold the lead is still the easiest scenario (on autopilot the computer comes back about 1 time in 12).
 
+## Weather and stadium pulse (December 2026)
+- **Weather and stadium pulse**: real kickoff times and stadium facts (domes, turf, altitude, crowd size), weather drawn from each stadium's real monthly climate (rain, downpours, snow, wind that changes with ends each quarter, cold, heat), shown on the week hub, game-day screen, under the score bar and on the field (rain/snow, night lights). Weather changes fumbles, drops, footing, deep accuracy, kick and punt distance, fatigue and computer play calling. A live home-crowd meter drives road false starts, "can't hear the call" delays, rattled quarterbacks, a home pass-rush jump, a shaking call screen and a crackling headset; road offenses can use a silent count. Crowd sound, rain and wind audio and vibration follow it. Post-game box score lists conditions and crowd-noise penalties. See `docs/design/game-day-play-calling.md`.
+  - Not yet: weather does not change during a game; stadium-specific traditions are not modeled.
+
 ## NFL draft and pro careers (December 2026)
 - **Juniors weighing the NFL** on the first offseason screen: projected round and board rank, "Ask him to stay" or "His decision" (deadline January 15). The NFL season's Super Bowl and your alumni's honors are shown there too.
 - **Draft night** after spring practice: 257 picks revealed one by one (Next pick, Next of yours, End of round, Skip to the end), team-colored "on the clock" card, your players highlighted with a vibration, then your class and undrafted signings.

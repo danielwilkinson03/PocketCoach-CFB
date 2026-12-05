@@ -36,7 +36,10 @@ object SaveCodec {
         { it },
         // 5 -> 6: press conferences and player storylines ("media"); the default is an empty media state.
         { it },
-        // 6 -> 7: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
+        // 6 -> 7: NFL draft and pro careers (Career.pros), the DRAFT offseason step, alumni coaches and donors.
+        // New fields all have defaults; the school's NFL history is filled in at the next offseason.
+        { it },
+        // 7 -> 8: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
     )

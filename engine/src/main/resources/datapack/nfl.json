@@ -1,0 +1,294 @@
+{
+ "league": "NFL",
+ "note": "Pro teams for draft night and simulated pro careers. Real names: swap with the rest of the data pack before any public release.",
+ "teams": [
+  {
+   "id": "BUF",
+   "city": "Buffalo",
+   "name": "Bills",
+   "conference": "AFC",
+   "division": "East",
+   "primaryColor": "#00338D",
+   "secondaryColor": "#C60C30"
+  },
+  {
+   "id": "MIA",
+   "city": "Miami",
+   "name": "Dolphins",
+   "conference": "AFC",
+   "division": "East",
+   "primaryColor": "#008E97",
+   "secondaryColor": "#FC4C02"
+  },
+  {
+   "id": "NE",
+   "city": "New England",
+   "name": "Patriots",
+   "conference": "AFC",
+   "division": "East",
+   "primaryColor": "#002244",
+   "secondaryColor": "#C60C30"
+  },
+  {
+   "id": "NYJ",
+   "city": "New York",
+   "name": "Jets",
+   "conference": "AFC",
+   "division": "East",
+   "primaryColor": "#125740",
+   "secondaryColor": "#FFFFFF"
+  },
+  {
+   "id": "BAL",
+   "city": "Baltimore",
+   "name": "Ravens",
+   "conference": "AFC",
+   "division": "North",
+   "primaryColor": "#241773",
+   "secondaryColor": "#9E7C0C"
+  },
+  {
+   "id": "CIN",
+   "city": "Cincinnati",
+   "name": "Bengals",
+   "conference": "AFC",
+   "division": "North",
+   "primaryColor": "#FB4F14",
+   "secondaryColor": "#000000"
+  },
+  {
+   "id": "CLE",
+   "city": "Cleveland",
+   "name": "Browns",
+   "conference": "AFC",
+   "division": "North",
+   "primaryColor": "#311D00",
+   "secondaryColor": "#FF3C00"
+  },
+  {
+   "id": "PIT",
+   "city": "Pittsburgh",
+   "name": "Steelers",
+   "conference": "AFC",
+   "division": "North",
+   "primaryColor": "#101820",
+   "secondaryColor": "#FFB612"
+  },
+  {
+   "id": "HOU",
+   "city": "Houston",
+   "name": "Texans",
+   "conference": "AFC",
+   "division": "South",
+   "primaryColor": "#03202F",
+   "secondaryColor": "#A71930"
+  },
+  {
+   "id": "IND",
+   "city": "Indianapolis",
+   "name": "Colts",
+   "conference": "AFC",
+   "division": "South",
+   "primaryColor": "#002C5F",
+   "secondaryColor": "#A2AAAD"
+  },
+  {
+   "id": "JAX",
+   "city": "Jacksonville",
+   "name": "Jaguars",
+   "conference": "AFC",
+   "division": "South",
+   "primaryColor": "#006778",
+   "secondaryColor": "#D7A22A"
+  },
+  {
+   "id": "TEN",
+   "city": "Tennessee",
+   "name": "Titans",
+   "conference": "AFC",
+   "division": "South",
+   "primaryColor": "#0C2340",
+   "secondaryColor": "#4B92DB"
+  },
+  {
+   "id": "DEN",
+   "city": "Denver",
+   "name": "Broncos",
+   "conference": "AFC",
+   "division": "West",
+   "primaryColor": "#FB4F14",
+   "secondaryColor": "#002244"
+  },
+  {
+   "id": "KC",
+   "city": "Kansas City",
+   "name": "Chiefs",
+   "conference": "AFC",
+   "division": "West",
+   "primaryColor": "#E31837",
+   "secondaryColor": "#FFB81C"
+  },
+  {
+   "id": "LV",
+   "city": "Las Vegas",
+   "name": "Raiders",
+   "conference": "AFC",
+   "division": "West",
+   "primaryColor": "#000000",
+   "secondaryColor": "#A5ACAF"
+  },
+  {
+   "id": "LAC",
+   "city": "Los Angeles",
+   "name": "Chargers",
+   "conference": "AFC",
+   "division": "West",
+   "primaryColor": "#0080C6",
+   "secondaryColor": "#FFC20E"
+  },
+  {
+   "id": "DAL",
+   "city": "Dallas",
+   "name": "Cowboys",
+   "conference": "NFC",
+   "division": "East",
+   "primaryColor": "#003594",
+   "secondaryColor": "#869397"
+  },
+  {
+   "id": "NYG",
+   "city": "New York",
+   "name": "Giants",
+   "conference": "NFC",
+   "division": "East",
+   "primaryColor": "#0B2265",
+   "secondaryColor": "#A71930"
+  },
+  {
+   "id": "PHI",
+   "city": "Philadelphia",
+   "name": "Eagles",
+   "conference": "NFC",
+   "division": "East",
+   "primaryColor": "#004C54",
+   "secondaryColor": "#A5ACAF"
+  },
+  {
+   "id": "WSH",
+   "city": "Washington",
+   "name": "Commanders",
+   "conference": "NFC",
+   "division": "East",
+   "primaryColor": "#5A1414",
+   "secondaryColor": "#FFB612"
+  },
+  {
+   "id": "CHI",
+   "city": "Chicago",
+   "name": "Bears",
+   "conference": "NFC",
+   "division": "North",
+   "primaryColor": "#0B162A",
+   "secondaryColor": "#C83803"
+  },
+  {
+   "id": "DET",
+   "city": "Detroit",
+   "name": "Lions",
+   "conference": "NFC",
+   "division": "North",
+   "primaryColor": "#0076B6",
+   "secondaryColor": "#B0B7BC"
+  },
+  {
+   "id": "GB",
+   "city": "Green Bay",
+   "name": "Packers",
+   "conference": "NFC",
+   "division": "North",
+   "primaryColor": "#203731",
+   "secondaryColor": "#FFB612"
+  },
+  {
+   "id": "MIN",
+   "city": "Minnesota",
+   "name": "Vikings",
+   "conference": "NFC",
+   "division": "North",
+   "primaryColor": "#4F2683",
+   "secondaryColor": "#FFC62F"
+  },
+  {
+   "id": "ATL",
+   "city": "Atlanta",
+   "name": "Falcons",
+   "conference": "NFC",
+   "division": "South",
+   "primaryColor": "#A71930",
+   "secondaryColor": "#000000"
+  },
+  {
+   "id": "CAR",
+   "city": "Carolina",
+   "name": "Panthers",
+   "conference": "NFC",
+   "division": "South",
+   "primaryColor": "#0085CA",
+   "secondaryColor": "#101820"
+  },
+  {
+   "id": "NO",
+   "city": "New Orleans",
+   "name": "Saints",
+   "conference": "NFC",
+   "division": "South",
+   "primaryColor": "#101820",
+   "secondaryColor": "#D3BC8D"
+  },
+  {
+   "id": "TB",
+   "city": "Tampa Bay",
+   "name": "Buccaneers",
+   "conference": "NFC",
+   "division": "South",
+   "primaryColor": "#D50A0A",
+   "secondaryColor": "#34302B"
+  },
+  {
+   "id": "ARI",
+   "city": "Arizona",
+   "name": "Cardinals",
+   "conference": "NFC",
+   "division": "West",
+   "primaryColor": "#97233F",
+   "secondaryColor": "#FFB612"
+  },
+  {
+   "id": "LAR",
+   "city": "Los Angeles",
+   "name": "Rams",
+   "conference": "NFC",
+   "division": "West",
+   "primaryColor": "#003594",
+   "secondaryColor": "#FFA300"
+  },
+  {
+   "id": "SF",
+   "city": "San Francisco",
+   "name": "49ers",
+   "conference": "NFC",
+   "division": "West",
+   "primaryColor": "#AA0000",
+   "secondaryColor": "#B3995D"
+  },
+  {
+   "id": "SEA",
+   "city": "Seattle",
+   "name": "Seahawks",
+   "conference": "NFC",
+   "division": "West",
+   "primaryColor": "#002244",
+   "secondaryColor": "#69BE28"
+  }
+ ]
+}

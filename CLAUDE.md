@@ -11,7 +11,7 @@ A college football coaching sim for Android phones. The player runs full seasons
 
 ## Layout
 - `CLAUDE.md`: this file.
-- `docs/design/`: agreed game design docs, one file per feature (e.g. `recruiting.md`). Read the relevant one before building a feature.
+- `docs/design/`: agreed game design decisions, one file per feature. Read the relevant one before building a feature. `world-data.md` covers teams, players, ratings and the data source. `recruiting.md` covers recruiting, the transfer portal and NIL.
 
 ## Rules
 - Target device is an Android phone (Pixel 9 Pro): touch input, portrait (upright) only. Lock the app to portrait orientation, and every screen must be usable one-handed without a keyboard.

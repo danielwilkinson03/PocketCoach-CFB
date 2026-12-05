@@ -21,8 +21,8 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
 object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
-            welcome, gameDay, callingPlays,
-            safeties, tells, disguises, beatingLooks,
+            welcome, savesSettings, gameDay, callingPlays,
+            safeties, tells, disguises, beatingLooks, selfScout,
             callingDefense, bigDecisions,
             week, newsDesk, recruiting, nilPortal, facilities, career,
         )
@@ -80,6 +80,43 @@ object ClinicLessons {
     )
 
     // ---------------- Game day ----------------
+
+    private val savesSettings = ClinicLesson(
+        id = "saves_settings", chapter = ClinicChapter.BASICS, title = "Saves, backups and settings",
+        summary = "Keep your careers safe and make the screen easy to read.",
+        pages = listOf(
+            ClinicPage(
+                "Your saves are safe",
+                listOf(
+                    "The game saves after every change, even in the middle of a game. You have five save slots on the title screen.",
+                    "Every slot is also copied to your Google account by your phone's own backup, so a reinstall or a new phone brings your careers back. Backup has to be turned on in your phone's settings.",
+                    "Want your own copy? Career tab, Save, \"Back up this career to a file\". Restore it from the title screen into any empty slot.",
+                ),
+            ),
+            ClinicPage(
+                "Text size and colors",
+                listOf(
+                    "Under \"Text and colors\" on the title screen or the Career tab, pick Normal, Large or Largest text. It adds to your phone's own font size.",
+                    "Colorblind-friendly colors swap red and green for colors every common type of colorblindness can tell apart, and add shapes to the play art.",
+                ),
+                Table(listOf(
+                    "First read" to "Yellow, filled circle",
+                    "Runs and rushers" to "Orange",
+                    "Deep zone" to "Blue, solid outline",
+                    "Hook zone" to "Green, dashed outline",
+                    "Flat zone" to "Pink, dotted outline",
+                    "Good / bad results" to "Blue / orange",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "In colorblind mode, how do you spot a hook zone in the play art?",
+                listOf("A solid blue bubble", "A dashed green bubble", "A dotted pink bubble"), 1,
+                "Hook zones have a dashed outline. Deep zones are solid and flat zones are dotted, so the shape tells you even without the color.",
+            ),
+        ),
+    )
 
     private val gameDay = ClinicLesson(
         id = "game_day", chapter = ClinicChapter.GAME_DAY, title = "Game day basics",
@@ -312,6 +349,48 @@ object ClinicLessons {
                 "Prevent defense late in the half. Worst call?",
                 listOf("Deep shot", "Quick pass", "Inside run"), 0,
                 "Prevent puts everyone deep. Take the short stuff; deep shots run into a crowd.",
+            ),
+        ),
+    )
+
+    private val selfScout = ClinicLesson(
+        id = "self_scout", chapter = ClinicChapter.READING, title = "They scout you too",
+        summary = "Habits get punished. The halftime self-scout shows yours.",
+        pages = listOf(
+            ClinicPage(
+                "The other sideline is watching",
+                listOf(
+                    "The computer coordinator tracks what you call on each down and distance, from each formation, and which plays you repeat.",
+                    "It leans its calls toward whatever beats your habits. Better coordinators lean harder, and they bring film from your last few games.",
+                    "It never sees the play you picked, only your history. Mix it up and it has nothing to go on.",
+                ),
+            ),
+            ClinicPage(
+                "How habits cost you",
+                listOf(
+                    "Run every 1st down and they load the box on 1st down. Throw every 3rd and long and they drop into two-deep.",
+                    "If a formation always means run (or always pass), a sharp defense can check out of its call after you line up.",
+                    "Call the same play over and over and defenders start jumping it. On defense, repeat a coverage and their quarterback reads it.",
+                ),
+            ),
+            ClinicPage(
+                "Self-scout at halftime",
+                listOf(
+                    "At halftime you get a predictability meter: green is hard to read, red means they know what's coming.",
+                    "It lists your tells, what's working, what they've changed, and how to break the habit. Your coordinator also warns you during the game.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You've run from the Pistol every time today. What might the defense do?",
+                listOf("Nothing, it can't see formations", "Check to a run defense after you line up", "Call prevent"), 1,
+                "A formation that always means run is a tell. Throw from it now and then to keep them honest.",
+            ),
+            ClinicQuestion(
+                "What's the best way to keep the computer from reading you?",
+                listOf("Call the same play until it stops working", "Mix your calls by down and formation", "Always run on 1st down"), 1,
+                "It only learns from your history. A balanced caller gives it nothing to lean on.",
             ),
         ),
     )

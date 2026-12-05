@@ -6,12 +6,20 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Next version (in progress)
 
 ### New or changed
-- **Create-a-play**: My Playbook on the Team tab. Draw your own offensive plays (move players, draw routes by thumb or pick from the route tree, blocks, ball carrier and run lane, run scheme, pre-snap motion, play action, progression, trick plays) and defenses (rush/blitz, zones you drag, man). They appear under ★ My plays on game day and run through the same player-by-player sim and dot animation. Save version 5.
+- **Create-a-play**: My Playbook on the Team tab. Draw your own offensive plays (move players, draw routes by thumb or pick from the route tree, blocks, ball carrier and run lane, run scheme, pre-snap motion, play action, progression, trick plays) and defenses (rush/blitz, zones you drag, man). They appear under ★ My plays on game day and run through the same player-by-player sim and dot animation. Save version 6.
 
 ### Simplified or not built yet
 - Defensive alignment in the editor is automatic (defenders line up by rule against the offense); you design their jobs, not where they stand.
 - Linemen blocking schemes follow the play automatically (pass pro on passes, toward the lane on runs); individual line assignments can't be drawn.
 - Computer coaches never call your custom plays (including your own staff when they call plays for you).
+
+## Opponents learn your tendencies (December 2026)
+- The computer coordinator tracks your calls (run/pass by down and distance, formations, run direction, repeated plays) and adjusts its own calls to beat your habits. Better coordinators adjust more. A balanced play caller is barely affected; spamming one play gets punished (defenders jump it).
+- Defenses can check out of their call when your formation gives the play away. As DC, the computer offense attacks the defenses you keep calling.
+- Opponents get film: your tendencies carry from game to game (recent games count most, and they fade over the offseason).
+- Halftime self-scout report: predictability meter, your tells, what's working, what they've changed, and tips.
+- Your coordinator's advice line warns you when a habit is showing.
+- Save version 5. Games already in progress from older versions finish without learning, so they resume exactly where they were.
 
 ## News section and preview show (December 2026)
 - **News section**: a full, readable news feed for the whole career (save version 4). After every week the game writes stories from what really happened: recaps of ranked, rivalry, title and playoff games (with a standout player from the real roster), upsets, No. 1 changes and poll movers, win streaks and unbeaten watch, losing skids and coaching hot seats, conference races, the playoff picture, and top recruits committing. Filters: All, Top, Your team, Scores, Rankings, Coaching, Recruiting, and the Program log (your own program's history). Open it from the week hub, the season review or the offseason screen.
@@ -30,6 +38,10 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Real effects**: recruiting (your grade drives the Facilities motive; visits get a bonus), offseason growth (weight room), practice growth (indoor facility), practice and game injuries and healing (training room, weight room), donations (stadium). Details in `docs/design/season-and-career.md`.
 - Save format version 3 (old saves build facilities from the school's real grade on load).
 - Not yet: the stadium's crowd bonus (`Facilities.stadiumCrowdBonus`) is ready but not wired into the game-day crowd model; computer schools' facility grades stay at their data pack values.
+
+## Save backup and accessibility (December 2026)
+- **Save backup**: every save slot and the app settings are included in Android's automatic Google backup, so they come back after reinstalling the app or moving to a new phone (if backup is on in the phone's settings). The Career tab can also save a copy of the current career to a file you choose, and the title screen can restore a backup file into an empty slot.
+- **Accessibility**: text size (Normal, Large, Largest, on top of the phone's own font size) and colorblind-friendly colors, on the title screen and the Career tab. Colorblind mode uses the Okabe-Ito palette in play art, adds shape cues (filled first read, solid/dashed/dotted zones) and keeps a key under the play art, and shows good/bad results in blue/orange instead of green/red.
 
 ## Version 0.2 (December 2026): Daniel's first feedback
 

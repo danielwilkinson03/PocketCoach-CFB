@@ -139,7 +139,7 @@ object SeasonEngine {
     }
 
     /** Build the setup for this week's game for the user. */
-    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays): GameSetup {
+    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays): GameSetup {
         val game = c.userGameThisWeek() ?: error("No game this week")
         val userHome = game.homeId == c.userTeamId
         val me = userGameTeam(c, c.prep.gamePlan)
@@ -158,6 +158,8 @@ object SeasonEngine {
             neutralSite = game.neutral,
             adviceQuality = if (c.settings.advice) Staff.adviceQuality(c) else 0,
             ocTrust = (35 + c.reputation / 2).coerceIn(30, 85),
+            scouting = scouting,
+            userFilm = if (scouting) c.userFilm else null,
             customPlays = playbook,
         )
     }
@@ -165,7 +167,7 @@ object SeasonEngine {
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
     fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {
         val sim = GameSim(gameSetup(c, mode, hcOffense, hcDefense))
-        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, playbook = c.customPlays)
+        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, playbook = c.customPlays)
         return sim
     }
 
@@ -173,7 +175,7 @@ object SeasonEngine {
     fun resumeLiveGame(c: Career): GameSim? {
         val log = c.liveGame ?: return null
         if (log.season != c.season || log.week != c.week || c.userGameThisWeek() == null) { c.liveGame = null; return null }
-        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.playbook ?: c.customPlays), log.actions) }.getOrNull()
+        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays), log.actions) }.getOrNull()
     }
 
     /** Copy the game's inputs into the save (call after each snap, before autosaving). */
@@ -197,6 +199,8 @@ object SeasonEngine {
     fun finishUserGame(c: Career, sim: GameSim) {
         c.liveGame = null
         val game = c.userGameThisWeek() ?: return
+        // Opponents get this game's film.
+        if (sim.setup.scouting && sim.tendencies.snaps.isNotEmpty()) c.userFilm = sim.tendencies.mergedFilm(c.userFilm)
         game.homeScore = sim.homeScore
         game.awayScore = sim.awayScore
         applyResult(c, game)
@@ -479,6 +483,8 @@ object SeasonEngine {
         c.depth = TeamFactory.bestDepth(c.roster).mapValues { it.value.toMutableList() }.toMutableMap()
         val star = c.roster.filter { it.year == ClassYear.FR }.maxByOrNull { it.overall }
         if (star != null) c.news.add(0, "Spring game: freshman ${star.position.label} ${star.name} (${star.overall}) turns heads.")
+        // New season, new roster: last year's film still counts, but less.
+        c.userFilm = c.userFilm?.faded(0.5)
         c.season++
         startSeason(c)
     }

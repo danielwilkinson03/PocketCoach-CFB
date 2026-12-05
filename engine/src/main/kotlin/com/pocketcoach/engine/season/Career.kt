@@ -201,7 +201,9 @@ class Career(
     var facilities: FacilityState? = null,
     /** News section: stories, last poll and the preview show's pick records (save version 4+). */
     var desk: NewsDesk = NewsDesk(),
-    /** Plays drawn in the play editor (save version 5+). */
+    /** Your play-calling tendencies from recent games, which opponents study (save version 5+). */
+    var userFilm: com.pocketcoach.engine.sim.TendencyFilm? = null,
+    /** Plays drawn in the play editor (save version 6+). */
     var customPlays: com.pocketcoach.engine.sim.CustomPlaybook = com.pocketcoach.engine.sim.CustomPlaybook(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -230,6 +232,8 @@ class LiveGameLog(
     val hcOffense: Boolean,
     val hcDefense: Boolean,
     val actions: MutableList<com.pocketcoach.engine.sim.GameAction> = mutableListOf(),
+    /** Computer coaches learn your tendencies. False for games started before save version 5, so they replay unchanged. */
+    val scouting: Boolean = false,
     /** The custom playbook as it was at kickoff, so editing plays later never changes a saved game's replay. */
     val playbook: com.pocketcoach.engine.sim.CustomPlaybook? = null,
 )

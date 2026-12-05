@@ -55,13 +55,23 @@ import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
 
-internal val RouteWhite = Color(0xFFF2F4FA)
-internal val ReadGold = Color(0xFFFFC72C)
-internal val RunRed = Color(0xFFFF5A5F)
-internal val BlockGrey = Color(0xFF9AA6C4)
-internal val DeepBlue = Color(0xFF4FA8FF)
-internal val UnderYellow = Color(0xFFFFD84D)
-internal val FlatPurple = Color(0xFFB98CFF)
+/** Line colors for play art. The colorblind set uses the Okabe-Ito palette, tuned to show on the dark chalkboard. */
+private class ArtColors(
+    val route: Color, val read: Color, val run: Color, val block: Color,
+    val deep: Color, val under: Color, val flat: Color,
+)
+private val StandardArt = ArtColors(
+    route = Color(0xFFF2F4FA), read = Color(0xFFFFC72C), run = Color(0xFFFF5A5F), block = Color(0xFF9AA6C4),
+    deep = Color(0xFF4FA8FF), under = Color(0xFFFFD84D), flat = Color(0xFFB98CFF),
+)
+private val ColorblindArt = ArtColors(
+    route = Color(0xFFF2F4FA), read = Color(0xFFF0E442), run = Color(0xFFE8711E), block = Color(0xFF9AA6C4),
+    deep = Color(0xFF56B4E9), under = Color(0xFF2BC59A), flat = Color(0xFFE08CBF),
+)
+
+/** First-read and run colors for overlays drawn outside play art (the play editor), following colorblind mode. */
+internal val ReadGold: Color get() = if (A11y.colorblind) ColorblindArt.read else StandardArt.read
+internal val RunRed: Color get() = if (A11y.colorblind) ColorblindArt.run else StandardArt.run
 
 /**
  * A printed-playbook style diagram: chalkboard field, offense as circles, defense as X's.
@@ -69,6 +79,9 @@ internal val FlatPurple = Color(0xFFB98CFF)
  */
 @Composable
 fun PlayArtCanvas(lines: List<ArtLine>, offense: Boolean, modifier: Modifier = Modifier, ghost: List<ArtLine> = emptyList()) {
+    // Colorblind mode also adds shape cues, so nothing depends on color alone: zones get different
+    // outline patterns (deep solid, hook dashed, flat dotted) and the first read is a filled circle.
+    val cb = A11y.colorblind
     Canvas(modifier.background(Color(0xFF13284A))) {
         // Visible window: 50 yards wide, from 9 yards behind the line to 26 yards downfield.
         val minY = -8.5f; val maxY = if (offense) 24f else 22f
@@ -88,13 +101,16 @@ fun PlayArtCanvas(lines: List<ArtLine>, offense: Boolean, modifier: Modifier = M
         }
         drawLine(Color(0xFF4FA8FF).copy(alpha = 0.7f), p(Pt(-26f, 0f)), p(Pt(26f, 0f)), 3f)
         val r = 0.8f * scale
-        drawPlayArt(lines, ghost, ::p, r)
+        drawPlayArt(lines, ghost, ::p, r, cb)
     }
 }
 
 /** Draws play art lines with printed-playbook symbols. Shared by the play-call cards and the play editor. */
-internal fun DrawScope.drawPlayArt(lines: List<ArtLine>, ghost: List<ArtLine>, p: (Pt) -> Offset, r: Float) {
+internal fun DrawScope.drawPlayArt(lines: List<ArtLine>, ghost: List<ArtLine>, p: (Pt) -> Offset, r: Float, cb: Boolean = A11y.colorblind) {
     val scale = r / 0.8f
+    val k = if (cb) ColorblindArt else StandardArt
+    val RouteWhite = k.route; val ReadGold = k.read; val RunRed = k.run; val BlockGrey = k.block
+    val DeepBlue = k.deep; val UnderYellow = k.under; val FlatPurple = k.flat
 
     // Opponent shown faintly for context (the defense's base look on offense art, and vice versa).
     for (g in ghost) {
@@ -112,7 +128,13 @@ internal fun DrawScope.drawPlayArt(lines: List<ArtLine>, ghost: List<ArtLine>, p
                 val w = when (l.kind) { ArtKind.ZONE_DEEP -> 8.5f; ArtKind.ZONE_FLAT -> 5.5f; else -> 5f } * scale
                 val h = when (l.kind) { ArtKind.ZONE_DEEP -> 6f; else -> 3.6f } * scale
                 drawOval(col.copy(alpha = 0.28f), Offset(end.x - w / 2, end.y - h / 2), Size(w, h))
-                drawOval(col.copy(alpha = 0.8f), Offset(end.x - w / 2, end.y - h / 2), Size(w, h), style = Stroke(2f))
+                val outline = when {
+                    !cb || l.kind == ArtKind.ZONE_DEEP -> null
+                    l.kind == ArtKind.ZONE_UNDER -> PathEffect.dashPathEffect(floatArrayOf(12f, 7f))
+                    else -> PathEffect.dashPathEffect(floatArrayOf(2f, 7f))
+                }
+                drawOval(col.copy(alpha = if (cb) 0.95f else 0.8f), Offset(end.x - w / 2, end.y - h / 2), Size(w, h),
+                    style = Stroke(if (cb) 3.5f else 2f, cap = StrokeCap.Round, pathEffect = outline))
                 drawPolyline(pts, col.copy(alpha = 0.85f), 3f, dashed = true)
             }
             ArtKind.RUSH -> { drawPolyline(pts, RunRed, 4f); drawArrow(pts, RunRed, r) }
@@ -138,7 +160,7 @@ internal fun DrawScope.drawPlayArt(lines: List<ArtLine>, ghost: List<ArtLine>, p
             drawX(c, r * 0.85f, col)
         } else {
             val col = when (l.kind) { ArtKind.PRIMARY -> ReadGold; ArtKind.RUN -> RunRed; else -> Color.White }
-            drawCircle(Color(0xFF13284A), r, c)
+            drawCircle(if (cb && l.kind == ArtKind.PRIMARY) col else Color(0xFF13284A), r, c)
             drawCircle(col, r, c, style = Stroke(3.5f))
         }
     }
@@ -209,7 +231,7 @@ internal fun <T> TabRow(items: List<Pair<T, String>>, selected: T, onPick: (T) -
 @Composable
 private fun CarouselCard(
     index: Int, count: Int, title: String, sub: String, blurb: String,
-    onPrev: () -> Unit, onNext: () -> Unit, art: @Composable (Modifier) -> Unit,
+    onPrev: () -> Unit, onNext: () -> Unit, offense: Boolean, art: @Composable (Modifier) -> Unit,
 ) {
     var drag by remember { mutableStateOf(0f) }
     Column(
@@ -234,6 +256,8 @@ private fun CarouselCard(
             }
         }
         art(Modifier.fillMaxWidth().height(150.dp))
+        // In colorblind mode the key stays on screen, since the colors differ from the usual playbook ones.
+        if (A11y.colorblind) Box(Modifier.padding(horizontal = 10.dp)) { ArtLegend(offense) }
         Text(blurb, style = PcType.small.copy(fontSize = 12.sp), maxLines = 2, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
     }
@@ -265,7 +289,7 @@ fun OffenseCarousel(nearGoal: Boolean, custom: List<OffPlay> = emptyList(), onCa
     TabRow(listOf<Pair<Formation?, String>>(null to "Any formation") + Formation.entries.filter { nearGoal || it != Formation.GOAL_LINE }.map { it to it.short }, formation) { formation = it; index = 0 }
     CarouselCard(
         index.mod(plays.size), plays.size, (if (play.isCustom) "★ " else "") + play.name, "${play.formation.label}${if (flipped) " (flipped)" else ""}", play.blurb,
-        onPrev = { index-- }, onNext = { index++ },
+        onPrev = { index-- }, onNext = { index++ }, offense = true,
     ) { m -> PlayArtCanvas(remember(play, flipped) { PlayArt.offense(play, flipped) }, true, m, ghost) }
     Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         MiniChip(if (flipped) "⇆ Flipped" else "⇆ Flip", flipped, Modifier.weight(1f)) { flipped = !flipped }
@@ -298,7 +322,7 @@ fun DefenseCarousel(goalLine: Boolean, custom: List<DefPlay> = emptyList(), onCa
     CarouselCard(
         index.mod(plays.size), plays.size, (if (play.id.startsWith("cd_")) "★ " else "") + play.name,
         "${play.category.label} · ${play.rushers.size} rush${if (play.man) " · man" else " · zone"}", play.blurb,
-        onPrev = { index-- }, onNext = { index++ },
+        onPrev = { index-- }, onNext = { index++ }, offense = false,
     ) { m -> PlayArtCanvas(remember(play) { PlayArt.defense(play) }, false, m, ghost) }
     Box(
         Modifier.fillMaxWidth().padding(top = 6.dp).height(54.dp).clip(CardShape).background(Pc.Gold).clickable { onCall(play) },
@@ -306,11 +330,16 @@ fun DefenseCarousel(goalLine: Boolean, custom: List<DefPlay> = emptyList(), onCa
     ) { Text("CALL DEFENSE", style = PcType.title.copy(color = Pc.NavyDark, fontWeight = FontWeight.Bold), textAlign = TextAlign.Center) }
 }
 
-/** Legend under the art the first few times. */
+/** Key to the play-art colors and shapes. Shown under the art in colorblind mode. */
 @Composable
 fun ArtLegend(offense: Boolean) {
     Text(
-        if (offense) "Gold = first read · White = routes · Red = run · T = block" else "Red = rush · Blue = deep zone · Yellow = hook · Purple = flat · Dashed = man",
+        when {
+            A11y.colorblind && offense -> "Yellow, filled = first read · White = routes · Orange = run · T = block"
+            A11y.colorblind -> "Orange = rush · Blue solid = deep zone · Green dashed = hook · Pink dotted = flat · Dashed line = man"
+            offense -> "Gold = first read · White = routes · Red = run · T = block"
+            else -> "Red = rush · Blue = deep zone · Yellow = hook · Purple = flat · Dashed = man"
+        },
         style = PcType.small.copy(fontSize = 11.sp, color = Pc.Muted), modifier = Modifier.padding(top = 2.dp),
     )
 }

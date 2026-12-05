@@ -210,6 +210,7 @@ object Playbook {
 
     private val byId = offense.associateBy { it.id }
     fun off(id: String) = byId[id] ?: offense.first()
+    fun offOrNull(id: String): OffPlay? = byId[id]
     fun forConcept(c: OffConcept, nearGoal: Boolean = false) = offense.filter { it.concept == c && (nearGoal || it.formation != Formation.GOAL_LINE) }
     fun forFormation(f: Formation) = offense.filter { it.formation == f }
 
@@ -217,6 +218,7 @@ object Playbook {
 
     val defense: List<DefPlay> = DefPlays.all
     fun def(id: String) = defense.firstOrNull { it.id == id } ?: defense.first()
+    fun defOrNull(id: String): DefPlay? = defense.firstOrNull { it.id == id }
     fun forCategory(c: DefCall) = defense.filter { it.category == c }
 }
 

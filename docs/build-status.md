@@ -3,6 +3,13 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Coach's tools (December 2026)
+- **Personal call sheet**: pin up to 5 plays per situation (1st/2nd down, 3rd and short/medium/long, backed up, red zone, goal line, two-minute drill), for offense and defense. In games a strip above the play carousel shows the box that fits the snap; one tap calls the play (two-minute calls go hurry-up). Pin or unpin any play from the carousel mid-game, or edit the whole sheet from the week hub (reorder, remove, "Staff suggestions" fills it with standard calls).
+- **Smart sim ahead**: Next week, Until I'm needed, or End of regular season, from the week hub (game weeks and bye weeks). Staff run the week and games are quick-simmed. It stops early when a starter gets hurt, a 4- or 5-star recruit on your board is about to commit, a locker-room situation comes up, or a big game is next (rivalry, ranked opponent, title game, bowl or playoff). Each stop can be switched off in Career > Settings. A report card lists the results and why it stopped. In the offseason, "Sim to Signing Day" lets staff handle raises and the portal.
+- **Week to-do list**: the week hub shows "N things need you this week": injured starters, locker-room situations, worn-down position groups, recruits close to deciding, unused recruiting hours when staff recruiting is off. Reminders the staff will cover (practice, game plan, call sheet) are listed underneath and tick off when done. Tap a line to go there.
+- **Saved practice plans**: built-in Standard, Recovery, Physical and Bye week development plans plus up to 6 of your own (picked from preset names, no typing). As OC or DC a plan only changes the focus and rest, since the head coach sets intensity.
+- Save format version 3 (old saves load with an empty call sheet, no saved plans and every sim stop on).
+
 ## Version 0.2 (December 2026): Daniel's first feedback
 
 ### New or changed

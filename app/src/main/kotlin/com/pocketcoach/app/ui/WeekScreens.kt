@@ -119,6 +119,7 @@ fun PracticeScreen(vm: AppViewModel) {
                     SmallButton(f.label, selected = c.prep.focus == f) { vm.update { it.prep.focus = f; it.prep.practiceSet = true } }
                 }
             }
+            PracticePlansSection(vm, c)
             SectionLabel("Rest individual players")
             Text("Tap a player to rest him this week (his group still practices).", style = PcType.small)
             Gap(4.dp)

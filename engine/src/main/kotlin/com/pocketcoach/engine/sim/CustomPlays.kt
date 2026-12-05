@@ -139,8 +139,10 @@ object CustomPlays {
         val canRun = if (trick == TrickPlay.PHILLY_SPECIAL) eligible + Slots.QB else eligible
         val routes = c.routes.filterKeys { it in canRun && it != c.run?.carrier }.mapValues { (k, pts) ->
             val start = spots.getValue(k).at
-            val name = routeName(pts, start.x)
-            RouteDef(name, listOf(Pt(0f, 0f)) + pts.drop(1), routeDepth(pts), absolute = true)
+            val name = routeName(pts, start.x, start.y)
+            // A back swinging out of the backfield is a short route, not a screen.
+            val depth = if (name == "Swing") 1 else routeDepth(pts)
+            RouteDef(name, listOf(Pt(0f, 0f)) + pts.drop(1), depth, absolute = true)
         }
         val run = c.run?.let { RunDef(it.carrier, it.holeX, it.scheme) }
         val reads = c.reads.filter { it in routes }.ifEmpty { if (run == null) routes.keys.sortedByDescending { routes.getValue(it).depth }.take(3) else emptyList() }
@@ -181,7 +183,7 @@ object CustomPlays {
     }
 
     /** A drawn route's closest name from the route tree (used in play art notes and by the resolver's matchup reads). */
-    fun routeName(pts: List<Pt>, startX: Float): String {
+    fun routeName(pts: List<Pt>, startX: Float, startY: Float = 0f): String {
         if (pts.size < 2) return "Block"
         val out = if (startX == 0f) 1f else startX.sign
         val maxY = pts.maxOf { it.y }
@@ -191,6 +193,7 @@ object CustomPlays {
         val dy = end.y - prev.y
         val endOut = end.x * out
         return when {
+            maxY < 1f && startY < -2.5f && abs(end.x) >= 4f && end.y > -0.5f -> "Swing"
             maxY < 1f -> if (endOut > 1f) "Bubble" else if (endOut < -1f) "Tunnel" else "Screen"
             maxY >= 18f && abs(dx) < dy * 0.35f -> if (abs(endOut) < 2f && abs(startX) < 15f) "Seam" else "Go"
             maxY >= 15f && dy > 0 && dx < 0 -> "Post"

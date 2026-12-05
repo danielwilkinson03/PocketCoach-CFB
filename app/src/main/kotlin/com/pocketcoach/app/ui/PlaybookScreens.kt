@@ -571,7 +571,7 @@ private fun PlayerJobPanel(
     val start = play.spots.getValue(s)
     val job = when {
         play.run?.carrier == s -> "carries the ball"
-        route != null -> "runs a ${CustomPlays.routeName(route, start.x).lowercase()}" + play.reads.indexOf(s).let { if (it >= 0) ", read #${it + 1}" else "" }
+        route != null -> "runs a ${CustomPlays.routeName(route, start.x, start.y).lowercase()}" + play.reads.indexOf(s).let { if (it >= 0) ", read #${it + 1}" else "" }
         else -> "blocks"
     }
     Text("${slotName(s, label).uppercase()} · $job", style = PcType.label.copy(color = Pc.Gold))
@@ -586,7 +586,7 @@ private fun PlayerJobPanel(
     }
     Text("Route tree", style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.padding(top = 6.dp))
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        routeTree.forEach { r -> MiniChip(r.name, route != null && CustomPlays.routeName(route, start.x) == r.name, Modifier) { onRoute(r) } }
+        routeTree.forEach { r -> MiniChip(r.name, route != null && CustomPlays.routeName(route, start.x, start.y) == r.name, Modifier) { onRoute(r) } }
     }
 }
 

@@ -1,0 +1,56 @@
+  retry 1 https://geocoding-api.open-meteo.com/v1/search?name=Orlando&count=10&language=en&format=json: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://geocoding-api.open-meteo.com/v1/search?name=East%20Lansing&count=10&language=en&format=json: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://geocoding-api.open-meteo.com/v1/search?name=Ann%20Arbor&count=10&language=en&format=json: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://geocoding-api.open-meteo.com/v1/search?name=Pittsburgh&count=10&language=en&format=json: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://geocoding-api.open-meteo.com/v1/search?name=Boone&count=10&language=en&format=json: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://geocoding-api.open-meteo.com/v1/search?name=Statesboro&count=10&language=en&format=json: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://geocoding-api.open-meteo.com/v1/search?name=Las%20Cruces&count=10&language=en&format=json: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://geocoding-api.open-meteo.com/v1/search?name=Miami%20Gardens&count=10&language=en&format=json: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://geocoding-api.open-meteo.com/v1/search?name=Kent&count=10&language=en&format=json: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://geocoding-api.open-meteo.com/v1/search?name=Laramie&count=10&language=en&format=json: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://geocoding-api.open-meteo.com/v1/search?name=Pasadena&count=10&language=en&format=json: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://geocoding-api.open-meteo.com/v1/search?name=London&count=10&language=en&format=json: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://geocoding-api.open-meteo.com/v1/search?name=Bayamon&count=10&language=en&format=json: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=42.241&longitude=-83.613&start_date=2022-08-25&end_date=2023-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=40.761&longitude=-111.891&start_date=2023-08-25&end_date=2024-01-: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=36.1&longitude=-80.244&start_date=2022-08-25&end_date=2023-01-15&: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=33.749&longitude=-84.388&start_date=2022-08-25&end_date=2023-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=40.426&longitude=-86.908&start_date=2022-08-25&end_date=2023-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=39.961&longitude=-82.999&start_date=2023-08-25&end_date=2024-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=39.165&longitude=-86.526&start_date=2022-08-25&end_date=2023-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=33.21&longitude=-87.569&start_date=2022-08-25&end_date=2023-01-15: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=35.961&longitude=-83.921&start_date=2022-08-25&end_date=2023-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=43.048&longitude=-76.147&start_date=2023-08-25&end_date=2024-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=41.375&longitude=-83.651&start_date=2023-08-25&end_date=2024-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=37.989&longitude=-84.478&start_date=2023-08-25&end_date=2024-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=39.127&longitude=-84.514&start_date=2024-08-25&end_date=2025-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=29.424&longitude=-98.494&start_date=2024-08-25&end_date=2025-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=31.327&longitude=-89.29&start_date=2024-08-25&end_date=2025-01-15: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=41.735&longitude=-111.834&start_date=2022-08-25&end_date=2023-01-: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=32.449&longitude=-81.783&start_date=2022-08-25&end_date=2023-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=37.23&longitude=-80.414&start_date=2022-08-25&end_date=2023-01-15: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=38.981&longitude=-76.937&start_date=2022-08-25&end_date=2023-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=32.222&longitude=-110.926&start_date=2022-08-25&end_date=2023-01-: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=35.084&longitude=-106.651&start_date=2022-08-25&end_date=2023-01-: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=39.53&longitude=-119.814&start_date=2023-08-25&end_date=2024-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=38.254&longitude=-85.759&start_date=2022-08-25&end_date=2023-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=38.254&longitude=-85.759&start_date=2023-08-25&end_date=2024-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=36.116&longitude=-97.058&start_date=2023-08-25&end_date=2024-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=35.913&longitude=-79.056&start_date=2023-08-25&end_date=2024-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=43.598&longitude=-84.768&start_date=2024-08-25&end_date=2025-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=29.883&longitude=-97.941&start_date=2024-08-25&end_date=2025-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=33.215&longitude=-97.133&start_date=2022-08-25&end_date=2023-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=39.329&longitude=-82.101&start_date=2022-08-25&end_date=2023-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=29.955&longitude=-90.075&start_date=2022-08-25&end_date=2023-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=34.148&longitude=-118.145&start_date=2024-08-25&end_date=2025-01-: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=32.725&longitude=-97.321&start_date=2024-08-25&end_date=2025-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=31.759&longitude=-106.487&start_date=2024-08-25&end_date=2025-01-: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=46.731&longitude=-117.18&start_date=2024-08-25&end_date=2025-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=42.331&longitude=-83.046&start_date=2024-08-25&end_date=2025-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=32.367&longitude=-86.3&start_date=2024-08-25&end_date=2025-01-15&: <urlopen error _ssl.c:994: The handshake operation timed out>
+  retry 1 https://archive-api.open-meteo.com/v1/archive?latitude=40.938&longitude=-73.832&start_date=2024-08-25&end_date=2025-01-1: <urlopen error _ssl.c:994: The handshake operation timed out>
+138 team schedules
+164 venues from scoreboards and schedules
+152 of 153 cities geocoded
+climate for 152 places
+done

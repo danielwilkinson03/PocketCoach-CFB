@@ -154,4 +154,38 @@ class ScreenshotTest {
             }
         }
     }
+
+    @Test
+    fun facilitiesScreen() {
+        val pack = DataPackLoader.load()
+        val c = com.pocketcoach.engine.season.SeasonEngine.newCareer(pack, com.pocketcoach.engine.season.CareerMode.PICK_ANY, "mississippi-state",
+            com.pocketcoach.engine.model.Role.HC, com.pocketcoach.engine.season.Difficulty.NORMAL, 3L)
+        com.pocketcoach.engine.season.Facilities.state(c).fundK = 30_000
+        com.pocketcoach.engine.season.Facilities.start(c, com.pocketcoach.engine.season.FacilityArea.WEIGHT_ROOM, com.pocketcoach.engine.season.ProjectKind.UPGRADE)
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Box(Modifier.fillMaxSize().background(Pc.Navy)) {
+                    com.pocketcoach.app.ui.FacilitiesContent(c, onBack = {}, update = {})
+                }
+            }
+        }
+    }
+
+    @Test
+    fun clinicPages() {
+        val lessons = com.pocketcoach.engine.clinic.ClinicLessons.all
+        val shots = listOf("read_safeties" to 2, "beat_looks" to 0, "read_disguise" to 1, "recruiting" to 0)
+        for ((id, page) in shots) {
+            val p = lessons.first { it.id == id }.pages[page]
+            paparazzi.snapshot(name = "clinic_${id}_$page") {
+                PocketCoachTheme {
+                    Column(Modifier.fillMaxSize().background(Pc.Navy).padding(14.dp)) {
+                        androidx.compose.material3.Text(p.heading.uppercase(), style = com.pocketcoach.app.ui.PcType.headline)
+                        com.pocketcoach.app.ui.ClinicVisualView(p.visual)
+                        p.body.forEach { androidx.compose.material3.Text(it, style = com.pocketcoach.app.ui.PcType.body, modifier = Modifier.padding(vertical = 4.dp)) }
+                    }
+                }
+            }
+        }
+    }
 }

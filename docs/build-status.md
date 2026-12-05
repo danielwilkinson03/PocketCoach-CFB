@@ -3,10 +3,20 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
-## Since 0.2 (December 2026)
-
-### New or changed
+## Trick plays and fakes (December 2026)
 - **Trick plays and fakes**: 10 trick plays in a new "Trick play" tab (flea flicker, halfback pass, WR pass, double pass, Philly Special, hook and ladder, reverse, double reverse, end-around, Statue of Liberty), drawn with every handoff and lateral. Defenses bite or sniff them out, and repeating a trick makes it easier to read. Fake punt and fake field goal on the 4th-down card; head coach picks deep, squib or onside kickoffs. Computer coaches use all of these, rarely. Any custom play can carry a trick (see create-a-play).
+
+## Coach's clinic (December 2026)
+- **Coach's clinic tutorial**: 14 short lessons in 6 chapters (the basics, game day, reading the defense, calling the defense, your week, building a program), each a few pages with a quick-check quiz. Pictures are drawn from the real game: pre-snap looks use the same alignment rules as the game field, play art comes from the playbook, and the "what beats what" chart is the game's real matchup table.
+- **Film room**: endless drills. Read the defense (real looks and disguise rates), Disguise school (half the looks are fakes; spot the late tell) and Read the offense (for DCs: run or pass from the formation). Best streaks are saved.
+- Open it from the title screen, the Career tab, or the new-coach tip on the Week screen. Progress is kept outside save slots.
+- New features add their own lesson in `ClinicLessons.kt` (rule in CLAUDE.md); finished players see them tagged NEW.
+
+## Facility upgrades (December 2026)
+- **Facilities screen** (Career tab, and in the offseason for head coaches): weight room, training room, indoor practice facility, football building and stadium, each 1-5 stars with a condition meter. Grade and national rank, facilities fund, yearly donations, a once-a-year donor campaign, upgrade and renovate buttons, "let the athletic director decide".
+- **Real effects**: recruiting (your grade drives the Facilities motive; visits get a bonus), offseason growth (weight room), practice growth (indoor facility), practice and game injuries and healing (training room, weight room), donations (stadium). Details in `docs/design/season-and-career.md`.
+- Save format version 3 (old saves build facilities from the school's real grade on load).
+- Not yet: the stadium's crowd bonus (`Facilities.stadiumCrowdBonus`) is ready but not wired into the game-day crowd model; computer schools' facility grades stay at their data pack values.
 
 ## Version 0.2 (December 2026): Daniel's first feedback
 

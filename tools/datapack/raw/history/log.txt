@@ -1,21 +1,8 @@
-  retry 1 Boston College–Notre Dame football rivalry: HTTP Error 429: Too Many Requests; waiting 45s
-  retry 1 Wagon Wheel (trophy): HTTP Error 429: Too Many Requests; waiting 46s
-  retry 1 Louisiana–Monroe Warhawks football: HTTP Error 429: Too Many Requests; waiting 45s
-  retry 1 2019 Hawaii Bowl: HTTP Error 429: Too Many Requests; waiting 45s
-  retry 1 Texas Tech Red Raiders: HTTP Error 429: Too Many Requests; waiting 45s
-  retry 1 Boston College Eagles: HTTP Error 429: Too Many Requests; waiting 46s
-  'UCLA–USC rivalry' not usable, using search hit 'Victory Bell (UCLA–USC)'
-  'Kentucky–Louisville football rivalry' not usable, using search hit 'Kentucky–Louisville rivalry'
-  'Southern Miss–Tulane football rivalry' not usable, using search hit 'Battle for the Bell (Southern Miss–Tulane)'
-  'Boston College–Notre Dame football rivalry' not usable, using search hit 'Holy War (Boston College–Notre Dame)'
-  'Battle of I-75 (college football)' not usable, using search hit 'Bowling Green–Toledo football rivalry'
-  'Wagon Wheel (Akron–Kent State)' not usable, using search hit 'Wagon Wheel (trophy)'
-  'Air Force–Army football rivalry' not usable, using search hit "Commander-in-Chief's Trophy"
-  'Air Force–Navy football rivalry' not usable, using search hit "Commander-in-Chief's Trophy"
-  'Louisiana–Louisiana–Monroe football rivalry' not usable, using search hit 'Battle on the Bayou'
+  retry 1 Oklahoma State Texas Tech football rivalry: HTTP Error 429: Too Many Requests; waiting 41s
+  retry 1 Penn State–Syracuse football rivalry: HTTP Error 429: Too Many Requests; waiting 45s
   MISSING 'BYU–Hawaii football rivalry'
   MISSING 'Oklahoma State–Texas Tech football rivalry'
   MISSING 'Boston College–Syracuse football rivalry'
 rivalries: 97/100
 programs: 138/138
-recent games: 5298
+recent games: kept from the last run

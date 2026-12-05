@@ -146,7 +146,7 @@ class Settings(
     var crowdVolume: Int = 80,
     var bandVolume: Int = 70,
     var sound: Boolean = true,
-    /** What stops "sim ahead" (save version 4+). */
+    /** What stops "sim ahead" (save version 5+). */
     var simStopInjury: Boolean = true,
     var simStopRecruit: Boolean = true,
     var simStopBigGame: Boolean = true,
@@ -202,12 +202,14 @@ class Career(
     var coachPool: MutableList<Coach> = mutableListOf(),
     /** A game in progress: the setup seed and every call made so far, replayed on load. */
     var liveGame: LiveGameLog? = null,
-    /** Your personal call sheet: pinned plays per situation (save version 4+). */
+    /** Your personal call sheet: pinned plays per situation (save version 5+). */
     var callSheet: com.pocketcoach.engine.sim.CallSheet = com.pocketcoach.engine.sim.CallSheet(),
-    /** Practice plans you saved to reuse (save version 4+). */
+    /** Practice plans you saved to reuse (save version 5+). */
     var practicePlans: MutableList<PracticePlan> = mutableListOf(),
     /** Your school's facilities and facilities fund (save version 3+); built from the data pack when missing. */
     var facilities: FacilityState? = null,
+    /** News section: stories, last poll and the preview show's pick records (save version 4+). */
+    var desk: NewsDesk = NewsDesk(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -221,7 +223,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 4
+        const val CURRENT_SAVE_VERSION = 5
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
     }
 }

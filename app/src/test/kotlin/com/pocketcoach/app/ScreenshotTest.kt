@@ -171,6 +171,47 @@ class ScreenshotTest {
         }
     }
 
+    /** A career five weeks in, for the news section and preview show. */
+    private fun careerWithNews(): com.pocketcoach.engine.season.Career {
+        val pack = DataPackLoader.load()
+        val c = com.pocketcoach.engine.season.SeasonEngine.newCareer(pack, com.pocketcoach.engine.season.CareerMode.PICK_ANY, "alabama",
+            com.pocketcoach.engine.model.Role.HC, com.pocketcoach.engine.season.Difficulty.NORMAL, 7)
+        repeat(5) {
+            if (c.userGameThisWeek() == null) com.pocketcoach.engine.season.SeasonEngine.endWeek(c) else {
+                com.pocketcoach.engine.season.SeasonEngine.prepareForGame(c)
+                val sim = GameSim(com.pocketcoach.engine.season.SeasonEngine.gameSetup(c, PlayMode.QUICK_SIM, true, false))
+                sim.simToEnd()
+                com.pocketcoach.engine.season.SeasonEngine.finishUserGame(c, sim)
+            }
+        }
+        return c
+    }
+
+    @Test
+    fun newsSection() {
+        val c = careerWithNews()
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy).padding(14.dp)) {
+                    c.desk.stories.take(5).forEach { com.pocketcoach.app.ui.NewsStoryCard(c, it); androidx.compose.foundation.layout.Spacer(Modifier.padding(4.dp)) }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun previewShow() {
+        val c = careerWithNews()
+        val show = com.pocketcoach.engine.season.News.previewShow(c) ?: return
+        show.segments.forEachIndexed { i, seg ->
+            paparazzi.snapshot(name = "segment_${i}") {
+                PocketCoachTheme {
+                    Column(Modifier.fillMaxSize().background(Pc.Navy).padding(14.dp)) { com.pocketcoach.app.ui.ShowSegmentView(seg) }
+                }
+            }
+        }
+    }
+
     @Test
     fun facilitiesScreen() {
         val pack = DataPackLoader.load()

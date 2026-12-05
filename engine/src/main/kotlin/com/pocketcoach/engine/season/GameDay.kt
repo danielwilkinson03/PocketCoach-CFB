@@ -57,10 +57,14 @@ object GameDay {
         else -> 1
     }
 
+    /** The user's stadium upgrades make their own home crowd louder. */
+    fun defaultBonus(c: Career, g: ScheduledGame): Double =
+        if (g.homeId == c.userTeamId && !g.neutral) Facilities.stadiumCrowdBonus(c) else 0.0
+
     /**
      * How loud the home crowd will be. [extraBonus] (0..0.15) is added on top for the user's own upgraded stadium.
      */
-    fun crowd(c: Career, g: ScheduledGame, wx: GameConditions, extraBonus: Double = 0.0): CrowdSetup {
+    fun crowd(c: Career, g: ScheduledGame, wx: GameConditions, extraBonus: Double = defaultBonus(c, g)): CrowdSetup {
         val home = c.info(g.homeId)
         val venue = venueFor(c, g)
         val homeTs = c.ts(g.homeId)

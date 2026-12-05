@@ -39,12 +39,22 @@ sealed interface Screen {
     data object Staff : Screen
     data object Carousel : Screen
     data object Nil : Screen
+    data class Clinic(val back: Screen) : Screen
+    data class ClinicLesson(val id: String, val back: Screen) : Screen
+    data class ClinicDrill(val kind: com.pocketcoach.engine.clinic.DrillKind, val back: Screen) : Screen
+    data object Facilities : Screen
+    data class News(val back: Screen = Hub()) : Screen
+    data class PreviewShow(val back: Screen = Hub()) : Screen
+    data object Press : Screen
+    data object Storylines : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     val store = SaveStore(app)
     val haptics = Haptics(app)
     val sound = Sound(app)
+    val prefs = AppPrefs(app).also { it.load() }
+    val clinic = ClinicProgress(app)
 
     /** Which save slot is open. */
     var slot by mutableIntStateOf(store.lastSlot)
@@ -144,6 +154,25 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (s == slot) { career = null; game = null }
         slots = store.slots()
         screen = Screen.Title
+    }
+
+    /** Write the open career to a file the player picked (Back up to a file). True on success. */
+    fun exportTo(uri: android.net.Uri): Boolean {
+        val text = store.exportText(slot) ?: return false
+        return runCatching {
+            getApplication<Application>().contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
+        }.isSuccess
+    }
+
+    /** Restore a backup file into [s] (an empty slot, or one the player agreed to replace). True on success. */
+    fun importFrom(uri: android.net.Uri, s: Int): Boolean {
+        val text = runCatching {
+            getApplication<Application>().contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
+        }.getOrNull() ?: return false
+        store.importText(s, text) ?: return false
+        if (s == slot) { career = null; game = null }
+        slots = store.slots()
+        return true
     }
 
     fun toTitle() {

@@ -88,10 +88,13 @@ object SeasonEngine {
         c.goals = Goals.forSeason(c).toMutableList()
         c.staffRating = TeamFactory.coachRating(c.info(c.userTeamId).prestige, c.worldSeed + c.season)
         Staff.ensureStaff(c)
+        Facilities.startOfSeason(c)
         c.offseasonStep = OffseasonStep.NONE
         c.liveGame = null
         Recruiting.state(c).let { st -> st.hoursPerWeek = (if (c.role == Role.HC) 50 else 25) + Staff.recruitingHours(c); st.hoursLeft = st.hoursPerWeek }
         updateRankings(c)
+        News.seasonStart(c)
+        Media.mediaDays(c)
         c.news.add(0, "${c.season} season begins. ${c.userTeam.school} is ${rankText(c, c.userTeamId)} in the preseason poll.")
     }
 
@@ -137,11 +140,13 @@ object SeasonEngine {
     }
 
     /** Build the setup for this week's game for the user. */
-    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSetup {
+    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true): GameSetup {
         val game = c.userGameThisWeek() ?: error("No game this week")
         val userHome = game.homeId == c.userTeamId
         val me = userGameTeam(c, c.prep.gamePlan)
         val opp = opponentGameTeam(c, game.opponentOf(c.userTeamId))
+        // Bulletin-board material from your press conference fires them up.
+        if (Media.opponentFiredUp(c)) opp.chemistry = (opp.chemistry + 1).coerceAtMost(1)
         val callsOff = when (c.role) { Role.OC -> true; Role.DC -> false; Role.HC -> hcOffense }
         val callsDef = when (c.role) { Role.OC -> false; Role.DC -> true; Role.HC -> hcDefense }
         val wx = GameDay.conditions(c, game)
@@ -159,13 +164,15 @@ object SeasonEngine {
             ocTrust = (35 + c.reputation / 2).coerceIn(30, 85),
             conditions = wx,
             crowd = GameDay.crowd(c, game, wx),
+            scouting = scouting,
+            userFilm = if (scouting) c.userFilm else null,
         )
     }
 
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
     fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {
         val sim = GameSim(gameSetup(c, mode, hcOffense, hcDefense))
-        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense)
+        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION)
         return sim
     }
 
@@ -173,7 +180,8 @@ object SeasonEngine {
     fun resumeLiveGame(c: Career): GameSim? {
         val log = c.liveGame ?: return null
         if (log.season != c.season || log.week != c.week || c.userGameThisWeek() == null) { c.liveGame = null; return null }
-        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense), log.actions) }.getOrNull()
+        if (log.rules != GameSim.RULES_VERSION) { c.liveGame = null; return null }
+        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting), log.actions) }.getOrNull()
     }
 
     /** Copy the game's inputs into the save (call after each snap, before autosaving). */
@@ -197,6 +205,8 @@ object SeasonEngine {
     fun finishUserGame(c: Career, sim: GameSim) {
         c.liveGame = null
         val game = c.userGameThisWeek() ?: return
+        // Opponents get this game's film.
+        if (sim.setup.scouting && sim.tendencies.snaps.isNotEmpty()) c.userFilm = sim.tendencies.mergedFilm(c.userFilm)
         game.homeScore = sim.homeScore
         game.awayScore = sim.awayScore
         applyResult(c, game)
@@ -208,7 +218,10 @@ object SeasonEngine {
         c.news.add(0, "${if (won) "W" else "L"} $us-$them ${if (game.homeId == c.userTeamId) "vs" else "at"} ${opp.school}")
         val oppRanked = (c.ts(opp.id)?.rank ?: 0) in 1..25
         c.hotSeat = (c.hotSeat + if (won) -3 else if (oppRanked) 2 else 5).coerceIn(0, 100)
+        val media = Media.context(c, game, sim)
+        Media.afterGame(c, media)
         endWeek(c)
+        Media.pressAfterGame(c, media)
     }
 
     /** Advance a week where the user has no game (bye) or after their game. */
@@ -226,7 +239,9 @@ object SeasonEngine {
             if (lr in 1..10) summary += "Upset! No. $lr ${c.info(loser).school} falls to ${c.info(g.winnerId()!!).school}, ${max(g.homeScore!!, g.awayScore!!)}-${min(g.homeScore!!, g.awayScore!!)}."
         }
         c.lastWeekSummary = summary.take(5).toMutableList()
+        News.weekResults(c)
         updateRankings(c)
+        News.rankingsOut(c)
         WeekPlanner.recoverAndHeal(c)
         if (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP) {
             Recruiting.weekly(c)
@@ -239,6 +254,7 @@ object SeasonEngine {
         c.week++
         c.prep = WeekPrep(practice = c.prep.practice, focus = c.prep.focus)
         WeekPlanner.maybeEvent(c, rng)
+        Media.weekStart(c)
         when {
             c.phase == SeasonPhase.REGULAR && c.week > c.regularWeeks -> {
                 c.phase = SeasonPhase.CONF_CHAMP
@@ -477,6 +493,8 @@ object SeasonEngine {
         c.depth = TeamFactory.bestDepth(c.roster).mapValues { it.value.toMutableList() }.toMutableMap()
         val star = c.roster.filter { it.year == ClassYear.FR }.maxByOrNull { it.overall }
         if (star != null) c.news.add(0, "Spring game: freshman ${star.position.label} ${star.name} (${star.overall}) turns heads.")
+        // New season, new roster: last year's film still counts, but less.
+        c.userFilm = c.userFilm?.faded(0.5)
         c.season++
         startSeason(c)
     }
@@ -494,7 +512,7 @@ object SeasonEngine {
                 else -> staying += p
             }
         }
-        val dev = Staff.developmentBonus(c)
+        val dev = Staff.developmentBonus(c) + Facilities.offseasonGrowthBonus(c)
         val grown = staying.map { val g = grow(it, rng); if (it.position.group in springFocus.groups || dev > 0) boostGrowth(g, it, (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev) else g }.toMutableList()
         // Signed recruits and incoming transfers.
         val newcomers = Recruiting.incoming(c)

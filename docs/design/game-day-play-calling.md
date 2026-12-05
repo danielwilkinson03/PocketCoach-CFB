@@ -70,6 +70,18 @@ This is the heart of the game. What you see before the snap is real information.
 - **Tendencies:** individual defenders and the opposing coordinator have habits
   that repeat over a game (a corner who always shades inside, a DC who blitzes on
   3rd and long). The weekly scouting report hints at some; others you discover.
+- **They scout you too:** the computer coordinator tracks your calls by down and
+  distance, by formation and by play, and leans its own calls toward whatever beats
+  your habits (better coordinators lean harder, and they bring film from your last
+  few games). It only shifts odds and never sees your actual call, so a balanced
+  play caller gives it nothing. Run one formation for only runs and a sharp defense
+  may check out of its call after you line up. Call the same play over and over and
+  defenders start jumping it (on defense, their quarterback starts reading your
+  coverage). Your coordinator warns you in the advice line when a habit is showing.
+- **Self-scout at halftime:** a report of what your calls look like from the other
+  sideline: a predictability meter, run/pass splits by situation, formation tells,
+  run direction, what's working, what the other team has changed, and how to break
+  the tendency.
 - **Disguise:** defenses fake blitzes and rotate safeties late, so tells are
   reliable but not perfect. Better coordinators disguise more often and more
   convincingly.
@@ -119,6 +131,14 @@ show. Nothing on screen is invented after the fact.
 - Clock rules follow college football (clock stops on incompletions, out of
   bounds, and briefly on first downs, etc.).
 - **Timeouts:** 3 per half, used by whoever controls game management (see Roles).
+- **Blowouts:** once a game is out of reach (about 35 up in the 3rd quarter, 24 up
+  in the 4th), coaches send in the backups and send the starters back if it gets
+  close again. A team protecting a big lead runs the ball and milks the clock; a
+  team trailing late goes to a sideline-throwing two-minute drill.
+- **Realism targets:** results are tuned to real college numbers and checked by
+  tests over hundreds of simulated games (`SimRealismTest`): about 26-28 points,
+  62% completions and 2-3 sacks per team in an even game; an elite team beats a
+  bottom team or FCS school by about 45 (like 52-3), not by 100+.
 
 ## Weather and stadium pulse (decided, December 2026)
 Daniel approved weather and crowd noise plus extra road-game pressure, as realistic as possible

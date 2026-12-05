@@ -41,6 +41,13 @@ data class GameSetup(
     val conditions: GameConditions = GameConditions(),
     /** The home crowd before kickoff (stadium pulse). */
     val crowd: CrowdSetup = CrowdSetup(),
+    /**
+     * The computer coaches study the user's calls and adjust (and bring film from earlier games).
+     * Off for games started before this existed, so a saved game in progress replays exactly as it was played.
+     */
+    val scouting: Boolean = false,
+    /** The user's tendencies from earlier games this season, as the opponent's film room sees them. */
+    val userFilm: TendencyFilm? = null,
 )
 
 /** One input to a game, recorded so a game in progress can be saved and rebuilt. */
@@ -122,6 +129,14 @@ class GameSim(val setup: GameSetup) {
     private val resolver = PlayResolver(rng)
     /** Advice has its own dice so asking for it never changes what happens on the field. */
     private val adviceRng = Random(setup.seed xor 0x5EED5EEDL)
+    /** Dice for pre-snap checks, kept apart so they never shift the field dice. */
+    private val scoutRng = Random(setup.seed xor 0x7E4DE4C1L)
+
+    /** The user's calls so far this game, as the other sideline sees them. */
+    val tendencies: TendencyTracker = run {
+        val opp = team(setup.userSide.other())
+        TendencyTracker(setup.userFilm, filmWeight = 0.4 + 0.4 * (opp.offenseCoach + opp.defenseCoach) / 200.0)
+    }
 
     /** Can switch from Key moments to Full game mid-game. */
     var mode: PlayMode = setup.mode
@@ -211,6 +226,9 @@ class GameSim(val setup: GameSetup) {
         return false
     }
 
+    /** True when the computer is calling against a snap the user calls, so it may use the user's tendencies. */
+    fun learningAgainstUser(): Boolean = setup.scouting && phase == Phase.SCRIMMAGE && userControlsSnap()
+
     private fun userControlsSnap(): Boolean {
         if (mode == PlayMode.QUICK_SIM) return false
         val mine = if (userOnOffense) callsOffense else callsDefense
@@ -271,6 +289,7 @@ class GameSim(val setup: GameSetup) {
 
     /** Decide the AI side of the next snap once, so the look stays the same while the user thinks. */
     private fun prepareSnap() {
+        updateResting()
         if (userOnOffense) {
             if (aiDefCall == null) {
                 val cat = AiCoach.defenseCall(this, rng)
@@ -307,6 +326,7 @@ class GameSim(val setup: GameSetup) {
 
     private fun offenseAdviceText(look: DefLook): String? {
         if (!adviceIsGood()) return listOf("Stay patient, coach. Take what they give us.", "Let's keep them guessing.", null).random(adviceRng)
+        tendencyWarning()?.let { return it }
         return when (look.shownCall) {
             DefCall.BLITZ -> "They're showing blitz. A screen or a quick pass can punish it."
             DefCall.TWO_DEEP -> "Two deep safeties. The run game should be there."
@@ -318,8 +338,34 @@ class GameSim(val setup: GameSetup) {
         }
     }
 
+    /** A coordinator in your ear when the other side has clearly figured out this situation. */
+    private fun tendencyWarning(): String? {
+        if (!setup.scouting || overtime > 0) return null
+        val sit = Situation.of(down, distance)
+        val mine = tendencies.offenseSnaps().filter { it.situation == sit }
+        if (mine.size < 4) return null
+        val runs = mine.count { !it.concept.isPass }
+        val share = runs.toDouble() / mine.size
+        return when {
+            share >= 0.8 -> "They know we run on ${sit.label}: $runs of our last ${mine.size} there. Play action could catch them."
+            share <= 0.2 -> "We've thrown on ${mine.size - runs} of ${mine.size} on ${sit.label}. They're sitting on it. A run would surprise them."
+            else -> null
+        }
+    }
+
+    private fun defenseTendencyWarning(): String? {
+        if (!setup.scouting || overtime > 0) return null
+        val sit = Situation.of(down, distance)
+        val mine = tendencies.defenseSnaps().filter { it.situation == sit }
+        if (mine.size < 4) return null
+        val top = mine.groupBy { it.defCall }.maxBy { it.value.size }
+        if (top.value.size < mine.size * 0.7) return null
+        return "We've called ${top.key.label.lowercase()} on ${top.value.size} of ${mine.size} on ${sit.label}. Their OC is ready for it. Mix it up."
+    }
+
     private fun defenseAdvice(f: Formation): String? {
         if (!adviceIsGood()) return listOf("Make them earn it, coach.", null).random(adviceRng)
+        defenseTendencyWarning()?.let { return it }
         return when (f) {
             Formation.I_FORM -> if (OffTendency.RUNS_FROM_I_FORM in offenseTeam.offTendencies) "I-formation: they run from this almost every time. Stuff it." else "I-formation. Expect a run, watch play action."
             Formation.SINGLEBACK -> "Two tight ends. Could be run or play action."
@@ -360,7 +406,25 @@ class GameSim(val setup: GameSetup) {
         actions += GameAction(GameAction.OFF, playId, elapsed, flipped, tempo.ordinal)
         prepareSnap()
         applyPreSnapRunoff(tempo, elapsed)
-        return runScrimmage(OffenseCall(Playbook.off(playId), flipped), aiDefCall!!, shownLook!!, true)
+        val call = OffenseCall(Playbook.off(playId), flipped)
+        var def = aiDefCall!!
+        var note: String? = null
+        if (learningAgainstUser()) {
+            val roll = scoutRng.nextDouble()
+            val sit = Situation.of(down, distance)
+            TendencyLearning.formationCheck(tendencies, call.formation, def.category, sit, tempo, defenseTeam.defenseCoach, roll)?.let { newCall ->
+                def = AiCoach.defPlayFor(newCall, defenseTeam, scoutRng)
+                val (runs, passes) = tendencies.formationRunPass(call.formation)
+                val what = if (runs >= passes) "run" else "throw"
+                note = "They check to ${newCall.label.lowercase()} after seeing ${call.formation.label}: they know you $what from it."
+                tendencies.checks++
+                tendencies.checkQuarters += quarter
+                tendencies.checkNotes += note!!
+                log += note!!
+            }
+        }
+        val out = runScrimmage(call, def, shownLook!!, true)
+        return if (note == null) out else out.copy(text = "$note ${out.text}")
     }
 
     /** User called a defensive play from the playbook. */
@@ -488,7 +552,7 @@ class GameSim(val setup: GameSetup) {
                 prepareSnap()
                 val tempo = AiCoach.tempo(this)
                 if (clockRunning && overtime == 0) {
-                    clock -= (when (tempo) { Tempo.HURRY -> 12; Tempo.NORMAL -> 26; Tempo.MILK -> 38 }).coerceAtMost(clock)
+                    clock -= (when (tempo) { Tempo.HURRY -> 13; Tempo.NORMAL -> 31; Tempo.MILK -> 39 }).coerceAtMost(clock)
                     if (clock <= 0) {
                         clockRunning = false
                         clearPrepared()
@@ -524,6 +588,7 @@ class GameSim(val setup: GameSetup) {
         offense = offenseTeam, defense = defenseTeam, call = off, defPlay = def, ballOn = ballOn, down = down,
         distance = distance, hostileCrowd = crowdNoise(),
         offenseFatigue = if (possession == TeamSide.HOME) homeFatigue * 0.5 else awayFatigue * 0.5,
+        hurryUp = inTwoMinute() && score(possession) <= score(possession.other()),
         defenseFatigue = if (possession == TeamSide.HOME) awayFatigue else homeFatigue,
         withAnimation = anim,
         conditions = conditions,
@@ -531,12 +596,60 @@ class GameSim(val setup: GameSetup) {
         silentCount = offenseSilent(),
     )
 
+    /**
+     * Coaches pull their starters once a game is out of reach (and send them back if it tightens up),
+     * so a blowout ends with backups on the field, like a real Saturday.
+     */
+    private fun updateResting() {
+        for (side in TeamSide.entries) {
+            val t = team(side)
+            val lead = score(side) - score(side.other())
+            val margin = abs(lead)
+            val q = if (overtime > 0) 0 else quarter
+            val pull = (q == 3 && margin >= 35) || (q == 3 && clock <= 300 && margin >= 28) || (q == 4 && margin >= 24) ||
+                (q == 4 && clock <= 420 && margin >= 21)
+            val back = margin < 17 || q < 3
+            if (!t.resting && pull && (lead > 0 || margin >= 28)) {
+                t.resting = true
+                log += "${t.info.abbr} sends in the backups."
+            } else if (t.resting && back) {
+                t.resting = false
+                log += "${t.info.abbr} puts the starters back in."
+            }
+        }
+    }
+
     private fun runScrimmage(off: OffenseCall, def: DefPlay, look: DefLook, user: Boolean, withAnimation: Boolean = true): SnapOutcome {
         val beforeBall = ballOn
         val beforePoss = possession
         val beforeDown = down
-        val ctx = context(off, def, withAnimation)
+        val beforeDistance = distance
+        var ctx = context(off, def, withAnimation)
+        if (user && setup.scouting) {
+            val onOffense = possession == setup.userSide
+            ctx = ctx.copy(familiarity = if (onOffense)
+                tendencies.repetitionPenalty(true, off.play.id, off.concept, defenseTeam.defenseCoach)
+                else -tendencies.repetitionPenalty(false, def.id, null, offenseTeam.offenseCoach))
+        }
         val r = resolver.resolve(ctx, look)
+        if (user) {
+            val turnover = r.type == PlayType.INTERCEPTION || r.type == PlayType.FUMBLE_LOST
+            val yards = if (r.type == PlayType.PENALTY || r.type == PlayType.INTERCEPTION) 0 else r.yards
+            if (r.type != PlayType.PENALTY) tendencies.record(
+                CalledSnap(
+                    userOnOffense = possession == setup.userSide,
+                    playId = if (possession == setup.userSide) off.play.id else def.id,
+                    situation = Situation.of(beforeDown, beforeDistance),
+                    quarter = quarter,
+                    concept = off.concept,
+                    formation = off.formation,
+                    aim = off.aim,
+                    defCall = def.category,
+                    yards = yards,
+                    success = TendencyTracker.success(beforeDown, beforeDistance, yards, turnover),
+                )
+            )
+        }
         clearPrepared()
         forcedGo = false
         fourthSuggested = false
@@ -933,6 +1046,12 @@ class GameSim(val setup: GameSetup) {
     companion object {
         /** Rebuild a game from its setup and recorded inputs. */
         fun replay(setup: GameSetup, actions: List<GameAction>): GameSim = Replay.replay(setup, actions)
+
+        /**
+         * Bump when a change makes the same inputs play out differently (play results, clock, AI calls).
+         * 2: realism rebalance (talent gaps, resting starters, clock and two-minute calls).
+         */
+        const val RULES_VERSION = 2
 
         fun fmtClock(s: Int) = "%d:%02d".format(s / 60, s % 60)
 

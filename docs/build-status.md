@@ -3,6 +3,17 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Exhibition games and scenarios (December 2026)
+- **Quick play on the title screen**: Exhibition and Scenarios buttons, plus a Resume card when a standalone game was left in progress. Standalone games never touch a career save (their own file, `exhibition.json`).
+- **Exhibition**: pick any two FBS teams (conference chips or Top 25, no typing), home / away / neutral site, who you call (offense, defense, both, or neither as head coach), and Full game / Key moments / Quick sim. Swap and Random matchup buttons. Both teams use their real ratings and rosters. Rematch or Done after the final.
+- **Scenarios**: 10 late-game challenges (two-minute drill, goal-line stand, 4th and the season, 17-point comeback, ice the game, last-play touchdown, hold the lead, red zone last shot, overtime, giant killer). Each starts on the exact snap (score, clock, ball, down, timeouts) and you call everything as head coach. Teams are suggested (evenly matched, or you as the underdog for Giant killer) and can be changed. The list tracks which you have beaten and how many tries. Try again after a loss.
+- Pause menu in a standalone game has Quit to menu.
+- **Historic Moments** (inspired by the 2 Minute Drill web game): 13 famous college finishes (2006 Rose Bowl, Boise State's Statue of Liberty, App State at Michigan, Kick Six, Prayer at Jordan-Hare, Clemson-Alabama 2017, 2nd and 26, the Bush Push, Crabtree's catch, Jameis to Benjamin, Auburn-Oregon, Michigan's 2024 Rose Bowl, Tennessee over Alabama 2022). Each starts at the real snap (score, clock, ball, down and distance, timeouts) from ESPN's play-by-play, with the players who appear in the box score (stars hand-rated). After the final: what really happened, play by play.
+- **Call grades** in the last 6 minutes of Historic Moments and scenarios: the rest of the game is simulated 40 times for your call and for one play of every other concept; the grade (Great, Good, Risky, Costly) is the win chance you gave up versus the best option.
+- **Today's moment** on the title screen with a daily win streak (first try of the day counts).
+- Simplified: older box scores have no defensive stats, so most defenders and all offensive linemen are generated names around the real players. Positions are worked out from stats (a few fixed by hand). Team colors and logos are today's.
+- Known: Hold the lead is still the easiest scenario (on autopilot the computer comes back about 1 time in 12).
+
 ## Awards, records and Hall of Fame (December 2026)
 - **Awards & history** screen (Career tab): Heisman watch and national stat leaders during the season, then awards night after the conference title games (Heisman with full voting, 18 more real player awards, 5 coaching awards including the Broyles for assistants), All-America 1st/2nd/3rd teams and all-conference honors for every conference.
 - **Record books** for every school and for all of FBS (single game, season, career; real NCAA FBS records to chase), **Ring of Honor** for every school (real Heisman winners plus your career's greats), **College Football Hall of Fame** (3-season wait), and your coaching Hall of Fame résumé.

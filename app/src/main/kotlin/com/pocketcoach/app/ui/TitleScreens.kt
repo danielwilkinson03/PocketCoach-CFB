@@ -45,7 +45,9 @@ fun TitleScreen(vm: AppViewModel) {
         Gap(4.dp)
         Text("Recruit. Practice. Call the plays.", style = FoType.body.copy(color = Fo.Text2))
         Gap(30.dp)
-        Text("SAVE FILES", style = FoType.label)
+        QuickPlayBlock(vm)
+        Gap(18.dp)
+        Text("CAREERS", style = FoType.label)
         Gap(6.dp)
         vm.slots.forEachIndexed { i, info ->
             val slot = i + 1

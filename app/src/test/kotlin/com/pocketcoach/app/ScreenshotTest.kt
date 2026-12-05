@@ -84,6 +84,22 @@ class ScreenshotTest {
     }
 
     @Test
+    fun callSheetPanel() {
+        val sheet = com.pocketcoach.engine.sim.CallSheets.staffSheet()
+        val sit = com.pocketcoach.engine.sim.SheetSituation.THIRD_SHORT
+        val pinned = com.pocketcoach.engine.sim.CallSheets.offensePlays(sheet, sit, false).map { it.id to it.name }
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
+                    com.pocketcoach.app.ui.CallSheetStrip(pinned, sit) {}
+                    OffenseCarousel(nearGoal = false, isPinned = { it == pinned.first().first }, onPin = {}) { _, _, _ -> }
+                    com.pocketcoach.app.ui.CallSheetStrip(emptyList(), com.pocketcoach.engine.sim.SheetSituation.TWO_MINUTE) {}
+                }
+            }
+        }
+    }
+
+    @Test
     fun defenseCallPanel() {
         paparazzi.snapshot {
             PocketCoachTheme {

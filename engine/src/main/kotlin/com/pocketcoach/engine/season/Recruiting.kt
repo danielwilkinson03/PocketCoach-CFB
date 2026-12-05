@@ -141,7 +141,7 @@ object Recruiting {
     const val BOARD_LIMIT = 35
     private const val POOL_SIZE = 420
     private const val PORTAL_SIZE = 70
-    private const val COMMIT_LEVEL = 620
+    const val COMMIT_LEVEL = 620
     private const val COMMIT_LEAD = 110
 
     fun state(c: Career): RecruitingState {

@@ -137,8 +137,23 @@ object SeasonEngine {
         if (opponentId == "fcs") {
             return TeamFactory.aiTeam(Career.FCS_TEAM, c.worldSeed + c.week, c.season, 8)
         }
-        val ts = c.ts(opponentId)!!
-        return TeamFactory.aiTeam(c.info(opponentId), c.worldSeed, c.season, ts.prestige, ratingNow = ts.rating)
+        return computerTeam(c, opponentId)
+    }
+
+    /** A computer team as it stands this week, in-season development included. */
+    fun computerTeam(c: Career, id: String): GameTeam {
+        val ts = c.ts(id)!!
+        return TeamFactory.aiTeam(c.info(id), c.worldSeed, c.season, ts.prestige, ratingNow = ts.rating, growthWeeks = Development.weeksFor(c, id))
+    }
+
+    /** Re-rate computer teams after their in-season growth (used for the scores of games you don't play, and rankings). */
+    fun refreshComputerRatings(c: Career) {
+        for (t in c.teams) {
+            if (t.id == c.userTeamId) continue
+            val gt = computerTeam(c, t.id)
+            t.offense = gt.offenseRating
+            t.defense = gt.defenseRating
+        }
     }
 
     /** Build the setup for this week's game for the user. */
@@ -236,6 +251,7 @@ object SeasonEngine {
     fun endWeek(c: Career) {
         val rng = Random(c.worldSeed + c.season * 977L + c.week * 13L)
         val summary = mutableListOf<String>()
+        refreshComputerRatings(c)
         for (g in c.schedule.filter { it.week == c.week && !it.played }) {
             simOther(c, g, rng)
             applyResult(c, g)

@@ -268,7 +268,13 @@ private fun CarouselCard(
  * while looking at the play art, flip it, set the tempo, then CALL PLAY.
  */
 @Composable
-fun OffenseCarousel(nearGoal: Boolean, custom: List<OffPlay> = emptyList(), onCall: (OffPlay, Boolean, Tempo) -> Unit) {
+fun OffenseCarousel(
+    nearGoal: Boolean,
+    custom: List<OffPlay> = emptyList(),
+    isPinned: (String) -> Boolean = { false },
+    onPin: ((String) -> Unit)? = null,
+    onCall: (OffPlay, Boolean, Tempo) -> Unit,
+) {
     // Tab keys: "all", "mine" (plays you drew) or an OffConcept name.
     var tab by remember { mutableStateOf("all") }
     var formation by remember { mutableStateOf<Formation?>(null) }
@@ -295,6 +301,10 @@ fun OffenseCarousel(nearGoal: Boolean, custom: List<OffPlay> = emptyList(), onCa
         MiniChip(if (flipped) "⇆ Flipped" else "⇆ Flip", flipped, Modifier.weight(1f)) { flipped = !flipped }
         Tempo.entries.forEach { t -> MiniChip(t.label, tempo == t, Modifier.weight(1f)) { tempo = t } }
     }
+    if (onPin != null && !play.isCustom) {
+        val pinned = isPinned(play.id)
+        MiniChip(if (pinned) "📌 On your call sheet (tap to remove)" else "📌 Pin to call sheet for this situation", pinned, Modifier.fillMaxWidth().padding(top = 6.dp)) { onPin(play.id) }
+    }
     Box(
         Modifier.fillMaxWidth().padding(top = 6.dp).height(54.dp).clip(CardShape).background(Pc.Gold).clickable { onCall(play, flipped, tempo) },
         contentAlignment = Alignment.Center,
@@ -303,7 +313,13 @@ fun OffenseCarousel(nearGoal: Boolean, custom: List<OffPlay> = emptyList(), onCa
 
 /** Defense call: category tabs (and your own drawn defenses), cycle defenses with their coverage art, CALL DEFENSE. */
 @Composable
-fun DefenseCarousel(goalLine: Boolean, custom: List<DefPlay> = emptyList(), onCall: (DefPlay) -> Unit) {
+fun DefenseCarousel(
+    goalLine: Boolean,
+    custom: List<DefPlay> = emptyList(),
+    isPinned: (String) -> Boolean = { false },
+    onPin: ((String) -> Unit)? = null,
+    onCall: (DefPlay) -> Unit,
+) {
     var tab by remember { mutableStateOf("all") }
     var index by remember { mutableIntStateOf(0) }
     val cats = DefCall.entries.filter { it != DefCall.GOAL_LINE || goalLine }
@@ -324,6 +340,10 @@ fun DefenseCarousel(goalLine: Boolean, custom: List<DefPlay> = emptyList(), onCa
         "${play.category.label} · ${play.rushers.size} rush${if (play.man) " · man" else " · zone"}", play.blurb,
         onPrev = { index-- }, onNext = { index++ }, offense = false,
     ) { m -> PlayArtCanvas(remember(play) { PlayArt.defense(play) }, false, m, ghost) }
+    if (onPin != null && !play.id.startsWith("cd_")) {
+        val pinned = isPinned(play.id)
+        MiniChip(if (pinned) "📌 On your call sheet (tap to remove)" else "📌 Pin to call sheet for this situation", pinned, Modifier.fillMaxWidth().padding(top = 6.dp)) { onPin(play.id) }
+    }
     Box(
         Modifier.fillMaxWidth().padding(top = 6.dp).height(54.dp).clip(CardShape).background(Pc.Gold).clickable { onCall(play) },
         contentAlignment = Alignment.Center,

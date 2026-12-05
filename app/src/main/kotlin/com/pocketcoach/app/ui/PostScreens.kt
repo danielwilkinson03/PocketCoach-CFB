@@ -50,6 +50,16 @@ fun PostGameScreen(vm: AppViewModel) {
                     style = PcType.label.copy(color = if (userWon) Pc.Gold else Pc.Text2),
                 )
             }
+            if (vm.exhibition == null) vm.career?.let { c ->
+                val s = com.pocketcoach.engine.season.Rivalries.series(c, home.id, away.id)
+                if (s != null && s.trophy.isNotEmpty()) {
+                    val opp = if (home.id == c.userTeamId) away else home
+                    Text(
+                        if (userWon) "🏆 The ${s.trophy} belongs to ${c.userTeam.school}" else "🏆 The ${s.trophy} goes to ${opp.school}",
+                        style = PcType.bodyStrong.copy(color = Pc.Gold),
+                    )
+                }
+            }
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
             SectionLabel("Team stats")

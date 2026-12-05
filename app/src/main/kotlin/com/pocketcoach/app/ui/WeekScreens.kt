@@ -114,6 +114,8 @@ fun PracticeScreen(vm: AppViewModel) {
                 }
             }
             SectionLabel("Focus of the week")
+            Text("Players grow a little during the season (most growth comes in the offseason). A focus speeds up its groups a bit; Fundamentals spreads reps evenly.", style = PcType.small)
+            Gap(4.dp)
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Focus.entries.forEach { f ->
                     SmallButton(f.label, selected = c.prep.focus == f) { vm.update { it.prep.focus = f; it.prep.practiceSet = true } }
@@ -315,6 +317,7 @@ fun PreGameScreen(vm: AppViewModel) {
             val crowd = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.crowd(c, game, wx) }
             Gap(6.dp)
             ConditionsCard(wx, crowd, userHome = game.homeId == c.userTeamId, neutral = game.neutral)
+            RivalryBanner(c, c.userTeamId, opp.id, game.rivalry)
             SectionLabel("How much do you want to play?")
             PlayMode.entries.forEach { m ->
                 PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = mode == m, onClick = { mode = m; vm.haptics.tick() }) {

@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays,
             safeties, tells, disguises, beatingLooks, selfScout,
             callingDefense, bigDecisions, quickPlay, historicMoments,
-            week, newsDesk, recruiting, nilPortal, facilities, media, career, nflDraft,
+            week, newsDesk, rivalries, recruiting, nilPortal, facilities, media, career, nflDraft,
         )
     }
 
@@ -562,6 +562,14 @@ object ClinicLessons {
                 ),
             ),
             ClinicPage(
+                "Player growth during the season",
+                listOf(
+                    "Like real college players, yours do most of their growing in the offseason. During the season a typical player gains only 1 or 2 overall, freshmen and fast developers a bit more, seniors less.",
+                    "Every team in the country grows by the same rules, so your opponents get better as the year goes on too.",
+                    "Your practice plan is a modest edge, not a shortcut: heavier weeks or a focus on a group grow players up to about 40% faster than the staff's normal week, at the cost of energy and injuries. A rested player still learns from game reps.",
+                ),
+            ),
+            ClinicPage(
                 "Game plan",
                 listOf(
                     "The scouting report lists the opponent's habits. Prepare up to 3 points, like \"Beat their blitz\". Calls that match get a small bonus in the game.",
@@ -581,6 +589,11 @@ object ClinicLessons {
                 "Your starters are exhausted before a big game. What helps most?",
                 listOf("Hard practice all week", "Light days or rest for tired groups", "Shuffle the whole depth chart"), 1,
                 "Light and rest days restore energy. Shuffling the depth chart costs group chemistry.",
+            ),
+            ClinicQuestion(
+                "You practice Hard every day all season. How much faster do your players grow than a rival's?",
+                listOf("Twice as fast or more", "Up to about 40% faster", "No faster at all"), 1,
+                "Practice gives a modest edge. Every team grows during the season, and most growth comes in the offseason.",
             ),
         ),
     )
@@ -680,6 +693,41 @@ object ClinicLessons {
                 "Where do you open this week's preview show?",
                 listOf("The ON AIR card on the Week screen", "The pause menu", "The depth chart"), 0,
                 "Tap the gold ON AIR card on the Week screen (or Preview show at the top of the news section).",
+            ),
+        ),
+    )
+
+    private val rivalries = ClinicLesson(
+        id = "rivalries", chapter = ClinicChapter.WEEK, title = "Rivalries, trophies and streaks",
+        summary = "Some games count for more.",
+        pages = listOf(
+            ClinicPage(
+                "Rivalry week",
+                listOf(
+                    "Real rivalries carry their real names and trophies. The week card and game day show the trophy, who holds it, the all-time series and the current streak.",
+                    "Every series starts from its real record through the 2025 season, and every game you play is added to it.",
+                ),
+            ),
+            ClinicPage(
+                "Why they matter",
+                listOf(
+                    "Beating a rival cools your hot seat and lifts team chemistry. Losing to one heats the seat more than a normal loss and hurts the locker room.",
+                    "Win a trophy and it goes into your trophy case on the Career tab, under Trophies & history. Your career trophy wins follow you from job to job.",
+                ),
+            ),
+            ClinicPage(
+                "Streaks and program history",
+                listOf(
+                    "Every school starts on its real win streak and keeps its all-time record, national and conference titles, and bowl and playoff record. Your seasons are added to them.",
+                    "Long streaks, snapped streaks and trophies changing hands make the news.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "What happens to your hot seat when you lose a rivalry game?",
+                listOf("Nothing extra", "It heats up more than a normal loss", "It cools down"), 1,
+                "Fans and boosters care most about the rival. A rivalry loss adds extra heat; a win takes some off.",
             ),
         ),
     )

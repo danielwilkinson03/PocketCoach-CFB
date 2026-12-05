@@ -20,6 +20,7 @@ enum class NewsCategory(val label: String) {
     PLAYOFF("Playoff race"),
     CONFERENCE("Conference race"),
     STREAK("Streaks"),
+    RIVALRY("Rivalries"),
     COACHING("Coaching"),
     PLAYERS("Players"),
     RECRUITING("Recruiting"),
@@ -179,9 +180,9 @@ object News {
         if (id == c.userTeamId) return c.roster
         if (id == "fcs") return emptyList()
         val ts = c.ts(id) ?: return emptyList()
-        val key = "${c.worldSeed}:${c.season}:$id"
+        val key = "${c.worldSeed}:${c.season}:$id:${ts.rating}:${Development.weeksFor(c, id)}"
         synchronized(rosterCache) {
-            return rosterCache.getOrPut(key) { TeamFactory.aiTeam(c.info(id), c.worldSeed, c.season, ts.prestige, ratingNow = ts.rating).players }
+            return rosterCache.getOrPut(key) { SeasonEngine.computerTeam(c, id).players }
         }
     }
 
@@ -268,6 +269,15 @@ object News {
         post(c, c.week, NewsCategory.YOUR_TEAM, headline, body, listOf(c.userTeamId), big)
 
     private fun once(c: Career, key: String): Boolean = c.desk.written.add(key)
+
+    /** A rivalry story: trophy changing hands, a long series streak, a program streak snapped. */
+    fun rivalry(c: Career, g: ScheduledGame, headline: String) {
+        val body = listOfNotNull(
+            g.rivalry.takeIf { it.isNotBlank() }?.let { "$it, ${c.season}." },
+            Rivalries.matchupLine(c, g.homeId, g.awayId)?.let { "$it." },
+        ).joinToString(" ").ifBlank { headline }
+        post(c, c.week, NewsCategory.RIVALRY, headline, body, listOf(g.homeId, g.awayId).filter { it != "fcs" }, big = g.involves(c.userTeamId))
+    }
 
     /** A story from the NFL side (Super Bowl, early entries, draft night), written once per key. */
     fun nflStory(c: Career, key: String, headline: String, body: String, teams: List<String>, big: Boolean = false) {

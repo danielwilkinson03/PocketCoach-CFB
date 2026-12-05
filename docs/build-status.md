@@ -14,6 +14,32 @@ Update this file whenever a feature lands or a stub is replaced.
 - Simplified: older box scores have no defensive stats, so most defenders and all offensive linemen are generated names around the real players. Positions are worked out from stats (a few fixed by hand). Team colors and logos are today's.
 - Known: Hold the lead is still the easiest scenario (on autopilot the computer comes back about 1 time in 12).
 
+## Awards, records and Hall of Fame (December 2026)
+- **Awards & history** screen (Career tab): Heisman watch and national stat leaders during the season, then awards night after the conference title games (Heisman with full voting, 18 more real player awards, 5 coaching awards including the Broyles for assistants), All-America 1st/2nd/3rd teams and all-conference honors for every conference.
+- **Record books** for every school and for all of FBS (single game, season, career; real NCAA FBS records to chase), **Ring of Honor** for every school (real Heisman winners plus your career's greats), **College Football Hall of Fame** (3-season wait), and your coaching Hall of Fame résumé.
+- Player cards show honors and career totals. Defensive stats (tackles, sacks, interceptions) are now tracked in games. New coach's clinic lesson: "Awards, records and legacy".
+- Save format version 12 (version 11 saves load and keep playing).
+- Simplified: computer-vs-computer games get box scores built from the final score, not snap by snap. School record books start empty at the start of a career (real school record books aren't in the free data); real national records held by a school's player are shown in its book.
+
+## Instant replay, highlights and live box score (December 2026)
+- **Instant replay**: every play's dots are recorded; REPLAY on the field shows the last play, and any play in the play-by-play can be watched again with slow motion and a scrubber. Clocks stop during a replay.
+- **Highlights**: star any replay to keep it (up to 40). National **Top 5 plays of the week** from the week's biggest games (played out snap by snap by the real engine) plus your own game, on the week hub and a Highlights screen.
+- **Pause menu stats**: live box score (line score, team stats with 3rd/4th downs, penalties, time of possession, player stats, scoring), play-by-play grouped by drive, and a drive chart. The final box score screen uses the same tabs and lists the game's top plays.
+- Save format version 11 (new fields only). Games saved mid-game in older builds resume on the exact same snap.
+
+## Next version (in progress)
+
+### New or changed
+- **Create-a-play**: My Playbook on the Team tab. Draw your own offensive plays (move players, draw routes by thumb or pick from the route tree, blocks, ball carrier and run lane, run scheme, pre-snap motion, play action, progression, trick plays) and defenses (rush/blitz, zones you drag, man). They appear under ★ My plays on game day and run through the same player-by-player sim and dot animation. Save version 10.
+
+### Simplified or not built yet
+- Defensive alignment in the editor is automatic (defenders line up by rule against the offense); you design their jobs, not where they stand.
+- Linemen blocking schemes follow the play automatically (pass pro on passes, toward the lane on runs); individual line assignments can't be drawn.
+- Computer coaches never call your custom plays (including your own staff when they call plays for you).
+
+## Trick plays and fakes (December 2026)
+- **Trick plays and fakes**: 10 trick plays in a new "Trick play" tab (flea flicker, halfback pass, WR pass, double pass, Philly Special, hook and ladder, reverse, double reverse, end-around, Statue of Liberty), drawn with every handoff and lateral. Defenses bite or sniff them out, and repeating a trick makes it easier to read. Fake punt and fake field goal on the 4th-down card; head coach picks deep, squib or onside kickoffs. Computer coaches use all of these, rarely. Any custom play can carry a trick (see create-a-play).
+
 ## Coach's tools (December 2026)
 - **Personal call sheet**: pin up to 5 plays per situation (1st/2nd down, 3rd and short/medium/long, backed up, red zone, goal line, two-minute drill), for offense and defense. In games a strip above the play carousel shows the box that fits the snap; one tap calls the play (two-minute calls go hurry-up). Pin or unpin any play from the carousel mid-game, or edit the whole sheet from the week hub (reorder, remove, "Staff suggestions" fills it with standard calls).
 - **Smart sim ahead**: Next week, Until I'm needed, or End of regular season, from the week hub (game weeks and bye weeks). Staff run the week and games are quick-simmed. It stops early when a starter gets hurt, a 4- or 5-star recruit on your board is about to commit, a locker-room situation or player story decision comes up, or a big game is next (rivalry, ranked opponent, title game, bowl or playoff). Each stop can be switched off in Career > Settings. A report card lists the results and why it stopped. In the offseason, "Sim to Signing Day" lets staff handle raises and the portal.
@@ -77,7 +103,7 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Press conferences and storylines (December 2026)
 - **Press conferences**: preseason media days (one question) and a short presser after every game (two one-tap questions, or walk off with "no more questions"). Questions fit what happened: big wins, close losses, blowouts, a QB who threw picks, a defense that got shredded, a star's big day, a rivalry or top-10 game next, a hot seat, recruits in the stands. Answers really matter: team chemistry (which the game sim uses), player morale (upset players play tired and are likelier to transfer), recruiting interest for your board, reputation and the hot seat. Guarantees and boasts are promises: win and you get a boost, lose and the hot seat jumps. Trash talk fires up next week's opponent (they play with high chemistry). Every answer is quoted in the news.
 - **Player storylines**: up to three live at once, shown on the Week tab, a Storylines screen and the player's page. Breakout watch (a young starter who keeps producing gets +3 ratings), Heisman watch (a star's big games add reputation; four of them makes him the front-runner and lifts recruiting), The road back (a starter returns from a long injury: chemistry and morale up), Homecoming (a road game in a starter's home state; win it and recruits from that state warm up), Transfer rumors (an unhappy player: sit down with him, give him a bigger role, or let him decide) and Senior Day (start a senior backup in the last home game).
-- Save format version 6 (adds the press and storyline state); older saves still load. Press quotes and storylines also appear in the news section under "Your team".
+- Save format version 7 (adds the press and storyline state); older saves still load. Press quotes and storylines also appear in the news section under "Your team".
 
 ## Version 0.2 (December 2026): Daniel's first feedback
 

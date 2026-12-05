@@ -41,6 +41,7 @@ class TendencyTest {
                 is Pending.OffenseCall -> g.submitOffense(pick(g), false, Tempo.NORMAL, 12)
                 is Pending.FourthDown -> g.decideFourth(FourthDownChoice.PUNT)
                 is Pending.Pat -> g.decidePat(PatChoice.KICK)
+                is Pending.Kickoff -> g.decideKickoff(com.pocketcoach.engine.sim.KickoffChoice.DEEP)
                 is Pending.DefenseCall -> g.submitDefense("c3_sky", 10)
                 Pending.Auto -> g.simNext(false)
                 Pending.Over -> {}

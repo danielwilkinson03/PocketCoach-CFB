@@ -70,6 +70,7 @@ class HistoricTest {
                 is Pending.DefenseCall -> { sim.submitDefense("c3_sky", 5); n++ }
                 is Pending.FourthDown -> sim.decideFourth(com.pocketcoach.engine.sim.FourthDownChoice.GO)
                 is Pending.Pat -> sim.decidePat(com.pocketcoach.engine.sim.PatChoice.KICK)
+                is Pending.Kickoff -> sim.decideKickoff(com.pocketcoach.engine.sim.KickoffChoice.DEEP)
                 Pending.Auto -> sim.simNext(false)
                 Pending.Over -> {}
             }

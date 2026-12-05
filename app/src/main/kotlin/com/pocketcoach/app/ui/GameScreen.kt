@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import com.pocketcoach.engine.sim.GameEvent
 import com.pocketcoach.engine.sim.GameSim
+import com.pocketcoach.engine.sim.KickoffChoice
 import com.pocketcoach.engine.sim.PatChoice
 import com.pocketcoach.engine.sim.Pending
 import com.pocketcoach.engine.sim.PlayAnim
@@ -109,8 +110,11 @@ fun GameScreen(vm: AppViewModel) {
             vm.addGrade(r)
         }
     }
+    /** A play being watched again (instant replay). Clocks stop while it's open. */
+    var replayRec by remember { mutableStateOf<com.pocketcoach.engine.sim.PlayRecord?>(null) }
+    val frozen = paused || replayRec != null
 
-    BackHandler { paused = true }
+    BackHandler { if (replayRec != null) replayRec = null else paused = true }
 
     fun userGood(o: SnapOutcome, beforeUser: Int, beforeOpp: Int): Boolean {
         val us = sim.score(sim.userSide); val them = sim.score(sim.userSide.other())
@@ -217,8 +221,8 @@ fun GameScreen(vm: AppViewModel) {
     }
 
     // AI-controlled snaps run on their own, a beat apart. HC "watch mode" shows the dots.
-    LaunchedEffect(pending, paused, anim, refresh, halftime) {
-        if (paused || anim != null || halftime) return@LaunchedEffect
+    LaunchedEffect(pending, frozen, anim, refresh, halftime) {
+        if (frozen || anim != null || halftime) return@LaunchedEffect
         if (pending !is Pending.Auto) return@LaunchedEffect
         delay(if (fast) 250 else 550)
         val watch = !sim.userCallsCurrentSide && sim.mode == PlayMode.FULL && isHc
@@ -227,8 +231,8 @@ fun GameScreen(vm: AppViewModel) {
 
     // Real-time play clock and game clock while the user chooses.
     val calling = pending is Pending.OffenseCall || pending is Pending.DefenseCall
-    LaunchedEffect(pending, paused, calling, anim, refresh) {
-        if (!calling || paused || anim != null) return@LaunchedEffect
+    LaunchedEffect(pending, frozen, calling, anim, refresh) {
+        if (!calling || frozen || anim != null) return@LaunchedEffect
         while (true) {
             delay(1000)
             playClock--
@@ -287,9 +291,18 @@ fun GameScreen(vm: AppViewModel) {
                     Text(
                         gr.text,
                         style = PcType.small.copy(color = gradeColor(gr.grade)),
-                        modifier = Modifier.align(Alignment.BottomStart).padding(8.dp).fillMaxWidth(0.72f).clip(CardShape)
+                        modifier = Modifier.align(Alignment.BottomStart).padding(start = 8.dp, end = 8.dp, bottom = 64.dp).fillMaxWidth(0.72f).clip(CardShape)
                             .background(Pc.NavyDark.copy(alpha = 0.85f)).padding(horizontal = 10.dp, vertical = 8.dp),
                         maxLines = 2,
+                    )
+                }
+                val lastReplay = if (a == null) sim.plays.lastOrNull { it.kind == com.pocketcoach.engine.sim.PlayKind.SCRIMMAGE || it.kind == com.pocketcoach.engine.sim.PlayKind.PENALTY }?.takeIf { it.canReplay } else null
+                if (lastReplay != null && !sim.isOver) {
+                    Text(
+                        if (lastReplay.highlightScore >= 40) "↺ SLOW-MO REPLAY" else "↺ REPLAY",
+                        style = PcType.label.copy(color = Pc.Gold),
+                        modifier = Modifier.align(Alignment.BottomStart).padding(8.dp).clip(CardShape).background(Pc.NavyDark.copy(alpha = 0.8f))
+                            .clickable { vm.haptics.tick(); replayRec = lastReplay }.padding(horizontal = 16.dp, vertical = 12.dp),
                     )
                 }
                 if (a != null) {
@@ -329,6 +342,7 @@ fun GameScreen(vm: AppViewModel) {
                         }
                         Box(Modifier.crowdShake(p.noise)) { OffenseCarousel(
                             nearGoal = sim.ballOn >= 85,
+                            custom = sim.customOffense,
                             isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, true, sit, id) } ?: false },
                             onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, true, sit, id) { lastText = it } },
                         ) { play, flipped, tempo ->
@@ -349,6 +363,7 @@ fun GameScreen(vm: AppViewModel) {
                         }
                         DefenseCarousel(
                             goalLine = sim.ballOn >= 90,
+                            custom = sim.customDefense,
                             isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, false, sit, id) } ?: false },
                             onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, false, sit, id) { lastText = it } },
                         ) { def ->
@@ -372,6 +387,15 @@ fun GameScreen(vm: AppViewModel) {
                         BigButton("Field goal", Modifier.fillMaxWidth(), enabled = p.fieldGoalDistance <= 65, sub = "${p.fieldGoalDistance} yards · about ${(sim.fgProbability() * 100).toInt()}%") {
                             fourth(FourthDownChoice.FIELD_GOAL)
                         }
+                        Gap(8.dp)
+                        Text("OR FAKE IT", style = PcType.label)
+                        Gap(4.dp)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            BigButton("Fake punt", Modifier.weight(1f), sub = "Run or pass") { fourth(FourthDownChoice.FAKE_PUNT) }
+                            BigButton("Fake field goal", Modifier.weight(1f), enabled = p.fieldGoalDistance <= 55, sub = "Holder runs or throws") {
+                                fourth(FourthDownChoice.FAKE_FIELD_GOAL)
+                            }
+                        }
                     }
                     is Pending.Pat -> {
                         Text("AFTER THE TOUCHDOWN", style = PcType.title.copy(color = Pc.Gold))
@@ -380,6 +404,14 @@ fun GameScreen(vm: AppViewModel) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             BigButton("Kick PAT", Modifier.weight(1f)) { doSnap { sim.decidePat(PatChoice.KICK) } }
                             BigButton("Go for two", Modifier.weight(1f)) { doSnap { sim.decidePat(PatChoice.TWO) } }
+                        }
+                    }
+                    is Pending.Kickoff -> {
+                        Text("KICKOFF", style = PcType.title.copy(color = Pc.Gold))
+                        AdviceLine("Staff", p.advice)
+                        Gap(6.dp)
+                        KickoffChoice.entries.forEach { k ->
+                            BigButton(k.label, Modifier.fillMaxWidth().padding(bottom = 6.dp), sub = k.blurb) { doSnap { sim.decideKickoff(k) } }
                         }
                     }
                     Pending.Auto, null -> {
@@ -418,11 +450,19 @@ fun GameScreen(vm: AppViewModel) {
         if (paused) {
             PauseOverlay(
                 sim = sim,
+                onReplay = { replayRec = it },
                 onResume = { paused = false },
                 onFullGame = { sim.changeMode(PlayMode.FULL); vm.recordGame(); paused = false; refreshPending() },
                 onSimRest = { paused = false; vm.simRestOfGame() },
                 onQuit = if (vm.exhibition != null) ({ paused = false; vm.quitExhibition() }) else null,
             )
+        }
+        replayRec?.let { r ->
+            val id = vm.clipIdOf(r)
+            @Suppress("UNUSED_VARIABLE") val v = vm.version
+            replayItemOf(r, sim, null, id)?.let { item ->
+                ReplayViewer(item, starred = vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replayRec = null }, startSpeed = if (r.highlightScore >= 40) 0.5f else 1f)
+            }
         }
     }
 }
@@ -620,28 +660,45 @@ internal fun CallGrid(labels: List<String>, extra: String?, onPick: (Int) -> Uni
 }
 
 @Composable
-private fun PauseOverlay(sim: GameSim, onResume: () -> Unit, onFullGame: () -> Unit, onSimRest: () -> Unit, onQuit: (() -> Unit)? = null) {
+private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.PlayRecord) -> Unit, onResume: () -> Unit, onFullGame: () -> Unit, onSimRest: () -> Unit, onQuit: (() -> Unit)? = null) {
     // Pausing hides the field and play menus so it can't be used to study the defense.
-    Column(
-        Modifier.fillMaxSize().background(Pc.NavyDark).clickable(enabled = false) {}.padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-    ) {
+    var tab by remember { mutableStateOf<StatsTab?>(null) }
+    Column(Modifier.fillMaxSize().background(Pc.NavyDark).clickable(enabled = false) {}.padding(horizontal = 16.dp, vertical = 12.dp)) {
         Text("PAUSED", style = PcType.headline.copy(color = Pc.Gold))
         Text("${sim.setup.away.info.abbr} ${sim.awayScore} · ${sim.setup.home.info.abbr} ${sim.homeScore} · ${sim.periodText()} ${GameSim.fmtClock(sim.clock)}", style = PcType.body)
-        Gap(20.dp)
-        BigButton("Resume", Modifier.fillMaxWidth(), gold = true, onClick = onResume)
-        Gap()
-        if (sim.mode == PlayMode.KEY_MOMENTS) {
-            BigButton("Switch to full game", Modifier.fillMaxWidth(), onClick = onFullGame)
-            Gap()
+        Gap(8.dp)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            SmallButton("Menu", Modifier.weight(0.8f), selected = tab == null) { tab = null }
+            StatsTab.entries.forEach { t -> SmallButton(t.label, Modifier.weight(1f), selected = t == tab) { tab = t } }
         }
-        BigButton("Sim the rest of the game", Modifier.fillMaxWidth(), onClick = onSimRest)
-        if (onQuit != null) {
-            Gap()
-            var sure by remember { mutableStateOf(false) }
-            BigButton(if (sure) "Tap again to quit" else "Quit to menu", Modifier.fillMaxWidth(), sub = if (sure) "This game won't be saved" else null) {
-                if (sure) onQuit() else sure = true
+        Gap(8.dp)
+        val t = tab
+        if (t == null) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
+                BigButton("Resume", Modifier.fillMaxWidth(), gold = true, onClick = onResume)
+                Gap()
+                if (sim.mode == PlayMode.KEY_MOMENTS) {
+                    BigButton("Switch to full game", Modifier.fillMaxWidth(), onClick = onFullGame)
+                    Gap()
+                }
+                BigButton("Sim the rest of the game", Modifier.fillMaxWidth(), onClick = onSimRest)
+                if (onQuit != null) {
+                    Gap()
+                    var sure by remember { mutableStateOf(false) }
+                    BigButton(if (sure) "Tap again to quit" else "Quit to menu", Modifier.fillMaxWidth(), sub = if (sure) "This game won't be saved" else null) {
+                        if (sure) onQuit() else sure = true
+                    }
+                }
+                Gap()
+                Text("Box score, play-by-play and the drive chart are in the tabs above. Tap any play with ▶ to watch it again.", style = PcType.small.copy(color = Pc.Muted))
             }
+        } else {
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                GameStats(sim, t, onReplay)
+                Gap(12.dp)
+            }
+            Gap(8.dp)
+            BigButton("Resume", Modifier.fillMaxWidth(), gold = true, onClick = onResume)
         }
     }
 }

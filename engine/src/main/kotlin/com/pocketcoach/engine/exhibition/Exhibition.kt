@@ -44,7 +44,12 @@ data class ExhibitionConfig(
 
 /** An exhibition in progress (setup + every input), rebuilt with [GameSim.replay] like a career game. */
 @Serializable
-data class ExhibitionLive(val config: ExhibitionConfig, val actions: MutableList<GameAction> = mutableListOf())
+data class ExhibitionLive(
+    val config: ExhibitionConfig,
+    val actions: MutableList<GameAction> = mutableListOf(),
+    /** Game-sim rules that recorded [actions]; a game from older rules can't be replayed exactly, so it is dropped. */
+    val rules: Int = com.pocketcoach.engine.sim.GameSim.RULES_VERSION,
+)
 
 /** Everything kept for standalone play, in its own file so it never touches a career save. */
 @Serializable
@@ -215,7 +220,7 @@ object Exhibition {
     fun start(pack: DataPack, cfg: ExhibitionConfig): GameSim = GameSim(setup(pack, cfg))
 
     fun resume(pack: DataPack, live: ExhibitionLive): GameSim? =
-        runCatching { GameSim.replay(setup(pack, live.config), live.actions) }.getOrNull()
+        if (live.rules != GameSim.RULES_VERSION) null else runCatching { GameSim.replay(setup(pack, live.config), live.actions) }.getOrNull()
 
     /** Record a finished daily moment: the streak grows on a win the day after the last one, otherwise restarts. */
     fun recordDaily(save: ExhibitionSave, epochDay: Long, won: Boolean) {

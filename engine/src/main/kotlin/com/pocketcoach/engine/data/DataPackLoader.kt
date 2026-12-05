@@ -20,7 +20,7 @@ import kotlinx.serialization.json.Json
 object DataPackLoader {
     private val json = Json { ignoreUnknownKeys = true }
 
-    private fun text(name: String): String? =
+    fun text(name: String): String? =
         DataPackLoader::class.java.classLoader!!.getResourceAsStream("datapack/$name")?.bufferedReader()?.use { it.readText() }
 
     /** Raw bytes of a file in the pack (logos). */

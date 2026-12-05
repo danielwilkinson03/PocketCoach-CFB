@@ -65,8 +65,11 @@ fun formationSpots(f: Formation): Map<String, FormationSpot> {
     return m
 }
 
-/** One receiver's route: a name and points relative to his start (dx outward, dy downfield). Depth class: 0 screen, 1 short, 2 medium, 3 deep. */
-data class RouteDef(val name: String, val points: List<Pt>, val depth: Int)
+/**
+ * One receiver's route: a name and points relative to his start (dx outward, dy downfield). Depth class: 0 screen, 1 short, 2 medium, 3 deep.
+ * [absolute] routes (drawn in the play editor) use dx = toward the offense's right instead of outward.
+ */
+data class RouteDef(val name: String, val points: List<Pt>, val depth: Int, val absolute: Boolean = false)
 
 object Routes {
     private fun r(name: String, depth: Int, vararg p: Pair<Float, Float>) = RouteDef(name, listOf(Pt(0f, 0f)) + p.map { Pt(it.first, it.second) }, depth)
@@ -97,6 +100,7 @@ object Routes {
     val release = r("Release", 1, 0f to 7f)
 }
 
+@kotlinx.serialization.Serializable
 enum class RunScheme(val label: String) { ZONE("Zone"), GAP("Gap"), OUTSIDE("Outside"), OPTION("Option"), DRAW("Draw") }
 
 /** Run design: which back carries, the hole (x, + = right), and the scheme. */
@@ -113,12 +117,31 @@ data class OffPlay(
     /** QB's progression, first look first. */
     val reads: List<String> = emptyList(),
     val blurb: String = "",
+    /** A trick play built on top of this design (flea flicker, reverse...), or null for a normal play. */
+    val trick: TrickPlay? = null,
+    /** Custom plays: where everyone lines up (after any motion). Null = the formation's standard spots. */
+    val spots: Map<String, FormationSpot>? = null,
+    /** Custom plays: one player in pre-snap motion, from where he first lines up. He ends at his [spots] position. */
+    val motion: PreSnapMotion? = null,
+    /** Custom plays: a run fake before the throw (plays from the playbook use the PLAY_ACTION concept instead). */
+    val playAction: Boolean = false,
 ) {
     val isPass get() = run == null
+    val isCustom get() = id.startsWith(CustomPlays.OFF_PREFIX)
+
+    /** Where everyone lines up at the snap. */
+    fun lineup(): Map<String, FormationSpot> = spots ?: formationSpots(formation)
 }
+
+/** Pre-snap motion: [slot] starts at [from] and jogs to his lineup spot before the snap. */
+data class PreSnapMotion(val slot: String, val from: Pt)
 
 /** Rotate a route for the receiver's side and the play's flip. */
 fun routePoints(def: RouteDef, start: Pt, flipped: Boolean): List<Pt> {
+    if (def.absolute) {
+        val m = if (flipped) -1f else 1f
+        return def.points.map { p -> Pt(start.x + p.x * m, start.y + p.y) }
+    }
     val side = if (start.x == 0f) (if (flipped) -1f else 1f) else start.x.sign
     return def.points.map { p -> Pt(start.x + p.x * side, start.y + p.y) }
 }
@@ -206,6 +229,24 @@ object Playbook {
         run("qb_draw", "QB Draw", OffConcept.QB_OPTION, Formation.EMPTY, Slots.QB, 0f, RunScheme.DRAW, "Spread them out, then the QB runs it up the gut.",
             Slots.X to R.go, Slots.Z to R.go, Slots.SL to R.seam),
         run("qb_sneak", "QB Sneak", OffConcept.QB_OPTION, Formation.GOAL_LINE, Slots.QB, 0.4f, RunScheme.GAP, "Push the pile for a yard."),
+        // Trick plays: big gains when the defense over-commits, disasters when it sniffs them out.
+        pass("flea_flicker", "Flea Flicker", OffConcept.TRICK, Formation.SINGLEBACK, listOf(Slots.Z, Slots.X, Slots.TE), TrickPlay.FLEA_FLICKER.blurb,
+            Slots.X to R.post, Slots.Z to R.go, Slots.TE to R.seam).copy(trick = TrickPlay.FLEA_FLICKER),
+        pass("hb_pass", "HB Pass", OffConcept.TRICK, Formation.I_FORM, listOf(Slots.TE, Slots.Z, Slots.X), TrickPlay.HB_PASS.blurb,
+            Slots.X to R.post, Slots.Z to R.go, Slots.TE to R.corner).copy(trick = TrickPlay.HB_PASS),
+        pass("wr_pass", "WR Reverse Pass", OffConcept.TRICK, Formation.DOUBLES, listOf(Slots.Z, Slots.TE, Slots.SL), TrickPlay.WR_PASS.blurb,
+            Slots.Z to R.post, Slots.TE to R.wheel, Slots.SL to R.drag).copy(trick = TrickPlay.WR_PASS),
+        pass("double_pass", "Double Pass", OffConcept.TRICK, Formation.SHOTGUN, listOf(Slots.Z, Slots.SL, Slots.TE), TrickPlay.DOUBLE_PASS.blurb,
+            Slots.Z to R.go, Slots.SL to R.post, Slots.TE to R.flat).copy(trick = TrickPlay.DOUBLE_PASS),
+        pass("philly_special", "Philly Special", OffConcept.TRICK, Formation.SHOTGUN, listOf(Slots.QB, Slots.SL, Slots.Z), "Direct snap, pitch to the tight end, who throws back to the QB. Built for the goal line.",
+            Slots.QB to R.quickOut, Slots.Z to R.go, Slots.SL to R.corner, Slots.X to R.slant).copy(trick = TrickPlay.PHILLY_SPECIAL),
+        pass("hook_ladder", "Hook and Ladder", OffConcept.TRICK, Formation.DOUBLES, listOf(Slots.X, Slots.Z), TrickPlay.HOOK_AND_LADDER.blurb,
+            Slots.X to R.curl, Slots.SL to R.arrow, Slots.Z to R.go, Slots.TE to R.seam, Slots.RB to R.swing).copy(trick = TrickPlay.HOOK_AND_LADDER),
+        run("reverse", "WR Reverse", OffConcept.TRICK, Formation.SINGLEBACK, Slots.Z, -10f, RunScheme.OUTSIDE, TrickPlay.REVERSE.blurb).copy(trick = TrickPlay.REVERSE),
+        run("double_reverse", "Double Reverse", OffConcept.TRICK, Formation.SINGLEBACK, Slots.Z, -10f, RunScheme.OUTSIDE, TrickPlay.DOUBLE_REVERSE.blurb).copy(trick = TrickPlay.DOUBLE_REVERSE),
+        run("end_around", "End-Around", OffConcept.TRICK, Formation.PISTOL, Slots.Z, -10f, RunScheme.OUTSIDE, TrickPlay.END_AROUND.blurb).copy(trick = TrickPlay.END_AROUND),
+        run("statue", "Statue of Liberty", OffConcept.TRICK, Formation.SINGLEBACK, Slots.RB, -7f, RunScheme.OUTSIDE, TrickPlay.STATUE_OF_LIBERTY.blurb,
+            Slots.X to R.go, Slots.Z to R.go).copy(trick = TrickPlay.STATUE_OF_LIBERTY),
     )
 
     private val byId = offense.associateBy { it.id }

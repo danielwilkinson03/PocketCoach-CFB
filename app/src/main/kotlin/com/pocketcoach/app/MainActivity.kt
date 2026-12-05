@@ -72,6 +72,7 @@ fun App(vm: AppViewModel) {
         Screen.HistoricList -> Screen.Title
         is Screen.HistoricBrief -> if (s.daily) Screen.Title else Screen.HistoricList
         is Screen.Exhibition -> if (s.scenarioId != null) Screen.Scenarios else Screen.Title
+        Screen.Highlights -> Screen.Hub()
         is Screen.CallSheet -> s.back
         is Screen.Pros -> s.back
         is Screen.ProPlayer -> s.back
@@ -83,6 +84,8 @@ fun App(vm: AppViewModel) {
         is Screen.PreviewShow -> s.back
         Screen.Press, Screen.Storylines -> Screen.Hub()
         Screen.Legacy -> Screen.Hub(HubTab.CAREER)
+        Screen.Playbook -> Screen.Hub(HubTab.TEAM)
+        is Screen.Honors -> Screen.Hub(HubTab.CAREER)
         else -> null
     }
     if (parent != null) BackHandler { vm.go(parent) }
@@ -108,6 +111,7 @@ fun App(vm: AppViewModel) {
         Screen.HistoricList -> com.pocketcoach.app.ui.HistoricListScreen(vm)
         is Screen.HistoricBrief -> com.pocketcoach.app.ui.HistoricBriefScreen(vm, s.id, s.daily)
         is Screen.Exhibition -> com.pocketcoach.app.ui.ExhibitionScreen(vm, s.scenarioId)
+        Screen.Highlights -> com.pocketcoach.app.ui.HighlightsScreen(vm)
         is Screen.CallSheet -> com.pocketcoach.app.ui.CallSheetScreen(vm, s.back)
         is Screen.Pros -> com.pocketcoach.app.ui.ProsScreen(vm, s.back)
         is Screen.ProPlayer -> com.pocketcoach.app.ui.ProPlayerScreen(vm, s.id, s.back)
@@ -120,5 +124,8 @@ fun App(vm: AppViewModel) {
         Screen.Press -> com.pocketcoach.app.ui.PressScreen(vm)
         Screen.Storylines -> com.pocketcoach.app.ui.StorylinesScreen(vm)
         Screen.Legacy -> com.pocketcoach.app.ui.LegacyScreen(vm)
+        Screen.Playbook -> com.pocketcoach.app.ui.PlaybookScreen(vm)
+        is Screen.PlayEditor -> com.pocketcoach.app.ui.PlayEditorScreen(vm, s.offense)
+        is Screen.Honors -> com.pocketcoach.app.ui.HonorsScreen(vm, s.tab)
     }
 }

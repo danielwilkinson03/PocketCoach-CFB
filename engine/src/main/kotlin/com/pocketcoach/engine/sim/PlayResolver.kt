@@ -29,6 +29,8 @@ data class PlayResult(
     val passerId: Int? = null,
     /** True when the ball carrier went out of bounds (stops the clock in the last 2 minutes of a half). */
     val outOfBounds: Boolean = false,
+    /** The defender who made the sack or interception (for player stats). */
+    val defenderId: Int? = null,
 )
 
 /** Everything the resolver needs to know about the situation. */
@@ -46,6 +48,8 @@ data class PlayContext(
     val offenseFatigue: Double,
     val defenseFatigue: Double,
     val withAnimation: Boolean = true,
+    /** How many times this offense has already run this play's trick in this game (defenses catch on). */
+    val trickSeen: Int = 0,
     /** Weather and setting (see [GameConditions]). */
     val conditions: GameConditions = GameConditions(),
     /** The offense is on the road. */
@@ -70,8 +74,12 @@ class Slot(val key: String, val label: String, val player: Player, val start: Pt
  * Decides one snap player by player: play design against the defensive call, individual matchups,
  * fatigue and crowd, star power, then real chance. Produces the result and the matching movement.
  */
-class PlayResolver(private val rng: Random) {
-    private val choreo = Choreographer(rng)
+class PlayResolver(
+    private val rng: Random,
+    /** Dice for movement details only. A separate stream means drawing a play never changes what happens next. */
+    private val animRng: Random = rng,
+) {
+    private val choreo = Choreographer(animRng)
 
     private fun gauss(): Double {
         val u1 = rng.nextDouble().coerceAtLeast(1e-9)
@@ -94,7 +102,7 @@ class PlayResolver(private val rng: Random) {
 
     fun offenseSlots(ctx: PlayContext): List<Slot> {
         val o = ctx.offense
-        val spots = formationSpots(ctx.call.formation)
+        val spots = ctx.call.play.lineup()
         val ol = o.ol
         val wr = o.wrs
         val te = o.starters(com.pocketcoach.engine.model.Position.TE, 3)
@@ -227,7 +235,10 @@ class PlayResolver(private val rng: Random) {
         val off = offenseSlots(ctx)
         val def = defenseSlots(ctx, look, off)
         val play = ctx.call.play
-        val result = if (play.isPass) pass(ctx, off, def) else run(ctx, off, def)
+        val result = (if (play.isPass) pass(ctx, off, def) else run(ctx, off, def)).let { r ->
+            val m = play.motion
+            if (m == null || r.anim == null) r else r.copy(anim = withMotion(r.anim, m, off, ctx.call.flipped))
+        }
 
         if (result.type != PlayType.PENALTY && chance(0.035)) {
             val holding = !play.isPass || chance(0.6)
@@ -245,6 +256,28 @@ class PlayResolver(private val rng: Random) {
             } else result
         }
         return result
+    }
+
+    /**
+     * Pre-snap motion: hold everyone still while the man in motion jogs from where he first lined up
+     * to his spot, then play the snap exactly as resolved.
+     */
+    private fun withMotion(anim: PlayAnim, m: PreSnapMotion, off: List<Slot>, flipped: Boolean): PlayAnim {
+        val slotIdx = off.indexOfFirst { it.key == m.slot }
+        if (slotIdx < 0 || slotIdx >= anim.tracks.size) return anim
+        val track = anim.tracks[slotIdx]
+        if (!track.offense) return anim
+        val to = track.points.first()
+        val from = if (flipped) flipPt(m.from) else m.from
+        val dist = from.dist(to)
+        if (dist < 0.5f) return anim
+        val n = ((dist / 6.5f) / anim.dt).toInt().coerceIn(4, 40) + 3 // jog at ~6.5 yd/s, then a short set
+        val tracks = anim.tracks.mapIndexed { i, t ->
+            val pre = if (i == slotIdx) List(n) { k -> lerp(from, to, (k.toFloat() / (n - 3)).coerceAtMost(1f)) }
+            else List(n) { t.points.first() }
+            t.copy(points = pre + t.points)
+        }
+        return anim.copy(tracks = tracks, ball = List(n) { anim.ball.first() } + anim.ball)
     }
 
     // ---------- helpers ----------
@@ -275,6 +308,7 @@ class PlayResolver(private val rng: Random) {
      * Four Verticals stresses Cover 3, a draw punishes a blitz, a counter beats a slanting line.
      */
     private fun designEdge(play: OffPlay, d: DefPlay): Double {
+        if (play.isCustom) return CustomPlays.designEdge(play, d)
         val c3 = d.id.startsWith("c3") || d.id == "fire_zone" || d.id == "pinch" || d.id == "stunt_fill" || d.id == "robber_44"
         val c2 = d.id == "c2_zone" || d.id == "tampa2"
         val c4 = d.id == "c4" || d.id == "prevent"
@@ -309,7 +343,8 @@ class PlayResolver(private val rng: Random) {
     }
 
     private fun edgeFor(ctx: PlayContext) =
-        Matchups.edge(ctx.call.concept, ctx.defCall) * 0.8 + designEdge(ctx.call.play, ctx.defPlay) + planEdge(ctx) - ctx.familiarity
+        Matchups.edge(if (ctx.call.play.trick?.isPass == false) OffConcept.OUTSIDE_RUN else ctx.call.concept, ctx.defCall) * 0.8 +
+            designEdge(ctx.call.play, ctx.defPlay) + planEdge(ctx) - ctx.familiarity
 
     private fun clampYards(ctx: PlayContext, y: Int): Int = y.coerceIn(-ctx.ballOn, 100 - ctx.ballOn)
 
@@ -322,22 +357,30 @@ class PlayResolver(private val rng: Random) {
         val rd = play.run!!
         val c = play.concept
         val qb = off.first { it.key == Slots.QB }
-        val edge = edgeFor(ctx)
+        val trick = play.trick?.takeIf { !it.isPass }
+        val tr = trick?.let { readTrick(ctx, it, def) }
+        val edge = edgeFor(ctx) + (tr?.let { 1.3 * it.bite } ?: 0.0)
         val flipSign = if (ctx.call.flipped) -1f else 1f
-        val holeX = rd.holeX * flipSign
+        val trickCarrier: Slot? = trick?.let { t -> trickRunCarrier(t, rd, off) }
+        // Reverses and end-arounds finish on the side away from where the receiver lined up.
+        val holeX = if (trickCarrier != null && trick != TrickPlay.STATUE_OF_LIBERTY) {
+            -(if (trickCarrier.start.x == 0f) 1f else trickCarrier.start.x.sign) * abs(rd.holeX).coerceIn(6f, 12f)
+        } else rd.holeX * flipSign
 
-        val option = rd.scheme == RunScheme.OPTION
+        val option = trick == null && rd.scheme == RunScheme.OPTION
         val readCrash = ctx.defCall == DefCall.RUN_STUFF || ctx.defCall == DefCall.BLITZ
         val qbKeeps = when {
+            trick != null -> false
             rd.carrier == Slots.QB -> true
             option -> chance(0.35 + (if (readCrash) 0.25 else 0.0) + (qb.player.ratings.decisions - 60) / 200.0)
             else -> false
         }
         // Speed option: QB may pitch instead.
         val pitch = play.id == "speed_option" && chance(0.45)
-        val designed = off.first { it.key == rd.carrier }
+        val designed = trickCarrier ?: off.first { it.key == rd.carrier }
         val rbSlot = off.first { it.key == Slots.RB }
         val carrier = when {
+            trickCarrier != null -> trickCarrier
             pitch -> rbSlot
             option && !qbKeeps -> designed
             qbKeeps -> qb
@@ -354,7 +397,8 @@ class PlayResolver(private val rng: Random) {
         // Numbers in the box: extra blockers (2-TE, fullback) help, an 8-man box hurts.
         val boxCount = def.count { it.start.y < 6f && abs(it.start.x) < 9f }
         val blockerCount = blockers.size
-        val numbers = (blockerCount - boxCount) * 0.25
+        // Box numbers don't matter on a reverse: the play goes where the box isn't.
+        val numbers = if (trick != null && trick != TrickPlay.STATUE_OF_LIBERTY) 0.0 else (blockerCount - boxCount) * 0.25
         val trench = soft((block - front) / 36.0, 0.7) + numbers
 
         val side = holeX.sign
@@ -387,16 +431,31 @@ class PlayResolver(private val rng: Random) {
         val broke = !shortYardage && yards > 3 && chance(breakP)
         if (broke) yards += 8 + (rng.nextDouble() * rng.nextDouble() * 70).toInt()
         if (qbKeeps && carrier === qb && !shortYardage) yards += ((qb.player.ratings.speed - 70) / 10.0).roundToInt()
+        var botched = false
+        if (trick != null && tr != null) {
+            // Sniffed out: the backside defender is waiting and the play goes backwards in a hurry.
+            if (tr.sniffed && chance(0.4)) yards = -rng.nextInt(4, 12)
+            botched = exchangeFumbled(trick, trickRunHandlers(trick, off, carrier))
+        }
         yards = clampYards(ctx, yards)
 
-        val fumble = chance(0.011 * (1.0 + soft((70 - cr.carrying) / 60.0, 0.35)) * (if (ctx.defCall == DefCall.RUN_STUFF) 1.2 else 1.0) * ctx.conditions.fumbleMult(ctx.offenseIsAway))
+        val fumble = chance(0.011 * (1.0 + soft((70 - cr.carrying) / 60.0, 0.35)) * (if (ctx.defCall == DefCall.RUN_STUFF) 1.2 else 1.0) * ctx.conditions.fumbleMult(ctx.offenseIsAway)) || botched
         val td = ctx.ballOn + yards >= 100
         val outOfBounds = !td && !fumble && abs(holeX) > 5f && yards > 4 && chance(if (ctx.hurryUp) 0.5 else 0.25)
         val bigHit = chance(0.12) || (yards <= 0 && chance(0.3))
 
         val name = carrier.player.shortName
         val dir = if (holeX < -1) "left" else if (holeX > 1) "right" else "up the middle"
-        val text = when {
+        val trickName = trick?.label?.lowercase()
+        val text = if (trick != null) when {
+            botched -> "${play.name}: the exchange is botched! The defense falls on it."
+            fumble -> "${play.name}: $name fumbles! The defense recovers."
+            td -> "${play.name}: $name takes the $trickName ${100 - ctx.ballOn} yards for a TOUCHDOWN!"
+            tr?.sniffed == true && yards < 0 -> "They sniffed out the $trickName! $name dropped for a loss of ${-yards}."
+            yards < 0 -> "${play.name}: $name caught behind the line, loss of ${-yards}."
+            yards == 0 -> "${play.name}: $name strung out, no gain."
+            else -> "${play.name}: $name around the $dir edge for $yards yard${if (yards == 1) "" else "s"}${if (outOfBounds) ", out of bounds" else ""}."
+        } else when {
             fumble -> "$name fumbles! The defense recovers."
             td -> "${play.name}: $name runs it in from ${100 - ctx.ballOn} out. TOUCHDOWN!"
             pitch && yards > 0 -> "${play.name}: ${qb.player.shortName} pitches to $name, $yards yard${if (yards == 1) "" else "s"}${if (outOfBounds) ", out of bounds" else ""}."
@@ -406,13 +465,15 @@ class PlayResolver(private val rng: Random) {
             else -> "${play.name}: $name runs $dir for $yards yard${if (yards == 1) "" else "s"}${if (outOfBounds) ", out of bounds" else ""}."
         }
 
-        val anim = if (ctx.withAnimation) animateRun(ctx, off, def, carrier, designed, holeX, yards, td, outOfBounds, qbKeeps, pitch) else null
+        val anim = if (!ctx.withAnimation) null
+        else if (trick != null) animateTrickRun(ctx, off, def, carrier, trick, holeX, yards, td, outOfBounds)
+        else animateRun(ctx, off, def, carrier, designed, holeX, yards, td, outOfBounds, qbKeeps, pitch)
         return PlayResult(
             type = if (fumble) PlayType.FUMBLE_LOST else PlayType.RUN,
             yards = yards,
             text = text,
             clockStops = outOfBounds || fumble || td,
-            durationSeconds = (5 + abs(yards) / 6).coerceAtMost(12),
+            durationSeconds = (5 + abs(yards) / 6 + (if (trick != null) 1 else 0)).coerceAtMost(12),
             anim = anim,
             turnoverReturn = if (fumble) rng.nextInt(0, 6) else 0,
             bigHit = bigHit,
@@ -432,8 +493,8 @@ class PlayResolver(private val rng: Random) {
         val underCenter = qb.start.y > -2f
         val endY = if (td) (100 - ctx.ballOn) + 1.5f else yards.toFloat()
         val drift = when {
-            yards > 8 -> side * min(yards * 0.35f, 14f) + (rng.nextFloat() - 0.5f) * 4f
-            else -> (rng.nextFloat() - 0.5f) * 2f
+            yards > 8 -> side * min(yards * 0.35f, 14f) + (animRng.nextFloat() - 0.5f) * 4f
+            else -> (animRng.nextFloat() - 0.5f) * 2f
         }
         var endX = clampX(holeX * 1.15f + drift)
         if (oob) endX = 26.6f * (if (endX == 0f) side else endX.sign)
@@ -474,7 +535,7 @@ class PlayResolver(private val rng: Random) {
             wps += holePt
             if (endY > 4f) {
                 // Second-level cut: zone runs sometimes cut back.
-                val cutback = play.run?.scheme == RunScheme.ZONE && rng.nextFloat() < 0.35f
+                val cutback = play.run?.scheme == RunScheme.ZONE && animRng.nextFloat() < 0.35f
                 val cx = if (cutback) holeX - side * 3f else holeX + side * 1.5f
                 wps += Pt(clampX(cx), min(endY, 5f))
             }
@@ -542,8 +603,12 @@ class PlayResolver(private val rng: Random) {
             val s = off.firstOrNull { it.key == k } ?: return@mapNotNull null
             val wide = abs(s.start.x) > 15f
             val jam = if (pressCorners && wide) 0.25f * (1f - s.player.ratings.release / 120f) else 0f
-            val pts = routePoints(r, s.start, ctx.call.flipped).drop(1).map { Pt(clampX(it.x), it.y) }
+            // A quarterback running a route (Philly Special) first drifts up behind the tackle, then releases.
+            val base = if (k == Slots.QB) Pt(if (ctx.call.flipped) -3.5f else 3.5f, -1.3f) else s.start
+            val pts = (if (k == Slots.QB) listOf(base) else emptyList()) +
+                routePoints(r, base, ctx.call.flipped).drop(1).map { Pt(clampX(it.x), it.y) }
             val delay = when {
+                k == Slots.QB -> 1.0f // Philly Special: the QB slips out after the pitch
                 r.depth == 0 && k == Slots.RB -> 0.6f // screens: sell the block first
                 r.depth == 0 && s.label == "TE" -> 0.7f
                 else -> 0.05f + jam
@@ -558,8 +623,9 @@ class PlayResolver(private val rng: Random) {
         val under = qb.start.y > -2f
         val flip = if (ctx.call.flipped) -1f else 1f
         val wps: List<Pt> = when {
+            play.trick == TrickPlay.HOOK_AND_LADDER -> listOf(Pt(0f, qb.start.y - (if (under) 5.0f else 2.2f)))
             play.id == "pa_boot" -> listOf(Pt(1.2f * flip, qb.start.y - 1.5f), Pt(-8f * flip, -6.5f))
-            c == OffConcept.PLAY_ACTION -> listOf(Pt(0.9f * flip, qb.start.y - (if (under) 1.8f else 0.3f)), Pt(0f, if (under) -7.5f else -7.2f))
+            c == OffConcept.PLAY_ACTION || play.playAction -> listOf(Pt(0.9f * flip, qb.start.y - (if (under) 1.8f else 0.3f)), Pt(0f, if (under) -7.5f else -7.2f))
             c == OffConcept.SCREEN -> listOf(Pt(0f, qb.start.y - (if (under) 4.5f else 2.5f)))
             c == OffConcept.QUICK_PASS -> listOf(Pt(0f, qb.start.y - (if (under) 2.8f else 1.0f)))
             c == OffConcept.MEDIUM_PASS -> listOf(Pt(0f, qb.start.y - (if (under) 5.0f else 2.2f)))
@@ -573,31 +639,42 @@ class PlayResolver(private val rng: Random) {
         val c = play.concept
         val dp = ctx.defPlay
         val screen = c == OffConcept.SCREEN
-        val qbSlot = off.first { it.key == Slots.QB }
+        val realQb = off.first { it.key == Slots.QB }
+        val trick = play.trick?.takeIf { it.isPass }
+        val tr = trick?.let { readTrick(ctx, it, def) }
+        // On a trick pass the thrower may be the back, a receiver or the tight end ("qb" below means the thrower).
+        val qbSlot = trick?.let { t -> off.firstOrNull { it.key == t.passer } } ?: realQb
         val qb = qbSlot.player
-        val qr = qb.ratings
+        val nonQbThrower = qbSlot !== realQb
+        val qr = if (nonQbThrower) trickThrower(qb.ratings) else qb.ratings
         val qm = fatigueMult(qb, ctx.offenseFatigue)
         val edge = edgeFor(ctx)
         val press = dp.man && (dp.category == DefCall.MAN_PRESS || dp.category == DefCall.BLITZ || dp.category == DefCall.GOAL_LINE)
-        val routes = routesFor(ctx, off, press)
+        val routes = routesFor(ctx, off, press).filter { it.slot.key != qbSlot.key }
         val routeKeys = routes.map { it.slot.key }.toSet()
-        val man = manFor(ctx, def, routes.map { it.slot })
+        // Nobody is assigned to cover the quarterback on a throwback, unless the defense saw it coming.
+        val man = manFor(ctx, def, routes.map { it.slot }.filter { it.key != Slots.QB || tr?.sniffed == true })
         val zones = zonesFor(ctx, off)
+        val setup = if (trick != null && trick != TrickPlay.HOOK_AND_LADDER) trickPassSetup(ctx, off, trick, qbSlot) else null
+        val tReady = setup?.tReady ?: 0f
+        val trickDelay = trick?.let { trickDelay(it) } ?: 0.0
 
         // Protection: linemen plus anyone who stays in, against the rushers.
-        val blockers = off.filter { it.key != Slots.QB && it.key !in routeKeys }
+        val blockers = off.filter { it.key != Slots.QB && it.key != qbSlot.key && it.key !in routeKeys }
         val rushGroup = def.filter { it.key in dp.rushers }
         val protect = blockers.map {
             (if (it.label == "OL") it.player.ratings.passBlock else it.player.ratings.blocking) * fatigueMult(it.player, ctx.offenseFatigue)
-        }.average() + (if (c == OffConcept.PLAY_ACTION) 3.0 else 0.0) - (if (ctx.silentCount) 3.0 else 0.0)
+        }.average() + (if (c == OffConcept.PLAY_ACTION || play.playAction) 3.0 else 0.0) - (if (ctx.silentCount) 3.0 else 0.0)
         // A roaring home crowd gets its pass rush off the ball first.
         val crowdJump = if (ctx.offenseIsAway) ctx.hostileCrowd * 3.0 else 0.0
         val rush = rushGroup.map { it.player.ratings.passRush * fatigueMult(it.player, ctx.defenseFatigue) }.average() + crowdJump
         val unblocked = (rushGroup.size - blockers.size).coerceAtLeast(0)
         val extraBlock = (blockers.size - rushGroup.size).coerceAtLeast(0)
         val timeToPressure = (2.75 + soft((protect - rush) / 36.0, 0.3) - (rushGroup.size - 4) * 0.35 - unblocked * 0.45 + extraBlock * 0.15 + gauss() * 0.6)
-            .coerceAtLeast(0.9)
-        val needed = when (c) {
+            .coerceAtLeast(0.9) +
+            // The fake freezes the rush (unless they read it).
+            (if (tr != null) trickDelay * 0.55 + (if (!tr.sniffed) 0.4 * tr.bite.coerceAtLeast(0.0) else 0.0) else 0.0)
+        val needed = if (trick != null) (if (trick == TrickPlay.HOOK_AND_LADDER) 2.3 else 2.7) + trickDelay else when (c) {
             OffConcept.QUICK_PASS -> 1.6
             OffConcept.MEDIUM_PASS -> 2.5
             OffConcept.DEEP_SHOT -> 3.0
@@ -616,7 +693,8 @@ class PlayResolver(private val rng: Random) {
             val manDef = man.entries.firstOrNull { it.value == r.slot.key }?.key?.let { k -> def.first { it.key == k } }
             val zoneDef = if (!dp.man || manDef == null) zones.entries.filter { it.key !in dp.rushers }
                 .minByOrNull { it.value.dist(spot) }?.let { e -> def.first { it.key == e.key } } else null
-            val uncovered = dp.man && manDef == null
+            // Custom defenses can mix man and zone: a receiver nobody mans up is only free if no zone sits near him either.
+            val uncovered = dp.man && manDef == null && (!dp.id.startsWith(CustomPlays.DEF_PREFIX) || zoneDef == null)
             val cover = manDef ?: zoneDef ?: def.filter { it.key !in dp.rushers }.minBy { it.start.dist(spot) }
             val cvr = cover.player.ratings
             val cm = fatigueMult(cover.player, ctx.defenseFatigue)
@@ -636,7 +714,12 @@ class PlayResolver(private val rng: Random) {
             val rightShade = DefTendency.RIGHT_CB_SHADES_INSIDE in ctx.defense.defTendencies && cover.key == "CB_R"
             if ((leftShade || rightShade) && outsideBreak) open += 1.1 +
                 if (GamePlanPoint.ATTACK_SHADING_CORNER in ctx.offense.gamePlan) 0.4 else 0.0
-            if (DefTendency.SAFETY_BITES_RUN in ctx.defense.defTendencies && c == OffConcept.PLAY_ACTION && r.depthClass == 3) open += 1.2
+            if (DefTendency.SAFETY_BITES_RUN in ctx.defense.defTendencies && (c == OffConcept.PLAY_ACTION || play.playAction) && r.depthClass == 3) open += 1.2
+            if (tr != null) {
+                // Defenders who bit on the fake leave receivers behind them; a sniffed-out trick is blanketed.
+                open += if (r.depthClass >= 2) (tr.bite - 0.5) * 1.5 else tr.bite * 0.6
+                if (trick == TrickPlay.PHILLY_SPECIAL && r.slot.key == Slots.QB && !tr.sniffed) open += 1.0
+            }
             val read = play.reads.indexOf(r.slot.key).let { if (it < 0) 9 else it }
             Option(r, cover, open, read)
         }.ifEmpty {
@@ -648,26 +731,39 @@ class PlayResolver(private val rng: Random) {
         val ordered = options.sortedBy { it.read }
         val threshold = 0.35
         val seen = ordered.map { it to it.open + gauss() * noise * 0.5 }
-        val pick = seen.firstOrNull { it.second >= threshold && it.first.read < 9 }?.first
+        // A back or receiver throwing a trick pass is locked onto his first target.
+        val pick = if (nonQbThrower) ordered.first() else seen.firstOrNull { it.second >= threshold && it.first.read < 9 }?.first
             ?: seen.maxBy { it.second - it.first.read * 0.08 }.first
 
         val pressured = !screen && timeToPressure < needed
         val rusher = rushGroup.maxByOrNull { it.player.ratings.passRush + rng.nextInt(20) } ?: def.first()
-        val qbPath = qbDropPath(ctx, qbSlot)
+        val qbPath = setup?.passerPath ?: qbDropPath(ctx, qbSlot)
+        val extra = setup?.extra ?: emptyMap()
+        val preBall = setup?.ball
+        if (trick != null && exchangeFumbled(trick, trickPassHandlers(trick, off))) {
+            val tLoose = (if (setup != null) tReady else 1.2f).coerceAtLeast(0.6f)
+            val y = clampYards(ctx, qbPath.at(tLoose).y.roundToInt().coerceAtMost(-1) - rng.nextInt(0, 3))
+            return PlayResult(
+                PlayType.FUMBLE_LOST, y, "${play.name}: the exchange is botched! ${rusher.player.shortName} falls on it.", clockStops = true,
+                durationSeconds = 5,
+                anim = if (ctx.withAnimation) animateSack(ctx, off, def, routes, qbPath, rusher, tLoose, y, man, zones, qbSlot.key, extra, preBall, tReady) else null,
+                turnoverReturn = rng.nextInt(0, 4), ballCarrierId = qb.id,
+            )
+        }
         if (pressured) {
             val pocket = (qr.decisions + qr.speed) / 2.0
             val sackP = (0.30 - soft((pocket - rush) / 300.0, 0.08)).coerceIn(0.15, 0.45)
             when {
                 chance(sackP) -> {
-                    val tSack = (timeToPressure + 0.35).toFloat()
+                    val tSack = (timeToPressure + 0.35).toFloat().coerceAtLeast(tReady + 0.25f)
                     val y = clampYards(ctx, qbPath.at(tSack).y.roundToInt().coerceAtMost(-2) - rng.nextInt(0, 3))
                     val strip = chance(0.08 * ctx.conditions.fumbleMult(ctx.offenseIsAway))
                     val text = if (strip) "${rusher.player.shortName} strip-sacks ${qb.shortName}! Defense recovers."
                     else "${qb.shortName} sacked by ${rusher.player.shortName} for a loss of ${-y}."
                     return PlayResult(
                         if (strip) PlayType.FUMBLE_LOST else PlayType.SACK, y, text, clockStops = strip,
-                        durationSeconds = 5, anim = if (ctx.withAnimation) animateSack(ctx, off, def, routes, qbPath, rusher, tSack, y, man, zones) else null,
-                        bigHit = true, ballCarrierId = qb.id, passerId = qb.id,
+                        durationSeconds = 5, anim = if (ctx.withAnimation) animateSack(ctx, off, def, routes, qbPath, rusher, tSack, y, man, zones, qbSlot.key, extra, preBall, tReady) else null,
+                        bigHit = true, ballCarrierId = qb.id, passerId = qb.id, defenderId = rusher.player.id,
                     )
                 }
                 qr.speed >= 70 && chance(0.5) -> {
@@ -679,17 +775,18 @@ class PlayResolver(private val rng: Random) {
                     val text = if (td) "${qb.shortName} escapes and scrambles in for a TOUCHDOWN!" else "${qb.shortName} flushed out, scrambles for $y${if (oob) " and steps out" else ""}."
                     return PlayResult(
                         PlayType.SCRAMBLE, y, text, clockStops = oob || td, durationSeconds = 6,
-                        anim = if (ctx.withAnimation) animateScramble(ctx, off, def, routes, qbPath, y, timeToPressure.toFloat(), td, oob, man, zones) else null,
+                        anim = if (ctx.withAnimation) animateScramble(ctx, off, def, routes, qbPath, y, timeToPressure.toFloat().coerceAtLeast(tReady + 0.2f), td, oob, man, zones, qbSlot.key, extra, preBall, tReady) else null,
                         ballCarrierId = qb.id, passerId = qb.id, outOfBounds = oob,
                     )
                 }
                 chance(0.25) -> {
-                    val tThrow = timeToPressure.toFloat()
+                    val tThrow = timeToPressure.toFloat().coerceAtLeast(tReady + 0.2f)
                     val side = if (pick.route.slot.start.x < 0) -1f else 1f
                     val away = Pt(side * 28f, max(2f, pick.route.at(tThrow).y))
                     return PlayResult(
                         PlayType.INCOMPLETE, 0, "Pressure! ${qb.shortName} throws it away.", clockStops = true, durationSeconds = 5,
-                        anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, pick.route, pick.cover, tThrow, away, PassResult.THROWN_AWAY, 0, 0, man, zones) else null,
+                        anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, pick.route, pick.cover, tThrow, away, PassResult.THROWN_AWAY, 0, 0, man, zones,
+                            passerKey = qbSlot.key, extra = extra, preBall = preBall, tReady = tReady) else null,
                         passerId = qb.id,
                     )
                 }
@@ -697,7 +794,8 @@ class PlayResolver(private val rng: Random) {
         }
 
         // The throw.
-        val tThrow = if (pressured) timeToPressure.toFloat() else needed.toFloat().coerceAtMost(pick.route.path.duration + 0.4f)
+        val tThrow = (if (pressured) timeToPressure.toFloat() else needed.toFloat().coerceAtMost(pick.route.path.duration + 0.4f))
+            .coerceAtLeast(tReady + 0.15f)
         val from = qbPath.at(tThrow)
         var air = 0.35f + pick.route.at(tThrow).dist(from) / 22f
         air = 0.35f + pick.route.at(tThrow + air).dist(from) / 22f
@@ -712,7 +810,9 @@ class PlayResolver(private val rng: Random) {
         // Both are measured against the defenders on the field, so two weak teams still play recognizable football.
         val cvr = pick.cover.player.ratings
         val accEdge = soft((acc - (cvr.zoneCoverage + cvr.manCoverage) / 2.0) * 0.0025, 0.06)
-        val handsEdge = soft((recv.ratings.catching - cvr.ballSkills) * 0.0015, 0.025)
+        // A quarterback catching a throwback has soft hands enough, whatever his card says.
+        val recvCatch = if (recv.id == realQb.player.id) max(recv.ratings.catching, 60) else recv.ratings.catching
+        val handsEdge = soft((recvCatch - cvr.ballSkills) * 0.0015, 0.025)
         val baseP = when {
             screen -> 0.8
             depth < 6 -> 0.66
@@ -720,9 +820,10 @@ class PlayResolver(private val rng: Random) {
             depth < 25 -> 0.38
             else -> 0.30
         }
+        val trickP = if (tr == null) 0.0 else if (tr.sniffed) -0.08 else 0.06 * (tr.bite - 0.3)
         // Defenders who've seen this exact play all day jump the route.
         val jump = ctx.familiarity.coerceAtLeast(0.0)
-        val pComplete = (baseP + 0.05 + soft(pick.open * 0.05, 0.06) + accEdge + handsEdge - ctx.conditions.catchPenalty(ctx.offenseIsAway) - jump * 0.07)
+        val pComplete = (baseP + 0.05 + soft(pick.open * 0.05, 0.06) + accEdge + handsEdge - ctx.conditions.catchPenalty(ctx.offenseIsAway) + trickP - jump * 0.07)
             .coerceIn(0.05, 0.88)
         val cover = pick.cover
         val pInt = ((0.016 + (if (depth >= 15) 0.02 else 0.0)) * (1.0 - pick.open * 0.22).coerceAtLeast(0.2) *
@@ -737,8 +838,9 @@ class PlayResolver(private val rng: Random) {
             else "INTERCEPTED! ${cover.player.shortName} jumps the ${pick.route.def.name.lowercase()}."
             return PlayResult(
                 PlayType.INTERCEPTION, depth.coerceAtMost(100 - ctx.ballOn), text, clockStops = true, durationSeconds = 6,
-                anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, pick.route, cover, tThrow, catchPt, PassResult.INTERCEPTED, 0, ret, man, zones, air) else null,
-                turnoverReturn = ret, passerId = qb.id,
+                anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, pick.route, cover, tThrow, catchPt, PassResult.INTERCEPTED, 0, ret, man, zones, air,
+                    passerKey = qbSlot.key, extra = extra, preBall = preBall, tReady = tReady) else null,
+                turnoverReturn = ret, passerId = qb.id, defenderId = cover.player.id,
             )
         }
         if (roll < pInt + pComplete) {
@@ -753,14 +855,41 @@ class PlayResolver(private val rng: Random) {
             if (chance(0.04 + pick.open * 0.02 + (rr.speed - 80) / 400.0)) yac += 10 + rng.nextDouble() * rng.nextDouble() * 60
             if (!dp.man && depth >= 15) yac -= 2
             var total = (depth + yac.coerceAtLeast(0.0) * ctx.conditions.footing).roundToInt()
+            // Hook and ladder: the catcher pitches to a teammate running past him.
+            var ladder: Route? = null
+            var ladderLost = false
+            var ladderLoose = false
+            if (trick == TrickPlay.HOOK_AND_LADDER) {
+                val tLat = tThrow + air + 0.45f
+                val trailer = routes.filter { it !== pick.route }.minByOrNull { it.at(tLat).dist(catchPt) }
+                    ?.takeIf { it.at(tLat).dist(catchPt) < 9f }
+                if (trailer != null) {
+                    if (chance(0.07 + (100 - recv.ratings.awareness) / 1000.0)) {
+                        ladderLost = chance(0.55)
+                        ladderLoose = true
+                        total = depth
+                    } else {
+                        ladder = trailer
+                        total = depth + (4 + gauss() * 4 + (tr?.bite ?: 0.0) * 2).roundToInt().coerceAtLeast(0)
+                        if (chance(0.10 + 0.05 * (tr?.bite ?: 0.0))) total += 15 + (rng.nextDouble() * 50).toInt()
+                    }
+                }
+            }
             total = clampYards(ctx, total)
-            val fumble = chance(0.006 * ctx.conditions.fumbleMult(ctx.offenseIsAway))
+            val fumble = chance(0.006 * ctx.conditions.fumbleMult(ctx.offenseIsAway)) || ladderLost
             val td = ctx.ballOn + total >= 100
-            val oob = !fumble && !td && chance(
+            val oob = !fumble && !td && !ladderLoose && chance(
                 if (ctx.hurryUp) (if (abs(catchPt.x) > 12) 0.65 else 0.2) else if (abs(catchPt.x) > 15) 0.35 else 0.08,
             )
+            val ladderName = ladder?.slot?.player?.shortName
             val text = when {
+                ladderLost -> "${play.name}: ${recv.shortName} pitches it... it's loose! The defense recovers."
                 fumble -> "${recv.shortName} catches it but fumbles! Defense recovers."
+                ladderLoose -> "${play.name}: ${recv.shortName}'s pitch hits the turf, but the offense falls on it. $total yards."
+                ladderName != null && td -> "${play.name}: ${recv.shortName} catches, laterals to $ladderName... TOUCHDOWN! ${100 - ctx.ballOn} yards."
+                ladderName != null -> "${play.name}: ${recv.shortName} catches and pitches to $ladderName, $total yards${if (oob) ", out of bounds" else ""}."
+                trick != null && td -> "${play.name}: ${qb.shortName} throws to ${recv.shortName}... TOUCHDOWN! ${100 - ctx.ballOn} yards on the ${trick.label.lowercase()}."
+                trick != null && nonQbThrower -> "${play.name}: ${qb.shortName} throws to ${recv.shortName}, $total yard${if (total == 1) "" else "s"}${if (oob) ", out of bounds" else ""}."
                 td -> "${play.name}: ${qb.shortName} finds ${recv.shortName}... TOUCHDOWN! ${100 - ctx.ballOn} yards."
                 else -> "${play.name}: ${qb.shortName} to ${recv.shortName} on the ${pick.route.def.name.lowercase()}, $total yard${if (total == 1) "" else "s"}${if (oob) ", out of bounds" else ""}."
             }
@@ -768,7 +897,8 @@ class PlayResolver(private val rng: Random) {
                 if (fumble) PlayType.FUMBLE_LOST else PlayType.PASS_COMPLETE, total, text, clockStops = oob || td || fumble,
                 durationSeconds = (6 + total / 8).coerceAtMost(12),
                 anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, pick.route, cover, tThrow, catchPt,
-                    if (td) PassResult.TOUCHDOWN else if (oob) PassResult.COMPLETE_OOB else PassResult.COMPLETE, total, 0, man, zones, air) else null,
+                    if (td) PassResult.TOUCHDOWN else if (oob) PassResult.COMPLETE_OOB else PassResult.COMPLETE, total, 0, man, zones, air,
+                    passerKey = qbSlot.key, extra = extra, preBall = preBall, tReady = tReady, ladder = ladder) else null,
                 bigHit = chance(0.15), ballCarrierId = recv.id, passerId = qb.id, outOfBounds = oob,
             )
         }
@@ -779,7 +909,8 @@ class PlayResolver(private val rng: Random) {
         }
         return PlayResult(
             PlayType.INCOMPLETE, 0, "${play.name}: ${qb.shortName} looking for ${recv.shortName}, incomplete, $why.", clockStops = true, durationSeconds = 5,
-            anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, pick.route, cover, tThrow, catchPt, PassResult.INCOMPLETE, 0, 0, man, zones, air) else null,
+            anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, pick.route, cover, tThrow, catchPt, PassResult.INCOMPLETE, 0, 0, man, zones, air,
+                passerKey = qbSlot.key, extra = extra, preBall = preBall, tReady = tReady) else null,
             passerId = qb.id,
         )
     }
@@ -787,19 +918,26 @@ class PlayResolver(private val rng: Random) {
     private enum class PassResult { COMPLETE, COMPLETE_OOB, TOUCHDOWN, INCOMPLETE, INTERCEPTED, THROWN_AWAY }
 
     private fun concat(a: SampledPath, untilT: Float, b: SampledPath): SampledPath {
-        val n = ((untilT / a.dt).toInt() + 1).coerceIn(1, a.pts.size)
-        return SampledPath(a.dt, a.pts.take(n) + b.pts.drop(1))
+        val n = ((untilT / a.dt).toInt() + 1).coerceAtLeast(1)
+        // If the first path already ended (receiver finished his route), he waits at its end until [untilT].
+        val head = if (n <= a.pts.size) a.pts.take(n) else a.pts + List(n - a.pts.size) { a.pts.last() }
+        return SampledPath(a.dt, head + b.pts.drop(1))
     }
 
     private fun animatePass(
         ctx: PlayContext, off: List<Slot>, def: List<Slot>, routes: List<Route>, qbPath: SampledPath, target: Route, cover: Slot,
         tThrow: Float, catchPt: Pt, result: PassResult, totalYards: Int, intReturn: Int,
         man: Map<String, String>, zones: Map<String, Pt>, airTime: Float? = null,
+        passerKey: String = Slots.QB, extra: Map<String, SampledPath> = emptyMap(), preBall: ((Float) -> Pt)? = null, tReady: Float = 0f,
+        ladder: Route? = null,
     ): PlayAnim {
         val air = airTime ?: (0.35f + catchPt.dist(qbPath.at(tThrow)) / 22f)
         val tCatch = tThrow + air
         val fixed = mutableMapOf<String, SampledPath>()
-        fixed[Slots.QB] = qbPath
+        fixed.putAll(extra)
+        fixed[passerKey] = qbPath
+        var carrierKey = target.slot.key
+        var tCarry = tCatch
         val completed = result == PassResult.COMPLETE || result == PassResult.COMPLETE_OOB || result == PassResult.TOUCHDOWN
         var endPt = catchPt
         var tWhistle = tCatch + 0.4f
@@ -807,22 +945,37 @@ class PlayResolver(private val rng: Random) {
         for (r in routes) {
             if (r === target && completed) {
                 val endY = if (result == PassResult.TOUCHDOWN) (100 - ctx.ballOn) + 2f else totalYards.toFloat()
-                var endX = clampX(catchPt.x + (if (abs(catchPt.x) < 20f) catchPt.x.sign * min(4f, (endY - catchPt.y) * 0.25f) else 0f) + (rng.nextFloat() - 0.5f) * 3f)
+                var endX = clampX(catchPt.x + (if (abs(catchPt.x) < 20f) catchPt.x.sign * min(4f, (endY - catchPt.y) * 0.25f) else 0f) + (animRng.nextFloat() - 0.5f) * 3f)
                 if (result == PassResult.COMPLETE_OOB) endX = 26.6f * (if (catchPt.x == 0f) 1f else catchPt.x.sign)
                 endPt = Pt(endX, max(endY, catchPt.y))
-                val mid = Pt(clampX((catchPt.x + endX) / 2f + (rng.nextFloat() - 0.5f) * 3f), (catchPt.y + endPt.y) / 2f)
+                val mid = Pt(clampX((catchPt.x + endX) / 2f + (animRng.nextFloat() - 0.5f) * 3f), (catchPt.y + endPt.y) / 2f)
                 val speedAtCatch = Motion.len((r.at(tCatch) - r.at(tCatch - 0.1f)) * 10f)
+                if (ladder != null) {
+                    // Catcher takes two steps, pitches to the trailer, who takes it the rest of the way.
+                    val tLat = tCatch + 0.45f
+                    val step = Motion.follow(catchPt, listOf(catchPt + Pt(-catchPt.x.sign * 1.5f, 1f)), r.slot.player, startSpeed = speedAtCatch * 0.4f)
+                    fixed[r.slot.key] = concat(r.path, tCatch, step)
+                    val latFrom = ladder.at(tLat)
+                    val trail = Motion.follow(latFrom, if (endPt.dist(latFrom) > 6f) listOf(lerp(latFrom, endPt, 0.5f), endPt) else listOf(endPt), ladder.slot.player,
+                        startSpeed = Motion.len((ladder.at(tLat) - ladder.at(tLat - 0.1f)) * 10f) * 0.8f)
+                    val full = concat(ladder.path, tLat, trail)
+                    fixed[ladder.slot.key] = full
+                    carrierKey = ladder.slot.key
+                    tCarry = tLat + 0.2f + latFrom.dist(catchPt) / 14f
+                    tWhistle = (full.timeNear(endPt, 0.1f) ?: full.duration).coerceAtLeast(tCarry + 0.3f)
+                    continue
+                }
                 val yac = Motion.follow(catchPt, if (endPt.dist(catchPt) > 6f) listOf(mid, endPt) else listOf(endPt), r.slot.player, startSpeed = speedAtCatch * 0.7f)
                 val full = concat(r.path, tCatch, yac)
                 fixed[r.slot.key] = full
                 tWhistle = (full.timeNear(endPt, 0.1f) ?: full.duration).coerceAtLeast(tCatch + 0.3f)
-            } else {
+            } else if (r !== ladder || !completed) {
                 fixed[r.slot.key] = r.path
             }
         }
         if (result == PassResult.INTERCEPTED) {
             val goal = -ctx.ballOn.toFloat() - 1f
-            val retEnd = Pt(clampX(catchPt.x * 0.7f + (rng.nextFloat() - 0.5f) * 8f), max(goal, catchPt.y - intReturn))
+            val retEnd = Pt(clampX(catchPt.x * 0.7f + (animRng.nextFloat() - 0.5f) * 8f), max(goal, catchPt.y - intReturn))
             interceptReturn = Motion.follow(catchPt, listOf(retEnd), cover.player, startSpeed = 2f)
             endPt = retEnd
             tWhistle = tCatch + (interceptReturn.timeNear(retEnd, 0.1f) ?: interceptReturn.duration).coerceAtLeast(0.4f)
@@ -830,15 +983,20 @@ class PlayResolver(private val rng: Random) {
         // Receivers stop running their routes when the ball is caught or falls incomplete.
         val untilFree = if (completed) tCatch else tCatch + 0.3f
         val limited = fixed.mapValues { (k, p) ->
-            if (k == Slots.QB || (completed && k == target.slot.key)) p else limit(p, untilFree)
+            if (k == passerKey || k in extra || (completed && (k == target.slot.key || k == carrierKey))) p else limit(p, untilFree)
         }
         val ballFrom = qbPath.at(tThrow)
-        val carrierPath = if (completed) fixed[target.slot.key] else null
+        val catcherPath = if (completed) fixed[target.slot.key] else null
+        val carrierPath = if (completed) fixed[carrierKey] else null
         val ball: (Float) -> Pt = { t ->
             when {
+                preBall != null && t < tReady -> preBall(t)
                 t < 0.2f -> lerp(Pt(0f, -0.7f), off.first { it.key == Slots.QB }.start, t / 0.2f)
                 t < tThrow -> qbPath.at(t)
                 t < tCatch -> lerp(ballFrom, catchPt, (t - tThrow) / air)
+                completed && carrierKey != target.slot.key && t < tCatch + 0.45f -> catcherPath!!.at(t)
+                completed && carrierKey != target.slot.key && t < tCarry ->
+                    lerp(catcherPath!!.at(tCatch + 0.45f), carrierPath!!.at(tCarry), (t - (tCatch + 0.45f)) / (tCarry - tCatch - 0.45f))
                 completed -> carrierPath!!.at(t)
                 interceptReturn != null -> interceptReturn.at(t - tCatch)
                 result == PassResult.THROWN_AWAY -> catchPt
@@ -849,12 +1007,13 @@ class PlayResolver(private val rng: Random) {
             off = off, def = def, defPlay = ctx.defPlay, fixed = limited, ball = ball, tWhistle = tWhistle, endPt = endPt,
             isRun = false, rushers = ctx.defPlay.rushers.toSet(), man = man, zones = zones,
             tThrow = tThrow, tCatch = tCatch, catchPt = catchPt,
-            carrierKey = if (completed) target.slot.key else null, tCarry = tCatch,
+            carrierKey = if (completed) carrierKey else null, tCarry = tCarry,
             interceptorKey = if (result == PassResult.INTERCEPTED) cover.key else null, interceptReturn = interceptReturn,
             coverKey = if (result == PassResult.THROWN_AWAY) null else cover.key,
             noTackle = !completed || result != PassResult.COMPLETE,
-            runReadDelay = if (ctx.call.concept == OffConcept.PLAY_ACTION) 0.9f else 0.45f,
-            highlightKey = target.slot.key,
+            runReadDelay = if (ctx.call.concept == OffConcept.PLAY_ACTION || ctx.call.concept == OffConcept.TRICK) 0.9f else 0.45f,
+            highlightKey = if (completed) carrierKey else target.slot.key,
+            passerKey = passerKey,
         )
         return choreo.render(scene, ctx.distance.toFloat())
     }
@@ -862,17 +1021,23 @@ class PlayResolver(private val rng: Random) {
     private fun animateSack(
         ctx: PlayContext, off: List<Slot>, def: List<Slot>, routes: List<Route>, qbPath: SampledPath, rusher: Slot, tSack: Float, yards: Int,
         man: Map<String, String>, zones: Map<String, Pt>,
+        passerKey: String = Slots.QB, extra: Map<String, SampledPath> = emptyMap(), preBall: ((Float) -> Pt)? = null, tReady: Float = 0f,
     ): PlayAnim {
         val qbAt = qbPath.at(tSack)
         val sackPt = Pt(qbAt.x, max(yards.toFloat(), qbAt.y - 1f))
-        val qbFinal = concat(qbPath, tSack - 0.2f, Motion.follow(qbPath.at(tSack - 0.2f), listOf(sackPt), off.first { it.key == Slots.QB }.player, startSpeed = 1f))
-        val fixed = mutableMapOf<String, SampledPath>(Slots.QB to qbFinal)
+        val qbFinal = concat(qbPath, tSack - 0.2f, Motion.follow(qbPath.at(tSack - 0.2f), listOf(sackPt), off.first { it.key == passerKey }.player, startSpeed = 1f))
+        val fixed = mutableMapOf<String, SampledPath>()
+        for ((k, p) in extra) fixed[k] = limit(p, tSack + 0.3f)
+        fixed[passerKey] = qbFinal
         for (r in routes) fixed[r.slot.key] = limit(r.path, tSack + 0.3f)
         val scene = Scene(
             off = off, def = def, defPlay = ctx.defPlay, fixed = fixed,
-            ball = { t -> if (t < 0.2f) lerp(Pt(0f, -0.7f), off.first { it.key == Slots.QB }.start, t / 0.2f) else qbFinal.at(t) },
+            ball = { t ->
+                if (preBall != null && t < tReady && t < tSack) preBall(t)
+                else if (t < 0.2f) lerp(Pt(0f, -0.7f), off.first { it.key == Slots.QB }.start, t / 0.2f) else qbFinal.at(t)
+            },
             tWhistle = tSack + 0.15f, endPt = sackPt, isRun = false, rushers = ctx.defPlay.rushers.toSet(), man = man, zones = zones,
-            forcedTackler = rusher.key, highlightKey = Slots.QB,
+            forcedTackler = rusher.key, highlightKey = passerKey, passerKey = passerKey,
         )
         return choreo.render(scene, ctx.distance.toFloat())
     }
@@ -880,6 +1045,7 @@ class PlayResolver(private val rng: Random) {
     private fun animateScramble(
         ctx: PlayContext, off: List<Slot>, def: List<Slot>, routes: List<Route>, qbPath: SampledPath, yards: Int, tFlush: Float,
         td: Boolean, oob: Boolean, man: Map<String, String>, zones: Map<String, Pt>,
+        passerKey: String = Slots.QB, extra: Map<String, SampledPath> = emptyMap(), preBall: ((Float) -> Pt)? = null, tReady: Float = 0f,
     ): PlayAnim {
         val side = if (chance(0.5)) -1f else 1f
         val at = qbPath.at(tFlush)
@@ -888,17 +1054,298 @@ class PlayResolver(private val rng: Random) {
         var endX = clampX(escape.x + side * (3f + abs(yards) * 0.3f))
         if (oob) endX = 26.6f * side
         val endPt = Pt(endX, endY)
-        val qb = off.first { it.key == Slots.QB }
+        val qb = off.first { it.key == passerKey }
         val run = Motion.follow(at, listOf(escape, endPt), qb.player, startSpeed = 1f)
         val qbFull = concat(qbPath, tFlush, run)
-        val fixed = mutableMapOf<String, SampledPath>(Slots.QB to qbFull)
+        val fixed = mutableMapOf<String, SampledPath>()
+        for ((k, p) in extra) fixed[k] = limit(p, tFlush + 0.8f)
+        fixed[passerKey] = qbFull
         for (r in routes) fixed[r.slot.key] = limit(r.path, tFlush + 0.8f)
         val tWhistle = (qbFull.timeNear(endPt, 0.1f) ?: qbFull.duration)
+        val snapTo = off.first { it.key == Slots.QB }.start
         val scene = Scene(
             off = off, def = def, defPlay = ctx.defPlay, fixed = fixed,
-            ball = { t -> if (t < 0.2f) lerp(Pt(0f, -0.7f), qb.start, t / 0.2f) else qbFull.at(t) },
+            ball = { t ->
+                if (preBall != null && t < tReady) preBall(t)
+                else if (t < 0.2f) lerp(Pt(0f, -0.7f), snapTo, t / 0.2f) else qbFull.at(t)
+            },
             tWhistle = tWhistle, endPt = endPt, isRun = false, rushers = ctx.defPlay.rushers.toSet(), man = man, zones = zones,
-            carrierKey = Slots.QB, tCarry = tFlush, noTackle = td || oob, highlightKey = Slots.QB,
+            carrierKey = passerKey, tCarry = tFlush, noTackle = td || oob, highlightKey = passerKey, passerKey = passerKey,
+        )
+        return choreo.render(scene, ctx.distance.toFloat())
+    }
+
+    // ---------- trick plays ----------
+
+    /** How the defense reacts to a trick: [sniffed] = they read it; [bite] > 0 = they over-committed to the fake. */
+    private class TrickRead(val sniffed: Boolean, val bite: Double)
+
+    private fun readTrick(ctx: PlayContext, trick: TrickPlay, def: List<Slot>): TrickRead {
+        val back7 = def.filter { it.label == "LB" || it.label == "S" || it.label == "CB" }
+        val aw = if (back7.isEmpty()) 70.0 else back7.map { it.player.ratings.awareness }.average()
+        val desperate = ctx.down >= 3 && ctx.distance >= 12
+        val pSniff = (0.15 + (aw - 70) / 250.0 + 0.22 * ctx.trickSeen + (ctx.defense.defenseCoach - 60) / 500.0 +
+            (if (desperate) 0.08 else 0.0) +
+            (if (GamePlanPoint.SNIFF_OUT_SCREENS in ctx.defense.gamePlan && trick == TrickPlay.HOOK_AND_LADDER) 0.1 else 0.0))
+            .coerceIn(0.05, 0.85)
+        if (chance(pSniff)) return TrickRead(true, -1.4)
+        val dc = ctx.defCall
+        var bite = when (trick) {
+            // Underneath trick: best against soft, deep zones.
+            TrickPlay.HOOK_AND_LADDER -> when (dc) {
+                DefCall.PREVENT -> 1.0; DefCall.TWO_DEEP -> 0.6; DefCall.BASE_ZONE -> 0.4; DefCall.BLITZ -> -0.2; else -> 0.0
+            }
+            // Reverses and end-arounds: punish fast-flowing, aggressive fronts.
+            TrickPlay.REVERSE, TrickPlay.DOUBLE_REVERSE, TrickPlay.END_AROUND, TrickPlay.STATUE_OF_LIBERTY -> when (dc) {
+                DefCall.RUN_STUFF -> 1.6; DefCall.BLITZ -> 1.4; DefCall.GOAL_LINE -> 0.6; DefCall.MAN_PRESS -> 0.7
+                DefCall.BASE_ZONE -> 0.3; DefCall.TWO_DEEP -> -0.1; DefCall.PREVENT -> 0.0
+            }
+            // Fake-the-run tricks: punish defenses selling out against the run.
+            else -> when (dc) {
+                DefCall.RUN_STUFF -> 1.2; DefCall.BLITZ -> 1.0; DefCall.GOAL_LINE -> 0.8; DefCall.MAN_PRESS -> 0.6
+                DefCall.BASE_ZONE -> 0.3; DefCall.TWO_DEEP -> -0.1; DefCall.PREVENT -> -0.9
+            }
+        }
+        if (DefTendency.SAFETY_BITES_RUN in ctx.defense.defTendencies && trick != TrickPlay.HOOK_AND_LADDER) bite += 0.4
+        if (trick == TrickPlay.PHILLY_SPECIAL && ctx.ballOn >= 85) bite += 0.3
+        return TrickRead(false, bite)
+    }
+
+    /** Extra seconds before the ball is ready to throw on a trick pass. */
+    private fun trickDelay(t: TrickPlay): Double = when (t) {
+        TrickPlay.FLEA_FLICKER -> 1.0
+        TrickPlay.HB_PASS -> 0.8
+        TrickPlay.WR_PASS -> 1.1
+        TrickPlay.DOUBLE_PASS -> 0.9
+        TrickPlay.PHILLY_SPECIAL -> 1.1
+        else -> 0.0
+    }
+
+    /** Backs and receivers can throw a little: they have a feel for it even if it's not on their ratings card. */
+    private fun trickThrower(r: com.pocketcoach.engine.model.Ratings) = r.copy(
+        shortAccuracy = max(r.shortAccuracy, 55 + (r.awareness - 60) / 3),
+        deepAccuracy = max(r.deepAccuracy, 46 + (r.awareness - 60) / 3),
+        decisions = max(r.decisions, 55),
+    )
+
+    private fun exchangeFumbled(trick: TrickPlay, handlers: List<Player>): Boolean {
+        for (i in 0 until trick.exchanges) {
+            val h = handlers.getOrNull(i) ?: continue
+            if (chance(0.013 * (110 - max(h.ratings.carrying, h.ratings.catching)) / 45.0)) return true
+        }
+        return false
+    }
+
+    private fun slotPlayer(off: List<Slot>, key: String) = off.firstOrNull { it.key == key }?.player
+
+    private fun trickPassHandlers(t: TrickPlay, off: List<Slot>): List<Player> = when (t) {
+        TrickPlay.FLEA_FLICKER -> listOfNotNull(slotPlayer(off, Slots.RB), slotPlayer(off, Slots.QB))
+        TrickPlay.HB_PASS -> listOfNotNull(slotPlayer(off, Slots.RB))
+        TrickPlay.WR_PASS, TrickPlay.DOUBLE_PASS -> listOfNotNull(slotPlayer(off, Slots.X))
+        TrickPlay.PHILLY_SPECIAL -> listOfNotNull(slotPlayer(off, Slots.RB), slotPlayer(off, Slots.TE))
+        else -> emptyList()
+    }
+
+    private fun trickRunHandlers(t: TrickPlay, off: List<Slot>, carrier: Slot): List<Player> = when (t) {
+        TrickPlay.DOUBLE_REVERSE -> listOfNotNull(slotPlayer(off, Slots.RB), slotPlayer(off, Slots.X))
+        else -> listOf(carrier.player)
+    }
+
+    /** Who ends up with the ball on a trick run. */
+    private fun trickRunCarrier(t: TrickPlay, rd: RunDef, off: List<Slot>): Slot {
+        val receivers = setOf(Slots.X, Slots.Z, Slots.SL, Slots.TE)
+        return when (t) {
+            TrickPlay.STATUE_OF_LIBERTY -> off.firstOrNull { it.key == rd.carrier && it.key != Slots.QB } ?: off.first { it.key == Slots.RB }
+            TrickPlay.DOUBLE_REVERSE -> off.firstOrNull { it.key == rd.carrier && it.key in receivers && it.key != Slots.X } ?: off.firstOrNull { it.key == Slots.Z } ?: off.first { it.key == Slots.RB }
+            else -> off.firstOrNull { it.key == rd.carrier && it.key in receivers } ?: off.firstOrNull { it.key == Slots.Z } ?: off.first { it.key == Slots.RB }
+        }
+    }
+
+    /** The backfield sleight of hand before a trick pass: who moves where and where the ball goes until the thrower has it. */
+    private class TrickSetup(val passerPath: SampledPath, val extra: Map<String, SampledPath>, val ball: (Float) -> Pt, val tReady: Float)
+
+    private fun trickPassSetup(ctx: PlayContext, off: List<Slot>, trick: TrickPlay, passer: Slot): TrickSetup {
+        val qb = off.first { it.key == Slots.QB }
+        val rb = off.first { it.key == Slots.RB }
+        val center = Pt(0f, -0.7f)
+        val under = qb.start.y > -2f
+        val f = if (ctx.call.flipped) -1f else 1f
+        val snapToQb: (Float) -> Pt = { t -> lerp(center, qb.start, (t / 0.2f).coerceAtMost(1f)) }
+        fun sgn(x: Float, fallback: Float) = if (x == 0f) fallback else x.sign
+        return when (trick) {
+            TrickPlay.FLEA_FLICKER -> {
+                val mesh = Pt((qb.start.x + rb.start.x) / 2f + 0.6f * f, if (under) qb.start.y - 1.6f else qb.start.y + 0.3f)
+                val rbPath = Motion.follow(rb.start, listOf(mesh, Pt(mesh.x + 0.8f * f, -1.4f), Pt(mesh.x + 0.6f * f, -2.0f)), rb.player, delay = 0.1f)
+                val qbPath = Motion.follow(qb.start, listOf(mesh, Pt(0f, -7.5f)), qb.player, delay = 0.15f, speedScale = 0.62f)
+                val tHand = rbPath.timeNear(mesh, 0.6f) ?: 0.6f
+                val tPitch = rbPath.duration.coerceAtLeast(tHand + 0.5f)
+                val tReady = tPitch + 0.35f
+                TrickSetup(qbPath, mapOf(Slots.RB to limit(rbPath, tPitch + 0.2f)), { t ->
+                    when {
+                        t < 0.2f -> snapToQb(t)
+                        t < tHand -> qbPath.at(t)
+                        t < tPitch -> rbPath.at(t)
+                        else -> lerp(rbPath.at(tPitch), qbPath.at(tReady), ((t - tPitch) / 0.35f).coerceAtMost(1f))
+                    }
+                }, tReady)
+            }
+            TrickPlay.HB_PASS -> {
+                val side = f
+                val qbPath = Motion.follow(qb.start, listOf(Pt(side * 0.8f, qb.start.y - 0.6f), Pt(-side * 1.5f, qb.start.y - 1.5f)), qb.player, delay = 0.15f, speedScale = 0.7f)
+                val rbPath = Motion.follow(rb.start, listOf(Pt(side * 4f, rb.start.y + 0.5f), Pt(side * 8f, -3.5f), Pt(side * 8.5f, -4.3f)), passer.player, delay = 0.1f)
+                val tToss = 0.45f
+                TrickSetup(rbPath, mapOf(Slots.QB to qbPath), { t ->
+                    when {
+                        t < 0.2f -> snapToQb(t)
+                        t < tToss -> qbPath.at(t)
+                        else -> lerp(qbPath.at(tToss), rbPath.at(tToss + 0.3f), ((t - tToss) / 0.3f).coerceAtMost(1f))
+                    }
+                }, tToss + 0.3f)
+            }
+            TrickPlay.WR_PASS -> {
+                val xs = passer.start
+                val toward = -sgn(xs.x, f)
+                val hand = Pt(-toward * 1.0f, qb.start.y - 1.0f)
+                val xPath = Motion.follow(xs, listOf(Pt(xs.x * 0.5f, qb.start.y + 0.5f), hand, Pt(toward * 6f, qb.start.y - 1.2f), Pt(toward * 7f, qb.start.y - 2.2f)), passer.player)
+                val tHand = xPath.timeNear(hand, 0.9f) ?: 1.2f
+                val qbPath = Motion.follow(qb.start, listOf(Pt(-toward * 0.7f, qb.start.y - 0.5f), Pt(-toward * 3f, qb.start.y - 1.5f)), qb.player, delay = (tHand - 0.2f).coerceAtLeast(0.2f), speedScale = 0.6f)
+                TrickSetup(xPath, mapOf(Slots.QB to qbPath), { t ->
+                    when {
+                        t < 0.2f -> snapToQb(t)
+                        t < tHand -> qbPath.at(t)
+                        else -> xPath.at(t)
+                    }
+                }, tHand)
+            }
+            TrickPlay.DOUBLE_PASS -> {
+                val xs = passer.start
+                val catchAt = Pt(xs.x * 0.7f, qb.start.y - 0.8f)
+                val xPath = Motion.follow(xs, listOf(Pt(xs.x * 0.8f, -2.5f), catchAt), passer.player)
+                val qbPath = Motion.follow(qb.start, listOf(Pt(qb.start.x, qb.start.y - 0.6f)), qb.player, delay = 0.15f, speedScale = 0.6f)
+                val tLat = 0.75f
+                val air = 0.3f + qbPath.at(tLat).dist(catchAt) / 20f
+                val tReady = tLat + air
+                TrickSetup(xPath, mapOf(Slots.QB to qbPath), { t ->
+                    when {
+                        t < 0.2f -> snapToQb(t)
+                        t < tLat -> qbPath.at(t)
+                        else -> lerp(qbPath.at(tLat), xPath.at(tReady), ((t - tLat) / air).coerceAtMost(1f))
+                    }
+                }, tReady)
+            }
+            TrickPlay.PHILLY_SPECIAL -> {
+                val te = passer.start
+                val toward = sgn(te.x, f)
+                val meet = Pt(toward * 3.5f, rb.start.y + 0.3f)
+                val rbPath = Motion.follow(rb.start, listOf(meet, Pt(toward * 5f, rb.start.y + 0.8f)), rb.player, delay = 0.25f, speedScale = 0.8f)
+                val tePath = Motion.follow(te, listOf(Pt(te.x * 0.8f, -2.5f), meet, Pt(-toward * 4f, rb.start.y - 0.5f), Pt(-toward * 5f, rb.start.y - 1.3f)), passer.player, delay = 0.1f)
+                val tPitch = tePath.timeNear(meet, 1.0f) ?: 1.1f
+                val tReady = tPitch + 0.25f
+                TrickSetup(tePath, mapOf(Slots.RB to limit(rbPath, tReady + 0.3f)), { t ->
+                    when {
+                        t < 0.3f -> lerp(center, rb.start, t / 0.3f)
+                        t < tPitch -> rbPath.at(t)
+                        else -> lerp(rbPath.at(tPitch), tePath.at(tReady), ((t - tPitch) / 0.25f).coerceAtMost(1f))
+                    }
+                }, tReady)
+            }
+            else -> TrickSetup(qbDropPath(ctx, qb), emptyMap(), { t -> snapToQb(t) }, 0f)
+        }
+    }
+
+    /** Reverses, end-arounds and the Statue of Liberty: every handoff drawn, the ball following it. */
+    private fun animateTrickRun(
+        ctx: PlayContext, off: List<Slot>, def: List<Slot>, carrier: Slot, trick: TrickPlay, holeX: Float, yards: Int, td: Boolean, oob: Boolean,
+    ): PlayAnim {
+        val play = ctx.call.play
+        val qb = off.first { it.key == Slots.QB }
+        val rb = off.first { it.key == Slots.RB }
+        val side = if (holeX == 0f) 1f else holeX.sign
+        val under = qb.start.y > -2f
+        val center = Pt(0f, -0.7f)
+        val endY = if (td) (100 - ctx.ballOn) + 1.5f else yards.toFloat()
+        var endX = clampX(holeX * 1.2f + (if (yards > 8) side * min(yards * 0.3f, 10f) else 0f) + (rng.nextFloat() - 0.5f) * 3f)
+        if (oob) endX = 26.6f * side
+        val endPt = Pt(endX, endY)
+        val holePt = Pt(holeX, 0.5f)
+        val tail = (if (endY > 4f) listOf(Pt(clampX(holeX * 1.1f), min(endY, 4f))) else emptyList()) + endPt
+        val fixed = mutableMapOf<String, SampledPath>()
+        val until = mutableMapOf<String, Float>()
+        val mesh = Pt((qb.start.x + rb.start.x) / 2f - side * 0.6f, if (under) qb.start.y - 1.6f else qb.start.y + 0.3f)
+        // Ball handlers in order with the time each one takes it.
+        val handoffs = mutableListOf<Pair<SampledPath, Float>>()
+        val qbPath: SampledPath
+        val carrierPath: SampledPath
+        when (trick) {
+            TrickPlay.REVERSE, TrickPlay.DOUBLE_REVERSE -> {
+                qbPath = Motion.follow(qb.start, listOf(mesh, Pt(side * 3f, mesh.y - 0.8f)), qb.player, delay = 0.15f, speedScale = 0.7f)
+                val ex1 = Pt(-side * 3.5f, -3.8f)
+                val rbPath = Motion.follow(rb.start, listOf(mesh, ex1), rb.player, delay = 0.1f, speedScale = 0.75f)
+                val tHand = rbPath.timeNear(mesh, 0.6f) ?: 0.6f
+                handoffs += qbPath to 0.2f
+                handoffs += rbPath to tHand
+                fixed[Slots.RB] = rbPath
+                if (trick == TrickPlay.DOUBLE_REVERSE) {
+                    // First receiver comes from the flow side, second from the other side.
+                    val first = off.firstOrNull { it.key == Slots.X && it !== carrier } ?: off.first { it.key == Slots.SL }
+                    val ex2 = Pt(side * 4f, -4.5f)
+                    val firstPath = Motion.follow(first.start, listOf(Pt(first.start.x * 0.5f, -2.5f), ex1, ex2), first.player)
+                    val t1 = firstPath.timeNear(ex1, 1.0f) ?: 1.8f
+                    val t2 = firstPath.timeNear(ex2, 1.0f) ?: 2.8f
+                    val probe = Motion.follow(carrier.start, listOf(Pt(carrier.start.x * 0.5f, -2.5f), ex2), carrier.player)
+                    val wait = ((t2 - (probe.timeNear(ex2, 1.0f) ?: 2f))).coerceAtLeast(0f)
+                    carrierPath = Motion.follow(carrier.start, listOf(Pt(carrier.start.x * 0.5f, -2.5f), ex2, holePt) + tail, carrier.player, delay = wait)
+                    fixed[first.key] = firstPath
+                    until[first.key] = t2 + 0.3f
+                    until[Slots.RB] = t1 + 0.3f
+                    handoffs += firstPath to t1
+                    handoffs += carrierPath to (carrierPath.timeNear(ex2, 1.0f) ?: t2)
+                } else {
+                    carrierPath = Motion.follow(carrier.start, listOf(Pt(carrier.start.x * 0.5f, -2.5f), ex1, holePt) + tail, carrier.player, delay = 0.1f)
+                    val tEx = carrierPath.timeNear(ex1, 1.0f) ?: 1.8f
+                    until[Slots.RB] = tEx + 0.3f
+                    handoffs += carrierPath to tEx
+                }
+            }
+            TrickPlay.END_AROUND -> {
+                val hand = Pt(-side * 1.0f, qb.start.y - 1.0f)
+                carrierPath = Motion.follow(carrier.start, listOf(Pt(carrier.start.x * 0.5f, qb.start.y + 0.5f), hand, Pt(side * 4f, qb.start.y + 0.3f), holePt) + tail, carrier.player)
+                val tHand = carrierPath.timeNear(hand, 0.9f) ?: 1.2f
+                qbPath = Motion.follow(qb.start, listOf(Pt(-side * 0.5f, qb.start.y - 0.4f), Pt(-side * 3f, qb.start.y - 1.2f)), qb.player, delay = (tHand - 0.1f).coerceAtLeast(0.2f), speedScale = 0.6f)
+                fixed[Slots.RB] = Motion.follow(rb.start, listOf(Pt(-side * 2f, rb.start.y + 1.5f), Pt(-side * 3f, 0f)), rb.player, delay = 0.2f)
+                until[Slots.RB] = 1.5f
+                handoffs += qbPath to 0.2f
+                handoffs += carrierPath to tHand
+            }
+            else -> { // Statue of Liberty
+                val drop = Pt(qb.start.x, qb.start.y - (if (under) 3.0f else 1.5f))
+                qbPath = Motion.follow(qb.start, listOf(drop), qb.player, delay = 0.12f, speedScale = 0.62f)
+                val behind = Pt(drop.x - side * 0.4f, drop.y - 0.6f)
+                carrierPath = Motion.follow(carrier.start, listOf(behind, Pt(side * 3f, drop.y + 0.5f), holePt) + tail, carrier.player, delay = 0.5f)
+                val tHand = (carrierPath.timeNear(behind, 0.7f) ?: 1.2f).coerceAtLeast(qbPath.duration)
+                handoffs += qbPath to 0.2f
+                handoffs += carrierPath to tHand
+            }
+        }
+        fixed[Slots.QB] = qbPath
+        fixed[carrier.key] = carrierPath
+        for ((k, r) in play.routes) {
+            val s = off.firstOrNull { it.key == k } ?: continue
+            if (fixed.containsKey(k)) continue
+            fixed[k] = Motion.follow(s.start, routePoints(r, s.start, ctx.call.flipped).drop(1).map { Pt(clampX(it.x), it.y) }, s.player, delay = 0.1f)
+            until[k] = 1.6f
+        }
+        val tCarry = handoffs.last().second
+        val tWhistle = (carrierPath.timeNear(endPt, 0.1f) ?: carrierPath.duration).coerceAtLeast(tCarry + 0.8f)
+        val ball: (Float) -> Pt = { t ->
+            if (t < 0.2f) lerp(center, qb.start, t / 0.2f)
+            else handoffs.last { it.second <= t || it === handoffs.first() }.first.at(t)
+        }
+        val scene = Scene(
+            off = off, def = def, defPlay = ctx.defPlay, fixed = fixed.mapValues { (k, p) -> limit(p, until[k]) },
+            ball = ball, tWhistle = tWhistle, endPt = endPt, isRun = true, holeX = -holeX * 0.5f,
+            rushers = ctx.defPlay.rushers.toSet(), man = manFor(ctx, def, receiversOf(off)), zones = zonesFor(ctx, off),
+            carrierKey = carrier.key, tCarry = tCarry, noTackle = td || oob, runReadDelay = 0.3f, highlightKey = carrier.key,
         )
         return choreo.render(scene, ctx.distance.toFloat())
     }

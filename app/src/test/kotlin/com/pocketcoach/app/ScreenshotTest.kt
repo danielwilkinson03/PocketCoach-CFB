@@ -301,4 +301,101 @@ class ScreenshotTest {
             }
         }
     }
+
+    /** Gives the editors a back-button owner (Paparazzi has no activity). */
+    @androidx.compose.runtime.Composable
+    private fun WithBack(content: @androidx.compose.runtime.Composable () -> Unit) {
+        val owner = object : androidx.activity.OnBackPressedDispatcherOwner {
+            override val onBackPressedDispatcher = androidx.activity.OnBackPressedDispatcher()
+            override val lifecycle: androidx.lifecycle.Lifecycle get() = androidx.lifecycle.LifecycleRegistry.createUnsafe(this).apply { currentState = androidx.lifecycle.Lifecycle.State.RESUMED }
+        }
+        androidx.compose.runtime.CompositionLocalProvider(androidx.activity.compose.LocalOnBackPressedDispatcherOwner provides owner) { content() }
+    }
+
+    private fun sampleOffense(): com.pocketcoach.engine.sim.CustomOffense {
+        val slant = Playbook.off("slants")
+        val base = com.pocketcoach.engine.sim.CustomPlays.fromPlaybook("cp_1", "Trips Flood Jet", Playbook.off("curl_flat"))
+        val sl = base.spots.getValue(com.pocketcoach.engine.sim.Slots.SL)
+        return base.copy(
+            spots = base.spots + (com.pocketcoach.engine.sim.Slots.SL to Pt(8f, -1.2f)),
+            motion = com.pocketcoach.engine.sim.CustomMotion(com.pocketcoach.engine.sim.Slots.SL, sl),
+            routes = base.routes + (com.pocketcoach.engine.sim.Slots.SL to listOf(Pt(0f, 0f), Pt(0f, 10f), Pt(6f, 16f))),
+        ).also { slant.hashCode() }
+    }
+
+    @Test
+    fun playEditorOffense() {
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Box(Modifier.fillMaxSize().background(Pc.Navy)) {
+                    WithBack { com.pocketcoach.app.ui.OffenseEditor(sampleOffense(), onSave = {}, onCancel = {}) }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun playEditorDefense() {
+        val d = com.pocketcoach.engine.sim.CustomPlays.fromPlaybook("cd_2", "Sky Fire", Playbook.def("fire_zone"))
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Box(Modifier.fillMaxSize().background(Pc.Navy)) {
+                    WithBack { com.pocketcoach.app.ui.DefenseEditor(d, onSave = {}, onCancel = {}) }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun myPlaysInPlayCall() {
+        val custom = listOf(com.pocketcoach.engine.sim.CustomPlays.toOffPlay(sampleOffense()))
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
+                    OffenseCarousel(nearGoal = false, custom = custom) { _, _, _ -> }
+                }
+            }
+        }
+    }
+
+    /** A game well into the 2nd quarter, every snap recorded. */
+    private fun midGame(): GameSim {
+        val g = newGame()
+        var guard = 0
+        while ((g.quarter < 2 || g.clock > 300) && !g.isOver && guard++ < 600) {
+            when (g.pending()) {
+                is Pending.OffenseCall -> g.submitOffense(listOf("mesh", "inside_zone", "four_verts", "smash")[guard % 4], false, Tempo.NORMAL, 10)
+                is Pending.FourthDown -> g.decideFourth(com.pocketcoach.engine.sim.FourthDownChoice.PUNT)
+                is Pending.Pat -> g.decidePat(com.pocketcoach.engine.sim.PatChoice.KICK)
+                else -> g.simNext(false)
+            }
+        }
+        return g
+    }
+
+    private fun statsShot(tab: com.pocketcoach.app.ui.StatsTab) {
+        val g = midGame()
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.NavyDark).padding(16.dp)) {
+                    com.pocketcoach.app.ui.StatsTabs(tab) {}
+                    Column(Modifier.padding(top = 8.dp)) { com.pocketcoach.app.ui.GameStats(g, tab) {} }
+                }
+            }
+        }
+    }
+
+    @Test fun pauseBoxScore() = statsShot(com.pocketcoach.app.ui.StatsTab.BOX)
+    @Test fun pausePlayByPlay() = statsShot(com.pocketcoach.app.ui.StatsTab.PLAYS)
+    @Test fun pauseDriveChart() = statsShot(com.pocketcoach.app.ui.StatsTab.DRIVES)
+
+    @Test
+    fun instantReplay() {
+        val g = midGame()
+        val r = g.highlights(1).firstOrNull() ?: g.plays.last { it.canReplay }
+        val item = com.pocketcoach.app.ui.replayItemOf(r, g, null, 1L)!!
+        paparazzi.snapshot {
+            PocketCoachTheme { com.pocketcoach.app.ui.ReplayViewer(item, starred = false, onStar = {}, onClose = {}, handleBack = false) }
+        }
+    }
 }

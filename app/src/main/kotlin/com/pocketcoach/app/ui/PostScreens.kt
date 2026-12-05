@@ -24,103 +24,104 @@ import androidx.compose.ui.unit.dp
 import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.Screen
 import com.pocketcoach.engine.sim.GameSim
+import com.pocketcoach.engine.sim.Clip
+import com.pocketcoach.engine.sim.PlayRecord
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.clip
 import com.pocketcoach.engine.sim.TeamSide
 
 @Composable
 fun PostGameScreen(vm: AppViewModel) {
     val sim = vm.game ?: return
+    @Suppress("UNUSED_VARIABLE") val v = vm.version
     val home = sim.setup.home.info
     val away = sim.setup.away.info
     val userWon = sim.score(sim.userSide) > sim.score(sim.userSide.other())
     val scenario = com.pocketcoach.engine.exhibition.Exhibition.scenario(vm.exhibition?.scenarioId)
-    Column(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxWidth().background(Pc.NavyDark).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("FINAL${if (sim.overtime > 0) " / ${if (sim.overtime > 1) "${sim.overtime}OT" else "OT"}" else ""}", style = PcType.label)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TeamBadge(away, 44.dp)
-                Text("  ${sim.awayScore} - ${sim.homeScore}  ", style = PcType.headline)
-                TeamBadge(home, 44.dp)
-            }
-            Text(if (userWon) "WIN" else "LOSS", style = PcType.title.copy(color = if (userWon) Pc.Good else Pc.Bad))
-            val hg = com.pocketcoach.engine.exhibition.Historic.game(vm.exhibition?.historicId)
-            if (hg != null) Text(hg.title.uppercase(), style = PcType.label.copy(color = Pc.Gold))
-            if (scenario != null) {
-                Text(
-                    "${scenario.title.uppercase()}: ${if (userWon) "CHALLENGE BEATEN" else "CHALLENGE FAILED"}",
-                    style = PcType.label.copy(color = if (userWon) Pc.Gold else Pc.Text2),
-                )
-            }
-            if (vm.exhibition == null) vm.career?.let { c ->
-                val s = com.pocketcoach.engine.season.Rivalries.series(c, home.id, away.id)
-                if (s != null && s.trophy.isNotEmpty()) {
-                    val opp = if (home.id == c.userTeamId) away else home
+    var tab by remember { mutableStateOf(StatsTab.BOX) }
+    var replay by remember { mutableStateOf<PlayRecord?>(null) }
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize()) {
+            Column(Modifier.fillMaxWidth().background(Pc.NavyDark).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("FINAL${if (sim.overtime > 0) " / ${if (sim.overtime > 1) "${sim.overtime}OT" else "OT"}" else ""}", style = PcType.label)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    TeamBadge(away, 44.dp)
+                    Text("  ${sim.awayScore} - ${sim.homeScore}  ", style = PcType.headline)
+                    TeamBadge(home, 44.dp)
+                }
+                Text(if (userWon) "WIN" else "LOSS", style = PcType.title.copy(color = if (userWon) Pc.Good else Pc.Bad))
+                val hg = com.pocketcoach.engine.exhibition.Historic.game(vm.exhibition?.historicId)
+                if (hg != null) Text(hg.title.uppercase(), style = PcType.label.copy(color = Pc.Gold))
+                if (scenario != null) {
                     Text(
-                        if (userWon) "🏆 The ${s.trophy} belongs to ${c.userTeam.school}" else "🏆 The ${s.trophy} goes to ${opp.school}",
-                        style = PcType.bodyStrong.copy(color = Pc.Gold),
+                        "${scenario.title.uppercase()}: ${if (userWon) "CHALLENGE BEATEN" else "CHALLENGE FAILED"}",
+                        style = PcType.label.copy(color = if (userWon) Pc.Gold else Pc.Text2),
                     )
                 }
-            }
-        }
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
-            SectionLabel("Team stats")
-            PcCard(Modifier.fillMaxWidth()) {
-                Row { Text("", Modifier.weight(1f)); Text(away.abbr, style = PcType.label, modifier = Modifier.width(60.dp), textAlign = TextAlign.End); Text(home.abbr, style = PcType.label, modifier = Modifier.width(60.dp), textAlign = TextAlign.End) }
-                StatRow("Total yards", sim.awayStats.totalYds, sim.homeStats.totalYds)
-                StatRow("Passing", sim.awayStats.passYds, sim.homeStats.passYds)
-                StatRow("Rushing", sim.awayStats.rushYds, sim.homeStats.rushYds)
-                StatRow("First downs", sim.awayStats.firstDowns, sim.homeStats.firstDowns)
-                StatRow("Turnovers", sim.awayStats.turnovers, sim.homeStats.turnovers)
-                StatRow("Sacks", sim.awayStats.sacks, sim.homeStats.sacks)
-                StatRow("Plays", sim.awayStats.plays, sim.homeStats.plays)
-            }
-            SectionLabel("Leaders")
-            PcCard(Modifier.fillMaxWidth()) {
-                for (side in listOf(TeamSide.AWAY, TeamSide.HOME)) {
-                    val ids = sim.team(side).players.map { it.id }.toSet()
-                    val lines = sim.playerStats.filterKeys { it in ids }
-                    val passer = lines.maxByOrNull { it.value.passAtt }
-                    val rusher = lines.maxByOrNull { it.value.rushYds }
-                    val receiver = lines.maxByOrNull { it.value.recYds }
-                    Text(sim.team(side).info.school, style = PcType.bodyStrong)
-                    passer?.takeIf { it.value.passAtt > 0 }?.let { (id, s) -> Text("Passing: ${sim.nameOf(id)} ${s.passComp}/${s.passAtt}, ${s.passYds} yds, ${s.passTd} TD, ${s.ints} INT", style = PcType.small) }
-                    rusher?.takeIf { it.value.rushAtt > 0 }?.let { (id, s) -> Text("Rushing: ${sim.nameOf(id)} ${s.rushAtt} car, ${s.rushYds} yds, ${s.rushTd} TD", style = PcType.small) }
-                    receiver?.takeIf { it.value.rec > 0 }?.let { (id, s) -> Text("Receiving: ${sim.nameOf(id)} ${s.rec} rec, ${s.recYds} yds, ${s.recTd} TD", style = PcType.small) }
-                    Gap(6.dp)
+                if (vm.exhibition == null) vm.career?.let { c ->
+                    val s = com.pocketcoach.engine.season.Rivalries.series(c, home.id, away.id)
+                    if (s != null && s.trophy.isNotEmpty()) {
+                        val opp = if (home.id == c.userTeamId) away else home
+                        Text(
+                            if (userWon) "🏆 The ${s.trophy} belongs to ${c.userTeam.school}" else "🏆 The ${s.trophy} goes to ${opp.school}",
+                            style = PcType.bodyStrong.copy(color = Pc.Gold),
+                        )
+                    }
                 }
             }
-            SectionLabel("Conditions")
-            PcCard(Modifier.fillMaxWidth()) {
-                Text(sim.conditions.summary(), style = PcType.small)
-                if (!sim.setup.neutralSite) Text("Crowd at the final whistle: ${sim.pulse.level.label.lowercase()}.", style = PcType.small)
-                val crowdFlags = sim.awayCrowdPenalties + sim.homeCrowdPenalties
-                if (crowdFlags > 0) Text("Crowd-noise penalties: ${sim.setup.away.info.abbr} ${sim.awayCrowdPenalties}, ${sim.setup.home.info.abbr} ${sim.homeCrowdPenalties}.", style = PcType.small)
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
+                if (hg != null) RealOutcomeCard(vm.pack, hg, userWon, vm.gameGrades)
+                else if (vm.exhibition != null) GradesCard(vm.gameGrades)
+                val hl = sim.highlights(5)
+                if (hl.isNotEmpty()) {
+                    SectionLabel("Game highlights")
+                    hl.forEach { r ->
+                        val off = sim.team(r.offense).info
+                        val def = sim.team(r.offense.other()).info
+                        val saved = vm.isSaved(vm.clipIdOf(r))
+                        Row(
+                            Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(CardShape).background(Pc.Card).clickable { replay = r }
+                                .heightIn(min = 56.dp).padding(horizontal = 10.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text(Clip.headline(r, off.school, def.school) + if (saved) "  ★" else "", style = PcType.bodyStrong, maxLines = 2)
+                                Text("${r.period} ${GameSim.fmtClock(r.clock)} · ${r.situation}", style = PcType.small, maxLines = 1)
+                            }
+                            Text("▶", style = PcType.title.copy(color = Pc.Gold))
+                        }
+                    }
+                    Text("Your best plays can make the national Top 5 of the week.", style = PcType.small.copy(color = Pc.Muted))
+                }
+                SectionLabel("Conditions")
+                PcCard(Modifier.fillMaxWidth()) {
+                    Text(sim.conditions.summary(), style = PcType.small)
+                    if (!sim.setup.neutralSite) Text("Crowd at the final whistle: ${sim.pulse.level.label.lowercase()}.", style = PcType.small)
+                    val crowdFlags = sim.awayCrowdPenalties + sim.homeCrowdPenalties
+                    if (crowdFlags > 0) Text("Crowd-noise penalties: ${sim.setup.away.info.abbr} ${sim.awayCrowdPenalties}, ${sim.setup.home.info.abbr} ${sim.homeCrowdPenalties}.", style = PcType.small)
+                }
+                Gap(10.dp)
+                StatsTabs(tab) { tab = it }
+                Gap(8.dp)
+                GameStats(sim, tab) { replay = it }
             }
-            SectionLabel("Scoring")
-            PcCard(Modifier.fillMaxWidth()) {
-                if (sim.scoringSummary.isEmpty()) Text("No scoring.", style = PcType.small)
-                sim.scoringSummary.forEach { Text(it, style = PcType.small, modifier = Modifier.padding(vertical = 2.dp)) }
+            if (vm.exhibition != null) {
+                Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    BigButton(if (scenario != null || vm.exhibition?.historicId != null) "Try again" else "Rematch", Modifier.weight(1f)) { vm.playAgain() }
+                    BigButton("Done", Modifier.weight(1f), gold = true) { vm.finishGame() }
+                }
+            } else Box(Modifier.padding(14.dp)) {
+                BigButton("Continue", Modifier.fillMaxWidth(), gold = true) { vm.finishGame() }
             }
-            val historic = com.pocketcoach.engine.exhibition.Historic.game(vm.exhibition?.historicId)
-            if (historic != null) RealOutcomeCard(vm.pack, historic, userWon, vm.gameGrades)
-            else if (vm.exhibition != null) GradesCard(vm.gameGrades)
         }
-        if (vm.exhibition != null) {
-            Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                BigButton(if (scenario != null || vm.exhibition?.historicId != null) "Try again" else "Rematch", Modifier.weight(1f)) { vm.playAgain() }
-                BigButton("Done", Modifier.weight(1f), gold = true) { vm.finishGame() }
+        replay?.let { r ->
+            val id = vm.clipIdOf(r)
+            replayItemOf(r, sim, null, id)?.let { item ->
+                ReplayViewer(item, starred = vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replay = null })
             }
-        } else Box(Modifier.padding(14.dp)) {
-            BigButton("Continue", Modifier.fillMaxWidth(), gold = true) { vm.finishGame() }
         }
-    }
-}
-
-@Composable
-private fun StatRow(label: String, a: Int, h: Int) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
-        Text(label, style = PcType.small, modifier = Modifier.weight(1f))
-        Text("$a", style = PcType.bodyStrong, modifier = Modifier.width(60.dp), textAlign = TextAlign.End)
-        Text("$h", style = PcType.bodyStrong, modifier = Modifier.width(60.dp), textAlign = TextAlign.End)
     }
 }
 

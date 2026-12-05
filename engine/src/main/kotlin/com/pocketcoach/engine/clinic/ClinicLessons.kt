@@ -21,10 +21,10 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
 object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, callSheet,
-            safeties, tells, disguises, beatingLooks, selfScout,
+            welcome, savesSettings, gameDay, callingPlays, callSheet, createPlay, replayAndStats,
+            safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, recruiting, nilPortal, facilities, media, career, nflDraft,
+            week, newsDesk, shortcuts, rivalries, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
         )
     }
 
@@ -154,7 +154,7 @@ object ClinicLessons {
                 "Pausing",
                 listOf(
                     "The pause button stops both clocks but hides the field and the play menus, so you can't study the defense for free.",
-                    "From the pause menu you can switch to Full game or sim the rest of the game. Closing the app mid-game is safe: it picks up on the same snap.",
+                    "From the pause menu you can switch to Full game or sim the rest of the game, or open the box score, play-by-play and drive chart. Closing the app mid-game is safe: it picks up on the same snap.",
                 ),
             ),
         ),
@@ -163,6 +163,44 @@ object ClinicLessons {
                 "You're up 4 with three minutes left. Which tempo helps most?",
                 listOf("Hurry-up", "Normal", "Milk clock"),
                 2, "Milk clock lets the play clock run down before the snap, so the game clock burns while you hold the lead.",
+            ),
+        ),
+    )
+
+    private val replayAndStats = ClinicLesson(
+        id = "replay_stats", chapter = ClinicChapter.GAME_DAY, title = "Replays, highlights and the box score",
+        summary = "Watch any play again, keep your best ones, and read the stats mid-game.",
+        pages = listOf(
+            ClinicPage(
+                "Instant replay",
+                listOf(
+                    "After a play, tap REPLAY on the field to watch it again. Big plays open in slow motion.",
+                    "Use the ¼× and ½× buttons and the slider to study how a route got open or where a blitz came from. Both clocks stop while you watch.",
+                    "In the pause menu's Plays tab, any play with a ▶ can be replayed, even ones the sim ran for you.",
+                ),
+            ),
+            ClinicPage(
+                "Keep your best plays",
+                listOf(
+                    "Tap Save to my highlights in any replay. Up to 40 plays stay in your save; the oldest drop off.",
+                    "Every week the Highlights card on the week screen shows the national Top 5 plays from the biggest games. Your own best plays can make the list.",
+                ),
+            ),
+            ClinicPage(
+                "Box score and drive chart",
+                listOf("Pause any time and open the tabs. The same tabs are on the final screen."),
+                Table(listOf(
+                    "Box score" to "Score by quarter, team stats, 3rd and 4th downs, penalties, time of possession, player stats.",
+                    "Plays" to "Every snap, newest first, grouped by drive.",
+                    "Drives" to "Each possession on a mini field: where it started, where it ended and how.",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "What happens to the clocks while you watch a replay mid-game?",
+                listOf("They keep running", "They stop", "Only the play clock runs"), 1,
+                "Both clocks stop during a replay, just like pausing.",
             ),
         ),
     )
@@ -201,6 +239,64 @@ object ClinicLessons {
                 listOf("The red one", "The gold one", "The dashed one"),
                 1, "Gold is the first read. Red is a run path; dashed lines on defense are man coverage.",
                 OffArt("stick"),
+            ),
+        ),
+    )
+
+    private val createPlay = ClinicLesson(
+        id = "create_play", chapter = ClinicChapter.GAME_DAY, title = "Draw your own plays",
+        summary = "My Playbook: routes, motion, runs, tricks and your own defenses.", forRole = "Everyone",
+        pages = listOf(
+            ClinicPage(
+                "Open My Playbook",
+                listOf(
+                    "On the Team tab, tap MY PLAYBOOK, then NEW PLAY. Start from a formation (everyone blocks) or copy a playbook play and change it.",
+                    "Your plays live in your save. On game day they sit under the ★ My plays tab and in their normal tab.",
+                ),
+                OffArt("curl_flat"),
+            ),
+            ClinicPage(
+                "Give everyone a job",
+                listOf(
+                    "Drag a player to move him (everyone stays behind the line). Tap a receiver or back, then tap ✎ Draw and trace his route with your thumb, or pick one from the route tree.",
+                    "Block, Carry ball and Make 1st read finish the job. Gold numbers show the quarterback's progression.",
+                    "Motion: pick 〰 Motion and drag the player to where he should be at the snap. The zigzag is his motion; it plays out before the snap.",
+                ),
+            ),
+            ClinicPage(
+                "Runs, fakes and tricks",
+                listOf(
+                    "Give a back the ball, then aim the run lane and pick the blocking: zone, gap, outside, option or draw.",
+                    "Passes can add a play action fake. Trick plays (flea flicker, halfback pass, Philly Special, reverses...) sit in their own row.",
+                    "Call type sets the quarterback's drop and timing. It is worked out from your drawing, and you can change it.",
+                ),
+            ),
+            ClinicPage(
+                "Design a defense",
+                listOf(
+                    "Start from any defense, tap a defender and choose Rush, Zone or Man. Drag a zone bubble, or tap deep third, hook, flat and the rest.",
+                    "Your defenders still line up by rule against the offense, so the pre-snap look and disguises work like always.",
+                ),
+                DefArt("fire_zone"),
+            ),
+            ClinicPage(
+                "Your design is judged for real",
+                listOf(
+                    "Every route is run against the real coverage. The classic answers count: crossing routes beat man, three or four verticals stress Cover 3 but stall against quarters, quick throws beat the blitz, a corner over a flat beats Cover 2.",
+                    "A route drawn into the teeth of a zone stays covered, so test your plays and keep the ones that work.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You drew a play with two receivers crossing underneath. Which coverage does it hurt most?",
+                listOf("Man coverage", "Prevent", "Cover 4 quarters"),
+                0, "Crossers run away from defenders in man, and the bodies crossing get in their way.",
+            ),
+            ClinicQuestion(
+                "Where do your drawn plays show up on game day?",
+                listOf("Only in practice", "Under ★ My plays (and their normal tab)", "Nowhere until you buy them"),
+                1, "Saved plays go straight into your play-call screen.",
             ),
         ),
     )
@@ -387,6 +483,48 @@ object ClinicLessons {
                 "Prevent defense late in the half. Worst call?",
                 listOf("Deep shot", "Quick pass", "Inside run"), 0,
                 "Prevent puts everyone deep. Take the short stuff; deep shots run into a crowd.",
+            ),
+        ),
+    )
+
+    private val trickPlays = ClinicLesson(
+        id = "trick_plays", chapter = ClinicChapter.READING, title = "Trick plays and fakes",
+        summary = "Flea flickers, reverses, fake punts and onside kicks.", forRole = "OC / HC",
+        pages = listOf(
+            ClinicPage(
+                "When tricks work",
+                listOf(
+                    "The Trick play tab has ten tricks: flea flicker, halfback pass, WR pass, double pass, Philly Special, hook and ladder, reverse, double reverse, end-around and Statue of Liberty.",
+                    "A trick works when the defense over-commits. Call it against a loaded box, a blitz or press man. Against prevent or a two-deep shell it usually goes nowhere.",
+                ),
+                OffArt("flea_flicker"),
+            ),
+            ClinicPage(
+                "The risks",
+                listOf(
+                    "Smart defenders and good coordinators sniff tricks out, and every time you run the same trick in a game it gets easier to read. A sniffed-out trick loses yards or gets picked off.",
+                    "Every extra handoff or lateral is a fumble chance, and a back or receiver throwing is less accurate than your quarterback.",
+                ),
+                OffArt("reverse"),
+            ),
+            ClinicPage(
+                "Fakes and onside kicks",
+                listOf(
+                    "On 4th down the head coach can fake a punt or field goal. It works best on short yardage when the return team isn't expecting it.",
+                    "On kickoffs you can kick deep, squib or onside. Onside kicks work about half the time as a surprise, but only about 1 in 8 when they know it's coming.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "They show a run blitz with eight in the box. Best trick?",
+                listOf("Flea flicker", "Hook and ladder", "None, tricks never work"), 0,
+                "Eight in the box means the safeties are coming up for the run. The flea flicker throws it right over them.",
+            ),
+            ClinicQuestion(
+                "You already ran the reverse twice this game. What happens if you call it again?",
+                listOf("It's more likely to work", "The defense is more likely to sniff it out", "Nothing changes"), 1,
+                "Defenses catch on. Each repeat makes the same trick easier to read.",
             ),
         ),
     )
@@ -926,6 +1064,35 @@ object ClinicLessons {
                 "Which junior are you most likely to talk into staying?",
                 listOf("A projected top-10 pick", "A projected 4th-rounder", "Nobody ever stays"), 1,
                 "Mid-round players often come back for a senior year. First-rounders almost always leave.",
+            ),
+        ),
+    )
+
+    private val honors = ClinicLesson(
+        id = "honors", chapter = ClinicChapter.PROGRAM, title = "Awards, records and legacy",
+        summary = "The Heisman, record books, Rings of Honor and the Hall of Fame.",
+        pages = listOf(
+            ClinicPage(
+                "Awards night",
+                listOf(
+                    "After the conference title games, the real awards are handed out: the Heisman (with full voting), position awards like the Biletnikoff and Butkus, coaching awards, All-Americans and all-conference teams.",
+                    "Winners come from stats, talent and team success, so a great player on a winning team has the best shot. As a coordinator you can win the Broyles Award for the best assistant.",
+                    "Follow the race all season on the Leaders tab of Awards & history (Career tab).",
+                ),
+            ),
+            ClinicPage(
+                "Records and legacy",
+                listOf(
+                    "Every school and all of FBS keep record books: single game, season and career. The national book starts with the real NCAA records.",
+                    "When great careers end, schools add players to their Ring of Honor. First-team All-Americans can make the Hall of Fame three seasons after they leave.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Who can be voted into the Hall of Fame?",
+                listOf("Any senior", "First-team All-Americans", "Only Heisman winners"), 1,
+                "Like the real Hall, only first-team All-Americans qualify, three seasons after their careers end.",
             ),
         ),
     )

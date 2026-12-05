@@ -11,6 +11,7 @@ import com.pocketcoach.engine.model.Ratings
 import com.pocketcoach.engine.model.Role
 import com.pocketcoach.engine.model.TeamInfo
 import com.pocketcoach.engine.sim.GameSetup
+import com.pocketcoach.engine.sim.Clip
 import com.pocketcoach.engine.sim.GameSim
 import com.pocketcoach.engine.sim.GameTeam
 import com.pocketcoach.engine.sim.PlayMode
@@ -157,7 +158,7 @@ object SeasonEngine {
     }
 
     /** Build the setup for this week's game for the user. */
-    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays): GameSetup {
+    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays, separateAnimRng: Boolean = true): GameSetup {
         val game = c.userGameThisWeek() ?: error("No game this week")
         val userHome = game.homeId == c.userTeamId
         val me = userGameTeam(c, c.prep.gamePlan)
@@ -184,13 +185,14 @@ object SeasonEngine {
             scouting = scouting,
             userFilm = if (scouting) c.userFilm else null,
             customPlays = playbook,
+            separateAnimRng = separateAnimRng,
         )
     }
 
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
     fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {
         val sim = GameSim(gameSetup(c, mode, hcOffense, hcDefense))
-        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION, playbook = c.customPlays)
+        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION, playbook = c.customPlays, separateAnimRng = true)
         return sim
     }
 
@@ -199,7 +201,7 @@ object SeasonEngine {
         val log = c.liveGame ?: return null
         if (log.season != c.season || log.week != c.week || c.userGameThisWeek() == null) { c.liveGame = null; return null }
         if (log.rules != GameSim.RULES_VERSION) { c.liveGame = null; return null }
-        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays), log.actions) }.getOrNull()
+        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays, log.separateAnimRng), log.actions) }.getOrNull()
     }
 
     /** Copy the game's inputs into the save (call after each snap, before autosaving). */
@@ -243,12 +245,25 @@ object SeasonEngine {
             c.hotSeat = (c.hotSeat + if (won) -2 else 4).coerceIn(0, 100)
             c.chemistry = (c.chemistry + if (won) 3 else -2).coerceIn(0, 100)
         }
-        endWeek(c)
+        val line = TopPlays.gameLine(c, game)
+        val userClips = sim.highlights(3).mapNotNull { r -> Clip.of(r, sim, c.season, c.week, line, userGame = true, id = clipId(c, r.index)) }
+        endWeek(c, userClips)
         Media.pressAfterGame(c, media)
     }
 
+    /** A stable id for a play of the user's game this week (so a play can't be starred twice). */
+    fun clipId(c: Career, playIndex: Int) = c.season * 1_000_000L + c.week * 1000L + playIndex
+
+    /** Star a play to keep it in the highlights reel. Returns false if it was already saved. */
+    fun saveHighlight(c: Career, clip: Clip): Boolean {
+        if (c.savedHighlights.any { it.id == clip.id }) return false
+        c.savedHighlights.add(0, clip)
+        while (c.savedHighlights.size > Career.MAX_SAVED_HIGHLIGHTS) c.savedHighlights.removeAt(c.savedHighlights.lastIndex)
+        return true
+    }
+
     /** Advance a week where the user has no game (bye) or after their game. */
-    fun endWeek(c: Career) {
+    fun endWeek(c: Career, userClips: List<Clip> = emptyList()) {
         val rng = Random(c.worldSeed + c.season * 977L + c.week * 13L)
         val summary = mutableListOf<String>()
         refreshComputerRatings(c)
@@ -266,6 +281,10 @@ object SeasonEngine {
         c.legacy.pending.clear()
         c.lastWeekSummary = summary.take(7).toMutableList()
         News.weekResults(c)
+        if (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP || userClips.isNotEmpty()) {
+            c.topPlays = TopPlays.build(c, userClips).toMutableList()
+            c.topPlaysLabel = TopPlays.weekLabel(c)
+        }
         updateRankings(c)
         News.rankingsOut(c)
         WeekPlanner.recoverAndHeal(c)

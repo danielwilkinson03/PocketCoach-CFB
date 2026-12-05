@@ -70,8 +70,12 @@ class Slot(val key: String, val label: String, val player: Player, val start: Pt
  * Decides one snap player by player: play design against the defensive call, individual matchups,
  * fatigue and crowd, star power, then real chance. Produces the result and the matching movement.
  */
-class PlayResolver(private val rng: Random) {
-    private val choreo = Choreographer(rng)
+class PlayResolver(
+    private val rng: Random,
+    /** Dice for movement details only. A separate stream means drawing a play never changes what happens next. */
+    private val animRng: Random = rng,
+) {
+    private val choreo = Choreographer(animRng)
 
     private fun gauss(): Double {
         val u1 = rng.nextDouble().coerceAtLeast(1e-9)
@@ -458,8 +462,8 @@ class PlayResolver(private val rng: Random) {
         val underCenter = qb.start.y > -2f
         val endY = if (td) (100 - ctx.ballOn) + 1.5f else yards.toFloat()
         val drift = when {
-            yards > 8 -> side * min(yards * 0.35f, 14f) + (rng.nextFloat() - 0.5f) * 4f
-            else -> (rng.nextFloat() - 0.5f) * 2f
+            yards > 8 -> side * min(yards * 0.35f, 14f) + (animRng.nextFloat() - 0.5f) * 4f
+            else -> (animRng.nextFloat() - 0.5f) * 2f
         }
         var endX = clampX(holeX * 1.15f + drift)
         if (oob) endX = 26.6f * (if (endX == 0f) side else endX.sign)
@@ -500,7 +504,7 @@ class PlayResolver(private val rng: Random) {
             wps += holePt
             if (endY > 4f) {
                 // Second-level cut: zone runs sometimes cut back.
-                val cutback = play.run?.scheme == RunScheme.ZONE && rng.nextFloat() < 0.35f
+                val cutback = play.run?.scheme == RunScheme.ZONE && animRng.nextFloat() < 0.35f
                 val cx = if (cutback) holeX - side * 3f else holeX + side * 1.5f
                 wps += Pt(clampX(cx), min(endY, 5f))
             }
@@ -834,10 +838,10 @@ class PlayResolver(private val rng: Random) {
         for (r in routes) {
             if (r === target && completed) {
                 val endY = if (result == PassResult.TOUCHDOWN) (100 - ctx.ballOn) + 2f else totalYards.toFloat()
-                var endX = clampX(catchPt.x + (if (abs(catchPt.x) < 20f) catchPt.x.sign * min(4f, (endY - catchPt.y) * 0.25f) else 0f) + (rng.nextFloat() - 0.5f) * 3f)
+                var endX = clampX(catchPt.x + (if (abs(catchPt.x) < 20f) catchPt.x.sign * min(4f, (endY - catchPt.y) * 0.25f) else 0f) + (animRng.nextFloat() - 0.5f) * 3f)
                 if (result == PassResult.COMPLETE_OOB) endX = 26.6f * (if (catchPt.x == 0f) 1f else catchPt.x.sign)
                 endPt = Pt(endX, max(endY, catchPt.y))
-                val mid = Pt(clampX((catchPt.x + endX) / 2f + (rng.nextFloat() - 0.5f) * 3f), (catchPt.y + endPt.y) / 2f)
+                val mid = Pt(clampX((catchPt.x + endX) / 2f + (animRng.nextFloat() - 0.5f) * 3f), (catchPt.y + endPt.y) / 2f)
                 val speedAtCatch = Motion.len((r.at(tCatch) - r.at(tCatch - 0.1f)) * 10f)
                 val yac = Motion.follow(catchPt, if (endPt.dist(catchPt) > 6f) listOf(mid, endPt) else listOf(endPt), r.slot.player, startSpeed = speedAtCatch * 0.7f)
                 val full = concat(r.path, tCatch, yac)
@@ -849,7 +853,7 @@ class PlayResolver(private val rng: Random) {
         }
         if (result == PassResult.INTERCEPTED) {
             val goal = -ctx.ballOn.toFloat() - 1f
-            val retEnd = Pt(clampX(catchPt.x * 0.7f + (rng.nextFloat() - 0.5f) * 8f), max(goal, catchPt.y - intReturn))
+            val retEnd = Pt(clampX(catchPt.x * 0.7f + (animRng.nextFloat() - 0.5f) * 8f), max(goal, catchPt.y - intReturn))
             interceptReturn = Motion.follow(catchPt, listOf(retEnd), cover.player, startSpeed = 2f)
             endPt = retEnd
             tWhistle = tCatch + (interceptReturn.timeNear(retEnd, 0.1f) ?: interceptReturn.duration).coerceAtLeast(0.4f)

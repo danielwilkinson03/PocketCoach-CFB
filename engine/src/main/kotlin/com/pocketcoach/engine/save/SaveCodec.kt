@@ -29,7 +29,9 @@ object SaveCodec {
         { it },
         // 2 -> 3: facility upgrades. Facilities are built from the school's data pack grade on first use.
         { it },
-        // 3 -> 4: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
+        // 3 -> 4: news section (stories, poll movement, preview-show pick records). Starts empty.
+        { it },
+        // 4 -> 5: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
     )

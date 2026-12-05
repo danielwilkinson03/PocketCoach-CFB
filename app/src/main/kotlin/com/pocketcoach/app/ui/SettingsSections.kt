@@ -1,0 +1,68 @@
+package com.pocketcoach.app.ui
+
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.pocketcoach.app.AppPrefs
+import com.pocketcoach.app.AppViewModel
+
+/** Text size and colorblind-safe colors. Phone-wide (not per save), so it's on the title screen and the Career tab. */
+@Composable
+fun AccessibilityCard(vm: AppViewModel) {
+    PcCard(Modifier.fillMaxWidth()) {
+        Text("Text size", style = PcType.small)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(vertical = 4.dp)) {
+            AppPrefs.TEXT_SIZES.forEach { (scale, label) ->
+                MiniChip(label, A11y.textScale == scale, Modifier.weight(1f)) { vm.haptics.tick(); vm.prefs.setTextScale(scale) }
+            }
+        }
+        Text("Adds to your phone's own font size setting.", style = PcType.small.copy(color = Pc.Muted))
+        Gap(6.dp)
+        ToggleRow("Colorblind-friendly colors", A11y.colorblind) { on -> vm.prefs.setColorblind(on) }
+        Text(
+            if (A11y.colorblind) "Play art uses colors every common type of colorblindness can tell apart, plus shapes " +
+                "(filled first read, solid/dashed/dotted zones). Good and bad results show in blue and orange."
+            else "Swaps red and green for colors everyone can tell apart, and adds shapes to the play art.",
+            style = PcType.small.copy(color = Pc.Muted),
+        )
+    }
+}
+
+/** Career tab: save a copy of this career to a file the player chooses (Drive, Downloads, etc.). */
+@Composable
+fun BackupToFileButton(vm: AppViewModel, fileName: String) {
+    var note by rememberSaveable { mutableStateOf<String?>(null) }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) note = if (vm.exportTo(uri)) "Backup saved." else "Couldn't save the backup. Try another place."
+    }
+    SmallButton("Back up this career to a file", Modifier.fillMaxWidth()) { launcher.launch(fileName) }
+    note?.let { Text(it, style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.padding(top = 4.dp)) }
+}
+
+/** Title screen: load a backup file into the first empty slot. */
+@Composable
+fun RestoreFromFileButton(vm: AppViewModel) {
+    var note by rememberSaveable { mutableStateOf<String?>(null) }
+    val target = vm.slots.indexOfFirst { it == null }.let { if (it < 0) null else it + 1 }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null && target != null) {
+            note = if (vm.importFrom(uri, target)) "Restored into slot $target." else "That file isn't a PocketCoach save."
+        }
+    }
+    SmallButton("Restore a career from a backup file", Modifier.fillMaxWidth()) {
+        if (target == null) note = "All ${vm.slots.size} slots are full. Delete one first."
+        else launcher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+    }
+    note?.let { Text(it, style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.padding(top = 4.dp)) }
+}

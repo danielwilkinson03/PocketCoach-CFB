@@ -68,6 +68,7 @@ fun App(vm: AppViewModel) {
         Screen.Nil -> Screen.Hub(HubTab.RECRUIT)
         Screen.Staff -> if (vm.career?.phase == com.pocketcoach.engine.season.SeasonPhase.OFFSEASON) Screen.Offseason else Screen.Hub(HubTab.CAREER)
         Screen.Carousel -> Screen.Review
+        Screen.Press, Screen.Storylines -> Screen.Hub()
         else -> null
     }
     if (parent != null) BackHandler { vm.go(parent) }
@@ -89,5 +90,7 @@ fun App(vm: AppViewModel) {
         Screen.Nil -> com.pocketcoach.app.ui.NilScreen(vm)
         Screen.Staff -> com.pocketcoach.app.ui.StaffScreen(vm)
         Screen.Carousel -> com.pocketcoach.app.ui.CarouselScreen(vm)
+        Screen.Press -> com.pocketcoach.app.ui.PressScreen(vm)
+        Screen.Storylines -> com.pocketcoach.app.ui.StorylinesScreen(vm)
     }
 }

@@ -48,6 +48,11 @@ data class PlayContext(
     val withAnimation: Boolean = true,
     /** How many times this offense has already run this play's trick in this game (defenses catch on). */
     val trickSeen: Int = 0,
+    /**
+     * Positive when the defense has seen this exact call over and over (defenders jump it);
+     * negative when the offense keeps seeing the same coverage. Taken off the offense's edge.
+     */
+    val familiarity: Double = 0.0,
 ) {
     val defCall get() = defPlay.category
 }
@@ -282,7 +287,7 @@ class PlayResolver(private val rng: Random) {
 
     private fun edgeFor(ctx: PlayContext) =
         Matchups.edge(if (ctx.call.play.trick?.isPass == false) OffConcept.OUTSIDE_RUN else ctx.call.concept, ctx.defCall) * 0.8 +
-            designEdge(ctx.call.play, ctx.defPlay) + planEdge(ctx)
+            designEdge(ctx.call.play, ctx.defPlay) + planEdge(ctx) - ctx.familiarity
 
     private fun clampYards(ctx: PlayContext, y: Int): Int = y.coerceIn(-ctx.ballOn, 100 - ctx.ballOn)
 
@@ -744,12 +749,14 @@ class PlayResolver(private val rng: Random) {
         // A quarterback catching a throwback has soft hands enough, whatever his card says.
         val recvCatch = if (recv.id == realQb.player.id) max(recv.ratings.catching, 60) else recv.ratings.catching
         val trickP = if (tr == null) 0.0 else if (tr.sniffed) -0.08 else 0.06 * (tr.bite - 0.3)
-        val pComplete = (baseP - 0.08 + pick.open * 0.05 + (acc - 70) * 0.006 + (recvCatch - 70) * 0.004 - ctx.hostileCrowd * 0.02 + trickP)
+        // Defenders who've seen this exact play all day jump the route.
+        val jump = ctx.familiarity.coerceAtLeast(0.0)
+        val pComplete = (baseP - 0.08 + pick.open * 0.05 + (acc - 70) * 0.006 + (recvCatch - 70) * 0.004 - ctx.hostileCrowd * 0.02 + trickP - jump * 0.07)
             .coerceIn(0.05, 0.95)
         val cover = pick.cover
         val pInt = ((0.022 + (if (depth >= 15) 0.02 else 0.0)) * (1.0 - pick.open * 0.22).coerceAtLeast(0.2) *
-            (115 - qr.decisions) / 55.0 * (0.7 + cover.player.ratings.ballSkills / 160.0) * (if (pressured) 1.6 else 1.0))
-            .coerceIn(0.004, 0.12)
+            (115 - qr.decisions) / 55.0 * (0.7 + cover.player.ratings.ballSkills / 160.0) * (if (pressured) 1.6 else 1.0) * (1.0 + jump * 0.8))
+            .coerceIn(0.004, 0.15)
 
         val roll = rng.nextDouble()
         if (roll < pInt) {

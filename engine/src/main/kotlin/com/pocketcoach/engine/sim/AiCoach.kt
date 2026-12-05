@@ -37,26 +37,45 @@ object AiCoach {
         return OffenseCall(play, rng.nextBoolean())
     }
 
-    fun offenseCall(g: GameSim, rng: Random, lastBigGain: Boolean): OffenseCall {
-        val team = g.offenseTeam
-        val down = g.down
-        val dist = g.distance
-        val diff = g.score(g.possession) - g.score(g.possession.other())
-        val late = g.quarter >= 4 && g.clock < 360
+    /** Situational concept weights before game score, clock and field position. */
+    private fun baseConceptWeights(down: Int, dist: Int, qbFast: Boolean): MutableMap<OffConcept, Double> {
         val w = mutableMapOf(
             OffConcept.INSIDE_RUN to 1.6, OffConcept.OUTSIDE_RUN to 1.1, OffConcept.QUICK_PASS to 1.2,
             OffConcept.MEDIUM_PASS to 1.0, OffConcept.DEEP_SHOT to 0.45, OffConcept.SCREEN to 0.35,
-            OffConcept.PLAY_ACTION to 0.55, OffConcept.QB_OPTION to (if (team.qb.ratings.speed >= 75) 0.5 else 0.15),
+            OffConcept.PLAY_ACTION to 0.55, OffConcept.QB_OPTION to (if (qbFast) 0.5 else 0.15),
         )
         if (dist >= 8 && down >= 2) {
             w[OffConcept.INSIDE_RUN] = 0.35; w[OffConcept.OUTSIDE_RUN] = 0.3
             w[OffConcept.MEDIUM_PASS] = 1.8; w[OffConcept.DEEP_SHOT] = 0.9; w[OffConcept.SCREEN] = 0.6
         }
         if (dist <= 2) { w[OffConcept.INSIDE_RUN] = 2.6; w[OffConcept.QB_OPTION] = (w[OffConcept.QB_OPTION] ?: 0.2) + 0.4; w[OffConcept.DEEP_SHOT] = 0.3 }
+        return w
+    }
+
+    /** League-average odds of each concept in a situation: what a scout expects before seeing any film. */
+    fun conceptPrior(sit: Situation): DoubleArray {
+        val w = baseConceptWeights(sit.sampleDown, sit.sampleDistance, qbFast = false)
+        val total = w.values.sum()
+        return DoubleArray(OffConcept.entries.size) { (w[OffConcept.entries[it]] ?: 0.0) / total }
+    }
+
+    fun offenseCall(g: GameSim, rng: Random, lastBigGain: Boolean): OffenseCall {
+        val team = g.offenseTeam
+        val down = g.down
+        val dist = g.distance
+        val diff = g.score(g.possession) - g.score(g.possession.other())
+        val late = g.quarter >= 4 && g.clock < 360
+        val w = baseConceptWeights(down, dist, team.qb.ratings.speed >= 75)
         if (late && diff < 0) { w[OffConcept.INSIDE_RUN] = 0.3; w[OffConcept.OUTSIDE_RUN] = 0.3; w[OffConcept.MEDIUM_PASS] = 2.0; w[OffConcept.DEEP_SHOT] = 1.2 }
         if (late && diff > 0) { w[OffConcept.INSIDE_RUN] = 3.0; w[OffConcept.OUTSIDE_RUN] = 1.5; w[OffConcept.DEEP_SHOT] = 0.1 }
         if (lastBigGain && OffTendency.LOVES_DEEP_SHOTS in team.offTendencies) w[OffConcept.DEEP_SHOT] = (w[OffConcept.DEEP_SHOT] ?: 0.5) + 1.5
         if (g.ballOn >= 90) { w[OffConcept.DEEP_SHOT] = 0.05; w[OffConcept.PLAY_ACTION] = 1.0 }
+        // Attack what the user's defense keeps calling in this situation.
+        if (!g.userOnOffense && g.learningAgainstUser()) {
+            val sit = Situation.of(down, dist)
+            val m = TendencyLearning.offenseMultipliers(g.tendencies.defenseOdds(sit), defensePrior(sit), team.offenseCoach)
+            for (c in OffConcept.entries) w[c] = (w[c] ?: 0.0) * m[c.ordinal]
+        }
         val concept = weighted(rng, w.toList())
         return playFor(concept, team, rng, nearGoal = g.ballOn >= 92, shortYardage = dist <= 1)
     }
@@ -68,26 +87,45 @@ object AiCoach {
         return if (rng.nextDouble() < 0.5 + team.defenseCoach / 250.0) options[rng.nextInt(options.size)] else options.first()
     }
 
-    fun defenseCall(g: GameSim, rng: Random): DefCall {
-        val team = g.defenseTeam
-        val down = g.down
-        val dist = g.distance
-        val diff = g.score(g.possession.other()) - g.score(g.possession) // defense's lead
+    private fun baseDefenseWeights(down: Int, dist: Int, blitzHappy: Boolean): MutableMap<DefCall, Double> {
         val w = mutableMapOf(
             DefCall.BASE_ZONE to 1.6, DefCall.TWO_DEEP to 1.2, DefCall.MAN_PRESS to 0.9, DefCall.BLITZ to 0.5,
             DefCall.RUN_STUFF to 0.7, DefCall.PREVENT to 0.05,
         )
         if (down >= 3 && dist >= 7) {
-            w[DefCall.BLITZ] = if (DefTendency.BLITZ_HAPPY_ON_3RD in team.defTendencies) 2.6 else 1.0
+            w[DefCall.BLITZ] = if (blitzHappy) 2.6 else 1.0
             w[DefCall.RUN_STUFF] = 0.15; w[DefCall.TWO_DEEP] = 1.6
         }
         if (dist <= 2) { w[DefCall.RUN_STUFF] = 2.2; w[DefCall.BLITZ] = 0.8 }
+        return w
+    }
+
+    /** League-average odds of each defensive call in a situation. */
+    fun defensePrior(sit: Situation): DoubleArray {
+        val w = baseDefenseWeights(sit.sampleDown, sit.sampleDistance, blitzHappy = false)
+        val total = w.values.sum()
+        return DoubleArray(DefCall.entries.size) { (w[DefCall.entries[it]] ?: 0.0) / total }
+    }
+
+    fun defenseCall(g: GameSim, rng: Random): DefCall {
+        val team = g.defenseTeam
+        val down = g.down
+        val dist = g.distance
+        val diff = g.score(g.possession.other()) - g.score(g.possession) // defense's lead
+        val w = baseDefenseWeights(down, dist, DefTendency.BLITZ_HAPPY_ON_3RD in team.defTendencies)
         if (g.ballOn >= 95) { w.clear(); w[DefCall.GOAL_LINE] = 2.0; w[DefCall.MAN_PRESS] = 1.0; w[DefCall.BLITZ] = 0.6 }
         if (g.quarter >= 4 && g.clock < 120 && diff in 1..8) w[DefCall.PREVENT] = 2.0
-        // Smarter coordinators lean on what they've seen from the offense this game.
-        val smart = team.defenseCoach / 100.0
-        if (g.offenseTeam.offTendencies.contains(OffTendency.RUNS_FROM_I_FORM) && rng.nextDouble() < smart * 0.3) {
-            w[DefCall.RUN_STUFF] = (w[DefCall.RUN_STUFF] ?: 0.5) + 0.8
+        if (g.userOnOffense && g.learningAgainstUser()) {
+            // Lean on the user's own calls this game (and the film coming in).
+            val sit = Situation.of(down, dist)
+            val m = TendencyLearning.defenseMultipliers(g.tendencies.conceptOdds(sit), conceptPrior(sit), team.defenseCoach)
+            for (d in w.keys.toList()) if (d != DefCall.GOAL_LINE && d != DefCall.PREVENT) w[d] = w[d]!! * m[d.ordinal]
+        } else {
+            // Smarter coordinators lean on what they've seen from the offense this game.
+            val smart = team.defenseCoach / 100.0
+            if (g.offenseTeam.offTendencies.contains(OffTendency.RUNS_FROM_I_FORM) && rng.nextDouble() < smart * 0.3) {
+                w[DefCall.RUN_STUFF] = (w[DefCall.RUN_STUFF] ?: 0.5) + 0.8
+            }
         }
         return weighted(rng, w.toList())
     }

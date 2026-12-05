@@ -1,0 +1,757 @@
+package com.pocketcoach.engine.sim
+
+import com.pocketcoach.engine.model.Player
+import kotlin.math.abs
+import kotlin.math.exp
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.random.Random
+
+enum class PlayMode(val label: String, val blurb: String) {
+    FULL("Full game", "Call every snap for your side. About 20 to 30 minutes."),
+    KEY_MOMENTS("Key moments", "The sim plays routine drives. You take over when it matters. About 10 minutes."),
+    QUICK_SIM("Quick sim", "Instant result with a box score."),
+}
+
+enum class FourthDownChoice(val label: String) { GO("Go for it"), PUNT("Punt"), FIELD_GOAL("Kick field goal") }
+enum class PatChoice(val label: String) { KICK("Kick extra point"), TWO("Go for two") }
+
+enum class GameEvent { TOUCHDOWN, FIELD_GOAL, FIELD_GOAL_MISSED, TURNOVER, FIRST_DOWN, SACK, BIG_PLAY, BIG_HIT, SAFETY, PUNT, KICKOFF, END_QUARTER, HALFTIME, GAME_OVER, PENALTY, INCOMPLETE, TIMEOUT, TWO_POINT_GOOD, PAT_GOOD, PAT_MISSED }
+
+/** Who has the ball. */
+enum class TeamSide { HOME, AWAY; fun other() = if (this == HOME) AWAY else HOME }
+
+data class GameSetup(
+    val home: GameTeam,
+    val away: GameTeam,
+    /** Null when the user isn't in this game (not used in a played game). */
+    val userSide: TeamSide,
+    val userCallsOffense: Boolean,
+    val userCallsDefense: Boolean,
+    /** Head coach owns 4th downs, two-point tries and timeouts. */
+    val userBigDecisions: Boolean,
+    val mode: PlayMode,
+    val seed: Long,
+    val neutralSite: Boolean = false,
+    /** Head coach rating used for advice to a coordinator, or coordinator rating advising a head coach. */
+    val adviceQuality: Int = 70,
+)
+
+/** What the game needs next from the screen. */
+sealed interface Pending {
+    data class OffenseCall(val look: DefLook, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?) : Pending
+    data class DefenseCall(val formation: Formation, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?) : Pending
+    data class FourthDown(val fieldGoalDistance: Int, val advice: String) : Pending
+    data class Pat(val advice: String) : Pending
+    /** Nothing for the user: call [GameSim.simNext]. */
+    data object Auto : Pending
+    data object Over : Pending
+}
+
+data class SnapOutcome(
+    val text: String,
+    val anim: PlayAnim?,
+    val events: Set<GameEvent>,
+    /** Field position before the play, from the offense's goal, for drawing [anim]. */
+    val ballOnBefore: Int,
+    val offenseBefore: TeamSide,
+    val userWasInvolved: Boolean,
+)
+
+class StatLine {
+    var passAtt = 0; var passComp = 0; var passYds = 0; var passTd = 0; var ints = 0
+    var rushAtt = 0; var rushYds = 0; var rushTd = 0
+    var rec = 0; var recYds = 0; var recTd = 0
+}
+
+class TeamStats {
+    var firstDowns = 0; var passYds = 0; var rushYds = 0; var turnovers = 0; var plays = 0; var sacks = 0
+    val totalYds get() = passYds + rushYds
+}
+
+/**
+ * One football game: clock, downs, scoring, kicking, overtime and who calls what.
+ * The screen asks [pending] what is needed, then submits calls; AI-controlled snaps go through [simNext].
+ */
+class GameSim(val setup: GameSetup) {
+    private val rng = Random(setup.seed)
+    private val resolver = PlayResolver(rng)
+
+    var quarter = 1; private set
+    var clock = 900; private set
+    var possession = TeamSide.AWAY; private set
+    var ballOn = 25; private set
+    var down = 1; private set
+    var distance = 10; private set
+    var homeScore = 0; private set
+    var awayScore = 0; private set
+    var homeTimeouts = 3; private set
+    var awayTimeouts = 3; private set
+    var clockRunning = false; private set
+    var overtime = 0; private set
+    val log = mutableListOf<String>()
+    val playerStats = mutableMapOf<Int, StatLine>()
+    val homeStats = TeamStats()
+    val awayStats = TeamStats()
+    val scoringSummary = mutableListOf<String>()
+
+    private enum class Phase { KICKOFF, SCRIMMAGE, PAT, OVER }
+    private var phase = Phase.KICKOFF
+    private var kickingTeam = TeamSide.HOME
+    private var openingReceiver = TeamSide.AWAY
+    private var homeFatigue = 0.0
+    private var awayFatigue = 0.0
+    private var driveStartQuarterFirst = true
+    private var drivePlays = 0
+    private var otPossessionsThisPeriod = 0
+    private var otFirstPossession = TeamSide.AWAY
+
+    // Pre-decided calls for the coming snap.
+    private var aiDefCall: DefCall? = null
+    private var shownLook: DefLook? = null
+    private var aiOffCall: OffenseCall? = null
+    private var lastBigGain = false
+    private val playerNames: Map<Int, Player> = (setup.home.players + setup.away.players).associateBy { it.id }
+
+    val offenseTeam get() = team(possession)
+    val defenseTeam get() = team(possession.other())
+    fun team(side: TeamSide) = if (side == TeamSide.HOME) setup.home else setup.away
+    fun score(side: TeamSide) = if (side == TeamSide.HOME) homeScore else awayScore
+    fun timeouts(side: TeamSide) = if (side == TeamSide.HOME) homeTimeouts else awayTimeouts
+    fun stats(side: TeamSide) = if (side == TeamSide.HOME) homeStats else awayStats
+    fun nameOf(id: Int) = playerNames[id]?.shortName ?: "?"
+    fun playerOf(id: Int) = playerNames[id]
+    val isOver get() = phase == Phase.OVER
+    val userSide get() = setup.userSide
+    val userOnOffense get() = possession == setup.userSide
+    val isRedZone get() = ballOn >= 80
+    val goalToGo get() = ballOn + distance >= 100
+
+    init {
+        // Coin toss: the away team receives first.
+        kickingTeam = TeamSide.HOME
+        openingReceiver = TeamSide.AWAY
+        possession = TeamSide.AWAY
+    }
+
+    // ---------- control ----------
+
+    private fun isKeyMoment(): Boolean {
+        if (overtime > 0) return true
+        if (quarter == 1 && driveStartQuarterFirst && log.size < 40) return true
+        if (ballOn >= 80) return true
+        val margin = abs(homeScore - awayScore)
+        if (down >= 3 && margin <= 8) return true
+        if ((quarter == 2 || quarter == 4) && clock <= 240) return true
+        return false
+    }
+
+    private fun userControlsSnap(): Boolean {
+        if (setup.mode == PlayMode.QUICK_SIM) return false
+        val mine = if (userOnOffense) setup.userCallsOffense else setup.userCallsDefense
+        if (!mine) return false
+        return setup.mode == PlayMode.FULL || isKeyMoment()
+    }
+
+    private fun hostile(): Double {
+        if (setup.neutralSite) return 0.1
+        val roadOffense = possession == TeamSide.AWAY
+        var h = if (roadOffense) 0.55 else 0.05
+        if (quarter >= 4 && abs(homeScore - awayScore) <= 8) h += 0.25
+        if (down >= 3) h += 0.1
+        return min(1.0, h)
+    }
+
+    fun pending(): Pending {
+        if (phase == Phase.OVER) return Pending.Over
+        if (setup.mode == PlayMode.QUICK_SIM) return Pending.Auto
+        if (phase == Phase.PAT) {
+            return if (userOnOffense && setup.userBigDecisions) Pending.Pat(patAdvice()) else Pending.Auto
+        }
+        if (phase != Phase.SCRIMMAGE) return Pending.Auto
+        if (down == 4 && userOnOffense && setup.userBigDecisions && overtime < 3) {
+            return Pending.FourthDown(fgDistance(), fourthAdvice())
+        }
+        if (!userControlsSnap()) return Pending.Auto
+        prepareSnap()
+        val ctx = context(aiOffCall ?: OffenseCall(OffConcept.INSIDE_RUN, null, Formation.SHOTGUN), aiDefCall ?: DefCall.BASE_ZONE, false)
+        return if (userOnOffense) {
+            Pending.OffenseCall(shownLook!!, resolver.preSnapPicture(ctx, shownLook!!), offenseAdvice(shownLook!!))
+        } else {
+            val f = aiOffCall!!.formation
+            val picture = resolver.preSnapPicture(ctx.copy(call = aiOffCall!!), DefLook.of(DefCall.BASE_ZONE, emptySet()))
+            Pending.DefenseCall(f, picture, defenseAdvice(f))
+        }
+    }
+
+    /** Decide the AI side of the next snap once, so the look stays the same while the user thinks. */
+    private fun prepareSnap() {
+        if (userOnOffense) {
+            if (aiDefCall == null) {
+                aiDefCall = AiCoach.defenseCall(this, rng)
+                shownLook = AiCoach.disguise(aiDefCall!!, defenseTeam, rng)
+            }
+        } else {
+            if (aiOffCall == null) aiOffCall = AiCoach.offenseCall(this, rng, lastBigGain)
+        }
+    }
+
+    private fun clearPrepared() {
+        aiDefCall = null; shownLook = null; aiOffCall = null
+    }
+
+    fun fgDistance() = 100 - ballOn + 17
+
+    // ---------- advice ----------
+
+    private fun adviceIsGood() = rng.nextInt(100) < setup.adviceQuality
+
+    private fun offenseAdvice(look: DefLook): String? {
+        if (!adviceIsGood()) return listOf("Stay patient, coach. Take what they give us.", "Let's keep them guessing.", null).random(rng)
+        return when (look.shownCall) {
+            DefCall.BLITZ -> "They're showing blitz. A screen or a quick pass can punish it."
+            DefCall.TWO_DEEP -> "Two deep safeties. The run game should be there."
+            DefCall.RUN_STUFF -> "They've loaded the box. Play action could get behind them."
+            DefCall.MAN_PRESS -> "Press man outside. A deep shot or QB run can beat it."
+            DefCall.PREVENT -> "They're playing soft. Take the underneath stuff."
+            DefCall.GOAL_LINE -> "Goal line look. Quick pass or play action."
+            DefCall.BASE_ZONE -> if (look.leftCbInside || look.rightCbInside) "That corner is cheating inside again. Attack him outside." else "Base look. Pick your spot."
+        }
+    }
+
+    private fun defenseAdvice(f: Formation): String? {
+        if (!adviceIsGood()) return listOf("Make them earn it, coach.", null).random(rng)
+        return when (f) {
+            Formation.I_FORM -> if (OffTendency.RUNS_FROM_I_FORM in offenseTeam.offTendencies) "I-formation: they run from this almost every time. Stuff it." else "I-formation. Expect a run, watch play action."
+            Formation.SINGLEBACK -> "Two tight ends. Could be run or play action."
+            Formation.SHOTGUN -> if (OffTendency.PASS_HEAVY_SHOTGUN in offenseTeam.offTendencies) "Shotgun: they love to throw here." else "Shotgun. Pass is likely."
+            Formation.EMPTY -> "Empty set. Quick passes coming. Pressure or a screen alert."
+            Formation.PISTOL -> "Pistol. Watch the QB keep."
+        }
+    }
+
+    private fun fourthAdvice(): String {
+        val choice = AiCoach.fourthDown(this)
+        val good = adviceIsGood()
+        val pick = if (good) choice else FourthDownChoice.entries.random(rng)
+        return when (pick) {
+            FourthDownChoice.GO -> "I like going for it here, coach."
+            FourthDownChoice.PUNT -> "Let's flip the field and punt it."
+            FourthDownChoice.FIELD_GOAL -> "Take the points. Kick it."
+        }
+    }
+
+    private fun patAdvice(): String {
+        val diff = score(possession) - score(possession.other())
+        return if (AiCoach.goForTwo(diff, quarter, clock) && adviceIsGood()) "The chart says go for two." else "Kick it, coach."
+    }
+
+    // ---------- user actions ----------
+
+    /** User called an offensive play. [elapsed] = real seconds spent choosing. */
+    fun submitOffense(concept: OffConcept, aim: Aim?, tempo: Tempo, elapsed: Int, formation: Formation? = null): SnapOutcome {
+        prepareSnap()
+        applyPreSnapRunoff(tempo, elapsed)
+        val f = formation ?: AiCoach.formationFor(concept, offenseTeam, rng)
+        return runScrimmage(OffenseCall(concept, aim, f), aiDefCall!!, shownLook!!, true)
+    }
+
+    fun submitDefense(call: DefCall, elapsed: Int): SnapOutcome {
+        prepareSnap()
+        applyPreSnapRunoff(AiCoach.tempo(this), elapsed)
+        val look = DefLook.of(call, defenseTeam.defTendencies)
+        return runScrimmage(aiOffCall!!, call, look, true)
+    }
+
+    fun decideFourth(choice: FourthDownChoice): SnapOutcome? = when (choice) {
+        FourthDownChoice.GO -> { forcedGo = true; null }
+        FourthDownChoice.PUNT -> punt()
+        FourthDownChoice.FIELD_GOAL -> fieldGoal()
+    }
+
+    private var forcedGo = false
+    private var overAnnounced = false
+
+    fun decidePat(choice: PatChoice): SnapOutcome = pat(choice == PatChoice.TWO)
+
+    /** Timeout for the user's team. Returns false if none left. */
+    fun callTimeout(side: TeamSide): Boolean {
+        if (timeouts(side) <= 0 || phase == Phase.OVER) return false
+        if (side == TeamSide.HOME) homeTimeouts-- else awayTimeouts--
+        clockRunning = false
+        log += "Timeout, ${team(side).info.abbr}."
+        return true
+    }
+
+    /** Real-time clock ran out while choosing. */
+    fun expireClock(): SnapOutcome {
+        clock = 0
+        clockRunning = false
+        return endOfPeriodIfNeeded("Time runs out.") ?: SnapOutcome("Time runs out.", null, emptySet(), ballOn, possession, true)
+    }
+
+    /** Play clock hit zero: delay of game. */
+    fun delayOfGame(): SnapOutcome {
+        val before = ballOn
+        ballOn = max(1, ballOn - 5)
+        distance += before - ballOn
+        clockRunning = false
+        val t = "Delay of game, 5 yards."
+        log += t
+        return SnapOutcome(t, null, setOf(GameEvent.PENALTY), before, possession, true)
+    }
+
+    private fun applyPreSnapRunoff(tempo: Tempo, elapsed: Int) {
+        if (!clockRunning || overtime > 0) return
+        val min = when (tempo) { Tempo.HURRY -> 6; Tempo.NORMAL -> 12; Tempo.MILK -> 36 }
+        val runoff = max(elapsed, min).coerceAtMost(clock)
+        clock -= runoff
+    }
+
+    // ---------- AI-driven steps ----------
+
+    /** Advance one step that needs nothing from the user (AI snap, kick, PAT). */
+    fun simNext(withAnimation: Boolean = true): SnapOutcome {
+        return when (phase) {
+            Phase.OVER -> SnapOutcome("Final.", null, setOf(GameEvent.GAME_OVER), ballOn, possession, false)
+            Phase.KICKOFF -> kickoff()
+            Phase.PAT -> pat(AiCoach.goForTwo(score(possession) - score(possession.other()), quarter, clock))
+            Phase.SCRIMMAGE -> {
+                if (down == 4 && !forcedGo && overtime < 3) {
+                    val choice = AiCoach.fourthDown(this)
+                    if (choice == FourthDownChoice.PUNT) return punt()
+                    if (choice == FourthDownChoice.FIELD_GOAL) return fieldGoal()
+                }
+                forcedGo = false
+                // AI clock management at the end of halves.
+                AiCoach.maybeTimeout(this)?.let { side -> callTimeout(side) }
+                prepareSnap()
+                val tempo = AiCoach.tempo(this)
+                if (clockRunning && overtime == 0) {
+                    clock -= (when (tempo) { Tempo.HURRY -> 12; Tempo.NORMAL -> 26; Tempo.MILK -> 38 }).coerceAtMost(clock)
+                    if (clock <= 0) {
+                        clockRunning = false
+                        clearPrepared()
+                        endOfPeriodIfNeeded("Time expires.")?.let { return it }
+                    }
+                }
+                val off = aiOffCall ?: AiCoach.offenseCall(this, rng, lastBigGain)
+                val def = aiDefCall ?: AiCoach.defenseCall(this, rng)
+                val look = shownLook ?: AiCoach.disguise(def, defenseTeam, rng)
+                runScrimmage(off, def, look, false, withAnimation)
+            }
+        }
+    }
+
+    /** Play out the rest of the game with no user input. */
+    fun simToEnd() {
+        var guard = 0
+        while (!isOver && guard++ < 2000) {
+            if (phase == Phase.SCRIMMAGE && down == 4) forcedGo = false
+            simNext(withAnimation = false)
+        }
+        if (!isOver) phase = Phase.OVER
+    }
+
+    // ---------- scrimmage ----------
+
+    private fun context(off: OffenseCall, def: DefCall, anim: Boolean) = PlayContext(
+        offense = offenseTeam, defense = defenseTeam, call = off, defCall = def, ballOn = ballOn, down = down,
+        distance = distance, hostileCrowd = hostile(),
+        offenseFatigue = if (possession == TeamSide.HOME) homeFatigue * 0.5 else awayFatigue * 0.5,
+        defenseFatigue = if (possession == TeamSide.HOME) awayFatigue else homeFatigue,
+        withAnimation = anim,
+    )
+
+    private fun runScrimmage(off: OffenseCall, def: DefCall, look: DefLook, user: Boolean, withAnimation: Boolean = true): SnapOutcome {
+        val beforeBall = ballOn
+        val beforePoss = possession
+        val ctx = context(off, def, withAnimation)
+        val r = resolver.resolve(ctx, look)
+        clearPrepared()
+        forcedGo = false
+        val events = mutableSetOf<GameEvent>()
+        val offStats = stats(possession)
+        offStats.plays++
+        drivePlays++
+        // Defense tires on long drives.
+        if (possession == TeamSide.HOME) awayFatigue = min(1.0, awayFatigue + 0.06) else homeFatigue = min(1.0, homeFatigue + 0.06)
+
+        clock = max(0, clock - r.durationSeconds)
+        var text = r.text
+        recordStats(r, offStats)
+
+        when (r.type) {
+            PlayType.PENALTY -> {
+                events += GameEvent.PENALTY
+                val p = r.penalty!!
+                val newBall = (ballOn + p.yards).coerceIn(1, 99).let {
+                    // Half the distance to the goal rule.
+                    if (p.yards > 0 && it >= 100) (ballOn + (100 - ballOn) / 2) else if (p.yards < 0 && ballOn + p.yards < 1) max(1, ballOn / 2) else it
+                }
+                val gained = newBall - ballOn
+                ballOn = newBall
+                if (p.automaticFirst || gained >= distance) newFirstDown(events) else distance -= gained
+                clockRunning = false
+            }
+            PlayType.INTERCEPTION, PlayType.FUMBLE_LOST -> {
+                events += GameEvent.TURNOVER
+                offStats.turnovers++
+                val spot = (ballOn + r.yards).coerceIn(1, 99)
+                val defenseBallOn = 100 - spot + r.turnoverReturn
+                changePossession(defenseBallOn.coerceIn(1, 100))
+                if (ballOn >= 100) {
+                    text += ""
+                    touchdown(events)
+                }
+                clockRunning = false
+            }
+            else -> {
+                if (r.type == PlayType.SACK) { events += GameEvent.SACK; stats(possession.other()).sacks++ }
+                if (r.type == PlayType.INCOMPLETE) events += GameEvent.INCOMPLETE
+                if (r.yards >= 20) events += GameEvent.BIG_PLAY
+                if (r.bigHit) events += GameEvent.BIG_HIT
+                ballOn += r.yards
+                lastBigGain = r.yards >= 15
+                if (ballOn >= 100) {
+                    touchdown(events)
+                } else if (ballOn <= 0) {
+                    safety(events)
+                    text += " SAFETY!"
+                } else if (r.yards >= distance) {
+                    newFirstDown(events)
+                    clockRunning = !r.clockStops && !(inTwoMinute())
+                } else {
+                    distance -= r.yards
+                    down++
+                    clockRunning = !r.clockStops
+                    if (down > 4) {
+                        text += " Turnover on downs."
+                        events += GameEvent.TURNOVER
+                        changePossession(100 - ballOn)
+                        clockRunning = false
+                    }
+                }
+                // College rule: out-of-bounds restarts on the ready signal outside the last 2 minutes of a half.
+                if (r.clockStops && r.type != PlayType.INCOMPLETE && !inTwoMinute() && phase == Phase.SCRIMMAGE && GameEvent.TOUCHDOWN !in events) {
+                    clockRunning = true
+                }
+            }
+        }
+        log += text
+        val end = endOfPeriodIfNeeded(null)
+        val allEvents = events + (end?.events ?: emptySet())
+        val fullText = if (end != null) "$text ${end.text}" else text
+        return SnapOutcome(fullText, r.anim, allEvents, beforeBall, beforePoss, user)
+    }
+
+    private fun recordStats(r: PlayResult, ts: TeamStats) {
+        fun line(id: Int) = playerStats.getOrPut(id) { StatLine() }
+        when (r.type) {
+            PlayType.RUN, PlayType.SCRAMBLE -> {
+                r.ballCarrierId?.let { val l = line(it); l.rushAtt++; l.rushYds += r.yards; if (ballOn + r.yards >= 100) l.rushTd++ }
+                ts.rushYds += r.yards
+            }
+            PlayType.PASS_COMPLETE -> {
+                r.passerId?.let { val l = line(it); l.passAtt++; l.passComp++; l.passYds += r.yards; if (ballOn + r.yards >= 100) l.passTd++ }
+                r.ballCarrierId?.let { val l = line(it); l.rec++; l.recYds += r.yards; if (ballOn + r.yards >= 100) l.recTd++ }
+                ts.passYds += r.yards
+            }
+            PlayType.INCOMPLETE -> r.passerId?.let { line(it).passAtt++ }
+            PlayType.INTERCEPTION -> r.passerId?.let { val l = line(it); l.passAtt++; l.ints++ }
+            PlayType.SACK -> ts.passYds += r.yards
+            PlayType.FUMBLE_LOST -> if (r.passerId != null && r.ballCarrierId != r.passerId) {
+                r.passerId.let { val l = line(it); l.passAtt++; l.passComp++ }
+            }
+            PlayType.PENALTY -> {}
+        }
+    }
+
+    private fun inTwoMinute() = (quarter == 2 || quarter == 4) && clock <= 120
+
+    private fun newFirstDown(events: MutableSet<GameEvent>) {
+        down = 1
+        distance = min(10, 100 - ballOn)
+        events += GameEvent.FIRST_DOWN
+        stats(possession).firstDowns++
+    }
+
+    private fun changePossession(newBallOn: Int) {
+        possession = possession.other()
+        ballOn = newBallOn
+        down = 1
+        distance = min(10, 100 - ballOn)
+        drivePlays = 0
+        driveStartQuarterFirst = false
+        lastBigGain = false
+        // The unit coming off the field gets a breather.
+        if (possession == TeamSide.HOME) homeFatigue = max(0.0, homeFatigue - 0.25) else awayFatigue = max(0.0, awayFatigue - 0.25)
+        if (overtime > 0) otPossessionEnded()
+    }
+
+    private fun addScore(side: TeamSide, pts: Int) {
+        if (side == TeamSide.HOME) homeScore += pts else awayScore += pts
+    }
+
+    private fun scoreLine(what: String, side: TeamSide) {
+        val q = if (overtime > 0) "OT$overtime" else "Q$quarter"
+        scoringSummary += "$q ${fmtClock(clock)} ${team(side).info.abbr} $what (${setup.away.info.abbr} $awayScore, ${setup.home.info.abbr} $homeScore)"
+    }
+
+    private fun touchdown(events: MutableSet<GameEvent>) {
+        addScore(possession, 6)
+        events += GameEvent.TOUCHDOWN
+        scoreLine("touchdown", possession)
+        phase = Phase.PAT
+        clockRunning = false
+    }
+
+    private fun safety(events: MutableSet<GameEvent>) {
+        addScore(possession.other(), 2)
+        events += GameEvent.SAFETY
+        scoreLine("safety", possession.other())
+        kickingTeam = possession
+        phase = Phase.KICKOFF
+        clockRunning = false
+    }
+
+    // ---------- kicking ----------
+
+    private fun pat(two: Boolean): SnapOutcome {
+        val side = possession
+        val events = mutableSetOf<GameEvent>()
+        val text: String
+        if (overtime >= 3 || two) {
+            // Two-point try: one snap from the 3.
+            val savedBall = ballOn; val savedDown = down; val savedDist = distance
+            ballOn = 97; down = 1; distance = 3
+            val off = AiCoach.offenseCall(this, rng, false).copy(formation = Formation.SHOTGUN)
+            val def = if (rng.nextBoolean()) DefCall.GOAL_LINE else DefCall.MAN_PRESS
+            val r = resolver.resolve(context(off, def, false), DefLook.of(def, defenseTeam.defTendencies))
+            val good = r.type != PlayType.PENALTY && r.type != PlayType.INTERCEPTION && r.type != PlayType.FUMBLE_LOST && ballOn + r.yards >= 100
+            ballOn = savedBall; down = savedDown; distance = savedDist
+            if (good) { addScore(side, 2); events += GameEvent.TWO_POINT_GOOD }
+            text = if (good) "Two-point try is GOOD!" else "Two-point try fails."
+            if (good) scoreLine("2-pt conversion", side)
+        } else {
+            val k = team(side).kicker.ratings
+            val good = rng.nextDouble() < (0.9 + (k.kickAccuracy - 60) / 400.0).coerceIn(0.85, 0.995)
+            if (good) { addScore(side, 1); events += GameEvent.PAT_GOOD } else events += GameEvent.PAT_MISSED
+            text = if (good) "Extra point is good." else "Extra point is NO GOOD!"
+        }
+        log += text
+        if (overtime > 0) {
+            phase = Phase.SCRIMMAGE
+            changePossession(75)
+            val end = endOfPeriodIfNeeded(null)
+            return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), 97, side, false)
+        }
+        kickingTeam = side
+        phase = Phase.KICKOFF
+        val end = endOfPeriodIfNeeded(null)
+        return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), 97, side, false)
+    }
+
+    private fun kickoff(): SnapOutcome {
+        val receiving = kickingTeam.other()
+        val k = team(kickingTeam).kicker.ratings
+        val events = mutableSetOf(GameEvent.KICKOFF)
+        val text: String
+        possession = receiving
+        val touchback = rng.nextDouble() < 0.55 + (k.kickPower - 70) / 200.0
+        if (touchback) {
+            ballOn = 25
+            text = "Kickoff, touchback. ${team(receiving).info.abbr} ball at the 25."
+            clockRunning = false
+        } else {
+            var spot = 18 + rng.nextInt(16)
+            if (rng.nextDouble() < 0.04) spot += 20 + rng.nextInt(30)
+            if (rng.nextDouble() < 0.004) spot = 100
+            ballOn = spot.coerceAtMost(100)
+            clock = max(0, clock - 6)
+            text = if (ballOn >= 100) "Kickoff returned ALL THE WAY for a touchdown!" else "Kickoff returned to the ${yardText(ballOn)}."
+            clockRunning = true
+        }
+        down = 1; distance = 10; drivePlays = 0
+        phase = Phase.SCRIMMAGE
+        if (ballOn >= 100) touchdown(events)
+        log += text
+        val end = endOfPeriodIfNeeded(null)
+        return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), ballOn, receiving, false)
+    }
+
+    private fun punt(): SnapOutcome {
+        val p = offenseTeam.punter.ratings
+        val events = mutableSetOf(GameEvent.PUNT)
+        val before = ballOn
+        val kicker = possession
+        var dist = (40 + (p.kickPower - 70) / 3.0 + rng.nextDouble() * 12 - 6).toInt()
+        val landing = ballOn + dist
+        val text: String
+        if (landing >= 100) {
+            changePossession(20)
+            text = "Punt into the end zone, touchback."
+        } else {
+            val ret = if (rng.nextDouble() < 0.4) 0 else rng.nextInt(0, 14)
+            dist -= ret
+            changePossession((100 - (before + dist)).coerceIn(1, 99))
+            text = if (ret == 0) "Punt of $dist yards, fair catch at the ${yardText(ballOn)}." else "Punt, returned to the ${yardText(ballOn)}."
+        }
+        clock = max(0, clock - 7)
+        clockRunning = false
+        log += text
+        val end = endOfPeriodIfNeeded(null)
+        return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), before, kicker, false)
+    }
+
+    private fun fieldGoal(): SnapOutcome {
+        val k = offenseTeam.kicker.ratings
+        val dist = fgDistance()
+        val p = fgChance(dist, k.kickPower, k.kickAccuracy)
+        val good = rng.nextDouble() < p
+        val before = ballOn
+        val side = possession
+        val events = mutableSetOf<GameEvent>()
+        val text: String
+        clock = max(0, clock - 5)
+        clockRunning = false
+        if (good) {
+            addScore(possession, 3)
+            events += GameEvent.FIELD_GOAL
+            text = "$dist-yard field goal is GOOD."
+            scoreLine("$dist-yd field goal", side)
+            if (overtime > 0) {
+                changePossession(75)
+            } else {
+                kickingTeam = side
+                phase = Phase.KICKOFF
+            }
+        } else {
+            events += GameEvent.FIELD_GOAL_MISSED
+            text = "$dist-yard field goal is NO GOOD."
+            if (overtime > 0) changePossession(75) else changePossession(max(20, 100 - (before - 7)))
+        }
+        log += text
+        val end = endOfPeriodIfNeeded(null)
+        return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), before, side, false)
+    }
+
+    // ---------- quarters, halves, overtime ----------
+
+    private fun endOfPeriodIfNeeded(prefix: String?): SnapOutcome? {
+        if (phase == Phase.OVER) {
+            if (overAnnounced) return null
+            overAnnounced = true
+            return SnapOutcome("Final.", null, setOf(GameEvent.GAME_OVER), ballOn, possession, false)
+        }
+        if (overtime > 0) return null
+        if (clock > 0 || phase == Phase.PAT) return null
+        val events = mutableSetOf(GameEvent.END_QUARTER)
+        val text: String
+        when (quarter) {
+            1, 3 -> {
+                quarter++
+                clock = 900
+                text = "End of the ${if (quarter == 2) "1st" else "3rd"} quarter."
+            }
+            2 -> {
+                quarter = 3
+                clock = 900
+                homeTimeouts = 3; awayTimeouts = 3
+                kickingTeam = openingReceiver
+                phase = Phase.KICKOFF
+                homeFatigue = 0.0; awayFatigue = 0.0
+                events += GameEvent.HALFTIME
+                text = "Halftime."
+            }
+            else -> {
+                if (homeScore != awayScore) {
+                    phase = Phase.OVER
+                    overAnnounced = true
+                    events += GameEvent.GAME_OVER
+                    text = "Final."
+                } else {
+                    startOvertime()
+                    text = "Tied at the end of regulation. Overtime!"
+                }
+            }
+        }
+        clockRunning = false
+        log += text
+        return SnapOutcome(listOfNotNull(prefix, text).joinToString(" "), null, events, ballOn, possession, false)
+    }
+
+    private fun startOvertime() {
+        overtime = 1
+        otPossessionsThisPeriod = 0
+        otFirstPossession = TeamSide.AWAY
+        possession = otFirstPossession
+        phase = Phase.SCRIMMAGE
+        ballOn = 75; down = 1; distance = 10
+        homeTimeouts = 1; awayTimeouts = 1
+    }
+
+    private fun otPossessionEnded() {
+        otPossessionsThisPeriod++
+        if (otPossessionsThisPeriod >= 2) {
+            if (homeScore != awayScore) {
+                phase = Phase.OVER
+                log += "Final in overtime."
+                return
+            }
+            overtime++
+            otPossessionsThisPeriod = 0
+            otFirstPossession = otFirstPossession.other()
+            possession = otFirstPossession
+            ballOn = if (overtime >= 3) 97 else 75
+            down = 1; distance = if (overtime >= 3) 3 else 10
+            if (overtime > 12) { // safety valve
+                if (rng.nextBoolean()) homeScore += 2 else awayScore += 2
+                phase = Phase.OVER
+            }
+        } else {
+            ballOn = if (overtime >= 3) 97 else 75
+            down = 1; distance = if (overtime >= 3) 3 else 10
+        }
+        if (overtime >= 3 && phase != Phase.OVER) {
+            // From the 3rd overtime on, each possession is a single two-point play.
+            phase = Phase.PAT
+        }
+    }
+
+    // ---------- display helpers ----------
+
+    fun situationText(): String {
+        if (phase == Phase.OVER) return "FINAL"
+        if (phase == Phase.KICKOFF) return "KICKOFF"
+        if (phase == Phase.PAT) return if (overtime >= 3) "2-PT TRY" else "PAT"
+        val d = when (down) { 1 -> "1ST"; 2 -> "2ND"; 3 -> "3RD"; else -> "4TH" }
+        val dist = if (goalToGo) "GOAL" else distance.toString()
+        return "$d & $dist · ${yardText(ballOn).uppercase()}"
+    }
+
+    fun yardText(b: Int): String {
+        val offAbbr = offenseTeam.info.abbr
+        val defAbbr = defenseTeam.info.abbr
+        return when {
+            b == 50 -> "50"
+            b < 50 -> "$offAbbr $b"
+            else -> "$defAbbr ${100 - b}"
+        }
+    }
+
+    fun periodText(): String = when {
+        phase == Phase.OVER -> "FINAL"
+        overtime > 0 -> "OT$overtime"
+        else -> "Q$quarter"
+    }
+
+    companion object {
+        fun fmtClock(s: Int) = "%d:%02d".format(s / 60, s % 60)
+
+        fun fgChance(dist: Int, power: Int, accuracy: Int): Double {
+            val range = 50 + (power - 70) / 3.0 + (accuracy - 70) / 6.0
+            return (1.0 / (1.0 + exp((dist - range) / 4.5))).coerceIn(0.02, 0.99)
+        }
+    }
+}

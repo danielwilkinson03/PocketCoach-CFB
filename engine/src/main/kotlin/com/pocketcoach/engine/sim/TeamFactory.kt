@@ -1,0 +1,50 @@
+package com.pocketcoach.engine.sim
+
+import com.pocketcoach.engine.data.RosterGen
+import com.pocketcoach.engine.model.Player
+import com.pocketcoach.engine.model.Position
+import com.pocketcoach.engine.model.TeamInfo
+import kotlin.random.Random
+
+/** Builds [GameTeam]s for games, including computer teams generated on the fly from a seed. */
+object TeamFactory {
+    fun bestDepth(players: List<Player>): Map<Position, List<Int>> =
+        Position.entries.associateWith { pos ->
+            players.filter { it.position == pos }
+                .sortedWith(compareBy<Player> { it.injured }.thenByDescending { it.overall })
+                .map { it.id }
+        }
+
+    fun defTendencies(seed: Long): Set<DefTendency> {
+        val rng = Random(seed * 31 + 7)
+        val all = DefTendency.entries.shuffled(rng)
+        val set = all.take(1 + rng.nextInt(2)).toMutableSet()
+        // A defense can't have both corners shading inside in this version: keep one.
+        if (DefTendency.LEFT_CB_SHADES_INSIDE in set && DefTendency.RIGHT_CB_SHADES_INSIDE in set) set -= DefTendency.RIGHT_CB_SHADES_INSIDE
+        return set
+    }
+
+    fun offTendencies(seed: Long): Set<OffTendency> {
+        val rng = Random(seed * 17 + 3)
+        return OffTendency.entries.shuffled(rng).take(1 + rng.nextInt(2)).toSet()
+    }
+
+    fun coachRating(prestige: Int, seed: Long): Int = (40 + prestige / 2 + Random(seed).nextInt(-8, 9)).coerceIn(30, 95)
+
+    /** Seed for a computer team in a given season, so its roster is the same every time it is generated. */
+    fun teamSeed(worldSeed: Long, teamId: String, season: Int): Long = worldSeed xor (teamId.hashCode().toLong() shl 20) xor season.toLong()
+
+    fun aiTeam(info: TeamInfo, worldSeed: Long, season: Int, prestigeNow: Int = info.prestige, idBase: Int = 900_000): GameTeam {
+        val seed = teamSeed(worldSeed, info.id, season)
+        val players = RosterGen.generate(prestigeNow, info.state, seed, idBase)
+        return GameTeam(
+            info = info,
+            players = players,
+            depth = bestDepth(players),
+            offenseCoach = coachRating(prestigeNow, seed + 1),
+            defenseCoach = coachRating(prestigeNow, seed + 2),
+            defTendencies = defTendencies(seed),
+            offTendencies = offTendencies(seed),
+        )
+    }
+}

@@ -3,6 +3,13 @@ package com.pocketcoach.app.ui
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
@@ -30,8 +37,20 @@ object Pc {
     val Field = Color(0xFF1E6B34)
     val FieldBorder = Color(0xFF2E8A47)
     val Los = Color(0xFF4FA8FF)
-    val Good = Color(0xFF4CD787)
-    val Bad = Color(0xFFFF5A5F)
+    /** Good/bad result colors. Colorblind mode swaps green/red for blue/orange, which every common type of colorblindness can tell apart. */
+    val Good: Color get() = if (A11y.colorblind) Color(0xFF56B4E9) else Color(0xFF4CD787)
+    val Bad: Color get() = if (A11y.colorblind) Color(0xFFFF8A3D) else Color(0xFFFF5A5F)
+}
+
+/**
+ * Accessibility settings for the whole app. Compose state, so changing one redraws every screen.
+ * Loaded from and saved to [com.pocketcoach.app.AppPrefs].
+ */
+object A11y {
+    /** Multiplies all text on top of the phone's own font size (1.0, 1.15 or 1.3). */
+    var textScale by mutableFloatStateOf(1f)
+    /** Colorblind-safe colors (Okabe-Ito palette) plus shape cues in play art and results. */
+    var colorblind by mutableStateOf(false)
 }
 
 @OptIn(ExperimentalTextApi::class)
@@ -77,8 +96,9 @@ object Fo {
     val Text2 = Color(0xFFA3AAB4)
     val Muted = Color(0xFF7D8590)
     val Faint = Color(0xFF5C636D)
-    val Good = Color(0xFF6CC28A)
-    val Bad = Color(0xFFE0645F)
+    /** Colorblind mode swaps green/red for blue/orange, as on game day. */
+    val Good: Color get() = if (A11y.colorblind) Color(0xFF56B4E9) else Color(0xFF6CC28A)
+    val Bad: Color get() = if (A11y.colorblind) Color(0xFFFF8A3D) else Color(0xFFE0645F)
     val Them = Color(0xFF6C8FD6)        // the other team in comparison charts
 }
 
@@ -118,6 +138,14 @@ val LocalStudio = staticCompositionLocalOf { false }
 
 @Composable
 fun PocketCoachTheme(content: @Composable () -> Unit) {
+    val base = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(base.density, base.fontScale * A11y.textScale)) {
+        PcMaterial(content)
+    }
+}
+
+@Composable
+private fun PcMaterial(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = darkColorScheme(
             primary = Pc.Gold,

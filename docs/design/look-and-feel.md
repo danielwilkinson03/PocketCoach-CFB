@@ -37,6 +37,10 @@ The mockup's red `#8C1D2F` and blue `#1F4E8C` are placeholders for those.
 - Rounded corners: 8 dp on buttons and cards, 10 dp on the field view.
 - Selected or recommended items get a gold border, not a different shape.
 
+## Accessibility (December 2026)
+- Text size setting (Normal 100%, Large 115%, Largest 130%) multiplies the phone's own font scale for every screen. New screens must still fit at Largest: avoid fixed heights that clip text, or let text wrap or ellipsize.
+- Colorblind mode: play art switches to the Okabe-Ito palette (first read yellow, runs/rush orange, deep zone sky blue, hook zone bluish green, flat zone pink) and adds shape cues so nothing relies on color alone: filled circle for the first read, solid/dashed/dotted outlines for deep/hook/flat zones. `Pc.Good`/`Pc.Bad` become blue/orange. Use `Pc.Good`/`Pc.Bad` (never raw green/red) for good/bad meaning so new screens follow the setting.
+
 ## Sound (decided 2026-12-05)
 Full game-day audio during games: crowd noise and a marching band.
 - **Dynamic, not looped.** The crowd reacts to each play's outcome (groan on a sack,

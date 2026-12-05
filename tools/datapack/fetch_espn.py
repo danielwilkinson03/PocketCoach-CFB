@@ -18,6 +18,7 @@ OUT = os.path.join(os.path.dirname(__file__), "raw")
 LOGOS = os.path.join(OUT, "logos")
 os.makedirs(LOGOS, exist_ok=True)
 
+SEASON_TYPE_POST = True
 SITE = "https://site.api.espn.com/apis/site/v2/sports/football/college-football"
 UA = {"User-Agent": "Mozilla/5.0 (data snapshot for a personal game project)"}
 
@@ -37,7 +38,57 @@ def get(url, binary=False, tries=3):
 
 def save(name, obj):
     with open(os.path.join(OUT, name), "w") as f:
-        json.dump(obj, f, indent=1)
+        json.dump(obj, f, separators=(",", ":"))
+
+
+def slim_schedule(sched):
+    """Keep only what the data pack needs (full responses are ~200 MB, over GitHub's file limit)."""
+    out = []
+    for ev in (sched or {}).get("events", []):
+        try:
+            comp = ev["competitions"][0]
+            venue = comp.get("venue", {}) or {}
+            addr = venue.get("address", {}) or {}
+            teams = []
+            for c in comp.get("competitors", []):
+                score = c.get("score")
+                if isinstance(score, dict):
+                    score = score.get("displayValue")
+                teams.append({
+                    "id": c.get("id"), "homeAway": c.get("homeAway"), "score": score,
+                    "winner": c.get("winner"),
+                    "rank": (c.get("curatedRank") or {}).get("current"),
+                })
+            out.append({
+                "id": ev.get("id"), "date": ev.get("date"), "name": ev.get("name"),
+                "week": (ev.get("week") or {}).get("number"),
+                "seasonType": (ev.get("seasonType") or {}).get("type"),
+                "neutral": comp.get("neutralSite"), "conf": comp.get("conferenceCompetition"),
+                "venue": venue.get("fullName"), "city": addr.get("city"), "state": addr.get("state"),
+                "notes": [n.get("headline") for n in comp.get("notes", [])],
+                "status": ((comp.get("status") or {}).get("type") or {}).get("name"),
+                "teams": teams,
+            })
+        except Exception as e:  # noqa: BLE001
+            print(f"  schedule event skipped: {e}", file=sys.stderr)
+    return out
+
+
+def slim_details(d):
+    t = (d or {}).get("team", {})
+    keep = ["id", "location", "name", "nickname", "abbreviation", "displayName", "color",
+            "alternateColor", "rank", "standingSummary", "groups"]
+    out = {k: t.get(k) for k in keep}
+    out["record"] = [
+        {"type": i.get("type"), "summary": i.get("summary"),
+         "stats": {s.get("name"): s.get("value") for s in i.get("stats", [])}}
+        for i in (t.get("record") or {}).get("items", [])
+    ]
+    v = (t.get("franchise") or {}).get("venue") or {}
+    out["venue"] = {"name": v.get("fullName"), "capacity": v.get("capacity"), "grass": v.get("grass"),
+                    "indoor": v.get("indoor"), "city": (v.get("address") or {}).get("city"),
+                    "state": (v.get("address") or {}).get("state")}
+    return out
 
 
 def main():
@@ -61,8 +112,11 @@ def main():
     schedules = {}
     for t in team_list:
         tid = t["id"]
-        details[tid] = get(f"{SITE}/teams/{tid}")
-        schedules[tid] = get(f"{SITE}/teams/{tid}/schedule?season={SEASON}")
+        details[tid] = slim_details(get(f"{SITE}/teams/{tid}"))
+        schedules[tid] = slim_schedule(get(f"{SITE}/teams/{tid}/schedule?season={SEASON}"))
+        if SEASON_TYPE_POST:
+            post = slim_schedule(get(f"{SITE}/teams/{tid}/schedule?season={SEASON}&seasontype=3"))
+            schedules[tid] += [e for e in post if e["id"] not in {x["id"] for x in schedules[tid]}]
         for logo in t.get("logos", []):
             rel = logo.get("rel", [])
             kind = "dark" if "dark" in rel else "default"

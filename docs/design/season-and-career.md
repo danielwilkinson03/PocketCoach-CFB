@@ -17,7 +17,7 @@ Status: **DRAFT**. Written on Claude's recommendations while Daniel decides the 
 7. **Playoff and bowls.**
 8. Season review (grades, goals met, awards), then back to step 1.
 
-Offseason depth *(pending)*: launch with a **streamlined** offseason (about 3 screens: Carousel, Portal + Signing Day, Preseason). Spring practice and richer phases are added in later updates.
+Offseason depth (decided): **full calendar from the start**. Every phase above is its own screen with real choices: carousel (offers, hiring), portal (pursue and keep players), Signing Day (final recruiting battles), and spring practice (position battles, player growth focus, spring game).
 
 ## The weekly loop (in season)
 1. **Week hub**: opponent preview, injuries, news, current ranking.
@@ -62,5 +62,5 @@ The side you don't control is run by an AI coordinator with its own ratings and 
 
 ## Open questions for Daniel
 - [x] Career start: **both modes** (Daniel, Dec 5 2026).
-- [ ] Offseason depth at launch (recommended: streamlined, deepen later).
+- [x] Offseason depth: **full calendar from the start** (Daniel, Dec 5 2026).
 - [ ] Firing harshness (recommended: on, with a difficulty setting).

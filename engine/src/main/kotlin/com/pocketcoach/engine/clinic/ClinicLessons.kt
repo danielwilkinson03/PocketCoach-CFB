@@ -21,7 +21,7 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
 object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
-            welcome, gameDay, callingPlays,
+            welcome, savesSettings, gameDay, callingPlays,
             safeties, tells, disguises, beatingLooks, selfScout,
             callingDefense, bigDecisions,
             week, newsDesk, recruiting, nilPortal, facilities, media, career,
@@ -80,6 +80,43 @@ object ClinicLessons {
     )
 
     // ---------------- Game day ----------------
+
+    private val savesSettings = ClinicLesson(
+        id = "saves_settings", chapter = ClinicChapter.BASICS, title = "Saves, backups and settings",
+        summary = "Keep your careers safe and make the screen easy to read.",
+        pages = listOf(
+            ClinicPage(
+                "Your saves are safe",
+                listOf(
+                    "The game saves after every change, even in the middle of a game. You have five save slots on the title screen.",
+                    "Every slot is also copied to your Google account by your phone's own backup, so a reinstall or a new phone brings your careers back. Backup has to be turned on in your phone's settings.",
+                    "Want your own copy? Career tab, Save, \"Back up this career to a file\". Restore it from the title screen into any empty slot.",
+                ),
+            ),
+            ClinicPage(
+                "Text size and colors",
+                listOf(
+                    "Under \"Text and colors\" on the title screen or the Career tab, pick Normal, Large or Largest text. It adds to your phone's own font size.",
+                    "Colorblind-friendly colors swap red and green for colors every common type of colorblindness can tell apart, and add shapes to the play art.",
+                ),
+                Table(listOf(
+                    "First read" to "Yellow, filled circle",
+                    "Runs and rushers" to "Orange",
+                    "Deep zone" to "Blue, solid outline",
+                    "Hook zone" to "Green, dashed outline",
+                    "Flat zone" to "Pink, dotted outline",
+                    "Good / bad results" to "Blue / orange",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "In colorblind mode, how do you spot a hook zone in the play art?",
+                listOf("A solid blue bubble", "A dashed green bubble", "A dotted pink bubble"), 1,
+                "Hook zones have a dashed outline. Deep zones are solid and flat zones are dotted, so the shape tells you even without the color.",
+            ),
+        ),
+    )
 
     private val gameDay = ClinicLesson(
         id = "game_day", chapter = ClinicChapter.GAME_DAY, title = "Game day basics",

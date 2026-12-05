@@ -70,8 +70,8 @@ internal data class Dot(val label: String, val offense: Boolean, val p: Pt, val 
 @Composable
 fun GameScreen(vm: AppViewModel) {
     val sim = vm.game ?: return
-    val c = vm.career ?: return
-    val fast = c.settings.playSpeedFast
+    val fast = vm.playFast
+    val isHc = vm.userIsHc
 
     var refresh by remember { mutableIntStateOf(0) }
     var pending by remember { mutableStateOf<Pending?>(null) }
@@ -80,7 +80,7 @@ fun GameScreen(vm: AppViewModel) {
     var animOffense by remember { mutableStateOf(TeamSide.AWAY) }
     var frame by remember { mutableFloatStateOf(0f) }
     var skip by remember { mutableStateOf(false) }
-    var lastText by remember { mutableStateOf("Kickoff! Good luck, coach.") }
+    var lastText by remember { mutableStateOf(if (sim.setup.start != null && sim.actions.isEmpty()) "${sim.log.lastOrNull() ?: ""} Your call, coach." else "Kickoff! Good luck, coach.") }
     val log = remember { mutableStateListOf<String>() }
     var paused by remember { mutableStateOf(false) }
     var playClock by remember { mutableIntStateOf(40) }
@@ -194,7 +194,7 @@ fun GameScreen(vm: AppViewModel) {
         if (paused || anim != null || halftime) return@LaunchedEffect
         if (pending !is Pending.Auto) return@LaunchedEffect
         delay(if (fast) 250 else 550)
-        val watch = !sim.userCallsCurrentSide && sim.mode == PlayMode.FULL && c.role == com.pocketcoach.engine.model.Role.HC
+        val watch = !sim.userCallsCurrentSide && sim.mode == PlayMode.FULL && isHc
         doSnap { sim.simNext(withAnimation = watch) }
     }
 
@@ -267,7 +267,7 @@ fun GameScreen(vm: AppViewModel) {
             Column(Modifier.fillMaxWidth().heightIn(min = 200.dp).background(Pc.Navy).verticalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 6.dp)) {
                 if (a != null) Text("…", style = PcType.body) else when (val p = pending) {
                     is Pending.OffenseCall -> {
-                        p.advice?.let { AdviceLine(if (c.role == com.pocketcoach.engine.model.Role.HC) "OC" else "HC", it) }
+                        p.advice?.let { AdviceLine(if (isHc) "OC" else "HC", it) }
                         if (showRead) ReadLine(p.look.describe().joinToString(" · ")) { showRead = false } else ReadToggle { showRead = true }
                         OffenseCarousel(nearGoal = sim.ballOn >= 85) { play, flipped, tempo ->
                             val elapsed = (if (sim.clockRunning) 40 else 25) - playClock
@@ -275,7 +275,7 @@ fun GameScreen(vm: AppViewModel) {
                         }
                     }
                     is Pending.DefenseCall -> {
-                        p.advice?.let { AdviceLine(if (c.role == com.pocketcoach.engine.model.Role.HC) "DC" else "HC", it) }
+                        p.advice?.let { AdviceLine(if (isHc) "DC" else "HC", it) }
                         ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""}") {}
                         DefenseCarousel(goalLine = sim.ballOn >= 90) { def ->
                             val elapsed = (if (sim.clockRunning) 40 else 25) - playClock
@@ -320,7 +320,7 @@ fun GameScreen(vm: AppViewModel) {
                         BigButton("Final: see box score", Modifier.fillMaxWidth(), gold = true) { vm.go(Screen.PostGame) }
                     }
                 }
-                if (c.role == com.pocketcoach.engine.model.Role.HC && !sim.isOver) {
+                if (isHc && !sim.isOver) {
                     val left = sim.timeouts(sim.userSide)
                     Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
                         MiniChip("Timeout ($left left)", false, Modifier) {
@@ -335,7 +335,7 @@ fun GameScreen(vm: AppViewModel) {
             }
         }
         if (halftime && !paused && anim == null) {
-            HalftimeOverlay(sim, c.role == com.pocketcoach.engine.model.Role.HC) { off, def, plan ->
+            HalftimeOverlay(sim, isHc) { off, def, plan ->
                 sim.halftimeChanges(off, def, plan)
                 vm.recordGame()
                 halftime = false
@@ -348,6 +348,7 @@ fun GameScreen(vm: AppViewModel) {
                 onResume = { paused = false },
                 onFullGame = { sim.changeMode(PlayMode.FULL); vm.recordGame(); paused = false; refreshPending() },
                 onSimRest = { paused = false; vm.simRestOfGame() },
+                onQuit = if (vm.exhibition != null) ({ paused = false; vm.quitExhibition() }) else null,
             )
         }
     }
@@ -535,7 +536,7 @@ internal fun CallGrid(labels: List<String>, extra: String?, onPick: (Int) -> Uni
 }
 
 @Composable
-private fun PauseOverlay(sim: GameSim, onResume: () -> Unit, onFullGame: () -> Unit, onSimRest: () -> Unit) {
+private fun PauseOverlay(sim: GameSim, onResume: () -> Unit, onFullGame: () -> Unit, onSimRest: () -> Unit, onQuit: (() -> Unit)? = null) {
     // Pausing hides the field and play menus so it can't be used to study the defense.
     Column(
         Modifier.fillMaxSize().background(Pc.NavyDark).clickable(enabled = false) {}.padding(24.dp),
@@ -551,6 +552,13 @@ private fun PauseOverlay(sim: GameSim, onResume: () -> Unit, onFullGame: () -> U
             Gap()
         }
         BigButton("Sim the rest of the game", Modifier.fillMaxWidth(), onClick = onSimRest)
+        if (onQuit != null) {
+            Gap()
+            var sure by remember { mutableStateOf(false) }
+            BigButton(if (sure) "Tap again to quit" else "Quit to menu", Modifier.fillMaxWidth(), sub = if (sure) "This game won't be saved" else null) {
+                if (sure) onQuit() else sure = true
+            }
+        }
     }
 }
 

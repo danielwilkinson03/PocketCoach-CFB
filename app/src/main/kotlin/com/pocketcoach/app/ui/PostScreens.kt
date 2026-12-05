@@ -32,6 +32,7 @@ fun PostGameScreen(vm: AppViewModel) {
     val home = sim.setup.home.info
     val away = sim.setup.away.info
     val userWon = sim.score(sim.userSide) > sim.score(sim.userSide.other())
+    val scenario = com.pocketcoach.engine.exhibition.Exhibition.scenario(vm.exhibition?.scenarioId)
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxWidth().background(Pc.NavyDark).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text("FINAL${if (sim.overtime > 0) " / ${if (sim.overtime > 1) "${sim.overtime}OT" else "OT"}" else ""}", style = PcType.label)
@@ -41,6 +42,12 @@ fun PostGameScreen(vm: AppViewModel) {
                 TeamBadge(home, 44.dp)
             }
             Text(if (userWon) "WIN" else "LOSS", style = PcType.title.copy(color = if (userWon) Pc.Good else Pc.Bad))
+            if (scenario != null) {
+                Text(
+                    "${scenario.title.uppercase()}: ${if (userWon) "CHALLENGE BEATEN" else "CHALLENGE FAILED"}",
+                    style = PcType.label.copy(color = if (userWon) Pc.Gold else Pc.Text2),
+                )
+            }
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
             SectionLabel("Team stats")
@@ -75,7 +82,12 @@ fun PostGameScreen(vm: AppViewModel) {
                 sim.scoringSummary.forEach { Text(it, style = PcType.small, modifier = Modifier.padding(vertical = 2.dp)) }
             }
         }
-        Box(Modifier.padding(14.dp)) {
+        if (vm.exhibition != null) {
+            Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                BigButton(if (scenario != null) "Try again" else "Rematch", Modifier.weight(1f)) { vm.playAgain() }
+                BigButton("Done", Modifier.weight(1f), gold = true) { vm.finishGame() }
+            }
+        } else Box(Modifier.padding(14.dp)) {
             BigButton("Continue", Modifier.fillMaxWidth(), gold = true) { vm.finishGame() }
         }
     }

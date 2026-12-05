@@ -7,6 +7,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import com.pocketcoach.engine.data.DataPackLoader
+import com.pocketcoach.engine.exhibition.Exhibition
+import com.pocketcoach.engine.exhibition.ExhibitionConfig
+import com.pocketcoach.engine.exhibition.ExhibitionLive
 import com.pocketcoach.engine.model.DataPack
 import com.pocketcoach.engine.model.Role
 import com.pocketcoach.engine.season.Career
@@ -39,6 +42,9 @@ sealed interface Screen {
     data object Staff : Screen
     data object Carousel : Screen
     data object Nil : Screen
+    /** Standalone game setup; with [scenarioId], a scenario challenge. */
+    data class Exhibition(val scenarioId: String? = null) : Screen
+    data object Scenarios : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
@@ -67,6 +73,82 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     var game by mutableStateOf<GameSim?>(null)
         private set
+
+    // ---------- standalone games (exhibitions and scenarios) ----------
+
+    val exStore = ExhibitionStore(app)
+    var exSave by mutableStateOf(exStore.load())
+        private set
+    /** Set while the open game is an exhibition or scenario (not a career game). */
+    var exhibition by mutableStateOf<ExhibitionConfig?>(null)
+        private set
+
+    /** In a standalone game you are always the head coach. */
+    val userIsHc: Boolean get() = exhibition != null || career?.role == Role.HC
+    val playFast: Boolean get() = career?.settings?.playSpeedFast ?: false
+
+    private fun saveEx() {
+        exStore.save(exSave)
+        exSave = exSave.copy()
+    }
+
+    fun startExhibition(cfg: ExhibitionConfig) {
+        exhibition = cfg
+        exSave.lastUserTeamId = cfg.userTeamId
+        exSave.lastOpponentId = cfg.opponentId
+        cfg.scenarioId?.let { exSave.scenarioTries[it] = (exSave.scenarioTries[it] ?: 0) + 1 }
+        val sim = Exhibition.start(pack, cfg)
+        game = sim
+        if (sim.mode == PlayMode.QUICK_SIM) {
+            sim.simToEnd()
+            exSave.live = null
+            saveEx()
+            screen = Screen.PostGame
+        } else {
+            exSave.live = ExhibitionLive(cfg)
+            saveEx()
+            sound.gameStart(sim.userSide == com.pocketcoach.engine.sim.TeamSide.HOME && !sim.setup.neutralSite)
+            screen = Screen.Game
+        }
+    }
+
+    /** Pick up the exhibition or scenario left in progress. */
+    fun resumeExhibition() {
+        val live = exSave.live ?: return
+        val sim = Exhibition.resume(pack, live)
+        if (sim == null) { exSave.live = null; saveEx(); return }
+        exhibition = live.config
+        game = sim
+        screen = if (sim.isOver) Screen.PostGame else Screen.Game
+    }
+
+    /** Leave a standalone game without finishing it. */
+    fun quitExhibition() {
+        exSave.live = null
+        saveEx()
+        exhibition = null
+        game = null
+        sound.stop()
+        screen = Screen.Title
+    }
+
+    private fun finishExhibition(again: Boolean) {
+        val cfg = exhibition ?: return
+        val sim = game
+        exSave.live = null
+        if (cfg.scenarioId != null && sim != null && Exhibition.userWon(sim)) {
+            exSave.scenarioWins[cfg.scenarioId!!] = (exSave.scenarioWins[cfg.scenarioId!!] ?: 0) + 1
+        }
+        saveEx()
+        game = null
+        sound.stop()
+        if (again) { startExhibition(cfg.copy(seed = System.currentTimeMillis())); return }
+        exhibition = null
+        screen = if (cfg.scenarioId != null) Screen.Scenarios else Screen.Exhibition()
+    }
+
+    /** Post-game "Try again" / "Rematch": same teams and setup, new dice. */
+    fun playAgain() = finishExhibition(again = true)
 
     init {
         career = store.load(slot)
@@ -105,6 +187,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         version++
         val resumed = SeasonEngine.resumeLiveGame(c)
         if (resumed != null) {
+            exhibition = null
             game = resumed
             screen = if (resumed.isOver) Screen.PostGame else Screen.Game
             return
@@ -148,6 +231,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun toTitle() {
         game = null
+        exhibition = null
         slots = store.slots()
         screen = Screen.Title
     }
@@ -162,6 +246,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             SeasonEngine.prepareForGame(it)
         }
         val c = career ?: return
+        exhibition = null
         val sim = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense)
         game = sim
         if (mode == PlayMode.QUICK_SIM) {
@@ -178,6 +263,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Save the game in progress (its inputs) so closing the app mid-game loses nothing. */
     fun recordGame() {
         val sim = game ?: return
+        exhibition?.let { cfg ->
+            exSave.live = ExhibitionLive(cfg, sim.actions.toMutableList())
+            exStore.save(exSave)
+            return
+        }
         update { SeasonEngine.recordLiveGame(it, sim) }
     }
 
@@ -189,6 +279,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun finishGame() {
         val sim = game ?: return
+        if (exhibition != null) { finishExhibition(again = false); return }
         update { SeasonEngine.finishUserGame(it, sim) }
         game = null
         sound.stop()

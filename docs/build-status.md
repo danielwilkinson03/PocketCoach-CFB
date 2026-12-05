@@ -3,6 +3,13 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Exhibition games and scenarios (December 2026)
+- **Quick play on the title screen**: Exhibition and Scenarios buttons, plus a Resume card when a standalone game was left in progress. Standalone games never touch a career save (their own file, `exhibition.json`).
+- **Exhibition**: pick any two FBS teams (conference chips or Top 25, no typing), home / away / neutral site, who you call (offense, defense, both, or neither as head coach), and Full game / Key moments / Quick sim. Swap and Random matchup buttons. Both teams use their real ratings and rosters. Rematch or Done after the final.
+- **Scenarios**: 10 late-game challenges (two-minute drill, goal-line stand, 4th and the season, 17-point comeback, ice the game, last-play touchdown, hold the lead, red zone last shot, overtime, giant killer). Each starts on the exact snap (score, clock, ball, down, timeouts) and you call everything as head coach. Teams are suggested (evenly matched, or you as the underdog for Giant killer) and can be changed. The list tracks which you have beaten and how many tries. Try again after a loss.
+- Pause menu in a standalone game has Quit to menu.
+- Known: in the Hold the lead scenario, the computer's two-minute offense is weak (on autopilot the leader almost always wins). Smarter late-game computer offense is a separate fix.
+
 ## Version 0.2 (December 2026): Daniel's first feedback
 
 ### New or changed

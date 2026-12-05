@@ -37,6 +37,27 @@ data class GameSetup(
     val adviceQuality: Int = 70,
     /** How often the computer head coach takes the OC's 4th-down suggestion (percent). */
     val ocTrust: Int = 60,
+    /** Start from a game situation instead of the opening kickoff (scenario challenges). */
+    val start: GameStart? = null,
+)
+
+/**
+ * A game situation to start from: score, clock, ball and timeouts.
+ * [ballOn] is yards from the offense's own goal line. [overtime] starts at the first overtime period instead.
+ */
+@kotlinx.serialization.Serializable
+data class GameStart(
+    val quarter: Int,
+    val clock: Int,
+    val homeScore: Int,
+    val awayScore: Int,
+    val possession: TeamSide,
+    val ballOn: Int,
+    val down: Int = 1,
+    val distance: Int = 10,
+    val homeTimeouts: Int = 3,
+    val awayTimeouts: Int = 3,
+    val overtime: Boolean = false,
 )
 
 /** One input to a game, recorded so a game in progress can be saved and rebuilt. */
@@ -182,6 +203,36 @@ class GameSim(val setup: GameSetup) {
         kickingTeam = TeamSide.HOME
         openingReceiver = TeamSide.AWAY
         possession = TeamSide.AWAY
+        setup.start?.let { applyStart(it) }
+    }
+
+    private fun applyStart(st: GameStart) {
+        homeScore = st.homeScore
+        awayScore = st.awayScore
+        if (st.overtime) {
+            quarter = 4; clock = 0
+            startOvertime()
+            otFirstPossession = st.possession
+            possession = st.possession
+            driveStartQuarterFirst = false
+            log += "Overtime. ${team(possession).info.abbr} has the ball first."
+            return
+        }
+        quarter = st.quarter.coerceIn(1, 4)
+        clock = st.clock.coerceIn(1, 900)
+        possession = st.possession
+        ballOn = st.ballOn.coerceIn(1, 99)
+        down = st.down.coerceIn(1, 4)
+        distance = st.distance.coerceIn(1, 100 - ballOn)
+        homeTimeouts = st.homeTimeouts.coerceIn(0, 3)
+        awayTimeouts = st.awayTimeouts.coerceIn(0, 3)
+        // A first-half scenario: the team with the ball now receives the second-half kickoff.
+        openingReceiver = possession.other()
+        kickingTeam = possession
+        driveStartQuarterFirst = false
+        clockRunning = false
+        phase = Phase.SCRIMMAGE
+        log += "${team(possession).info.abbr} ball, ${situationText()}."
     }
 
     // ---------- control ----------

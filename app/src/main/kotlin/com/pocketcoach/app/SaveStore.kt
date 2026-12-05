@@ -74,3 +74,23 @@ class SaveStore(context: Context) {
 
     companion object { const val SLOTS = 5 }
 }
+
+/**
+ * Standalone games (exhibitions and scenarios) live in their own file, exhibition.json, apart from the career
+ * slots: a game in progress and the scenario record. A broken file just starts fresh.
+ */
+class ExhibitionStore(context: Context) {
+    private val file = File(context.filesDir, "exhibition.json")
+
+    fun load(): com.pocketcoach.engine.exhibition.ExhibitionSave =
+        runCatching { com.pocketcoach.engine.exhibition.Exhibition.decode(file.readText()) }
+            .getOrDefault(com.pocketcoach.engine.exhibition.ExhibitionSave())
+
+    fun save(s: com.pocketcoach.engine.exhibition.ExhibitionSave) {
+        val tmp = File(file.parentFile, "exhibition.json.tmp")
+        runCatching {
+            tmp.writeText(com.pocketcoach.engine.exhibition.Exhibition.encode(s))
+            if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file) }
+        }
+    }
+}

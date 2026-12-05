@@ -154,4 +154,39 @@ class ScreenshotTest {
             }
         }
     }
+
+    /** Scenario list, briefing and the first snap of the two-minute drill as it opens on the field. */
+    @Test
+    fun scenarios() {
+        val pack = DataPackLoader.load()
+        val sc = com.pocketcoach.engine.exhibition.Exhibition.scenario("two_minute")!!
+        val g = com.pocketcoach.engine.exhibition.Exhibition.start(
+            pack, com.pocketcoach.engine.exhibition.ExhibitionConfig("usc", "oregon", sc.venue, seed = 3, scenarioId = sc.id),
+        )
+        val p = g.pending() as Pending.OffenseCall
+        paparazzi.snapshot(name = "scenario_list") {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy).padding(14.dp)) {
+                    com.pocketcoach.engine.exhibition.Exhibition.scenarios.take(6).forEachIndexed { i, s ->
+                        com.pocketcoach.app.ui.ScenarioRow(s, wins = if (i == 0) 2 else 0, tries = if (i < 3) 3 else 0) {}
+                        com.pocketcoach.app.ui.Gap(8.dp)
+                    }
+                }
+            }
+        }
+        paparazzi.snapshot(name = "scenario_start") {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy)) {
+                    ScoreBar(g, g.clock, 25, onPause = {})
+                    Box(Modifier.padding(10.dp)) { com.pocketcoach.app.ui.ScenarioBriefCard(sc) }
+                    Box(Modifier.fillMaxWidth().weight(1f).padding(8.dp).clip(RoundedCornerShape(10.dp))) {
+                        FieldView(
+                            p.picture.map { Dot(it.first, it.second, it.third) }, Pt(0f, -0.7f), g.ballOn, g.distance.toFloat(),
+                            teamColor(g.offenseTeam.info.primaryColor), teamColor(g.defenseTeam.info.primaryColor), g.setup.home.info, g.possession == TeamSide.HOME,
+                        )
+                    }
+                }
+            }
+        }
+    }
 }

@@ -96,7 +96,7 @@ class Storyline(
     val latest get() = chapters.lastOrNull() ?: ""
 }
 
-/** Press conferences and player storylines (save version 4+). */
+/** Press conferences and player storylines (save version 5+). */
 @Serializable
 class MediaState(
     var press: PressConference? = null,
@@ -352,7 +352,10 @@ object Media {
         a.otherPlayerId?.let { setMorale(c, it, a.otherMorale) }
         a.pledge?.let { c.media.pledge = it }
         if (a.firesUpOpponent) c.media.firedUpGame = c.season * 100 + c.week
-        if (a.quote.isNotBlank()) c.news.add(0, "${c.userTeam.school} ${c.role.label}: \"${a.quote}\"")
+        if (a.quote.isNotBlank()) {
+            c.news.add(0, "${c.userTeam.school} ${c.role.label}: \"${a.quote}\"")
+            News.yourTeam(c, "\"${a.quote}\"", "${c.userTeam.school}'s ${c.role.longLabel.lowercase()} at the podium, asked: ${q.text}")
+        }
         if (press.done) c.media.press = null
     }
 
@@ -436,7 +439,7 @@ object Media {
         if (candidates.isEmpty() || rng.nextDouble() > 0.6 && game !== lastHome) return
         candidates[rng.nextInt(candidates.size)]()?.let { s ->
             m.storylines += s
-            c.news.add(0, "Storyline: ${s.headline}. ${s.latest}")
+            report(c, s.headline, s.latest)
         }
     }
 
@@ -458,7 +461,7 @@ object Media {
                     st.yards = yards(s)
                     st.touchdowns = tds(s)
                     m.storylines += st
-                    c.news.add(0, "Storyline: ${st.headline}. ${st.latest}")
+                    report(c, st.headline, st.latest)
                     return@let
                 }
         }
@@ -479,7 +482,7 @@ object Media {
                             c.reputation = (c.reputation + 3).coerceAtMost(100)
                             setMorale(c, p.id, 1)
                             boostRecruits(c, 25, 0)
-                            c.news.add(0, "${p.name} (${c.userTeam.school}) is the Heisman front-runner.")
+                            report(c, "${p.name} is the Heisman front-runner", s.chapters.last(), big = true)
                         }
                     } else {
                         s.quietWeeks += 2
@@ -495,7 +498,7 @@ object Media {
                             s.active = false
                             improve(c, p.id, 3)
                             s.chapters += "${p.name} has broken out. His ratings jumped (+3)."
-                            c.news.add(0, "Breakout: ${p.name} is the real deal for ${c.userTeam.school}.")
+                            report(c, "Breakout: ${p.name} is the real deal for ${c.userTeam.school}", s.chapters.last())
                         }
                     } else s.quietWeeks++
                 }
@@ -556,6 +559,11 @@ object Media {
     }
 
     // ---------- helpers ----------
+
+    private fun report(c: Career, headline: String, body: String, big: Boolean = false) {
+        c.news.add(0, "$headline. $body")
+        News.yourTeam(c, headline, body, big)
+    }
 
     private fun starterIds(c: Career): Set<Int> = Position.entries.flatMap { pos ->
         WeekPlanner.ordered(c, pos).filter { !it.injured }.take(RosterGen.startersAt(pos))

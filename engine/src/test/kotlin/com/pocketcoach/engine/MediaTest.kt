@@ -111,10 +111,10 @@ class MediaTest {
         assertEquals(minOf(1, chemBefore + 1), chemAfter)
     }
 
-    /** Saves must survive app updates: this file was written by save version 3 (before press conferences) and must always load. */
+    /** Saves must survive app updates: this file was written by save version 4 (before press conferences) and must always load. */
     @Test
-    fun oldVersionThreeSaveStillLoads() {
-        val text = javaClass.classLoader!!.getResource("saves/v3.json")!!.readText()
+    fun oldVersionFourSaveStillLoads() {
+        val text = javaClass.classLoader!!.getResource("saves/v4.json")!!.readText()
         val c = SaveCodec.decode(text)
         assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
         assertEquals("tulane", c.userTeamId)

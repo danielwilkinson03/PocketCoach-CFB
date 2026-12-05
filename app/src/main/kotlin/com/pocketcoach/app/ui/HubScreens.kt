@@ -132,6 +132,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
     val game = c.userGameThisWeek()
     val report = remember(version, c.season, c.week) { com.pocketcoach.engine.season.Analysis.matchup(c) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        act.vm?.let { SimReportCard(it) }
         act.vm?.let { ClinicTipCard(it, Screen.Hub()) }
         act.vm?.let { PressCard(it, c) }
         if (game != null) {
@@ -191,6 +192,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                 ForecastLine(wx, crowd, userHome = home, neutral = game.neutral)
             }
             PrepPanel(c, act)
+            act.vm?.let { SimAheadButtons(it, c) }
         } else {
             Panel("This week") {
                 Column(Modifier.padding(12.dp)) {
@@ -199,6 +201,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                 }
                 PanelRow("Recruiting board", status = "Open", onClick = { act.go(Screen.Hub(HubTab.RECRUIT)) })
             }
+            act.vm?.let { SimAheadButtons(it, c) }
         }
         InboxPanel(c, act)
         act.vm?.let { StorylinesCard(it, c) }
@@ -255,6 +258,16 @@ private fun PrepPanel(c: Career, act: HubActions) {
             status = when { c.event != null -> "Needs you"; else -> "Done" },
             statusColor = if (c.event != null) Fo.Gold else Fo.Good,
         ) { act.go(Screen.LockerRoom) }
+        PanelRow(
+            "Call sheet", "${c.callSheet.offense.values.sumOf { it.size } + c.callSheet.defense.values.sumOf { it.size }} plays pinned for game day",
+            status = "Edit", statusColor = Fo.Text2,
+        ) { act.go(Screen.CallSheet(Screen.Hub())) }
+        com.pocketcoach.engine.season.WeekTodo.items(c).filter { it.target in extraTodos && !it.done }.forEach { t ->
+            PanelRow(
+                t.text, if (t.needsYou) null else "Staff will handle it if you skip",
+                status = if (t.needsYou) "Needs you" else "Open", statusColor = if (t.needsYou) Fo.Gold else Fo.Text2,
+            ) { act.go(todoTarget(t.target)) }
+        }
     }
 }
 
@@ -280,6 +293,22 @@ private fun NewsPanel(c: Career, act: HubActions) {
             }
         }
     }
+}
+
+private val extraTodos = setOf(
+    com.pocketcoach.engine.season.TodoTarget.RECRUITING, com.pocketcoach.engine.season.TodoTarget.PRESS,
+    com.pocketcoach.engine.season.TodoTarget.STORYLINES,
+)
+
+private fun todoTarget(t: com.pocketcoach.engine.season.TodoTarget): Screen = when (t) {
+    com.pocketcoach.engine.season.TodoTarget.RECRUITING -> Screen.Hub(HubTab.RECRUIT)
+    com.pocketcoach.engine.season.TodoTarget.PRESS -> Screen.Press
+    com.pocketcoach.engine.season.TodoTarget.STORYLINES -> Screen.Storylines
+    com.pocketcoach.engine.season.TodoTarget.CALL_SHEET -> Screen.CallSheet(Screen.Hub())
+    com.pocketcoach.engine.season.TodoTarget.PRACTICE -> Screen.Practice
+    com.pocketcoach.engine.season.TodoTarget.GAME_PLAN -> Screen.GamePlan
+    com.pocketcoach.engine.season.TodoTarget.DEPTH_CHART -> Screen.DepthChart
+    com.pocketcoach.engine.season.TodoTarget.LOCKER_ROOM -> Screen.LockerRoom
 }
 
 /** Messages from staff and the wire, built from what happened this week. */
@@ -578,6 +607,7 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
                 }
             }
             Text("Real = what the sport uses that year: 12 teams in 2026, 24 teams from 2027.", style = FoType.small.copy(color = Fo.Muted))
+            SimStopSettings(vm, c)
         }
         SectionLabel("Your players in the NFL")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Pros()) }) {

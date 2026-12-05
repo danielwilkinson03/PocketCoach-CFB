@@ -110,3 +110,61 @@ enum class Role(val label: String, val longLabel: String) {
     val callsOffenseByDefault get() = this == OC || this == HC
     val callsDefenseByDefault get() = this == DC
 }
+
+/** A real rivalry from datapack/rivalries.json: series record through [PackRivalries.lastSeason]. teams[0] is "A". */
+@Serializable
+data class PackRivalry(
+    val teams: List<String>,
+    val name: String,
+    val trophy: String = "",
+    val group: String = "",
+    /** False when the real series record couldn't be read; the game then counts from its first season. */
+    val known: Boolean = false,
+    val firstYear: Int = 0,
+    val winsA: Int = 0,
+    val winsB: Int = 0,
+    val ties: Int = 0,
+    val streakTeam: String = "",
+    val streak: Int = 0,
+    val longestTeam: String = "",
+    val longest: Int = 0,
+    val longestYears: String = "",
+    val lastYear: Int = 0,
+    val lastWinner: String = "",
+    val lastScore: String = "",
+    val bigWinTeam: String = "",
+    val bigWinMargin: Int = 0,
+    val bigWinText: String = "",
+)
+
+/** A trophy shared by more than two schools (Commander-in-Chief's Trophy). */
+@Serializable
+data class PackTrophyGroup(val id: String, val name: String, val teams: List<String>, val holder: String = "")
+
+@Serializable
+data class PackRivalries(val lastSeason: Int, val rivalries: List<PackRivalry>, val groups: List<PackTrophyGroup> = emptyList())
+
+/** Real program history through [PackPrograms.lastSeason] from datapack/programs.json. */
+@Serializable
+data class PackProgram(
+    val id: String,
+    val wins: Int = 0,
+    val losses: Int = 0,
+    val ties: Int = 0,
+    val nationalTitles: List<Int> = emptyList(),
+    val confTitles: List<Int> = emptyList(),
+    val bowlWins: Int = 0,
+    val bowlLosses: Int = 0,
+    val bowlTies: Int = 0,
+    val cfpWins: Int = 0,
+    val cfpLosses: Int = 0,
+    val cfpYears: List<Int> = emptyList(),
+    val firstSeason: Int = 0,
+    /** Win (positive) or losing (negative) streak going into the next season, and the season it began. */
+    val streak: Int = 0,
+    val streakStart: Int = 0,
+    val homeStreak: Int = 0,
+)
+
+@Serializable
+data class PackPrograms(val lastSeason: Int, val programs: List<PackProgram>)

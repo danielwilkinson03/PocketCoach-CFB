@@ -38,6 +38,7 @@ sealed interface Screen {
     data class Prospect(val id: Int, val back: Screen) : Screen
     data object Staff : Screen
     data object Carousel : Screen
+    data object Legacy : Screen
     data object Nil : Screen
 }
 

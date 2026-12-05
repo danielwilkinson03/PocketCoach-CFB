@@ -3,6 +3,8 @@ package com.pocketcoach.engine.data
 import com.pocketcoach.engine.model.DataPack
 import com.pocketcoach.engine.model.PackBowls
 import com.pocketcoach.engine.model.PackPlayer
+import com.pocketcoach.engine.model.PackPrograms
+import com.pocketcoach.engine.model.PackRivalries
 import com.pocketcoach.engine.model.PackSchedule
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
@@ -30,7 +32,12 @@ object DataPackLoader {
     }
     private val bowlCache by lazy { text("bowls.json")?.let { json.decodeFromString(PackBowls.serializer(), it) } }
 
+    private val rivalryCache by lazy { text("rivalries.json")?.let { json.decodeFromString(PackRivalries.serializer(), it) } }
+    private val programCache by lazy { text("programs.json")?.let { json.decodeFromString(PackPrograms.serializer(), it) } }
+
     fun load(): DataPack = packCache
+    fun rivalries(): PackRivalries? = rivalryCache
+    fun programs(): PackPrograms? = programCache
     fun schedule(): PackSchedule? = scheduleCache
     fun rosters(): Map<String, List<PackPlayer>> = rosterCache
     fun bowls(): PackBowls? = bowlCache

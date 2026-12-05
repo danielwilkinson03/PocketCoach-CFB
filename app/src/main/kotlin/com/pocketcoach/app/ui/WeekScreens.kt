@@ -311,6 +311,7 @@ fun PreGameScreen(vm: AppViewModel) {
             }
             Gap(6.dp)
             Text("${c.userTeam.school} ${if (game.homeId == c.userTeamId) "vs" else "at"} ${opp.school}", style = PcType.bodyStrong, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            RivalryBanner(c, c.userTeamId, opp.id, game.rivalry)
             SectionLabel("How much do you want to play?")
             PlayMode.entries.forEach { m ->
                 PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = mode == m, onClick = { mode = m; vm.haptics.tick() }) {

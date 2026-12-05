@@ -5,7 +5,7 @@ import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.PositionGroup
 
 /** Where a to-do item sends you. */
-enum class TodoTarget { PRACTICE, GAME_PLAN, DEPTH_CHART, LOCKER_ROOM, RECRUITING, CALL_SHEET }
+enum class TodoTarget { PRACTICE, GAME_PLAN, DEPTH_CHART, LOCKER_ROOM, RECRUITING, CALL_SHEET, PRESS, STORYLINES }
 
 /**
  * One line of the week hub's to-do list. [needsYou] items are real problems (an injured starter, a recruit
@@ -53,6 +53,8 @@ object WeekTodo {
             }
         }
         c.event?.let { out += TodoItem("Locker room: ${it.title}", TodoTarget.LOCKER_ROOM, needsYou = true) }
+        storyDecisions(c).take(2).forEach { out += TodoItem("${it.headline}: decision needed.", TodoTarget.STORYLINES, needsYou = true) }
+        c.media.press?.let { out += TodoItem("Press conference: ${it.title}", TodoTarget.PRESS, needsYou = false) }
 
         val tired = PositionGroup.entries.filter { WeekPlanner.controlsGroup(c.role, it) && WeekPlanner.projectedEnergy(c, it) < 60 }
         if (tired.isNotEmpty()) {
@@ -75,6 +77,9 @@ object WeekTodo {
         if (c.callSheet.isEmpty) out += TodoItem("Build your call sheet (one-tap plays in games)", TodoTarget.CALL_SHEET, needsYou = false)
         return out.sortedWith(compareBy({ it.done }, { !it.needsYou }))
     }
+
+    /** Player storylines waiting on a one-tap decision from you. */
+    fun storyDecisions(c: Career): List<Storyline> = c.media.storylines.filter { it.active && it.choices.isNotEmpty() }
 
     fun needsYouCount(c: Career) = items(c).count { it.needsYou && !it.done }
 }

@@ -49,6 +49,8 @@ sealed interface Screen {
     data object Facilities : Screen
     data class News(val back: Screen = Hub()) : Screen
     data class PreviewShow(val back: Screen = Hub()) : Screen
+    data object Press : Screen
+    data object Storylines : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {

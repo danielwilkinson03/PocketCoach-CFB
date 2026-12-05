@@ -34,7 +34,9 @@ object SaveCodec {
         // 4 -> 5: opponents learn your tendencies. New fields (userFilm, liveGame.scouting) default to off/empty,
         // so a game in progress from version 4 or older replays exactly as it was played.
         { it },
-        // 5 -> 6: personal call sheet, saved practice plans and sim-ahead stop settings. All have defaults
+        // 5 -> 6: press conferences and player storylines ("media"); the default is an empty media state.
+        { it },
+        // 6 -> 7: personal call sheet, saved practice plans and sim-ahead stop settings. All have defaults
         // (empty sheet, no saved plans, every stop on), so nothing in the old JSON needs changing.
         { it },
     )

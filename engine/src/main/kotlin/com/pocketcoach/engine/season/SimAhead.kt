@@ -73,6 +73,7 @@ object SimAhead {
             val hurtBefore = WeekTodo.injuredStarters(c).map { it.id }.toSet()
             val decidingBefore = WeekTodo.decidingSoon(c, minStars = 4).map { it.id }.toSet()
             val phaseBefore = c.phase
+            val storiesBefore = WeekTodo.storyDecisions(c).map { it.id }.toSet()
             simWeek(c)?.let { results += it }
             weeks++
 
@@ -96,6 +97,9 @@ object SimAhead {
                 }
             }
             if (s.simStopLocker && c.event != null) { reason = "Locker room: ${c.event!!.title}"; break }
+            if (s.simStopLocker) {
+                WeekTodo.storyDecisions(c).firstOrNull { it.id !in storiesBefore }?.let { reason = "${it.headline} needs a decision."; return SimReport(weeks, results, reason) }
+            }
             if (target == SimTarget.END_OF_REGULAR_SEASON && phaseBefore == SeasonPhase.REGULAR && c.phase != SeasonPhase.REGULAR) {
                 reason = "The regular season is over."
                 break

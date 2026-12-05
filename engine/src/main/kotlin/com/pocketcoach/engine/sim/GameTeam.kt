@@ -28,16 +28,21 @@ class GameTeam(
     val offTendencies: Set<OffTendency>,
     /** Can change at halftime (adjustments). */
     var gamePlan: Set<GamePlanPoint> = emptySet(),
-    /** -1 low, 0 OK, 1 high team chemistry. */
-    val chemistry: Int = 0,
+    /** -1 low, 0 OK, 1 high team chemistry (a fired-up opponent plays at +1). */
+    var chemistry: Int = 0,
 ) {
     private val byId = players.associateBy { it.id }
+
+    /** Starters are resting (a blowout): the next men up on the depth chart play instead. Kickers stay. */
+    var resting: Boolean = false
 
     fun starters(pos: Position, n: Int): List<Player> {
         val ordered = (depth[pos] ?: emptyList()).mapNotNull { byId[it] } +
             players.filter { it.position == pos && it.id !in (depth[pos] ?: emptyList()) }
         val healthy = ordered.filter { !it.injured }
-        val pick = healthy.take(n)
+        val pick = if (resting && pos != Position.K && pos != Position.P && healthy.size > n) {
+            (healthy.drop(n) + healthy.take(n).reversed()).take(n)
+        } else healthy.take(n)
         // Pad with anyone (injured or out of position) so a lineup is always full.
         return if (pick.size >= n) pick else pick + ordered.filter { it !in pick }.take(n - pick.size)
     }

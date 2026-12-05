@@ -238,6 +238,8 @@ private fun todoScreen(t: TodoTarget): Screen = when (t) {
     TodoTarget.LOCKER_ROOM -> Screen.LockerRoom
     TodoTarget.RECRUITING -> Screen.Hub(HubTab.RECRUIT)
     TodoTarget.CALL_SHEET -> Screen.CallSheet(Screen.Hub())
+    TodoTarget.PRESS -> Screen.Press
+    TodoTarget.STORYLINES -> Screen.Storylines
 }
 
 // ---------------------------------------------------------------- sim ahead
@@ -269,7 +271,7 @@ fun SimAheadButtons(vm: AppViewModel, c: Career) {
         "a starter gets hurt".takeIf { c.settings.simStopInjury },
         "a top recruit is about to commit".takeIf { c.settings.simStopRecruit },
         "a big game is next".takeIf { c.settings.simStopBigGame },
-        "a locker room situation".takeIf { c.settings.simStopLocker },
+        "a locker room or player story decision".takeIf { c.settings.simStopLocker },
     )
     Text(
         "Staff run the week and games are quick-simmed. " +
@@ -285,7 +287,7 @@ fun SimStopSettings(vm: AppViewModel, c: Career) {
     ToggleRow("A starter gets hurt", c.settings.simStopInjury) { on -> vm.update { it.settings.simStopInjury = on } }
     ToggleRow("A top recruit is about to commit", c.settings.simStopRecruit) { on -> vm.update { it.settings.simStopRecruit = on } }
     ToggleRow("A big game is next (rivalry, ranked, postseason)", c.settings.simStopBigGame) { on -> vm.update { it.settings.simStopBigGame = on } }
-    ToggleRow("A locker room situation comes up", c.settings.simStopLocker) { on -> vm.update { it.settings.simStopLocker = on } }
+    ToggleRow("A locker room or player story decision comes up", c.settings.simStopLocker) { on -> vm.update { it.settings.simStopLocker = on } }
 }
 
 // ---------------------------------------------------------------- practice plans

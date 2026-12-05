@@ -67,6 +67,12 @@ fun TitleScreen(vm: AppViewModel) {
                 }
             }
         }
+        Gap(6.dp)
+        RestoreFromFileButton(vm)
+        Gap(18.dp)
+        Text("TEXT AND COLORS", style = PcType.label)
+        Gap(6.dp)
+        AccessibilityCard(vm)
         Gap(14.dp)
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Clinic(Screen.Title)) }) {
             Text("COACH'S CLINIC", style = PcType.label.copy(color = Pc.Gold))

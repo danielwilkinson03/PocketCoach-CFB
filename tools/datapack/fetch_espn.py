@@ -43,7 +43,11 @@ def save(name, obj):
 def main():
     teams = get(f"{SITE}/teams?groups=80&limit=400")
     save("teams.json", teams)
-    team_list = [t["team"] for t in teams["sports"][0]["leagues"][0]["teams"]]
+    try:
+        team_list = [t["team"] for t in teams["sports"][0]["leagues"][0]["teams"]]
+    except Exception as e:  # noqa: BLE001
+        print(f"teams parse failed: {e}; got {str(teams)[:500]}")
+        team_list = []
     print(f"{len(team_list)} FBS teams")
 
     save("standings.json", get(f"https://site.api.espn.com/apis/v2/sports/football/college-football/standings?group=80&season={SEASON}"))

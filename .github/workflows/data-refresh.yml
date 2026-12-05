@@ -20,7 +20,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch snapshot
-        run: python tools/datapack/fetch_espn.py
+        run: |
+          mkdir -p tools/datapack/raw
+          python tools/datapack/fetch_espn.py 2>&1 | tee tools/datapack/raw/log.txt || true
       - name: Commit snapshot back to this branch
         run: |
           git config user.name "github-actions"

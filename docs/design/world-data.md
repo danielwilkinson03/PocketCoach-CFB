@@ -39,6 +39,11 @@ Ratings run 1 to 99. The exact list per position is final once the game engine n
 - Source: CollegeFootballData.com free plan (1,000 calls a month, commercial use allowed, attribution optional). It is used only on the build side to refresh teams, conferences, colors and schedules once a year.
 - The data source's API key is never put in the app or the repo (it goes in an environment variable).
 - We ship our own processed team file, not the raw downloaded data, as the source's terms ask.
+- Stadium weather: typical game-day weather by month for each stadium comes from Open-Meteo's free
+  historical weather archive (data licensed CC BY 4.0, attribution: "Weather data by Open-Meteo.com").
+  Stadium roofs and turf come from ESPN's public scoreboards. Open-Meteo's free API is for
+  non-commercial use: before a paid public release, either keep using the already-built monthly
+  averages (check the terms) or switch to their paid plan (owner decision).
 - A new season's data reaches players through a normal app update.
 - Ask the owner before moving to any paid data plan.
 

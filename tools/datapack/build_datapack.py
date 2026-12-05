@@ -8,6 +8,7 @@ Writes engine/src/main/resources/datapack/:
   schedule.json  the real 2026 regular season (weeks, home/away, neutral sites, venues)
   rosters.json   real roster names, positions, class years, hometowns (ratings are generated in the game)
   bowls.json     the real 2026-27 bowl and playoff lineup
+  venues.json    real stadiums: roof, turf, elevation, time zone, biggest crowd, and local climate by month
   logos/         team logos (light and dark versions)
 
 Everything real lives in that one folder so it can be swapped for a fictional pack if needed.
@@ -209,7 +210,7 @@ def main():
                 "week": week, "home": hid, "away": aid, "neutral": bool(g.get("neutral")),
                 "conference": bool(g.get("conf")) or (hid != "fcs" and aid != "fcs" and conf_of.get(home["id"]) == conf_of.get(away["id"]) and conf_of.get(home["id"]) not in (None, "FBS Independents")),
                 "venue": g.get("venue") or "", "city": g.get("city") or "", "date": (g.get("date") or "")[:10],
-                "label": label, "fcsName": fcs_name,
+                "label": label, "fcsName": fcs_name, "kickoff": g.get("date") or "",
             }
     champs = list({c["conference"]: c for c in champs}.values())
     sched_list = sorted(games.values(), key=lambda x: (x["week"], x["date"], x["home"]))
@@ -252,6 +253,9 @@ def main():
                       "city": ((comp.get("venue") or {}).get("address") or {}).get("city") or "",
                       "date": e["date"][:10]})
 
+    # Real stadiums and their local climate (weather on game day, crowd size for the stadium pulse).
+    venues_out = build_venues(schedules)
+
     if os.path.exists(os.path.join(OUT, "logos")):
         shutil.rmtree(os.path.join(OUT, "logos"))
     os.makedirs(os.path.join(OUT, "logos"))
@@ -270,7 +274,41 @@ def main():
     with open(os.path.join(OUT, "rosters.json"), "w") as f:
         json.dump(roster_out, f, separators=(",", ":"), ensure_ascii=False)
     dump("bowls.json", {"season": SEASON, "bowls": bowls})
+    if venues_out:
+        dump("venues.json", {"venues": venues_out})
     print(f"{len(teams)} teams, {len(sched_list)} games (weeks 1-{max_regular}), {sum(len(v) for v in roster_out.values())} players, {len(bowls)} bowl/playoff games")
+
+
+def build_venues(schedules):
+    path_v = os.path.join(RAW, "venues.json")
+    path_c = os.path.join(RAW, "climate.json")
+    if not os.path.exists(path_v):
+        print("no venues.json in the snapshot: venues not rebuilt")
+        return None
+    venues = load("venues.json")
+    climate = load("climate.json") if os.path.exists(path_c) else {}
+    crowd = Counter()
+    for evs in schedules.values():
+        for e in evs:
+            try:
+                att = int(e.get("attendance") or 0)
+            except (TypeError, ValueError):
+                att = 0
+            if e.get("venue") and att > crowd[e["venue"]]:
+                crowd[e["venue"]] = att
+    out = []
+    for name, v in sorted(venues.items()):
+        key = f"{v.get('city')}|{v.get('state') or ''}"
+        rec = {
+            "name": name, "city": v.get("city") or "", "state": v.get("state") or "",
+            "indoor": bool(v.get("indoor")), "turf": v.get("grass") is False,
+            "elevationFt": int(v.get("elevationFt") or 0), "lat": v.get("lat") or 0.0,
+            "timezone": v.get("timezone") or "", "capacity": crowd.get(name, 0),
+            "climate": climate.get(key, {}),
+        }
+        out.append(rec)
+    print(f"{len(out)} venues, {sum(1 for r in out if r['indoor'])} indoor, {sum(1 for r in out if r['climate'])} with climate")
+    return out
 
 
 def short_bowl(note):

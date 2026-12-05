@@ -1,0 +1,8 @@
+Weather data by Open-Meteo.com (https://open-meteo.com/)
+
+The game's stadium climate averages (engine/src/main/resources/datapack/venues.json, "climate")
+are built from Open-Meteo's historical weather archive, which is licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Changes: daily values for recent seasons were averaged by month for each stadium's city.

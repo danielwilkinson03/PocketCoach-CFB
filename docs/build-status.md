@@ -3,6 +3,34 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Version 0.2 (December 2026): Daniel's first feedback
+
+### New or changed
+- **Real world, as of December 2026**: 138 FBS teams in their real 2026 conferences (American Conference, the 8-team Pac-12, North Dakota State in the Mountain West, Sacramento State in the MAC, and the rest of realignment), real colors, real logos, real stadiums, real 2026 rosters, the real 2026 schedule (14 weeks with bye weeks, rivalry games named, Army-Navy in its own week), title games at their real sites, and the real bowl lineup. Built from ESPN's free public data with `tools/datapack/`.
+- **Team ratings like EA CFB 26 tiers**: overall, offense and defense ratings and a star tier for every team, built from ESPN's Football Power Index plus program brand. NIL budgets and facilities scale with the program.
+- **Real playoff formats**: 12 teams in 2026 (5 highest-ranked conference champions + 7 at-large, seeded straight by ranking, top 4 seeds get byes, quarterfinals and semifinals in the real New Year's Six bowls, title game in Las Vegas). From 2027 the announced 24-team format (4 Power 4 champions, best Group of 6 team, 19 at-large; Power 4 title games dropped). A setting picks 4, 12 or 24 instead.
+- **Play calling with play art**: concept tabs and formation filter, a play card with the real diagram (routes, first read in gold, runs in red, blocks), ◀ ▶ or swipe to cycle plays, flip, tempo, then CALL PLAY. Defense works the same way with coverage diagrams (rush lanes, deep zones, hook and flat zones, man assignments). About 40 offensive plays, 18 defenses.
+- **Realistic movement**: players accelerate and top out by their speed ratings, linemen engage and shed blocks, defenders cover man or zone and take pursuit angles, and after the whistle everyone eases up instead of racing to the ball.
+- **Team-branded fields**: home team's colors and name in the end zones, its logo at midfield, college hash marks, and the famous colored turf at Boise State and Coastal Carolina.
+- **Multiple save files**: 5 slots on the title screen. The 0.1 save moves into slot 1 automatically.
+- **Recruiting**: weekly hours, a 420-prospect national pool with hidden ratings until scouted, 2-3 motives per recruit with your school's grade on each, calls, scouting, offers, official visits (better on home game weekends), commitments and flips, rival schools recruiting, summer commitments, early signing period (title game week) and National Signing Day. Staff use any hours you leave (can be turned off). OC/DC recruit their side with fewer hours and need head coach approval for offers.
+- **NIL**: yearly NIL pool from the school's budget, multi-year deals, rival bids, boosters to pitch, raise requests from your own breakout players, "let staff set NIL" with a per-player limit.
+- **Transfer portal**: one January window (keep phase for raise requests, then 3 portal days), your unhappy or buried players may enter, 70 national transfers with visible ratings.
+- **Offseason calendar**: coaching carousel, keep your players, transfer portal, Signing Day, spring practice (pick a development focus, see position battles, spring game), then the new season. Signees and transfers join the roster; preferred walk-ons fill thin spots; 105-man limit.
+- **Coaching staff**: OC, DC (and HC when you're a coordinator) with play calling, recruiting and development ratings, schemes and salaries. As head coach you hire coordinators from a pool within a budget; good coordinators get hired away after big seasons. Staff ratings drive computer play calling, advice quality, extra recruiting hours and player growth.
+- **Mid-game saves**: closing the app in the middle of a game loses nothing; it resumes on the same snap.
+- **Halftime**: head coach can change who calls offense/defense for the second half; everyone can adjust the game plan.
+- **OC 4th-down suggestion**: as OC you suggest go/punt/kick; the head coach agrees or overrules (listens more as your reputation grows).
+- **Crowd and band sound**: synthesized on the phone. The home crowd roars for home-team big plays and groans for the visitors', gets louder on third downs and late in close games; the band plays original riffs after scores and at halftime, plus drum cadences. Volume sliders and an on/off switch.
+- **Drag-and-drop depth chart**: hold the handle and drag.
+
+### Simplified or not built yet
+- Booster wishes are shown but not yet checked or rewarded.
+- Recruit visits don't pick a specific game weekend; a visit during a home game week counts as a game-day visit.
+- Computer teams' recruiting classes only affect class rankings; their rosters follow their team rating each year.
+- Sound is synthesized (no recorded crowd or real fight songs).
+- Spring practice has no separate spring game screen; it's a headline.
+
 ## Version 0.1 (first playable build, December 2026)
 
 ### Working
@@ -18,7 +46,7 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Saves**: autosave after every change; save format version 1 with a migration framework and a test that loads a version 1 save.
 - **Vibration**: taps, snap, hits/sacks, touchdowns, turnovers, kicks, play-clock heartbeat (rich haptics on Pixel).
 
-### Simplified or not built yet
+### Simplified or not built yet (in 0.1)
 - Recruiting board, transfer portal, NIL bidding and scouting: staff handle these automatically (stub screens in the offseason).
 - Sound (crowd and band): not in this build.
 - No bye weeks in the regular season. Rivalry games are not marked.

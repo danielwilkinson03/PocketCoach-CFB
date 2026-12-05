@@ -1,0 +1,144 @@
+package com.pocketcoach.engine.season
+
+import com.pocketcoach.engine.data.Names
+import com.pocketcoach.engine.model.Role
+import com.pocketcoach.engine.sim.TeamFactory
+import kotlinx.serialization.Serializable
+import kotlin.math.roundToInt
+import kotlin.random.Random
+
+/** Offensive and defensive scheme families a coordinator brings. */
+@Serializable
+enum class Scheme(val label: String, val offense: Boolean) {
+    AIR_RAID("Air Raid", true), SPREAD_RPO("Spread RPO", true), PRO_STYLE("Pro style", true), POWER_RUN("Power run", true), OPTION("Option", true),
+    FOUR_THREE("4-3 attack", false), THREE_FOUR("3-4", false), FOUR_TWO_FIVE("4-2-5", false), THREE_THREE_FIVE("3-3-5 odd stack", false), QUARTERS("Quarters", false),
+}
+
+/** A coach on your staff or in the hiring pool. Ratings 1..99. */
+@Serializable
+class Coach(
+    val name: String,
+    val role: Role,
+    /** Play calling and scheme skill (used when the computer calls that side, and for advice). */
+    val calling: Int,
+    /** Recruiting skill: adds weekly recruiting hours. */
+    val recruiting: Int,
+    /** Player development: adds a little growth each offseason. */
+    val development: Int,
+    val scheme: Scheme,
+    /** Yearly salary in $K. */
+    val salaryK: Int,
+    val age: Int,
+) {
+    val overall get() = (calling * 0.5 + recruiting * 0.25 + development * 0.25).roundToInt()
+}
+
+/**
+ * Coaching staff, following docs/design/season-and-career.md: as head coach you hire your OC and DC from a pool
+ * (ratings, scheme, salary against a staff budget); good coordinators get poached for head coaching jobs.
+ * As a coordinator, the head coach and the other coordinator are computer coaches.
+ */
+object Staff {
+    /** Yearly budget for the two coordinators, in $K. Real Power 4 coordinators earn $1-3M. */
+    fun budgetK(c: Career): Int {
+        val info = c.userTeam
+        val brand = if (info.brand > 0) info.brand else c.userSeason.prestige
+        val p4 = info.conference in Postseason.POWER4
+        return ((if (p4) 1800 else 500) + brand * (if (p4) 38 else 9)).toInt()
+    }
+
+    fun payrollK(c: Career) = c.staff.filter { it.role != Role.HC }.sumOf { it.salaryK }
+
+    fun coach(c: Career, role: Role): Coach? = c.staff.firstOrNull { it.role == role }
+
+    /** Calling skill for a side: your own when you call it, else the coach who does. */
+    fun offenseCalling(c: Career) = coach(c, Role.OC)?.calling ?: c.staffRating
+    fun defenseCalling(c: Career) = coach(c, Role.DC)?.calling ?: c.staffRating
+
+    /** Who advises you in games: the head coach advises coordinators, coordinators advise the head coach. */
+    fun adviceQuality(c: Career): Int = when (c.role) {
+        Role.HC -> listOfNotNull(coach(c, Role.OC), coach(c, Role.DC)).map { it.calling }.average().takeIf { !it.isNaN() }?.roundToInt() ?: c.staffRating
+        else -> coach(c, Role.HC)?.calling ?: c.staffRating
+    }
+
+    /** Extra weekly recruiting hours from the staff (0..12). */
+    fun recruitingHours(c: Career): Int = c.staff.sumOf { ((it.recruiting - 50) / 8).coerceIn(0, 6) }
+
+    /** Extra offseason growth (0..2 overall points) from the staff's development skill. */
+    fun developmentBonus(c: Career): Int = ((c.staff.map { it.development }.average().takeIf { !it.isNaN() } ?: 50.0) - 55).let { (it / 15).roundToInt().coerceIn(0, 2) }
+
+    /** Fill any missing staff spots (new careers, old saves, a new job). */
+    fun ensureStaff(c: Career) {
+        val rng = Random(c.worldSeed + c.season * 211L + c.userTeamId.hashCode())
+        val level = TeamFactory.coachRating(c.userSeason.prestige, c.worldSeed + c.season)
+        for (role in Role.entries) {
+            if (role == c.role || c.staff.any { it.role == role }) continue
+            c.staff += makeCoach(role, level, rng, c)
+        }
+        c.staff.removeAll { it.role == c.role }
+        c.staffRating = c.staff.map { it.calling }.average().roundToInt()
+    }
+
+    private fun makeCoach(role: Role, level: Int, rng: Random, c: Career): Coach {
+        val calling = (level + rng.nextInt(-10, 11)).coerceIn(35, 97)
+        val offense = role == Role.OC || (role == Role.HC && rng.nextBoolean())
+        val schemes = Scheme.entries.filter { it.offense == offense }
+        val salary = when (role) {
+            Role.HC -> 0
+            else -> ((calling - 40) * (if (c.userTeam.conference in Postseason.POWER4) 45 else 12) + rng.nextInt(50, 250)).coerceAtLeast(150)
+        }
+        return Coach(
+            "${Names.first[rng.nextInt(Names.first.size)]} ${Names.last[rng.nextInt(Names.last.size)]}", role, calling,
+            (level + rng.nextInt(-15, 16)).coerceIn(30, 97), (level + rng.nextInt(-15, 16)).coerceIn(30, 97),
+            schemes[rng.nextInt(schemes.size)], salary, rng.nextInt(32, 66),
+        )
+    }
+
+    /**
+     * Season end: your coordinators may be hired away as head coaches (more likely after a great year
+     * and for highly rated coaches). Builds the hiring pool for any open spot. Returns news lines.
+     */
+    fun carousel(c: Career): List<String> {
+        val news = mutableListOf<String>()
+        val rng = Random(c.worldSeed + c.season * 223L)
+        if (c.role == Role.HC) {
+            val good = c.userSeason.wins >= 9
+            for (co in c.staff.filter { it.role != Role.HC }.toList()) {
+                val chance = (co.calling - 60).coerceAtLeast(0) + (if (good) 12 else 0)
+                if (rng.nextInt(100) < chance) {
+                    val dest = c.teams.filter { it.id != c.userTeamId && c.info(it.id).conference !in Postseason.POWER4 }.randomOrNull(rng)
+                    c.staff.remove(co)
+                    news += "Your ${co.role.label} ${co.name} left to become head coach at ${dest?.let { c.info(it.id).school } ?: "another school"}."
+                }
+            }
+        }
+        val level = TeamFactory.coachRating(c.userSeason.prestige, c.worldSeed + c.season + 1)
+        c.coachPool = mutableListOf()
+        for (role in listOf(Role.OC, Role.DC)) {
+            if (role == c.role) continue
+            repeat(6) { i -> c.coachPool += makeCoach(role, (level - 8 + i * 5).coerceAtMost(95), rng, c) }
+        }
+        return news
+    }
+
+    /** Hire a coach from the pool. Returns a problem, or null when hired. */
+    fun hire(c: Career, coach: Coach): String? {
+        if (c.role != Role.HC) return "Only the head coach hires coordinators"
+        val replacing = coach(c, coach.role)
+        val payroll = payrollK(c) - (replacing?.salaryK ?: 0) + coach.salaryK
+        if (payroll > budgetK(c)) return "Over the staff budget"
+        replacing?.let { c.staff.remove(it) }
+        c.staff += coach
+        c.coachPool.remove(coach)
+        c.staffRating = c.staff.map { it.calling }.average().roundToInt()
+        c.news.add(0, "You hired ${coach.name} (${coach.scheme.label}) as ${coach.role.longLabel}.")
+        return null
+    }
+
+    /** Fire a coordinator (a pool replacement must be hired, or staff promote someone at season start). */
+    fun fire(c: Career, coach: Coach) {
+        if (c.role != Role.HC || coach.role == Role.HC) return
+        c.staff.remove(coach)
+        c.news.add(0, "You fired ${coach.role.label} ${coach.name}.")
+    }
+}

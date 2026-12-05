@@ -97,6 +97,10 @@ data class Player(
     val devTraitRevealed: Boolean = false,
     /** Weeks in a row this player has started (feeds group chemistry). */
     val startStreak: Int = 0,
+    /** Inches and pounds (0 = unknown) and jersey number. */
+    val height: Int = 0,
+    val weight: Int = 0,
+    val jersey: Int = 0,
 ) {
     val name: String get() = "$firstName $lastName"
     val shortName: String get() = "${firstName.first()}. $lastName"

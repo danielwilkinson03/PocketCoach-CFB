@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pocketcoach.app.AppViewModel
+import com.pocketcoach.app.Screen
 import com.pocketcoach.engine.sim.GameSim
 import com.pocketcoach.engine.sim.TeamSide
 
@@ -35,9 +36,9 @@ fun PostGameScreen(vm: AppViewModel) {
         Column(Modifier.fillMaxWidth().background(Pc.NavyDark).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text("FINAL${if (sim.overtime > 0) " / ${if (sim.overtime > 1) "${sim.overtime}OT" else "OT"}" else ""}", style = PcType.label)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                TeamBadge(away.abbr, teamColor(away.primaryColor), 44.dp)
+                TeamBadge(away, 44.dp)
                 Text("  ${sim.awayScore} - ${sim.homeScore}  ", style = PcType.headline)
-                TeamBadge(home.abbr, teamColor(home.primaryColor), 44.dp)
+                TeamBadge(home, 44.dp)
             }
             Text(if (userWon) "WIN" else "LOSS", style = PcType.title.copy(color = if (userWon) Pc.Good else Pc.Bad))
         }
@@ -130,56 +131,7 @@ fun ReviewScreen(vm: AppViewModel) {
             }
         }
         Box(Modifier.padding(14.dp)) {
-            BigButton("On to the offseason", Modifier.fillMaxWidth(), gold = true) { vm.toOffseason() }
-        }
-    }
-}
-
-@Composable
-fun OffseasonScreen(vm: AppViewModel) {
-    val c = vm.career ?: return
-    @Suppress("UNUSED_VARIABLE") val v = vm.version
-    var pick by rememberSaveable { mutableStateOf(-1) }
-    val mustLeave = c.fired
-    Column(Modifier.fillMaxSize()) {
-        ScreenHeader("Offseason", onBack = null)
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            SectionLabel("1. Coaching carousel")
-            if (c.offers.isEmpty()) {
-                PcCard(Modifier.fillMaxWidth()) { Text("No job offers this year.", style = PcType.body) }
-            }
-            if (!mustLeave) {
-                PcCard(Modifier.fillMaxWidth(), highlight = pick == -1, onClick = { pick = -1 }) {
-                    Text("Stay at ${c.userTeam.school}", style = PcType.bodyStrong)
-                    Text("Keep building your program.", style = PcType.small)
-                }
-            }
-            c.offers.forEachIndexed { i, o ->
-                val t = c.info(o.teamId)
-                PcCard(Modifier.fillMaxWidth(), highlight = pick == i, onClick = { pick = i; vm.haptics.tick() }) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        TeamBadge(t.abbr, teamColor(t.primaryColor))
-                        HGap()
-                        Column(Modifier.weight(1f)) {
-                            Text("${o.role.longLabel}, ${t.school}", style = PcType.bodyStrong)
-                            Text(o.pitch, style = PcType.small)
-                        }
-                        Text(prestigeStars(c.ts(o.teamId)?.prestige ?: t.prestige), style = PcType.small.copy(color = Pc.Gold))
-                    }
-                }
-            }
-            SectionLabel("2. Transfer portal")
-            StubCard("Your staff handles the portal in this build. Unhappy players may transfer out.")
-            SectionLabel("3. National Signing Day")
-            StubCard("Your staff signs a freshman class to refill the roster. The full recruiting board comes in a later build.")
-            SectionLabel("4. Spring practice")
-            StubCard("Players grow based on their potential and development trait. Seniors graduate; top juniors may leave for the pros.")
-        }
-        Box(Modifier.padding(14.dp)) {
-            val canGo = !mustLeave || pick >= 0 || c.offers.isEmpty()
-            BigButton("Start ${c.season + 1} season", Modifier.fillMaxWidth(), gold = true, enabled = canGo) {
-                vm.startNextSeason(c.offers.getOrNull(pick))
-            }
+            BigButton("Coaching carousel", Modifier.fillMaxWidth(), gold = true) { vm.go(Screen.Carousel) }
         }
     }
 }

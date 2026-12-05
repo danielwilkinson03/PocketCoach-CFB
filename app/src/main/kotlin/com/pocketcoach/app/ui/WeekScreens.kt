@@ -1,5 +1,14 @@
 package com.pocketcoach.app.ui
 
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.zIndex
+import kotlin.math.roundToInt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -190,32 +199,56 @@ fun DepthChartScreen(vm: AppViewModel) {
         WeekPlanner.warnings(c).take(3).forEach { Text("⚠ $it", style = PcType.small.copy(color = Pc.Gold), modifier = Modifier.padding(horizontal = 14.dp)) }
         val starters = com.pocketcoach.engine.data.RosterGen.startersAt(pos)
         val list = WeekPlanner.ordered(c, pos)
-        LazyColumn(Modifier.weight(1f).padding(horizontal = 14.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            items(list, key = { it.id }) { p ->
-                val i = list.indexOf(p)
-                Column {
-                    if (i == starters) Text("BACKUPS", style = PcType.label, modifier = Modifier.padding(vertical = 4.dp))
-                    PlayerRow(p, c, trailing = {
+        val rowH = 68.dp
+        val rowPx = with(LocalDensity.current) { rowH.toPx() }
+        var dragId by remember { mutableStateOf<Int?>(null) }
+        var dragY by remember { mutableFloatStateOf(0f) }
+        Text("Hold ≡ and drag to reorder. Top ${starters} start.", style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.padding(horizontal = 14.dp))
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState(), enabled = dragId == null).padding(horizontal = 14.dp, vertical = 6.dp)) {
+            val from = list.indexOfFirst { it.id == dragId }
+            val target = if (from >= 0) (from + (dragY / rowPx).roundToInt()).coerceIn(0, list.size - 1) else -1
+            list.forEachIndexed { i, p ->
+                if (i == starters) Text("BACKUPS", style = PcType.label, modifier = Modifier.padding(vertical = 4.dp))
+                val dragging = p.id == dragId
+                // Rows between the dragged row and its target slide over to make room.
+                val shift = when {
+                    from < 0 || dragging -> 0f
+                    from < target && i in (from + 1)..target -> -rowPx
+                    from > target && i in target until from -> rowPx
+                    else -> 0f
+                }
+                Box(
+                    Modifier.fillMaxWidth().height(rowH).zIndex(if (dragging) 1f else 0f)
+                        .graphicsLayer { translationY = if (dragging) dragY else shift; shadowElevation = if (dragging) 16f else 0f }
+                        .padding(vertical = 2.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            Modifier.size(width = 40.dp, height = 60.dp).clip(CardShape).background(if (dragging) Pc.Gold else Pc.CardHi)
+                                .pointerInput(p.id, list.size) {
+                                    detectDragGesturesAfterLongPress(
+                                        onDragStart = { dragId = p.id; dragY = 0f; vm.haptics.tick() },
+                                        onDrag = { change, amount -> change.consume(); dragY += amount.y },
+                                        onDragEnd = {
+                                            val to = (i + (dragY / rowPx).roundToInt()).coerceIn(0, list.size - 1)
+                                            dragId = null; dragY = 0f
+                                            if (to != i) vm.update { WeekPlanner.moveTo(it, pos, p.id, to) }
+                                        },
+                                        onDragCancel = { dragId = null; dragY = 0f },
+                                    )
+                                },
+                            contentAlignment = Alignment.Center,
+                        ) { Text("≡", style = PcType.title.copy(color = if (dragging) Pc.NavyDark else Pc.Text2)) }
                         HGap(6.dp)
-                        Column {
-                            ArrowButton("▲", enabled = i > 0) { vm.update { WeekPlanner.move(it, pos, p.id, true) } }
-                            ArrowButton("▼", enabled = i < list.size - 1) { vm.update { WeekPlanner.move(it, pos, p.id, false) } }
+                        Box(Modifier.weight(1f)) {
+                            PlayerRow(p, c) { vm.go(Screen.PlayerDetail(p.id, Screen.DepthChart)) }
                         }
-                    }) { vm.go(Screen.PlayerDetail(p.id, Screen.DepthChart)) }
+                    }
                 }
             }
         }
         Text("Starting the same players week after week builds position-group chemistry.", style = PcType.small, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp))
     }
-}
-
-@Composable
-private fun ArrowButton(t: String, enabled: Boolean, onClick: () -> Unit) {
-    Box(
-        Modifier.size(width = 44.dp, height = 30.dp).clip(CardShape).background(if (enabled) Pc.CardHi else Pc.Card)
-            .clickable(enabled = enabled, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) { Text(t, style = PcType.body.copy(color = if (enabled) Pc.Text else Pc.Muted)) }
 }
 
 @Composable
@@ -272,9 +305,9 @@ fun PreGameScreen(vm: AppViewModel) {
         ScreenHeader("Game day", onBack = { vm.go(Screen.Hub()) })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                TeamBadge(c.userTeam.abbr, teamColor(c.userTeam.primaryColor), 56.dp)
+                TeamBadge(c.userTeam, 56.dp)
                 Text(if (game.homeId == c.userTeamId) "vs" else "at", style = PcType.title, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
-                TeamBadge(opp.abbr, teamColor(opp.primaryColor), 56.dp)
+                TeamBadge(opp, 56.dp)
             }
             Gap(6.dp)
             Text("${c.userTeam.school} ${if (game.homeId == c.userTeamId) "vs" else "at"} ${opp.school}", style = PcType.bodyStrong, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())

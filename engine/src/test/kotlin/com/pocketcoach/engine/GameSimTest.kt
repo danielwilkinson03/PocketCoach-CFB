@@ -78,11 +78,11 @@ class UserDrivenGameTest {
                 while (!g.isOver && steps++ < 3000) {
                     when (val p = g.pending()) {
                         is com.pocketcoach.engine.sim.Pending.OffenseCall -> {
-                            val concept = com.pocketcoach.engine.sim.OffConcept.entries.random(rng)
-                            val o = g.submitOffense(concept, com.pocketcoach.engine.sim.Aim.entries.random(rng), com.pocketcoach.engine.sim.Tempo.NORMAL, rng.nextInt(5, 30))
+                            val play = com.pocketcoach.engine.sim.Playbook.offense.random(rng)
+                            val o = g.submitOffense(play.id, rng.nextBoolean(), com.pocketcoach.engine.sim.Tempo.NORMAL, rng.nextInt(5, 30))
                             if (o.anim != null) assertTrue(o.anim!!.frameCount > 5)
                         }
-                        is com.pocketcoach.engine.sim.Pending.DefenseCall -> g.submitDefense(com.pocketcoach.engine.sim.DefCall.entries.random(rng), rng.nextInt(5, 30))
+                        is com.pocketcoach.engine.sim.Pending.DefenseCall -> g.submitDefense(com.pocketcoach.engine.sim.Playbook.defense.random(rng).id, rng.nextInt(5, 30))
                         is com.pocketcoach.engine.sim.Pending.FourthDown -> {
                             val o = g.decideFourth(com.pocketcoach.engine.sim.FourthDownChoice.entries.random(rng))
                             if (o == null) assertTrue(g.pending() !is com.pocketcoach.engine.sim.Pending.FourthDown, "going for it must not ask again")

@@ -5,7 +5,8 @@ A college football coaching sim for Android phones. The player runs full seasons
 ## Tech stack
 - Native Android app in Kotlin with Jetpack Compose (UI). Game rules live in a plain-Kotlin `:engine` module with no Android code, so they can be tested anywhere.
 - Gradle 8.14.3 (wrapper), Android Gradle Plugin 8.9.1, Kotlin 2.1.20, compileSdk/targetSdk 35, minSdk 26. Java 17.
-- Saves: kotlinx.serialization JSON in the app's private storage (`SaveStore`, `SaveCodec`).
+- Saves: kotlinx.serialization JSON in the app's private storage, 5 save slots (`SaveStore`, `SaveCodec`). A game in progress is saved as its list of inputs and replayed on load (`GameSim.replay`).
+- Sound: crowd and band are synthesized on the phone (`Sound.kt`); there are no audio files.
 
 ## Commands
 - Engine tests (works in the cloud sandbox, no Android SDK needed): `./gradlew -PengineOnly=true :engine:test`
@@ -14,6 +15,7 @@ A college football coaching sim for Android phones. The player runs full seasons
 - The cloud sandbox cannot download the Android SDK (Google's download host is blocked), so APKs are built by GitHub Actions (`.github/workflows/android.yml`) on every push. Check the result with `gh api repos/danielwilkinson03/PocketCoach-CFB/commits/<sha>/check-runs`.
 - APK output: `app/build/outputs/apk/debug/app-debug.apk`. Every push to `main` also publishes it as the GitHub release `latest-debug` (file `PocketCoachCFB-debug.apk`).
 - Run tests before every commit: at least the engine tests locally, and wait for the GitHub build to pass before merging.
+- Refresh real-world data (teams, ratings, rosters, schedules, bowls, logos) from ESPN's free public endpoints: push any commit to a branch named `data-refresh/<anything>`; the `data-refresh.yml` workflow runs `tools/datapack/fetch_espn.py` and commits the raw snapshot to `tools/datapack/raw/` on that branch. Then fetch that branch and run `python3 tools/datapack/build_datapack.py tools/datapack/raw` locally to rewrite the data pack, run the engine tests, and commit the pack (not the raw snapshot) on your feature branch.
 - Install to device: from a local session on the owner's laptop, download the `latest-debug` release APK (`gh release download latest-debug -R danielwilkinson03/PocketCoach-CFB`) and run `adb install -r PocketCoachCFB-debug.apk` with the Pixel 9 Pro connected.
 
 ## Layout
@@ -21,18 +23,20 @@ A college football coaching sim for Android phones. The player runs full seasons
 - `docs/design/`: agreed game design decisions, one file per area. `world-data.md` covers teams, players, ratings and the data source. `look-and-feel.md` is the visual style guide ("Saturday Broadcast"): follow it for every screen. `season-and-career.md` covers the season calendar, roles, job security and career. `weekly-practice-and-depth-chart.md` covers the week between games (practice, game plan, depth chart, morale). `recruiting.md` covers recruiting, the transfer portal, NIL bidding and scouting. `game-day-play-calling.md` covers games: play modes, the play-call screen, reading the defense, how plays are decided, clock and in-game roles.
 - `docs/build-status.md`: what the current build includes, what is stubbed, and what to build next.
 - `engine/`: game rules in plain Kotlin.
-  - `engine/src/main/resources/datapack/teams.json`: THE data folder for real school names, nicknames, conferences and colors. Nothing else may hard-code school data.
+  - `engine/src/main/resources/datapack/`: THE data folder for everything real: `teams.json` (schools, conferences, colors, EA-style ratings built from ESPN FPI, NIL budgets), `schedule.json` (real season schedule, title-game sites), `rosters.json` (real rosters), `bowls.json` (real bowls and playoff sites), `logos/`. Nothing else may hard-code school data.
   - `model/` players, ratings, teams. `data/` data-pack loader, roster and name generation.
-  - `sim/` one game: `PlayResolver` (decides each snap player by player and builds the dot animation), `GameSim` (clock, downs, scoring, kicks, overtime, who calls what), `AiCoach` (computer play calling, disguises, 4th downs), `Look` (pre-snap looks and tendencies).
-  - `season/` career state (`Career` is the whole save), `SeasonEngine` (weeks, rankings, review, offseason), `Schedule`, `Postseason`, `WeekPlanner` (practice, game plan, depth chart, locker room), `Goals`, `Jobs`.
+  - `sim/` one game: `Playbook` (formations, ~40 plays with routes, 18 defenses), `PlayResolver` (decides each snap player by player), `Choreographer` (physics-based player movement for the dot animation), `PlayArt` (play diagrams for the call screen), `GameSim` (clock, downs, scoring, kicks, overtime, who calls what, halftime changes, input log for mid-game saves), `AiCoach` (computer play calling, disguises, 4th downs), `Look` (pre-snap looks and tendencies).
+  - `season/` career state (`Career` is the whole save), `SeasonEngine` (weeks, rankings, review, offseason calendar), `Schedule` (real schedule, rivalries), `Postseason` (real playoff formats by year, title games, bowls), `Recruiting` (board, hours, motives, NIL, portal, signing days), `Staff` (coordinators, hiring, budget), `WeekPlanner` (practice, game plan, depth chart, locker room), `Goals`, `Jobs`.
   - `save/SaveCodec.kt`: save format version and migrations. Old save fixtures live in `engine/src/test/resources/saves/`.
-- `app/`: the Android app. `AppViewModel` (navigation and game state), `ui/` screens, `Haptics` (vibration patterns), `SaveStore` (autosave file). Fonts in `app/src/main/res/font/` with licenses in `licenses/`.
+- `app/`: the Android app. `AppViewModel` (navigation and game state), `ui/` screens (`PlayCall.kt` is the play-art carousel, `RecruitScreens.kt`, `OffseasonScreens.kt`), `Haptics` (vibration patterns), `Sound` (crowd and band), `SaveStore` (save slots). Fonts in `app/src/main/res/font/` with licenses in `licenses/`.
+- `tools/datapack/`: scripts that fetch the real-world snapshot and build the data pack.
 
 ## Rules
 - Target device is an Android phone (Pixel 9 Pro): touch input, portrait (upright) only. Lock the app to portrait orientation, and every screen must be usable one-handed without a keyboard.
 - Every change must build and install as an APK before it is called done.
-- Keep all real team names, school names, colors and logos in one data folder (not hard-coded in game logic), so they can be swapped for fictional ones if licensing requires it before public release.
-- Do not add real school logos or trademarked artwork to the repo until the owner confirms licensing.
+- Keep all real team names, school names, colors, logos and rosters in the one data folder (not hard-coded in game logic), so they can be swapped for fictional ones if licensing requires it before public release.
+- Real school logos are allowed for now (owner's decision, December 2026: the build stays on his phone). Before any public release, licensing must be revisited and the data folder swapped if needed.
+- Data sources must stay free.
 - Saved games must survive app updates: when the save format changes, include a migration and a test that loads an old save.
 - Never commit secrets, API keys, keystores, or passwords. Use environment variables, and keep signing keys out of the repo.
 

@@ -1,0 +1,273 @@
+package com.pocketcoach.app.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.pocketcoach.app.AppViewModel
+import com.pocketcoach.app.Screen
+import com.pocketcoach.engine.model.Position
+import com.pocketcoach.engine.model.Role
+import com.pocketcoach.engine.season.Coach
+import com.pocketcoach.engine.season.Focus
+import com.pocketcoach.engine.season.OffseasonStep
+import com.pocketcoach.engine.season.PortalStage
+import com.pocketcoach.engine.season.Recruiting
+import com.pocketcoach.engine.season.SeasonEngine
+import com.pocketcoach.engine.season.Staff
+import com.pocketcoach.engine.data.RosterGen
+
+/** After the review: stay or take a job. Then the offseason calendar begins. */
+@Composable
+fun CarouselScreen(vm: AppViewModel) {
+    val c = vm.career ?: return
+    @Suppress("UNUSED_VARIABLE") val v = vm.version
+    var pick by rememberSaveable { mutableIntStateOf(-1) }
+    val mustLeave = c.fired
+    Column(Modifier.fillMaxSize()) {
+        ScreenHeader("Coaching carousel", onBack = { vm.go(Screen.Review) })
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (c.offers.isEmpty()) PcCard(Modifier.fillMaxWidth()) { Text("No job offers this year.", style = PcType.body) }
+            if (!mustLeave) {
+                PcCard(Modifier.fillMaxWidth(), highlight = pick == -1, onClick = { pick = -1 }) {
+                    Text("Stay at ${c.userTeam.school}", style = PcType.bodyStrong)
+                    Text("Keep building your program. Your commits and NIL deals stay with you.", style = PcType.small)
+                }
+            } else {
+                Text("You were fired. Pick a new job to keep your career going.", style = PcType.bodyStrong.copy(color = Pc.Bad))
+            }
+            c.offers.forEachIndexed { i, o ->
+                val t = c.info(o.teamId)
+                PcCard(Modifier.fillMaxWidth(), highlight = pick == i, onClick = { pick = i; vm.haptics.tick() }) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TeamBadge(t)
+                        HGap()
+                        Column(Modifier.weight(1f)) {
+                            Text("${o.role.longLabel}, ${t.school}", style = PcType.bodyStrong)
+                            Text(o.pitch, style = PcType.small)
+                            Text("${t.conference} · team rating ${c.ts(o.teamId)?.rating ?: t.overall}", style = PcType.small.copy(color = Pc.Muted))
+                        }
+                    }
+                }
+            }
+        }
+        Box(Modifier.padding(14.dp)) {
+            val canGo = !mustLeave || pick >= 0 || c.offers.isEmpty()
+            BigButton(if (pick >= 0) "Take the job" else "Start the offseason", Modifier.fillMaxWidth(), gold = true, enabled = canGo) {
+                vm.beginOffseason(c.offers.getOrNull(pick))
+            }
+        }
+    }
+}
+
+/** The offseason calendar: keep your players, the portal window, Signing Day, spring practice. */
+@Composable
+fun OffseasonScreen(vm: AppViewModel) {
+    val c = vm.career ?: return
+    @Suppress("UNUSED_VARIABLE") val v = vm.version
+    val st = Recruiting.state(c)
+    Column(Modifier.fillMaxSize()) {
+        ScreenHeader("${c.season + 1} offseason: ${c.offseasonStep.label}", onBack = null)
+        // Calendar strip.
+        Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            listOf(OffseasonStep.PORTAL_KEEP, OffseasonStep.PORTAL, OffseasonStep.SIGNING, OffseasonStep.SPRING).forEach { s ->
+                val now = s == c.offseasonStep
+                val done = s.ordinal < c.offseasonStep.ordinal
+                MiniChip((if (done) "✓ " else "") + s.label.substringBefore(" ").replace("Keep", "Keep"), now, Modifier.weight(1f)) {}
+            }
+        }
+        when (c.offseasonStep) {
+            OffseasonStep.PORTAL_KEEP -> KeepStep(vm, c)
+            OffseasonStep.PORTAL -> PortalStep(vm, c)
+            OffseasonStep.SIGNING -> SigningStep(vm, c)
+            OffseasonStep.SPRING -> SpringStep(vm, c)
+            OffseasonStep.NONE -> Box(Modifier.weight(1f)) { BigButton("Back to the season", Modifier.fillMaxWidth().padding(14.dp)) { vm.go(Screen.Hub()) } }
+        }
+        @Suppress("UNUSED_VARIABLE") val unused = st
+    }
+}
+
+@Composable
+private fun androidx.compose.foundation.layout.ColumnScope.KeepStep(vm: AppViewModel, c: com.pocketcoach.engine.season.Career) {
+    val st = Recruiting.state(c)
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
+        c.news.take(4).forEach { Text("• $it", style = PcType.small) }
+        if (c.role == Role.HC) {
+            Gap()
+            BigButton("Coaching staff", Modifier.fillMaxWidth(), sub = staffLine(c)) { vm.go(Screen.Staff) }
+        }
+        SectionLabel("Players asking for more NIL")
+        Text("Before the portal opens (January 2), breakout players want raises. Say no and they may enter the portal.", style = PcType.small)
+        Gap(6.dp)
+        if (st.raises.isEmpty()) PcCard(Modifier.fillMaxWidth()) { Text("Nobody is asking this year.", style = PcType.small) }
+        st.raises.forEach { r ->
+            val p = c.roster.firstOrNull { it.id == r.playerId } ?: return@forEach
+            PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = r.answer == null) {
+                Text("${p.position.label} ${p.name} (${p.overall}, ${p.year.label})", style = PcType.bodyStrong)
+                Text("Wants ${Recruiting.money(r.askK)} next season. NIL left: ${Recruiting.money(Recruiting.nilLeftK(c))}.", style = PcType.small)
+                Gap(4.dp)
+                when (r.answer) {
+                    null -> Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        SmallButton("Pay him", Modifier.weight(1f)) { vm.update { Recruiting.answerRaise(it, r, true) } }
+                        SmallButton("Say no", Modifier.weight(1f)) { vm.update { Recruiting.answerRaise(it, r, false) } }
+                    }
+                    true -> Text("Paid. He's staying.", style = PcType.small.copy(color = Pc.Good))
+                    false -> Text("Turned down. He might transfer.", style = PcType.small.copy(color = Pc.Bad))
+                }
+            }
+        }
+    }
+    Box(Modifier.padding(14.dp)) { BigButton("Open the transfer portal", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext() } }
+}
+
+private fun staffLine(c: com.pocketcoach.engine.season.Career): String {
+    val open = listOf(Role.OC, Role.DC).filter { it != c.role && Staff.coach(c, it) == null }
+    return if (open.isNotEmpty()) "Open job: ${open.joinToString { it.longLabel }}" else "Payroll ${Recruiting.money(Staff.payrollK(c))} of ${Recruiting.money(Staff.budgetK(c))}"
+}
+
+@Composable
+private fun androidx.compose.foundation.layout.ColumnScope.PortalStep(vm: AppViewModel, c: com.pocketcoach.engine.season.Career) {
+    val st = Recruiting.state(c)
+    var showMine by rememberSaveable { mutableStateOf(false) }
+    var pos by rememberSaveable { mutableStateOf<String?>(null) }
+    val v = vm.version
+    val list = remember(v, showMine, pos) {
+        Recruiting.portalPlayers(c).filter { if (showMine) it.fromTeam == c.userTeamId else it.fromTeam != c.userTeamId }
+            .filter { pos == null || it.position.name == pos }
+            .sortedWith(compareByDescending<com.pocketcoach.engine.season.Prospect> { it.committedTo == c.userTeamId }.thenByDescending { it.trueOverall })
+    }
+    Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+        PcCard(Modifier.fillMaxWidth()) {
+            Text("Portal window, day ${st.portalRound.coerceAtMost(3)} of 3 · ${st.hoursLeft} hours", style = PcType.bodyStrong)
+            Text("Transfers show their real ratings. ${st.departing.size} of your players entered. Open roster spots: ${Recruiting.openSpots(c)}.", style = PcType.small)
+            val needs = Position.entries.filter { SeasonEngine.needAt(c, it) > 0 }
+            if (needs.isNotEmpty()) Text("Needs: ${needs.joinToString { it.label }}", style = PcType.small.copy(color = Pc.Gold))
+        }
+        Row(Modifier.padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            SmallButton("Available", Modifier.weight(1f), selected = !showMine) { showMine = false }
+            SmallButton("Your departures", Modifier.weight(1f), selected = showMine) { showMine = true }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            MiniChip("All", pos == null, Modifier.weight(1f)) { pos = null }
+            listOf(Position.QB, Position.RB, Position.WR, Position.OL, Position.DL, Position.LB, Position.CB, Position.S).forEach { p ->
+                MiniChip(p.label, pos == p.name, Modifier.weight(1f)) { pos = if (pos == p.name) null else p.name }
+            }
+        }
+        Gap(6.dp)
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f)) {
+            items(list, key = { it.id }) { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Offseason)) } }
+        }
+    }
+    Box(Modifier.padding(14.dp)) {
+        BigButton(if (st.portalStage == PortalStage.OPEN && st.portalRound < 3) "Next portal day" else "Close the portal", Modifier.fillMaxWidth(), gold = true) {
+            if (st.portalStage == PortalStage.OPEN && st.portalRound < 3) vm.update { if (st.staffHandlesRecruiting) SeasonEngine.portalStaffWork(it); Recruiting.portalNextRound(it).forEach { line -> it.news.add(0, line) } }
+            else vm.offseasonNext()
+        }
+    }
+}
+
+@Composable
+private fun androidx.compose.foundation.layout.ColumnScope.SigningStep(vm: AppViewModel, c: com.pocketcoach.engine.season.Career) {
+    val st = Recruiting.state(c)
+    val mine = st.prospects.filter { it.committedTo == c.userTeamId }.sortedByDescending { it.stars * 100 + it.trueOverall }
+    val battles = st.board.mapNotNull { id -> st.prospects.firstOrNull { it.id == id } }.filter { it.committedTo == null && !it.signed }
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
+        c.news.take(3).forEach { Text("• $it", style = PcType.small) }
+        SectionLabel("National Signing Day (first Wednesday of February)")
+        Text("Uncommitted prospects pick a school today. You have ${st.hoursLeft} hours for a last push: open a prospect to call or visit.", style = PcType.small)
+        Gap(6.dp)
+        battles.forEach { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Offseason)) }; Gap(4.dp) }
+        SectionLabel("Your class so far (${mine.count { !it.transfer }} recruits, ${mine.count { it.transfer }} transfers)")
+        mine.forEach { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Offseason)) }; Gap(4.dp) }
+    }
+    Box(Modifier.padding(14.dp)) { BigButton("Signing Day: reveal", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext() } }
+}
+
+@Composable
+private fun androidx.compose.foundation.layout.ColumnScope.SpringStep(vm: AppViewModel, c: com.pocketcoach.engine.season.Career) {
+    var focus by rememberSaveable { mutableStateOf(Focus.FUNDAMENTALS) }
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
+        c.news.take(2).forEach { Text("• $it", style = PcType.small.copy(color = Pc.Gold)) }
+        SectionLabel("Spring practice focus")
+        Text("Players in the focus groups grow extra this offseason (Fundamentals: a little for everyone).", style = PcType.small)
+        Gap(6.dp)
+        Focus.entries.forEach { f -> SmallButton(f.label, Modifier.fillMaxWidth().padding(vertical = 3.dp), selected = focus == f) { focus = f } }
+        SectionLabel("Position battles to watch")
+        PcCard(Modifier.fillMaxWidth()) {
+            listOf(Position.QB, Position.RB, Position.WR, Position.CB).forEach { pos ->
+                val top = c.roster.filter { it.position == pos && it.year != com.pocketcoach.engine.model.ClassYear.SR && it.id !in Recruiting.state(c).departing }
+                    .sortedByDescending { it.overall }.take(RosterGen.startersAt(pos) + 1)
+                if (top.size >= 2) KeyValue(pos.label, top.joinToString(" vs ") { "${it.lastName} ${it.overall}" })
+            }
+            Text("Incoming signees join after spring; set the depth chart in week 1.", style = PcType.small.copy(color = Pc.Muted))
+        }
+    }
+    Box(Modifier.padding(14.dp)) { BigButton("Spring game and start ${c.season + 1}", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext(focus) } }
+}
+
+/** Coaching staff: your coordinators (or head coach), the budget, and the hiring pool. */
+@Composable
+fun StaffScreen(vm: AppViewModel) {
+    val c = vm.career ?: return
+    @Suppress("UNUSED_VARIABLE") val v = vm.version
+    var msg by remember { mutableStateOf<String?>(null) }
+    Column(Modifier.fillMaxSize()) {
+        ScreenHeader("Coaching staff", onBack = { vm.go(if (c.phase == com.pocketcoach.engine.season.SeasonPhase.OFFSEASON) Screen.Offseason else Screen.Hub(com.pocketcoach.app.HubTab.CAREER)) })
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
+            PcCard(Modifier.fillMaxWidth()) {
+                KeyValue("Coordinator budget", Recruiting.money(Staff.budgetK(c)))
+                KeyValue("Payroll", Recruiting.money(Staff.payrollK(c)))
+                KeyValue("Extra recruiting hours from staff", "+${Staff.recruitingHours(c)} / week")
+            }
+            SectionLabel("Your staff")
+            c.staff.sortedBy { it.role.ordinal }.forEach { co ->
+                CoachCard(co) {
+                    if (c.role == Role.HC && co.role != Role.HC) SmallButton("Fire", Modifier.fillMaxWidth()) { vm.update { Staff.fire(it, co) } }
+                }
+            }
+            if (c.role != Role.HC) Text("The head coach hires and fires coordinators.", style = PcType.small.copy(color = Pc.Muted))
+            if (c.role == Role.HC && c.coachPool.isNotEmpty()) {
+                SectionLabel("Available coaches")
+                msg?.let { Text(it, style = PcType.bodyStrong.copy(color = Pc.Bad)) }
+                c.coachPool.sortedWith(compareBy<Coach> { it.role.ordinal }.thenByDescending { it.overall }).forEach { co ->
+                    CoachCard(co) { SmallButton("Hire as ${co.role.label}", Modifier.fillMaxWidth()) { vm.update { msg = Staff.hire(it, co) } } }
+                }
+            } else if (c.role == Role.HC) {
+                Text("New coaches become available after the season.", style = PcType.small.copy(color = Pc.Muted))
+            }
+        }
+    }
+}
+
+@Composable
+private fun CoachCard(co: Coach, actions: @Composable () -> Unit) {
+    PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+        Text("${co.role.longLabel}: ${co.name}", style = PcType.bodyStrong)
+        Text("${co.scheme.label} · age ${co.age} · ${if (co.salaryK > 0) Recruiting.money(co.salaryK) + "/yr" else ""}", style = PcType.small)
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Play calling ${co.calling}", style = PcType.small.copy(color = Pc.Gold))
+            Text("Recruiting ${co.recruiting}", style = PcType.small)
+            Text("Development ${co.development}", style = PcType.small)
+        }
+        Gap(4.dp)
+        actions()
+    }
+}

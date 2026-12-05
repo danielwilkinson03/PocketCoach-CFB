@@ -5,24 +5,72 @@ import com.pocketcoach.engine.save.SaveCodec
 import com.pocketcoach.engine.season.Career
 import java.io.File
 
-/** One autosave slot in the app's private storage. Writes go to a temp file first so a crash can't corrupt the save. */
+/** What the save-slot list shows without loading a whole career. */
+data class SlotInfo(val slot: Int, val title: String, val detail: String, val updated: Long)
+
+/**
+ * Save slots in the app's private storage (career_slot1.json ... career_slot5.json), each with a small
+ * ".meta" summary for the slot list. Writes go to a temp file first so a crash can't corrupt a save.
+ * The single save from version 0.1 (career.json) is moved into slot 1 the first time this runs.
+ */
 class SaveStore(context: Context) {
-    private val file = File(context.filesDir, "career.json")
-    private val tmp = File(context.filesDir, "career.json.tmp")
+    private val dir = context.filesDir
+    private fun file(slot: Int) = File(dir, "career_slot$slot.json")
+    private fun meta(slot: Int) = File(dir, "career_slot$slot.meta")
+    private val lastFile = File(dir, "last_slot")
 
-    fun exists() = file.exists()
-
-    fun load(): Career? = runCatching { SaveCodec.decode(file.readText()) }.getOrNull()
-
-    fun save(c: Career) {
-        tmp.writeText(SaveCodec.encode(c))
-        if (!tmp.renameTo(file)) {
-            file.delete()
-            tmp.renameTo(file)
+    init {
+        val legacy = File(dir, "career.json")
+        if (legacy.exists() && !file(1).exists()) {
+            legacy.renameTo(file(1))
+            load(1)?.let { writeMeta(1, it) }
         }
     }
 
-    fun delete() {
-        file.delete()
+    fun exists(slot: Int) = file(slot).exists()
+
+    fun slots(): List<SlotInfo?> = (1..SLOTS).map { slot ->
+        if (!file(slot).exists()) null
+        else {
+            val lines = runCatching { meta(slot).readLines() }.getOrDefault(emptyList())
+            SlotInfo(slot, lines.getOrNull(0) ?: "Saved career", lines.getOrNull(1) ?: "", file(slot).lastModified())
+        }
     }
+
+    var lastSlot: Int
+        get() = runCatching { lastFile.readText().trim().toInt() }.getOrDefault(1).coerceIn(1, SLOTS)
+        set(v) { runCatching { lastFile.writeText("$v") } }
+
+    fun firstFreeSlot(): Int? = (1..SLOTS).firstOrNull { !file(it).exists() }
+
+    fun load(slot: Int): Career? = runCatching { SaveCodec.decode(file(slot).readText()) }.getOrNull()
+
+    fun save(slot: Int, c: Career) {
+        val f = file(slot)
+        val tmp = File(dir, "career_slot$slot.json.tmp")
+        tmp.writeText(SaveCodec.encode(c))
+        if (!tmp.renameTo(f)) {
+            f.delete()
+            tmp.renameTo(f)
+        }
+        writeMeta(slot, c)
+    }
+
+    private fun writeMeta(slot: Int, c: Career) {
+        val us = c.userSeason
+        val title = "${c.userTeam.school} · ${c.role.longLabel}"
+        val detail = "${c.season} · ${us.record}" + when {
+            c.liveGame != null -> " · game in progress"
+            c.offseasonStep.name != "NONE" -> " · ${c.offseasonStep.label}"
+            else -> " · week ${c.week}"
+        }
+        runCatching { meta(slot).writeText("$title\n$detail\n") }
+    }
+
+    fun delete(slot: Int) {
+        file(slot).delete()
+        meta(slot).delete()
+    }
+
+    companion object { const val SLOTS = 5 }
 }

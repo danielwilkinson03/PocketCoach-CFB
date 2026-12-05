@@ -35,13 +35,25 @@ data class GameSetup(
     val neutralSite: Boolean = false,
     /** Head coach rating used for advice to a coordinator, or coordinator rating advising a head coach. */
     val adviceQuality: Int = 70,
+    /** How often the computer head coach takes the OC's 4th-down suggestion (percent). */
+    val ocTrust: Int = 60,
 )
+
+/** One input to a game, recorded so a game in progress can be saved and rebuilt. */
+@kotlinx.serialization.Serializable
+data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, val flag: Boolean = false, val n: Int = 0) {
+    companion object {
+        const val OFF = 1; const val DEF = 2; const val FOURTH = 3; const val PAT = 4; const val TIMEOUT = 5
+        const val EXPIRE = 6; const val DELAY = 7; const val SIM = 8; const val END = 9; const val HALF = 10; const val MODE = 11
+    }
+}
 
 /** What the game needs next from the screen. */
 sealed interface Pending {
     data class OffenseCall(val look: DefLook, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?) : Pending
-    data class DefenseCall(val formation: Formation, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?) : Pending
-    data class FourthDown(val fieldGoalDistance: Int, val advice: String) : Pending
+    data class DefenseCall(val formation: Formation, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?, val flipped: Boolean = false) : Pending
+    /** [suggestOnly]: you are the OC; the head coach decides, but listens to you (more as your reputation grows). */
+    data class FourthDown(val fieldGoalDistance: Int, val advice: String, val suggestOnly: Boolean = false) : Pending
     data class Pat(val advice: String) : Pending
     /** Nothing for the user: call [GameSim.simNext]. */
     data object Auto : Pending
@@ -74,8 +86,35 @@ class TeamStats {
  * The screen asks [pending] what is needed, then submits calls; AI-controlled snaps go through [simNext].
  */
 class GameSim(val setup: GameSetup) {
+    object Replay {
+        /** Rebuild a game from its setup and recorded inputs. Same seed + same inputs = the same game. */
+        fun replay(setup: GameSetup, actions: List<GameAction>): GameSim {
+            val g = GameSim(setup)
+            for (a in actions) {
+                g.pending()
+                when (a.kind) {
+                    GameAction.OFF -> g.submitOffense(a.id, a.flag, Tempo.entries[a.n], a.elapsed)
+                    GameAction.DEF -> g.submitDefense(a.id, a.elapsed)
+                    GameAction.FOURTH -> g.decideFourth(FourthDownChoice.entries[a.n])
+                    GameAction.PAT -> g.decidePat(PatChoice.entries[a.n])
+                    GameAction.TIMEOUT -> g.callTimeout(TeamSide.entries[a.n])
+                    GameAction.EXPIRE -> g.expireClock()
+                    GameAction.DELAY -> g.delayOfGame()
+                    GameAction.SIM -> g.simNext(a.flag)
+                    GameAction.END -> g.simToEnd()
+                    GameAction.HALF -> g.halftimeChanges(a.flag, a.n == 1,
+                        a.id.split(",").filter { it.isNotBlank() }.mapNotNull { n -> GamePlanPoint.entries.firstOrNull { it.name == n } }.toSet())
+                    GameAction.MODE -> g.changeMode(PlayMode.entries[a.n])
+                }
+            }
+            return g
+        }
+    }
+
     private val rng = Random(setup.seed)
     private val resolver = PlayResolver(rng)
+    /** Advice has its own dice so asking for it never changes what happens on the field. */
+    private val adviceRng = Random(setup.seed xor 0x5EED5EEDL)
 
     /** Can switch from Key moments to Full game mid-game. */
     var mode: PlayMode = setup.mode
@@ -93,6 +132,13 @@ class GameSim(val setup: GameSetup) {
     var clockRunning = false; private set
     var overtime = 0; private set
     val log = mutableListOf<String>()
+    /** Every input so far, so a game in progress can be saved and rebuilt exactly (see [replay]). */
+    val actions = mutableListOf<GameAction>()
+    /** Who the user calls for: can change at halftime (head coach only). */
+    var callsOffense = setup.userCallsOffense; private set
+    var callsDefense = setup.userCallsDefense; private set
+    /** True between the end of the 2nd quarter and the second-half kickoff. */
+    var atHalftime = false; private set
     val playerStats = mutableMapOf<Int, StatLine>()
     val homeStats = TeamStats()
     val awayStats = TeamStats()
@@ -110,7 +156,7 @@ class GameSim(val setup: GameSetup) {
     private var otFirstPossession = TeamSide.AWAY
 
     // Pre-decided calls for the coming snap.
-    private var aiDefCall: DefCall? = null
+    private var aiDefCall: DefPlay? = null
     private var shownLook: DefLook? = null
     private var aiOffCall: OffenseCall? = null
     private var lastBigGain = false
@@ -127,7 +173,7 @@ class GameSim(val setup: GameSetup) {
     val isOver get() = phase == Phase.OVER
     val userSide get() = setup.userSide
     val userOnOffense get() = possession == setup.userSide
-    val userCallsCurrentSide get() = if (userOnOffense) setup.userCallsOffense else setup.userCallsDefense
+    val userCallsCurrentSide get() = if (userOnOffense) callsOffense else callsDefense
     val isRedZone get() = ballOn >= 80
     val goalToGo get() = ballOn + distance >= 100
 
@@ -152,7 +198,7 @@ class GameSim(val setup: GameSetup) {
 
     private fun userControlsSnap(): Boolean {
         if (mode == PlayMode.QUICK_SIM) return false
-        val mine = if (userOnOffense) setup.userCallsOffense else setup.userCallsDefense
+        val mine = if (userOnOffense) callsOffense else callsDefense
         if (!mine) return false
         return mode == PlayMode.FULL || isKeyMoment()
     }
@@ -175,19 +221,24 @@ class GameSim(val setup: GameSetup) {
         if (phase != Phase.SCRIMMAGE) return Pending.Auto
         if (down == 4 && !forcedGo && overtime < 3) {
             if (userOnOffense && setup.userBigDecisions) return Pending.FourthDown(fgDistance(), fourthAdvice())
+            if (userOnOffense && callsOffense && mode != PlayMode.QUICK_SIM && !fourthSuggested) {
+                return Pending.FourthDown(fgDistance(), "Head coach: \"What do you want to do here?\"", suggestOnly = true)
+            }
             // Computer head coach (or the opponent) decides: kicks run automatically.
             if (AiCoach.fourthDown(this) != FourthDownChoice.GO) return Pending.Auto
             forcedGo = true
         }
         if (!userControlsSnap()) return Pending.Auto
         prepareSnap()
-        val ctx = context(aiOffCall ?: OffenseCall(OffConcept.INSIDE_RUN, null, Formation.SHOTGUN), aiDefCall ?: DefCall.BASE_ZONE, false)
+        val ctx = context(aiOffCall ?: OffenseCall(Playbook.off("inside_zone")), aiDefCall ?: Playbook.def("c3_sky"), false)
         return if (userOnOffense) {
-            Pending.OffenseCall(shownLook!!, resolver.preSnapPicture(ctx, shownLook!!), offenseAdvice(shownLook!!))
+            if (cachedAdvice == null) cachedAdvice = offenseAdvice(shownLook!!) ?: ""
+            Pending.OffenseCall(shownLook!!, resolver.preSnapPicture(ctx, shownLook!!), cachedAdvice!!.ifEmpty { null })
         } else {
             val f = aiOffCall!!.formation
             val picture = resolver.preSnapPicture(ctx.copy(call = aiOffCall!!), DefLook.of(DefCall.BASE_ZONE, emptySet()))
-            Pending.DefenseCall(f, picture, defenseAdvice(f))
+            if (cachedAdvice == null) cachedAdvice = defenseAdvice(f) ?: ""
+            Pending.DefenseCall(f, picture, cachedAdvice!!.ifEmpty { null }, aiOffCall!!.flipped)
         }
     }
 
@@ -195,8 +246,9 @@ class GameSim(val setup: GameSetup) {
     private fun prepareSnap() {
         if (userOnOffense) {
             if (aiDefCall == null) {
-                aiDefCall = AiCoach.defenseCall(this, rng)
-                shownLook = AiCoach.disguise(aiDefCall!!, defenseTeam, rng)
+                val cat = AiCoach.defenseCall(this, rng)
+                aiDefCall = AiCoach.defPlayFor(cat, defenseTeam, rng)
+                shownLook = AiCoach.disguise(cat, defenseTeam, rng)
             }
         } else {
             if (aiOffCall == null) aiOffCall = AiCoach.offenseCall(this, rng, lastBigGain)
@@ -204,17 +256,19 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun clearPrepared() {
-        aiDefCall = null; shownLook = null; aiOffCall = null
+        aiDefCall = null; shownLook = null; aiOffCall = null; cachedAdvice = null
     }
 
     fun fgDistance() = 100 - ballOn + 17
 
     // ---------- advice ----------
 
-    private fun adviceIsGood() = rng.nextInt(100) < setup.adviceQuality
+    private var cachedAdvice: String? = null
+
+    private fun adviceIsGood() = adviceRng.nextInt(100) < setup.adviceQuality
 
     private fun offenseAdvice(look: DefLook): String? {
-        if (!adviceIsGood()) return listOf("Stay patient, coach. Take what they give us.", "Let's keep them guessing.", null).random(rng)
+        if (!adviceIsGood()) return listOf("Stay patient, coach. Take what they give us.", "Let's keep them guessing.", null).random(adviceRng)
         return when (look.shownCall) {
             DefCall.BLITZ -> "They're showing blitz. A screen or a quick pass can punish it."
             DefCall.TWO_DEEP -> "Two deep safeties. The run game should be there."
@@ -227,20 +281,23 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun defenseAdvice(f: Formation): String? {
-        if (!adviceIsGood()) return listOf("Make them earn it, coach.", null).random(rng)
+        if (!adviceIsGood()) return listOf("Make them earn it, coach.", null).random(adviceRng)
         return when (f) {
             Formation.I_FORM -> if (OffTendency.RUNS_FROM_I_FORM in offenseTeam.offTendencies) "I-formation: they run from this almost every time. Stuff it." else "I-formation. Expect a run, watch play action."
             Formation.SINGLEBACK -> "Two tight ends. Could be run or play action."
             Formation.SHOTGUN -> if (OffTendency.PASS_HEAVY_SHOTGUN in offenseTeam.offTendencies) "Shotgun: they love to throw here." else "Shotgun. Pass is likely."
             Formation.EMPTY -> "Empty set. Quick passes coming. Pressure or a screen alert."
             Formation.PISTOL -> "Pistol. Watch the QB keep."
+            Formation.DOUBLES -> if (OffTendency.PASS_HEAVY_SHOTGUN in offenseTeam.offTendencies) "Gun doubles: they love to throw here." else "Two by two. Balanced: could be zone read or a quick pass."
+            Formation.BUNCH -> "Bunch set. Watch for crossing routes and rub plays. Man coverage gets picked."
+            Formation.GOAL_LINE -> "Heavy goal line set. Stuff the run, but watch the tight end leak out."
         }
     }
 
     private fun fourthAdvice(): String {
         val choice = AiCoach.fourthDown(this)
         val good = adviceIsGood()
-        val pick = if (good) choice else FourthDownChoice.entries.random(rng)
+        val pick = if (good) choice else FourthDownChoice.entries.random(adviceRng)
         return when (pick) {
             FourthDownChoice.GO -> "I like going for it here, coach."
             FourthDownChoice.PUNT -> "Let's flip the field and punt it."
@@ -255,22 +312,45 @@ class GameSim(val setup: GameSetup) {
 
     // ---------- user actions ----------
 
-    /** User called an offensive play. [elapsed] = real seconds spent choosing. */
-    fun submitOffense(concept: OffConcept, aim: Aim?, tempo: Tempo, elapsed: Int, formation: Formation? = null): SnapOutcome {
+    /** User called an offensive play from the playbook. [elapsed] = real seconds spent choosing. */
+    fun submitOffense(playId: String, flipped: Boolean, tempo: Tempo, elapsed: Int): SnapOutcome {
+        actions += GameAction(GameAction.OFF, playId, elapsed, flipped, tempo.ordinal)
         prepareSnap()
         applyPreSnapRunoff(tempo, elapsed)
-        val f = formation ?: AiCoach.formationFor(concept, offenseTeam, rng)
-        return runScrimmage(OffenseCall(concept, aim, f), aiDefCall!!, shownLook!!, true)
+        return runScrimmage(OffenseCall(Playbook.off(playId), flipped), aiDefCall!!, shownLook!!, true)
     }
 
-    fun submitDefense(call: DefCall, elapsed: Int): SnapOutcome {
+    /** User called a defensive play from the playbook. */
+    fun submitDefense(defPlayId: String, elapsed: Int): SnapOutcome {
+        actions += GameAction(GameAction.DEF, defPlayId, elapsed)
         prepareSnap()
         applyPreSnapRunoff(AiCoach.tempo(this), elapsed)
-        val look = DefLook.of(call, defenseTeam.defTendencies)
-        return runScrimmage(aiOffCall!!, call, look, true)
+        val play = Playbook.def(defPlayId)
+        val look = DefLook.of(play.category, defenseTeam.defTendencies)
+        return runScrimmage(aiOffCall!!, play, look, true)
     }
 
-    fun decideFourth(choice: FourthDownChoice): SnapOutcome? = when (choice) {
+    fun decideFourth(choice: FourthDownChoice): SnapOutcome? = also { actions += GameAction(GameAction.FOURTH, n = choice.ordinal) }.let { decideFourthInner(choice) }
+
+    private var fourthSuggested = false
+    /** Last OC suggestion result, for the screen. */
+    var lastSuggestion: String? = null; private set
+
+    private fun decideFourthInner(pick: FourthDownChoice): SnapOutcome? {
+        var choice = pick
+        if (!setup.userBigDecisions) {
+            // OC suggestion: the head coach makes the call.
+            val own = AiCoach.fourthDown(this)
+            val listens = choice == own || rng.nextInt(100) < setup.ocTrust
+            choice = if (listens) choice else own
+            lastSuggestion = if (listens) "Head coach agrees: ${choice.label.lowercase()}." else "Head coach overrules you: ${choice.label.lowercase()}."
+            log += lastSuggestion!!
+            fourthSuggested = true
+        }
+        return decideFourthApply(choice)
+    }
+
+    private fun decideFourthApply(choice: FourthDownChoice): SnapOutcome? = when (choice) {
         FourthDownChoice.GO -> { forcedGo = true; null }
         FourthDownChoice.PUNT -> punt()
         FourthDownChoice.FIELD_GOAL -> fieldGoal()
@@ -279,11 +359,33 @@ class GameSim(val setup: GameSetup) {
     private var forcedGo = false
     private var overAnnounced = false
 
-    fun decidePat(choice: PatChoice): SnapOutcome = pat(choice == PatChoice.TWO)
+    fun decidePat(choice: PatChoice): SnapOutcome {
+        actions += GameAction(GameAction.PAT, n = choice.ordinal)
+        return pat(choice == PatChoice.TWO)
+    }
+
+    /** Head coach halftime: change who calls offense/defense and the game plan. */
+    fun halftimeChanges(callOffense: Boolean, callDefense: Boolean, plan: Set<GamePlanPoint>) {
+        actions += GameAction(GameAction.HALF, plan.joinToString(",") { it.name }, flag = callOffense, n = if (callDefense) 1 else 0)
+        if (setup.userBigDecisions) { callsOffense = callOffense; callsDefense = callDefense }
+        team(setup.userSide).gamePlan = plan.take(3).toSet()
+        atHalftime = false
+    }
+
+    /** Switch between Full game and Key moments (or Quick sim the rest). */
+    fun changeMode(m: PlayMode) {
+        actions += GameAction(GameAction.MODE, n = m.ordinal)
+        mode = m
+    }
 
     /** Timeout for the user's team. Returns false if none left. */
     fun callTimeout(side: TeamSide): Boolean {
         if (timeouts(side) <= 0 || phase == Phase.OVER) return false
+        actions += GameAction(GameAction.TIMEOUT, n = side.ordinal)
+        return timeoutInner(side)
+    }
+
+    private fun timeoutInner(side: TeamSide): Boolean {
         if (side == TeamSide.HOME) homeTimeouts-- else awayTimeouts--
         clockRunning = false
         log += "Timeout, ${team(side).info.abbr}."
@@ -292,6 +394,7 @@ class GameSim(val setup: GameSetup) {
 
     /** Real-time clock ran out while choosing. */
     fun expireClock(): SnapOutcome {
+        actions += GameAction(GameAction.EXPIRE)
         clock = 0
         clockRunning = false
         return endOfPeriodIfNeeded("Time runs out.") ?: SnapOutcome("Time runs out.", null, emptySet(), ballOn, possession, true)
@@ -299,6 +402,7 @@ class GameSim(val setup: GameSetup) {
 
     /** Play clock hit zero: delay of game. */
     fun delayOfGame(): SnapOutcome {
+        actions += GameAction(GameAction.DELAY)
         val before = ballOn
         ballOn = max(1, ballOn - 5)
         distance += before - ballOn
@@ -319,6 +423,12 @@ class GameSim(val setup: GameSetup) {
 
     /** Advance one step that needs nothing from the user (AI snap, kick, PAT). */
     fun simNext(withAnimation: Boolean = true): SnapOutcome {
+        actions += GameAction(GameAction.SIM, flag = withAnimation)
+        atHalftime = false
+        return simNextInner(withAnimation)
+    }
+
+    private fun simNextInner(withAnimation: Boolean): SnapOutcome {
         return when (phase) {
             Phase.OVER -> SnapOutcome("Final.", null, setOf(GameEvent.GAME_OVER), ballOn, possession, false)
             Phase.KICKOFF -> kickoff()
@@ -331,7 +441,7 @@ class GameSim(val setup: GameSetup) {
                 }
                 forcedGo = false
                 // AI clock management at the end of halves.
-                AiCoach.maybeTimeout(this)?.let { side -> callTimeout(side) }
+                AiCoach.maybeTimeout(this)?.let { side -> timeoutInner(side) }
                 prepareSnap()
                 val tempo = AiCoach.tempo(this)
                 if (clockRunning && overtime == 0) {
@@ -343,8 +453,8 @@ class GameSim(val setup: GameSetup) {
                     }
                 }
                 val off = aiOffCall ?: AiCoach.offenseCall(this, rng, lastBigGain)
-                val def = aiDefCall ?: AiCoach.defenseCall(this, rng)
-                val look = shownLook ?: AiCoach.disguise(def, defenseTeam, rng)
+                val def = aiDefCall ?: AiCoach.defPlayFor(AiCoach.defenseCall(this, rng), defenseTeam, rng)
+                val look = shownLook ?: AiCoach.disguise(def.category, defenseTeam, rng)
                 runScrimmage(off, def, look, false, withAnimation)
             }
         }
@@ -352,31 +462,37 @@ class GameSim(val setup: GameSetup) {
 
     /** Play out the rest of the game with no user input. */
     fun simToEnd() {
+        actions += GameAction(GameAction.END)
+        simToEndInner()
+    }
+
+    private fun simToEndInner() {
         var guard = 0
         while (!isOver && guard++ < 2000) {
             if (phase == Phase.SCRIMMAGE && down == 4) forcedGo = false
-            simNext(withAnimation = false)
+            simNextInner(false)
         }
         if (!isOver) phase = Phase.OVER
     }
 
     // ---------- scrimmage ----------
 
-    private fun context(off: OffenseCall, def: DefCall, anim: Boolean) = PlayContext(
-        offense = offenseTeam, defense = defenseTeam, call = off, defCall = def, ballOn = ballOn, down = down,
+    private fun context(off: OffenseCall, def: DefPlay, anim: Boolean) = PlayContext(
+        offense = offenseTeam, defense = defenseTeam, call = off, defPlay = def, ballOn = ballOn, down = down,
         distance = distance, hostileCrowd = hostile(),
         offenseFatigue = if (possession == TeamSide.HOME) homeFatigue * 0.5 else awayFatigue * 0.5,
         defenseFatigue = if (possession == TeamSide.HOME) awayFatigue else homeFatigue,
         withAnimation = anim,
     )
 
-    private fun runScrimmage(off: OffenseCall, def: DefCall, look: DefLook, user: Boolean, withAnimation: Boolean = true): SnapOutcome {
+    private fun runScrimmage(off: OffenseCall, def: DefPlay, look: DefLook, user: Boolean, withAnimation: Boolean = true): SnapOutcome {
         val beforeBall = ballOn
         val beforePoss = possession
         val ctx = context(off, def, withAnimation)
         val r = resolver.resolve(ctx, look)
         clearPrepared()
         forcedGo = false
+        fourthSuggested = false
         val events = mutableSetOf<GameEvent>()
         val offStats = stats(possession)
         offStats.plays++
@@ -532,9 +648,9 @@ class GameSim(val setup: GameSetup) {
             // Two-point try: one snap from the 3.
             val savedBall = ballOn; val savedDown = down; val savedDist = distance
             ballOn = 97; down = 1; distance = 3
-            val off = AiCoach.offenseCall(this, rng, false).copy(formation = Formation.SHOTGUN)
-            val def = if (rng.nextBoolean()) DefCall.GOAL_LINE else DefCall.MAN_PRESS
-            val r = resolver.resolve(context(off, def, false), DefLook.of(def, defenseTeam.defTendencies))
+            val off = AiCoach.offenseCall(this, rng, false)
+            val def = Playbook.def(listOf("gl_62", "gl_zone", "c1_press", "c0_blitz")[rng.nextInt(4)])
+            val r = resolver.resolve(context(off, def, false), DefLook.of(def.category, defenseTeam.defTendencies))
             val good = r.type != PlayType.PENALTY && r.type != PlayType.INTERCEPTION && r.type != PlayType.FUMBLE_LOST && ballOn + r.yards >= 100
             ballOn = savedBall; down = savedDown; distance = savedDist
             if (good) { addScore(side, 2); events += GameEvent.TWO_POINT_GOOD }
@@ -588,6 +704,7 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun punt(): SnapOutcome {
+        fourthSuggested = false
         val p = offenseTeam.punter.ratings
         val events = mutableSetOf(GameEvent.PUNT)
         val before = ballOn
@@ -612,6 +729,7 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun fieldGoal(): SnapOutcome {
+        fourthSuggested = false
         val k = offenseTeam.kicker.ratings
         val dist = fgDistance()
         val p = fgChance(dist, k.kickPower, k.kickAccuracy)
@@ -669,6 +787,7 @@ class GameSim(val setup: GameSetup) {
                 phase = Phase.KICKOFF
                 homeFatigue = 0.0; awayFatigue = 0.0
                 events += GameEvent.HALFTIME
+                atHalftime = true
                 text = "Halftime."
             }
             else -> {
@@ -754,6 +873,9 @@ class GameSim(val setup: GameSetup) {
     }
 
     companion object {
+        /** Rebuild a game from its setup and recorded inputs. */
+        fun replay(setup: GameSetup, actions: List<GameAction>): GameSim = Replay.replay(setup, actions)
+
         fun fmtClock(s: Int) = "%d:%02d".format(s / 60, s % 60)
 
         fun fgChance(dist: Int, power: Int, accuracy: Int): Double {

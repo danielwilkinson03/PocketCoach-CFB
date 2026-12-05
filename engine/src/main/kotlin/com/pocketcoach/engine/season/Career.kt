@@ -21,6 +21,10 @@ enum class Difficulty(val label: String) { RELAXED("Relaxed"), NORMAL("Normal"),
 @Serializable
 enum class SeasonPhase { REGULAR, CONF_CHAMP, POSTSEASON, REVIEW, OFFSEASON }
 
+/** Offseason calendar after the season review: portal (keep, then 3 days), signing day, spring practice. */
+@Serializable
+enum class OffseasonStep(val label: String) { NONE("Season"), PORTAL_KEEP("Keep your players"), PORTAL("Transfer portal"), SIGNING("Signing Day"), SPRING("Spring practice") }
+
 @Serializable
 enum class Intensity(val label: String, val load: Int, val dev: Int, val injury: Double) {
     REST("Rest", 0, 0, 0.0), LIGHT("Light", 3, 1, 0.001), NORMAL("Normal", 6, 2, 0.004), HARD("Hard", 10, 4, 0.012);
@@ -51,6 +55,8 @@ class TeamSeason(
     var pointsAgainst: Int = 0,
     var rank: Int = 0,
     var confChampion: Boolean = false,
+    /** Team overall this season (0 = derive from prestige; older saves). */
+    var rating: Int = 0,
 ) {
     val strength get() = (offense + defense) / 2
     val record get() = "$wins-$losses"
@@ -66,6 +72,15 @@ class ScheduledGame(
     val neutral: Boolean = false,
     var homeScore: Int? = null,
     var awayScore: Int? = null,
+    /** Stadium and city ("Rose Bowl", "Pasadena"), when known. */
+    val venue: String = "",
+    val city: String = "",
+    /** Real calendar date (yyyy-mm-dd) of the game, when known. */
+    val date: String = "",
+    /** Name of an FCS opponent (the game uses a generic FCS team for them). */
+    val fcsName: String = "",
+    /** Named rivalry trophy/game, if any. */
+    val rivalry: String = "",
 ) {
     val played get() = homeScore != null
     fun involves(id: String) = homeId == id || awayId == id
@@ -119,6 +134,7 @@ class SeasonRecord(
 
 @Serializable
 class Settings(
+    /** 0 = the real format for the season year (12 teams through 2026, 24 from 2027); or 4, 12, 24. */
     var playoffSize: Int = 12,
     var defaultMode: PlayMode = PlayMode.FULL,
     var hcCallsOffense: Boolean = true,
@@ -126,6 +142,10 @@ class Settings(
     var vibration: Boolean = true,
     var advice: Boolean = true,
     var playSpeedFast: Boolean = false,
+    /** Crowd and band volume, 0..100. */
+    var crowdVolume: Int = 80,
+    var bandVolume: Int = 70,
+    var sound: Boolean = true,
 )
 
 /** The whole saved game. Mutable; the app bumps a version counter after changes. */
@@ -166,7 +186,21 @@ class Career(
     /** The user's own coordinators/head coach skill, used for advice and AI calls. */
     var staffRating: Int = 65,
     var lastWeekSummary: MutableList<String> = mutableListOf(),
+    /** Regular-season weeks (12 in saves from version 1; 13 with the real calendar and bye weeks). */
+    var regularWeeks: Int = 12,
+    /** Recruiting, portal and NIL for the current cycle (save version 2+). */
+    var recruiting: RecruitingState? = null,
+    var offseasonStep: OffseasonStep = OffseasonStep.NONE,
+    /** Your coaching staff (save version 2+); empty in older saves until the next season starts. */
+    var staff: MutableList<Coach> = mutableListOf(),
+    /** Coaches available to hire this offseason. */
+    var coachPool: MutableList<Coach> = mutableListOf(),
+    /** A game in progress: the setup seed and every call made so far, replayed on load. */
+    var liveGame: LiveGameLog? = null,
 ) {
+    val confChampWeek get() = regularWeeks + 1
+    val firstPostseasonWeek get() = regularWeeks + 2
+
     fun info(id: String): TeamInfo = teamInfo.firstOrNull { it.id == id } ?: FCS_TEAM
     fun ts(id: String): TeamSeason? = teams.firstOrNull { it.id == id }
     val userTeam get() = info(userTeamId)
@@ -176,7 +210,18 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 1
+        const val CURRENT_SAVE_VERSION = 2
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
     }
 }
+
+/** A game in progress, saved so closing the app mid-game loses nothing. Rebuilt with [com.pocketcoach.engine.sim.GameSim.replay]. */
+@Serializable
+class LiveGameLog(
+    val season: Int,
+    val week: Int,
+    val mode: com.pocketcoach.engine.sim.PlayMode,
+    val hcOffense: Boolean,
+    val hcDefense: Boolean,
+    val actions: MutableList<com.pocketcoach.engine.sim.GameAction> = mutableListOf(),
+)

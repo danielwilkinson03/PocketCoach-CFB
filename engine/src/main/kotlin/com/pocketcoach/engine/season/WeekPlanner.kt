@@ -177,6 +177,17 @@ object WeekPlanner {
         c.prep.depthSet = true
     }
 
+    /** Drag-and-drop: put a player at a new spot in the position's order. */
+    fun moveTo(c: Career, pos: Position, playerId: Int, toIndex: Int) {
+        val ids = ordered(c, pos).map { it.id }.toMutableList()
+        val i = ids.indexOf(playerId)
+        if (i < 0) return
+        ids.removeAt(i)
+        ids.add(toIndex.coerceIn(0, ids.size), playerId)
+        c.depth[pos] = ids
+        c.prep.depthSet = true
+    }
+
     fun ordered(c: Career, pos: Position): List<Player> {
         val ids = c.depth[pos] ?: emptyList()
         val byId = c.roster.associateBy { it.id }

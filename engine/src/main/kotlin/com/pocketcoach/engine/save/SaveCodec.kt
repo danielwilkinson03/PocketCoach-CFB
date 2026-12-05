@@ -21,8 +21,13 @@ object SaveCodec {
         allowStructuredMapKeys = true
     }
 
-    /** Each entry upgrades a save from version (index + 1) to (index + 2). None yet: version 1 is the first. */
-    private val migrations: List<(JsonObject) -> JsonObject> = listOf()
+    /** Each entry upgrades a save from version (index + 1) to (index + 2). */
+    private val migrations: List<(JsonObject) -> JsonObject> = listOf(
+        // 1 -> 2: real data pack (team ratings, venues, real rosters), recruiting, portal and NIL, coaching staff,
+        // offseason steps and games in progress. Every new field has a
+        // default that keeps an old save playing exactly as before (12-week season, generated teams).
+        { it },
+    )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)
 

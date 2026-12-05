@@ -1,0 +1,735 @@
+package com.pocketcoach.engine.season
+
+import com.pocketcoach.engine.data.DataPackLoader
+import com.pocketcoach.engine.data.Names
+import com.pocketcoach.engine.data.RosterGen
+import com.pocketcoach.engine.model.ClassYear
+import com.pocketcoach.engine.model.Player
+import com.pocketcoach.engine.model.Position
+import com.pocketcoach.engine.model.Role
+import com.pocketcoach.engine.model.Side
+import kotlinx.serialization.Serializable
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+import kotlin.random.Random
+
+/** What a recruit cares about. Each prospect has 2 or 3. */
+@Serializable
+enum class Motive(val label: String, val short: String) {
+    PLAYING_TIME("Playing time", "PT"),
+    PROXIMITY("Close to home", "Home"),
+    NIL("NIL money", "NIL"),
+    CONTENDER("Title contender", "Win"),
+    ACADEMICS("Academics", "Acad"),
+    COACH("Coach relationship", "Coach"),
+    FACILITIES("Facilities", "Fac"),
+    CONFERENCE("Conference prestige", "Conf"),
+}
+
+@Serializable
+enum class RecruitAction(val label: String, val hours: Int) {
+    CALL("Call", 1), SCOUT("Scout", 3), OFFER("Offer", 2), VISIT("Visit", 8), RAISE_NIL("Raise NIL", 1)
+}
+
+/** A high school prospect or transfer. True ratings are in [player]; the user sees ranges until scouted. */
+@Serializable
+class Prospect(
+    val id: Int,
+    val player: Player,
+    val stars: Int,
+    val motives: List<Motive>,
+    /** 0..3 scouting depth. Transfers are fully visible. */
+    var scouted: Int = 0,
+    /** Yearly NIL asking price in $K. */
+    val nilAsk: Int,
+    /** School id -> interest 0..1000. */
+    val interest: MutableMap<String, Int> = mutableMapOf(),
+    val offers: MutableSet<String> = mutableSetOf(),
+    var committedTo: String? = null,
+    var signed: Boolean = false,
+    var visited: Boolean = false,
+    /** The user's yearly NIL offer in $K and the best rival offer. */
+    var userNil: Int = 0,
+    var topRivalNil: Int = 0,
+    val transfer: Boolean = false,
+    val fromTeam: String = "",
+    var calls: Int = 0,
+    /** National ranking among all prospects (1 = best). */
+    var nationalRank: Int = 0,
+) {
+    val position get() = player.position
+    val name get() = player.name
+    val state get() = player.homeState
+    val trueOverall get() = player.overall
+
+    /** What the user can see of his overall: a range that narrows with scouting. */
+    fun overallRange(): IntRange {
+        if (transfer || scouted >= 3) return trueOverall..trueOverall
+        val spread = when (scouted) { 0 -> 9; 1 -> 5; else -> 2 }
+        val center = trueOverall + ((id * 7919) % (spread * 2 + 1)) - spread // a fixed, honest offset
+        return (center - spread).coerceAtLeast(30)..(center + spread).coerceAtMost(99)
+    }
+
+    fun potentialKnown() = transfer || scouted >= 3
+
+    fun leader(): String? = interest.maxByOrNull { it.value }?.key
+
+    fun topSchools(n: Int = 3): List<Pair<String, Int>> = interest.entries.sortedByDescending { it.value }.take(n).map { it.key to it.value }
+}
+
+@Serializable
+class Booster(val name: String, val business: String, var yearlyK: Int, val wish: BoosterWish, var wishMet: Boolean = false, var pitched: Boolean = false)
+
+@Serializable
+enum class BoosterWish(val label: String) {
+    IN_STATE_QB("Land an in-state quarterback"),
+    FIVE_STAR("Sign a five-star recruit"),
+    BEAT_RIVAL("Beat our rival"),
+    NINE_WINS("Win at least nine games"),
+    TOP_25_CLASS("Sign a top-25 class"),
+}
+
+/** One NIL contract on the books: $K per year from [startSeason] for [years] seasons. */
+@Serializable
+class NilDeal(val playerName: String, val perYearK: Int, val startSeason: Int, val years: Int, val playerId: Int? = null) {
+    fun covers(season: Int) = season >= startSeason && season < startSeason + years
+}
+
+/** A current player asking for more NIL money before the portal window. */
+@Serializable
+class RaiseRequest(val playerId: Int, val askK: Int, var answer: Boolean? = null)
+
+@Serializable
+enum class PortalStage { CLOSED, KEEP, OPEN, DONE }
+
+@Serializable
+class RecruitingState(
+    val season: Int,
+    val prospects: MutableList<Prospect> = mutableListOf(),
+    val board: MutableList<Int> = mutableListOf(),
+    var hoursLeft: Int = 0,
+    var hoursPerWeek: Int = 50,
+    /** This cycle's NIL money for new deals, in $K. */
+    var nilPoolK: Int = 0,
+    val deals: MutableList<NilDeal> = mutableListOf(),
+    val boosters: MutableList<Booster> = mutableListOf(),
+    /** Staff spend any hours you leave unused each week (on by default). */
+    var staffHandlesRecruiting: Boolean = true,
+    var staffHandlesNil: Boolean = true,
+    /** Max yearly NIL the staff may offer one player, in $K. */
+    var staffNilLimitK: Int = 400,
+    val weekLog: MutableList<String> = mutableListOf(),
+    var earlySigningDone: Boolean = false,
+    var signingDayDone: Boolean = false,
+    var portalStage: PortalStage = PortalStage.CLOSED,
+    var portalRound: Int = 0,
+    val raises: MutableList<RaiseRequest> = mutableListOf(),
+    val departing: MutableList<Int> = mutableListOf(),
+    var nextId: Int = 1,
+)
+
+/**
+ * Recruiting, the transfer portal and NIL, following docs/design/recruiting.md.
+ * Weekly hours, motives and interest; hidden ratings until scouted; offers and commitments that can flip;
+ * multi-year NIL deals against a yearly pool plus boosters; early and late signing; a January portal window.
+ */
+object Recruiting {
+    const val ROSTER_LIMIT = 105
+    const val BOARD_LIMIT = 35
+    private const val POOL_SIZE = 420
+    private const val PORTAL_SIZE = 70
+    private const val COMMIT_LEVEL = 620
+    private const val COMMIT_LEAD = 110
+
+    fun state(c: Career): RecruitingState {
+        val r = c.recruiting
+        if (r != null && r.season == c.season) return r
+        val fresh = newCycle(c)
+        c.recruiting = fresh
+        return fresh
+    }
+
+    fun ownsPosition(role: Role, pos: Position) = when (role) {
+        Role.HC -> true
+        Role.OC -> pos.side == Side.OFFENSE
+        Role.DC -> pos.side == Side.DEFENSE
+    }
+
+    // ---------- the yearly cycle ----------
+
+    private fun newCycle(c: Career): RecruitingState {
+        val rng = Random(c.worldSeed * 13 + c.season)
+        val info = c.userTeam
+        val st = RecruitingState(season = c.season, hoursPerWeek = if (c.role == Role.HC) 50 else 25)
+        st.hoursLeft = st.hoursPerWeek
+        st.nilPoolK = nilPool(c)
+        st.boosters += boosters(info.school, rng, c)
+        // Old deals carry over from the previous cycle.
+        c.recruiting?.deals?.filter { it.covers(c.season) || it.startSeason > c.season }?.let { st.deals += it }
+        generatePool(c, st, rng)
+        return st
+    }
+
+    /** NIL money available for new deals this cycle ($K): a share of the school's pool, more after winning. */
+    fun nilPool(c: Career): Int {
+        val info = c.userTeam
+        val pool = if (info.nilBudget > 0) info.nilBudget else 2.0 + c.userSeason.prestige * 0.15
+        val winBonus = 1.0 + ((c.history.lastOrNull()?.wins ?: 6) - 6) * 0.03
+        return (pool * 1000 * 0.28 * winBonus).roundToInt()
+    }
+
+    fun committedK(st: RecruitingState, season: Int) = st.deals.filter { it.covers(season) }.sumOf { it.perYearK }
+
+    /** Money left for new deals this cycle. */
+    fun nilLeftK(c: Career): Int {
+        val st = state(c)
+        val boosters = st.boosters.filter { it.pitched }.sumOf { it.yearlyK }
+        val newThisCycle = st.deals.filter { it.startSeason == c.season + 1 }.sumOf { it.perYearK }
+        return st.nilPoolK + boosters - newThisCycle
+    }
+
+    private fun boosters(school: String, rng: Random, c: Career): List<Booster> {
+        val biz = listOf("Auto Group", "Homes", "Energy", "Insurance", "Law Firm", "Steakhouse", "Construction", "Bank", "Logistics", "Dealerships")
+        val base = (c.userTeam.nilBudget.takeIf { it > 0 } ?: 3.0) * 1000 * 0.04
+        return List(3) {
+            val last = Names.last[rng.nextInt(Names.last.size)]
+            Booster("${Names.first[rng.nextInt(Names.first.size)]} $last", "$last ${biz[rng.nextInt(biz.size)]}",
+                (base * (0.6 + rng.nextDouble())).roundToInt(), BoosterWish.entries[rng.nextInt(BoosterWish.entries.size)])
+        }
+    }
+
+    /** States weighted by where real players come from (counted from the real rosters in the data pack). */
+    private val stateWeights: List<Pair<String, Int>> by lazy {
+        DataPackLoader.rosters().values.flatten().map { it.st }.filter { it.length == 2 }.groupingBy { it }.eachCount().toList()
+            .ifEmpty { listOf("TX" to 10, "FL" to 9, "CA" to 8, "GA" to 7, "OH" to 4) }
+    }
+
+    private fun pickState(rng: Random): String {
+        val total = stateWeights.sumOf { it.second }
+        var r = rng.nextInt(total)
+        for ((s, w) in stateWeights) { r -= w; if (r < 0) return s }
+        return stateWeights.first().first
+    }
+
+    private val positionMix = listOf(
+        Position.QB to 7, Position.RB to 8, Position.WR to 15, Position.TE to 6, Position.OL to 16,
+        Position.DL to 15, Position.LB to 10, Position.CB to 11, Position.S to 8, Position.K to 1, Position.P to 1,
+    )
+
+    private fun pickPos(rng: Random): Position {
+        var r = rng.nextInt(positionMix.sumOf { it.second })
+        for ((p, w) in positionMix) { r -= w; if (r < 0) return p }
+        return Position.WR
+    }
+
+    private fun generatePool(c: Career, st: RecruitingState, rng: Random) {
+        repeat(POOL_SIZE) { i ->
+            val stars = when {
+                i < 32 -> 5
+                i < 32 + 150 -> 4
+                i < 32 + 150 + 190 -> 3
+                else -> 2
+            }
+            st.prospects += makeProspect(c, st, rng, stars, transfer = false)
+        }
+        st.prospects.sortByDescending { it.stars * 100 + it.trueOverall }
+        st.prospects.forEachIndexed { i, p -> p.nationalRank = i + 1 }
+        // Computer schools show interest: elite prospects draw elite programs, everyone draws nearby schools.
+        for (p in st.prospects) seedRivals(c, p, rng)
+        summerCommits(c, st, rng)
+    }
+
+    private fun makeProspect(c: Career, st: RecruitingState, rng: Random, stars: Int, transfer: Boolean, fromTeam: String = ""): Prospect {
+        val pos = pickPos(rng)
+        val talent = when (stars) {
+            5 -> rng.nextInt(70, 79); 4 -> rng.nextInt(63, 72); 3 -> rng.nextInt(55, 65); else -> rng.nextInt(47, 57)
+        } + (if (transfer) rng.nextInt(4, 12) else 0)
+        val state = pickState(rng)
+        val base = RosterGen.recruit(0, pos, talent, state, rng)
+        // Hidden gems and busts.
+        val potential = when {
+            stars <= 3 && rng.nextInt(100) < 6 -> (base.overall + rng.nextInt(22, 32)).coerceAtMost(99)
+            stars >= 4 && rng.nextInt(100) < 8 -> (base.overall + rng.nextInt(2, 8)).coerceAtMost(99)
+            else -> (base.overall + rng.nextInt(8, 24)).coerceAtMost(99)
+        }
+        val year = if (transfer) listOf(ClassYear.SO, ClassYear.JR, ClassYear.SR)[rng.nextInt(3)] else ClassYear.FR
+        val id = st.nextId++
+        val player = base.copy(
+            id = -id, firstName = Names.first[rng.nextInt(Names.first.size)], lastName = Names.last[rng.nextInt(Names.last.size)],
+            potential = max(potential, base.overall), year = year,
+            height = heightFor(pos, rng), weight = weightFor(pos, rng),
+        )
+        val motives = Motive.entries.shuffled(rng).take(2 + rng.nextInt(2))
+        val nilCares = Motive.NIL in motives
+        val ask = when (stars) {
+            5 -> rng.nextInt(700, 1500); 4 -> rng.nextInt(220, 600); 3 -> rng.nextInt(40, 160); else -> rng.nextInt(8, 40)
+        }.let { (it * (if (pos == Position.QB) 1.6 else 1.0) * (if (nilCares) 1.3 else 0.9) * (if (transfer) 1.2 else 1.0)).roundToInt() }
+        return Prospect(id, player, stars, motives, scouted = if (transfer) 3 else 0, nilAsk = ask, transfer = transfer, fromTeam = fromTeam)
+    }
+
+    private fun heightFor(pos: Position, rng: Random) = when (pos) {
+        Position.OL, Position.DL -> rng.nextInt(74, 79); Position.QB, Position.TE -> rng.nextInt(73, 78)
+        Position.WR, Position.LB, Position.S -> rng.nextInt(70, 76); else -> rng.nextInt(68, 74)
+    }
+
+    private fun weightFor(pos: Position, rng: Random) = when (pos) {
+        Position.OL -> rng.nextInt(290, 330); Position.DL -> rng.nextInt(250, 310); Position.TE -> rng.nextInt(230, 255)
+        Position.LB -> rng.nextInt(215, 240); Position.QB -> rng.nextInt(195, 225); Position.RB -> rng.nextInt(195, 220)
+        Position.K, Position.P -> rng.nextInt(175, 205); else -> rng.nextInt(175, 200)
+    }
+
+    private fun seedRivals(c: Career, p: Prospect, rng: Random) {
+        val candidates = c.teams.filter { it.id != c.userTeamId }
+        val n = 3 + rng.nextInt(3)
+        val weights = candidates.map { t -> t.id to schoolWeight(c, t.id, p) }
+        val picked = mutableSetOf<String>()
+        repeat(n) {
+            val total = weights.filter { it.first !in picked }.sumOf { it.second }
+            var r = rng.nextDouble() * total
+            for ((id, w) in weights) {
+                if (id in picked) continue
+                r -= w
+                if (r <= 0) { picked += id; break }
+            }
+        }
+        for (id in picked) {
+            p.interest[id] = rng.nextInt(60, 260)
+            if (rng.nextInt(100) < 55 + p.stars * 5) p.offers += id
+        }
+        p.interest.putIfAbsent(c.userTeamId, if (c.info(c.userTeamId).state == p.state) rng.nextInt(80, 200) else rng.nextInt(0, 90))
+    }
+
+    /** How likely a school is to chase a prospect: talent tier match, more for in-state kids. */
+    private fun schoolWeight(c: Career, id: String, p: Prospect): Double {
+        val info = c.info(id)
+        val t = c.ts(id)
+        val strength = (t?.rating?.takeIf { it > 0 } ?: info.overall).toDouble()
+        val tierFit = when (p.stars) {
+            5 -> ((strength - 80) / 4).coerceAtLeast(0.05)
+            4 -> ((strength - 72) / 6).coerceAtLeast(0.1)
+            3 -> 1.0 - abs(strength - 72) / 40
+            else -> ((80 - strength) / 10).coerceAtLeast(0.1)
+        }.coerceAtLeast(0.02)
+        val near = if (info.state == p.state) 3.0 else 1.0
+        return tierFit * near
+    }
+
+    /**
+     * Summer commitments: by the time the season starts, about a third of real recruits have committed.
+     * The user's school gets its share too (its staff recruited all summer).
+     */
+    private fun summerCommits(c: Career, st: RecruitingState, rng: Random) {
+        val userCap = 7 + c.userSeason.prestige / 12
+        var userCount = 0
+        for (p in st.prospects) {
+            if (rng.nextInt(100) >= 22 + p.stars * 4) continue
+            val userW = schoolWeight(c, c.userTeamId, p) * 0.8
+            val options = p.interest.keys.filter { it in p.offers }.map { it to schoolWeight(c, it, p) } +
+                (if (userCount < userCap) listOf(c.userTeamId to userW) else emptyList())
+            val total = options.sumOf { it.second }
+            if (total <= 0) continue
+            var r = rng.nextDouble() * total
+            val pick = options.firstOrNull { r -= it.second; r <= 0 }?.first ?: continue
+            if (pick == c.userTeamId) {
+                userCount++
+                p.offers += pick
+                p.userNil = (p.nilAsk * 0.9).roundToInt()
+                st.board += p.id
+                if (st.deals.none { it.playerName == p.name }) st.deals += NilDeal(p.name, p.userNil, c.season + 1, 3)
+            }
+            p.committedTo = pick
+            p.interest[pick] = 700
+        }
+    }
+
+    // ---------- school grades on each motive (0..100) ----------
+
+    fun grade(c: Career, schoolId: String, p: Prospect, m: Motive): Int {
+        val info = c.info(schoolId)
+        val ts = c.ts(schoolId)
+        val rating = ts?.rating?.takeIf { it > 0 } ?: info.overall
+        return when (m) {
+            Motive.PLAYING_TIME -> if (schoolId == c.userTeamId) playingTimeGrade(c, p) else (100 - (rating - 60) * 2).coerceIn(25, 95)
+            Motive.PROXIMITY -> when {
+                info.state == p.state -> 100
+                neighbors(info.state, p.state) -> 70
+                else -> 30
+            }
+            Motive.NIL -> if (schoolId == c.userTeamId) nilGrade(p) else ((info.nilBudget.takeIf { it > 0 } ?: 3.0) * 4.5).toInt().coerceIn(15, 98)
+            Motive.CONTENDER -> ((rating - 60) * 2.8).toInt().coerceIn(10, 99) + (if ((ts?.rank ?: 0) in 1..10) 5 else 0)
+            Motive.ACADEMICS -> (40 + (abs(schoolId.hashCode()) % 45) + info.brand / 10).coerceIn(30, 99)
+            Motive.COACH -> if (schoolId == c.userTeamId) (c.reputation / 2 + 25 + p.calls * 6).coerceIn(20, 99) else 55 + (abs((schoolId + p.id).hashCode()) % 30)
+            Motive.FACILITIES -> info.facilities
+            Motive.CONFERENCE -> if (info.conference in Postseason.POWER4) 90 else if (info.conference == "Independent") 75 else 45
+        }
+    }
+
+    private fun playingTimeGrade(c: Career, p: Prospect): Int {
+        val atPos = c.roster.filter { it.position == p.position }.sortedByDescending { it.overall }
+        val starters = RosterGen.startersAt(p.position)
+        val bar = atPos.getOrNull(starters - 1)?.overall ?: 0
+        val seniors = atPos.take(starters).count { it.year == ClassYear.SR }
+        return (60 + (p.trueOverall + 6 - bar) * 3 + seniors * 12).coerceIn(10, 99)
+    }
+
+    private fun nilGrade(p: Prospect): Int {
+        if (p.userNil <= 0) return 15
+        val best = max(p.topRivalNil, p.nilAsk)
+        return (55 + (p.userNil - best) * 100 / max(best, 1)).coerceIn(10, 99)
+    }
+
+    private val regions = listOf(
+        setOf("TX", "OK", "LA", "AR", "NM"), setOf("FL", "GA", "AL", "SC"), setOf("CA", "AZ", "NV", "OR", "WA", "UT", "HI"),
+        setOf("OH", "MI", "IN", "PA", "KY", "WV", "IL"), setOf("NC", "VA", "MD", "DC", "TN", "SC"), setOf("MS", "AL", "TN", "LA"),
+        setOf("NY", "NJ", "CT", "MA", "PA", "DE"), setOf("IA", "NE", "KS", "MO", "MN", "WI", "ND", "SD"), setOf("CO", "WY", "ID", "MT", "UT"),
+    )
+
+    private fun neighbors(a: String, b: String) = regions.any { a in it && b in it }
+
+    /** How well a school fits a prospect overall (0.2..1.0). */
+    fun fit(c: Career, schoolId: String, p: Prospect): Double =
+        (p.motives.map { grade(c, schoolId, p, it) }.average() / 100.0).coerceIn(0.2, 1.0)
+
+    // ---------- user actions ----------
+
+    fun canAct(c: Career, p: Prospect, a: RecruitAction): String? {
+        val st = state(c)
+        if (p.signed) return "Already signed"
+        if (p.committedTo != null && p.committedTo != c.userTeamId && a != RecruitAction.SCOUT && a != RecruitAction.CALL && a != RecruitAction.OFFER) return "Committed elsewhere"
+        if (st.hoursLeft < a.hours) return "Not enough hours"
+        if (!ownsPosition(c.role, p.position)) return "Not your side of the ball"
+        return when (a) {
+            RecruitAction.SCOUT -> if (p.scouted >= 3) "Fully scouted" else null
+            RecruitAction.OFFER -> if (c.userTeamId in p.offers) "Already offered" else if (openSpots(c) <= 0) "No roster spots left" else null
+            RecruitAction.VISIT -> if (p.visited) "Already visited" else if (c.userTeamId !in p.offers) "Offer him first" else null
+            RecruitAction.RAISE_NIL -> if (c.userTeamId !in p.offers) "Offer him first" else null
+            RecruitAction.CALL -> null
+        }
+    }
+
+    /** Roster spots left after seniors leave and current commits/signees arrive (105-man limit). */
+    fun openSpots(c: Career): Int {
+        val st = state(c)
+        val staying = c.roster.count { it.year != ClassYear.SR }
+        val incoming = st.prospects.count { it.committedTo == c.userTeamId }
+        return ROSTER_LIMIT - staying - incoming
+    }
+
+    /** Do an action. Returns a short result line for the screen. */
+    fun act(c: Career, p: Prospect, a: RecruitAction, nilOfferK: Int? = null): String {
+        canAct(c, p, a)?.let { return it }
+        val st = state(c)
+        // OC/DC: the head coach signs off on offers and money.
+        if ((a == RecruitAction.OFFER || a == RecruitAction.RAISE_NIL) && c.role != Role.HC) {
+            val approve = 70 + (c.reputation - 40) / 2 + (if ((nilOfferK ?: p.userNil) <= p.nilAsk * 1.2) 10 else -15)
+            if (Random(c.worldSeed + p.id * 31L + c.week).nextInt(100) >= approve) {
+                st.hoursLeft -= 1
+                return "The head coach turned it down: not in the budget right now."
+            }
+        }
+        st.hoursLeft -= a.hours
+        val home = c.userGameThisWeek()?.homeId == c.userTeamId
+        val fit = fit(c, c.userTeamId, p)
+        val add = when (a) {
+            RecruitAction.CALL -> { p.calls++; 30 }
+            RecruitAction.SCOUT -> { p.scouted++; 8 }
+            RecruitAction.OFFER -> {
+                p.offers += c.userTeamId
+                if (st.board.size < BOARD_LIMIT && p.id !in st.board) st.board += p.id
+                p.userNil = nilOfferK ?: p.userNil.takeIf { it > 0 } ?: suggestedNil(p)
+                90
+            }
+            RecruitAction.VISIT -> { p.visited = true; if (home) 230 else 160 }
+            RecruitAction.RAISE_NIL -> { p.userNil = nilOfferK ?: (p.userNil * 1.2).roundToInt().coerceAtLeast(p.userNil + 10); 25 }
+        }
+        val gain = (add * (0.45 + fit)).roundToInt()
+        p.interest[c.userTeamId] = ((p.interest[c.userTeamId] ?: 0) + gain).coerceAtMost(1000)
+        checkCommit(c, p)
+        return when (a) {
+            RecruitAction.SCOUT -> "Scouted: overall ${rangeText(p)}${if (p.potentialKnown()) ", potential ${p.player.potential}" else ""}."
+            RecruitAction.OFFER -> "Offer made with NIL of ${money(p.userNil)} a year. Interest +$gain."
+            RecruitAction.VISIT -> "Visit done${if (home) " on a home game day" else ""}. Interest +$gain."
+            else -> "Interest +$gain."
+        } + (if (p.committedTo == c.userTeamId) " HE COMMITS!" else "")
+    }
+
+    fun suggestedNil(p: Prospect) = (max(p.nilAsk, p.topRivalNil) * 1.05).roundToInt()
+
+    fun addToBoard(c: Career, p: Prospect): Boolean {
+        val st = state(c)
+        if (p.id in st.board || st.board.size >= BOARD_LIMIT) return false
+        st.board += p.id
+        return true
+    }
+
+    fun removeFromBoard(c: Career, p: Prospect) { state(c).board.remove(p.id) }
+
+    fun pitchBooster(c: Career, b: Booster): String {
+        val st = state(c)
+        if (b.pitched) return "Already on board"
+        if (st.hoursLeft < 5) return "Not enough hours"
+        st.hoursLeft -= 5
+        b.pitched = true
+        return "${b.name} adds ${money(b.yearlyK)} a year to the NIL pool."
+    }
+
+    fun rangeText(p: Prospect): String = p.overallRange().let { if (it.first == it.last) "${it.first}" else "${it.first}-${it.last}" }
+
+    fun money(k: Int): String = if (k >= 1000) "$" + String.format("%.1fM", k / 1000.0) else "$${k}K"
+
+    // ---------- weekly progress ----------
+
+    private fun checkCommit(c: Career, p: Prospect) {
+        if (p.signed) return
+        val ranked = p.interest.entries.filter { it.key in p.offers }.sortedByDescending { it.value }
+        val top = ranked.firstOrNull() ?: return
+        val second = ranked.getOrNull(1)?.value ?: 0
+        if (p.committedTo == null && top.value >= COMMIT_LEVEL && top.value - second >= COMMIT_LEAD) {
+            // NIL-driven recruits won't commit to a lowball.
+            if (top.key == c.userTeamId && Motive.NIL in p.motives && p.userNil < p.nilAsk * 0.8) return
+            p.committedTo = top.key
+        } else if (p.committedTo != null && p.committedTo != top.key && top.value - (p.interest[p.committedTo!!] ?: 0) > COMMIT_LEAD * 2) {
+            // Flip!
+            p.committedTo = top.key
+        }
+    }
+
+    /** End of an in-season week: staff work (if handed off), rivals recruit, commits and flips, hours reset. */
+    fun weekly(c: Career) {
+        val st = state(c)
+        val rng = Random(c.worldSeed + c.season * 53L + c.week)
+        if (st.staffHandlesRecruiting) staffWork(c, st)
+        val log = mutableListOf<String>()
+        val won = c.schedule.lastOrNull { it.played && it.involves(c.userTeamId) }?.winnerId() == c.userTeamId
+        for (p in st.prospects) {
+            if (p.signed) continue
+            val before = p.committedTo
+            for ((id, v) in p.interest.toMap()) {
+                if (id == c.userTeamId) {
+                    // Winning keeps recruits warm; neglect cools them off.
+                    val drift = if (p.committedTo == id) (if (won) 6 else -2) else (if (won) 6 else -8) + (if (p.id in st.board) 0 else -4)
+                    p.interest[id] = (v + drift).coerceIn(0, 1000)
+                } else {
+                    val f = fit(c, id, p)
+                    // Schools keep recruiting a committed kid, but slower: flips happen, they are not the norm.
+                    val pace = if (p.committedTo != null && p.committedTo != id) 0.25 else 1.0
+                    p.interest[id] = (v + (rng.nextInt(20, 70) * (0.4 + f) * pace).roundToInt()).coerceAtMost(1000)
+                    if (id !in p.offers && rng.nextInt(100) < 4 + p.stars) p.offers += id
+                    val bid = (p.nilAsk * (0.8 + rng.nextDouble() * 0.6) * (if (Motive.NIL in p.motives) 1.1 else 0.9)).roundToInt()
+                    if (id in p.offers) p.topRivalNil = max(p.topRivalNil, bid)
+                }
+            }
+            checkCommit(c, p)
+            if (p.id in st.board && before != p.committedTo) {
+                log += when {
+                    p.committedTo == c.userTeamId -> "${p.stars}★ ${p.position.label} ${p.name} committed to you!"
+                    before == c.userTeamId -> "${p.name} flipped to ${c.info(p.committedTo!!).school}."
+                    else -> "${p.stars}★ ${p.position.label} ${p.name} committed to ${c.info(p.committedTo!!).school}."
+                }
+            }
+        }
+        // Deals for new commits go on the books.
+        for (p in st.prospects.filter { it.committedTo == c.userTeamId && it.userNil > 0 && st.deals.none { d -> d.playerName == it.name && d.startSeason == c.season + 1 } }) {
+            st.deals += NilDeal(p.name, p.userNil, c.season + 1, if (p.transfer) 1 else 3)
+        }
+        st.weekLog.clear()
+        st.weekLog += log.take(8)
+        st.hoursLeft = st.hoursPerWeek
+    }
+
+    /** Staff spend the week's hours on the best available targets. */
+    fun staffWork(c: Career, st: RecruitingState = state(c)) {
+        // Keep enough live targets to fill the open spots (a real class is 20-25 signees).
+        val live = st.board.count { id -> st.prospects.firstOrNull { it.id == id }?.let { it.committedTo == null && !it.signed } == true }
+        // Staff aim for a class of up to 25 high schoolers and leave some spots for the portal.
+        val classLeft = min(openSpots(c) - 6, 25 - st.prospects.count { it.committedTo == c.userTeamId && !it.transfer })
+        if (classLeft <= 0) return
+        val want = (classLeft * 2).coerceIn(6, BOARD_LIMIT)
+        if (live < want && st.board.size < BOARD_LIMIT) {
+            st.prospects.filter { it.committedTo == null && !it.transfer && ownsPosition(c.role, it.position) && it.id !in st.board }
+                .sortedByDescending { fit(c, c.userTeamId, it) * 100 + it.stars * 20 - abs(it.trueOverall - c.userTeam.overall + 15) }
+                .take(min(want - live, BOARD_LIMIT - st.board.size)).forEach { st.board += it.id }
+        }
+        // Drop prospects who committed elsewhere so the board stays useful.
+        st.board.removeAll { id -> st.prospects.firstOrNull { it.id == id }?.let { it.committedTo != null && it.committedTo != c.userTeamId } == true }
+        val targets = st.board.mapNotNull { id -> st.prospects.firstOrNull { it.id == id } }
+            .filter { it.committedTo == null && !it.signed && ownsPosition(c.role, it.position) }
+            .sortedByDescending { (it.interest[c.userTeamId] ?: 0) + it.stars * 40 }
+        // One step for each target in priority order, then extra calls to the hottest leads.
+        for (t in targets) {
+            if (st.hoursLeft <= 0) break
+            val action = when {
+                c.userTeamId !in t.offers -> RecruitAction.OFFER
+                !t.visited && (t.interest[c.userTeamId] ?: 0) >= 200 -> RecruitAction.VISIT
+                t.scouted < 1 -> RecruitAction.SCOUT
+                else -> RecruitAction.CALL
+            }
+            if (canAct(c, t, action) != null) continue
+            val nil = if (action == RecruitAction.OFFER && st.staffHandlesNil) min(suggestedNil(t), st.staffNilLimitK) else null
+            act(c, t, action, nil)
+        }
+        var guard = 0
+        while (st.hoursLeft > 0 && guard++ < 30) {
+            val t = targets.filter { it.committedTo == null && canAct(c, it, RecruitAction.CALL) == null }.getOrNull(guard % 10) ?: break
+            act(c, t, RecruitAction.CALL)
+        }
+    }
+
+    /** Class score for ranking: stars and overall of signees/commits. */
+    fun classScore(c: Career, schoolId: String): Double {
+        val st = state(c)
+        val mine = st.prospects.filter { it.committedTo == schoolId && !it.transfer }
+        val baseline = if (schoolId == c.userTeamId) 0.0 else (c.ts(schoolId)?.prestige ?: 30) * 1.4
+        return mine.sumOf { it.stars * it.stars * 4.0 + it.trueOverall * 0.3 } + baseline
+    }
+
+    fun classRank(c: Career): Int {
+        val mine = classScore(c, c.userTeamId) + (c.userSeason.prestige * 0.4)
+        return 1 + c.teams.count { it.id != c.userTeamId && classScore(c, it.id) > mine }
+    }
+
+    // ---------- signing ----------
+
+    /** Early signing period (December): committed recruits sign. */
+    fun earlySigning(c: Career): List<Prospect> {
+        val st = state(c)
+        if (st.earlySigningDone) return emptyList()
+        st.earlySigningDone = true
+        val signed = st.prospects.filter { it.committedTo != null && !it.transfer && !it.signed }
+        signed.forEach { it.signed = true }
+        return signed.filter { it.committedTo == c.userTeamId }
+    }
+
+    /** National signing day (February): everyone left decides. Returns the user's new signees. */
+    fun signingDay(c: Career): List<Prospect> {
+        val st = state(c)
+        if (st.signingDayDone) return emptyList()
+        st.signingDayDone = true
+        val rng = Random(c.worldSeed + c.season * 71L)
+        if (st.staffHandlesRecruiting) staffWork(c, st)
+        for (p in st.prospects.filter { !it.signed && !it.transfer }) {
+            if (p.committedTo == null) {
+                val pick = p.interest.entries.filter { it.key in p.offers }.maxByOrNull { it.value + rng.nextInt(80) }?.key
+                p.committedTo = pick
+            }
+            if (p.committedTo != null) p.signed = true
+        }
+        for (p in st.prospects.filter { it.committedTo == c.userTeamId && it.userNil > 0 && st.deals.none { d -> d.playerName == it.name && d.startSeason == c.season + 1 } }) {
+            st.deals += NilDeal(p.name, p.userNil, c.season + 1, 3)
+        }
+        return st.prospects.filter { it.committedTo == c.userTeamId && it.signed && !it.transfer }
+    }
+
+    // ---------- transfer portal (January window) ----------
+
+    /** Before the window: who might leave, and raise requests from breakout players. */
+    fun openKeepPhase(c: Career) {
+        val st = state(c)
+        if (st.portalStage != PortalStage.CLOSED) return
+        st.portalStage = PortalStage.KEEP
+        val rng = Random(c.worldSeed + c.season * 89L)
+        val starters = c.depth.values.flatMap { it.take(3) }.toSet()
+        for (p in c.roster.filter { it.year != ClassYear.SR }) {
+            val good = p.overall >= c.userTeam.overall - 8
+            if (good && p.year != ClassYear.FR && rng.nextInt(100) < 18) {
+                st.raises += RaiseRequest(p.id, (p.overall - 55).coerceAtLeast(5) * rng.nextInt(8, 16))
+            }
+        }
+        // The rest of the risk is decided when the window opens.
+        @Suppress("UNUSED_VARIABLE") val unused = starters
+    }
+
+    fun answerRaise(c: Career, r: RaiseRequest, pay: Boolean) {
+        val st = state(c)
+        r.answer = pay
+        if (pay) {
+            val p = c.roster.firstOrNull { it.id == r.playerId } ?: return
+            st.deals += NilDeal(p.name, r.askK, c.season + 1, 1, p.id)
+        }
+    }
+
+    /** Open the window: some of your players enter, and the national portal fills with transfers. */
+    fun openPortal(c: Career): List<Player> {
+        val st = state(c)
+        if (st.portalStage == PortalStage.CLOSED) openKeepPhase(c)
+        if (st.portalStage != PortalStage.KEEP) return emptyList()
+        st.portalStage = PortalStage.OPEN
+        st.portalRound = 1
+        val rng = Random(c.worldSeed + c.season * 97L)
+        val starterIds = Position.entries.flatMap { pos -> (c.depth[pos] ?: emptyList()).take(RosterGen.startersAt(pos)) }.toSet()
+        val leaving = mutableListOf<Player>()
+        for (p in c.roster.filter { it.year != ClassYear.SR }) {
+            val refused = st.raises.any { it.playerId == p.id && it.answer == false }
+            val paid = st.raises.any { it.playerId == p.id && it.answer == true }
+            var chance = 4
+            if (p.id !in starterIds && p.overall >= c.userTeam.overall - 12) chance += 14 // wants to play
+            if (p.morale == com.pocketcoach.engine.model.Morale.UPSET) chance += 25
+            if (refused) chance += 45
+            if (paid) chance = 2
+            if (rng.nextInt(100) < chance) leaving += p
+        }
+        st.departing.clear()
+        st.departing += leaving.map { it.id }
+        // National portal: players from other schools, fully visible.
+        repeat(PORTAL_SIZE) {
+            val stars = when (rng.nextInt(100)) { in 0..6 -> 5; in 7..30 -> 4; in 31..80 -> 3; else -> 2 }
+            val from = c.teams[rng.nextInt(c.teams.size)].id.takeIf { it != c.userTeamId } ?: "fcs"
+            val p = makeProspect(c, st, rng, stars, transfer = true, fromTeam = from)
+            seedRivals(c, p, rng)
+            st.prospects += p
+        }
+        // Your own departures show up in the portal too (rivals chase them).
+        for (pl in leaving) {
+            val p = Prospect(st.nextId++, pl.copy(id = -(st.nextId)), stars = starsFor(pl.overall), motives = listOf(Motive.PLAYING_TIME, Motive.NIL),
+                scouted = 3, nilAsk = (pl.overall - 50).coerceAtLeast(5) * 12, transfer = true, fromTeam = c.userTeamId)
+            seedRivals(c, p, rng)
+            p.interest[c.userTeamId] = 0
+            st.prospects += p
+        }
+        st.hoursLeft = 40
+        return leaving
+    }
+
+    fun starsFor(overall: Int) = when { overall >= 82 -> 5; overall >= 74 -> 4; overall >= 65 -> 3; else -> 2 }
+
+    fun portalPlayers(c: Career) = state(c).prospects.filter { it.transfer }
+
+    /** Advance the portal window by one "day" (3 in all). */
+    fun portalNextRound(c: Career): List<String> {
+        val st = state(c)
+        if (st.portalStage != PortalStage.OPEN) return emptyList()
+        val rng = Random(c.worldSeed + c.season * 101L + st.portalRound)
+        val log = mutableListOf<String>()
+        for (p in portalPlayers(c).filter { it.committedTo == null }) {
+            for ((id, v) in p.interest.toMap()) {
+                if (id == c.userTeamId) continue
+                p.interest[id] = (v + (rng.nextInt(40, 140) * (0.4 + fit(c, id, p))).roundToInt()).coerceAtMost(1000)
+                if (id in p.offers) p.topRivalNil = max(p.topRivalNil, (p.nilAsk * (0.9 + rng.nextDouble() * 0.5)).roundToInt())
+                else if (rng.nextInt(100) < 30) p.offers += id
+            }
+            checkCommit(c, p)
+            // Last day: everyone picks.
+            if (st.portalRound >= 3 && p.committedTo == null) {
+                p.committedTo = p.interest.entries.filter { it.key in p.offers }.maxByOrNull { it.value }?.key
+            }
+            if (p.committedTo != null) {
+                p.signed = true
+                if (p.committedTo == c.userTeamId) {
+                    log += "${p.position.label} ${p.name} (${p.trueOverall}) transfers in from ${c.info(p.fromTeam).school}!"
+                    if (p.userNil > 0) st.deals += NilDeal(p.name, p.userNil, c.season + 1, 1)
+                } else if (p.fromTeam == c.userTeamId) {
+                    log += "${p.name} leaves for ${c.info(p.committedTo!!).school}."
+                }
+            }
+        }
+        st.portalRound++
+        st.hoursLeft = 40
+        if (st.portalRound > 3) st.portalStage = PortalStage.DONE
+        return log
+    }
+
+    /** Players joining the roster next season: signed recruits and incoming transfers. */
+    fun incoming(c: Career): List<Prospect> = state(c).prospects.filter { it.committedTo == c.userTeamId && it.signed && it.fromTeam != c.userTeamId }
+}

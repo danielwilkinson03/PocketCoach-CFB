@@ -1,18 +1,37 @@
 package com.pocketcoach.engine.data
 
 import com.pocketcoach.engine.model.DataPack
+import com.pocketcoach.engine.model.PackBowls
+import com.pocketcoach.engine.model.PackPlayer
+import com.pocketcoach.engine.model.PackSchedule
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 
 /**
- * Loads the swappable team data pack from engine resources (datapack/teams.json).
- * All real school names and colors live only in that file.
+ * Loads the swappable data pack from engine resources (datapack/). All real school names, colors,
+ * logos, rosters, schedules and bowls live only in that folder.
  */
 object DataPackLoader {
     private val json = Json { ignoreUnknownKeys = true }
 
-    fun load(): DataPack {
-        val stream = DataPackLoader::class.java.classLoader!!.getResourceAsStream("datapack/teams.json")
-            ?: error("datapack/teams.json missing")
-        return stream.bufferedReader().use { json.decodeFromString(DataPack.serializer(), it.readText()) }
+    private fun text(name: String): String? =
+        DataPackLoader::class.java.classLoader!!.getResourceAsStream("datapack/$name")?.bufferedReader()?.use { it.readText() }
+
+    /** Raw bytes of a file in the pack (logos). */
+    fun bytes(name: String): ByteArray? =
+        DataPackLoader::class.java.classLoader!!.getResourceAsStream("datapack/$name")?.use { it.readBytes() }
+
+    private val packCache by lazy { json.decodeFromString(DataPack.serializer(), text("teams.json") ?: error("datapack/teams.json missing")) }
+    private val scheduleCache by lazy { text("schedule.json")?.let { json.decodeFromString(PackSchedule.serializer(), it) } }
+    private val rosterCache by lazy {
+        text("rosters.json")?.let { json.decodeFromString(MapSerializer(String.serializer(), ListSerializer(PackPlayer.serializer())), it) } ?: emptyMap()
     }
+    private val bowlCache by lazy { text("bowls.json")?.let { json.decodeFromString(PackBowls.serializer(), it) } }
+
+    fun load(): DataPack = packCache
+    fun schedule(): PackSchedule? = scheduleCache
+    fun rosters(): Map<String, List<PackPlayer>> = rosterCache
+    fun bowls(): PackBowls? = bowlCache
 }

@@ -77,6 +77,11 @@ feel), and the dots are the real simulation, not decoration:
 - Gameplay rules for this belong to the play-calling design; this section sets
   how it looks and that tells must be visible on the field.
 
-## Still to decide
-- Whether non-game screens (practice, depth chart, recruiting) keep the full
-  broadcast style or use a calmer version of it.
+## Off-field screens (decided 2026-12-05)
+Recruiting, practice, depth chart, schedule and other menus use a **calmer
+"studio show" version** of the broadcast style:
+- Same navy backgrounds, Oswald + Inter fonts and team colors.
+- No score bar, no gold banners, fewer bold upper-case headings.
+- Built for scanning long lists: clear rows, generous spacing, sortable columns.
+- Gold is kept for the one most important action or highlight on a screen.
+- Game day switches to the full broadcast look, so games feel like an event.

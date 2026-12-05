@@ -10,7 +10,8 @@ A college football coaching sim for Android phones. The player runs full seasons
 - Run / install to device: build an APK, then install it on the owner's Pixel 9 Pro with `adb install -r <apk>` from a local session on the owner's laptop.
 
 ## Layout
-- `CLAUDE.md`: this file. No other files yet.
+- `CLAUDE.md`: this file.
+- `docs/design/`: agreed game design, one file per area (e.g. `season-and-career.md`). No code yet.
 
 ## Rules
 - Target device is an Android phone (Pixel 9 Pro): touch input, portrait (upright) only. Lock the app to portrait orientation, and every screen must be usable one-handed without a keyboard.

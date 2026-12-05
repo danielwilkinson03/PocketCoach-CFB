@@ -1,0 +1,583 @@
+package com.pocketcoach.engine.clinic
+
+import com.pocketcoach.engine.season.FacilityArea
+import com.pocketcoach.engine.season.RecruitAction
+import com.pocketcoach.engine.sim.DefCall
+import com.pocketcoach.engine.sim.DefTendency
+import com.pocketcoach.engine.sim.Formation
+import com.pocketcoach.engine.clinic.ClinicField.look
+import com.pocketcoach.engine.clinic.ClinicVisual.DefArt
+import com.pocketcoach.engine.clinic.ClinicVisual.Field
+import com.pocketcoach.engine.clinic.ClinicVisual.OffArt
+import com.pocketcoach.engine.clinic.ClinicVisual.Table
+
+/**
+ * Every lesson in the coach's clinic, in teaching order.
+ *
+ * HOW TO ADD A LESSON when a feature lands: append a [ClinicLesson] to the right chapter below with a
+ * new, never-reused id. Keep pages short (2 to 4 sentences each, plain English) and end with one or two
+ * quiz questions. Players who already finished the clinic see the new lesson tagged NEW.
+ */
+object ClinicLessons {
+    val all: List<ClinicLesson> by lazy {
+        listOf(
+            welcome, gameDay, callingPlays,
+            safeties, tells, disguises, beatingLooks,
+            callingDefense, bigDecisions,
+            week, recruiting, nilPortal, facilities, career, honors,
+        )
+    }
+
+    fun byId(id: String): ClinicLesson? = all.firstOrNull { it.id == id }
+
+    fun next(id: String): ClinicLesson? {
+        val i = all.indexOfFirst { it.id == id }
+        return if (i >= 0) all.getOrNull(i + 1) else null
+    }
+
+    // ---------------- The basics ----------------
+
+    private val welcome = ClinicLesson(
+        id = "welcome", chapter = ClinicChapter.BASICS, title = "Welcome to the staff",
+        summary = "Your job, your boss, and how a season flows.",
+        pages = listOf(
+            ClinicPage(
+                "Pick your chair",
+                listOf(
+                    "You coach a real college team as the offensive coordinator (OC), defensive coordinator (DC) or head coach (HC).",
+                    "The OC calls the offense, the DC calls the defense, and the head coach runs everything: both sides, 4th downs, the staff and the whole recruiting board.",
+                    "Career mode starts you as a coordinator at a small school. Pick any job lets you start anywhere.",
+                ),
+                Table(listOf(
+                    "OC" to "Calls offense. Judged on points and offense ranking.",
+                    "DC" to "Calls defense. Judged on points allowed and turnovers.",
+                    "HC" to "Calls what you want, makes the big decisions, hires the staff. Judged on wins.",
+                )),
+            ),
+            ClinicPage(
+                "The season loop",
+                listOf(
+                    "Each week you prepare on the Week screen (practice, game plan, depth chart, locker room), then play the game.",
+                    "After the season come job offers, the transfer portal, Signing Day and spring practice, then a new season.",
+                    "Every tile has a \"Let staff handle it\" button, so you can spend your time on the parts you enjoy.",
+                ),
+            ),
+            ClinicPage(
+                "Keep your job",
+                listOf(
+                    "Your boss sets 2 or 3 goals each season. Results move the hot seat meter on the Week screen.",
+                    "Miss your goals two years running and you can be fired. Win and your reputation brings better job offers.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "As the offensive coordinator, who makes the 4th-down decision?",
+                listOf("You do", "The head coach, but you can suggest", "The defensive coordinator"),
+                1, "The head coach decides 4th downs. As OC you suggest go, punt or kick, and he listens more as your reputation grows.",
+            ),
+        ),
+    )
+
+    // ---------------- Game day ----------------
+
+    private val gameDay = ClinicLesson(
+        id = "game_day", chapter = ClinicChapter.GAME_DAY, title = "Game day basics",
+        summary = "Play modes, the clocks, pausing and simming.",
+        pages = listOf(
+            ClinicPage(
+                "How much do you want to play?",
+                listOf(
+                    "Before kickoff pick Full game (you call every snap), Key moments (you take the big drives, the sim plays the rest) or Quick sim (instant result).",
+                    "As head coach you also choose who calls the offense and the defense: you or your coordinators.",
+                ),
+                Table(listOf(
+                    "Full game" to "Every snap. 20 to 30 minutes.",
+                    "Key moments" to "Opening drive, red zone, close 3rd/4th downs, end of halves, overtime.",
+                    "Quick sim" to "Box score in seconds.",
+                )),
+            ),
+            ClinicPage(
+                "The clock never waits",
+                listOf(
+                    "Both clocks run in real time. The play clock ticks while you choose, and the game clock keeps running when college rules say it would.",
+                    "If the play clock hits zero it's a delay of game. Your phone pulses like a heartbeat in the last 5 seconds.",
+                    "Pick fast to save clock when you're behind. Use Milk clock tempo to burn it when you're ahead.",
+                ),
+            ),
+            ClinicPage(
+                "Pausing",
+                listOf(
+                    "The pause button stops both clocks but hides the field and the play menus, so you can't study the defense for free.",
+                    "From the pause menu you can switch to Full game or sim the rest of the game. Closing the app mid-game is safe: it picks up on the same snap.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You're up 4 with three minutes left. Which tempo helps most?",
+                listOf("Hurry-up", "Normal", "Milk clock"),
+                2, "Milk clock lets the play clock run down before the snap, so the game clock burns while you hold the lead.",
+            ),
+        ),
+    )
+
+    private val callingPlays = ClinicLesson(
+        id = "calling_plays", chapter = ClinicChapter.GAME_DAY, title = "Calling a play",
+        summary = "Concept tabs, play art, flip, tempo.", forRole = "OC / HC",
+        pages = listOf(
+            ClinicPage(
+                "Find the play",
+                listOf(
+                    "The top row of tabs picks a concept: inside run, outside run, quick pass, medium pass, deep shot, screen, play action or QB run.",
+                    "The second row filters by formation. Swipe the play card, or tap ◀ ▶, to flip through the plays that match.",
+                ),
+            ),
+            ClinicPage(
+                "Read the art",
+                listOf(
+                    "Each card shows the real play diagram. The gold route is the quarterback's first read, white routes are the other receivers, red is the run path, and a T is a block.",
+                    "The faint X's are a typical defense, so you can see where the routes attack.",
+                ),
+                OffArt("smash"),
+            ),
+            ClinicPage(
+                "Flip, tempo, call",
+                listOf(
+                    "Flip mirrors the play to the other side, for example to attack a corner who cheats inside.",
+                    "Pick a tempo, then tap CALL PLAY. The dots you watch are the real result, player by player.",
+                ),
+                OffArt("smash", flipped = true),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "On a play card, which route is the quarterback's first read?",
+                listOf("The red one", "The gold one", "The dashed one"),
+                1, "Gold is the first read. Red is a run path; dashed lines on defense are man coverage.",
+                OffArt("stick"),
+            ),
+        ),
+    )
+
+    // ---------------- Reading the defense ----------------
+
+    private val safeties = ClinicLesson(
+        id = "read_safeties", chapter = ClinicChapter.READING, title = "Count the safeties",
+        summary = "The first thing to look at before every snap.", forRole = "OC / HC",
+        pages = listOf(
+            ClinicPage(
+                "Look deep first",
+                listOf(
+                    "Before every snap, find the safeties: the two defenders deepest down the field. How many stay deep tells you most of the coverage.",
+                    "One deep in the middle means a single-high defense, usually base zone (Cover 3) or man with help over the top.",
+                ),
+                Field(look(DefCall.BASE_ZONE)),
+            ),
+            ClinicPage(
+                "Two high",
+                listOf(
+                    "Two safeties splitting the field means a two-deep shell. Deep shots are hard against it, but there are only six in the box, so the run opens up.",
+                ),
+                Field(look(DefCall.TWO_DEEP)),
+            ),
+            ClinicPage(
+                "Nobody home",
+                listOf(
+                    "No deep safety means they're sending pressure. Six rush and everyone else is in man with no help over the top.",
+                    "That's the moment for a deep shot or a screen behind the rush.",
+                ),
+                Field(look(DefCall.BLITZ)),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "How many deep safeties does this defense show?",
+                listOf("None", "One", "Two"), 2,
+                "Two high safeties: a two-deep shell. Deep balls are covered; the run game has room.",
+                Field(look(DefCall.TWO_DEEP), Formation.SHOTGUN),
+            ),
+            ClinicQuestion(
+                "No safety deep, a linebacker walked up. What's coming?",
+                listOf("Prevent", "Blitz", "Two-deep shell"), 1,
+                "Zero deep plus a walked-up linebacker is the classic blitz look.",
+                Field(look(DefCall.BLITZ), Formation.SINGLEBACK),
+            ),
+        ),
+    )
+
+    private val tells = ClinicLesson(
+        id = "read_tells", chapter = ClinicChapter.READING, title = "Box, press and tells",
+        summary = "Box count, pressed corners, creeping safeties, shading corners.", forRole = "OC / HC",
+        pages = listOf(
+            ClinicPage(
+                "Count the box",
+                listOf(
+                    "The box is the area near the line between the tackles. Seven defenders there is normal. Eight means they're selling out to stop the run.",
+                    "When a safety creeps down into the box, expect run stuff. Play action punishes it.",
+                ),
+                Field(look(DefCall.RUN_STUFF), Formation.SINGLEBACK),
+            ),
+            ClinicPage(
+                "Press or off",
+                listOf(
+                    "Corners right on the receivers' noses are pressing: usually man coverage. Quick passes struggle; a deep shot or a QB run can beat it.",
+                    "Corners seven yards off are playing zone or protecting deep.",
+                ),
+                Field(look(DefCall.MAN_PRESS), Formation.DOUBLES),
+            ),
+            ClinicPage(
+                "Individual habits",
+                listOf(
+                    "Some defenders have habits that repeat all game. A corner who shades inside leaves the sideline open: flip the play to his side and throw outside.",
+                    "Tap \"Show pre-snap read\" on the play-call screen and your staff calls out everything they see.",
+                ),
+                Field(look(DefCall.BASE_ZONE, DefTendency.LEFT_CB_SHADES_INSIDE), Formation.DOUBLES),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Eight in the box and a safety creeping down. Best answer?",
+                listOf("Inside run", "Play action", "HB screen"), 1,
+                "They're selling out for the run, so play action fakes it and throws behind them. An inside run is the worst call here.",
+                Field(look(DefCall.RUN_STUFF), Formation.I_FORM),
+            ),
+        ),
+    )
+
+    private val disguises = ClinicLesson(
+        id = "read_disguise", chapter = ClinicChapter.READING, title = "Disguises and late tells",
+        summary = "Why the look can lie, and how to catch it.", forRole = "OC / HC",
+        pages = listOf(
+            ClinicPage(
+                "The look can lie",
+                listOf(
+                    "Defenses fake. A blitz look can drop into two-deep at the snap, and a safety can rotate late.",
+                    "Better coordinators disguise more: roughly 1 snap in 10 against a weak one, close to 1 in 3 against the best.",
+                ),
+                Field(look(DefCall.BLITZ)),
+            ),
+            ClinicPage(
+                "Watch for the late tell",
+                listOf(
+                    "When a look is fake, there's often a late hint at the end of the pre-snap read, like \"A safety is drifting back as the count goes\".",
+                    "A late hint beats the shell: trust it. Sometimes there's no hint at all, and that's football.",
+                ),
+                Field(look(DefCall.BLITZ, hint = "A safety is drifting back as the count goes")),
+            ),
+            ClinicPage(
+                "Read the scouting report",
+                listOf(
+                    "The weekly game plan scouting report tells you about their coordinator. Against a great one, lean on calls that are safe against several looks.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "It shows blitz, but your read says \"A safety is drifting back as the count goes\". What is it?",
+                listOf("A real blitz", "Probably a two-deep shell", "Prevent"), 1,
+                "That late hint means a safety is bailing to deep half: they're faking the blitz and playing two-deep.",
+                Field(look(DefCall.BLITZ, hint = "A safety is drifting back as the count goes")),
+            ),
+        ),
+    )
+
+    private val beatingLooks = ClinicLesson(
+        id = "beat_looks", chapter = ClinicChapter.READING, title = "What beats what",
+        summary = "The cheat sheet behind every snap.", forRole = "OC / HC",
+        pages = listOf(
+            ClinicPage(
+                "The call matchup",
+                listOf(
+                    "Every snap starts with your call against theirs. This chart is the game's real table: green favors the offense, red favors the defense.",
+                    "Talent still matters: an elite receiver can win against a perfect call, and a mismatch up front shows up whatever you call.",
+                ),
+                ClinicVisual.MatchupChart,
+            ),
+            ClinicPage(
+                "Rules of thumb",
+                listOf(
+                    "Blitz: throw deep or screen behind it. Run stuff: play action. Two-deep: run the ball. Man press: go deep or run the QB. Prevent: take the free yards underneath.",
+                    "Matching what you prepared in the weekly game plan adds a small bonus on top.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "They're in a two-deep shell. Which concept is usually best?",
+                listOf("Deep shot", "Inside run", "Screen"), 1,
+                "Two-deep takes away the deep ball but leaves only six in the box. Run it.",
+            ),
+            ClinicQuestion(
+                "Prevent defense late in the half. Worst call?",
+                listOf("Deep shot", "Quick pass", "Inside run"), 0,
+                "Prevent puts everyone deep. Take the short stuff; deep shots run into a crowd.",
+            ),
+        ),
+    )
+
+    // ---------------- Calling the defense ----------------
+
+    private val callingDefense = ClinicLesson(
+        id = "calling_defense", chapter = ClinicChapter.DEFENSE, title = "Calling the defense",
+        summary = "Reading formations and picking coverages.", forRole = "DC / HC",
+        pages = listOf(
+            ClinicPage(
+                "Read the formation",
+                listOf(
+                    "As DC you see the offense line up first. Heavy sets like the I-formation lean run; empty and trips lean pass. Your staff tells you what they usually do from it.",
+                    "Offenses have habits too, like running from the I-formation almost every time. The scouting report hints at them.",
+                ),
+            ),
+            ClinicPage(
+                "Read the art",
+                listOf(
+                    "Red lines rush the passer. Blue bubbles are deep zones, yellow are hook zones, purple are flats, and dashed lines are man coverage.",
+                ),
+                DefArt("c3_sky"),
+            ),
+            ClinicPage(
+                "Pressure costs coverage",
+                listOf(
+                    "Every extra rusher is one less defender in coverage. Cover 0 sends six with nobody deep: a sack or a touchdown.",
+                    "Blitz on obvious passing downs, sit in two-deep against deep threats, and load the box against teams that pound the run.",
+                ),
+                DefArt("c0_blitz"),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "The offense lines up in the I-formation on 2nd and 2. Best call?",
+                listOf("Prevent", "Run stuff", "Two-deep shell"), 1,
+                "Short yardage from a heavy set: load the box with run stuff. Watch for play action.",
+            ),
+        ),
+    )
+
+    private val bigDecisions = ClinicLesson(
+        id = "big_decisions", chapter = ClinicChapter.DEFENSE, title = "Big decisions",
+        summary = "4th downs, two-point tries, timeouts, halftime.", forRole = "HC",
+        pages = listOf(
+            ClinicPage(
+                "4th down",
+                listOf(
+                    "Go for it, punt or kick. Your staff gives advice, but it's your call. Field goals get much harder past about 50 yards, and the kicker's ratings matter.",
+                    "Short yardage near midfield is often worth going for, especially when you're behind late.",
+                ),
+            ),
+            ClinicPage(
+                "Timeouts and halftime",
+                listOf(
+                    "You get 3 timeouts a half. Save them to stop the clock late.",
+                    "At halftime the head coach can change who calls each side and adjust the game plan for the second half.",
+                ),
+            ),
+            ClinicPage(
+                "Overtime",
+                listOf(
+                    "College overtime: each team gets the ball at the 25. From the third overtime, teams alternate two-point tries.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "4th and 1 at their 45, down 6 with four minutes left. What do most good coaches do?",
+                listOf("Punt", "Go for it", "Try a 62-yard field goal"), 1,
+                "One yard, midfield, trailing late: go for it. A punt gives the ball back with little time to get it again.",
+            ),
+        ),
+    )
+
+    // ---------------- Your week ----------------
+
+    private val week = ClinicLesson(
+        id = "the_week", chapter = ClinicChapter.WEEK, title = "Practice, plan, depth chart",
+        summary = "The 2-to-4-minute week between games.",
+        pages = listOf(
+            ClinicPage(
+                "Practice",
+                listOf(
+                    "Set Light, Normal, Hard or Rest for each position group, Monday to Thursday. Hard grows players faster but tires them and risks injuries.",
+                    "Watch the energy bar: tired players play worse on Saturday. Pick a weekly focus to aim the growth, and rest individual players who need it.",
+                ),
+            ),
+            ClinicPage(
+                "Game plan",
+                listOf(
+                    "The scouting report lists the opponent's habits. Prepare up to 3 points, like \"Beat their blitz\". Calls that match get a small bonus in the game.",
+                ),
+            ),
+            ClinicPage(
+                "Depth chart and locker room",
+                listOf(
+                    "Drag players by the handle to set starters. Best lineup sorts by rating and skips injuries.",
+                    "Starting the same group week after week builds chemistry. Benching a star or ignoring playing time hurts morale, and upset players may transfer.",
+                    "The locker room has at most one situation a week, answered in one tap.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your starters are exhausted before a big game. What helps most?",
+                listOf("Hard practice all week", "Light days or rest for tired groups", "Shuffle the whole depth chart"), 1,
+                "Light and rest days restore energy. Shuffling the depth chart costs group chemistry.",
+            ),
+        ),
+    )
+
+    // ---------------- Building a program ----------------
+
+    private val recruiting = ClinicLesson(
+        id = "recruiting", chapter = ClinicChapter.PROGRAM, title = "Recruiting",
+        summary = "Hours, motives, scouting, offers and visits.",
+        pages = listOf(
+            ClinicPage(
+                "Your hours",
+                listOf(
+                    "Each week you get recruiting hours: 50 as head coach, 25 as a coordinator (your side of the ball only). Every action costs hours.",
+                    "Staff spend any hours you leave unused, unless you turn that off.",
+                ),
+                Table(RecruitAction.entries.map { it.label to "${it.hours} hour${if (it.hours == 1) "" else "s"}" }),
+            ),
+            ClinicPage(
+                "Motives",
+                listOf(
+                    "Every prospect cares about 2 or 3 things, like playing time, distance from home, NIL money or winning. Your school has a grade on each.",
+                    "Effort on a recruit counts for more when your grades match what he cares about.",
+                ),
+            ),
+            ClinicPage(
+                "Scouting, offers and visits",
+                listOf(
+                    "Ratings are hidden until you scout. Unscouted prospects show only a star range, so hidden gems and busts are out there.",
+                    "He can't commit without an offer. Visits are the biggest boost, best on a home-game week. Commits can still flip if things go badly.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "When is an official visit worth the most?",
+                listOf("During a bye week", "On a home-game week", "After Signing Day"), 1,
+                "Game-day visits on a home weekend give the biggest boost.",
+            ),
+        ),
+    )
+
+    private val nilPortal = ClinicLesson(
+        id = "nil_portal", chapter = ClinicChapter.PROGRAM, title = "NIL and the transfer portal",
+        summary = "Budgets, bidding wars and keeping your players.",
+        pages = listOf(
+            ClinicPage(
+                "NIL",
+                listOf(
+                    "Your school has a yearly NIL pool. Deals last several years, so overspending on one class leaves less for the next.",
+                    "Rival schools bid too. You see their offers as a range, not exact numbers. Boosters can add money if you pitch them.",
+                    "Breakout players may ask for a raise. Saying no makes them more likely to enter the portal.",
+                ),
+            ),
+            ClinicPage(
+                "The portal",
+                listOf(
+                    "After the bowls there's one portal window. Unhappy or buried players may leave, and you can chase transfers whose ratings are fully visible.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Why be careful with huge NIL deals?",
+                listOf("They only last one season", "They take money from future years too", "Recruits don't care about NIL"), 1,
+                "Deals are multi-year, so they eat into next year's budget.",
+            ),
+        ),
+    )
+
+    private val facilities = ClinicLesson(
+        id = "facilities", chapter = ClinicChapter.PROGRAM, title = "Facilities",
+        summary = "Five buildings that quietly win games.", forRole = "HC",
+        pages = listOf(
+            ClinicPage(
+                "What each one does",
+                listOf(
+                    "Your school has five facility areas, each 1 to 5 stars with a condition meter. Open them from the Career tab.",
+                    "Condition wears down every year because rivals keep building. An area under 40% works like one level lower.",
+                ),
+                Table(FacilityArea.entries.map { it.label to it.effect }),
+            ),
+            ClinicPage(
+                "Paying for it",
+                listOf(
+                    "Upgrades come out of a facilities fund fed by yearly donations and one donor campaign a year. Winning and a ranking make the campaign bigger.",
+                    "Projects open when the next season starts; stadium upgrades take two offseasons. Renovating is a cheap way to restore condition.",
+                    "Only the head coach spends. As a coordinator, the athletic director handles it, and facilities belong to the school, not to you.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Which building matters most to recruits judging your facilities?",
+                listOf("Training room", "Football building", "Indoor practice facility"), 1,
+                "The football building weighs most in the facilities grade recruits see, and it makes official visits go better.",
+            ),
+        ),
+    )
+
+    private val career = ClinicLesson(
+        id = "career", chapter = ClinicChapter.PROGRAM, title = "The offseason and your career",
+        summary = "Job offers, the calendar and hiring staff.",
+        pages = listOf(
+            ClinicPage(
+                "The offseason calendar",
+                listOf("Each phase is its own screen with real choices."),
+                Table(listOf(
+                    "Coaching carousel" to "Firings and job offers. Stay or move.",
+                    "Transfer portal" to "Keep your players, add transfers.",
+                    "Signing Day" to "Final recruiting battles, then the class is set.",
+                    "Spring practice" to "Pick a growth focus and settle position battles.",
+                )),
+            ),
+            ClinicPage(
+                "Climbing the ladder",
+                listOf(
+                    "Wins, titles, unit rankings and player growth raise your reputation. Good coordinators get head coaching offers.",
+                    "As head coach you hire coordinators within a budget. Their ratings drive their play calling, advice and recruiting. Great ones get hired away after big seasons.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "What makes job offers better?",
+                listOf("Reputation", "Simming every game", "A bigger NIL budget"), 0,
+                "Schools make offers based on your reputation compared to their prestige.",
+            ),
+        ),
+    )
+
+    private val honors = ClinicLesson(
+        id = "honors", chapter = ClinicChapter.PROGRAM, title = "Awards, records and legacy",
+        summary = "The Heisman, record books, Rings of Honor and the Hall of Fame.",
+        pages = listOf(
+            ClinicPage(
+                "Awards night",
+                listOf(
+                    "After the conference title games, the real awards are handed out: the Heisman (with full voting), position awards like the Biletnikoff and Butkus, coaching awards, All-Americans and all-conference teams.",
+                    "Winners come from stats, talent and team success, so a great player on a winning team has the best shot. As a coordinator you can win the Broyles Award for the best assistant.",
+                    "Follow the race all season on the Leaders tab of Awards & history (Career tab).",
+                ),
+            ),
+            ClinicPage(
+                "Records and legacy",
+                listOf(
+                    "Every school and all of FBS keep record books: single game, season and career. The national book starts with the real NCAA records.",
+                    "When great careers end, schools add players to their Ring of Honor. First-team All-Americans can make the Hall of Fame three seasons after they leave.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Who can be voted into the Hall of Fame?",
+                listOf("Any senior", "First-team All-Americans", "Only Heisman winners"), 1,
+                "Like the real Hall, only first-team All-Americans qualify, three seasons after their careers end.",
+            ),
+        ),
+    )
+}

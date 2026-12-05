@@ -169,4 +169,35 @@ class SimRealismTest {
         // Punishing a repeated call is the job of defenses that learn your tendencies; here it only must stay sane.
         assertTrue(slants <= 48.0, "one play every down: $slants")
     }
+
+    /** Drives that start in the last 2:30 of a game with the offense down by 1-8: how often do they score? */
+    @Test
+    fun computerTwoMinuteDrillCanAnswer() {
+        var drives = 0; var scored = 0; var tds = 0
+        repeat(400) { i ->
+            val g = GameSim(GameSetup(team("texas", 100_000), team("texas", 200_000), TeamSide.HOME, false, false, false, PlayMode.QUICK_SIM, 3000L + i))
+            var tracking: TeamSide? = null; var before = 0
+            var guard = 0
+            while (!g.isOver && guard++ < 3000) {
+                val q4 = g.quarter == 4 && g.overtime == 0
+                if (tracking == null && q4 && g.clock in 1..150 && g.down == 1 && g.distance == 10 && g.ballOn <= 40) {
+                    val diff = g.score(g.possession) - g.score(g.possession.other())
+                    if (diff in -8..-1) { tracking = g.possession; before = g.score(g.possession); drives++ }
+                }
+                g.simNext(false)
+                val t = tracking
+                if (t != null && (g.possession != t || g.isOver || g.quarter > 4)) {
+                    val gained = g.score(t) - before
+                    if (gained > 0) scored++
+                    if (gained >= 6) tds++
+                    tracking = null
+                    if (g.isOver || g.quarter > 4) return@repeat
+                }
+            }
+        }
+        val rate = scored * 100.0 / drives.coerceAtLeast(1)
+        println("Late drives while trailing: $drives, scored on %.0f%% (TD %.0f%%)".format(rate, tds * 100.0 / drives.coerceAtLeast(1)))
+        assertTrue(drives >= 30, "enough late drives to measure: $drives")
+        assertTrue(rate in 20.0..60.0, "a two-minute drill should score sometimes, not always: $rate%")
+    }
 }

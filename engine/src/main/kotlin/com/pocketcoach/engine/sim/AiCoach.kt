@@ -42,7 +42,8 @@ object AiCoach {
         val down = g.down
         val dist = g.distance
         val diff = g.score(g.possession) - g.score(g.possession.other())
-        val late = g.quarter >= 4 && g.clock < 360
+        // Two scores down, the urgency starts earlier.
+        val late = g.quarter >= 4 && (g.clock < 360 || (diff <= -9 && g.clock < 720))
         val w = mutableMapOf(
             OffConcept.INSIDE_RUN to 1.6, OffConcept.OUTSIDE_RUN to 1.1, OffConcept.QUICK_PASS to 1.2,
             OffConcept.MEDIUM_PASS to 1.0, OffConcept.DEEP_SHOT to 0.45, OffConcept.SCREEN to 0.35,
@@ -159,6 +160,7 @@ object AiCoach {
         return when {
             twoMin && (diff <= 0 || g.quarter == 2) -> Tempo.HURRY
             g.quarter == 4 && diff < 0 && g.clock < 420 -> Tempo.HURRY
+            g.quarter == 4 && diff <= -9 && diff >= -24 && g.clock < 720 -> Tempo.HURRY
             g.quarter == 4 && diff > 0 && g.clock < 480 -> Tempo.MILK
             g.quarter >= 3 && diff >= 17 -> Tempo.MILK
             g.quarter == 2 && diff >= 28 -> Tempo.MILK

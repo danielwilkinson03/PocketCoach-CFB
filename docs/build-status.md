@@ -3,6 +3,20 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Opponents learn your tendencies (December 2026)
+- The computer coordinator tracks your calls (run/pass by down and distance, formations, run direction, repeated plays) and adjusts its own calls to beat your habits. Better coordinators adjust more. A balanced play caller is barely affected; spamming one play gets punished (defenders jump it).
+- Defenses can check out of their call when your formation gives the play away. As DC, the computer offense attacks the defenses you keep calling.
+- Opponents get film: your tendencies carry from game to game (recent games count most, and they fade over the offseason).
+- Halftime self-scout report: predictability meter, your tells, what's working, what they've changed, and tips.
+- Your coordinator's advice line warns you when a habit is showing.
+- Save version 4. Games already in progress from older versions finish without learning, so they resume exactly where they were.
+
+## Facility upgrades (December 2026)
+- **Facilities screen** (Career tab, and in the offseason for head coaches): weight room, training room, indoor practice facility, football building and stadium, each 1-5 stars with a condition meter. Grade and national rank, facilities fund, yearly donations, a once-a-year donor campaign, upgrade and renovate buttons, "let the athletic director decide".
+- **Real effects**: recruiting (your grade drives the Facilities motive; visits get a bonus), offseason growth (weight room), practice growth (indoor facility), practice and game injuries and healing (training room, weight room), donations (stadium). Details in `docs/design/season-and-career.md`.
+- Save format version 3 (old saves build facilities from the school's real grade on load).
+- Not yet: the stadium's crowd bonus (`Facilities.stadiumCrowdBonus`) is ready but not wired into the game-day crowd model; computer schools' facility grades stay at their data pack values.
+
 ## Version 0.2 (December 2026): Daniel's first feedback
 
 ### New or changed

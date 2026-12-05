@@ -162,7 +162,7 @@ class TendencyTest {
     /** Saves must survive app updates: this file was written by save version 2 with a game in progress. */
     @Test
     fun versionTwoSaveWithGameInProgressStillLoadsAndReplaysTheSame() {
-        val text = javaClass.classLoader!!.getResource("saves/v2.json")!!.readText()
+        val text = javaClass.classLoader!!.getResource("saves/v2-live-game.json")!!.readText()
         val c = SaveCodec.decode(text)
         assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
         assertEquals(null, c.userFilm)

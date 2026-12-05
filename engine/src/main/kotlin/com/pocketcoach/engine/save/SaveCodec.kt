@@ -27,7 +27,11 @@ object SaveCodec {
         // offseason steps and games in progress. Every new field has a
         // default that keeps an old save playing exactly as before (12-week season, generated teams).
         { it },
-        // 2 -> 3: custom playbook (plays drawn in the play editor). Defaults to empty.
+        // 2 -> 3: facility upgrades. Facilities are built from the school's data pack grade on first use.
+        { it },
+        // 3 -> 4: news section (stories, poll movement, preview-show pick records). Starts empty.
+        { it },
+        // 4 -> 5: custom playbook (plays drawn in the play editor). Defaults to empty.
         { it },
     )
 

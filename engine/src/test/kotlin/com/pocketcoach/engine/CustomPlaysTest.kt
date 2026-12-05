@@ -249,10 +249,10 @@ class CustomPlaysTest {
         assertEquals(1, back.customPlays.offense.size)
     }
 
-    /** Saves written before the play editor (save version 2) load with an empty custom playbook and keep playing. */
+    /** Saves written before the play editor (save version 4) load with an empty custom playbook and keep playing. */
     @Test
-    fun versionTwoSaveLoadsWithEmptyPlaybook() {
-        val text = javaClass.classLoader!!.getResource("saves/v2.json")!!.readText()
+    fun versionFourSaveLoadsWithEmptyPlaybook() {
+        val text = javaClass.classLoader!!.getResource("saves/v4.json")!!.readText()
         val c = SaveCodec.decode(text)
         assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
         assertTrue(c.customPlays.offense.isEmpty() && c.customPlays.defense.isEmpty())

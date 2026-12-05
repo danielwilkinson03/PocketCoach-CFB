@@ -95,6 +95,7 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
             else -> "Week ${c.week}"
         }
         Text(weekLabel.uppercase(), style = PcType.label)
+        ClinicTipCard(vm, Screen.Hub())
         if (game != null) {
             val oppId = game.opponentOf(c.userTeamId)
             val opp = c.info(oppId)
@@ -176,6 +177,10 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
             BigButton("Advance week", Modifier.fillMaxWidth(), gold = true) { vm.advanceWeek() }
         }
 
+        if (com.pocketcoach.engine.season.News.hasShow(c)) {
+            Gap(14.dp)
+            PreviewShowTeaser(vm, c)
+        }
         SectionLabel("Season goals")
         PcCard(Modifier.fillMaxWidth()) {
             c.goals.forEach { g -> KeyValue(g.text, Goals.progress(c, g)) }
@@ -183,12 +188,8 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
             Text("Hot seat", style = PcType.small)
             Meter(c.hotSeat, color = if (c.hotSeat >= 70) Pc.Bad else if (c.hotSeat >= 45) Pc.Gold else Pc.Good)
         }
-        if (c.lastWeekSummary.isNotEmpty() || c.news.isNotEmpty()) {
-            SectionLabel("Around the country")
-            PcCard(Modifier.fillMaxWidth()) {
-                (c.lastWeekSummary + c.news.take(6)).forEach { Text("• $it", style = PcType.small, modifier = Modifier.padding(vertical = 2.dp)) }
-            }
-        }
+        SectionLabel("News around the country")
+        NewsTeaser(vm, c)
         SectionLabel("Recruiting")
         val rst = com.pocketcoach.engine.season.Recruiting.state(c)
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Hub(HubTab.RECRUIT)) }) {
@@ -413,10 +414,20 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             }
             Text("Real = what the sport uses that year: 12 teams in 2026, 24 teams from 2027.", style = PcType.small.copy(color = Pc.Muted))
         }
+        SectionLabel("Coach's clinic")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Clinic(Screen.Hub(HubTab.CAREER))) }) {
+            Text("${vm.clinic.doneCount} of ${vm.clinic.total} lessons finished", style = PcType.bodyStrong)
+            Text("Lessons on every system, plus film-room reps for reading defenses.", style = PcType.small.copy(color = Pc.Muted))
+        }
         SectionLabel("Coaching staff")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Staff) }) {
             c.staff.sortedBy { it.role.ordinal }.forEach { co -> KeyValue("${co.role.label}: ${co.name}", "calling ${co.calling}") }
             Text("Tap to see your staff${if (c.role == com.pocketcoach.engine.model.Role.HC) " and hire coordinators" else ""}.", style = PcType.small.copy(color = Pc.Muted))
+        }
+        SectionLabel("Facilities")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Facilities) }) {
+            Text(facilitiesLine(c), style = PcType.bodyStrong)
+            Text("Tap to see your weight room, training room, indoor facility, football building and stadium${if (c.role == com.pocketcoach.engine.model.Role.HC) ", and fund upgrades" else ""}.", style = PcType.small.copy(color = Pc.Muted))
         }
         SectionLabel("Save")
         if (!confirmDelete) {

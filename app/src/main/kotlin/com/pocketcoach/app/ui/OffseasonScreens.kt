@@ -85,7 +85,7 @@ fun OffseasonScreen(vm: AppViewModel) {
     @Suppress("UNUSED_VARIABLE") val v = vm.version
     val st = Recruiting.state(c)
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader("${c.season + 1} offseason: ${c.offseasonStep.label}", onBack = null)
+        ScreenHeader("${c.season + 1} offseason: ${c.offseasonStep.label}", onBack = null, right = { SmallButton("News") { vm.go(Screen.News(Screen.Offseason)) } })
         // Calendar strip.
         Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             listOf(OffseasonStep.PORTAL_KEEP, OffseasonStep.PORTAL, OffseasonStep.SIGNING, OffseasonStep.SPRING).forEach { s ->
@@ -113,6 +113,8 @@ private fun androidx.compose.foundation.layout.ColumnScope.KeepStep(vm: AppViewM
         if (c.role == Role.HC) {
             Gap()
             BigButton("Coaching staff", Modifier.fillMaxWidth(), sub = staffLine(c)) { vm.go(Screen.Staff) }
+            Gap(6.dp)
+            BigButton("Facilities", Modifier.fillMaxWidth(), sub = facilitiesLine(c)) { vm.go(Screen.Facilities) }
         }
         SectionLabel("Players asking for more NIL")
         Text("Before the portal opens (January 2), breakout players want raises. Say no and they may enter the portal.", style = PcType.small)

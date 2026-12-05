@@ -69,6 +69,13 @@ fun PostGameScreen(vm: AppViewModel) {
                     Gap(6.dp)
                 }
             }
+            SectionLabel("Conditions")
+            PcCard(Modifier.fillMaxWidth()) {
+                Text(sim.conditions.summary(), style = FoType.small)
+                if (!sim.setup.neutralSite) Text("Crowd at the final whistle: ${sim.pulse.level.label.lowercase()}.", style = FoType.small)
+                val crowdFlags = sim.awayCrowdPenalties + sim.homeCrowdPenalties
+                if (crowdFlags > 0) Text("Crowd-noise penalties: ${sim.setup.away.info.abbr} ${sim.awayCrowdPenalties}, ${sim.setup.home.info.abbr} ${sim.homeCrowdPenalties}.", style = FoType.small)
+            }
             SectionLabel("Scoring")
             PcCard(Modifier.fillMaxWidth()) {
                 if (sim.scoringSummary.isEmpty()) Text("No scoring.", style = FoType.small)

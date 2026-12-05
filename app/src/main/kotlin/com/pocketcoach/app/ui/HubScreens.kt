@@ -184,6 +184,10 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                         report.edges.take(6).forEach { e -> EdgeRow(e.label, e.edge, flagged = e == worst && e.edge <= -5) }
                     }
                 }
+                val wx = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.conditions(c, game) }
+                val crowd = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.crowd(c, game, wx) }
+                Gap(4.dp)
+                ForecastLine(wx, crowd, userHome = home, neutral = game.neutral)
             }
             PrepPanel(c, act)
         } else {

@@ -106,6 +106,8 @@ fun GameScreen(vm: AppViewModel) {
         pending = sim.pending()
         val close = kotlin.math.abs(sim.homeScore - sim.awayScore) <= 8
         vm.sound.situation((if (sim.down == 3) 0.45f else if (sim.down == 4) 0.6f else 0.1f) + (if (sim.quarter >= 4 && close) 0.35f else 0f) + (if (sim.isRedZone) 0.15f else 0f))
+        vm.sound.crowdPulse(if (sim.setup.neutralSite) 0.35f else sim.pulse.percent / 100f, homeOffense = sim.possession == TeamSide.HOME)
+        if (pending is Pending.OffenseCall && (pending as Pending.OffenseCall).noise >= 0.8f) vm.haptics.crowdRumble((pending as Pending.OffenseCall).noise)
         if (pending is Pending.OffenseCall || pending is Pending.DefenseCall) vm.sound.betweenPlays()
         val p = pending
         playClock = if (sim.clockRunning) 40 else 25
@@ -160,7 +162,14 @@ fun GameScreen(vm: AppViewModel) {
         if (o != null) handle(o, bu, bo) else refreshPending()
     }
 
-    LaunchedEffect(Unit) { refreshPending() }
+    LaunchedEffect(Unit) {
+        val wx = sim.conditions
+        vm.sound.weather(
+            if (wx.indoor) 0f else when (wx.sky) { com.pocketcoach.engine.sim.Sky.RAIN -> 0.5f; com.pocketcoach.engine.sim.Sky.DOWNPOUR -> 1f; com.pocketcoach.engine.sim.Sky.SNOW -> 0.12f; else -> 0f },
+            if (wx.indoor) 0 else wx.windMph,
+        )
+        refreshPending()
+    }
 
     // Animation playback.
     LaunchedEffect(anim) {
@@ -224,6 +233,7 @@ fun GameScreen(vm: AppViewModel) {
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             ScoreBar(sim, shownClock, if (calling) playClock else null, onPause = { paused = true })
+            PulseStrip(sim)
             // Field
             val offInfo = if (anim != null) sim.team(animOffense).info else sim.offenseTeam.info
             val defInfo = if (anim != null) sim.team(animOffense.other()).info else sim.defenseTeam.info
@@ -249,6 +259,7 @@ fun GameScreen(vm: AppViewModel) {
             Box(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 8.dp, vertical = 6.dp).clip(RoundedCornerShape(10.dp))) {
                 val offSide = if (anim != null) animOffense else sim.possession
                 FieldView(dots, ball, ballOn, firstDown, teamColor(offInfo.primaryColor), teamColor(defInfo.primaryColor), sim.setup.home.info, offSide == TeamSide.HOME)
+                WeatherOverlay(sim.conditions)
                 Text(
                     lastText,
                     style = PcType.bodyStrong.copy(fontSize = 14.sp),
@@ -269,11 +280,19 @@ fun GameScreen(vm: AppViewModel) {
                 if (a != null) Text("…", style = PcType.body) else when (val p = pending) {
                     is Pending.OffenseCall -> {
                         p.advice?.let { AdviceLine(if (c.role == com.pocketcoach.engine.model.Role.HC) "OC" else "HC", it) }
+                        if (sim.userSide == TeamSide.AWAY && !sim.setup.neutralSite) {
+                            SilentCountChip(sim.silentCount, p.noise) {
+                                sim.setSilentCount(!sim.silentCount)
+                                vm.recordGame()
+                                vm.haptics.tick()
+                                refresh++
+                            }
+                        }
                         if (showRead) ReadLine(p.look.describe().joinToString(" · ")) { showRead = false } else ReadToggle { showRead = true }
-                        OffenseCarousel(nearGoal = sim.ballOn >= 85) { play, flipped, tempo ->
+                        Box(Modifier.crowdShake(p.noise)) { OffenseCarousel(nearGoal = sim.ballOn >= 85) { play, flipped, tempo ->
                             val elapsed = (if (sim.clockRunning) 40 else 25) - playClock
                             doSnap { sim.submitOffense(play.id, flipped, tempo, elapsed) }
-                        }
+                        } }
                     }
                     is Pending.DefenseCall -> {
                         p.advice?.let { AdviceLine(if (c.role == com.pocketcoach.engine.model.Role.HC) "DC" else "HC", it) }
@@ -297,7 +316,7 @@ fun GameScreen(vm: AppViewModel) {
                             BigButton("Punt", Modifier.weight(1f)) { fourth(FourthDownChoice.PUNT) }
                         }
                         Gap(8.dp)
-                        BigButton("Field goal", Modifier.fillMaxWidth(), enabled = p.fieldGoalDistance <= 65, sub = "${p.fieldGoalDistance} yards") {
+                        BigButton("Field goal", Modifier.fillMaxWidth(), enabled = p.fieldGoalDistance <= 65, sub = "${p.fieldGoalDistance} yards · about ${(sim.fgProbability() * 100).toInt()}%") {
                             fourth(FourthDownChoice.FIELD_GOAL)
                         }
                     }

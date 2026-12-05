@@ -95,6 +95,7 @@ private fun WeekTab(vm: AppViewModel, c: Career) {
             else -> "Week ${c.week}"
         }
         Text(weekLabel.uppercase(), style = PcType.label)
+        ClinicTipCard(vm, Screen.Hub())
         if (game != null) {
             val oppId = game.opponentOf(c.userTeamId)
             val opp = c.info(oppId)
@@ -416,6 +417,11 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             KeyValue("Coached by you", "${pros.count { it.coached }}")
             c.pros.lastSeason?.let { KeyValue("Super Bowl ${it.year}", com.pocketcoach.engine.season.Pros.teamName(it.champion)) }
             Text("Tap for draft history, pro careers and alumni who came home.", style = PcType.small.copy(color = Pc.Muted))
+        }
+        SectionLabel("Coach's clinic")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Clinic(Screen.Hub(HubTab.CAREER))) }) {
+            Text("${vm.clinic.doneCount} of ${vm.clinic.total} lessons finished", style = PcType.bodyStrong)
+            Text("Lessons on every system, plus film-room reps for reading defenses.", style = PcType.small.copy(color = Pc.Muted))
         }
         SectionLabel("Coaching staff")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Staff) }) {

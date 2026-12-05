@@ -20,9 +20,15 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch snapshot
+        # Put [history-only] in the commit message to skip the ESPN fetch and only refresh Wikipedia history.
+        if: "!contains(github.event.head_commit.message, '[history-only]')"
         run: |
           mkdir -p tools/datapack/raw
           python tools/datapack/fetch_espn.py 2>&1 | tee tools/datapack/raw/log.txt || true
+      - name: Fetch program history and rivalry records (Wikipedia)
+        run: |
+          mkdir -p tools/datapack/raw/history
+          python tools/datapack/fetch_history.py 2>&1 | tee tools/datapack/raw/history/log.txt || true
       - name: Commit snapshot back to this branch
         run: |
           git config user.name "github-actions"

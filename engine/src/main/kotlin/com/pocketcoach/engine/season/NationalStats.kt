@@ -30,11 +30,35 @@ enum class Stat(val label: String, val short: String) {
     DEF_INT("Interceptions", "INT"),
     ;
 
+    /** How an amount reads in a sentence: "1 sack", "212 rushing yards". */
+    fun amount(n: Int): String = when (this) {
+        PASS_ATT -> plural(n, "pass attempt")
+        PASS_CMP -> plural(n, "completion")
+        PASS_YDS -> plural(n, "passing yard")
+        PASS_TD -> plural(n, "passing touchdown")
+        INT_THROWN -> plural(n, "interception thrown", "interceptions thrown")
+        RUSH_ATT -> plural(n, "rush", "rushes")
+        RUSH_YDS -> plural(n, "rushing yard")
+        RUSH_TD -> plural(n, "rushing touchdown")
+        REC -> plural(n, "reception")
+        REC_YDS -> plural(n, "receiving yard")
+        REC_TD -> plural(n, "receiving touchdown")
+        TACKLES -> plural(n, "tackle")
+        SACKS -> plural(n, "sack")
+        DEF_INT -> plural(n, "interception")
+    }
+
     companion object {
         /** Categories that have record books and national leader boards. */
         val RECORDS = listOf(PASS_YDS, PASS_TD, RUSH_YDS, RUSH_TD, REC, REC_YDS, REC_TD, TACKLES, SACKS, DEF_INT)
     }
 }
+
+/** A count with the right noun: "1 touchdown", "3 touchdowns", "1,204 yards". */
+fun plural(n: Int, one: String, many: String = one + "s"): String = "${"%,d".format(n)} ${if (n == 1) one else many}"
+
+/** Ends a sentence without doubling a period after a name like "Jr." or an exclamation. */
+fun endSentence(s: String): String = if (s.endsWith(".") || s.endsWith("!") || s.endsWith("?")) s else "$s."
 
 /** One player's box score line from a game the user coached (real snap-by-snap stats), kept until the season closes. */
 @Serializable
@@ -112,6 +136,11 @@ object NationalStats {
     @Synchronized
     fun recordUserGame(c: Career, sim: GameSim, game: ScheduledGame) {
         val st = Honors.state(c)
+        // Last season's lines stay readable through the review and offseason; the first game of a new season drops them.
+        if (st.linesSeason != c.season) {
+            if (st.linesSeason != 0) st.userLines.clear()
+            st.linesSeason = c.season
+        }
         st.userLines.removeAll { it.week == game.week }
         val homeIds = sim.setup.home.players.map { it.id }.toSet()
         val awayIds = sim.setup.away.players.map { it.id }.toSet()
@@ -136,7 +165,7 @@ object NationalStats {
     fun table(c: Career): SeasonTable {
         val played = c.schedule.count { it.played }
         val st = Honors.state(c)
-        val key = "${c.worldSeed}|${c.season}|$played|${st.userLines.size}|${c.userTeamId}"
+        val key = "${c.worldSeed}|${c.season}|$played|${userLines(c).size}|${c.userTeamId}"
         cacheTable?.let { if (key == cacheKey) return it }
         val t = compute(c)
         cacheKey = key
@@ -144,13 +173,19 @@ object NationalStats {
         return t
     }
 
+    /** The real box-score lines of this season's user games (none once a new season has started). */
+    fun userLines(c: Career): List<GameLine> {
+        val st = Honors.state(c)
+        return if (st.linesSeason == 0 || st.linesSeason == c.season) st.userLines else emptyList()
+    }
+
     private fun compute(c: Career): SeasonTable {
         val rows = HashMap<String, StatRow>()
         val bests = HashMap<Pair<String, Stat>, GameMark>()
         val points = HashMap<String, TeamGameMark>()
         val margins = HashMap<String, TeamGameMark>()
-        val st = Honors.state(c)
-        val userWeeks = st.userLines.map { it.week }.toSet()
+        val lines = userLines(c)
+        val userWeeks = lines.map { it.week }.toSet()
 
         fun mark(key: String, gameStats: IntArray, week: Int, opp: String) {
             val team = PlayerKeys.team(key)
@@ -164,10 +199,12 @@ object NationalStats {
         }
 
         // The user's real games.
-        for ((week, lines) in st.userLines.groupBy { it.week }) {
-            for (l in lines) {
+        for ((week, weekLines) in lines.groupBy { it.week }) {
+            // Two players with the same name and position share a key: one game played, not two.
+            val counted = HashSet<String>()
+            for (l in weekLines) {
                 val r = rows.getOrPut(l.key) { StatRow(l.key, l.pos, l.year, l.ovr) }
-                r.games++
+                if (counted.add(l.key)) r.games++
                 for (i in l.v.indices) r.v[i] += l.v[i]
                 mark(l.key, l.v, week, l.oppId)
             }
@@ -259,6 +296,26 @@ object NationalStats {
 
     private fun talent(p: Player) = (p.overall / 75.0).let { it * it }
 
+    private fun ypc(p: Player?) = when (p?.position) { Position.WR -> 13.5; Position.TE -> 11.0; null -> 11.0; else -> 7.5 }
+
+    /**
+     * Hand out [count] scoring events by weight, never more to one player than he has touches ([touches]):
+     * nobody scores more touchdowns than he has catches or carries. Untracked players (null) take the rest.
+     */
+    private fun scoringEvents(rng: Random, count: Int, weights: List<Pair<Player?, Double>>, touches: Map<Player, Int>, add: (Player) -> Unit) {
+        val given = HashMap<Player, Int>()
+        repeat(count) {
+            val open = weights.filter { (p, w) -> w > 0 && (p == null || (touches[p] ?: 0) > (given[p] ?: 0)) }
+            val sum = open.sumOf { it.second }
+            if (sum <= 0) return
+            var roll = rng.nextDouble() * sum
+            for ((p, w) in open) {
+                roll -= w
+                if (roll <= 0) { if (p != null) { given[p] = (given[p] ?: 0) + 1; add(p) }; break }
+            }
+        }
+    }
+
     private fun offense(rng: Random, t: GameTeam, pts: Int, add: (Player, Stat, Int) -> Unit): OffBox {
         val qb = t.qb
         val rbs = t.starters(Position.RB, 2)
@@ -273,26 +330,44 @@ object NationalStats {
         val att = (passYds / ypa).roundToInt().coerceIn(12, 60)
         val cmpPct = (0.56 + (qb.ratings.shortAccuracy - 65) * 0.004 + gauss(rng) * 0.05).coerceIn(0.42, 0.8)
         val cmp = (att * cmpPct).roundToInt().coerceAtMost(att)
-        val ints = poisson(rng, (0.8 * (105 - qb.ratings.decisions) / 38.0).coerceIn(0.25, 1.6))
+        // About 1 pass in 60 is picked off for a careful passer, 1 in 25 for a reckless one (FBS averages about 1 in 40).
+        val intRate = (0.034 - (qb.ratings.decisions - 60) * 0.0005).coerceIn(0.014, 0.045)
+        val ints = poisson(rng, att * intRate).coerceAtMost(att - cmp)
         var passTd = 0
         var rushTd = 0
         repeat(tds) { if (rng.nextDouble() < passShare + 0.04) passTd++ else rushTd++ }
+        // A touchdown pass is a completion.
+        if (passTd > cmp) { rushTd += passTd - cmp; passTd = cmp }
         add(qb, Stat.PASS_ATT, att); add(qb, Stat.PASS_CMP, cmp); add(qb, Stat.PASS_YDS, passYds)
         add(qb, Stat.PASS_TD, passTd); add(qb, Stat.INT_THROWN, ints)
 
+        // Rushing: carries first, then yards by carries (faster backs gain more per carry), then touchdowns for ball carriers.
         val qbRun = when { qb.ratings.speed >= 80 -> 0.24; qb.ratings.speed >= 72 -> 0.13; else -> 0.05 }
         val rushW = listOf<Pair<Player?, Double>>(qb to qbRun, rbs[0] to 0.5 * talent(rbs[0]), rbs.getOrNull(1) to 0.26 * talent(rbs.getOrElse(1) { rbs[0] }), null to 0.14)
         val carries = (rushYds / 4.6).roundToInt().coerceIn(14, 55)
-        splitAmount(rng, carries, rushW) { p, n -> add(p, Stat.RUSH_ATT, n) }
-        splitAmount(rng, rushYds, rushW.map { (p, w) -> p to w * (if (p == null) 1.0 else 0.8 + p.ratings.speed / 250.0) }) { p, n -> add(p, Stat.RUSH_YDS, n) }
-        splitEvents(rng, rushTd, listOf(qb to qbRun * 1.4, rbs[0] to 0.6, rbs.getOrNull(1) to 0.2, null to 0.08)) { add(it, Stat.RUSH_TD, 1) }
+        val carriesBy = LinkedHashMap<Player, Int>()
+        splitAmount(rng, carries, rushW) { p, n -> if (n > 0) carriesBy[p] = (carriesBy[p] ?: 0) + n }
+        carriesBy.forEach { (p, n) -> add(p, Stat.RUSH_ATT, n) }
+        val untrackedCarries = (carries - carriesBy.values.sum()).coerceAtLeast(0)
+        splitAmount(rng, rushYds, carriesBy.map { (p, n) -> p as Player? to n * (0.8 + p.ratings.speed / 250.0) } + listOf(null to untrackedCarries * 1.0)) { p, n -> add(p, Stat.RUSH_YDS, n) }
+        if (rushTd > 0) {
+            val tdW = listOf<Pair<Player?, Double>>(qb to qbRun * 1.4, rbs[0] to 0.6, rbs.getOrNull(1) to 0.2, null to if (untrackedCarries > 0) 0.08 else 0.0)
+            scoringEvents(rng, rushTd, tdW, carriesBy) { add(it, Stat.RUSH_TD, 1) }
+        }
 
+        // Receiving: catches first, then yards by catches (receivers gain more per catch than backs), then touchdowns for players who caught one.
         val recW = listOf<Pair<Player?, Double>>(
             wrs.getOrNull(0) to 0.3, wrs.getOrNull(1) to 0.2, wrs.getOrNull(2) to 0.13, te to 0.14, rbs[0] to 0.08, rbs.getOrNull(1) to 0.03,
         ).map { (p, w) -> p to if (p == null) 0.0 else w * talent(p) } + listOf(null to 0.12)
-        splitAmount(rng, cmp, recW) { p, n -> add(p, Stat.REC, n) }
-        splitAmount(rng, passYds, recW.map { (p, w) -> p to w * when (p?.position) { Position.WR -> 1.15; Position.TE -> 0.95; null -> 0.9; else -> 0.6 } }) { p, n -> add(p, Stat.REC_YDS, n) }
-        splitEvents(rng, passTd, recW.map { (p, w) -> p to w * (if (p?.position == Position.TE) 1.25 else 1.0) }) { add(it, Stat.REC_TD, 1) }
+        val catchesBy = LinkedHashMap<Player, Int>()
+        splitAmount(rng, cmp, recW) { p, n -> if (n > 0) catchesBy[p] = (catchesBy[p] ?: 0) + n }
+        catchesBy.forEach { (p, n) -> add(p, Stat.REC, n) }
+        val untrackedCatches = (cmp - catchesBy.values.sum()).coerceAtLeast(0)
+        splitAmount(rng, passYds, catchesBy.map { (p, n) -> p as Player? to n * ypc(p) } + listOf(null to untrackedCatches * ypc(null))) { p, n -> add(p, Stat.REC_YDS, n) }
+        if (passTd > 0) {
+            val tdW = recW.map { (p, w) -> p to w * (if (p?.position == Position.TE) 1.25 else 1.0) }.map { (p, w) -> p to if (p == null) (if (untrackedCatches > 0) w else 0.0) else w }
+            scoringEvents(rng, passTd, tdW, catchesBy) { add(it, Stat.REC_TD, 1) }
+        }
         return OffBox(att, carries, ints)
     }
 

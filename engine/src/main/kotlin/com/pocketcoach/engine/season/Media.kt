@@ -105,6 +105,8 @@ class MediaState(
     var firedUpGame: Int = -1,
     val storylines: MutableList<Storyline> = mutableListOf(),
     var nextStoryId: Int = 1,
+    /** Players promised a starting job this season ("Give him a bigger role"): kept atop the depth chart each week. */
+    val pinned: MutableList<Int> = mutableListOf(),
 )
 
 /**
@@ -128,6 +130,7 @@ object Media {
         m.press = null
         m.pledge = null
         m.firedUpGame = -1
+        m.pinned.clear()
         m.storylines.removeAll { !it.active || it.season < c.season }
         val rank = c.userSeason.rank
         val expected = rank in 1..25
@@ -165,6 +168,8 @@ object Media {
         val oppRank: Int,
         val rivalry: String,
         val stats: Map<Int, StatLine>,
+        /** Your players who were in the starting lineup at kickoff. */
+        val starters: Set<Int> = emptySet(),
     )
 
     fun context(c: Career, game: ScheduledGame, sim: GameSim): GameContext {
@@ -173,7 +178,13 @@ object Media {
         val them = if (home) sim.awayScore else sim.homeScore
         val oppId = game.opponentOf(c.userTeamId)
         val ids = c.roster.map { it.id }.toSet()
-        return GameContext(us > them, us, them, oppId, c.ts(oppId)?.rank ?: 0, game.rivalry, sim.playerStats.filterKeys { it in ids })
+        val team = if (home) sim.setup.home else sim.setup.away
+        // Starters as the depth chart sent them out, not the backups who finish a blowout.
+        val resting = team.resting
+        team.resting = false
+        val starters = Position.entries.flatMap { pos -> team.starters(pos, RosterGen.startersAt(pos)).map { it.id } }.toSet()
+        team.resting = resting
+        return GameContext(us > them, us, them, oppId, c.ts(oppId)?.rank ?: 0, game.rivalry, sim.playerStats.filterKeys { it in ids }, starters)
     }
 
     /** Right after the user's game: pay off promises and move storylines along (before the week advances). */
@@ -351,7 +362,9 @@ object Media {
         a.playerId?.let { setMorale(c, it, a.playerMorale) }
         a.otherPlayerId?.let { setMorale(c, it, a.otherMorale) }
         a.pledge?.let { c.media.pledge = it }
-        if (a.firesUpOpponent) c.media.firedUpGame = c.season * 100 + c.week
+        // Keyed to your next game, even when the podium comes before a bye week.
+        if (a.firesUpOpponent) c.media.firedUpGame = c.season * 100 +
+            (c.schedule.filter { it.involves(c.userTeamId) && !it.played && it.week >= c.week }.minOfOrNull { it.week } ?: c.week)
         if (a.quote.isNotBlank()) {
             c.news.add(0, "${c.userTeam.school} ${c.role.label}: \"${a.quote}\"")
             News.yourTeam(c, "\"${a.quote}\"", "${c.userTeam.school}'s ${c.role.longLabel.lowercase()} at the podium, asked: ${q.text}")
@@ -379,6 +392,9 @@ object Media {
             s.active = false
             s.chapters += "The buzz fades."
         }
+        // A starting job promised earlier this season stays his (the weekly automatic lineup would otherwise undo it).
+        m.pinned.retainAll { id -> c.roster.any { it.id == id } }
+        for (id in m.pinned) c.roster.firstOrNull { it.id == id && !it.injured }?.let { moveToTop(c, it) }
         // Players who left the roster end their stories.
         val ids = c.roster.map { it.id }.toSet()
         m.storylines.filter { it.active && it.playerId !in ids }.forEach { it.active = false }
@@ -428,7 +444,7 @@ object Media {
         // The road back: a starter coming back from a long injury.
         c.roster.filter { it.injuryWeeks >= 3 && it.overall >= 65 && it.id !in busy && (StoryKind.COMEBACK to it.id) !in had }
             .maxByOrNull { it.overall }?.let { p ->
-                candidates += { story(c, StoryKind.COMEBACK, p, "${p.name} begins the road back from injury. Doctors say ${p.injuryWeeks} weeks.") }
+                candidates += { story(c, StoryKind.COMEBACK, p, "${p.name} begins the road back from injury. Doctors say ${plural(p.injuryWeeks, "week")}.") }
             }
         // Breakout watch: a young player with a lot of room to grow who's getting snaps.
         if (m.storylines.count { it.kind == StoryKind.BREAKOUT && it.season == c.season } < 2) c.roster.filter { it.year in setOf(ClassYear.FR, ClassYear.SO) && it.id in starters && it.potential - it.overall >= 8 && it.id !in busy && (StoryKind.BREAKOUT to it.id) !in had && it.position.side != Side.SPECIAL }
@@ -471,11 +487,16 @@ object Media {
             when (s.kind) {
                 StoryKind.HEISMAN -> {
                     if (line != null) { s.yards += yards(line); s.touchdowns += tds(line) }
+                    // The whole season, not just the weeks since the story began.
+                    NationalStats.table(c).rows[PlayerKeys.of(c.userTeamId, p)]?.let { r ->
+                        s.yards = r[Stat.PASS_YDS] + r[Stat.RUSH_YDS] + r[Stat.REC_YDS]
+                        s.touchdowns = r[Stat.PASS_TD] + r[Stat.RUSH_TD] + r[Stat.REC_TD]
+                    }
                     if (line != null && bigGame(p.position, line)) {
                         s.stage++
                         s.quietWeeks = 0
                         c.reputation = (c.reputation + 1).coerceAtMost(100)
-                        s.chapters += "Another big day: ${statText(line)}. Season: ${s.yards} yards, ${s.touchdowns} TD."
+                        s.chapters += "Another big day: ${statText(line)}. Season: ${plural(s.yards, "yard")}, ${s.touchdowns} TD."
                         if (s.stage >= 4) {
                             s.active = false
                             s.chapters += "${p.name} is the Heisman front-runner. Recruits across the country are watching your program."
@@ -522,9 +543,10 @@ object Media {
                 StoryKind.SENIOR_DAY -> {
                     s.active = false
                     s.choices = emptyList()
-                    s.chapters += if (s.stage == 1) {
+                    s.chapters += if (s.stage == 1 && p.id in ctx.starters) {
                         if (ctx.won) "${p.name} started on Senior Day and went out a winner." else "${p.name} started on Senior Day. The result didn't follow, but nobody will forget it."
-                    } else "Senior Day came and went."
+                    } else if (s.stage == 1) "${p.name} was honored on Senior Day, but the lineup changed and he didn't start."
+                    else "Senior Day came and went."
                 }
                 StoryKind.TRANSFER_RUMOR -> if (s.choices.isEmpty()) s.active = false
             }
@@ -549,8 +571,8 @@ object Media {
             StoryKind.TRANSFER_RUMOR -> {
                 s.active = false
                 when (choice) {
-                    0 -> { p?.let { setMorale(c, it.id, 0, neutral = true) }; c.chemistry = (c.chemistry + 1).coerceAtMost(100); s.chapters += "You sat down with ${s.playerName}. He's staying put for now." }
-                    1 -> { p?.let { promote(c, it); setMorale(c, it.id, 1) }; s.chapters += "${s.playerName} moves into the starting lineup. Rumors over." }
+                    0 -> { p?.let { setMorale(c, it.id, 0, neutral = true) }; c.chemistry = (c.chemistry + 1).coerceAtMost(100); s.chapters += "${endSentence("You sat down with ${s.playerName}")} He's staying put for now." }
+                    1 -> { p?.let { promote(c, it); setMorale(c, it.id, 1); if (it.id !in c.media.pinned) c.media.pinned += it.id }; s.chapters += "${s.playerName} moves into the starting lineup. Rumors over." }
                     else -> { c.chemistry = (c.chemistry + 2).coerceAtMost(100); s.chapters += "You told reporters it's his decision. He's still unhappy and could enter the portal." }
                 }
             }
@@ -561,7 +583,7 @@ object Media {
     // ---------- helpers ----------
 
     private fun report(c: Career, headline: String, body: String, big: Boolean = false) {
-        c.news.add(0, "$headline. $body")
+        c.news.add(0, "${endSentence(headline)} $body")
         News.yourTeam(c, headline, body, big)
     }
 
@@ -595,7 +617,7 @@ object Media {
     fun statText(s: StatLine): String = buildList {
         if (s.passAtt > 0) add("${s.passComp}/${s.passAtt}, ${s.passYds} pass yds, ${s.passTd} TD")
         if (s.rushAtt > 0 && (s.rushYds >= 20 || s.passAtt == 0)) add("${s.rushYds} rush yds${if (s.rushTd > 0) ", ${s.rushTd} TD" else ""}")
-        if (s.rec > 0) add("${s.rec} catches, ${s.recYds} yds${if (s.recTd > 0) ", ${s.recTd} TD" else ""}")
+        if (s.rec > 0) add("${plural(s.rec, "catch", "catches")}, ${s.recYds} yds${if (s.recTd > 0) ", ${s.recTd} TD" else ""}")
     }.joinToString("; ")
 
     private fun setMorale(c: Career, id: Int, delta: Int, neutral: Boolean = false) {
@@ -616,15 +638,27 @@ object Media {
         SeasonEngine.refreshUserRatings(c)
     }
 
-    /** Move a player to the top of his position's depth chart; the man he replaces is unhappy. */
+    /**
+     * Move a player to the top of his position's depth chart; the man he replaces is unhappy. The depth chart is then
+     * marked as set for the week, so the automatic lineup before kickoff doesn't quietly undo the promotion (the rest
+     * of the chart gets the usual automatic lineup first).
+     */
     private fun promote(c: Career, p: Player) {
+        val before = WeekPlanner.ordered(c, p.position).map { it.id }
+        val replaced = before.take(RosterGen.startersAt(p.position)).lastOrNull { it != p.id }
+        val ids = moveToTop(c, p)
+        if (replaced != null && replaced !in ids.take(RosterGen.startersAt(p.position))) setMorale(c, replaced, -1)
+    }
+
+    private fun moveToTop(c: Career, p: Player): List<Int> {
+        if (!c.prep.depthSet) WeekPlanner.bestLineup(c)
+        c.prep.depthSet = true
         val ids = WeekPlanner.ordered(c, p.position).map { it.id }.toMutableList()
-        val replaced = ids.take(RosterGen.startersAt(p.position)).lastOrNull { it != p.id }
         ids.remove(p.id)
         ids.add(0, p.id)
         c.depth[p.position] = ids
-        if (replaced != null && replaced !in ids.take(RosterGen.startersAt(p.position))) setMorale(c, replaced, -1)
         SeasonEngine.refreshUserRatings(c)
+        return ids
     }
 
     private fun boostRecruits(c: Career, all: Int, playingTime: Int) {

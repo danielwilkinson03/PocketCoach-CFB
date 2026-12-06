@@ -82,7 +82,9 @@ class HonorsTest {
         // Real national records still stand after one season (they're hard to beat).
         val fbs = Honors.book(c, RecordMark.FBS, RecordScope.CAREER)
         assertTrue(fbs.first { it.label == Stat.REC_YDS.label }.real)
-        assertTrue(st.userLines.isEmpty(), "game lines cleared at season end")
+        // The user's real box scores are kept through the review, so the stat tables don't change after the awards.
+        assertTrue(st.userLines.isNotEmpty(), "game lines kept until next season")
+        assertEquals(c.season, st.linesSeason)
         assertTrue(st.legacies.isNotEmpty())
     }
 

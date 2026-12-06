@@ -6,10 +6,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -36,6 +40,31 @@ fun AccessibilityCard(vm: AppViewModel) {
             else "Swaps red and green for colors everyone can tell apart, and adds shapes to the play art.",
             style = FoType.small.copy(color = Fo.Muted),
         )
+    }
+}
+
+/**
+ * Sound and vibration. Phone-wide (not per save, since December 2026), so the same card sits on the title
+ * screen (for exhibitions, scenarios and Historic Moments) and in the Career tab's settings.
+ */
+@Composable
+fun SoundCard(vm: AppViewModel) {
+    val prefs = vm.prefs
+    PcCard(Modifier.fillMaxWidth()) {
+        ToggleRow("Vibration", prefs.vibration) { on -> prefs.setVibration(on); vm.applyAudio() }
+        ToggleRow("Crowd and band sound", prefs.sound) { on -> prefs.setSound(on); vm.applyAudio() }
+        // While dragging only the live sound changes; the setting is saved once, when the finger lifts.
+        var crowd by remember(prefs.crowdVolume) { mutableFloatStateOf(prefs.crowdVolume / 100f) }
+        var band by remember(prefs.bandVolume) { mutableFloatStateOf(prefs.bandVolume / 100f) }
+        Text("Crowd volume", style = FoType.small)
+        Slider(value = crowd, onValueChange = { f -> crowd = f; vm.sound.crowdVolume = f },
+            onValueChangeFinished = { prefs.setCrowdVolume((crowd * 100).toInt()); vm.applyAudio() },
+            colors = SliderDefaults.colors(thumbColor = Fo.Gold, activeTrackColor = Fo.Gold))
+        Text("Band volume", style = FoType.small)
+        Slider(value = band, onValueChange = { f -> band = f; vm.sound.bandVolume = f },
+            onValueChangeFinished = { prefs.setBandVolume((band * 100).toInt()); vm.applyAudio() },
+            colors = SliderDefaults.colors(thumbColor = Fo.Gold, activeTrackColor = Fo.Gold))
+        Text("These apply on this phone to every career and to quick games.", style = FoType.small.copy(color = Fo.Muted))
     }
 }
 

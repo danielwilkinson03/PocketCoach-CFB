@@ -110,6 +110,13 @@ object ClinicLessons {
                 )),
             ),
             ClinicPage(
+                "Sound and vibration",
+                listOf(
+                    "Under \"Sound and vibration\" on the title screen or the Career tab, turn vibration and the crowd and band on or off, and set the crowd and band volume.",
+                    "These belong to your phone, not to one career, so they apply to every career, exhibition, scenario and Historic Moment. Volume is saved when you lift your finger off the slider.",
+                ),
+            ),
+            ClinicPage(
                 "Your school's colors and the app icon",
                 listOf(
                     "Once you take a job, every screen away from the field wears your school's colors: the top bar, the stripe under it, buttons, tabs and charts. Change schools and the colors follow you.",

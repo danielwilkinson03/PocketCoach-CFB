@@ -295,7 +295,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // Keep the chosen home-screen icon after an update that changes the icon set (off the main thread).
         prefs.iconTeam?.let { team -> applyIcon(team) }
         career = store.load(slot)
-        career?.let { applySettings(it) }
+        // Sound and vibration are phone-wide now: the first run after the update copies them from the last career.
+        prefs.seedAudio(career?.settings)
+        applyAudio()
     }
 
     override fun onCleared() {
@@ -303,12 +305,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         super.onCleared()
     }
 
-    private fun applySettings(c: Career) {
-        haptics.enabled = c.settings.vibration
-        sound.crowdVolume = c.settings.crowdVolume / 100f
-        sound.bandVolume = c.settings.bandVolume / 100f
-        sound.enabled = c.settings.sound
-    }
+    /** Push the phone-wide sound and vibration settings ([AppPrefs]) into [sound] and [haptics]. */
+    fun applyAudio() = prefs.applyAudio(sound, haptics)
 
     /** Where the depth chart's back button goes: the hub tab it was opened from. */
     var depthChartBack by mutableStateOf<Screen>(Screen.Hub())
@@ -329,7 +327,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun update(block: (Career) -> Unit) {
         val c = career ?: return
         block(c)
-        applySettings(c)
         version++
         store.save(slot, c)
         slots = store.slots()
@@ -346,7 +343,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         slot = s
         store.lastSlot = s
         career = c
-        applySettings(c)
         version++
         val resumed = SeasonEngine.resumeLiveGame(c)
         if (resumed != null) {
@@ -381,7 +377,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         game = null
         store.save(slot, c)
         slots = store.slots()
-        applySettings(c)
         version++
         screen = Screen.Hub()
     }

@@ -244,15 +244,25 @@ object Rivalries {
             val snapped = if (s.streakTeam == loser) s.streak else 0
             if (winner == s.a) s.winsA++ else s.winsB++
             if (s.streakTeam == winner) s.streak++ else { s.streakTeam = winner; s.streak = 1 }
-            if (s.streak > s.longest) { s.longest = s.streak; s.longestTeam = winner; s.longestYears = "${c.season - s.streak + 1}-${c.season}" }
+            s.meetings += Meeting(c.season, winner, ws, ls, if (g.neutral) "" else g.homeId)
+            if (s.meetings.size > 40) s.meetings.removeAt(0)
+            if (s.streak > s.longest) {
+                // Teams can meet twice in a season (a title-game or bowl rematch), so the streak's first year comes from
+                // the meetings, not from counting back one season per win.
+                val start = if (s.meetings.size >= s.streak) s.meetings[s.meetings.size - s.streak].season
+                    else c.season - s.streak + 1
+                s.longest = s.streak; s.longestTeam = winner
+                s.longestYears = if (start == c.season) "${c.season}" else "$start-${c.season}"
+            }
             s.lastYear = c.season
             s.lastScore = "${c.info(winner).school} $ws, ${c.info(loser).school} $ls"
             if (ws - ls > s.bigWinMargin) { s.bigWinMargin = ws - ls; s.bigWinTeam = winner; s.bigWinText = "${c.info(winner).school}, $ws-$ls (${c.season})" }
-            s.meetings += Meeting(c.season, winner, ws, ls, if (g.neutral) "" else g.homeId)
-            if (s.meetings.size > 40) s.meetings.removeAt(0)
-            if (s.trophy.isNotEmpty()) s.holder = winner
+            // A trophy goes only with the rivalry game itself: a rematch in a title game, bowl or playoff counts in the
+            // series record but leaves the trophy where it is.
+            val trophyGame = s.trophy.isNotEmpty() && g.label.isEmpty()
+            if (trophyGame) s.holder = winner
             val user = c.userTeamId
-            if (s.trophy.isNotEmpty()) {
+            if (trophyGame) {
                 val changed = oldHolder.isNotEmpty() && oldHolder != winner
                 if (winner == user) {
                     st.trophyCase += TrophyWin(c.season, s.trophy, user, loser, c.role, "$ws-$ls", won = changed || oldHolder.isEmpty())
@@ -318,6 +328,8 @@ object Rivalries {
         val st = state(c)
         if (st.closedSeason >= c.season) return
         st.closedSeason = c.season
+        // Only this season's games could still be offered twice; older keys just grow the save.
+        st.counted.removeAll { !it.startsWith("${c.season}-") }
         for (t in c.teams) {
             val p = st.programs[t.id] ?: continue
             if (t.confChampion && c.season !in p.confTitles) p.confTitles += c.season

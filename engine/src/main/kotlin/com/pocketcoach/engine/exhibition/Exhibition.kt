@@ -224,7 +224,8 @@ object Exhibition {
 
     /** Record a finished daily moment: the streak grows on a win the day after the last one, otherwise restarts. */
     fun recordDaily(save: ExhibitionSave, epochDay: Long, won: Boolean) {
-        if (save.dailyLastDay == epochDay) return
+        // Only a new day counts: a phone clock set back (or a replay of an earlier day) never adds to the streak.
+        if (save.dailyLastDay >= 0 && epochDay <= save.dailyLastDay) return
         save.dailyStreak = if (!won) 0 else if (save.dailyLastDay == epochDay - 1 && save.dailyLastWon) save.dailyStreak + 1 else 1
         save.dailyBestStreak = maxOf(save.dailyBestStreak, save.dailyStreak)
         save.dailyLastDay = epochDay

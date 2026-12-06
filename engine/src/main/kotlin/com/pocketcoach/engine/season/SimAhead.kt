@@ -31,7 +31,7 @@ object SimAhead {
         val rank = c.ts(opp.id)?.rank ?: 0
         return when {
             c.phase == SeasonPhase.CONF_CHAMP -> "Conference title game $where ${opp.school} is up next."
-            c.phase == SeasonPhase.POSTSEASON -> "${g.label.ifBlank { "Postseason game" }} $where ${opp.school} is up next."
+            c.phase == SeasonPhase.POSTSEASON -> "${g.label.ifBlank { g.rivalry.ifBlank { "Postseason game" } }} $where ${opp.school} is up next."
             g.rivalry.isNotBlank() -> "Rivalry week: ${g.rivalry} $where ${opp.school}."
             rank in 1..25 -> "Big game: $where No. $rank ${opp.school}."
             else -> null

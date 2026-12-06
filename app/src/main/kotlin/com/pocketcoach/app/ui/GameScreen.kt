@@ -20,7 +20,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -87,14 +94,25 @@ fun GameScreen(vm: AppViewModel) {
     var animOffense by remember { mutableStateOf(TeamSide.AWAY) }
     var frame by remember { mutableFloatStateOf(0f) }
     var skip by remember { mutableStateOf(false) }
-    var lastText by remember { mutableStateOf(if (sim.setup.start != null && sim.actions.isEmpty()) "${sim.log.lastOrNull() ?: ""} Your call, coach." else "Kickoff! Good luck, coach.") }
+    var lastText by remember {
+        mutableStateOf(
+            when {
+                sim.setup.start != null && sim.actions.isEmpty() -> "${sim.log.lastOrNull() ?: ""} Your call, coach."
+                sim.actions.isNotEmpty() -> "Resuming the game. ${sim.log.lastOrNull() ?: ""}".trim()
+                else -> "Kickoff! Good luck, coach."
+            }
+        )
+    }
     val log = remember { mutableStateListOf<String>() }
     var paused by remember { mutableStateOf(false) }
     var playClock by remember { mutableIntStateOf(40) }
     var shownClock by remember { mutableIntStateOf(sim.clock) }
     var showRead by remember { mutableStateOf(true) }
-    var halftime by remember { mutableStateOf(false) }
+    // Follows the game itself, so halftime also shows after a 4th-down kick ends the half or when a saved game resumes there.
+    var halftime by remember { mutableStateOf(sim.atHalftime) }
     var busy by remember { mutableStateOf(false) }
+    /** When the last snap the user tapped finished; a queued second tap right after is dropped. */
+    var lastUserSnapEnd by remember { mutableLongStateOf(0L) }
     var lastPicture by remember { mutableStateOf<List<Dot>>(emptyList()) }
     var pendingPlay by remember { mutableStateOf<SnapOutcome?>(null) }
     var pendingGood by remember { mutableStateOf(false) }
@@ -116,6 +134,22 @@ fun GameScreen(vm: AppViewModel) {
     val frozen = paused || replayRec != null
 
     BackHandler { if (replayRec != null) replayRec = null else paused = true }
+
+    // Leaving the app (home button, phone locked, a call) pauses the game, so clocks and computer snaps stop.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) paused = true
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    // The screen stays on while a game is open.
+    val view = LocalView.current
+    DisposableEffect(view) {
+        view.keepScreenOn = true
+        onDispose { view.keepScreenOn = false }
+    }
 
     fun userGood(o: SnapOutcome, beforeUser: Int, beforeOpp: Int): Boolean {
         val us = sim.score(sim.userSide); val them = sim.score(sim.userSide.other())
@@ -139,6 +173,7 @@ fun GameScreen(vm: AppViewModel) {
             is Pending.DefenseCall -> lastPicture = p.picture.map { Dot(it.first, it.second, it.third) }
             else -> {}
         }
+        halftime = sim.atHalftime
         refresh++
     }
 
@@ -166,22 +201,43 @@ fun GameScreen(vm: AppViewModel) {
         }
     }
 
-    fun doSnap(block: () -> SnapOutcome) {
-        if (busy) return
-        val bu = sim.score(sim.userSide); val bo = sim.score(sim.userSide.other())
-        val o = block()
-        vm.recordGame()
-        if (sim.atHalftime) halftime = true
-        handle(o, bu, bo)
+    /** True when a user tap should be ignored: a play is running, or it's a queued double tap. */
+    fun tapBlocked(): Boolean =
+        busy || anim != null || android.os.SystemClock.elapsedRealtime() - lastUserSnapEnd < 500
+
+    /** Run one snap. [user] taps are dropped while a play runs or right after the last one (double taps). */
+    fun doSnap(user: Boolean = true, block: () -> SnapOutcome) {
+        if (busy || (user && tapBlocked())) return
+        busy = true
+        try {
+            val bu = sim.score(sim.userSide); val bo = sim.score(sim.userSide.other())
+            val o = block()
+            // The game wasn't waiting for this input (a stray or repeated tap): nothing happened, just re-read what it wants.
+            if (o.ignored) { refreshPending(); return }
+            vm.recordGame()
+            if (sim.atHalftime) halftime = true
+            handle(o, bu, bo)
+        } finally {
+            // With an animation queued, the playback effect clears busy when the play has been shown.
+            if (anim == null) busy = false
+            if (user) lastUserSnapEnd = android.os.SystemClock.elapsedRealtime()
+        }
     }
 
     /** 4th-down kick choice. As OC it's only a suggestion and the head coach may still go for it. */
     fun fourth(choice: FourthDownChoice) {
-        val bu = sim.score(sim.userSide); val bo = sim.score(sim.userSide.other())
-        val o = sim.decideFourth(choice)
-        sim.lastSuggestion?.let { lastText = it }
-        vm.recordGame()
-        if (o != null) handle(o, bu, bo) else refreshPending()
+        if (tapBlocked()) return
+        busy = true
+        try {
+            val bu = sim.score(sim.userSide); val bo = sim.score(sim.userSide.other())
+            val o = sim.decideFourth(choice)
+            sim.lastSuggestion?.let { lastText = it }
+            vm.recordGame()
+            if (o != null) handle(o, bu, bo) else refreshPending()
+        } finally {
+            if (anim == null) busy = false
+            lastUserSnapEnd = android.os.SystemClock.elapsedRealtime()
+        }
     }
 
     LaunchedEffect(Unit) {
@@ -227,7 +283,7 @@ fun GameScreen(vm: AppViewModel) {
         if (pending !is Pending.Auto) return@LaunchedEffect
         delay(if (fast) 250 else 550)
         val watch = !sim.userCallsCurrentSide && sim.mode == PlayMode.FULL && isHc
-        doSnap { sim.simNext(withAnimation = watch) }
+        doSnap(user = false) { sim.simNext(withAnimation = watch) }
     }
 
     // Real-time play clock and game clock while the user chooses.
@@ -240,11 +296,11 @@ fun GameScreen(vm: AppViewModel) {
             if (sim.clockRunning && shownClock > 0) shownClock--
             if (playClock in 1..5) vm.haptics.heartbeat(playClock <= 2)
             if (sim.clockRunning && shownClock <= 0) {
-                doSnap { sim.expireClock() }
+                doSnap(user = false) { sim.expireClock() }
                 break
             }
             if (playClock <= 0) {
-                doSnap { sim.delayOfGame() }
+                doSnap(user = false) { sim.delayOfGame() }
                 break
             }
         }
@@ -377,10 +433,13 @@ fun GameScreen(vm: AppViewModel) {
                         Gap(6.dp)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             BigButton("Go for it", Modifier.weight(1f)) {
-                                val o = sim.decideFourth(FourthDownChoice.GO)
-                                sim.lastSuggestion?.let { lastText = it }
-                                vm.recordGame()
-                                if (o != null) doSnap { o } else refreshPending()
+                                if (!tapBlocked()) {
+                                    val o = sim.decideFourth(FourthDownChoice.GO)
+                                    sim.lastSuggestion?.let { lastText = it }
+                                    vm.recordGame()
+                                    if (o != null) doSnap(user = false) { o } else refreshPending()
+                                    lastUserSnapEnd = android.os.SystemClock.elapsedRealtime()
+                                }
                             }
                             BigButton("Punt", Modifier.weight(1f)) { fourth(FourthDownChoice.PUNT) }
                         }
@@ -430,9 +489,11 @@ fun GameScreen(vm: AppViewModel) {
                     val left = sim.timeouts(sim.userSide)
                     Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
                         MiniChip("Timeout ($left left)", false, Modifier) {
-                            if (left > 0 && sim.clockRunning && sim.callTimeout(sim.userSide)) {
+                            // Not while a play is running: the clock is only stopped between snaps.
+                            if (!busy && anim == null && left > 0 && sim.clockRunning && sim.callTimeout(sim.userSide)) {
                                 lastText = "Timeout, ${sim.team(sim.userSide).info.abbr}. Clock stopped."
                                 vm.haptics.tick()
+                                vm.recordGame()
                                 refreshPending()
                             }
                         }
@@ -462,7 +523,7 @@ fun GameScreen(vm: AppViewModel) {
             val id = vm.clipIdOf(r)
             @Suppress("UNUSED_VARIABLE") val v = vm.version
             replayItemOf(r, sim, null, id)?.let { item ->
-                ReplayViewer(item, starred = vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replayRec = null }, startSpeed = if (r.highlightScore >= 40) 0.5f else 1f)
+                ReplayViewer(item, starred = if (vm.exhibition != null) null else vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replayRec = null }, startSpeed = if (r.highlightScore >= 40) 0.5f else 1f)
             }
         }
     }
@@ -621,12 +682,14 @@ internal fun AdviceLine(who: String, text: String) {
 
 @Composable
 internal fun ReadLine(text: String, onHide: () -> Unit) {
-    Text(text, style = PcType.small, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.clickable(onClick = onHide).padding(vertical = 2.dp))
+    Text(text, style = PcType.small, maxLines = 2, overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onHide).wrapContentHeight(Alignment.CenterVertically).padding(vertical = 2.dp))
 }
 
 @Composable
 private fun ReadToggle(onShow: () -> Unit) {
-    Text("Show pre-snap read", style = PcType.small.copy(color = Pc.Muted), modifier = Modifier.clickable(onClick = onShow).padding(vertical = 2.dp))
+    Text("Show pre-snap read", style = PcType.small.copy(color = Pc.Muted),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(onClick = onShow).wrapContentHeight(Alignment.CenterVertically).padding(vertical = 2.dp))
 }
 
 @Composable
@@ -634,8 +697,9 @@ internal fun MiniChip(text: String, selected: Boolean, modifier: Modifier, onCli
     if (LocalStudio.current) {
         // Front Office filter chip: outlined, selected one filled light.
         Box(
-            modifier.heightIn(min = 36.dp).clip(PanelShape).background(if (selected) Fo.Text else Fo.Navy)
-                .border(1.dp, if (selected) Fo.Text else Fo.Line, PanelShape).clickable(onClick = onClick).padding(horizontal = 10.dp),
+            // The touch area is 48 dp tall (style-guide minimum); the drawn chip stays 36 dp.
+            modifier.clickable(onClick = onClick).padding(vertical = 6.dp).heightIn(min = 36.dp).clip(PanelShape).background(if (selected) Fo.Text else Fo.Navy)
+                .border(1.dp, if (selected) Fo.Text else Fo.Line, PanelShape).padding(horizontal = 10.dp),
             contentAlignment = Alignment.Center,
         ) { Text(text, style = FoType.small.copy(color = if (selected) Fo.Navy else Fo.Text2, fontWeight = FontWeight.Medium), maxLines = 1) }
         return

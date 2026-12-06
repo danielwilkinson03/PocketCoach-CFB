@@ -3,6 +3,16 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## QA pass (December 2026)
+A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every scenario and Historic Moment, and a read of every app screen) and its fixes.
+- **Long careers**: other schools' rosters now age class by class (they used to turn into 50 freshmen with new names by season 5), so the draft keeps 257 picks, the Heisman is not always a freshman, your juniors no longer all turn pro, and a new job late in a career inherits a real roster.
+- **Game day**: the call grader can no longer change the live game or break a resume; drawn plays that could crash are caught in the editor; stray or repeated taps are ignored by the game; computer coaches use timeouts and kick last-second field goals; onside kicks only when the clock demands it; end-zone interceptions are touchbacks; you call two-point plays (and all of overtime 3 and later); sack numbers are realistic; box score player and team totals agree.
+- **Career rules**: the NIL budget is enforced and no longer starts in the red; injuries last as long as announced; bye-week practice counts; Army and Navy can reach the American title game; a fired coach always gets offers; staff hires that save money are always allowed; two kickers and punters stay on rosters; the matchup panel's win chances match the games.
+- **Awards, news and text**: careers no longer close early for linemen and kickers; no trivial "national records"; the show's Heisman watch, ranking arrows and analyst records are right; trophies only change hands in the rivalry game; Senior Day promotions stick; plural and punctuation slips fixed; save files grow more slowly.
+- **App**: the game pauses when you leave the app and the screen stays on; double taps can't advance twice; halftime always shows; depth-chart drag lands where you drop it; saves are written in the background; readable text on bright team colors; resumed games have sound; clear messages for a save that won't open.
+- Sim rules version 6: a game saved halfway through in an older build restarts from kickoff. Save format is still version 12.
+- Not done yet: turf colors for Boise State and Coastal Carolina are still set in app code (needs a data-pack field); sound and vibration settings live in the career save, so standalone games can't change them without a career; a head coach calling his own offense can't kick a field goal before 4th down; no kneel-down or spike.
+
 ## Exhibition games and scenarios (December 2026)
 - **Quick play on the title screen**: Exhibition and Scenarios buttons, plus a Resume card when a standalone game was left in progress. Standalone games never touch a career save (their own file, `exhibition.json`).
 - **Exhibition**: pick any two FBS teams (conference chips or Top 25, no typing), home / away / neutral site, who you call (offense, defense, both, or neither as head coach), and Full game / Key moments / Quick sim. Swap and Random matchup buttons. Both teams use their real ratings and rosters. Rematch or Done after the final.

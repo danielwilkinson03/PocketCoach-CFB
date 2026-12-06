@@ -212,7 +212,9 @@ object WeekPlanner {
 
     // ---------- after the game ----------
 
-    fun afterGame(c: Career, sim: GameSim, won: Boolean) {
+    /** After the user's game: fatigue, game injuries, morale. Returns the players injured in this game. */
+    fun afterGame(c: Career, sim: GameSim, won: Boolean): Set<Int> {
+        val hurt = mutableSetOf<Int>()
         val rng = Random(c.worldSeed + c.season * 7L + c.week * 3L)
         val starterIds = Position.entries.flatMap { pos -> ordered(c, pos).filter { !it.injured }.take(RosterGen.startersAt(pos)) }.map { it.id }.toSet()
         val injuries = mutableListOf<String>()
@@ -223,6 +225,7 @@ object WeekPlanner {
             var injury = p.injuryWeeks
             if (starter && injury == 0 && rng.nextDouble() < 0.018 * (110 - p.ratings.injury) / 50.0 * injuryFactor) {
                 injury = 1 + rng.nextInt(4)
+                hurt += p.id
                 injuries += "${p.name} (${p.position.label}) injured in the game, out $injury week${if (injury > 1) "s" else ""}."
             }
             // Morale: playing time vs talent, and winning.
@@ -240,14 +243,24 @@ object WeekPlanner {
         c.news.addAll(0, injuries)
         if (injuries.isNotEmpty()) bestLineupIfStarterHurt(c)
         SeasonEngine.refreshUserRatings(c)
+        return hurt
     }
 
-    fun recoverAndHeal(c: Career) {
+    /** Energy a player gets back between weeks (more in a bye week). */
+    const val WEEKLY_RECOVERY = 25
+    const val BYE_RECOVERY = 40
+
+    /**
+     * End of a week: energy comes back and injuries count down a week. Players hurt in this week's game
+     * ([hurtThisWeek]) start counting next week, so "out 1 week" means he misses the next game.
+     */
+    fun recoverAndHeal(c: Career, hurtThisWeek: Set<Int> = emptySet(), bye: Boolean = false) {
         val rng = Random(c.worldSeed + c.season * 89L + c.week)
         val fastHeal = Facilities.fastHealChance(c)
         c.roster = c.roster.map { p ->
             val extra = if (p.injuryWeeks > 1 && rng.nextDouble() < fastHeal) 1 else 0
-            p.copy(energy = min(100, p.energy + 25), injuryWeeks = max(0, p.injuryWeeks - 1 - extra))
+            val heal = if (p.id in hurtThisWeek) 0 else 1 + extra
+            p.copy(energy = min(100, p.energy + if (bye) BYE_RECOVERY else WEEKLY_RECOVERY), injuryWeeks = max(0, p.injuryWeeks - heal))
         }.toMutableList()
     }
 

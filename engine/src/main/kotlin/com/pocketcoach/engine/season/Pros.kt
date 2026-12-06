@@ -502,7 +502,8 @@ object Pros {
             Position.S -> listOf(n(part * 80 + gp), n(part * (1.8 + 2.2 * q)), n(part * (7 + 4 * q)), if (rng.nextDouble() < 0.1 * part) 1 else 0)
             Position.K -> {
                 val fga = if (gs > 0) n(32.0) else 0
-                listOf(n(fga * (0.82 + 0.08 * q).coerceAtMost(0.97)), fga, if (gs > 0) n(38.0) else 0, if (fga > 0) (48 + rng.nextInt(0, 9) + (4 * q).roundToInt()) else 0)
+                // He can't make more field goals than he tries.
+                listOf(n(fga * (0.82 + 0.08 * q).coerceAtMost(0.97)).coerceAtMost(fga), fga, if (gs > 0) n(38.0) else 0, if (fga > 0) (48 + rng.nextInt(0, 9) + (4 * q).roundToInt()) else 0)
             }
             Position.P -> {
                 val punts = if (gs > 0) n(66.0) else 0
@@ -546,7 +547,6 @@ object Pros {
         val st = state(c)
         if (st.boardSeason == c.season && st.board.isNotEmpty()) return
         val rng = Random(c.worldSeed + c.season * 6151L)
-        val packSeason = DataPackLoader.load().season
         data class Cand(val p: Player, val school: String, val mine: Boolean, val base: Double, val honors: String)
         val cands = mutableListOf<Cand>()
         val legacies = Honors.state(c).legacies.associateBy { it.key }
@@ -556,22 +556,22 @@ object Pros {
             cands += Cand(p, school, mine, baseGrade(p, rng) + honorBonus(leg), leg?.honors?.takeLast(3)?.joinToString(", ") ?: "")
         }
         st.userBoost = 0.0
+        // Computer juniors who turn pro: decided with their school's roster, so they are gone from it next season.
+        val earlyEntrants = mutableSetOf<Pair<String, Int>>()
         for (t in c.teams) {
-            val info = c.info(t.id)
-            val rating = TeamFactory.ratingFor(info, t.prestige, t.rating)
             if (t.id == c.userTeamId) continue
-            // Computer players grew through the season by the same rules as yours (see Development), so scouts
-            // grade everyone on one yardstick and your good development shows on the board.
-            val seed = c.worldSeed xor t.id.hashCode().toLong() xor (c.season * 131L)
-            val fresh = SeasonEngine.userRoster(info, rating, c.season, packSeason, seed, 0)
-            val roster = Development.growComputerRoster(fresh, seed, c.schedule.count { it.involves(t.id) })
-            roster.forEach { add(it, t.id, false) }
+            // The same players you saw on the field all season, grown by the same rules as yours (see Development),
+            // so scouts grade everyone on one yardstick and your good development shows on the board.
+            val roster = TeamFactory.aiRoster(c.info(t.id), c.worldSeed, c.season, t.prestige, ratingNow = t.rating, growthWeeks = c.schedule.count { it.involves(t.id) })
+            roster.players.forEach { add(it, t.id, false) }
+            roster.earlyEntrants.forEach { earlyEntrants += t.id to it }
         }
         c.roster.forEach { add(it, c.userTeamId, true) }
         // Normalize each position by the player at its usual draft count, then add positional value.
         val thresholds = QUOTA.mapValues { (pos, q) ->
             val sorted = cands.filter { it.p.position == pos }.map { it.base }.sortedDescending()
-            sorted.getOrElse(q - 1) { sorted.lastOrNull() ?: 70.0 }
+            // Never below the usual national bar, so a thin class can't make backups look like draft picks.
+            max(sorted.getOrElse(q - 1) { sorted.lastOrNull() ?: 70.0 }, CUTOFF_FLOOR[pos] ?: 80.0)
         }
         fun value(cd: Cand) = cd.base - thresholds[cd.p.position]!! + PREMIUM[cd.p.position]!!
         val ranked = cands.sortedByDescending { value(it) }.take(BOARD_SIZE)
@@ -579,8 +579,8 @@ object Pros {
             val pick = i + 1
             val declared: Boolean? = when {
                 cd.p.year == ClassYear.SR -> true
-                cd.mine -> if (roundOf(pick) <= 5) null else false
-                else -> rng.nextDouble() < declareChance(pick)
+                cd.mine -> if (effectiveRound(pick, value(cd)) <= 5) null else false
+                else -> (cd.school to cd.p.id) in earlyEntrants
             }
             prospect(i + 1, cd.p, cd.school, value(cd), pick, declared, cd.mine, cd.honors)
         }.toMutableList()
@@ -590,6 +590,12 @@ object Pros {
     }
 
     private const val BOARD_SIZE = 560
+
+    /** A little below the grade of the last player usually drafted at each position on a full national board. */
+    private val CUTOFF_FLOOR = mapOf(
+        Position.QB to 81.0, Position.RB to 80.0, Position.WR to 84.0, Position.TE to 80.0, Position.OL to 85.0, Position.DL to 84.0,
+        Position.LB to 83.0, Position.CB to 83.0, Position.S to 83.0, Position.K to 87.0, Position.P to 87.0,
+    )
 
     private fun prospect(id: Int, p: Player, school: String, value: Double, pick: Int, declared: Boolean?, mine: Boolean, honors: String = "") =
         DraftProspect(id, p.firstName, p.lastName, p.position, school, p.year, p.overall, p.potential, p.ratings.speed, p.devTrait,
@@ -617,14 +623,36 @@ object Pros {
             val v = baseGrade(p, rng) + honorBonus(leg) - (st.cutoffs[p.position] ?: 84.0) + PREMIUM[p.position]!!
             if (v < floor) continue
             val pick = st.board.count { it.declared != false && it.value > v } + 1
-            st.board += prospect(nextId++, p, c.userTeamId, v, pick, if (p.year == ClassYear.SR) true else if (roundOf(pick) <= 5) null else false, true,
+            st.board += prospect(nextId++, p, c.userTeamId, v, pick, if (p.year == ClassYear.SR) true else if (effectiveRound(pick, v) <= 5) null else false, true,
                 leg?.honors?.takeLast(3)?.joinToString(", ") ?: "")
         }
         rerank(st)
     }
 
-    /** Chance a junior turns pro, by where he's projected. */
-    private fun declareChance(pick: Int) = when (roundOf(pick)) { 1 -> 0.95; 2 -> 0.8; 3 -> 0.55; 4 -> 0.3; 5 -> 0.15; 6, 7 -> 0.08; else -> 0.02 }
+    /** Chance a junior turns pro, by the round he's projected in. */
+    private fun declareChance(round: Int) = when (round) { 1 -> 0.95; 2 -> 0.8; 3 -> 0.55; 4 -> 0.3; 5 -> 0.15; 6, 7 -> 0.08; else -> 0.02 }
+
+    /**
+     * The round a prospect is really projected in: his spot on the board, but never better than his grade says
+     * (a thin board can't turn a backup into a first-rounder). [value] is his board value (0 = the usual last
+     * player drafted at his position).
+     */
+    fun effectiveRound(pick: Int, value: Double): Int {
+        val byGrade = when {
+            value >= VALUE_ROUND[0] -> 1
+            value >= VALUE_ROUND[1] -> 2
+            value >= VALUE_ROUND[2] -> 3
+            value >= VALUE_ROUND[3] -> 4
+            value >= VALUE_ROUND[4] -> 5
+            value >= VALUE_ROUND[5] -> 6
+            value >= VALUE_ROUND[6] -> 7
+            else -> 8
+        }
+        return max(roundOf(pick), byGrade)
+    }
+
+    /** Lowest board value usually seen in each round on a full national board (a little below it, to be safe). */
+    private val VALUE_ROUND = listOf(3.0, 1.5, 0.5, -0.5, -1.5, -2.5, -4.0)
 
     /** Projections only count players who are in the draft (or might be). */
     private fun rerank(st: ProState) {
@@ -645,7 +673,7 @@ object Pros {
         if (d.declared != null || d.askedToStay) return "${d.name} has already decided."
         d.askedToStay = true
         val p = c.roster.firstOrNull { it.id == d.playerId }
-        var chance = when (d.projRound) { 1 -> 0.06; 2 -> 0.22; 3 -> 0.45; 4 -> 0.6; else -> 0.75 }
+        var chance = when (effectiveRound(d.projPick, d.value)) { 1 -> 0.06; 2 -> 0.22; 3 -> 0.45; 4 -> 0.6; else -> 0.75 }
         chance += (c.chemistry - 55) / 200.0 + (c.reputation - 50) / 250.0
         if (c.role != Role.HC) chance -= 0.08
         when (p?.morale) { Morale.HAPPY -> chance += 0.1; Morale.UPSET -> chance -= 0.2; else -> {} }
@@ -660,7 +688,7 @@ object Pros {
     fun decideOnHisOwn(c: Career, d: DraftProspect) {
         if (d.declared != null) return
         val rng = Random(c.worldSeed + d.id * 37L + c.season)
-        d.declared = rng.nextDouble() < declareChance(d.projPick)
+        d.declared = rng.nextDouble() < declareChance(effectiveRound(d.projPick, d.value))
         rerank(state(c))
     }
 
@@ -709,9 +737,11 @@ object Pros {
                 if (pool.isEmpty()) return@forEachIndexed
                 overall++
                 val mine = taken.getOrPut(teamId) { mutableListOf() }
-                val pickIt = pool.sortedByDescending { it.value }.take(12).maxBy { d ->
+                // Quarterback-needy teams reach for one early (one per team).
+                val qbReach = if (round <= 2) 2.5 else 0.0
+                val pickIt = pool.sortedByDescending { it.value + if (it.position == Position.QB) qbReach else 0.0 }.take(12).maxBy { d ->
                     val repeats = mine.count { it == d.position }
-                    d.value + gauss(rng) * 1.0 - repeats * 1.5 - (if (d.position == Position.QB && repeats > 0) 5.0 else 0.0) - (if (d.position == Position.K || d.position == Position.P) (if (repeats > 0) 9.0 else 0.0) else 0.0)
+                    d.value + (if (d.position == Position.QB && repeats == 0) qbReach else 0.0) + gauss(rng) * 1.0 - repeats * 1.5 - (if (d.position == Position.QB && repeats > 0) 5.0 else 0.0) - (if (d.position == Position.K || d.position == Position.P) (if (repeats > 0) 9.0 else 0.0) else 0.0)
                 }
                 pool.remove(pickIt)
                 mine += pickIt.position
@@ -802,15 +832,18 @@ object Pros {
             repeat(count) {
                 val pos = weightedPos(rng)
                 val pick = (rng.nextDouble().let { u -> u * u } * TOTAL_PICKS).toInt().coerceIn(1, TOTAL_PICKS).let { if (rating >= 88) (it * 0.8).toInt().coerceAtLeast(1) else it }
-                val d = DraftProspect(0, Names.first[rng.nextInt(Names.first.size)], Names.last[rng.nextInt(Names.last.size)], pos, schoolId, ClassYear.SR,
+                val first = Names.first[rng.nextInt(Names.first.size)]
+                val d = DraftProspect(0, first, Names.lastFor(first, rng), pos, schoolId, ClassYear.SR,
                     80, 85, 80, if (rng.nextInt(10) == 0) DevTrait.ELITE else DevTrait.NORMAL, 0.0, pick, true)
                 made += addPro(c, d, y + 1, roundOf(pick), pick, teams()[rng.nextInt(teams().size)].id, false, rng, legacy = true)
             }
         }
-        // Play out their careers to today (stats kept as totals only).
+        // Play out their careers to today (stats kept as totals only), through the last NFL season already played
+        // (a school taken over in January also gets the season that just ended).
         val ids = made.map { it.id }.toSet()
-        for (y in start + 1..c.season - 1) {
-            val champ = teams()[rng.nextInt(teams().size)].id
+        val lastPlayed = max(c.season - 1, st.lastSeason?.year ?: 0)
+        for (y in start + 1..lastPlayed) {
+            val champ = st.lastSeason?.takeIf { it.year == y }?.champion ?: teams()[rng.nextInt(teams().size)].id
             val keep = st.players
             st.players = keep.filter { it.id in ids }.toMutableList()
             simProSeasons(c, y, champ, rng)
@@ -862,7 +895,10 @@ object Pros {
 
     // ---------- alumni coming home ----------
 
-    private fun eligibleToReturn(c: Career, p: ProPlayer) = !p.active && p.returned.isBlank() && p.school == c.userTeamId && p.age <= 64 && c.season - p.retiredYear >= 1
+    /** His age today: a retired player keeps getting older after his last season. */
+    fun ageNow(c: Career, p: ProPlayer): Int = if (p.active) p.age else p.age + (c.season - p.retiredYear).coerceAtLeast(0)
+
+    private fun eligibleToReturn(c: Career, p: ProPlayer) = !p.active && p.returned.isBlank() && p.school == c.userTeamId && ageNow(c, p) <= 64 && c.season - p.retiredYear >= 1
 
     /** Retired alumni of your school who want to coach there (added to the coordinator hiring pool). */
     fun alumniCoaches(c: Career, role: Role, rng: Random): List<Coach> {
@@ -878,7 +914,7 @@ object Pros {
                 Coach(
                     p.name, role, calling, (58 + fame + rng.nextInt(-4, 5)).coerceIn(45, 97), (48 + years * 2 + rng.nextInt(-5, 6)).coerceIn(35, 92),
                     schemes[rng.nextInt(schemes.size)], ((calling - 40) * (if (c.userTeam.conference in Postseason.POWER4) 40 else 11) + 200).coerceAtLeast(150),
-                    p.age, proId = p.id, alumNote = "Former ${c.userTeam.abbr} and NFL ${p.position.label}${honorSummary(p).takeIf { it.isNotBlank() }?.let { " ($it)" } ?: " ($years NFL seasons)"}",
+                    ageNow(c, p), proId = p.id, alumNote = "Former ${c.userTeam.abbr} and NFL ${p.position.label}${honorSummary(p).takeIf { it.isNotBlank() }?.let { " ($it)" } ?: " ($years NFL seasons)"}",
                 )
             }
     }

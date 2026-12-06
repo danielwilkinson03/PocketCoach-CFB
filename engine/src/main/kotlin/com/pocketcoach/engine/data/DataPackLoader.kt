@@ -30,7 +30,9 @@ object DataPackLoader {
     private val packCache by lazy { json.decodeFromString(DataPack.serializer(), text("teams.json") ?: error("datapack/teams.json missing")) }
     private val scheduleCache by lazy { text("schedule.json")?.let { json.decodeFromString(PackSchedule.serializer(), it) } }
     private val rosterCache by lazy {
-        text("rosters.json")?.let { json.decodeFromString(MapSerializer(String.serializer(), ListSerializer(PackPlayer.serializer())), it) } ?: emptyMap()
+        // A player listed twice (same name and position) is one player: keep the first listing.
+        text("rosters.json")?.let { json.decodeFromString(MapSerializer(String.serializer(), ListSerializer(PackPlayer.serializer())), it) }
+            ?.mapValues { (_, list) -> list.distinctBy { Triple(it.f, it.l, it.pos.uppercase()) } } ?: emptyMap()
     }
     private val bowlCache by lazy { text("bowls.json")?.let { json.decodeFromString(PackBowls.serializer(), it) } }
     private val proCache by lazy { text("nfl.json")?.let { json.decodeFromString(com.pocketcoach.engine.model.ProLeaguePack.serializer(), it) } ?: com.pocketcoach.engine.model.ProLeaguePack() }

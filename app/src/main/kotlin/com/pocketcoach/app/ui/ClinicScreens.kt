@@ -152,7 +152,9 @@ fun ClinicLessonScreen(vm: AppViewModel, id: String, back: Screen) {
                 Box(Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp)).background(if (i <= step) Fo.Gold else Fo.Card))
             }
         }
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 14.dp)) {
+        // A new scroll position for every page, so each one starts at the top.
+        val pageScroll = androidx.compose.runtime.remember(id, step) { androidx.compose.foundation.ScrollState(0) }
+        Column(Modifier.weight(1f).verticalScroll(pageScroll).padding(horizontal = 14.dp)) {
             when {
                 step < lesson.pages.size -> {
                     val page = lesson.pages[step]

@@ -219,6 +219,17 @@ def build_rivalries(recent):
                 if st and len(sc) >= 2:
                     entry["bigWinTeam"], entry["bigWinMargin"] = st, abs(sc[0] - sc[1])
                     entry["bigWinText"] = f"{teams[st]['school']}, {max(sc[:2])}-{min(sc[:2])}" + (f" ({yr.group(1)})" if yr else "")
+            if not entry.get("lastWinner"):
+                # The infobox's latest-meeting line didn't name a winner: take it from ESPN's recent results, or else
+                # from the current win streak (whoever is on a streak won the last meeting). Without it, nobody
+                # would hold the trophy.
+                ly = entry.get("lastYear")
+                fill_from_recent(entry, recent)
+                if not entry.get("lastWinner"):
+                    if ly:
+                        entry["lastYear"] = ly
+                    if entry.get("streakTeam") and entry.get("streak", 0) > 0:
+                        entry["lastWinner"] = entry["streakTeam"]
             if entry.get("streakTeam") and entry.get("lastWinner") and entry["streakTeam"] != entry["lastWinner"]:
                 print(f"  {r['name']}: streak team != last winner", file=sys.stderr)
         if not entry["known"]:

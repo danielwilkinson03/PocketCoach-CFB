@@ -57,7 +57,7 @@ fun RestoreFromFileButton(vm: AppViewModel) {
     val target = vm.slots.indexOfFirst { it == null }.let { if (it < 0) null else it + 1 }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null && target != null) {
-            note = if (vm.importFrom(uri, target)) "Restored into slot $target." else "That file isn't a PocketCoach save."
+            note = vm.importFrom(uri, target) ?: "Restored into slot $target."
         }
     }
     SmallButton("Restore a career from a backup file", Modifier.fillMaxWidth()) {

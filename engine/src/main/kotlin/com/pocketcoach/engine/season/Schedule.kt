@@ -28,8 +28,9 @@ object Schedule {
             val swap = flip && !g.neutral && home != "fcs" && away != "fcs"
             val h = if (swap) away else home
             val a = if (swap) home else away
-            // Army-Navy is played the week after the regular season, alongside the title games.
-            val week = if (g.label == "Army-Navy Game") pack.regularWeeks + 1 else g.week
+            // Army-Navy is played the week after the conference title games (the second Saturday of December), so
+            // Army or Navy can still play in a title game the week before.
+            val week = if (g.label == "Army-Navy Game") pack.regularWeeks + 2 else g.week
             val venue = if (swap) "" else g.venue
             val city = if (swap) "" else g.city
             val date = if (c.season == pack.season) g.date else shiftDate(g.date, c.season - pack.season)
@@ -42,7 +43,7 @@ object Schedule {
     }
 
     /** Same week of the calendar in a later year (football Saturdays drift about a day per year). */
-    private fun shiftDate(date: String, years: Int): String {
+    fun shiftDate(date: String, years: Int): String {
         if (date.length < 10) return ""
         return try {
             val d = java.time.LocalDate.parse(date.substring(0, 10))

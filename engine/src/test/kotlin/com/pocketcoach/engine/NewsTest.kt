@@ -58,7 +58,7 @@ class NewsTest {
         Analyst.panel.forEach { a -> val r = d.records[a.name]!!; assertTrue(r.wins + r.losses >= c.regularWeeks * 4, "${a.display}: $r") }
         assertTrue(d.stories.size <= News.MAX_STORIES)
         d.stories.take(12).forEach { println("[${it.weekLabel}] ${it.category.label}: ${it.headline}\n    ${it.body}") }
-        News.heismanWatch(c).forEach { println("Heisman: ${it.second.name} (${it.first}) ${it.third}") }
+        com.pocketcoach.engine.season.Honors.heismanWatch(c).forEach { println("Heisman: ${it.name} (${it.teamId}) ${it.line}") }
         // No show in the off-season review.
         assertNull(News.previewShow(c))
         // Picks are deterministic: the show and the grading agree.

@@ -119,7 +119,7 @@ fun PostGameScreen(vm: AppViewModel) {
         replay?.let { r ->
             val id = vm.clipIdOf(r)
             replayItemOf(r, sim, null, id)?.let { item ->
-                ReplayViewer(item, starred = vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replay = null })
+                ReplayViewer(item, starred = if (vm.exhibition != null) null else vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replay = null })
             }
         }
     }

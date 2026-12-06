@@ -74,11 +74,19 @@ object Staff {
     fun ensureStaff(c: Career) {
         val rng = Random(c.worldSeed + c.season * 211L + c.userTeamId.hashCode())
         val level = TeamFactory.coachRating(c.userSeason.prestige, c.worldSeed + c.season)
+        val hired = mutableListOf<Coach>()
         for (role in Role.entries) {
             if (role == c.role || c.staff.any { it.role == role }) continue
-            c.staff += makeCoach(role, level, rng, c)
+            hired += makeCoach(role, level, rng, c)
         }
         c.staff.removeAll { it.role == c.role }
+        // The school pays what its staff budget allows: new coordinators' salaries are scaled to fit.
+        val others = payrollK(c)
+        val asked = hired.filter { it.role != Role.HC }.sumOf { it.salaryK }
+        val room = budgetK(c) - others
+        c.staff += if (asked > 0 && asked > room) hired.map { co ->
+            if (co.role == Role.HC) co else co.withSalary((co.salaryK.toLong() * room.coerceAtLeast(0) / asked).toInt().coerceAtLeast(MIN_SALARY_K))
+        } else hired
         c.staffRating = c.staff.map { it.calling }.average().roundToInt()
     }
 
@@ -129,12 +137,18 @@ object Staff {
         return news
     }
 
-    /** Hire a coach from the pool. Returns a problem, or null when hired. */
+    /** Lowest coordinator salary, in $K. */
+    const val MIN_SALARY_K = 100
+
+    private fun Coach.withSalary(k: Int) = Coach(name, role, calling, recruiting, development, scheme, k, age, proId, alumNote)
+
+    /** Hire a coach from the pool. Returns a problem, or null when hired. A hire that lowers the payroll is always allowed. */
     fun hire(c: Career, coach: Coach): String? {
         if (c.role != Role.HC) return "Only the head coach hires coordinators"
         val replacing = coach(c, coach.role)
         val payroll = payrollK(c) - (replacing?.salaryK ?: 0) + coach.salaryK
-        if (payroll > budgetK(c)) return "Over the staff budget"
+        val cheaper = replacing != null && coach.salaryK <= replacing.salaryK
+        if (payroll > budgetK(c) && !cheaper) return "Over the staff budget"
         replacing?.let { c.staff.remove(it) }
         c.staff += coach
         c.coachPool.remove(coach)

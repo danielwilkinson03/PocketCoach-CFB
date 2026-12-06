@@ -264,7 +264,13 @@ object CustomPlays {
     /** Problems that stop a play from being saved, in plain English. Empty = good to go. */
     fun problems(c: CustomOffense): List<String> = buildList {
         val run = c.run
+        // On a trick pass someone other than the thrower has to be running a route (the QB can on the Philly Special).
+        val passer = c.trick?.takeIf { it.isPass && run == null && it.passer != Slots.QB }?.passer
+        val canRoute = if (c.trick == TrickPlay.PHILLY_SPECIAL) eligible + Slots.QB else eligible
         if (run == null && c.routes.none { it.key in eligible && it.value.size >= 2 }) add("A pass play needs at least one route. Pick a receiver and draw one.")
+        else if (run == null && passer != null && c.routes.none { it.key in canRoute && it.key != passer && it.value.size >= 2 }) {
+            add("The ${c.trick?.label?.lowercase() ?: "trick play"} needs someone to throw to. Draw a route for a player other than the thrower.")
+        }
         if (run != null && run.carrier !in eligible + Slots.QB) add("Pick who carries the ball.")
         val pts = c.spots.entries.toList()
         for (i in pts.indices) for (j in i + 1 until pts.size) {
@@ -273,6 +279,12 @@ object CustomPlays {
         if (c.spots.values.any { it.y > -0.3f }) add("Everyone must line up behind the line of scrimmage.")
         val m = c.motion
         if (m != null && (m.slot == Slots.QB || m.slot in Slots.line)) add("Only receivers and backs can go in motion.")
+    }
+
+    /** Problems that stop a defense from being saved. Empty = good to go. */
+    fun problems(c: CustomDefense): List<String> = buildList {
+        val jobs = defenseKeys.map { c.jobs[it] ?: DefJob.ZONE }
+        if (jobs.none { it != DefJob.RUSH }) add("Somebody has to cover. Give at least one defender a zone or a man.")
     }
 
     // ---------- what a custom design is good against ----------

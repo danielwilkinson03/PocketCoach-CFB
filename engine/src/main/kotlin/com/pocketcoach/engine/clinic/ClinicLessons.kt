@@ -67,6 +67,7 @@ object ClinicLessons {
                 listOf(
                     "Your boss sets 2 or 3 goals each season. Results move the hot seat meter on the Week screen.",
                     "Miss your goals two years running and you can be fired. Win and your reputation brings better job offers.",
+                    "If you're fired you must move on: at least three smaller programs make offers, and if you don't pick one you take the first.",
                 ),
             ),
         ),
@@ -281,14 +282,14 @@ object ClinicLessons {
                 "Runs, fakes and tricks",
                 listOf(
                     "Give a back the ball, then aim the run lane and pick the blocking: zone, gap, outside, option or draw.",
-                    "Passes can add a play action fake. Trick plays (flea flicker, halfback pass, Philly Special, reverses...) sit in their own row.",
+                    "Passes can add a play action fake. Trick plays (flea flicker, halfback pass, Philly Special, reverses...) sit in their own row. A trick pass needs a route for someone other than the player throwing it.",
                     "Call type sets the quarterback's drop and timing. It is worked out from your drawing, and you can change it.",
                 ),
             ),
             ClinicPage(
                 "Design a defense",
                 listOf(
-                    "Start from any defense, tap a defender and choose Rush, Zone or Man. Drag a zone bubble, or tap deep third, hook, flat and the rest.",
+                    "Start from any defense, tap a defender and choose Rush, Zone or Man. Drag a zone bubble, or tap deep third, hook, flat and the rest. At least one defender has to cover.",
                     "Your defenders still line up by rule against the offense, so the pre-snap look and disguises work like always.",
                 ),
                 DefArt("fire_zone"),
@@ -438,7 +439,7 @@ object ClinicLessons {
                 "The look can lie",
                 listOf(
                     "Defenses fake. A blitz look can drop into two-deep at the snap, and a safety can rotate late.",
-                    "Better coordinators disguise more: roughly 1 snap in 10 against a weak one, close to 1 in 3 against the best.",
+                    "Better coordinators disguise more: roughly 1 snap in 7 against a weak one, close to 1 in 3 against the best.",
                 ),
                 Field(look(DefCall.BLITZ)),
             ),
@@ -526,6 +527,7 @@ object ClinicLessons {
                 listOf(
                     "On 4th down the head coach can fake a punt or field goal. It works best on short yardage when the return team isn't expecting it.",
                     "On kickoffs you can kick deep, squib or onside. Onside kicks work about half the time as a surprise, but only about 1 in 8 when they know it's coming.",
+                    "They know it's coming when you trail late and can't get the ball back otherwise: about two minutes left with three timeouts (a little more for each one used), or two scores down inside five minutes. Earlier than that, coaches kick deep and trust the defense.",
                 ),
             ),
         ),
@@ -637,14 +639,17 @@ object ClinicLessons {
             ClinicPage(
                 "Timeouts and halftime",
                 listOf(
-                    "You get 3 timeouts a half. Save them to stop the clock late.",
+                    "You get 3 timeouts a half. Save them to stop the clock late. The other sideline uses theirs too, even while you're calling plays.",
+                    "With one play left in a half and the ball in range, computer head coaches kick the field goal on any down, stopping a running clock with a timeout first.",
                     "At halftime the head coach can change who calls each side and adjust the game plan for the second half.",
                 ),
             ),
             ClinicPage(
                 "Overtime",
                 listOf(
-                    "College overtime: each team gets the ball at the 25. From the third overtime, teams alternate two-point tries.",
+                    "College overtime: each team gets the ball at the 25, with one timeout per period. From the third overtime, teams alternate two-point tries, and whoever calls that side calls the play.",
+                    "A turnover returned for a touchdown in overtime ends the game. A safety gives the defense 2 points and ends the possession.",
+                    "Going for two in regulation works the same way: you call the snap from the 3. A defensive foul on the try moves the ball half the distance and the try is run again.",
                 ),
             ),
         ),
@@ -710,12 +715,13 @@ object ClinicLessons {
                 listOf(
                     "In the last six minutes, each call is graded the moment you make it: the game plays out the rest of the way dozens of times for your call and for every other kind of call.",
                     "The grade compares your win chance with the best option, so a smart call that gets unlucky still grades well.",
+                    "Every option plays out on the same dice, and a gap smaller than the what-if games' own luck doesn't count against you.",
                 ),
                 Table(listOf(
-                    "Great call" to "Within 3% of the best option.",
+                    "Great call" to "Within 3% of the best option (after luck).",
                     "Good call" to "Within 8%.",
-                    "Risky call" to "Gave up 9 to 15%.",
-                    "Costly call" to "Gave up more than 15%.",
+                    "Risky call" to "Clearly gave up 9 to 15%.",
+                    "Costly call" to "Clearly gave up more than 15%.",
                 )),
             ),
             ClinicPage(
@@ -741,6 +747,8 @@ object ClinicLessons {
                 listOf(
                     "Set Light, Normal, Hard or Rest for each position group, Monday to Thursday. Hard grows players faster but tires them and risks injuries.",
                     "Watch the energy bar: tired players play worse on Saturday. Pick a weekly focus to aim the growth, and rest individual players who need it.",
+                    "Bye weeks count too: your practice plan still runs (growth and injury risk), and players get extra rest. Use the \"Bye week development\" plan to make the most of it.",
+                    "An injury \"out 2 weeks\" means he misses your next 2 games.",
                 ),
             ),
             ClinicPage(
@@ -862,6 +870,8 @@ object ClinicLessons {
                 "NIL",
                 listOf(
                     "Your school has a yearly NIL pool. Deals last several years, so overspending on one class leaves less for the next.",
+                    "\"NIL left\" is what you can still promise: open offers count against it until the player commits or goes elsewhere. You can't offer or raise past it, and a recruit who flips away takes his deal with him.",
+                    "Scholarships work the same way: open offers count against your 105 roster spots, so a class can't overfill.",
                     "Rival schools bid too. You see their offers as a range, not exact numbers. Boosters can add money if you pitch them.",
                     "Breakout players may ask for a raise. Saying no makes them more likely to enter the portal.",
                 ),
@@ -897,7 +907,8 @@ object ClinicLessons {
                 "Saturday Countdown",
                 listOf(
                     "Each week has a preview show you read page by page: the game of the week, a spotlight on your game, an upset alert, the Heisman watch and the playoff picture.",
-                    "The panel's picks come from each team's real strength, and the show keeps score of who picks best. Your game's spotlight ends with a coach's key to winning it.",
+                    "The Heisman watch and the player stat lines use the same real season stats as the awards. Once the Heisman is handed out, the show celebrates the winner.",
+                    "The panel's picks come from each team's real strength, and once a pick airs it is locked in: the show keeps score of exactly what each analyst picked. Your game's spotlight ends with a coach's key to winning it.",
                 ),
                 Table(listOf(
                     "Tre Whitfield" to "Former QB. Trusts star players.",
@@ -924,6 +935,7 @@ object ClinicLessons {
                 listOf(
                     "Real rivalries carry their real names and trophies. The week card and game day show the trophy, who holds it, the all-time series and the current streak.",
                     "Every series starts from its real record through the 2025 season, and every game you play is added to it.",
+                    "A trophy is only on the line in the rivalry game itself. A rematch in a title game, bowl or playoff counts in the series record, but the trophy stays put.",
                 ),
             ),
             ClinicPage(
@@ -1002,6 +1014,7 @@ object ClinicLessons {
                 listOf(
                     "Up to three player stories run at once: a breakout, a Heisman run, a comeback from injury, a homecoming, transfer rumors or Senior Day.",
                     "Some ask you to decide (start a senior on Senior Day, how to handle an unhappy player). Leave it a week and the hands-off choice is made for you.",
+                    "Promise a player the start and he gets it: the automatic lineup won't bench him again. A player you give a bigger role stays a starter for the rest of the season (you can still move him on the depth chart).",
                     "Stories pay off: a breakout adds ratings, a Heisman front-runner lifts recruiting, a homecoming win warms up recruits from that state.",
                 ),
             ),
@@ -1034,7 +1047,7 @@ object ClinicLessons {
                 "Climbing the ladder",
                 listOf(
                     "Wins, titles, unit rankings and player growth raise your reputation. Good coordinators get head coaching offers.",
-                    "As head coach you hire coordinators within a budget. Their ratings drive their play calling, advice and recruiting. Great ones get hired away after big seasons.",
+                    "As head coach you hire coordinators within a budget. Their ratings drive their play calling, advice and recruiting. Great ones get hired away after big seasons. A cheaper replacement can always be hired.",
                 ),
             ),
         ),
@@ -1056,6 +1069,7 @@ object ClinicLessons {
                 listOf(
                     "In January, NFL scouts grade every senior and junior. Your juniors with a draft grade show where they're projected.",
                     "Before the January 15 deadline, ask a junior to come back or let him decide. First-round talents almost always go; mid-round players often stay if your team is close and he's happy.",
+                    "Every other school's roster works the same way: its freshmen grow into seniors, a new class arrives each year, and juniors who turn pro are gone the next season.",
                 ),
             ),
             ClinicPage(
@@ -1097,8 +1111,9 @@ object ClinicLessons {
             ClinicPage(
                 "Records and legacy",
                 listOf(
-                    "Every school and all of FBS keep record books: single game, season and career. The national book starts with the real NCAA records.",
-                    "When great careers end, schools add players to their Ring of Honor. First-team All-Americans can make the Hall of Fame three seasons after they leave.",
+                    "Every school and all of FBS keep record books: single game, season and career. The national book starts with the real NCAA records; where there is no official record (tackles and sacks were only tracked from 2000), it takes a truly big number to get in.",
+                    "When great careers end, schools add players to their Ring of Honor: Heisman winners, repeat first-team All-Americans and national award winners. A school career record only helps once it is a career worth celebrating, not just the first mark in a new book.",
+                    "First-team All-Americans can make the Hall of Fame three seasons after they leave.",
                 ),
             ),
         ),

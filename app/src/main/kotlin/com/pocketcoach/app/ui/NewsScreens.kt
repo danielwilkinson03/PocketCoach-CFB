@@ -171,9 +171,12 @@ fun PreviewShowScreen(vm: AppViewModel, back: Screen) {
     Column(Modifier.fillMaxSize()) {
         ScreenHeader(show.title, onBack = { vm.go(back) }, right = { Text(show.subtitle.uppercase(), style = FoType.label.copy(fontSize = 12.sp, color = OnBarSoft), modifier = Modifier.padding(end = 8.dp)) })
         // Progress through the show.
-        Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+        // Each segment is a thin bar with a 48 dp tall touch area around it.
+        Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             show.segments.indices.forEach { i ->
-                Box(Modifier.weight(1f).height(4.dp).clip(PanelShape).background(if (i <= idx) Fo.Gold else Fo.Card).clickable { page = i })
+                Box(Modifier.weight(1f).height(48.dp).clickable { page = i }, contentAlignment = Alignment.Center) {
+                    Box(Modifier.fillMaxWidth().height(4.dp).clip(PanelShape).background(if (i <= idx) Fo.Gold else Fo.Card))
+                }
             }
         }
         androidx.compose.runtime.key(idx) {

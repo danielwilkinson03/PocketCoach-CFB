@@ -12,9 +12,14 @@ object Jobs {
         val pool = c.teams.filter { it.id != c.userTeamId }
         val result = mutableListOf<JobOffer>()
         if (c.fired) {
-            pool.filter { it.prestige < current - 10 }.shuffled(rng).take(3).forEach {
-                result += JobOffer(it.id, if (c.role == Role.HC) Role.OC else c.role, "A fresh start after a tough exit.")
+            // A fired coach always lands somewhere: weaker programs first, then the smallest openings in the country.
+            val role = if (c.role == Role.HC) Role.OC else c.role
+            val picks = pool.filter { it.prestige < current - 10 }.shuffled(rng).take(3).toMutableList()
+            for (t in pool.sortedBy { it.prestige }) {
+                if (picks.size >= 3) break
+                if (t !in picks) picks += t
             }
+            picks.forEach { result += JobOffer(it.id, role, "A fresh start after a tough exit.") }
             return result
         }
         // Coordinators who win get head coaching offers at smaller schools.

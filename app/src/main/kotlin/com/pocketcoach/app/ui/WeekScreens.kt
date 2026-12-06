@@ -4,6 +4,7 @@ import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -192,7 +193,7 @@ fun GamePlanScreen(vm: AppViewModel) {
 fun DepthChartScreen(vm: AppViewModel) {
     val c = vm.career ?: return
     @Suppress("UNUSED_VARIABLE") val v = vm.version
-    DepthChartContent(c, vm.hubActions().let { HubActions(it.go, it.update, it.advanceWeek, it.tick, DragHandler { vm.haptics.tick() }) })
+    DepthChartContent(c, vm.hubActions().let { HubActions(it.go, it.update, it.advanceWeek, it.tick, DragHandler { vm.haptics.tick() }, vm = vm) })
 }
 
 /** Position chips, the decision at the selected spot side by side, then the full order with drag handles. */
@@ -203,7 +204,7 @@ fun DepthChartContent(c: Career, act: HubActions, initial: Position? = null) {
     var pos by rememberSaveable { mutableStateOf(initial ?: positions.first()) }
     var dragId by remember { mutableStateOf<Int?>(null) }
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader("Depth chart", onBack = { act.go(Screen.Hub()) }, subtitle = when (c.role) { Role.OC -> "Offense"; Role.DC -> "Defense"; else -> "Offense, defense and kickers" }) {
+        ScreenHeader("Depth chart", onBack = { act.go(act.vm?.depthChartBack ?: Screen.Hub()) }, subtitle = when (c.role) { Role.OC -> "Offense"; Role.DC -> "Defense"; else -> "Offense, defense and kickers" }) {
             SmallButton("Auto-fill") { act.update { WeekPlanner.bestLineup(it) } }
         }
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -273,6 +274,8 @@ private fun DragList(c: Career, act: HubActions, pos: Position, list: List<com.p
     val rowH = 53.dp
     val rowPx = with(LocalDensity.current) { rowH.toPx() }
     var dragY by remember { mutableFloatStateOf(0f) }
+    // The gesture outlives recompositions, so it reads the current order (not the row index it started with).
+    val latestList by rememberUpdatedState(list)
     val from = list.indexOfFirst { it.id == dragId }
     val target = if (from >= 0) (from + (dragY / rowPx).roundToInt()).coerceIn(0, list.size - 1) else -1
     list.forEachIndexed { i, p ->
@@ -295,14 +298,16 @@ private fun DragList(c: Career, act: HubActions, pos: Position, list: List<com.p
         ) {
             Box(
                 Modifier.width(44.dp).fillMaxHeight()
-                    .pointerInput(p.id, list.size) {
+                    .pointerInput(p.id, list.size, pos) {
                         detectDragGesturesAfterLongPress(
                             onDragStart = { setDrag(p.id); dragY = 0f; act.drag?.onPick?.invoke() },
                             onDrag = { change, amount -> change.consume(); dragY += amount.y },
                             onDragEnd = {
-                                val to = (i + (dragY / rowPx).roundToInt()).coerceIn(0, list.size - 1)
+                                val now = latestList
+                                val at = now.indexOfFirst { it.id == p.id }
+                                val to = if (at < 0) -1 else (at + (dragY / rowPx).roundToInt()).coerceIn(0, now.size - 1)
                                 setDrag(null); dragY = 0f
-                                if (to != i) act.update { WeekPlanner.moveTo(it, pos, p.id, to) }
+                                if (at >= 0 && to != at) act.update { WeekPlanner.moveTo(it, pos, p.id, to) }
                             },
                             onDragCancel = { setDrag(null); dragY = 0f },
                         )

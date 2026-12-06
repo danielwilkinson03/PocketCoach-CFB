@@ -2,6 +2,13 @@ package com.pocketcoach.engine.data
 
 /** Generic name parts for generated players. Combinations are random; no real players. */
 object Names {
+    /** A last name for someone called [first], never the same word ("Carter Carter"). */
+    fun lastFor(first: String, rng: kotlin.random.Random): String {
+        var pick = this.last[rng.nextInt(this.last.size)]
+        while (pick == first) pick = this.last[rng.nextInt(this.last.size)]
+        return pick
+    }
+
     val first = listOf(
         "Aaron", "Adrian", "Aidan", "Alex", "Andre", "Austin", "Bailey", "Ben", "Blake", "Bo", "Brady", "Brandon",
         "Brock", "Bryce", "Caleb", "Cam", "Carson", "Carter", "Chase", "Chris", "Cole", "Colton", "Connor", "Cooper",

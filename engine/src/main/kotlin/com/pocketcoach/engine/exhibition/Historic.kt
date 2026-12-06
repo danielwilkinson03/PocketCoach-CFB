@@ -185,7 +185,7 @@ object Historic {
             else -> "at your ${100 - s.ballOn}"
         }
         val downText = "${listOf("1st", "2nd", "3rd", "4th")[s.down - 1]} and ${if (s.ballOn + s.distance >= 100) "goal" else s.distance}"
-        val who = if (userBall) "You have the ball" else "${pack.teams.firstOrNull { it.id == g.opponentId }?.school ?: "They"} have the ball"
+        val who = if (userBall) "You have the ball" else "${pack.teams.firstOrNull { it.id == g.opponentId }?.school ?: "The other team"} has the ball"
         return "$score, $clock. $who $spot, $downText."
     }
 

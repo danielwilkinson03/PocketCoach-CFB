@@ -3,6 +3,7 @@ package com.pocketcoach.app.ui
 import androidx.compose.foundation.background
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.clickable
@@ -147,7 +148,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                 Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
                     val name = game.rivalry.ifBlank { game.label }.ifBlank { (if (home && !game.neutral) "vs " else if (game.neutral) "vs " else "at ") + opp.school }
                     Text(name, style = FoType.title.copy(fontSize = 15.sp))
-                    val where = listOf(game.venue, game.city).filter { it.isNotBlank() }.joinToString(", ") +
+                    val where = listOf(com.pocketcoach.engine.season.News.venueName(game.venue), game.city).filter { it.isNotBlank() }.joinToString(", ") +
                         (if (game.neutral) " · neutral site" else if (home) " · home" else " · away")
                     Text(where, style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     RivalryBanner(c, c.userTeamId, oppId, "")
@@ -509,10 +510,22 @@ fun PlayerRow(p: Player, c: Career, trailing: (@Composable () -> Unit)? = null, 
     Hairline(Fo.LineSoft)
 }
 
+/** A page for a player who is no longer there (left the roster, signed elsewhere): header, back button and one line. */
+@Composable
+internal fun GonePage(title: String, line: String, onBack: () -> Unit) {
+    Column(Modifier.fillMaxSize()) {
+        ScreenHeader(title, onBack = onBack)
+        Text(line, style = FoType.body, modifier = Modifier.padding(16.dp))
+    }
+}
+
 @Composable
 fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
     val c = vm.career ?: return
-    val p = c.roster.firstOrNull { it.id == id } ?: return
+    val p = c.roster.firstOrNull { it.id == id } ?: run {
+        GonePage("Player", "This player is no longer on the roster.") { vm.go(back) }
+        return
+    }
     val r = p.ratings
     val mates = c.roster.filter { it.position == p.position }.sortedByDescending { it.overall }
     val rank = mates.indexOfFirst { it.id == p.id } + 1
@@ -636,11 +649,16 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             ToggleRow("Staff advice during games", c.settings.advice) { on -> vm.update { it.settings.advice = on } }
             ToggleRow("Fast play animation", c.settings.playSpeedFast) { on -> vm.update { it.settings.playSpeedFast = on } }
             ToggleRow("Crowd and band sound", c.settings.sound) { on -> vm.update { it.settings.sound = on } }
+            // While dragging only the sound changes; the career is saved once, when the finger lifts.
+            var crowd by remember(c.settings.crowdVolume) { mutableFloatStateOf(c.settings.crowdVolume / 100f) }
+            var band by remember(c.settings.bandVolume) { mutableFloatStateOf(c.settings.bandVolume / 100f) }
             Text("Crowd volume", style = FoType.small)
-            Slider(value = c.settings.crowdVolume / 100f, onValueChange = { f -> vm.update { it.settings.crowdVolume = (f * 100).toInt() } },
+            Slider(value = crowd, onValueChange = { f -> crowd = f; vm.sound.crowdVolume = f },
+                onValueChangeFinished = { vm.update { it.settings.crowdVolume = (crowd * 100).toInt() } },
                 colors = SliderDefaults.colors(thumbColor = Fo.Gold, activeTrackColor = Fo.Gold))
             Text("Band volume", style = FoType.small)
-            Slider(value = c.settings.bandVolume / 100f, onValueChange = { f -> vm.update { it.settings.bandVolume = (f * 100).toInt() } },
+            Slider(value = band, onValueChange = { f -> band = f; vm.sound.bandVolume = f },
+                onValueChangeFinished = { vm.update { it.settings.bandVolume = (band * 100).toInt() } },
                 colors = SliderDefaults.colors(thumbColor = Fo.Gold, activeTrackColor = Fo.Gold))
             Gap(6.dp)
             Text("Playoff format", style = FoType.small)

@@ -157,7 +157,10 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
     val c = vm.career ?: return
     @Suppress("UNUSED_VARIABLE") val v = vm.version
     val st = Recruiting.state(c)
-    val p = st.prospects.firstOrNull { it.id == id } ?: return
+    val p = st.prospects.firstOrNull { it.id == id } ?: run {
+        GonePage("Prospect", "This prospect is no longer on the board.") { vm.go(back) }
+        return
+    }
     var result by remember { mutableStateOf<String?>(null) }
     var nilK by remember(p.id) { mutableIntStateOf(if (p.userNil > 0) p.userNil else Recruiting.suggestedNil(p)) }
     val accent = LocalAccent.current

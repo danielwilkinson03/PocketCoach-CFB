@@ -143,7 +143,10 @@ fun ReviewScreen(vm: AppViewModel) {
                 c.goals.forEach { g ->
                     Row(Modifier.padding(vertical = 3.dp)) {
                         Text(if (g.met == true) "✓" else "✗", style = FoType.bodyStrong.copy(color = if (g.met == true) Fo.Good else Fo.Bad), modifier = Modifier.width(24.dp))
-                        Text(g.text, style = FoType.body)
+                        Column {
+                            Text(g.text, style = FoType.body)
+                            if (g.note.isNotEmpty()) Text(g.note, style = FoType.small)
+                        }
                     }
                 }
             }
@@ -154,6 +157,7 @@ fun ReviewScreen(vm: AppViewModel) {
                 Gap(6.dp)
                 Text(
                     if (c.fired) "You've been fired. You'll need to take a job elsewhere."
+                    else if (c.missedGoalSeasons > 0 && com.pocketcoach.engine.season.Goals.seasonsInJob(c) == 0) "A rough first year, but the boss is giving you time. Next year counts."
                     else if (c.missedGoalSeasons > 0) "The boss is not happy. Missing goals again could cost you your job."
                     else "The boss is pleased. Your job is safe.",
                     style = FoType.bodyStrong.copy(color = if (c.fired) Fo.Bad else Fo.Text),

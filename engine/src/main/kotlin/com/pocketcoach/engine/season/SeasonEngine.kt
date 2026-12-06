@@ -252,6 +252,9 @@ object SeasonEngine {
         val game = c.userGameThisWeek() ?: return
         // Opponents get this game's film.
         if (sim.setup.scouting && sim.tendencies.snaps.isNotEmpty()) c.userFilm = sim.tendencies.mergedFilm(c.userFilm)
+        // The odds before kickoff, for judging the result (a loss as a big favorite hurts more).
+        val preChance = Analysis.winChance(c, game)
+        val (prePf, prePa) = Analysis.projectedScore(c, game)
         game.homeScore = sim.homeScore
         game.awayScore = sim.awayScore
         applyResult(c, game)
@@ -263,8 +266,7 @@ object SeasonEngine {
         val us = if (game.homeId == c.userTeamId) sim.homeScore else sim.awayScore
         val them = if (game.homeId == c.userTeamId) sim.awayScore else sim.homeScore
         c.news.add(0, "${if (won) "W" else "L"} $us-$them ${if (game.homeId == c.userTeamId) "vs" else "at"} ${opp.school}")
-        val oppRanked = (c.ts(opp.id)?.rank ?: 0) in 1..25
-        c.hotSeat = (c.hotSeat + if (won) -3 else if (oppRanked) 2 else 5).coerceIn(0, 100)
+        c.hotSeat = (c.hotSeat + Goals.hotSeatAfterGame(c, won, us, them, preChance, prePf, prePa)).coerceIn(0, 100)
         val media = Media.context(c, game, sim)
         Media.afterGame(c, media)
         // Rivalry games matter more to fans, boosters and the locker room.
@@ -449,15 +451,10 @@ object SeasonEngine {
         val total = c.goals.size
         val missedMajority = met * 2 < total
         if (missedMajority) c.missedGoalSeasons++ else c.missedGoalSeasons = 0
-        c.hotSeat = (c.hotSeat + (total - met) * 12 - met * 10).coerceIn(0, 100)
+        c.hotSeat = (c.hotSeat + Goals.hotSeatAtSeasonEnd(c, met, total)).coerceIn(0, 100)
         val us = c.userSeason
         c.reputation = (c.reputation + (us.wins - 6) * 2 + met * 3 + (if (c.champion == c.userTeamId) 15 else 0) + (if (us.confChampion) 6 else 0)).coerceIn(0, 100)
-        c.fired = when (c.difficulty) {
-            Difficulty.NO_FIRING -> false
-            Difficulty.RELAXED -> c.missedGoalSeasons >= 3
-            Difficulty.NORMAL -> c.missedGoalSeasons >= 2 || c.hotSeat >= 90
-            Difficulty.RUTHLESS -> c.missedGoalSeasons >= 1 || c.hotSeat >= 75
-        }
+        c.fired = Goals.firedAtSeasonEnd(c)
         val finish = when {
             c.champion == c.userTeamId -> "National champion"
             c.userTeamId in c.playoffSeeds -> "Playoff (seed ${c.playoffSeeds.indexOf(c.userTeamId) + 1})"

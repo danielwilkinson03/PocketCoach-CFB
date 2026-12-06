@@ -37,6 +37,22 @@ CONF_GAMES = {"SEC": 9, "Big Ten": 9, "Big 12": 9, "ACC": 8, "American": 8, "Con
               "Mountain West": 8, "Pac-12": 8, "Sun Belt": 8, "Independent": 0}
 
 
+
+def dedupe_roster(players):
+    """ESPN sometimes lists a player twice (same name and position): keep one, filling blanks from the copy."""
+    out, seen = [], {}
+    for p in players:
+        key = (p["f"], p["l"], p["pos"])
+        if key not in seen:
+            seen[key] = p
+            out.append(p)
+            continue
+        kept = seen[key]
+        for k, v in p.items():
+            if not kept.get(k) and v:
+                kept[k] = v
+    return out
+
 def load(name):
     with open(os.path.join(RAW, name)) as f:
         return json.load(f)
@@ -222,11 +238,11 @@ def main():
     for tid, r in rosters.items():
         if tid not in id_map:
             continue
-        roster_out[id_map[tid]] = [
+        roster_out[id_map[tid]] = dedupe_roster([
             {"f": p["first"], "l": p["last"], "pos": p["pos"], "yr": p["year"], "ht": int(p["ht"] or 0), "wt": int(p["wt"] or 0),
              "st": p["state"] or "", "no": p["jersey"] or ""}
             for p in r if p.get("first") and p.get("last") and p.get("pos")
-        ]
+        ])
 
     # Real bowl and playoff lineup.
     bowls = []

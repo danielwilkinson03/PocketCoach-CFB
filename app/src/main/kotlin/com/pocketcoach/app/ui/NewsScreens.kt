@@ -169,7 +169,7 @@ fun PreviewShowScreen(vm: AppViewModel, back: Screen) {
     val idx = page.coerceIn(0, show.segments.lastIndex)
     val seg = show.segments[idx]
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader(show.title, onBack = { vm.go(back) }, right = { Text(show.subtitle.uppercase(), style = FoType.label.copy(fontSize = 12.sp), modifier = Modifier.padding(end = 8.dp)) })
+        ScreenHeader(show.title, onBack = { vm.go(back) }, right = { Text(show.subtitle.uppercase(), style = FoType.label.copy(fontSize = 12.sp, color = OnBarSoft), modifier = Modifier.padding(end = 8.dp)) })
         // Progress through the show.
         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             show.segments.indices.forEach { i ->

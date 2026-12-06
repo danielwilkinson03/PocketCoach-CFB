@@ -23,7 +23,12 @@ import com.pocketcoach.app.ui.RankingsTab
 import com.pocketcoach.app.ui.ScheduleTab
 import com.pocketcoach.app.ui.TrendChart
 import com.pocketcoach.app.ui.WeekTab
-import com.pocketcoach.app.ui.accentFor
+import com.pocketcoach.app.ui.AppTheme
+import com.pocketcoach.app.ui.HeadsetIcon
+import com.pocketcoach.engine.model.TeamTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import com.pocketcoach.engine.data.DataPackLoader
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.Role
@@ -44,8 +49,8 @@ class FrontOfficeScreenshotTest {
     private val act = HubActions(go = {}, update = {}, advanceWeek = {})
 
     /** Texas head coach, a few weeks in, with the starting quarterback's backup hurt and a recruiting board going. */
-    private fun career(): Career {
-        val c = SeasonEngine.newCareer(DataPackLoader.load(), CareerMode.PICK_ANY, "texas", Role.HC, Difficulty.NORMAL, 42)
+    private fun career(team: String = "texas"): Career {
+        val c = SeasonEngine.newCareer(DataPackLoader.load(), CareerMode.PICK_ANY, team, Role.HC, Difficulty.NORMAL, 42)
         val st = Recruiting.state(c)
         if (st.board.isEmpty()) Recruiting.staffWork(c, st)
         repeat(4) { Recruiting.weekly(c) }
@@ -62,8 +67,9 @@ class FrontOfficeScreenshotTest {
 
     @Composable
     private fun Studio(c: Career, content: @Composable () -> Unit) {
+        AppTheme.use(TeamTheme.of(c.userTeam))
         PocketCoachTheme {
-            CompositionLocalProvider(LocalStudio provides true, LocalAccent provides accentFor(c.userTeam.primaryColor)) {
+            CompositionLocalProvider(LocalStudio provides true, LocalAccent provides Fo.Accent) {
                 Box(Modifier.fillMaxSize().background(Fo.Navy)) { content() }
             }
         }
@@ -104,6 +110,30 @@ class FrontOfficeScreenshotTest {
                     Panel("Interest · ${p.name}") {
                         Box(Modifier.padding(12.dp)) { TrendChart(listOf(Fo.Them to p.trendTop, LocalAccent.current to p.trendYou)) }
                     }
+                }
+            }
+        }
+    }
+
+    /** The school theme on a navy-and-maize, a crimson-and-white and a pale-gold school. */
+    @Test
+    fun themedWeekHubs() {
+        listOf("michigan", "alabama", "purdue").forEach { id ->
+            val c = career(id)
+            paparazzi.snapshot(id) { Studio(c) { HubShell(c, HubTab.WEEK, act, 0) { WeekTab(c, act, 0) } } }
+        }
+    }
+
+    /** The coach-headset launcher icon in a spread of school colors. */
+    @OptIn(ExperimentalLayoutApi::class)
+    @Test
+    fun appIcons() {
+        val teams = DataPackLoader.load().teams.sortedByDescending { it.overall }.take(30)
+        paparazzi.snapshot {
+            Studio(career()) {
+                FlowRow(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    HeadsetIcon(TeamTheme.DEFAULT_MENU.colors, 64.dp)
+                    teams.forEach { HeadsetIcon(TeamTheme.of(it), 64.dp) }
                 }
             }
         }

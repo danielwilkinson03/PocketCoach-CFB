@@ -25,7 +25,13 @@ import com.pocketcoach.app.ui.PocketCoachTheme
 import com.pocketcoach.app.ui.Fo
 import com.pocketcoach.app.ui.LocalStudio
 import com.pocketcoach.app.ui.LocalAccent
-import com.pocketcoach.app.ui.accentFor
+import com.pocketcoach.app.ui.AppTheme
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsTopHeight
+import com.pocketcoach.engine.model.TeamTheme
+import com.pocketcoach.engine.model.ThemeColors
 import androidx.compose.runtime.CompositionLocalProvider
 import com.pocketcoach.app.ui.PostGameScreen
 import com.pocketcoach.app.ui.PracticeScreen
@@ -52,12 +58,35 @@ class MainActivity : ComponentActivity() {
         setContent {
             PocketCoachTheme {
                 val game = vm.screen == Screen.Game
-                Box(Modifier.fillMaxSize().background(if (game) Pc.NavyDark else Fo.NavyDark).safeDrawingPadding().background(if (game) Pc.Navy else Fo.Navy)) {
-                    App(vm)
+                AppTheme.use(themeFor(vm, vm.screen))
+                Box(Modifier.fillMaxSize().background(if (game) Pc.NavyDark else Fo.NavyDark)) {
+                    // The status bar area takes the top bar's color, so the school's header runs to the top edge.
+                    if (!game) Box(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.safeDrawing).background(Fo.Bar))
+                    Box(Modifier.fillMaxSize().safeDrawingPadding().background(if (game) Pc.Navy else Fo.Navy)) {
+                        App(vm)
+                    }
                 }
             }
         }
     }
+}
+
+/**
+ * Menus outside a career (title, new career, exhibitions, historic moments, the clinic from the title)
+ * wear the menu look; everything inside a career wears the coached school's colors.
+ */
+fun themeFor(vm: AppViewModel, s: Screen): ThemeColors {
+    val menu = when (s) {
+        Screen.Title, Screen.NewCareer, Screen.Scenarios, Screen.HistoricList -> true
+        is Screen.HistoricBrief, is Screen.Exhibition -> true
+        is Screen.AppIcon -> s.back == Screen.Title
+        is Screen.Clinic -> s.back == Screen.Title
+        is Screen.ClinicLesson -> s.back == Screen.Title || s.back == Screen.Clinic(Screen.Title)
+        is Screen.ClinicDrill -> s.back == Screen.Title || s.back == Screen.Clinic(Screen.Title)
+        else -> false
+    }
+    val team = vm.career?.userTeam
+    return if (menu || team == null) TeamTheme.DEFAULT_MENU.colors else TeamTheme.of(team)
 }
 
 @Composable
@@ -92,12 +121,12 @@ fun App(vm: AppViewModel) {
         Screen.Legacy -> Screen.Hub(HubTab.CAREER)
         Screen.Playbook -> Screen.Hub(HubTab.TEAM)
         is Screen.Honors -> Screen.Hub(HubTab.CAREER)
+        is Screen.AppIcon -> s.back
         else -> null
     }
     if (parent != null) BackHandler { vm.go(parent) }
-    // Every screen but the game itself uses the Front Office look, tinted with the user's team color.
-    val accent = vm.career?.userTeam?.primaryColor?.let { accentFor(it) } ?: Fo.Accent
-    CompositionLocalProvider(LocalStudio provides (s != Screen.Game), LocalAccent provides accent) {
+    // Every screen but the game itself uses the Front Office look, in the coached school's colors (see themeFor).
+    CompositionLocalProvider(LocalStudio provides (s != Screen.Game), LocalAccent provides Fo.Accent) {
         Screens(vm, s)
     }
 }
@@ -142,5 +171,6 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         Screen.Playbook -> com.pocketcoach.app.ui.PlaybookScreen(vm)
         is Screen.PlayEditor -> com.pocketcoach.app.ui.PlayEditorScreen(vm, s.offense)
         is Screen.Honors -> com.pocketcoach.app.ui.HonorsScreen(vm, s.tab)
+        is Screen.AppIcon -> com.pocketcoach.app.ui.AppIconScreen(vm, s.back)
     }
 }

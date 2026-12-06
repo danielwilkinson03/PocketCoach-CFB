@@ -38,13 +38,16 @@ import com.pocketcoach.engine.season.SeasonEngine
 @Composable
 fun TitleScreen(vm: AppViewModel) {
     var confirm by rememberSaveable { mutableStateOf(0) }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
-        Gap(36.dp)
-        Text("COLLEGE FOOTBALL", style = FoType.label.copy(fontSize = 12.sp, letterSpacing = 3.sp, color = Fo.Accent))
-        Text("PocketCoach", style = FoType.headline.copy(fontSize = 40.sp, letterSpacing = (-0.5).sp))
-        Gap(4.dp)
-        Text("Recruit. Practice. Call the plays.", style = FoType.body.copy(color = Fo.Text2))
-        Gap(30.dp)
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+      // Header band in the menu look's bar color (black, or red for the network look), with the accent stripe under it.
+      Column(Modifier.fillMaxWidth().background(Fo.Bar).padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 20.dp)) {
+        Text("COLLEGE FOOTBALL", style = FoType.label.copy(fontSize = 12.sp, letterSpacing = 3.sp, color = OnBarSoft))
+        Text("PocketCoach", style = FoType.headline.copy(fontSize = 38.sp, letterSpacing = (-0.5).sp, color = androidx.compose.ui.graphics.Color.White))
+        Gap(2.dp)
+        Text("Recruit. Practice. Call the plays.", style = FoType.body.copy(color = OnBarSoft))
+      }
+      Box(Modifier.fillMaxWidth().height(3.dp).background(Fo.Accent))
+      Column(Modifier.padding(horizontal = 20.dp, vertical = 18.dp)) {
         QuickPlayBlock(vm)
         Gap(18.dp)
         Text("CAREERS", style = FoType.label)
@@ -75,9 +78,11 @@ fun TitleScreen(vm: AppViewModel) {
         Text("TEXT AND COLORS", style = FoType.label)
         Gap(6.dp)
         AccessibilityCard(vm)
+        Gap(8.dp)
+        AppIconRow(vm)
         Gap(14.dp)
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Clinic(Screen.Title)) }) {
-            Text("COACH'S CLINIC", style = FoType.label.copy(color = Fo.Gold))
+            Text("COACH'S CLINIC", style = FoType.label.copy(color = Fo.Accent))
             Text("Learn to read defenses, call plays and run a program.", style = FoType.small)
             Text("${vm.clinic.doneCount} of ${vm.clinic.total} lessons finished", style = FoType.small.copy(color = Fo.Muted))
         }
@@ -88,6 +93,7 @@ fun TitleScreen(vm: AppViewModel) {
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
+      }
     }
 }
 

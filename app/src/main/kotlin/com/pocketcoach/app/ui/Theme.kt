@@ -13,7 +13,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -23,6 +22,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.sp
 import com.pocketcoach.app.R
+import com.pocketcoach.engine.model.TeamTheme
+import com.pocketcoach.engine.model.ThemeColors
 
 /** "Saturday Broadcast" palette from docs/design/look-and-feel.md. */
 object Pc {
@@ -82,16 +83,24 @@ object PcType {
  * "Front Office" palette for every screen away from the field (docs/design/look-and-feel.md):
  * graphite panels, hairline dividers, one team-color action per screen. Member names mirror [Pc]
  * so studio screens read the same way; Gold here is the accent for the one thing that needs you.
+ *
+ * The surfaces follow [AppTheme]: the coached school's colors (a faint tint of its bar color), or the
+ * no-school menu look. Text colors stay fixed so contrast never depends on the school.
  */
 object Fo {
-    val Navy = Color(0xFF111316)        // screen background
-    val NavyDark = Color(0xFF0D0F12)    // top and bottom bars
-    val Card = Color(0xFF181B1F)        // panels
-    val CardHi = Color(0xFF1F2328)      // raised rows, pressed buttons
-    val Line = Color(0xFF2A2F36)        // panel borders and dividers
-    val LineSoft = Color(0xFF22262C)    // row dividers inside panels
-    val Gold = Color(0xFFE5B04A)        // needs-you amber
-    val Accent = Color(0xFFE08A55)      // links and selected tabs (team color takes over where it reads well)
+    private val p get() = AppTheme.palette
+    val Navy: Color get() = p.navy              // screen background
+    val NavyDark: Color get() = p.navyDark      // bottom bar, dark ink on light fills
+    val Card: Color get() = p.card              // panels
+    val CardHi: Color get() = p.cardHi          // raised rows, pressed buttons
+    val Line: Color get() = p.line              // panel borders and dividers
+    val LineSoft: Color get() = p.lineSoft      // row dividers inside panels
+    val Gold = Color(0xFFE5B04A)                // needs-you amber
+    val Accent: Color get() = p.accent          // links and selected tabs (the school's color that reads on graphite)
+    /** Top bar behind white text, the strip under it, and the main button that sits on the bar. */
+    val Bar: Color get() = p.bar
+    val BarFill: Color get() = p.fill
+    val OnBarFill: Color get() = p.onFill
     val Text = Color(0xFFECEEF1)
     val Text2 = Color(0xFFA3AAB4)
     val Muted = Color(0xFF7D8590)
@@ -100,6 +109,36 @@ object Fo {
     val Good: Color get() = if (A11y.colorblind) Color(0xFF56B4E9) else Color(0xFF6CC28A)
     val Bad: Color get() = if (A11y.colorblind) Color(0xFFFF8A3D) else Color(0xFFE0645F)
     val Them = Color(0xFF6C8FD6)        // the other team in comparison charts
+}
+
+/** One full set of Front Office surface colors, built from a [ThemeColors] (school or menu look). */
+class FoPalette(val colors: ThemeColors) {
+    private fun c(rgb: Int) = Color(0xFF000000 or rgb.toLong())
+    val bar = c(colors.bar)
+    val accent = c(colors.accent)
+    val fill = c(colors.fill)
+    val onFill = c(colors.onFill)
+    // Graphite, tinted a little toward the bar color so the whole app reads as the school's.
+    private fun tint(base: Long, amount: Float) = lerp(Color(base), bar, amount)
+    val navy = tint(0xFF111316, 0.07f)
+    val navyDark = tint(0xFF0D0F12, 0.07f)
+    val card = tint(0xFF181B1F, 0.07f)
+    val cardHi = tint(0xFF1F2328, 0.08f)
+    val line = tint(0xFF2A2F36, 0.12f)
+    val lineSoft = tint(0xFF22262C, 0.10f)
+}
+
+/**
+ * Which colors the Front Office screens wear right now. Compose state, so changing it redraws every screen.
+ * MainActivity sets it from the screen: the school's colors inside a career, the menu look elsewhere.
+ */
+object AppTheme {
+    var palette by mutableStateOf(FoPalette(TeamTheme.DEFAULT_MENU.colors))
+        private set
+    private val cache = HashMap<ThemeColors, FoPalette>()
+    fun use(colors: ThemeColors) {
+        if (palette.colors != colors) palette = cache.getOrPut(colors) { FoPalette(colors) }
+    }
 }
 
 @OptIn(ExperimentalTextApi::class)
@@ -165,13 +204,5 @@ fun teamColor(hex: String): Color = runCatching { Color(android.graphics.Color.p
 /** Pick white or navy text for readability on a team color. */
 fun onColor(c: Color): Color = if ((0.299 * c.red + 0.587 * c.green + 0.114 * c.blue) > 0.6) Pc.NavyDark else Color.White
 
-/** The user's team color, lightened until it reads on graphite. Fills the one main action and marks selection. */
+/** The accent of the current theme (the school's color that reads on graphite). Fills the one main action and marks selection. */
 val LocalAccent = staticCompositionLocalOf { Fo.Accent }
-
-fun accentFor(hex: String): Color {
-    var c = teamColor(hex)
-    if (c == Pc.Card) return Fo.Accent
-    var i = 0
-    while (c.luminance() < 0.2f && i++ < 12) c = lerp(c, Color.White, 0.12f)
-    return c
-}

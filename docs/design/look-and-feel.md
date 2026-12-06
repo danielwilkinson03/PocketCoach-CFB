@@ -95,8 +95,21 @@ offseason, menus) uses it. Game day keeps the full broadcast look above, so game
 - Text `#ECEEF1`, secondary `#A3AAB4`, muted `#7D8590`.
 - Status colors: good `#6CC28A`, needs-you amber `#E5B04A`, bad `#E0645F`.
   The other team in comparisons is blue `#6C8FD6`.
-- The user's team color (from the data folder, lightened until it reads on graphite) is the
-  accent: the one main action per screen, the selected tab underline, links, and "you" in charts.
+- School colors (decided Dec 2026): inside a career every Front Office screen wears the coached
+  school's two colors, worked out by `engine/.../model/TeamTheme.kt` from the data folder:
+  - Top bar (and the status bar above it): the school color that carries white text at 4.5:1;
+    if neither does, the primary darkened until it does (pale gold schools get their dark color here).
+  - A 3 dp stripe under the bar and the accent (main action, selected tab underline, links, "you"
+    in charts): the other school color if it reads on graphite at 4.5:1, else brightened until it does.
+  - The main button on the bar: the accent, or white with bar-colored text when the accent is too
+    close to the bar (crimson and white schools).
+  - Backgrounds, panels and lines are graphite tinted 7-12% toward the bar color. Text colors and
+    good/bad colors never change.
+- Menus with no school picked (title, new career, exhibitions, historic moments, clinic from the
+  title) use the menu look `TeamTheme.DEFAULT_MENU`: black bar and gold accent. Black-and-white and
+  red-and-white options exist as `MenuLook` values. Game day keeps the Saturday Broadcast palette.
+- App icon: a coach headset (original artwork) in the school's bar color and button color. The
+  player picks a school under "App icon"; one launcher activity-alias per color pair, one enabled.
 - Type: **IBM Plex Sans** for text and tables, Plex at condensed width for small caps labels and
   column headers, **JetBrains Mono** for numbers in analysis panels. All free, open license.
 - Flat panels with 1 dp hairline borders and 4 dp corners. No big rounded cards, no gold

@@ -54,7 +54,7 @@ fun PcCard(
     val shape = if (studio) PanelShape else CardShape
     var m = modifier.clip(shape).background(if (studio) Fo.Card else Pc.Card)
     m = when {
-        highlight -> m.border(BorderStroke(if (studio) 1.dp else 2.dp, if (studio) Fo.Gold else Pc.Gold), shape)
+        highlight -> m.border(BorderStroke(if (studio) 1.dp else 2.dp, if (studio) LocalAccent.current else Pc.Gold), shape)
         studio -> m.border(BorderStroke(1.dp, Fo.Line), shape)
         else -> m
     }
@@ -114,7 +114,7 @@ fun SmallButton(text: String, modifier: Modifier = Modifier, selected: Boolean =
         Box(
             modifier.heightIn(min = 44.dp).clip(PanelShape)
                 .background(if (selected) Fo.CardHi else Color.Transparent)
-                .border(BorderStroke(1.dp, if (selected) LocalAccent.current else Fo.Line), PanelShape)
+                .border(BorderStroke(1.dp, if (selected) LocalAccent.current else if (LocalOnBar.current) Color.White.copy(alpha = 0.45f) else Fo.Line), PanelShape)
                 .clickable(enabled = enabled, onClick = onClick)
                 .padding(horizontal = 12.dp, vertical = 6.dp),
             contentAlignment = Alignment.Center,

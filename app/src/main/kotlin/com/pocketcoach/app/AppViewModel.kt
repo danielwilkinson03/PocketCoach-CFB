@@ -66,6 +66,8 @@ sealed interface Screen {
     /** Your own drawn plays. */
     data object Playbook : Screen
     data class PlayEditor(val offense: Boolean) : Screen
+    /** Pick a school for the home-screen icon's colors. */
+    data class AppIcon(val back: Screen) : Screen
     data class Honors(val tab: com.pocketcoach.app.ui.HonorsTab = com.pocketcoach.app.ui.HonorsTab.AWARDS) : Screen
 }
 
@@ -213,6 +215,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun editDefense(p: com.pocketcoach.engine.sim.CustomDefense) { draftDefense = p; go(Screen.PlayEditor(false)) }
 
     init {
+        // Keep the chosen home-screen icon after an update that changes the icon set (off the main thread).
+        prefs.iconTeam?.let { team -> Thread { IconSwitcher.apply(app, pack, team) }.start() }
         career = store.load(slot)
         career?.let { applySettings(it) }
     }

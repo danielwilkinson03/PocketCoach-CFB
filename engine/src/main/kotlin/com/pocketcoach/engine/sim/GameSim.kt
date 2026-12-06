@@ -100,6 +100,8 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
         const val EXPIRE = 6; const val DELAY = 7; const val SIM = 8; const val END = 9; const val HALF = 10; const val MODE = 11
         const val SILENT = 12
         const val KICK = 13
+        /** The user's field goal on 1st to 3rd down (see [GameSim.kickFieldGoalEarly]). */
+        const val EARLY_FG = 14
     }
 }
 
@@ -174,6 +176,7 @@ class GameSim(val setup: GameSetup) {
                     GameAction.MODE -> g.changeMode(PlayMode.entries[a.n])
                     GameAction.SILENT -> g.setSilentCount(a.flag)
                     GameAction.KICK -> g.decideKickoff(KickoffChoice.entries[a.n])
+                    GameAction.EARLY_FG -> g.kickFieldGoalEarly(a.elapsed)
                 }
             }
             return g
@@ -731,6 +734,44 @@ class GameSim(val setup: GameSetup) {
         awaiting = null
         actions += GameAction(GameAction.FOURTH, n = choice.ordinal)
         return decideFourthInner(choice)
+    }
+
+    /**
+     * Can the user kick a field goal now, before 4th down? Only at the play-call screen on 1st to 3rd down, when
+     * the user calls this offense and makes the head coach's big decisions (as on 4th down), from no farther
+     * than the 4th-down card allows ([MAX_FIELD_GOAL]).
+     */
+    fun canKickFieldGoalEarly(): Boolean =
+        awaiting is Pending.OffenseCall && phase == Phase.SCRIMMAGE && down < 4 && userOnOffense && callsOffense &&
+            setup.userBigDecisions && fgDistance() <= MAX_FIELD_GOAL
+
+    /** When the screen offers the early field goal: in range with under [EARLY_FG_SECONDS] left in a half, or in overtime. */
+    fun earlyFieldGoalOffered(): Boolean =
+        canKickFieldGoalEarly() && (overtime > 0 || ((quarter == 2 || quarter == 4) && clock <= EARLY_FG_SECONDS))
+
+    /**
+     * The user sends out the field goal team on 1st to 3rd down (the last play of a half, or a kick in overtime).
+     * With the clock running, the [elapsed] real seconds spent deciding run off, and the kick team needs at least
+     * [AiCoach.KICK_UNIT_RUSH_SECONDS] to hurry on; if the half runs out first, there is no kick.
+     * Ignored (nothing recorded) unless [canKickFieldGoalEarly].
+     */
+    fun kickFieldGoalEarly(elapsed: Int = 0): SnapOutcome {
+        if (!canKickFieldGoalEarly()) return ignoredInput()
+        awaiting = null
+        actions += GameAction(GameAction.EARLY_FG, elapsed = elapsed)
+        clearPrepared()
+        if (clockRunning && overtime == 0) {
+            val runoff = max(elapsed, AiCoach.KICK_UNIT_RUSH_SECONDS)
+            if (clock <= runoff) {
+                clock = 0
+                clockRunning = false
+                val t = "The field goal team can't get set before time runs out."
+                log += t
+                return endOfPeriodIfNeeded(t) ?: SnapOutcome(t, null, emptySet(), ballOn, possession, true)
+            }
+            clock -= runoff
+        }
+        return fieldGoal()
     }
 
     private var fourthSuggested = false
@@ -1708,6 +1749,10 @@ class GameSim(val setup: GameSetup) {
          *    computer timeouts and last-play field goals, later onside kicks, fewer and better-spread sacks.
          */
         const val RULES_VERSION = 6
+        /** Longest field goal the user can try (the 4th-down card's limit). */
+        const val MAX_FIELD_GOAL = 65
+        /** The early field goal button shows with this many seconds or fewer left in a half. */
+        const val EARLY_FG_SECONDS = 40
 
         /** Touchbacks on punts and turnovers (kickoffs come out to the 25). */
         const val TOUCHBACK_SPOT = 20

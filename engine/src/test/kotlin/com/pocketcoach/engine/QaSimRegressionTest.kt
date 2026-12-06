@@ -448,4 +448,73 @@ class QaSimRegressionTest {
         assertNotNull(bad)
         assertTrue(bad.grade == CallGrader.Grade.RISKY || bad.grade == CallGrader.Grade.COSTLY, bad.text)
     }
+
+    // 20. A head coach who calls his own offense can kick a field goal before 4th down.
+    @Test
+    fun userKicksAFieldGoalBeforeFourthDown() {
+        var made = 0
+        for (seed in 0 until 20L) {
+            // 2nd and 8 at the opponent's 20 (37-yard kick), 0:20 left in the half, clock stopped.
+            val st = GameStart(2, 20, 7, 10, TeamSide.AWAY, 80, 2, 8)
+            val g = GameSim(setup(TeamSide.AWAY, true, true, true, seed, st))
+            assertTrue(g.pending() is Pending.OffenseCall)
+            assertTrue(g.earlyFieldGoalOffered(), "offered with 0:20 left in range")
+            val before = g.awayScore
+            val o = g.kickFieldGoalEarly()
+            assertFalse(o.ignored)
+            assertTrue(GameEvent.FIELD_GOAL in o.events || GameEvent.FIELD_GOAL_MISSED in o.events, o.text)
+            if (GameEvent.FIELD_GOAL in o.events) { made++; assertEquals(before + 3, g.awayScore) }
+            // A second tap does nothing and records nothing.
+            val n = g.actions.size
+            assertTrue(g.kickFieldGoalEarly().ignored)
+            assertEquals(n, g.actions.size)
+            // Play on, then the whole game replays exactly from its inputs.
+            play(g, Random(seed))
+            assertTrue(g.isOver)
+            assertEquals(fingerprint(g), fingerprint(GameSim.replay(setup(TeamSide.AWAY, true, true, true, seed, st), g.actions.toList())))
+        }
+        assertTrue(made >= 12, "a 37-yarder is good most of the time: $made of 20")
+
+        // With the clock running the kick team hurries on (8 seconds); too late and the half just ends.
+        val run = GameSim(setup(TeamSide.AWAY, true, true, true, 3, GameStart(2, 30, 7, 10, TeamSide.AWAY, 80, 2, 8, clockRunning = true)))
+        run.pending()
+        val k = run.kickFieldGoalEarly(elapsed = 3)
+        assertTrue(GameEvent.FIELD_GOAL in k.events || GameEvent.FIELD_GOAL_MISSED in k.events, k.text)
+        // Time spent deciding runs off too: 31 seconds on a running 0:30 clock and the half is over.
+        val slow = GameSim(setup(TeamSide.AWAY, true, true, true, 3, GameStart(2, 30, 7, 10, TeamSide.AWAY, 80, 2, 8, clockRunning = true)))
+        slow.pending()
+        assertTrue(GameEvent.HALFTIME in slow.kickFieldGoalEarly(elapsed = 31).events)
+        val late = GameSim(setup(TeamSide.AWAY, true, true, true, 3, GameStart(2, 6, 7, 10, TeamSide.AWAY, 80, 2, 8, clockRunning = true)))
+        late.pending()
+        val l = late.kickFieldGoalEarly()
+        assertTrue(GameEvent.HALFTIME in l.events, l.text)
+        assertEquals(10, late.awayScore)
+
+        // Not offered mid-half (the engine still allows it); offered in overtime.
+        val early = GameSim(setup(TeamSide.AWAY, true, true, true, 3, GameStart(2, 300, 7, 10, TeamSide.AWAY, 80, 2, 8)))
+        early.pending()
+        assertFalse(early.earlyFieldGoalOffered())
+        val ot = GameSim(setup(TeamSide.AWAY, true, true, true, 3, GameStart(4, 0, 24, 24, TeamSide.AWAY, 75, overtime = true)))
+        assertTrue(ot.pending() is Pending.OffenseCall)
+        assertTrue(ot.earlyFieldGoalOffered(), "offered in overtime (58 yards)")
+
+        // Ignored and unrecorded when not allowed.
+        fun refused(g: GameSim, why: String) {
+            g.pending()
+            assertFalse(g.canKickFieldGoalEarly(), why)
+            val n = g.actions.size
+            assertTrue(g.kickFieldGoalEarly().ignored, why)
+            assertEquals(n, g.actions.size, why)
+        }
+        // Offensive coordinator: the head coach makes that call.
+        refused(GameSim(setup(TeamSide.AWAY, true, false, false, 3, GameStart(2, 20, 7, 10, TeamSide.AWAY, 80, 2, 8))), "OC")
+        // Head coach whose staff calls the offense: no play-call screen to kick from.
+        refused(GameSim(setup(TeamSide.AWAY, false, true, true, 3, GameStart(2, 20, 7, 10, TeamSide.AWAY, 80, 2, 8))), "staff calls offense")
+        // Out of range (70 yards).
+        refused(GameSim(setup(TeamSide.AWAY, true, true, true, 3, GameStart(2, 20, 7, 10, TeamSide.AWAY, 47, 2, 8))), "out of range")
+        // The other team has the ball.
+        refused(GameSim(setup(TeamSide.AWAY, true, true, true, 3, GameStart(2, 20, 7, 10, TeamSide.HOME, 80, 2, 8))), "on defense")
+        // 4th down goes through the 4th-down card.
+        refused(GameSim(setup(TeamSide.AWAY, true, true, true, 3, GameStart(2, 20, 7, 10, TeamSide.AWAY, 80, 4, 8))), "4th down")
+    }
 }

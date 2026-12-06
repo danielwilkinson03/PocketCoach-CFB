@@ -388,6 +388,16 @@ fun GameScreen(vm: AppViewModel) {
                         if (showRead) ReadLine(p.look.describe().joinToString(" · ")) { showRead = false } else ReadToggle { showRead = true }
                         val sit = CallSheets.situation(sim)
                         val elapsedNow = { (if (sim.clockRunning) 40 else 25) - playClock }
+                        // Head coach calling his own offense: kick on 1st-3rd down at the end of a half or in overtime.
+                        if (sim.earlyFieldGoalOffered()) {
+                            BigButton(
+                                "Kick field goal", Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                                sub = "${sim.fgDistance()} yards · about ${(sim.fgProbability() * 100).toInt()}%" +
+                                    if (sim.clockRunning && sim.overtime == 0) " · clock running: the kick team has to hurry on" else "",
+                            ) {
+                                doSnap { sim.kickFieldGoalEarly(elapsedNow()) }
+                            }
+                        }
                         val callOff = { id: String, flipped: Boolean, tempo: Tempo ->
                             gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeOffense(sim, snap, id, flipped, tempo) }
                             doSnap { sim.submitOffense(id, flipped, tempo, elapsedNow()) }
@@ -445,7 +455,7 @@ fun GameScreen(vm: AppViewModel) {
                             BigButton("Punt", Modifier.weight(1f)) { fourth(FourthDownChoice.PUNT) }
                         }
                         Gap(8.dp)
-                        BigButton("Field goal", Modifier.fillMaxWidth(), enabled = p.fieldGoalDistance <= 65, sub = "${p.fieldGoalDistance} yards · about ${(sim.fgProbability() * 100).toInt()}%") {
+                        BigButton("Field goal", Modifier.fillMaxWidth(), enabled = p.fieldGoalDistance <= GameSim.MAX_FIELD_GOAL, sub = "${p.fieldGoalDistance} yards · about ${(sim.fgProbability() * 100).toInt()}%") {
                             fourth(FourthDownChoice.FIELD_GOAL)
                         }
                         Gap(8.dp)

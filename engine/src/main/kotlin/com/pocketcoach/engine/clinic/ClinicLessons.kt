@@ -649,6 +649,7 @@ object ClinicLessons {
                 listOf(
                     "You get 3 timeouts a half. Save them to stop the clock late. The other sideline uses theirs too, even while you're calling plays.",
                     "With one play left in a half and the ball in range, computer head coaches kick the field goal on any down, stopping a running clock with a timeout first.",
+                    "You can too. When you call your own offense as head coach, a \"Kick field goal\" button shows on the play-call screen on 1st to 3rd down when you're in range with 40 seconds or less left in a half, or in overtime. With the clock running the kick team has to hurry on, which takes about 8 seconds, so call a timeout first if time is short.",
                     "At halftime the head coach can change who calls each side and adjust the game plan for the second half.",
                 ),
             ),

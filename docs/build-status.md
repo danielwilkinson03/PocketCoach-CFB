@@ -3,6 +3,9 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Realism tuning (December 2026)
+- Simulated games now match real FBS 2024 averages per team: points, plays, run/pass mix, yards per play, 3rd and 4th downs, punts, field goals, extra points, penalties (more kinds, NCAA yardage), sacks, turnovers and red zone. Sacks count as rushes in box scores. Score-only box scores for other games match too. Checked by `SimRealismTest`. Rules version 9 (half-finished games restart).
+
 ## Clock management (December 2026)
 - **Clock tools above the play carousel**: Kneel (victory formation; lights up when kneeling runs out the clock), Spike, and Run to :03 + timeout (head coach), next to the early Kick field goal button. Tempo now sticks between snaps until you change it.
 - **College clock rules**: two-minute timeout at 2:00 of each half; late first downs restart the clock on the ready signal (25-second play clock), so spikes matter; 10-second runoff for offensive pre-snap fouls in the last minute; a delay of game runs the play clock off the game clock.
@@ -163,7 +166,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Locker room**: team chemistry meter, position-group chemistry, at most one event per week with 2-3 one-tap choices, morale faces.
 - **Game day**: Full game / Key moments / Quick sim. HC chooses to call offense, defense, both or neither. Broadcast score bar, real-time game clock and play clock (delay of game when it hits zero), 8 offense concept buttons with optional aim and tempo, "More" picks a formation, 6-7 defense calls. The field shows the defense's real pre-snap look (safeties, box count, press, blitz walk-ups, corner shading) with disguises; as DC you read the offense's formation. Every play is simulated player by player and shown as moving dots that are the real result. Staff advice in your ear. HC makes 4th-down and two-point decisions and calls timeouts. Pause hides the field and menus. College overtime rules. Scores and stats match real college football (tested over hundreds of sims); starters rest in blowouts.
 - **Season**: 12-game schedule (non-conference first, then conference), other games simulated each week, weekly Top 25, conference standings, conference title games, 12-team playoff with straight seeding, bowls.
-- **Season review and offseason**: goals graded, hot seat, firing by difficulty, reputation, job offers (stay or move, coordinators can get HC offers), graduation, early departures, player growth, staff-signed freshman class, prestige changes, next season.
+- **Season review and offseason**: goals graded, hot seat, firing by difficulty, a season grade that moves your reputation toward your recent resume (shown as before → after), job offers (stay or move, coordinators can get HC offers), graduation, early departures, player growth, staff-signed freshman class, prestige drifting toward results and brand (`season/Reputation.kt`), next season.
 - **Saves**: autosave after every change; save format version 1 with a migration framework and a test that loads a version 1 save.
 - **Vibration**: taps, snap, hits/sacks, touchdowns, turnovers, kicks, play-clock heartbeat (rich haptics on Pixel).
 

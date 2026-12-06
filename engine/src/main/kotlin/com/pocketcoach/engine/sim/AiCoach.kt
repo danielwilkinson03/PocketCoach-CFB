@@ -37,18 +37,32 @@ object AiCoach {
         return OffenseCall(play, rng.nextBoolean())
     }
 
-    /** Situational concept weights before game score, clock and field position. */
+    /**
+     * Situational concept weights before game score, clock and field position. Tuned to real FBS play calling
+     * (2024: about 36 runs to 31 passes a game): run-first on 1st and 10 and short yardage, mostly passes on
+     * 3rd and long, a mix in between.
+     */
     private fun baseConceptWeights(down: Int, dist: Int, qbFast: Boolean): MutableMap<OffConcept, Double> {
         val w = mutableMapOf(
-            OffConcept.INSIDE_RUN to 1.6, OffConcept.OUTSIDE_RUN to 1.1, OffConcept.QUICK_PASS to 1.2,
+            OffConcept.INSIDE_RUN to 4.0, OffConcept.OUTSIDE_RUN to 2.5, OffConcept.QUICK_PASS to 1.2,
             OffConcept.MEDIUM_PASS to 1.0, OffConcept.DEEP_SHOT to 0.45, OffConcept.SCREEN to 0.35,
-            OffConcept.PLAY_ACTION to 0.55, OffConcept.QB_OPTION to (if (qbFast) 0.5 else 0.15),
+            OffConcept.PLAY_ACTION to 0.6, OffConcept.QB_OPTION to (if (qbFast) 0.6 else 0.2),
         )
-        if (dist >= 8 && down >= 2) {
-            w[OffConcept.INSIDE_RUN] = 0.35; w[OffConcept.OUTSIDE_RUN] = 0.3
-            w[OffConcept.MEDIUM_PASS] = 1.8; w[OffConcept.DEEP_SHOT] = 0.9; w[OffConcept.SCREEN] = 0.6
+        if (down >= 2 && dist in 3..7) {
+            // 2nd and medium is still a running down; 3rd and medium leans pass.
+            val runCut = if (down == 2) 1.0 else 0.4
+            w[OffConcept.INSIDE_RUN] = 2.9 * runCut; w[OffConcept.OUTSIDE_RUN] = 1.6 * runCut
+            w[OffConcept.QB_OPTION] = w.getValue(OffConcept.QB_OPTION) * (runCut + 0.2)
+            if (down >= 3) { w[OffConcept.QUICK_PASS] = 1.8; w[OffConcept.MEDIUM_PASS] = 1.4; w[OffConcept.PLAY_ACTION] = 0.3 }
         }
-        if (dist <= 2) { w[OffConcept.INSIDE_RUN] = 2.6; w[OffConcept.QB_OPTION] = (w[OffConcept.QB_OPTION] ?: 0.2) + 0.4; w[OffConcept.DEEP_SHOT] = 0.3 }
+        if (dist >= 8 && down >= 2) {
+            val third = down >= 3
+            w[OffConcept.INSIDE_RUN] = if (third) 0.35 else 1.8; w[OffConcept.OUTSIDE_RUN] = if (third) 0.2 else 1.0
+            w[OffConcept.QB_OPTION] = w.getValue(OffConcept.QB_OPTION) * (if (third) 0.4 else 0.8)
+            w[OffConcept.MEDIUM_PASS] = 1.8; w[OffConcept.DEEP_SHOT] = if (third) 0.7 else 0.8; w[OffConcept.SCREEN] = 0.6
+            if (third) w[OffConcept.PLAY_ACTION] = 0.2
+        }
+        if (dist <= 2) { w[OffConcept.INSIDE_RUN] = 3.6; w[OffConcept.QB_OPTION] = (w[OffConcept.QB_OPTION] ?: 0.2) + 0.4; w[OffConcept.DEEP_SHOT] = 0.3 }
         return w
     }
 
@@ -197,8 +211,10 @@ object AiCoach {
         if (g.overtime > 0) return if (diff < 0 && fgP > 0.4 && diff >= -3) FourthDownChoice.FIELD_GOAL
             else if (diff < -3 || g.distance <= 2 || fgP < 0.4) FourthDownChoice.GO else FourthDownChoice.FIELD_GOAL
         if (late && diff < 0 && (diff < -3 || fgP < 0.3)) return FourthDownChoice.GO
-        if (g.distance <= 1 && g.ballOn >= 40) return FourthDownChoice.GO
-        if (g.distance <= 3 && g.ballOn in 55..70 && fgP < 0.5) return FourthDownChoice.GO
+        if (g.distance <= 1 && g.ballOn >= 30 && !(late && diff > 0)) return FourthDownChoice.GO
+        // Modern college coaches go for it about twice a game (FBS 2024: 1.9 tries, 54% converted).
+        if (g.distance <= 2 && g.ballOn >= 50 && !(late && diff > 0)) return FourthDownChoice.GO
+        if (g.distance <= 4 && g.ballOn in 48..72 && fgP < 0.65) return FourthDownChoice.GO
         if (fgP >= 0.45) return FourthDownChoice.FIELD_GOAL
         return FourthDownChoice.PUNT
     }

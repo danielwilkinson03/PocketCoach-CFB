@@ -396,8 +396,8 @@ object SeasonEngine {
         val hOff = h?.offense ?: 50; val hDef = h?.defense ?: 50
         val aOff = a?.offense ?: 50; val aDef = a?.defense ?: 50
         val homeEdge = if (g.neutral) 0.0 else 1.5
-        var hs = (27 + (hOff - aDef) * 0.9 + homeEdge + gauss(rng) * 9).roundToInt().coerceAtLeast(0)
-        var asc = (27 + (aOff - hDef) * 0.9 - homeEdge + gauss(rng) * 9).roundToInt().coerceAtLeast(0)
+        var hs = (28 + (hOff - aDef) * 0.9 + homeEdge + gauss(rng) * 9).roundToInt().coerceAtLeast(0)
+        var asc = (28 + (aOff - hDef) * 0.9 - homeEdge + gauss(rng) * 9).roundToInt().coerceAtLeast(0)
         hs = snap(hs); asc = snap(asc)
         if (hs == asc) { if (rng.nextBoolean()) hs += 7 else asc += 7 }
         g.homeScore = hs
@@ -413,17 +413,17 @@ object SeasonEngine {
     // ---------- rankings ----------
 
     fun updateRankings(c: Career) {
-        val scored = powerScores(c).entries.sortedByDescending { it.value }.map { c.ts(it.key)!! }
+        val scored = powerScores(c)
         c.teams.forEach { it.rank = 0 }
-        scored.take(25).forEachIndexed { i, t -> t.rank = i + 1 }
+        scored.take(25).forEachIndexed { i, (t, _) -> t.rank = i + 1 }
     }
 
     /**
-     * The game's power rating for every team: record, strength, schedule and margin. It drives the poll, and
-     * stands in for the computer metrics (SportSource Team Rating, SP+, SOR, KPI) that real conferences use
-     * in their tiebreakers.
+     * Every school's national power score, best first (record, strength, schedule, conference, titles). It drives
+     * the poll and stands in for the computer metrics (SportSource Team Rating, SP+, SOR, KPI) that real
+     * conferences use in their tiebreakers.
      */
-    fun powerScores(c: Career): Map<String, Double> {
+    fun powerScores(c: Career): List<Pair<TeamSeason, Double>> {
         val confStrength = c.teams.groupBy { c.info(it.id).conference }.mapValues { (_, v) -> v.map { it.strength }.average() }
         val scored = c.teams.map { t ->
             val played = t.wins + t.losses
@@ -432,8 +432,8 @@ object SeasonEngine {
             val score = if (played == 0) t.strength * 1.0 + t.prestige * 0.4 + conf * 0.2
             else t.wins * 9.0 - t.losses * 12.0 + t.strength * 0.6 + t.prestige * 0.15 + oppStrength * 0.35 + conf * 0.2 +
                 (t.pointsFor - t.pointsAgainst) / played.toDouble() * 0.15 + (if (t.confChampion) 6 else 0)
-            t.id to score
-        }.toMap()
+            t to score
+        }.sortedByDescending { it.second }
         return scored
     }
 
@@ -462,7 +462,6 @@ object SeasonEngine {
         if (missedMajority) c.missedGoalSeasons++ else c.missedGoalSeasons = 0
         c.hotSeat = (c.hotSeat + Goals.hotSeatAtSeasonEnd(c, met, total)).coerceIn(0, 100)
         val us = c.userSeason
-        c.reputation = (c.reputation + (us.wins - 6) * 2 + met * 3 + (if (c.champion == c.userTeamId) 15 else 0) + (if (us.confChampion) 6 else 0)).coerceIn(0, 100)
         c.fired = Goals.firedAtSeasonEnd(c)
         val finish = when {
             c.champion == c.userTeamId -> "National champion"
@@ -471,7 +470,12 @@ object SeasonEngine {
             us.wins >= 6 -> "Bowl team"
             else -> "No postseason"
         }
-        c.history += SeasonRecord(c.season, c.userTeamId, c.role, us.wins, us.losses, finish, met, total)
+        // Reputation follows your resume (graded seasons), not a running total.
+        val grade = Reputation.seasonGrade(c, met, total)
+        val before = c.reputation
+        c.history += SeasonRecord(c.season, c.userTeamId, c.role, us.wins, us.losses, finish, met, total, grade, before)
+        Reputation.closeSeason(c)
+        c.history[c.history.lastIndex] = SeasonRecord(c.season, c.userTeamId, c.role, us.wins, us.losses, finish, met, total, grade, before, c.reputation)
         Honors.coachRing(c)
         c.offers = Jobs.offers(c).toMutableList()
         // Players reveal their development traits at season end.
@@ -503,10 +507,10 @@ object SeasonEngine {
             TeamFactory.aiRoster(c.info(offer.teamId), c.worldSeed, c.season, ts.prestige, ratingNow = ts.rating,
                 growthWeeks = c.schedule.count { it.involves(offer.teamId) }).players
         }
-        // Prestige moves with results; next year's strength drifts toward what the program can sustain.
+        // Prestige drifts toward where each school finished and its long-term brand; next year's strength
+        // drifts toward what the program can sustain.
+        Reputation.updatePrestige(c, rng)
         for (t in c.teams) {
-            val delta = (t.wins - 6) / 2 + (if (t.rank in 1..10) 2 else 0) + (if (c.champion == t.id) 3 else 0)
-            t.prestige = (t.prestige + delta + rng.nextInt(-1, 2)).coerceIn(5, 99)
             val info = c.info(t.id)
             val sustainable = 58 + (t.prestige * 0.6 + (if (info.brand > 0) info.brand else t.prestige) * 0.4) * 0.36
             val now = if (t.rating > 0) t.rating else info.overall

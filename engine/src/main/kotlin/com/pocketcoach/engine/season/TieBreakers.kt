@@ -121,7 +121,7 @@ object TieBreakers {
         val ids = confTeams.map { it.id }.toSet()
         val confGames = c.schedule.filter { it.played && it.conference && it.homeId in ids && it.awayId in ids && it.label.isEmpty() }
         val byId = confTeams.associateBy { it.id }
-        val power by lazy { SeasonEngine.powerScores(c) }
+        val power by lazy { SeasonEngine.powerScores(c).associate { it.first.id to it.second } }
 
         fun games(id: String) = confGames.filter { it.involves(id) }
         fun pct(t: TeamSeason): Double {

@@ -36,6 +36,13 @@ class GameTeam(
     /** Starters are resting (a blowout): the next men up on the depth chart play instead. Kickers stay. */
     var resting: Boolean = false
 
+    /**
+     * The same team as a separate object, for a what-if game (the call grader): a game changes its teams'
+     * [resting], [gamePlan] and [chemistry], so a what-if must never share them with the live game.
+     */
+    fun copyForSim(): GameTeam =
+        GameTeam(info, players, depth, offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry).also { it.resting = resting }
+
     fun starters(pos: Position, n: Int): List<Player> {
         val ordered = (depth[pos] ?: emptyList()).mapNotNull { byId[it] } +
             players.filter { it.position == pos && it.id !in (depth[pos] ?: emptyList()) }

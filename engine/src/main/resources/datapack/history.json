@@ -1,5 +1,5 @@
 {
- "note": "Real history. Heisman winners from the Heisman Trust list (via Wikipedia, Dec 2026). National records are official NCAA FBS records (NCAA record book, via Wikipedia's FBS leader pages, Dec 2026).",
+ "note": "Real history. Heisman winners from the Heisman Trust list (via Wikipedia, Dec 2026). National records are official NCAA FBS records (NCAA record book, via Wikipedia's FBS leader pages, Dec 2026). Record floors are not records: they are minimum marks for categories with no official record we can cite (the NCAA only began keeping FBS tackle and sack records in 2000), so a career only enters the national book with a genuinely big number.",
  "heisman": [
   {
    "year": 1935,
@@ -920,6 +920,33 @@
    "teamIds": [
     "illinois"
    ]
+  }
+ ],
+ "recordFloors": [
+  {
+   "scope": "GAME",
+   "stat": "TACKLES",
+   "value": 22
+  },
+  {
+   "scope": "GAME",
+   "stat": "SACKS",
+   "value": 5
+  },
+  {
+   "scope": "SEASON",
+   "stat": "TACKLES",
+   "value": 160
+  },
+  {
+   "scope": "CAREER",
+   "stat": "TACKLES",
+   "value": 480
+  },
+  {
+   "scope": "CAREER",
+   "stat": "SACKS",
+   "value": 45
   }
  ]
 }

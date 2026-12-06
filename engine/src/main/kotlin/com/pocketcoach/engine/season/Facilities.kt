@@ -217,7 +217,8 @@ object Facilities {
         st.fundK -= cost
         val years = if (kind == ProjectKind.UPGRADE) a.buildYears else 1
         st.projects += FacilityProject(a, kind, cost, c.season + years)
-        val line = "$who a ${kind.label.lowercase()} of the ${a.label.lowercase()} (${Recruiting.money(cost)}), ready for the ${c.season + years} season."
+        val noun = kind.label.lowercase()
+        val line = "$who ${if (noun.first() in "aeiou") "an" else "a"} $noun of the ${a.label.lowercase()} (${Recruiting.money(cost)}), ready for the ${c.season + years} season."
         c.news.add(0, line)
         return line
     }

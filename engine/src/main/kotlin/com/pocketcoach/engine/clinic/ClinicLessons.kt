@@ -439,7 +439,7 @@ object ClinicLessons {
                 "The look can lie",
                 listOf(
                     "Defenses fake. A blitz look can drop into two-deep at the snap, and a safety can rotate late.",
-                    "Better coordinators disguise more: roughly 1 snap in 10 against a weak one, close to 1 in 3 against the best.",
+                    "Better coordinators disguise more: roughly 1 snap in 7 against a weak one, close to 1 in 3 against the best.",
                 ),
                 Field(look(DefCall.BLITZ)),
             ),
@@ -907,7 +907,8 @@ object ClinicLessons {
                 "Saturday Countdown",
                 listOf(
                     "Each week has a preview show you read page by page: the game of the week, a spotlight on your game, an upset alert, the Heisman watch and the playoff picture.",
-                    "The panel's picks come from each team's real strength, and the show keeps score of who picks best. Your game's spotlight ends with a coach's key to winning it.",
+                    "The Heisman watch and the player stat lines use the same real season stats as the awards. Once the Heisman is handed out, the show celebrates the winner.",
+                    "The panel's picks come from each team's real strength, and once a pick airs it is locked in: the show keeps score of exactly what each analyst picked. Your game's spotlight ends with a coach's key to winning it.",
                 ),
                 Table(listOf(
                     "Tre Whitfield" to "Former QB. Trusts star players.",
@@ -934,6 +935,7 @@ object ClinicLessons {
                 listOf(
                     "Real rivalries carry their real names and trophies. The week card and game day show the trophy, who holds it, the all-time series and the current streak.",
                     "Every series starts from its real record through the 2025 season, and every game you play is added to it.",
+                    "A trophy is only on the line in the rivalry game itself. A rematch in a title game, bowl or playoff counts in the series record, but the trophy stays put.",
                 ),
             ),
             ClinicPage(
@@ -1012,6 +1014,7 @@ object ClinicLessons {
                 listOf(
                     "Up to three player stories run at once: a breakout, a Heisman run, a comeback from injury, a homecoming, transfer rumors or Senior Day.",
                     "Some ask you to decide (start a senior on Senior Day, how to handle an unhappy player). Leave it a week and the hands-off choice is made for you.",
+                    "Promise a player the start and he gets it: the automatic lineup won't bench him again. A player you give a bigger role stays a starter for the rest of the season (you can still move him on the depth chart).",
                     "Stories pay off: a breakout adds ratings, a Heisman front-runner lifts recruiting, a homecoming win warms up recruits from that state.",
                 ),
             ),
@@ -1108,8 +1111,9 @@ object ClinicLessons {
             ClinicPage(
                 "Records and legacy",
                 listOf(
-                    "Every school and all of FBS keep record books: single game, season and career. The national book starts with the real NCAA records.",
-                    "When great careers end, schools add players to their Ring of Honor. First-team All-Americans can make the Hall of Fame three seasons after they leave.",
+                    "Every school and all of FBS keep record books: single game, season and career. The national book starts with the real NCAA records; where there is no official record (tackles and sacks were only tracked from 2000), it takes a truly big number to get in.",
+                    "When great careers end, schools add players to their Ring of Honor: Heisman winners, repeat first-team All-Americans and national award winners. A school career record only helps once it is a career worth celebrating, not just the first mark in a new book.",
+                    "First-team All-Americans can make the Hall of Fame three seasons after they leave.",
                 ),
             ),
         ),

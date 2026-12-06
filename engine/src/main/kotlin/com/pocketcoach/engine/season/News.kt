@@ -50,7 +50,12 @@ class PickRecord(var wins: Int = 0, var losses: Int = 0) {
 @Serializable
 class NewsDesk(
     val stories: MutableList<NewsStory> = mutableListOf(),
+    /** The latest poll, as of the last time the rankings came out. */
     var ranks: MutableMap<String, Int> = mutableMapOf(),
+    /** The poll before that, for the show's movement arrows. */
+    var prevRanks: MutableMap<String, Int> = mutableMapOf(),
+    /** Picks as the panel made them ("season:week:home:away:ANALYST" to the winner's id), graded as they were shown. */
+    val picks: MutableMap<String, String> = mutableMapOf(),
     var recordsSeason: Int = 0,
     val records: MutableMap<String, PickRecord> = mutableMapOf(),
     /** Keys of one-time stories already written (streak milestones, hot seats, recruit commitments). */
@@ -78,14 +83,23 @@ class ShowSegment(val title: String, val kicker: String, val lines: List<ShowLin
 class PreviewShow(val title: String, val subtitle: String, val segments: List<ShowSegment>)
 
 /** A forecast for one game, from the teams' current strength (same model the season sim uses). */
-class Matchup(val game: ScheduledGame, val favId: String, val dogId: String, val favProb: Double, val favScore: Int, val dogScore: Int) {
-    val line: Double get() = ((favScore - dogScore).coerceAtLeast(1) * 2).toDouble().roundToInt() / 2.0
+class Matchup(
+    val game: ScheduledGame, val favId: String, val dogId: String, val favProb: Double, val favScore: Int, val dogScore: Int,
+    /** The model's margin before rounding to whole points. */
+    val margin: Double = (favScore - dogScore).toDouble(),
+) {
+    /** Point spread to the nearest half point, like a real betting line (at least 1). */
+    val line: Double get() = ((margin * 2).roundToInt() / 2.0).coerceAtLeast(1.0)
+
+    /** The spread as people write it: "7", "3.5". */
+    val lineText: String get() = line.let { if (it % 1.0 == 0.0) "${it.toInt()}" else "%.1f".format(it) }
 }
 
 /**
  * Writes the news section after every week and builds the readable weekly preview show.
  * Stories come only from what really happened in the career (scores, rankings, streaks, recruiting);
- * player stat lines are estimated from player ratings because computer games are not simulated snap by snap.
+ * season stat lines come from the national stats (NationalStats); only a recap's one-game line for a computer game is
+ * estimated from player ratings, because those games are not simulated snap by snap.
  */
 object News {
     const val MAX_STORIES = 300
@@ -121,8 +135,8 @@ object News {
         val hs = (27 + (hOff - aDef) * 0.9 + edge).coerceAtLeast(3.0)
         val asc = (27 + (aOff - hDef) * 0.9 - edge).coerceAtLeast(3.0)
         val pHome = 1.0 / (1.0 + exp(-(hs - asc) / 7.5))
-        return if (pHome >= 0.5) Matchup(g, g.homeId, g.awayId, pHome, hs.roundToInt(), asc.roundToInt())
-        else Matchup(g, g.awayId, g.homeId, 1 - pHome, asc.roundToInt(), hs.roundToInt())
+        return if (pHome >= 0.5) Matchup(g, g.homeId, g.awayId, pHome, hs.roundToInt(), asc.roundToInt(), hs - asc)
+        else Matchup(g, g.awayId, g.homeId, 1 - pHome, asc.roundToInt(), hs.roundToInt(), asc - hs)
     }
 
     private fun gameSeed(c: Career, g: ScheduledGame): Long =
@@ -140,10 +154,19 @@ object News {
         return if (rng.nextDouble() < upset) m.dogId else m.favId
     }
 
+    private fun pickKey(c: Career, g: ScheduledGame, a: Analyst) = "${c.season}:${g.week}:${g.homeId}:${g.awayId}:${a.name}"
+
+    /**
+     * The pick as the panel made it: the first time a game's pick is shown (or graded) it is written down, so later
+     * rating changes and injuries during the week can't change a pick after it went on the air.
+     */
+    fun publishedPick(c: Career, m: Matchup, a: Analyst): String =
+        c.desk.picks.getOrPut(pickKey(c, m.game, a)) { pick(c, m, a) }
+
     /** Predicted final for an analyst's pick, e.g. "Georgia 31-20". */
     fun predictedScore(c: Career, m: Matchup, a: Analyst): String {
         val rng = Random(gameSeed(c, m.game) xor (a.ordinal * 7_777L))
-        val winner = pick(c, m, a)
+        val winner = publishedPick(c, m, a)
         val hi = max(m.favScore, m.dogScore) + rng.nextInt(-3, 6)
         val lo = min(m.favScore, m.dogScore) + rng.nextInt(-4, 4)
         val w = snap(max(hi, 10))
@@ -189,31 +212,24 @@ object News {
     fun best(c: Career, id: String, vararg pos: Position): Player? =
         players(c, id).filter { it.position in pos && !it.injured }.maxByOrNull { it.overall }
 
-    private fun playerRng(c: Career, teamId: String, p: Player) = Random(c.worldSeed xor (c.season * 31L) xor (teamId.hashCode().toLong() shl 16) xor p.id.toLong() xor p.lastName.hashCode().toLong())
 
-    private fun gamesPlayed(c: Career, id: String) = c.schedule.count { it.played && it.involves(id) }
 
-    /** A season stat line estimated from ratings and games played. Consistent all season for the same player. */
-    fun seasonLine(c: Career, teamId: String, p: Player): String {
-        val gp = gamesPlayed(c, teamId).coerceAtLeast(1)
-        val rng = playerRng(c, teamId, p)
-        val o = p.overall - 65
-        fun per(base: Double, slope: Double, noise: Double) = (base + o * slope + (rng.nextDouble() * 2 - 1) * noise).coerceAtLeast(0.0)
-        return when (p.position) {
-            Position.QB -> {
-                val yds = (per(165.0, 4.5, 25.0) * gp).roundToInt(); val td = (per(1.3, 0.04, 0.3) * gp).roundToInt(); val int = (per(0.9, -0.02, 0.2).coerceAtLeast(0.25) * gp).roundToInt()
-                "${fmt(yds)} pass yds, $td TD, $int INT"
-            }
-            Position.RB -> "${fmt((per(45.0, 2.8, 12.0) * gp).roundToInt())} rush yds, ${(per(0.6, 0.03, 0.2) * gp).roundToInt()} TD"
-            Position.WR, Position.TE -> "${(per(3.0, 0.1, 0.6) * gp).roundToInt()} catches, ${fmt((per(38.0, 3.0, 10.0) * gp).roundToInt())} yds, ${(per(0.4, 0.025, 0.15) * gp).roundToInt()} TD"
-            Position.DL -> "${"%.1f".format(per(0.3, 0.025, 0.1) * gp)} sacks, ${(per(0.6, 0.04, 0.2) * gp).roundToInt()} TFL"
-            Position.LB -> "${(per(5.5, 0.15, 1.0) * gp).roundToInt()} tackles, ${"%.1f".format(per(0.2, 0.015, 0.1) * gp)} sacks"
-            Position.CB, Position.S -> "${(per(0.15, 0.012, 0.06) * gp).roundToInt()} INT, ${(per(0.5, 0.04, 0.2) * gp).roundToInt()} pass breakups"
-            Position.OL -> "$gp starts, ${(per(0.6, -0.015, 0.3) * gp).roundToInt()} sacks allowed"
-            Position.K -> "${(per(1.3, 0.03, 0.3) * gp).roundToInt()} field goals"
-            Position.P -> "${"%.1f".format(per(42.0, 0.15, 1.0))} yds per punt"
-        }
+    /** A player's real season so far (from the national stats), or null before he has played. */
+    fun seasonLine(c: Career, teamId: String, p: Player): String? {
+        val r = NationalStats.table(c).rows[PlayerKeys.of(teamId, p)] ?: return null
+        return if (r.games > 0) Honors.statLine(r) else null
     }
+
+    /** A team's most productive player this season at one of [pos], from the real stats (null before any games). */
+    private fun statStar(c: Career, teamId: String, vararg pos: Position): StatRow? =
+        NationalStats.table(c).team(teamId).filter { it.pos in pos && it.games > 0 }.maxByOrNull { Honors.production(it) }
+
+    /** A star to talk about: the most productive player by the real stats, else the best player on paper. */
+    private class Star(val name: String, val pos: Position, val line: String?)
+
+    private fun star(c: Career, teamId: String, vararg pos: Position): Star? =
+        statStar(c, teamId, *pos)?.let { Star(it.name, it.pos, Honors.statLine(it)) }
+            ?: best(c, teamId, *pos)?.let { Star(it.name, it.position, null) }
 
     private fun fmt(n: Int) = "%,d".format(n)
 
@@ -225,23 +241,10 @@ object News {
         val scale = (points / 28.0).coerceIn(0.5, 1.6)
         val td = max(1, (points / 7.0 * (0.4 + rng.nextDouble() * 0.4)).roundToInt())
         return when (rng.nextInt(10)) {
-            in 0..4 -> qb?.let { it to "${(((180 + (it.overall - 65) * 5) * scale) * (0.8 + rng.nextDouble() * 0.4)).roundToInt()} passing yards and $td touchdowns" }
+            in 0..4 -> qb?.let { it to "${(((180 + (it.overall - 65) * 5) * scale) * (0.8 + rng.nextDouble() * 0.4)).roundToInt()} passing yards and ${plural(td, "touchdown")}" }
             in 5..7 -> rb?.let { it to "${((70 + (it.overall - 65) * 4) * scale * (0.7 + rng.nextDouble() * 0.6)).roundToInt()} rushing yards and ${max(1, td - 1)} touchdown${if (td > 2) "s" else ""}" }
             else -> wr?.let { it to "${4 + rng.nextInt(6)} catches for ${((60 + (it.overall - 65) * 4) * scale * (0.8 + rng.nextDouble() * 0.6)).roundToInt()} yards" }
         }
-    }
-
-    /** Heisman race: best skill players on winning, highly ranked teams. */
-    fun heismanWatch(c: Career, count: Int = 5): List<Triple<String, Player, String>> {
-        val contenders = c.teams.filter { it.rank in 1..20 || it.id == c.userTeamId && it.wins >= it.losses }
-        val cands = contenders.flatMap { t ->
-            listOfNotNull(best(c, t.id, Position.QB), best(c, t.id, Position.RB), best(c, t.id, Position.WR)).map { p ->
-                val score = p.overall + (if (t.rank in 1..25) (26 - t.rank) * 0.7 else 0.0) + t.wins * 1.5 - t.losses * 3 +
-                    (if (p.position == Position.QB) 5 else 0) + playerRng(c, t.id, p).nextInt(-3, 4)
-                Triple(t.id, p, score)
-            }
-        }
-        return cands.sortedByDescending { it.third }.take(count).map { Triple(it.first, it.second, seasonLine(c, it.first, it.second)) }
     }
 
     // ---------- streaks ----------
@@ -289,6 +292,9 @@ object News {
     fun seasonStart(c: Career) {
         val d = c.desk
         d.ranks = currentRanks(c).toMutableMap()
+        d.prevRanks = d.ranks.toMutableMap()
+        d.picks.clear()
+        trimFeed(c)
         d.recordsSeason = c.season
         d.records.clear()
         d.written.removeAll { !it.contains(":${c.season}:") && !it.contains(":${c.season - 1}:") }
@@ -355,7 +361,7 @@ object News {
             else -> "$wName $verb $lName $ws-$ls"
         }
         val body = buildString {
-            val where = listOf(g.venue, g.city).filter { it.isNotBlank() }.joinToString(" in ")
+            val where = listOf(venueName(g.venue), g.city).filter { it.isNotBlank() }.joinToString(" in ")
             if (g.label.isNotBlank() && g.neutral && g.city.isNotBlank()) append("In ${g.city}, ")
             else if (where.isNotBlank()) append("At $where, ") else append(if (g.homeId == win && !g.neutral) "At home, " else if (!g.neutral) "On the road, " else "")
             append("${teamName(c, win, g)} ")
@@ -394,7 +400,7 @@ object News {
                 post(c, w, NewsCategory.STREAK,
                     if (unbeaten) "$school is ${ts.wins}-0 and rolling" else "$school has won $s straight",
                     "${if (unbeaten) "Still perfect" else "Red hot"}: $school has won $s in a row and sits ${SeasonEngine.rankText(c, id)}. " +
-                        (best(c, id, Position.QB)?.let { "Quarterback ${it.name} has been steady all year (${seasonLine(c, id, it)}). " } ?: "") +
+                        (statStar(c, id, Position.QB)?.let { "Quarterback ${it.name} has been steady all year (${Honors.statLine(it)}). " } ?: "") +
                         "Opponents are averaging ${ts.pointsAgainst / max(1, ts.wins + ts.losses)} points a game against them.",
                     listOf(id), big = unbeaten && s >= 9)
             }
@@ -500,7 +506,16 @@ object News {
                     field.take(4).map { it.id })
             }
         }
+        d.prevRanks = old.toMutableMap()
         d.ranks = now.toMutableMap()
+        trimFeed(c)
+    }
+
+    /** The short news feed (Career.news) keeps about the last two seasons. */
+    const val MAX_FEED = 250
+
+    fun trimFeed(c: Career) {
+        while (c.news.size > MAX_FEED) c.news.removeAt(c.news.lastIndex)
     }
 
     private fun gradePicks(c: Career, w: Int, ranks: Map<String, Int>) {
@@ -511,9 +526,11 @@ object News {
             val winner = g.winnerId() ?: continue
             for (a in Analyst.panel) {
                 val r = d.records.getOrPut(a.name) { PickRecord() }
-                if (pick(c, m, a) == winner) r.wins++ else r.losses++
+                if (publishedPick(c, m, a) == winner) r.wins++ else r.losses++
             }
         }
+        // Graded picks are no longer needed.
+        d.picks.keys.removeAll { k -> k.split(':').let { it[0] != "${c.season}" || (it.getOrNull(1)?.toIntOrNull() ?: 0) <= w } }
     }
 
     // ---------- the preview show ----------
@@ -558,13 +575,14 @@ object News {
         // 3. Rankings rundown.
         val top = SeasonEngine.top25(c).take(10)
         if (top.isNotEmpty()) {
-            val old = c.desk.ranks
+            // This week's poll is already out, so movement is measured against the poll before it.
+            val old = c.desk.prevRanks
             segs += ShowSegment("The top 10", "RANKINGS", listOf(
                 ShowLine(Analyst.HOST, "Here's how the top of the poll looks this week."),
                 ShowLine(Analyst.RACHEL, top.getOrNull(1)?.let { "The gap between No. 1 and ${c.info(it.id).school} at No. 2 is closer than people think. By my numbers ${c.info(top.maxByOrNull { it.strength }!!.id).school} is the best team on paper." } ?: "One team stands alone."),
             ), table = top.map { t ->
                 val was = old[t.id]
-                val move = when { was == null -> "NEW"; was > t.rank -> "▲${was - t.rank}"; was < t.rank -> "▼${t.rank - was}"; else -> "–" }
+                val move = when { old.isEmpty() -> "–"; was == null -> "NEW"; was > t.rank -> "▲${was - t.rank}"; was < t.rank -> "▼${t.rank - was}"; else -> "–" }
                 listOf("${t.rank}", c.info(t.id).school, t.record, move)
             })
         }
@@ -585,9 +603,9 @@ object News {
                 alerts.forEachIndexed { i, m ->
                     val road = m.game.awayId == m.favId && !m.game.neutral
                     add(ShowLine(Analyst.LOU, (if (i == 0) "" else "And keep an eye on this one. ") +
-                        "${ranked(c, m.favId, ranks, m.game)} ${if (road) "has to go to ${c.info(m.dogId).stadium.ifBlank { teamName(c, m.dogId) }}" else "hosts ${teamName(c, m.dogId, m.game)}"}. " +
+                        "${ranked(c, m.favId, ranks, m.game)} ${if (road) "has to go to ${venueName(c.info(m.dogId).stadium).ifBlank { teamName(c, m.dogId) }}" else "hosts ${teamName(c, m.dogId, m.game)}"}. " +
                         "${teamName(c, m.dogId, m.game)} ${upsetReason(c, m)}. I think they win it outright."))
-                    add(ShowLine(null, "Line: ${teamName(c, m.favId)} -${m.line} · Win chance ${(m.favProb * 100).roundToInt()}% for ${teamName(c, m.favId)}"))
+                    add(ShowLine(null, "Line: ${teamName(c, m.favId)} -${m.lineText} · Win chance ${(m.favProb * 100).roundToInt()}% for ${teamName(c, m.favId)}"))
                 }
                 add(ShowLine(Analyst.RACHEL, "For the record, the model still likes the favorites. But ${(100 - alerts.first().favProb * 100).roundToInt()}% isn't nothing."))
             })
@@ -606,18 +624,29 @@ object News {
             })
         }
 
-        // 8. Heisman watch.
-        val heis = heismanWatch(c)
-        if (heis.isNotEmpty() && c.week >= 3) {
-            segs += ShowSegment("Heisman watch", "PLAYERS", listOf(
-                ShowLine(Analyst.HOST, "The race for the Heisman Trophy. Tre, who's leading?"),
-                ShowLine(Analyst.TRE, "Right now it's ${heis[0].second.name}. ${heis[0].second.position.label} at ${c.info(heis[0].first).school}, ${heis[0].third}. ${if (heis[0].second.position == Position.QB) "He makes the throws nobody else can make." else "You can't take your eyes off him."}"),
-            ), table = heis.mapIndexed { i, (tid, p, line) -> listOf("${i + 1}", "${p.name}, ${p.position.label}", c.info(tid).school, line) })
+        // 8. Heisman watch: the same stats-based race as the awards screen; once the trophy is handed out, the winner.
+        val heisman = Honors.season(c, c.season)?.awards?.firstOrNull { it.award == Award.HEISMAN }
+        if (heisman != null) {
+            val w = heisman.winner
+            segs += ShowSegment("The Heisman winner", "PLAYERS", listOf(
+                ShowLine(Analyst.HOST, "Congratulations to this year's Heisman Trophy winner."),
+                ShowLine(Analyst.TRE, endSentence("${w.name}, ${w.pos} at ${c.info(w.teamId).school}") + (if (w.line.isNotBlank()) " ${w.line}. " else " ") + "He earned every vote."),
+            ), table = heisman.finalists.mapIndexed { i, h -> listOf(if (i == 0) "Winner" else "Finalist", "${h.name}, ${h.pos}", c.info(h.teamId).school, h.line) })
+        } else {
+            val heis = if (c.week >= 3) Honors.heismanWatch(c, 5) else emptyList()
+            if (heis.isNotEmpty()) {
+                val lead = heis[0]
+                segs += ShowSegment("Heisman watch", "PLAYERS", listOf(
+                    ShowLine(Analyst.HOST, "The race for the Heisman Trophy. Tre, who's leading?"),
+                    ShowLine(Analyst.TRE, endSentence("Right now it's ${lead.name}") + " ${lead.pos} at ${c.info(lead.teamId).school}, ${lead.line}. ${if (lead.pos == Position.QB.label) "He makes the throws nobody else can make." else "You can't take your eyes off him."}"),
+                ), table = heis.mapIndexed { i, h -> listOf("${i + 1}", "${h.name}, ${h.pos}", c.info(h.teamId).school, h.line) })
+            }
         }
 
         // 9. Hot seat.
         val hot = c.teams.filter { it.id != c.userTeamId && it.prestige >= 60 && it.losses >= 3 && it.losses >= it.wins }.sortedByDescending { it.prestige - it.wins * 4 }.take(3)
-        val userHot = c.hotSeat >= 60
+        // Only when the record backs it up: a hot seat carried over from last season doesn't make an 8-1 staff news.
+        val userHot = c.hotSeat >= 60 && c.userSeason.losses >= 2 && c.userSeason.wins < c.userSeason.losses * 2
         if (hot.isNotEmpty() || userHot) {
             segs += ShowSegment("The hot seat", "COACHING", buildList {
                 add(ShowLine(Analyst.HOST, "Not every coach is enjoying the season."))
@@ -649,7 +678,7 @@ object News {
             }, table = listOf(listOf("Game") + Analyst.panel.map { it.display.substringBefore(" ") }) + featured.map { g ->
                 val m = matchup(c, g)
                 listOf("${c.info(g.awayId).abbr.ifBlank { teamName(c, g.awayId, g) }} ${if (g.neutral) "vs" else "at"} ${c.info(g.homeId).abbr.ifBlank { teamName(c, g.homeId, g) }}") +
-                    Analyst.panel.map { a -> c.info(pick(c, m, a)).abbr.ifBlank { teamName(c, pick(c, m, a), g) } }
+                    Analyst.panel.map { a -> publishedPick(c, m, a).let { id -> c.info(id).abbr.ifBlank { teamName(c, id, g) } } }
             })
         }
 
@@ -657,7 +686,7 @@ object News {
         segs += ShowSegment("Final word", "SIGN-OFF", buildList {
             gotw?.let { g ->
                 val m = matchup(c, g)
-                add(ShowLine(Analyst.LOU, "Lock of the week? ${teamName(c, pick(c, m, Analyst.LOU), g)}. Write it down."))
+                add(ShowLine(Analyst.LOU, "Lock of the week? ${teamName(c, publishedPick(c, m, Analyst.LOU), g)}. Write it down."))
             }
             add(ShowLine(Analyst.HOST, "That's our show. Enjoy the games, and we'll see you next ${if (c.phase == SeasonPhase.REGULAR) "Saturday" else "time"}."))
         })
@@ -682,13 +711,13 @@ object News {
         val hts = c.ts(home); val ats = c.ts(away)
         val fav = teamName(c, m.favId, g); val dog = teamName(c, m.dogId, g)
         val lines = mutableListOf<ShowLine>()
-        val where = listOf(g.venue, g.city).filter { it.isNotBlank() }.joinToString(", ")
+        val where = listOf(venueName(g.venue), g.city).filter { it.isNotBlank() }.joinToString(", ")
         lines += ShowLine(Analyst.HOST, "${ranked(c, away, ranks, g)} ${if (g.neutral) "meets" else "visits"} ${ranked(c, home, ranks, g)}${if (where.isNotBlank()) " at $where" else ""}." +
             (if (g.rivalry.isNotBlank()) " It's the ${g.rivalry}." else "") + (if (g.label.isNotBlank()) " The stakes: the ${g.label}." else ""))
         // Key players.
-        val favStar = best(c, m.favId, Position.QB) ; val dogStar = best(c, m.dogId, Position.QB, Position.RB)
-        val dogDef = best(c, m.dogId, Position.DL, Position.LB)
-        favStar?.let { lines += ShowLine(Analyst.TRE, "Start with ${it.name}. $fav's quarterback has ${seasonLine(c, m.favId, it)}${if (gamesPlayed(c, m.favId) == 0) " expected" else ""}. If he gets time, this is over early.") }
+        val favStar = star(c, m.favId, Position.QB)
+        val dogDef = star(c, m.dogId, Position.DL, Position.LB)
+        favStar?.let { lines += ShowLine(Analyst.TRE, endSentence("Start with ${it.name}") + " $fav's quarterback " + (it.line?.let { l -> "has $l" } ?: "hasn't taken a snap yet this season") + ". If he gets time, this is over early.") }
         val favTs = c.ts(m.favId); val dogTs = c.ts(m.dogId)
         if (favTs != null && dogTs != null) {
             val edge = when {
@@ -696,9 +725,9 @@ object News {
                 dogTs.offense - favTs.defense >= 2 -> "$dog can move the ball on $fav, and that's where this gets interesting"
                 else -> "This one is going to be decided in the trenches"
             }
-            lines += ShowLine(Analyst.RACHEL, "$edge. Our model makes $fav a ${m.line}-point favorite with a ${(m.favProb * 100).roundToInt()}% chance to win.")
+            lines += ShowLine(Analyst.RACHEL, "$edge. Our model makes $fav a ${m.lineText}-point favorite with a ${(m.favProb * 100).roundToInt()}% chance to win.")
         }
-        dogDef?.let { lines += ShowLine(Analyst.LOU, "Don't sleep on $dog. ${it.position.label} ${it.name} (${seasonLine(c, m.dogId, it)}) is the kind of player who wrecks a game plan.") }
+        dogDef?.let { lines += ShowLine(Analyst.LOU, "Don't sleep on $dog. ${it.pos.label} ${it.name}${it.line?.let { l -> " ($l)" } ?: ""} is the kind of player who wrecks a game plan.") }
         if (user) {
             val opp = g.opponentOf(c.userTeamId)
             val oppTs = c.ts(opp); val us = c.userSeason
@@ -710,7 +739,7 @@ object News {
                 }
                 lines += ShowLine(Analyst.LOU, "If I'm coaching ${c.userTeam.school} this week, my message is simple: $key.")
             }
-            best(c, opp, Position.QB, Position.RB, Position.WR)?.let { lines += ShowLine(Analyst.TRE, "The player to stop on the other side is ${it.position.label} ${it.name}, ${seasonLine(c, opp, it)}.") }
+            star(c, opp, Position.QB, Position.RB, Position.WR)?.let { lines += ShowLine(Analyst.TRE, "The player to stop on the other side is ${it.pos.label} ${endSentence(it.name + (it.line?.let { l -> ", $l" } ?: ""))}") }
         }
         Analyst.panel.forEach { a -> lines += ShowLine(a, "My pick: ${predictedScore(c, m, a)}.") }
         val table = listOf(
@@ -726,6 +755,9 @@ object News {
         if (rng.nextBoolean() && g.rivalry.isBlank()) lines.add(1, ShowLine(Analyst.HOST, "Here's the tale of the tape."))
         return ShowSegment(title, kicker, lines, table)
     }
+
+    /** A stadium name for reading ("Memorial Stadium", not ESPN's "Memorial Stadium (Clemson, SC)"). */
+    fun venueName(v: String): String = v.replace(Regex("\\s*\\([^)]*\\)"), "").trim()
 
     private fun ppg(t: TeamSeason) = if (t.wins + t.losses == 0) "-" else "%.1f".format(t.pointsFor.toDouble() / (t.wins + t.losses))
     private fun papg(t: TeamSeason) = if (t.wins + t.losses == 0) "-" else "%.1f".format(t.pointsAgainst.toDouble() / (t.wins + t.losses))

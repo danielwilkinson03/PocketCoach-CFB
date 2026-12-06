@@ -150,6 +150,10 @@ class Settings(
     var defaultMode: PlayMode = PlayMode.FULL,
     var hcCallsOffense: Boolean = true,
     var hcCallsDefense: Boolean = false,
+    /**
+     * Vibration, crowd/band volume and sound: phone-wide in the app's AppPrefs since December 2026. Still saved
+     * (so old saves load unchanged) and used once to seed AppPrefs on the first run after that update; not read otherwise.
+     */
     var vibration: Boolean = true,
     var advice: Boolean = true,
     var playSpeedFast: Boolean = false,

@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.Screen
+import com.pocketcoach.engine.data.DataPackLoader
 import com.pocketcoach.engine.model.TeamInfo
 import com.pocketcoach.engine.sim.FourthDownChoice
 import com.pocketcoach.engine.sim.GamePlanPoint
@@ -387,6 +388,16 @@ fun GameScreen(vm: AppViewModel) {
                         if (showRead) ReadLine(p.look.describe().joinToString(" · ")) { showRead = false } else ReadToggle { showRead = true }
                         val sit = CallSheets.situation(sim)
                         val elapsedNow = { (if (sim.clockRunning) 40 else 25) - playClock }
+                        // Head coach calling his own offense: kick on 1st-3rd down at the end of a half or in overtime.
+                        if (sim.earlyFieldGoalOffered()) {
+                            BigButton(
+                                "Kick field goal", Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                                sub = "${sim.fgDistance()} yards · about ${(sim.fgProbability() * 100).toInt()}%" +
+                                    if (sim.clockRunning && sim.overtime == 0) " · clock running: the kick team has to hurry on" else "",
+                            ) {
+                                doSnap { sim.kickFieldGoalEarly(elapsedNow()) }
+                            }
+                        }
                         val callOff = { id: String, flipped: Boolean, tempo: Tempo ->
                             gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeOffense(sim, snap, id, flipped, tempo) }
                             doSnap { sim.submitOffense(id, flipped, tempo, elapsedNow()) }
@@ -444,7 +455,7 @@ fun GameScreen(vm: AppViewModel) {
                             BigButton("Punt", Modifier.weight(1f)) { fourth(FourthDownChoice.PUNT) }
                         }
                         Gap(8.dp)
-                        BigButton("Field goal", Modifier.fillMaxWidth(), enabled = p.fieldGoalDistance <= 65, sub = "${p.fieldGoalDistance} yards · about ${(sim.fgProbability() * 100).toInt()}%") {
+                        BigButton("Field goal", Modifier.fillMaxWidth(), enabled = p.fieldGoalDistance <= GameSim.MAX_FIELD_GOAL, sub = "${p.fieldGoalDistance} yards · about ${(sim.fgProbability() * 100).toInt()}%") {
                             fourth(FourthDownChoice.FIELD_GOAL)
                         }
                         Gap(8.dp)
@@ -576,12 +587,11 @@ private fun TeamScore(abbr: String, score: Int, color: Color, hasBall: Boolean, 
     }
 }
 
-/** Field turf for the few schools with famous colored fields; everyone else plays on green. */
-private fun turfFor(home: TeamInfo): Color = when (home.id) {
-    "boise-state" -> Color(0xFF1F4FB8)
-    "coastal-carolina" -> Color(0xFF138A8A)
-    else -> Pc.Field
-}
+/** Field turf: the home stadium's painted color from the data pack (a famous few), otherwise green. */
+private fun turfFor(home: TeamInfo): Color =
+    DataPackLoader.venue(home.stadium, home.city)?.turfColor?.let { hex ->
+        runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrNull()
+    } ?: Pc.Field
 
 @Composable
 internal fun FieldView(

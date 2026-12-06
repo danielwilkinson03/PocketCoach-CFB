@@ -113,6 +113,13 @@ object ClinicLessons {
                 )),
             ),
             ClinicPage(
+                "Sound and vibration",
+                listOf(
+                    "Under \"Sound and vibration\" on the title screen or the Career tab, turn vibration and the crowd and band on or off, and set the crowd and band volume.",
+                    "These belong to your phone, not to one career, so they apply to every career, exhibition, scenario and Historic Moment. Volume is saved when you lift your finger off the slider.",
+                ),
+            ),
+            ClinicPage(
                 "Your school's colors and the app icon",
                 listOf(
                     "Once you take a job, every screen away from the field wears your school's colors: the top bar, the stripe under it, buttons, tabs and charts. Change schools and the colors follow you.",
@@ -270,6 +277,7 @@ object ClinicLessons {
                 listOf(
                     "On the Team tab, tap MY PLAYBOOK, then NEW PLAY. Start from a formation (everyone blocks) or copy a playbook play and change it.",
                     "Your plays live in your save. On game day they sit under the ★ My plays tab and in their normal tab.",
+                    "To name a play, tap its name at the top of the editor and build one from football words: a first word, an optional second word and a number (\"Trips Flood 3\", \"Storm Robber\"), or tap Random name. No typing needed; if another play already has that name, a number in brackets is added.",
                 ),
                 OffArt("curl_flat"),
             ),
@@ -644,6 +652,7 @@ object ClinicLessons {
                 listOf(
                     "You get 3 timeouts a half. Save them to stop the clock late. The other sideline uses theirs too, even while you're calling plays.",
                     "With one play left in a half and the ball in range, computer head coaches kick the field goal on any down, stopping a running clock with a timeout first.",
+                    "You can too. When you call your own offense as head coach, a \"Kick field goal\" button shows on the play-call screen on 1st to 3rd down when you're in range with 40 seconds or less left in a half, or in overtime. With the clock running the kick team has to hurry on, which takes about 8 seconds, so call a timeout first if time is short.",
                     "At halftime the head coach can change who calls each side and adjust the game plan for the second half.",
                 ),
             ),
@@ -652,7 +661,7 @@ object ClinicLessons {
                 listOf(
                     "College overtime: each team gets the ball at the 25, with one timeout per period. From the third overtime, teams alternate two-point tries, and whoever calls that side calls the play.",
                     "A turnover returned for a touchdown in overtime ends the game. A safety gives the defense 2 points and ends the possession.",
-                    "Going for two in regulation works the same way: you call the snap from the 3. A defensive foul on the try moves the ball half the distance and the try is run again.",
+                    "Going for two in regulation works the same way: you call the snap from the 3. A defensive foul on the try moves the ball half the distance and the try is run again. An offensive foul is walked off the other way (5 yards for a false start, 10 for holding) and the try is run again from there.",
                 ),
             ),
         ),

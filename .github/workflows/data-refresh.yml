@@ -20,10 +20,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Put "[nfl-only]" in the commit message to refresh only the 32 NFL teams (fast).
+      - name: Fetch NFL teams
+        if: "!contains(github.ref_name, 'historic') && !contains(github.event.head_commit.message, '[venues-only]') && !contains(github.event.head_commit.message, '[history-only]')"
+        run: |
+          mkdir -p tools/datapack/raw/nfl
+          python tools/datapack/fetch_nfl.py 2>&1 | tee tools/datapack/raw/nfl/log.txt || true
       # Put "[venues-only]" in the commit message to refresh only stadiums and climate (reuses the snapshot on the branch).
       - name: Fetch snapshot
         # Put [history-only] or [venues-only] in the commit message to skip the slow ESPN fetch.
-        if: "!contains(github.event.head_commit.message, '[venues-only]') && !contains(github.event.head_commit.message, '[history-only]')"
+        if: "!contains(github.event.head_commit.message, '[venues-only]') && !contains(github.event.head_commit.message, '[history-only]') && !contains(github.event.head_commit.message, '[nfl-only]')"
         run: |
           mkdir -p tools/datapack/raw
           if [[ "${GITHUB_REF_NAME}" == *historic* ]]; then
@@ -32,12 +38,12 @@ jobs:
             python tools/datapack/fetch_espn.py 2>&1 | tee tools/datapack/raw/log.txt || true
           fi
       - name: Fetch stadiums and climate
-        if: "!contains(github.ref_name, 'historic') && !contains(github.event.head_commit.message, '[history-only]')"
+        if: "!contains(github.ref_name, 'historic') && !contains(github.event.head_commit.message, '[history-only]') && !contains(github.event.head_commit.message, '[nfl-only]')"
         timeout-minutes: 50
         run: |
           python tools/datapack/fetch_venues.py 2>&1 | tee tools/datapack/raw/venues_log.txt || true
       - name: Fetch program history and rivalry records (Wikipedia)
-        if: "!contains(github.event.head_commit.message, '[venues-only]') && !contains(github.ref_name, 'historic')"
+        if: "!contains(github.event.head_commit.message, '[venues-only]') && !contains(github.ref_name, 'historic') && !contains(github.event.head_commit.message, '[nfl-only]')"
         run: |
           mkdir -p tools/datapack/raw/history
           python tools/datapack/fetch_history.py 2>&1 | tee tools/datapack/raw/history/log.txt || true

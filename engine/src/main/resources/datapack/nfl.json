@@ -1,6 +1,6 @@
 {
  "league": "NFL",
- "note": "Pro teams for draft night and simulated pro careers. Real names: swap with the rest of the data pack before any public release.",
+ "note": "Pro teams for draft night and simulated pro careers, from ESPN's public NFL team list. Real names: swap with the rest of the data pack before any public release.",
  "teams": [
   {
    "id": "BUF",
@@ -9,7 +9,7 @@
    "conference": "AFC",
    "division": "East",
    "primaryColor": "#00338D",
-   "secondaryColor": "#C60C30"
+   "secondaryColor": "#D50A0A"
   },
   {
    "id": "MIA",
@@ -26,7 +26,7 @@
    "name": "Patriots",
    "conference": "AFC",
    "division": "East",
-   "primaryColor": "#002244",
+   "primaryColor": "#002A5C",
    "secondaryColor": "#C60C30"
   },
   {
@@ -35,7 +35,7 @@
    "name": "Jets",
    "conference": "AFC",
    "division": "East",
-   "primaryColor": "#125740",
+   "primaryColor": "#115740",
    "secondaryColor": "#FFFFFF"
   },
   {
@@ -44,8 +44,8 @@
    "name": "Ravens",
    "conference": "AFC",
    "division": "North",
-   "primaryColor": "#241773",
-   "secondaryColor": "#9E7C0C"
+   "primaryColor": "#29126F",
+   "secondaryColor": "#000000"
   },
   {
    "id": "CIN",
@@ -62,7 +62,7 @@
    "name": "Browns",
    "conference": "AFC",
    "division": "North",
-   "primaryColor": "#311D00",
+   "primaryColor": "#472A08",
    "secondaryColor": "#FF3C00"
   },
   {
@@ -71,7 +71,7 @@
    "name": "Steelers",
    "conference": "AFC",
    "division": "North",
-   "primaryColor": "#101820",
+   "primaryColor": "#000000",
    "secondaryColor": "#FFB612"
   },
   {
@@ -80,8 +80,8 @@
    "name": "Texans",
    "conference": "AFC",
    "division": "South",
-   "primaryColor": "#03202F",
-   "secondaryColor": "#A71930"
+   "primaryColor": "#021018",
+   "secondaryColor": "#EB0028"
   },
   {
    "id": "IND",
@@ -89,8 +89,8 @@
    "name": "Colts",
    "conference": "AFC",
    "division": "South",
-   "primaryColor": "#002C5F",
-   "secondaryColor": "#A2AAAD"
+   "primaryColor": "#003B75",
+   "secondaryColor": "#FFFFFF"
   },
   {
    "id": "JAX",
@@ -98,7 +98,7 @@
    "name": "Jaguars",
    "conference": "AFC",
    "division": "South",
-   "primaryColor": "#006778",
+   "primaryColor": "#007487",
    "secondaryColor": "#D7A22A"
   },
   {
@@ -107,8 +107,8 @@
    "name": "Titans",
    "conference": "AFC",
    "division": "South",
-   "primaryColor": "#0C2340",
-   "secondaryColor": "#4B92DB"
+   "primaryColor": "#4495D2",
+   "secondaryColor": "#001532"
   },
   {
    "id": "DEN",
@@ -116,8 +116,8 @@
    "name": "Broncos",
    "conference": "AFC",
    "division": "West",
-   "primaryColor": "#FB4F14",
-   "secondaryColor": "#002244"
+   "primaryColor": "#0A2343",
+   "secondaryColor": "#FC4C02"
   },
   {
    "id": "KC",
@@ -126,7 +126,7 @@
    "conference": "AFC",
    "division": "West",
    "primaryColor": "#E31837",
-   "secondaryColor": "#FFB81C"
+   "secondaryColor": "#FFB612"
   },
   {
    "id": "LV",
@@ -152,8 +152,8 @@
    "name": "Cowboys",
    "conference": "NFC",
    "division": "East",
-   "primaryColor": "#003594",
-   "secondaryColor": "#869397"
+   "primaryColor": "#002A5C",
+   "secondaryColor": "#B0B7BC"
   },
   {
    "id": "NYG",
@@ -161,8 +161,8 @@
    "name": "Giants",
    "conference": "NFC",
    "division": "East",
-   "primaryColor": "#0B2265",
-   "secondaryColor": "#A71930"
+   "primaryColor": "#003C7F",
+   "secondaryColor": "#C9243F"
   },
   {
    "id": "PHI",
@@ -170,8 +170,8 @@
    "name": "Eagles",
    "conference": "NFC",
    "division": "East",
-   "primaryColor": "#004C54",
-   "secondaryColor": "#A5ACAF"
+   "primaryColor": "#06424D",
+   "secondaryColor": "#000000"
   },
   {
    "id": "WSH",
@@ -188,8 +188,8 @@
    "name": "Bears",
    "conference": "NFC",
    "division": "North",
-   "primaryColor": "#0B162A",
-   "secondaryColor": "#C83803"
+   "primaryColor": "#0B1C3A",
+   "secondaryColor": "#E64100"
   },
   {
    "id": "DET",
@@ -198,7 +198,7 @@
    "conference": "NFC",
    "division": "North",
    "primaryColor": "#0076B6",
-   "secondaryColor": "#B0B7BC"
+   "secondaryColor": "#BBBBBB"
   },
   {
    "id": "GB",
@@ -206,7 +206,7 @@
    "name": "Packers",
    "conference": "NFC",
    "division": "North",
-   "primaryColor": "#203731",
+   "primaryColor": "#204E32",
    "secondaryColor": "#FFB612"
   },
   {
@@ -234,7 +234,7 @@
    "conference": "NFC",
    "division": "South",
    "primaryColor": "#0085CA",
-   "secondaryColor": "#101820"
+   "secondaryColor": "#000000"
   },
   {
    "id": "NO",
@@ -242,8 +242,8 @@
    "name": "Saints",
    "conference": "NFC",
    "division": "South",
-   "primaryColor": "#101820",
-   "secondaryColor": "#D3BC8D"
+   "primaryColor": "#D3BC8D",
+   "secondaryColor": "#000000"
   },
   {
    "id": "TB",
@@ -251,8 +251,8 @@
    "name": "Buccaneers",
    "conference": "NFC",
    "division": "South",
-   "primaryColor": "#D50A0A",
-   "secondaryColor": "#34302B"
+   "primaryColor": "#BD1C36",
+   "secondaryColor": "#3E3A35"
   },
   {
    "id": "ARI",
@@ -260,8 +260,8 @@
    "name": "Cardinals",
    "conference": "NFC",
    "division": "West",
-   "primaryColor": "#97233F",
-   "secondaryColor": "#FFB612"
+   "primaryColor": "#A40227",
+   "secondaryColor": "#FFFFFF"
   },
   {
    "id": "LAR",
@@ -270,7 +270,7 @@
    "conference": "NFC",
    "division": "West",
    "primaryColor": "#003594",
-   "secondaryColor": "#FFA300"
+   "secondaryColor": "#FFD100"
   },
   {
    "id": "SF",
@@ -287,7 +287,7 @@
    "name": "Seahawks",
    "conference": "NFC",
    "division": "West",
-   "primaryColor": "#002244",
+   "primaryColor": "#002A5C",
    "secondaryColor": "#69BE28"
   }
  ]

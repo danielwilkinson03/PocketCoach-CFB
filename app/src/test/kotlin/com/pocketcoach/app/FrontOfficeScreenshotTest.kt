@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -134,6 +135,25 @@ class FrontOfficeScreenshotTest {
                 FlowRow(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     HeadsetIcon(TeamTheme.DEFAULT_MENU.colors, 64.dp)
                     teams.forEach { HeadsetIcon(TeamTheme.of(it), 64.dp) }
+                }
+            }
+        }
+    }
+
+    /** The no-school menu look (metallic black and gold): top bar with its main button, the stripe, a main button and the default icon. */
+    @Test
+    fun menuLook() {
+        paparazzi.snapshot {
+            AppTheme.use(TeamTheme.DEFAULT_MENU.colors)
+            PocketCoachTheme {
+                CompositionLocalProvider(LocalStudio provides true, LocalAccent provides Fo.Accent) {
+                    Column(Modifier.fillMaxSize().background(Fo.Navy)) {
+                        com.pocketcoach.app.ui.FoTopBar(title = "Exhibition", subtitle = "Pick any two teams", onBack = {}, action = "Kick off", onAction = {})
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            com.pocketcoach.app.ui.BigButton("Start career", Modifier.fillMaxWidth(), gold = true) {}
+                            HeadsetIcon(TeamTheme.DEFAULT_MENU.colors, 120.dp)
+                        }
+                    }
                 }
             }
         }

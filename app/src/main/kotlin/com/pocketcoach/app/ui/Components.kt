@@ -33,6 +33,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -73,7 +75,7 @@ fun BigButton(
 ) {
     if (LocalStudio.current) {
         // Front Office: the screen's one main action is a solid accent bar; everything else is outlined.
-        val bg = when { !enabled -> Fo.CardHi; gold -> LocalAccent.current; else -> Fo.Card }
+        val bg: Brush = when { !enabled -> SolidColor(Fo.CardHi); gold -> Fo.AccentBrush; else -> SolidColor(Fo.Card) }
         val fg = if (!enabled) Fo.Faint else if (gold) onColor(LocalAccent.current) else Fo.Text
         Column(
             modifier.heightIn(min = 48.dp).clip(PanelShape).background(bg)

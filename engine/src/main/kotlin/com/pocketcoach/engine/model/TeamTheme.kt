@@ -14,7 +14,14 @@ import kotlin.math.pow
  *
  * The same rule colors the launcher icon: headset in [fill] on a [bar] background.
  */
-data class ThemeColors(val bar: Int, val accent: Int, val fill: Int, val onFill: Int) {
+data class ThemeColors(
+    val bar: Int,
+    val accent: Int,
+    val fill: Int,
+    val onFill: Int,
+    /** Gradient stops for a metallic sheen on the stripe and main buttons (null = flat color). [onFill] reads on every stop. */
+    val sheen: List<Int>? = null,
+) {
     /** Name of the launcher icon that shows these colors (one per distinct pair, so schools that share colors share an icon). */
     val iconKey: String get() = "I%06X_%06X".format(bar, fill)
 }
@@ -22,7 +29,11 @@ data class ThemeColors(val bar: Int, val accent: Int, val fill: Int, val onFill:
 /** Looks for menus where no school is picked yet. Daniel picks one; [DEFAULT_MENU] is used. */
 enum class MenuLook(val label: String, val colors: ThemeColors) {
     CLASSIC("Black and white", ThemeColors(bar = 0x000000, accent = 0xFFFFFF, fill = 0xFFFFFF, onFill = 0x000000)),
-    PLAYOFF("Black and gold", ThemeColors(bar = 0x000000, accent = 0xD1A54A, fill = 0xD1A54A, onFill = 0x000000)),
+    /** Metallic gold (Daniel, Dec 2026: "more gold, less yellow/mustard, shiny"): deep gold shadow, bright highlight, gold body. */
+    PLAYOFF("Black and gold", ThemeColors(
+        bar = 0x000000, accent = 0xD4AF37, fill = 0xD4AF37, onFill = 0x000000,
+        sheen = listOf(0xA97D2C, 0xD4AF37, 0xF7E6A4, 0xD9B44A, 0xA97D2C),
+    )),
     NETWORK("Red and white", ThemeColors(bar = 0xC8102E, accent = 0xFF5468, fill = 0xFFFFFF, onFill = 0xC8102E)),
 }
 

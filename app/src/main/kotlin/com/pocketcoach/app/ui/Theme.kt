@@ -13,6 +13,9 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -100,6 +103,9 @@ object Fo {
     /** Top bar behind white text, the strip under it, and the main button that sits on the bar. */
     val Bar: Color get() = p.bar
     val BarFill: Color get() = p.fill
+    /** The main button and the stripe as paint: a metallic sheen for the gold menu look, else flat color. */
+    val BarFillBrush: Brush get() = p.fillBrush
+    val AccentBrush: Brush get() = p.accentBrush
     val OnBarFill: Color get() = p.onFill
     val Text = Color(0xFFECEEF1)
     val Text2 = Color(0xFFA3AAB4)
@@ -118,6 +124,10 @@ class FoPalette(val colors: ThemeColors) {
     val accent = c(colors.accent)
     val fill = c(colors.fill)
     val onFill = c(colors.onFill)
+    private val sheen = colors.sheen?.map { c(it) }
+    // Diagonal gradient across whatever it paints, so a button or stripe catches light like metal.
+    val fillBrush: Brush = sheen?.let { Brush.linearGradient(it, start = Offset.Zero, end = Offset.Infinite) } ?: SolidColor(fill)
+    val accentBrush: Brush = sheen?.let { Brush.linearGradient(it, start = Offset.Zero, end = Offset.Infinite) } ?: SolidColor(accent)
     // Graphite, tinted a little toward the bar color so the whole app reads as the school's.
     private fun tint(base: Long, amount: Float) = lerp(Color(base), bar, amount)
     val navy = tint(0xFF111316, 0.07f)

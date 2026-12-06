@@ -41,12 +41,12 @@ fun TitleScreen(vm: AppViewModel) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
       // Header band in the menu look's bar color (black, or red for the network look), with the accent stripe under it.
       Column(Modifier.fillMaxWidth().background(Fo.Bar).padding(start = 20.dp, end = 20.dp, top = 28.dp, bottom = 20.dp)) {
-        Text("COLLEGE FOOTBALL", style = FoType.label.copy(fontSize = 12.sp, letterSpacing = 3.sp, color = OnBarSoft))
+        Text("COLLEGE FOOTBALL", style = FoType.label.copy(fontSize = 12.sp, letterSpacing = 3.sp, brush = Fo.AccentBrush))
         Text("PocketCoach", style = FoType.headline.copy(fontSize = 38.sp, letterSpacing = (-0.5).sp, color = androidx.compose.ui.graphics.Color.White))
         Gap(2.dp)
         Text("Recruit. Practice. Call the plays.", style = FoType.body.copy(color = OnBarSoft))
       }
-      Box(Modifier.fillMaxWidth().height(3.dp).background(Fo.Accent))
+      Box(Modifier.fillMaxWidth().height(4.dp).background(Fo.AccentBrush))
       Column(Modifier.padding(horizontal = 20.dp, vertical = 18.dp)) {
         QuickPlayBlock(vm)
         Gap(18.dp)

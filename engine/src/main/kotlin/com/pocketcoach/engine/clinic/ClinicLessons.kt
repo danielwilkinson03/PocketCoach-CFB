@@ -113,7 +113,7 @@ object ClinicLessons {
                 listOf(
                     "Once you take a job, every screen away from the field wears your school's colors: the top bar, the stripe under it, buttons, tabs and charts. Change schools and the colors follow you.",
                     "Some school colors are too pale or too dark to read on screen, so the game swaps them around: a pale gold goes on buttons and charts while the darker school color takes the top bar, and a deep crimson is brightened for text.",
-                    "Menus outside a career, like the title screen and exhibitions, use the game's own black and gold.",
+                    "Menus outside a career, like the title screen and exhibitions, use the game's own black and metallic gold.",
                     "Under \"App icon\" on the title screen or the Career tab, pick any school and the coach-headset icon on your home screen takes its colors. Your phone can take a few seconds to show it, and some home screens move the shortcut when it changes.",
                 ),
             ),

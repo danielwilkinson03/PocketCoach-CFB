@@ -106,7 +106,7 @@ offseason, menus) uses it. Game day keeps the full broadcast look above, so game
   - Backgrounds, panels and lines are graphite tinted 7-12% toward the bar color. Text colors and
     good/bad colors never change.
 - Menus with no school picked (title, new career, exhibitions, historic moments, clinic from the
-  title) use the menu look `TeamTheme.DEFAULT_MENU`: black bar and gold accent. Black-and-white and
+  title) use the menu look `TeamTheme.DEFAULT_MENU` (Daniel picked it Dec 2026): black bar and metallic gold `#D4AF37`, with a diagonal sheen (deep gold, highlight, gold) on the stripe, main buttons, title label and default icon. Not yellow or mustard. Black-and-white and
   red-and-white options exist as `MenuLook` values. Game day keeps the Saturday Broadcast palette.
 - App icon: a coach headset (original artwork) in the school's bar color and button color. The
   player picks a school under "App icon"; one launcher activity-alias per color pair, one enabled.

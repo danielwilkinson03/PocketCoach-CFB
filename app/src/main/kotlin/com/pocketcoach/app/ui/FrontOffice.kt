@@ -109,7 +109,7 @@ fun FoTopBar(
             CompositionLocalProvider(LocalOnBar provides true) { right?.invoke(this) }
             if (action != null && onAction != null) {
                 Row(
-                    Modifier.heightIn(min = 44.dp).clip(PanelShape).background(Fo.BarFill).clickable(onClick = onAction).padding(horizontal = 14.dp),
+                    Modifier.heightIn(min = 44.dp).clip(PanelShape).background(Fo.BarFillBrush).clickable(onClick = onAction).padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(action, style = FoType.bodyStrong.copy(color = Fo.OnBarFill, fontWeight = FontWeight.SemiBold, fontSize = 13.sp))
@@ -119,7 +119,7 @@ fun FoTopBar(
             }
         }
         // The school's second color as a thin stripe under the bar.
-        Box(Modifier.fillMaxWidth().height(3.dp).background(Fo.Accent))
+        Box(Modifier.fillMaxWidth().height(3.dp).background(Fo.AccentBrush))
     }
 }
 

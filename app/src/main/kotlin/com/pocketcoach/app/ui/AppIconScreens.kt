@@ -22,6 +22,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.geometry.Offset
@@ -50,7 +52,9 @@ private val headsetBoom = PathParser().parsePathString("M33,72 C33,80 40,83 50,8
 /** The coach-headset icon as the home screen shows it (circle crop, like a Pixel). */
 @Composable
 fun HeadsetIcon(colors: ThemeColors, size: Dp = 48.dp) {
-    val bg = rgb(colors.bar); val fg = rgb(colors.fill)
+    val bg = rgb(colors.bar)
+    // Metallic looks paint the headset with the same diagonal sheen as the launcher icon (in icon-grid units).
+    val fg: Brush = colors.sheen?.let { s -> Brush.linearGradient(s.map(::rgb), start = Offset(25f, 32f), end = Offset(83f, 88f)) } ?: SolidColor(rgb(colors.fill))
     Canvas(Modifier.size(size)) {
         drawCircle(bg)
         // The launcher shows the middle 72 units of the 108-unit icon grid; the artwork group is scaled 0.92 and raised 4.

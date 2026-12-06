@@ -537,9 +537,12 @@ object Honors {
         val lines = all.filter { it.week == week }
         val earlier = all.filter { it.week != week }
         val elsewhere by lazy { NationalStats.table(c).teamBests.values.filter { PlayerKeys.team(it.key) != c.userTeamId } }
-        for (l in lines) for (s in Stat.RECORDS) {
+        // Two players can reach the same number in one game: only the best of the week is announced.
+        val announced = HashMap<Stat, Int>()
+        for (l in lines.sortedByDescending { it.v.sum() }) for (s in Stat.RECORDS) {
             val v = l.v[s.ordinal]
-            if (v <= 0) continue
+            if (v <= 0 || v <= (announced[s] ?: 0)) continue
+            val before = news.size
             val name = PlayerKeys.name(l.key)
             val schoolSeasonBest = earlier.maxOfOrNull { it.v[s.ordinal] } ?: 0
             val fbs = toBeat(c, RecordMark.FBS, RecordScope.GAME, s)
@@ -549,6 +552,7 @@ object Honors {
                 v > toBeat(c, c.userTeamId, RecordScope.GAME, s) && v > schoolSeasonBest && current(c, c.userTeamId, RecordScope.GAME, s, null) != null ->
                     news += "School record: $name, ${s.amount(v)} in one game."
             }
+            if (news.size > before) announced[s] = v
         }
         return news
     }

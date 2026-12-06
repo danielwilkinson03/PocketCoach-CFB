@@ -59,7 +59,8 @@ object SeasonEngine {
     fun userRoster(info: TeamInfo, rating: Int, season: Int, packSeason: Int, seed: Long, idBase: Int): List<Player> {
         val real = com.pocketcoach.engine.data.DataPackLoader.rosters()[info.id]
         return if (!real.isNullOrEmpty() && season >= packSeason) {
-            RosterGen.fromReal(real, rating + (info.offOverall - info.overall), rating + (info.defOverall - info.overall), info.state, seed, idBase, season - packSeason)
+            RosterGen.realRoster(real, info.offOverall, info.defOverall, rating + (info.offOverall - info.overall), rating + (info.defOverall - info.overall),
+                info.state, seed, idBase, season - packSeason).players
         } else RosterGen.generate(((rating - 58) / 0.36).toInt().coerceIn(5, 99), info.state, seed, idBase)
     }
 
@@ -136,9 +137,21 @@ object SeasonEngine {
 
     fun opponentGameTeam(c: Career, opponentId: String): GameTeam {
         if (opponentId == "fcs") {
-            return TeamFactory.aiTeam(Career.FCS_TEAM, c.worldSeed + c.week, c.season, 8)
+            return preparedLikeYou(TeamFactory.aiTeam(Career.FCS_TEAM, c.worldSeed + c.week, c.season, 8))
         }
-        return computerTeam(c, opponentId)
+        return preparedLikeYou(computerTeam(c, opponentId))
+    }
+
+    /** Game-day energy after the staff's standard practice week (the same week your staff would run). */
+    val STANDARD_WEEK_ENERGY: Int = (106 - WeekPrep.defaultPractice().values.first().sumOf { it.load }).coerceIn(40, 100)
+
+    /**
+     * Your opponent practiced this week too: its players take the field at the energy of a standard week, the same
+     * as yours would, so neither side gets a free edge from fatigue.
+     */
+    private fun preparedLikeYou(gt: GameTeam): GameTeam {
+        val players = gt.players.map { if (it.energy > STANDARD_WEEK_ENERGY) it.copy(energy = STANDARD_WEEK_ENERGY) else it }
+        return GameTeam(gt.info, players, TeamFactory.bestDepth(players), gt.offenseCoach, gt.defenseCoach, gt.defTendencies, gt.offTendencies, gt.gamePlan, gt.chemistry)
     }
 
     /** A computer team as it stands this week, in-season development included. */
@@ -189,10 +202,16 @@ object SeasonEngine {
         )
     }
 
+    /**
+     * Version of the rules that build the two teams for your game (computer rosters that age year to year,
+     * opponents' game-day energy). A game in progress from older rules would replay differently, so it restarts.
+     */
+    const val TEAM_RULES = 2
+
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
     fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {
         val sim = GameSim(gameSetup(c, mode, hcOffense, hcDefense))
-        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION, playbook = c.customPlays, separateAnimRng = true)
+        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION, playbook = c.customPlays, separateAnimRng = true, teams = TEAM_RULES)
         return sim
     }
 
@@ -200,7 +219,7 @@ object SeasonEngine {
     fun resumeLiveGame(c: Career): GameSim? {
         val log = c.liveGame ?: return null
         if (log.season != c.season || log.week != c.week || c.userGameThisWeek() == null) { c.liveGame = null; return null }
-        if (log.rules != GameSim.RULES_VERSION) { c.liveGame = null; return null }
+        if (log.rules != GameSim.RULES_VERSION || log.teams != TEAM_RULES) { c.liveGame = null; return null }
         return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays, log.separateAnimRng), log.actions) }.getOrNull()
     }
 
@@ -213,12 +232,18 @@ object SeasonEngine {
 
     // ---------- week flow ----------
 
-    /** Called when the user taps Play Game: staff fill untouched tiles, practice is applied. */
+    /**
+     * Called when the user taps Play Game: staff fill untouched tiles, practice is applied. Safe to call twice in a
+     * week (a restarted game): the week's practice, its growth and its injury rolls happen only once.
+     */
     fun prepareForGame(c: Career) {
         if (!c.prep.planSet) WeekPlanner.staffGamePlan(c)
         if (!c.prep.depthSet) WeekPlanner.bestLineup(c)
         if (!c.prep.lockerSet) c.event?.let { WeekPlanner.answerEvent(c, it.choices.size / 2) }
-        WeekPlanner.applyPractice(c)
+        if (!c.prep.practiceApplied) {
+            WeekPlanner.applyPractice(c)
+            c.prep.practiceApplied = true
+        }
     }
 
     /** Record the user's finished game, simulate the rest of the week, and move on. */
@@ -233,7 +258,7 @@ object SeasonEngine {
         NationalStats.recordUserGame(c, sim, game)
         c.news.addAll(0, Honors.recordWatch(c, game.week))
         val won = game.winnerId() == c.userTeamId
-        WeekPlanner.afterGame(c, sim, won)
+        val hurtToday = WeekPlanner.afterGame(c, sim, won)
         val opp = c.info(game.opponentOf(c.userTeamId))
         val us = if (game.homeId == c.userTeamId) sim.homeScore else sim.awayScore
         val them = if (game.homeId == c.userTeamId) sim.awayScore else sim.homeScore
@@ -249,7 +274,7 @@ object SeasonEngine {
         }
         val line = TopPlays.gameLine(c, game)
         val userClips = sim.highlights(3).mapNotNull { r -> Clip.of(r, sim, c.season, c.week, line, userGame = true, id = clipId(c, r.index)) }
-        endWeek(c, userClips)
+        endWeek(c, userClips, hurtToday)
         Media.pressAfterGame(c, media)
     }
 
@@ -264,9 +289,21 @@ object SeasonEngine {
         return true
     }
 
-    /** Advance a week where the user has no game (bye) or after their game. */
-    fun endWeek(c: Career, userClips: List<Clip> = emptyList()) {
+    /**
+     * Advance a week where the user has no game (bye) or after their game. Returns false and changes nothing while
+     * the user's own game this week is still unplayed (a double tap on "Next week" must never sim it).
+     * [hurtInGame] = players injured in the user's game this week: their weeks out start counting next week.
+     */
+    fun endWeek(c: Career, userClips: List<Clip> = emptyList(), hurtInGame: Set<Int> = emptySet()): Boolean {
+        if (c.userGameThisWeek() != null) return false
+        if (c.phase == SeasonPhase.REVIEW || c.phase == SeasonPhase.OFFSEASON) return false
         val rng = Random(c.worldSeed + c.season * 977L + c.week * 13L)
+        // A bye week: the practice plan still runs (development and injury risk), and players get extra rest.
+        val bye = c.phase == SeasonPhase.REGULAR && c.schedule.none { it.week == c.week && it.involves(c.userTeamId) }
+        if (bye && !c.prep.practiceApplied) {
+            WeekPlanner.applyPractice(c)
+            c.prep.practiceApplied = true
+        }
         val summary = mutableListOf<String>()
         refreshComputerRatings(c)
         for (g in c.schedule.filter { it.week == c.week && !it.played }) {
@@ -289,7 +326,7 @@ object SeasonEngine {
         }
         updateRankings(c)
         News.rankingsOut(c)
-        WeekPlanner.recoverAndHeal(c)
+        WeekPlanner.recoverAndHeal(c, hurtInGame, bye)
         if (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP) {
             Recruiting.weekly(c)
             // Early signing period: the week of the conference title games (early December).
@@ -319,6 +356,7 @@ object SeasonEngine {
                 if (c.phase == SeasonPhase.POSTSEASON && c.userGameThisWeek() == null) Postseason.simRestOfPostseason(c)
             }
         }
+        return true
     }
 
     fun applyResult(c: Career, g: ScheduledGame) {
@@ -449,6 +487,16 @@ object SeasonEngine {
         val rng = Random(c.worldSeed + c.season * 31L)
         // The NFL season ends, then scouts grade every senior and junior (your juniors decide by January 15).
         c.news.addAll(0, Pros.openOffseason(c).filter { it.contains("your", ignoreCase = true) || it.startsWith("Super Bowl") })
+        // Fired with offers on the table: staying is not an option, so the best offer is taken.
+        @Suppress("NAME_SHADOWING") val accept = accept ?: if (c.fired) c.offers.firstOrNull()?.also {
+            c.news.add(0, "You were fired by ${c.userTeam.school}.")
+        } else null
+        // A new school's roster is the one you saw on the field this season (same players, same ratings).
+        val inherited = accept?.let { offer ->
+            val ts = c.ts(offer.teamId)!!
+            TeamFactory.aiRoster(c.info(offer.teamId), c.worldSeed, c.season, ts.prestige, ratingNow = ts.rating,
+                growthWeeks = c.schedule.count { it.involves(offer.teamId) }).players
+        }
         // Prestige moves with results; next year's strength drifts toward what the program can sustain.
         for (t in c.teams) {
             val delta = (t.wins - 6) / 2 + (if (t.rank in 1..10) 2 else 0) + (if (c.champion == t.id) 3 else 0)
@@ -463,11 +511,8 @@ object SeasonEngine {
             c.userTeamId = accept.teamId
             c.role = accept.role
             val info = c.info(accept.teamId)
-            val packSeason = com.pocketcoach.engine.data.DataPackLoader.load().season
-            val ts = c.ts(accept.teamId)!!
             // The new school's current roster: graduation and growth happen at the end of the offseason.
-            c.roster = userRoster(info, TeamFactory.ratingFor(info, ts.prestige, ts.rating), c.season, packSeason,
-                c.worldSeed xor accept.teamId.hashCode().toLong() xor c.season.toLong(), c.nextPlayerId).toMutableList()
+            c.roster = inherited!!.mapIndexed { i, p -> p.copy(id = c.nextPlayerId + i) }.toMutableList()
             c.nextPlayerId = c.roster.maxOf { it.id } + 1
             c.depth = TeamFactory.bestDepth(c.roster).mapValues { it.value.toMutableList() }.toMutableMap()
             c.hotSeat = 15
@@ -500,7 +545,9 @@ object SeasonEngine {
                 val st = Recruiting.state(c)
                 st.raises.filter { it.answer == null }.forEach { r ->
                     val p = c.roster.firstOrNull { it.id == r.playerId }
-                    Recruiting.answerRaise(c, r, p != null && r.askK <= Recruiting.nilLeftK(c) / 3 && p.overall >= c.userTeam.overall - 4)
+                    // Staff pay a deserving player when the money is there.
+                    val pay = p != null && Recruiting.raiseProblem(c, r) == null && p.overall >= c.userTeam.overall - 4
+                    Recruiting.answerRaise(c, r, pay)
                 }
                 Pros.decideAll(c)
                 val leaving = Recruiting.openPortal(c)
@@ -538,7 +585,8 @@ object SeasonEngine {
                 .maxByOrNull { it.trueOverall + (it.interest[c.userTeamId] ?: 0) / 20 } ?: break
             val action = if (c.userTeamId !in target.offers) RecruitAction.OFFER else RecruitAction.CALL
             if (Recruiting.canAct(c, target, action) != null) break
-            Recruiting.act(c, target, action, if (action == RecruitAction.OFFER) min(Recruiting.suggestedNil(target), st.staffNilLimitK) else null)
+            val nil = if (action == RecruitAction.OFFER) Recruiting.staffNil(c, target) ?: break else null
+            Recruiting.act(c, target, action, nil)
         }
     }
 
@@ -548,7 +596,9 @@ object SeasonEngine {
         val turningPro = Pros.declaredJuniorIds(c)
         val staying = c.roster.count { it.position == pos && it.year != ClassYear.SR && it.id !in st.departing && it.id !in turningPro }
         val coming = Recruiting.incoming(c).count { it.position == pos }
-        return (RosterGen.rosterShape[pos] ?: 0) + RosterGen.startersAt(pos) - staying - coming
+        // Kickers and punters: two of each is plenty.
+        val want = if (pos == Position.K || pos == Position.P) RosterGen.rosterShape[pos] ?: 2 else (RosterGen.rosterShape[pos] ?: 0) + RosterGen.startersAt(pos)
+        return want - staying - coming
     }
 
     /** Spring practice ends the offseason: roster turnover, growth (extra for the spring focus), the draft, next season. */
@@ -610,16 +660,20 @@ object SeasonEngine {
         }
         // Preferred walk-ons bring the roster up to a normal size (about 85) where it is thin.
         while (grown.size < 85) {
-            val pos = RosterGen.rosterShape.keys.maxByOrNull { (RosterGen.rosterShape[it]!! * 1.8) - grown.count { p -> p.position == it } } ?: break
+            val pos = RosterGen.rosterTarget.keys.maxByOrNull { (RosterGen.rosterTarget[it]!! * 1.05) - grown.count { p -> p.position == it } } ?: break
             val talent = (RosterGen.starterTalent(prestige) - 20 + rng.nextInt(-6, 7)).coerceIn(35, 75)
             grown += RosterGen.recruit(c.nextPlayerId++, pos, talent, c.userTeam.state, rng)
             walkOns++
         }
-        // 105-man limit: cut the lowest-rated extras, never below a position's minimum.
+        // 105-man limit: cut the lowest-rated extras, never below a position's minimum (and say so).
+        val cuts = mutableListOf<Player>()
         while (grown.size > Recruiting.ROSTER_LIMIT) {
             val cut = grown.filter { p -> grown.count { it.position == p.position } > (RosterGen.rosterShape[p.position] ?: 0) }.minByOrNull { it.overall } ?: break
             grown.remove(cut)
+            cuts += cut
         }
+        if (cuts.isNotEmpty()) c.news.add(0, "Roster limit (${Recruiting.ROSTER_LIMIT}): ${cuts.size} player${if (cuts.size == 1) "" else "s"} released: " +
+            cuts.take(4).joinToString { "${it.position.label} ${it.name} (${it.overall})" } + (if (cuts.size > 4) " and more." else "."))
         c.roster = grown.map { it.copy(morale = Morale.NEUTRAL, energy = 100, injuryWeeks = 0, startStreak = 0) }.toMutableList()
         val recruits = newcomers.count { !it.transfer }
         val transfers = newcomers.count { it.transfer }

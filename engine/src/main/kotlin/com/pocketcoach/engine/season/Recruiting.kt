@@ -187,12 +187,39 @@ object Recruiting {
 
     fun committedK(st: RecruitingState, season: Int) = st.deals.filter { it.covers(season) }.sumOf { it.perYearK }
 
-    /** Money left for new deals this cycle. */
+    /**
+     * Money left for new deals this cycle: the pool plus pitched boosters, minus deals already signed for next
+     * season and NIL promised in open offers that could still turn into commitments.
+     */
     fun nilLeftK(c: Career): Int {
         val st = state(c)
         val boosters = st.boosters.filter { it.pitched }.sumOf { it.yearlyK }
         val newThisCycle = st.deals.filter { it.startSeason == c.season + 1 }.sumOf { it.perYearK }
-        return st.nilPoolK + boosters - newThisCycle
+        return st.nilPoolK + boosters - newThisCycle - openOfferNilK(c, st)
+    }
+
+    /** NIL promised in your offers to players who haven't committed anywhere yet (or committed to you, deal not yet on the books). */
+    private fun openOfferNilK(c: Career, st: RecruitingState): Int =
+        st.prospects.filter { p -> c.userTeamId in p.offers && p.userNil > 0 && p.fromTeam != c.userTeamId && (p.committedTo == null || p.committedTo == c.userTeamId) && !hasDeal(c, st, p) && !(p.signed && p.committedTo != c.userTeamId) }
+            .sumOf { it.userNil }
+
+    private fun hasDeal(c: Career, st: RecruitingState, p: Prospect) = st.deals.any { it.playerId == null && it.playerName == p.name && it.startSeason == c.season + 1 }
+
+    /**
+     * Keep next season's NIL deals in step with the commitments: a deal for every player committed to you (at his
+     * current NIL, so a later raise is on the books), and none for a recruit who flipped and isn't coming.
+     */
+    fun syncDeals(c: Career, st: RecruitingState = state(c)) {
+        val next = c.season + 1
+        val mine = st.prospects.filter { it.committedTo == c.userTeamId && it.fromTeam != c.userTeamId }
+        val mineNames = mine.map { it.name }.toSet()
+        st.deals.removeAll { it.playerId == null && it.startSeason == next && it.playerName !in mineNames && st.prospects.any { p -> p.name == it.playerName } }
+        for (p in mine) {
+            val i = st.deals.indexOfFirst { it.playerId == null && it.playerName == p.name && it.startSeason == next }
+            if (p.userNil <= 0) { if (i >= 0) st.deals.removeAt(i); continue }
+            val deal = NilDeal(p.name, p.userNil, next, if (p.transfer) 1 else 3)
+            if (i < 0) st.deals += deal else if (st.deals[i].perYearK != p.userNil) st.deals[i] = deal
+        }
     }
 
     private fun boosters(school: String, rng: Random, c: Career): List<Booster> {
@@ -328,11 +355,14 @@ object Recruiting {
     private fun summerCommits(c: Career, st: RecruitingState, rng: Random) {
         val userCap = 7 + c.userSeason.prestige / 12
         var userCount = 0
+        // The summer staff spend at most half of this cycle's NIL money, so the season starts in the black.
+        var budget = st.nilPoolK / 2
         for (p in st.prospects) {
             if (rng.nextInt(100) >= 22 + p.stars * 4) continue
             val userW = schoolWeight(c, c.userTeamId, p) * 0.8
+            val affordable = (p.nilAsk * 0.9).roundToInt() <= budget && classRoom(c, st) > 0
             val options = p.interest.keys.filter { it in p.offers }.map { it to schoolWeight(c, it, p) } +
-                (if (userCount < userCap) listOf(c.userTeamId to userW) else emptyList())
+                (if (userCount < userCap && affordable) listOf(c.userTeamId to userW) else emptyList())
             val total = options.sumOf { it.second }
             if (total <= 0) continue
             var r = rng.nextDouble() * total
@@ -341,6 +371,7 @@ object Recruiting {
                 userCount++
                 p.offers += pick
                 p.userNil = (p.nilAsk * 0.9).roundToInt()
+                budget -= p.userNil
                 st.board += p.id
                 if (st.deals.none { it.playerName == p.name }) st.deals += NilDeal(p.name, p.userNil, c.season + 1, 3)
             }
@@ -403,6 +434,7 @@ object Recruiting {
     fun canAct(c: Career, p: Prospect, a: RecruitAction): String? {
         val st = state(c)
         if (p.signed) return "Already signed"
+        if (p.fromTeam == c.userTeamId) return "He's leaving your program"
         if (p.committedTo != null && p.committedTo != c.userTeamId && a != RecruitAction.SCOUT && a != RecruitAction.CALL && a != RecruitAction.OFFER) return "Committed elsewhere"
         if (st.hoursLeft < a.hours) return "Not enough hours"
         if (!ownsPosition(c.role, p.position)) return "Not your side of the ball"
@@ -410,23 +442,51 @@ object Recruiting {
             RecruitAction.SCOUT -> if (p.scouted >= 3) "Fully scouted" else null
             RecruitAction.OFFER -> if (c.userTeamId in p.offers) "Already offered" else if (openSpots(c) <= 0) "No roster spots left" else null
             RecruitAction.VISIT -> if (p.visited) "Already visited" else if (c.userTeamId !in p.offers) "Offer him first" else null
-            RecruitAction.RAISE_NIL -> if (c.userTeamId !in p.offers) "Offer him first" else null
+            RecruitAction.RAISE_NIL -> if (c.userTeamId !in p.offers) "Offer him first" else if (nilLeftK(c) <= 0) "No NIL money left" else null
             RecruitAction.CALL -> null
         }
     }
 
-    /** Roster spots left after seniors leave and current commits/signees arrive (105-man limit). */
+    /**
+     * Roster spots left (105-man limit) after seniors, early NFL entries and departing transfers leave, counting
+     * commits and signees and the open offers likely to turn into a commitment (where you lead the race). A recruit
+     * can't commit to you once the class is full ([classRoom]), so a class never overfills.
+     */
     fun openSpots(c: Career): Int {
         val st = state(c)
-        val staying = c.roster.count { it.year != ClassYear.SR }
-        val incoming = st.prospects.count { it.committedTo == c.userTeamId }
-        return ROSTER_LIMIT - staying - incoming
+        val leading = st.prospects.count { p ->
+            p.fromTeam != c.userTeamId && p.committedTo == null && !p.signed && c.userTeamId in p.offers &&
+                (p.interest[c.userTeamId] ?: 0) >= (p.interest.filterKeys { it != c.userTeamId }.values.maxOrNull() ?: 0)
+        }
+        return classRoom(c) - leading
+    }
+
+    /** Scholarships left for new commitments: the 105 limit minus players staying and players already committed. */
+    fun classRoom(c: Career, st: RecruitingState = state(c)): Int {
+        val turningPro = Pros.declaredJuniorIds(c)
+        val staying = c.roster.count { it.year != ClassYear.SR && it.id !in st.departing && it.id !in turningPro }
+        val committed = st.prospects.count { it.fromTeam != c.userTeamId && it.committedTo == c.userTeamId }
+        return ROSTER_LIMIT - staying - committed
+    }
+
+    /** Why a new NIL figure doesn't fit what's left, or null. [newNilK] replaces whatever he's already been offered. */
+    fun nilProblem(c: Career, p: Prospect, newNilK: Int): String? {
+        val already = if (c.userTeamId in p.offers) p.userNil else 0
+        val left = nilLeftK(c)
+        return if (newNilK - already > left) "Not enough NIL money left (${money(left.coerceAtLeast(0))} to offer)" else null
     }
 
     /** Do an action. Returns a short result line for the screen. */
     fun act(c: Career, p: Prospect, a: RecruitAction, nilOfferK: Int? = null): String {
         canAct(c, p, a)?.let { return it }
         val st = state(c)
+        // The money has to be there: a new offer or a raise can't spend more than is left.
+        val newNil = when (a) {
+            RecruitAction.OFFER -> nilOfferK ?: p.userNil.takeIf { it > 0 } ?: suggestedNil(p)
+            RecruitAction.RAISE_NIL -> nilOfferK ?: (p.userNil * 1.2).roundToInt().coerceAtLeast(p.userNil + 10)
+            else -> null
+        }
+        if (newNil != null) nilProblem(c, p, newNil.coerceAtLeast(0))?.let { return it }
         // OC/DC: the head coach signs off on offers and money.
         if ((a == RecruitAction.OFFER || a == RecruitAction.RAISE_NIL) && c.role != Role.HC) {
             val approve = 70 + (c.reputation - 40) / 2 + (if ((nilOfferK ?: p.userNil) <= p.nilAsk * 1.2) 10 else -15)
@@ -444,15 +504,17 @@ object Recruiting {
             RecruitAction.OFFER -> {
                 p.offers += c.userTeamId
                 if (st.board.size < BOARD_LIMIT && p.id !in st.board) st.board += p.id
-                p.userNil = nilOfferK ?: p.userNil.takeIf { it > 0 } ?: suggestedNil(p)
+                p.userNil = newNil!!.coerceAtLeast(0)
                 90
             }
             RecruitAction.VISIT -> { p.visited = true; ((if (home) 230 else 160) * Facilities.visitFactor(c, home)).roundToInt() }
-            RecruitAction.RAISE_NIL -> { p.userNil = nilOfferK ?: (p.userNil * 1.2).roundToInt().coerceAtLeast(p.userNil + 10); 25 }
+            RecruitAction.RAISE_NIL -> { p.userNil = newNil!!.coerceAtLeast(0); 25 }
         }
         val gain = (add * (0.45 + fit)).roundToInt()
         p.interest[c.userTeamId] = ((p.interest[c.userTeamId] ?: 0) + gain).coerceAtMost(1000)
         checkCommit(c, p)
+        // A raise for a player who already committed changes his deal on the books.
+        if (a == RecruitAction.RAISE_NIL && p.committedTo == c.userTeamId) syncDeals(c, st)
         return when (a) {
             RecruitAction.SCOUT -> "Scouted: overall ${rangeText(p)}${if (p.potentialKnown()) ", potential ${p.player.potential}" else ""}."
             RecruitAction.OFFER -> "Offer made with NIL of ${money(p.userNil)} a year. Interest +$gain."
@@ -462,6 +524,21 @@ object Recruiting {
     }
 
     fun suggestedNil(p: Prospect) = (max(p.nilAsk, p.topRivalNil) * 1.05).roundToInt()
+
+    /**
+     * The NIL your staff put in an offer: the suggested figure (within your per-player limit when they handle NIL),
+     * never more than is left after keeping a reserve for raises and the portal. Null = they can't afford him
+     * (a recruit who cares about NIL won't take a lowball).
+     */
+    fun staffNil(c: Career, p: Prospect): Int? {
+        val st = state(c)
+        val reserve = if (st.portalStage == PortalStage.OPEN) 0 else (st.nilPoolK * 0.15).roundToInt()
+        val room = nilLeftK(c) - reserve
+        val want = if (st.staffHandlesNil) min(suggestedNil(p), st.staffNilLimitK) else suggestedNil(p)
+        val nil = min(want, room).coerceAtLeast(0)
+        if (Motive.NIL in p.motives && nil < p.nilAsk * 0.8) return null
+        return nil
+    }
 
     fun addToBoard(c: Career, p: Prospect): Boolean {
         val st = state(c)
@@ -493,6 +570,8 @@ object Recruiting {
         val ranked = p.interest.entries.filter { it.key in p.offers }.sortedByDescending { it.value }
         val top = ranked.firstOrNull() ?: return
         val second = ranked.getOrNull(1)?.value ?: 0
+        // No scholarship left: he can't commit to you.
+        if (top.key == c.userTeamId && p.committedTo != c.userTeamId && p.fromTeam != c.userTeamId && classRoom(c) <= 0) return
         if (p.committedTo == null && top.value >= COMMIT_LEVEL && top.value - second >= COMMIT_LEAD) {
             // NIL-driven recruits won't commit to a lowball.
             if (top.key == c.userTeamId && Motive.NIL in p.motives && p.userNil < p.nilAsk * 0.8) return
@@ -540,10 +619,8 @@ object Recruiting {
                 }
             }
         }
-        // Deals for new commits go on the books.
-        for (p in st.prospects.filter { it.committedTo == c.userTeamId && it.userNil > 0 && st.deals.none { d -> d.playerName == it.name && d.startSeason == c.season + 1 } }) {
-            st.deals += NilDeal(p.name, p.userNil, c.season + 1, if (p.transfer) 1 else 3)
-        }
+        // Deals for new commits go on the books; recruits who flipped away take theirs with them.
+        syncDeals(c, st)
         st.weekLog.clear()
         st.weekLog += log.take(8)
         st.hoursLeft = st.hoursPerWeek
@@ -585,7 +662,7 @@ object Recruiting {
                 else -> RecruitAction.CALL
             }
             if (canAct(c, t, action) != null) continue
-            val nil = if (action == RecruitAction.OFFER && st.staffHandlesNil) min(suggestedNil(t), st.staffNilLimitK) else null
+            val nil = if (action == RecruitAction.OFFER) staffNil(c, t) ?: continue else null
             act(c, t, action, nil)
         }
         var guard = 0
@@ -629,14 +706,13 @@ object Recruiting {
         if (st.staffHandlesRecruiting) staffWork(c, st)
         for (p in st.prospects.filter { !it.signed && !it.transfer }) {
             if (p.committedTo == null) {
-                val pick = p.interest.entries.filter { it.key in p.offers }.maxByOrNull { it.value + rng.nextInt(80) }?.key
+                val full = classRoom(c) <= 0
+                val pick = p.interest.entries.filter { it.key in p.offers && !(full && it.key == c.userTeamId) }.maxByOrNull { it.value + rng.nextInt(80) }?.key
                 p.committedTo = pick
             }
             if (p.committedTo != null) p.signed = true
         }
-        for (p in st.prospects.filter { it.committedTo == c.userTeamId && it.userNil > 0 && st.deals.none { d -> d.playerName == it.name && d.startSeason == c.season + 1 } }) {
-            st.deals += NilDeal(p.name, p.userNil, c.season + 1, 3)
-        }
+        syncDeals(c, st)
         return st.prospects.filter { it.committedTo == c.userTeamId && it.signed && !it.transfer }
     }
 
@@ -659,13 +735,23 @@ object Recruiting {
         @Suppress("UNUSED_VARIABLE") val unused = starters
     }
 
-    fun answerRaise(c: Career, r: RaiseRequest, pay: Boolean) {
+    /** Why a raise can't be paid, or null. */
+    fun raiseProblem(c: Career, r: RaiseRequest): String? {
+        val left = nilLeftK(c)
+        return if (r.askK > left) "Not enough NIL money left (${money(left.coerceAtLeast(0))})" else null
+    }
+
+    /** Pay or refuse a raise. Returns why paying isn't possible (nothing changes then), or null. */
+    fun answerRaise(c: Career, r: RaiseRequest, pay: Boolean): String? {
         val st = state(c)
-        r.answer = pay
+        if (r.answer != null) return "Already answered"
         if (pay) {
-            val p = c.roster.firstOrNull { it.id == r.playerId } ?: return
+            raiseProblem(c, r)?.let { return it }
+            val p = c.roster.firstOrNull { it.id == r.playerId } ?: return "He's no longer on the roster"
             st.deals += NilDeal(p.name, r.askK, c.season + 1, 1, p.id)
         }
+        r.answer = pay
+        return null
     }
 
     /** Open the window: some of your players enter, and the national portal fills with transfers. */
@@ -731,18 +817,19 @@ object Recruiting {
             checkCommit(c, p)
             // Last day: everyone picks.
             if (st.portalRound >= 3 && p.committedTo == null) {
-                p.committedTo = p.interest.entries.filter { it.key in p.offers }.maxByOrNull { it.value }?.key
+                val full = classRoom(c) <= 0
+                p.committedTo = p.interest.entries.filter { it.key in p.offers && !(full && it.key == c.userTeamId) }.maxByOrNull { it.value }?.key
             }
             if (p.committedTo != null) {
                 p.signed = true
                 if (p.committedTo == c.userTeamId) {
                     log += "${p.position.label} ${p.name} (${p.trueOverall}) transfers in from ${c.info(p.fromTeam).school}!"
-                    if (p.userNil > 0) st.deals += NilDeal(p.name, p.userNil, c.season + 1, 1)
                 } else if (p.fromTeam == c.userTeamId) {
                     log += "${p.name} leaves for ${c.info(p.committedTo!!).school}."
                 }
             }
         }
+        syncDeals(c, st)
         st.portalRound++
         st.hoursLeft = 40
         if (st.portalRound > 3) st.portalStage = PortalStage.DONE

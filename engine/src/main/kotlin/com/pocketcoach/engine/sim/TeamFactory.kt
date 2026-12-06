@@ -41,16 +41,29 @@ object TeamFactory {
         else -> info.overall
     }
 
-    /** A computer team's game roster. [growthWeeks] = game weeks of in-season development so far (see [com.pocketcoach.engine.season.Development]). */
-    fun aiTeam(info: TeamInfo, worldSeed: Long, season: Int, prestigeNow: Int = info.prestige, idBase: Int = 900_000, ratingNow: Int = 0, growthWeeks: Int = 0): GameTeam {
+    /**
+     * A computer team's roster this season. Real rosters age one class a year from the data pack's season (see
+     * [RosterGen.realRoster]): the same players come back older and better, with a new freshman class each year.
+     * [growthWeeks] = game weeks of in-season development so far (see [com.pocketcoach.engine.season.Development]).
+     * Also returns the juniors who will leave early for the NFL draft after this season.
+     */
+    fun aiRoster(info: TeamInfo, worldSeed: Long, season: Int, prestigeNow: Int = info.prestige, idBase: Int = 900_000, ratingNow: Int = 0, growthWeeks: Int = 0): RosterGen.AgedRoster {
         val seed = teamSeed(worldSeed, info.id, season)
         val rating = ratingFor(info, prestigeNow, ratingNow)
         val real = com.pocketcoach.engine.data.DataPackLoader.rosters()[info.id]
         val baseSeason = com.pocketcoach.engine.data.DataPackLoader.load().season
         val fresh = if (!real.isNullOrEmpty() && season >= baseSeason) {
-            RosterGen.fromReal(real, rating + (info.offOverall - info.overall), rating + (info.defOverall - info.overall), info.state, seed, idBase, season - baseSeason)
-        } else RosterGen.generate(prestigeNow, info.state, seed, idBase)
-        val players = com.pocketcoach.engine.season.Development.growComputerRoster(fresh, seed, growthWeeks)
+            // The roster's players come from a seed that never changes for the team, so they carry over year to year.
+            RosterGen.realRoster(real, info.offOverall, info.defOverall, rating + (info.offOverall - info.overall), rating + (info.defOverall - info.overall),
+                info.state, teamSeed(worldSeed, info.id, baseSeason), idBase, season - baseSeason)
+        } else RosterGen.AgedRoster(RosterGen.generate(prestigeNow, info.state, seed, idBase), emptySet())
+        return RosterGen.AgedRoster(com.pocketcoach.engine.season.Development.growComputerRoster(fresh.players, seed, growthWeeks), fresh.earlyEntrants)
+    }
+
+    /** A computer team's game roster. [growthWeeks] = game weeks of in-season development so far (see [com.pocketcoach.engine.season.Development]). */
+    fun aiTeam(info: TeamInfo, worldSeed: Long, season: Int, prestigeNow: Int = info.prestige, idBase: Int = 900_000, ratingNow: Int = 0, growthWeeks: Int = 0): GameTeam {
+        val seed = teamSeed(worldSeed, info.id, season)
+        val players = aiRoster(info, worldSeed, season, prestigeNow, idBase, ratingNow, growthWeeks).players
         return GameTeam(
             info = info,
             players = players,

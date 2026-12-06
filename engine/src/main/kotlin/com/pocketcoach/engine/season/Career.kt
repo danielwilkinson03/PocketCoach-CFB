@@ -98,6 +98,8 @@ class WeekPrep(
     var planSet: Boolean = false,
     var depthSet: Boolean = false,
     var lockerSet: Boolean = false,
+    /** This week's practice has been run (growth and injury rolls happen once a week). New in save v12, defaults off. */
+    var practiceApplied: Boolean = false,
 ) {
     companion object {
         fun defaultPractice(): MutableMap<PositionGroup, MutableList<Intensity>> =
@@ -268,4 +270,9 @@ class LiveGameLog(
     val playbook: com.pocketcoach.engine.sim.CustomPlaybook? = null,
     /** Games started in save version 11+ draw plays with their own dice; older games replay the old way. */
     val separateAnimRng: Boolean = false,
+    /**
+     * Which version of the team-building rules (rosters, game-day energy) the game started with
+     * ([com.pocketcoach.engine.season.SeasonEngine.TEAM_RULES]). Older games are set aside like a rules change. Old saves read as 1.
+     */
+    val teams: Int = 1,
 )

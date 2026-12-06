@@ -67,6 +67,7 @@ object ClinicLessons {
                 listOf(
                     "Your boss sets 2 or 3 goals each season. Results move the hot seat meter on the Week screen.",
                     "Miss your goals two years running and you can be fired. Win and your reputation brings better job offers.",
+                    "If you're fired you must move on: at least three smaller programs make offers, and if you don't pick one you take the first.",
                 ),
             ),
         ),
@@ -741,6 +742,8 @@ object ClinicLessons {
                 listOf(
                     "Set Light, Normal, Hard or Rest for each position group, Monday to Thursday. Hard grows players faster but tires them and risks injuries.",
                     "Watch the energy bar: tired players play worse on Saturday. Pick a weekly focus to aim the growth, and rest individual players who need it.",
+                    "Bye weeks count too: your practice plan still runs (growth and injury risk), and players get extra rest. Use the \"Bye week development\" plan to make the most of it.",
+                    "An injury \"out 2 weeks\" means he misses your next 2 games.",
                 ),
             ),
             ClinicPage(
@@ -862,6 +865,8 @@ object ClinicLessons {
                 "NIL",
                 listOf(
                     "Your school has a yearly NIL pool. Deals last several years, so overspending on one class leaves less for the next.",
+                    "\"NIL left\" is what you can still promise: open offers count against it until the player commits or goes elsewhere. You can't offer or raise past it, and a recruit who flips away takes his deal with him.",
+                    "Scholarships work the same way: open offers count against your 105 roster spots, so a class can't overfill.",
                     "Rival schools bid too. You see their offers as a range, not exact numbers. Boosters can add money if you pitch them.",
                     "Breakout players may ask for a raise. Saying no makes them more likely to enter the portal.",
                 ),
@@ -1034,7 +1039,7 @@ object ClinicLessons {
                 "Climbing the ladder",
                 listOf(
                     "Wins, titles, unit rankings and player growth raise your reputation. Good coordinators get head coaching offers.",
-                    "As head coach you hire coordinators within a budget. Their ratings drive their play calling, advice and recruiting. Great ones get hired away after big seasons.",
+                    "As head coach you hire coordinators within a budget. Their ratings drive their play calling, advice and recruiting. Great ones get hired away after big seasons. A cheaper replacement can always be hired.",
                 ),
             ),
         ),
@@ -1056,6 +1061,7 @@ object ClinicLessons {
                 listOf(
                     "In January, NFL scouts grade every senior and junior. Your juniors with a draft grade show where they're projected.",
                     "Before the January 15 deadline, ask a junior to come back or let him decide. First-round talents almost always go; mid-round players often stay if your team is close and he's happy.",
+                    "Every other school's roster works the same way: its freshmen grow into seniors, a new class arrives each year, and juniors who turn pro are gone the next season.",
                 ),
             ),
             ClinicPage(

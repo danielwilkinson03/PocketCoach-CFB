@@ -2,17 +2,31 @@ package com.pocketcoach.engine.data
 
 import com.pocketcoach.engine.model.ClassYear
 import com.pocketcoach.engine.model.DevTrait
+import com.pocketcoach.engine.model.Overall
 import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.Ratings
+import com.pocketcoach.engine.model.Side
+import kotlin.math.ln
+import kotlin.math.roundToInt
+import kotlin.math.sqrt
 import kotlin.random.Random
 
 /** Builds generated rosters. Same seed in, same roster out. */
 object RosterGen {
-    /** Players per position on a full roster. */
+    /** Players per position on a full roster (the minimum a team carries; two kickers and two punters). */
     val rosterShape: Map<Position, Int> = linkedMapOf(
         Position.QB to 3, Position.RB to 4, Position.WR to 6, Position.TE to 3, Position.OL to 9,
-        Position.DL to 8, Position.LB to 6, Position.CB to 5, Position.S to 4, Position.K to 1, Position.P to 1,
+        Position.DL to 8, Position.LB to 6, Position.CB to 5, Position.S to 4, Position.K to 2, Position.P to 2,
+    )
+
+    /**
+     * Players per position a computer program carries (about 86 scholarship players). Each year's freshman
+     * class fills every position back toward this, and walk-ons top up the user's roster toward it.
+     */
+    val rosterTarget: Map<Position, Int> = linkedMapOf(
+        Position.QB to 4, Position.RB to 6, Position.WR to 10, Position.TE to 5, Position.OL to 16,
+        Position.DL to 15, Position.LB to 10, Position.CB to 9, Position.S to 7, Position.K to 2, Position.P to 2,
     )
 
     /** Average starter overall for a program of this prestige. */
@@ -48,33 +62,41 @@ object RosterGen {
     }
 
     /**
-     * Build a team from its real roster. Names, positions, class years, sizes and hometowns are real;
-     * ratings come from the team's real strength (offense and defense separately), class year and depth.
-     * [yearsLater] > 0 rolls the roster forward: seniors leave, everyone moves up a class, and generated
-     * freshmen fill the gaps, so computer teams stay believable in later seasons without being saved.
+     * Like [mapPosition], but a listed "DB" or "ATH" always gets the same position (picked from his name), so he
+     * keeps one position, and one identity in stats and honors, every season. Rolls the same dice as
+     * [mapPosition] so every other player comes out exactly as before.
+     */
+    fun mapPositionStable(pos: String, first: String, last: String, rng: Random): Position? = when (pos.uppercase()) {
+        "DB" -> { rng.nextBoolean(); if (Math.floorMod("$first $last".hashCode(), 5) < 3) Position.CB else Position.S }
+        "ATH" -> { rng.nextBoolean(); if (Math.floorMod("$first $last".hashCode(), 2) == 0) Position.WR else Position.S }
+        else -> mapPosition(pos, rng)
+    }
+
+    /**
+     * Build a team from its real roster as it is in the data pack's season. Names, positions, class years, sizes and
+     * hometowns are real; ratings come from the team's real strength (offense and defense separately), class year
+     * and depth. Later seasons come from [realRoster], which ages this roster one class at a time.
      */
     fun fromReal(
         entries: List<com.pocketcoach.engine.model.PackPlayer>, offRating: Int, defRating: Int, homeState: String,
-        seed: Long, idBase: Int, yearsLater: Int = 0,
+        seed: Long, idBase: Int,
     ): List<Player> {
         val rng = Random(seed)
         data class Proto(val first: String, val last: String, val pos: Position, var year: ClassYear, val ht: Int, val wt: Int, val st: String, val no: Int, val bonus: Int)
-        var protos = entries.mapNotNull { e ->
-            val pos = mapPosition(e.pos, rng) ?: return@mapNotNull null
+        val protos = entries.mapNotNull { e ->
+            val pos = mapPositionStable(e.pos, e.f, e.l, rng) ?: return@mapNotNull null
             Proto(e.f, e.l, pos, classOf(e.yr, rng), e.ht, e.wt, e.st.ifBlank { homeState }, e.no.toIntOrNull() ?: 0, rng.nextInt(-6, 7))
-        }
-        repeat(yearsLater) {
-            protos = protos.filter { it.year != ClassYear.SR }.onEach { it.year = ClassYear.entries[it.year.ordinal + 1] }
         }
         val players = mutableListOf<Player>()
         var nextId = idBase
         for ((pos, minCount) in rosterShape) {
-            val side = if (pos.side == com.pocketcoach.engine.model.Side.DEFENSE) defRating else offRating
+            val side = if (pos.side == Side.DEFENSE) defRating else offRating
             val talent = talentForRating(side)
             val group = protos.filter { it.pos == pos }.toMutableList()
-            // Fill thin position groups (and later seasons' departures) with generated freshmen.
+            // Fill thin position groups with generated freshmen.
             while (group.size < minCount) {
-                group += Proto(Names.first[rng.nextInt(Names.first.size)], Names.last[rng.nextInt(Names.last.size)], pos, ClassYear.FR, 0, 0, homeState, 0, rng.nextInt(-6, 7))
+                val first = Names.first[rng.nextInt(Names.first.size)]
+                group += Proto(first, Names.lastFor(first, rng), pos, ClassYear.FR, 0, 0, homeState, 0, rng.nextInt(-6, 7))
             }
             // Depth order: experience matters, plus individual talent.
             val ordered = group.sortedByDescending { classWeight(it.year) + it.bonus + rng.nextInt(-3, 4) }
@@ -89,6 +111,220 @@ object RosterGen {
             }
         }
         return players
+    }
+
+    // ---------- real rosters in later seasons ----------
+
+    /** A computer team's roster for one season, plus the juniors who will leave early for the NFL draft after it. */
+    class AgedRoster(val players: List<Player>, val earlyEntrants: Set<Int>)
+
+    /** One player while a roster is aged season by season. [key] stays the same for his whole career. */
+    private class Aged(val p: Player, val key: Long)
+
+    private val agedCache = object : LinkedHashMap<String, List<Aged>>(64, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<Aged>>?) = size > 320
+    }
+
+    /**
+     * A team's real roster [yearsLater] seasons after the data pack's season. Every year seniors graduate, juniors
+     * projected high in the NFL draft leave early, a few backups transfer out, everyone else moves up a class and
+     * develops, and a freshman class fills the roster back up. Each class is generated once from [seed] (stable for
+     * the team, never the current season), so a freshman keeps his name, position and growth path all the way to
+     * his senior year and the roster keeps a realistic class mix in every future season.
+     *
+     * [baseOff]/[baseDef] are the team's ratings in the data pack's season; [offRating]/[defRating] are this
+     * season's. The whole side moves up or down with the difference, so team strength tracks the team's rating.
+     */
+    fun realRoster(
+        entries: List<com.pocketcoach.engine.model.PackPlayer>, baseOff: Int, baseDef: Int, offRating: Int, defRating: Int,
+        homeState: String, seed: Long, idBase: Int, yearsLater: Int,
+    ): AgedRoster {
+        val years = yearsLater.coerceAtLeast(0)
+        val base = aged(entries, baseOff, baseDef, homeState, seed, 0)
+        val now = aged(entries, baseOff, baseDef, homeState, seed, years)
+        // Keep each side as strong, relative to the team's rating, as the real roster is in the pack's season.
+        fun shiftFor(side: Side): Int {
+            val target = sideRating(base, side) + talentForRating(if (side == Side.DEFENSE) defRating else offRating) -
+                talentForRating(if (side == Side.DEFENSE) baseDef else baseOff)
+            return (target - sideRating(now, side)).roundToInt()
+        }
+        val offShift = shiftFor(Side.OFFENSE)
+        val defShift = shiftFor(Side.DEFENSE)
+        val players = mutableListOf<Player>()
+        val early = mutableSetOf<Int>()
+        var nextId = idBase
+        for (pos in rosterShape.keys) {
+            val shift = if (pos.side == Side.DEFENSE) defShift else offShift
+            for (a in now.filter { it.p.position == pos }) {
+                val p = shifted(a.p, shift).copy(id = nextId++)
+                players += p
+                if (a.p.year == ClassYear.JR && leavesEarly(a, baseSeasonOffset = years)) early += p.id
+            }
+        }
+        return AgedRoster(players, early)
+    }
+
+    /** The unshifted roster [k] seasons after the pack's season (memoized: every season builds on the one before). */
+    private fun aged(entries: List<com.pocketcoach.engine.model.PackPlayer>, baseOff: Int, baseDef: Int, homeState: String, seed: Long, k: Int): List<Aged> {
+        val cacheKey = "$seed|$baseOff|$baseDef|${entries.size}|$k"
+        synchronized(agedCache) { agedCache[cacheKey]?.let { return it } }
+        val result = if (k == 0) {
+            fromReal(entries, baseOff, baseDef, homeState, seed, 0).mapIndexed { i, p -> Aged(p, mix(seed, 7_001L + i)) }
+        } else {
+            nextSeason(aged(entries, baseOff, baseDef, homeState, seed, k - 1), baseOff, baseDef, homeState, seed, k)
+        }
+        synchronized(agedCache) { agedCache[cacheKey] = result }
+        return result
+    }
+
+    /** From season k-1 to season k: departures, growth, and the new freshman class. */
+    private fun nextSeason(last: List<Aged>, baseOff: Int, baseDef: Int, homeState: String, seed: Long, k: Int): List<Aged> {
+        val starters = rosterShape.keys.flatMap { pos -> last.filter { it.p.position == pos }.sortedByDescending { it.p.overall }.take(startersAt(pos)) }.map { it.key }.toSet()
+        val staying = last.filter { a ->
+            when {
+                a.p.year == ClassYear.SR -> false
+                a.p.year == ClassYear.JR && leavesEarly(a, k - 1) -> false
+                // A few young backups transfer out every year.
+                a.p.year <= ClassYear.SO && a.key !in starters && Random(mix(a.key, k * 31L + 5)).nextDouble() < 0.08 -> false
+                else -> true
+            }
+        }.map { a -> Aged(grow(a.p, Random(mix(a.key, k * 17L + 3))), a.key) }
+        val rng = Random(mix(seed, 1_000_003L * k + 11))
+        // How many freshmen each position signs: back toward the target, bigger groups at least a couple a year so
+        // classes stay balanced, and never more than a real class (about 27), so an oversized class in the real
+        // data evens out over a few years. A position below its minimum always gets filled.
+        val counts = rosterTarget.mapValues { (pos, target) ->
+            val have = staying.count { it.p.position == pos }
+            val floor = if (target >= 9) 2 else if (target >= 5) 1 else 0
+            maxOf(target - have, floor).coerceAtMost(target)
+        }.toMutableMap()
+        // A real class, unless the roster would get thin (an oversized senior class just left).
+        val maxClass = maxOf(MAX_CLASS, MIN_ROSTER - staying.size)
+        while (counts.values.sum() > maxClass) {
+            val pos = counts.keys.filter { counts[it]!! > 0 && staying.count { a -> a.p.position == it } + counts[it]!! > (rosterShape[it] ?: 0) }
+                .maxByOrNull { staying.count { a -> a.p.position == it } + counts[it]!! - rosterTarget[it]!! * 0.8 } ?: break
+            counts[pos] = counts[pos]!! - 1
+        }
+        val newcomers = mutableListOf<Aged>()
+        val taken = last.map { it.p.name }.toMutableSet()
+        var j = 0
+        for ((pos, count) in counts) {
+            repeat(count) {
+                val talent = talentForRating(if (pos.side == Side.DEFENSE) baseDef else baseOff)
+                val t = (talent - 13 + (gauss(rng) * 4.5).roundToInt()).coerceIn(30, 90)
+                val key = mix(seed, 50_000L * k + j++)
+                val pr = Random(key)
+                val base = player(0, pos, t, ClassYear.FR, homeState, pr)
+                // A new name, never one already on this roster or just gone from it.
+                var first = Names.first[pr.nextInt(Names.first.size)]
+                var lastName = Names.lastFor(first, pr)
+                var tries = 0
+                while ("$first $lastName" in taken && tries++ < 20) { first = Names.first[pr.nextInt(Names.first.size)]; lastName = Names.lastFor(first, pr) }
+                taken += "$first $lastName"
+                val pot = (base.overall + pr.nextInt(8, 25) + if (base.devTrait == DevTrait.ELITE) 5 else 0).coerceIn(base.overall, 99)
+                newcomers += Aged(base.copy(firstName = first, lastName = lastName, potential = pot,
+                    height = heightFor(pos, pr), weight = weightFor(pos, pr), jersey = pr.nextInt(1, 100)), key)
+            }
+        }
+        return staying + newcomers
+    }
+
+    /**
+     * Does this junior leave early for the NFL draft after the season [k] years past the pack's season? Decided by
+     * how he grades against the usual draft bar at his position, with his own fixed dice, so the draft board and
+     * next season's roster always agree.
+     */
+    private fun leavesEarly(a: Aged, baseSeasonOffset: Int): Boolean {
+        val p = a.p
+        val grade = p.overall + (p.potential - p.overall).coerceAtLeast(0) * 0.2 - (NFL_BAR[p.position] ?: 99)
+        val chance = when {
+            grade >= 3 -> 0.95
+            grade >= 1 -> 0.8
+            grade >= -1 -> 0.5
+            grade >= -3 -> 0.25
+            grade >= -5 -> 0.08
+            else -> 0.0
+        }
+        return chance > 0 && Random(mix(a.key, baseSeasonOffset * 13L + 977)).nextDouble() < chance
+    }
+
+    /** Most freshmen a computer program signs in one class. */
+    private const val MAX_CLASS = 27
+
+    /** A computer roster never drops below this many players. */
+    private const val MIN_ROSTER = 80
+
+    /** Overall a junior needs (plus a little for upside) to be a likely draft pick, by position. */
+    private val NFL_BAR = mapOf(
+        Position.QB to 81, Position.RB to 83, Position.WR to 84, Position.TE to 83, Position.OL to 84, Position.DL to 83,
+        Position.LB to 84, Position.CB to 84, Position.S to 84, Position.K to 99, Position.P to 99,
+    )
+
+    /** Offseason growth for a computer player: about 3-7 overall a year by development trait, never past his potential. */
+    private fun grow(p: Player, rng: Random): Player {
+        val room = (p.potential - p.overall).coerceAtLeast(0)
+        val base = when (p.devTrait) {
+            DevTrait.NORMAL -> 3; DevTrait.FAST -> 5; DevTrait.ELITE -> 7
+            DevTrait.LATE_BLOOMER -> if (p.year >= ClassYear.SO) 6 else 2
+        }
+        val gain = minOf(room, base + rng.nextInt(-1, 3))
+        return p.copy(ratings = shift(p.ratings, p.position, gain), year = ClassYear.entries[(p.year.ordinal + 1).coerceAtMost(3)])
+    }
+
+    /** A side's rating the way a game team computes it (best players at each spot). */
+    private fun sideRating(roster: List<Aged>, side: Side): Double {
+        fun top(pos: Position, n: Int) = roster.filter { it.p.position == pos }.map { it.p.overall }.sortedDescending().take(n).let { it + List((n - it.size).coerceAtLeast(0)) { 40 } }
+        return if (side == Side.DEFENSE) (top(Position.DL, 4).sum() + top(Position.LB, 3).sum() + top(Position.CB, 2).sum() + top(Position.S, 2).sum()) / 11.0
+        else (top(Position.QB, 1).sum() * 3 + top(Position.RB, 1).sum() + top(Position.WR, 3).sum() + top(Position.TE, 1).sum() + top(Position.OL, 5).sum()) / 13.0
+    }
+
+    private fun shifted(p: Player, d: Int): Player {
+        if (d == 0) return p
+        val r = shift(p.ratings, p.position, d)
+        val ovr = Overall.of(p.position, r)
+        return p.copy(ratings = r, potential = (p.potential + d).coerceIn(ovr, 99))
+    }
+
+    /** Move the ratings that matter for a position by about [d] overall points (up or down). */
+    fun shift(r: Ratings, pos: Position, d: Int): Ratings {
+        if (d == 0) return r
+        fun b(v: Int) = (v + d).coerceIn(15, 99)
+        val base = r.copy(awareness = b(r.awareness), stamina = b(r.stamina))
+        return when (pos) {
+            Position.QB -> base.copy(shortAccuracy = b(r.shortAccuracy), deepAccuracy = b(r.deepAccuracy), decisions = b(r.decisions), throwPower = b(r.throwPower))
+            Position.RB -> base.copy(carrying = b(r.carrying), vision = b(r.vision), elusiveness = b(r.elusiveness), speed = b(r.speed), acceleration = b(r.acceleration), strength = b(r.strength), catching = b(r.catching))
+            Position.WR -> base.copy(catching = b(r.catching), routeRunning = b(r.routeRunning), release = b(r.release), speed = b(r.speed), acceleration = b(r.acceleration), agility = b(r.agility))
+            Position.TE -> base.copy(catching = b(r.catching), routeRunning = b(r.routeRunning), blocking = b(r.blocking), strength = b(r.strength), speed = b(r.speed))
+            Position.OL -> base.copy(runBlock = b(r.runBlock), passBlock = b(r.passBlock), strength = b(r.strength))
+            Position.DL -> base.copy(passRush = b(r.passRush), runStop = b(r.runStop), blockShedding = b(r.blockShedding), strength = b(r.strength), tackling = b(r.tackling))
+            Position.LB -> base.copy(tackling = b(r.tackling), runStop = b(r.runStop), zoneCoverage = b(r.zoneCoverage), blockShedding = b(r.blockShedding), speed = b(r.speed))
+            Position.CB -> base.copy(manCoverage = b(r.manCoverage), zoneCoverage = b(r.zoneCoverage), speed = b(r.speed), ballSkills = b(r.ballSkills), agility = b(r.agility), tackling = b(r.tackling))
+            Position.S -> base.copy(zoneCoverage = b(r.zoneCoverage), manCoverage = b(r.manCoverage), tackling = b(r.tackling), speed = b(r.speed), ballSkills = b(r.ballSkills))
+            Position.K, Position.P -> base.copy(kickPower = b(r.kickPower), kickAccuracy = b(r.kickAccuracy))
+        }
+    }
+
+    private fun mix(a: Long, b: Long): Long {
+        var z = a * -0x61c8864680b583ebL + b
+        z = (z xor (z ushr 30)) * -0x40a7b892e31b1a47L
+        z = (z xor (z ushr 27)) * -0x6b2fb644ecceee15L
+        return z xor (z ushr 31)
+    }
+
+    private fun gauss(rng: Random): Double {
+        val u = rng.nextDouble().coerceAtLeast(1e-9)
+        return sqrt(-2 * ln(u)) * kotlin.math.cos(2 * Math.PI * rng.nextDouble())
+    }
+
+    fun heightFor(pos: Position, rng: Random) = when (pos) {
+        Position.OL, Position.DL -> rng.nextInt(74, 79); Position.QB, Position.TE -> rng.nextInt(73, 78)
+        Position.WR, Position.LB, Position.S -> rng.nextInt(70, 76); else -> rng.nextInt(68, 74)
+    }
+
+    fun weightFor(pos: Position, rng: Random) = when (pos) {
+        Position.OL -> rng.nextInt(290, 330); Position.DL -> rng.nextInt(250, 310); Position.TE -> rng.nextInt(230, 255)
+        Position.LB -> rng.nextInt(215, 240); Position.QB -> rng.nextInt(195, 225); Position.RB -> rng.nextInt(195, 220)
+        Position.K, Position.P -> rng.nextInt(175, 205); else -> rng.nextInt(175, 200)
     }
 
     /** The same player re-rated around [talent] (a named star in a historic game). Keeps name, number and size. */
@@ -190,10 +426,11 @@ object RosterGen {
             else -> DevTrait.ELITE
         }
         val potential = (t + rng.nextInt(0, 18) + if (trait == DevTrait.ELITE) 8 else 0).coerceIn(t, 99)
+        val first = Names.first[rng.nextInt(Names.first.size)]
         return Player(
             id = id,
-            firstName = Names.first[rng.nextInt(Names.first.size)],
-            lastName = Names.last[rng.nextInt(Names.last.size)],
+            firstName = first,
+            lastName = Names.lastFor(first, rng),
             position = pos,
             year = year,
             homeState = state,

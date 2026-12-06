@@ -294,6 +294,8 @@ class GameSim(val setup: GameSetup) {
     private var drivePlays = 0
     private var otPossessionsThisPeriod = 0
     private var otFirstPossession = TeamSide.AWAY
+    /** In overtime: the other team already had its possession this period, so this drive answers it. */
+    val otAnswering get() = overtime > 0 && otPossessionsThisPeriod == 1
 
     // Pre-decided calls for the coming snap.
     private var aiDefCall: DefPlay? = null
@@ -656,8 +658,7 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun patAdvice(): String {
-        val diff = score(possession) - score(possession.other())
-        return if (AiCoach.goForTwo(diff, quarter, clock) && adviceIsGood()) "The chart says go for two." else "Kick it, coach."
+        return if (AiCoach.goForTwo(this) && adviceIsGood()) "The chart says go for two." else "Kick it, coach."
     }
 
     // ---------- user actions ----------
@@ -862,7 +863,7 @@ class GameSim(val setup: GameSetup) {
             Phase.KICKOFF -> kickoff(null)
             Phase.PAT -> {
                 if (!twoPointTry) {
-                    val two = overtime >= 3 || AiCoach.goForTwo(score(possession) - score(possession.other()), quarter, clock)
+                    val two = overtime >= 3 || AiCoach.goForTwo(this)
                     if (!two) return pat()
                     setUpTry()
                     // The user calls this side of the try: hand it to the play-call screen.
@@ -1706,8 +1707,10 @@ class GameSim(val setup: GameSetup) {
          * 5: trick plays, fakes and kickoff choices (computer coaches call them).
          * 6: QA fixes: input guards, end-zone touchbacks, overtime fixes, two-point tries called by the user,
          *    computer timeouts and last-play field goals, later onside kicks, fewer and better-spread sacks.
+         * 7: smarter computer coaches (4th downs by expected points and the scoreboard, the two-point chart,
+         *    timeouts to get the ball back, running out the half, situational play calls and defenses).
          */
-        const val RULES_VERSION = 6
+        const val RULES_VERSION = 7
 
         /** Touchbacks on punts and turnovers (kickoffs come out to the 25). */
         const val TOUCHBACK_SPOT = 20

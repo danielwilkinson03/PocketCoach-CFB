@@ -256,7 +256,7 @@ object NationalStats {
         listOf(t.qb) + t.starters(Position.RB, 2) + t.wrs + t.tes.take(1) + t.dl + t.lbs + t.cbs.take(2) + t.safeties
 
     /** What an offense did in a game, for the other side's defensive stats. */
-    private class OffBox(val passAtt: Int, val rushAtt: Int, val ints: Int)
+    internal class OffBox(val passAtt: Int, val rushAtt: Int, val ints: Int)
 
     private fun fcsBox(rng: Random, pts: Int) = OffBox(28 + rng.nextInt(10), 30 + rng.nextInt(10), if (rng.nextDouble() < 0.6) 1 else 0)
 
@@ -316,26 +316,28 @@ object NationalStats {
         }
     }
 
-    private fun offense(rng: Random, t: GameTeam, pts: Int, add: (Player, Stat, Int) -> Unit): OffBox {
+    internal fun offense(rng: Random, t: GameTeam, pts: Int, add: (Player, Stat, Int) -> Unit): OffBox {
         val qb = t.qb
         val rbs = t.starters(Position.RB, 2)
         val wrs = t.wrs
         val te = t.tes.first()
         val tds = (pts * 0.82 / 7).roundToInt().coerceAtLeast(if (pts >= 6) 1 else 0)
-        val total = (205 + pts * 7.2 + gauss(rng) * 45).coerceAtLeast(110.0)
+        // Real FBS 2024 per team game: 387 yards (227 passing on 31 throws, 62% complete, 7.4 a throw; 36 carries) for 28 points.
+        val total = (190 + pts * 7.0 + gauss(rng) * 45).coerceAtLeast(110.0)
         val passShare = (0.58 + (qb.overall - rbs.first().overall) / 160.0 + gauss(rng) * 0.06).coerceIn(0.3, 0.8)
         val passYds = (total * passShare).roundToInt()
         val rushYds = (total - passYds).roundToInt()
-        val ypa = (6.2 + (qb.overall - 65) * 0.06 + gauss(rng) * 0.9).coerceIn(4.0, 11.5)
+        val ypa = (7.4 + (qb.overall - 71) * 0.06 + gauss(rng) * 0.9).coerceIn(4.5, 12.0)
         val att = (passYds / ypa).roundToInt().coerceIn(12, 60)
-        val cmpPct = (0.56 + (qb.ratings.shortAccuracy - 65) * 0.004 + gauss(rng) * 0.05).coerceIn(0.42, 0.8)
+        val cmpPct = (0.62 + (qb.ratings.shortAccuracy - 76) * 0.004 + gauss(rng) * 0.05).coerceIn(0.42, 0.8)
         val cmp = (att * cmpPct).roundToInt().coerceAtMost(att)
-        // About 1 pass in 60 is picked off for a careful passer, 1 in 25 for a reckless one (FBS averages about 1 in 40).
-        val intRate = (0.034 - (qb.ratings.decisions - 60) * 0.0005).coerceIn(0.014, 0.045)
+        // About 1 pass in 70 is picked off for a careful passer, 1 in 30 for a reckless one (FBS averages about 1 in 45).
+        val intRate = (0.023 - (qb.ratings.decisions - 72) * 0.0005).coerceIn(0.012, 0.04)
         val ints = poisson(rng, att * intRate).coerceAtMost(att - cmp)
         var passTd = 0
         var rushTd = 0
-        repeat(tds) { if (rng.nextDouble() < passShare + 0.04) passTd++ else rushTd++ }
+        // Real FBS touchdowns split about evenly between passing and rushing.
+        repeat(tds) { if (rng.nextDouble() < passShare - 0.08) passTd++ else rushTd++ }
         // A touchdown pass is a completion.
         if (passTd > cmp) { rushTd += passTd - cmp; passTd = cmp }
         add(qb, Stat.PASS_ATT, att); add(qb, Stat.PASS_CMP, cmp); add(qb, Stat.PASS_YDS, passYds)
@@ -344,7 +346,7 @@ object NationalStats {
         // Rushing: carries first, then yards by carries (faster backs gain more per carry), then touchdowns for ball carriers.
         val qbRun = when { qb.ratings.speed >= 80 -> 0.24; qb.ratings.speed >= 72 -> 0.13; else -> 0.05 }
         val rushW = listOf<Pair<Player?, Double>>(qb to qbRun, rbs[0] to 0.5 * talent(rbs[0]), rbs.getOrNull(1) to 0.26 * talent(rbs.getOrElse(1) { rbs[0] }), null to 0.14)
-        val carries = (rushYds / 4.6).roundToInt().coerceIn(14, 55)
+        val carries = (rushYds / 4.4).roundToInt().coerceIn(14, 55)
         val carriesBy = LinkedHashMap<Player, Int>()
         splitAmount(rng, carries, rushW) { p, n -> if (n > 0) carriesBy[p] = (carriesBy[p] ?: 0) + n }
         carriesBy.forEach { (p, n) -> add(p, Stat.RUSH_ATT, n) }

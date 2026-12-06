@@ -394,8 +394,8 @@ object SeasonEngine {
         val hOff = h?.offense ?: 50; val hDef = h?.defense ?: 50
         val aOff = a?.offense ?: 50; val aDef = a?.defense ?: 50
         val homeEdge = if (g.neutral) 0.0 else 1.5
-        var hs = (27 + (hOff - aDef) * 0.9 + homeEdge + gauss(rng) * 9).roundToInt().coerceAtLeast(0)
-        var asc = (27 + (aOff - hDef) * 0.9 - homeEdge + gauss(rng) * 9).roundToInt().coerceAtLeast(0)
+        var hs = (28 + (hOff - aDef) * 0.9 + homeEdge + gauss(rng) * 9).roundToInt().coerceAtLeast(0)
+        var asc = (28 + (aOff - hDef) * 0.9 - homeEdge + gauss(rng) * 9).roundToInt().coerceAtLeast(0)
         hs = snap(hs); asc = snap(asc)
         if (hs == asc) { if (rng.nextBoolean()) hs += 7 else asc += 7 }
         g.homeScore = hs

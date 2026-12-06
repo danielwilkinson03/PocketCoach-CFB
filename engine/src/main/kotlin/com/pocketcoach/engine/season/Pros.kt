@@ -751,7 +751,7 @@ object Pros {
                 if (follow || coached) cls.picks += DraftPick(round, overall, teamId, pickIt.name, pickIt.position, pickIt.school, coached, proId)
                 else cls.picks += DraftPick(round, overall, teamId, pickIt.name, pickIt.position, pickIt.school)
                 tally[pickIt.school] = (tally[pickIt.school] ?: 0) + 1
-                if (coached) news += "Round $round, pick $overall: the ${teamName(teamId)} take your ${pickIt.position.label} ${pickIt.name}."
+                if (coached) news += endSentence("Round $round, pick $overall: the ${teamName(teamId)} take your ${pickIt.position.label} ${pickIt.name}")
             }
         }
         // Undrafted free agents from your schools: the best of them sign right after the draft.

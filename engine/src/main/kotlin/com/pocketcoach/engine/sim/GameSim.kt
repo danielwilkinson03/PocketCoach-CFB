@@ -1016,7 +1016,8 @@ class GameSim(val setup: GameSetup) {
         fourthSuggested = false
         val events = mutableSetOf<GameEvent>()
         val offStats = stats(possession)
-        offStats.plays++
+        // Like real box scores, a flag that wipes out the snap isn't a play.
+        if (r.type != PlayType.PENALTY) offStats.plays++
         drivePlays++
         // Defense tires on long drives.
         val tire = 0.06 * conditions.fatigueMult(defenseIsAway = possession == TeamSide.HOME)
@@ -1144,7 +1145,12 @@ class GameSim(val setup: GameSetup) {
             }
             PlayType.INCOMPLETE -> { ts.passAtt++; r.passerId?.let { line(it).passAtt++ } }
             PlayType.INTERCEPTION -> { ts.passAtt++; r.passerId?.let { val l = line(it); l.passAtt++; l.ints++ } }
-            PlayType.SACK -> ts.passYds += r.yards
+            // College box scores count a sack as a quarterback run for a loss (NCAA scoring rules).
+            PlayType.SACK -> {
+                ts.rushYds += r.yards
+                ts.rushAtt++
+                r.passerId?.let { val l = line(it); l.rushAtt++; l.rushYds += r.yards }
+            }
             PlayType.FUMBLE_LOST, PlayType.PENALTY -> {}
         }
     }
@@ -1256,7 +1262,8 @@ class GameSim(val setup: GameSetup) {
         val b = snapshot(false)
         val events = mutableSetOf<GameEvent>()
         val k = team(side).kicker.ratings
-        val good = rng.nextDouble() < ((0.9 + (k.kickAccuracy - 60) / 400.0).coerceIn(0.85, 0.995) - conditions.kickSpread * 0.012)
+        // FBS kickers make about 98% of extra points.
+        val good = rng.nextDouble() < ((0.965 + (k.kickAccuracy - 60) / 600.0).coerceIn(0.93, 0.995) - conditions.kickSpread * 0.012)
         if (good) { addScore(side, 1); events += GameEvent.PAT_GOOD } else events += GameEvent.PAT_MISSED
         val text = if (good) "Extra point is good." else "Extra point is NO GOOD!"
         log += text
@@ -1719,8 +1726,9 @@ class GameSim(val setup: GameSetup) {
 
         /** [rangeAdj]: extra yards of range (wind, altitude, cold); [spread]: extra miss chance from wind and rain. */
         fun fgChance(dist: Int, power: Int, accuracy: Int, rangeAdj: Double = 0.0, spread: Double = 0.0): Double {
-            val range = 50 + (power - 70) / 3.0 + (accuracy - 70) / 6.0 + rangeAdj
-            return (1.0 / (1.0 + exp((dist - range) / (4.5 + spread)))).coerceIn(0.02, 0.99)
+            // Tuned to real FBS kicking (about 76% overall: nearly automatic inside 30, coin flip past 50).
+            val range = 47.5 + (power - 70) / 3.0 + (accuracy - 70) / 6.0 + rangeAdj
+            return (1.0 / (1.0 + exp((dist - range) / (7.0 + spread)))).coerceIn(0.02, 0.96)
         }
     }
 }

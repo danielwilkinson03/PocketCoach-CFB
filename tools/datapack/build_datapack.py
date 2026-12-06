@@ -292,6 +292,9 @@ def main():
     dump("bowls.json", {"season": SEASON, "bowls": bowls})
     if venues_out:
         dump("venues.json", {"venues": venues_out})
+    if os.path.exists(os.path.join(RAW, "nfl", "teams.json")):
+        import build_nfl
+        build_nfl.build(RAW)
     print(f"{len(teams)} teams, {len(sched_list)} games (weeks 1-{max_regular}), {sum(len(v) for v in roster_out.values())} players, {len(bowls)} bowl/playoff games")
 
 

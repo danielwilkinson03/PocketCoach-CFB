@@ -332,7 +332,7 @@ object SeasonEngine {
             // Early signing period: the week of the conference title games (early December).
             if (c.phase == SeasonPhase.CONF_CHAMP) {
                 val signed = Recruiting.earlySigning(c)
-                if (signed.isNotEmpty()) c.news.add(0, "Early signing day: ${signed.size} recruits signed with you.")
+                if (signed.isNotEmpty()) c.news.add(0, "Early signing day: ${plural(signed.size, "recruit")} signed with you.")
             }
         }
         c.week++
@@ -564,7 +564,7 @@ object SeasonEngine {
             }
             OffseasonStep.SIGNING -> {
                 val signed = Recruiting.signingDay(c)
-                c.news.add(0, "Signing Day: your class has ${Recruiting.incoming(c).count { !it.transfer }} recruits (No. ${Recruiting.classRank(c)} nationally); ${signed.size} signed today.")
+                c.news.add(0, "Signing Day: your class has ${plural(Recruiting.incoming(c).count { !it.transfer }, "recruit")} (No. ${Recruiting.classRank(c)} nationally); ${signed.size} signed today.")
                 c.offseasonStep = OffseasonStep.SPRING
             }
             OffseasonStep.SPRING -> {
@@ -677,7 +677,7 @@ object SeasonEngine {
         c.roster = grown.map { it.copy(morale = Morale.NEUTRAL, energy = 100, injuryWeeks = 0, startStreak = 0) }.toMutableList()
         val recruits = newcomers.count { !it.transfer }
         val transfers = newcomers.count { it.transfer }
-        c.news.add(0, "${leaving.size} players left (graduation, the NFL, the portal). $recruits recruits, $transfers transfers and $walkOns walk-ons joined.")
+        c.news.add(0, "${plural(leaving.size, "player")} left (graduation, the NFL, the portal). ${plural(recruits, "recruit")}, ${plural(transfers, "transfer")} and ${plural(walkOns, "walk-on")} joined.")
     }
 
     private fun boostGrowth(grown: Player, before: Player, extra: Int): Player {

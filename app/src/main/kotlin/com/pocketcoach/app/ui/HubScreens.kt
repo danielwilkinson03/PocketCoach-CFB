@@ -148,7 +148,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                 Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
                     val name = game.rivalry.ifBlank { game.label }.ifBlank { (if (home && !game.neutral) "vs " else if (game.neutral) "vs " else "at ") + opp.school }
                     Text(name, style = FoType.title.copy(fontSize = 15.sp))
-                    val where = listOf(game.venue, game.city).filter { it.isNotBlank() }.joinToString(", ") +
+                    val where = listOf(com.pocketcoach.engine.season.News.venueName(game.venue), game.city).filter { it.isNotBlank() }.joinToString(", ") +
                         (if (game.neutral) " · neutral site" else if (home) " · home" else " · away")
                     Text(where, style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     RivalryBanner(c, c.userTeamId, oppId, "")

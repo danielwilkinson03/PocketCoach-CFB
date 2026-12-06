@@ -212,6 +212,8 @@ fun GameScreen(vm: AppViewModel) {
         try {
             val bu = sim.score(sim.userSide); val bo = sim.score(sim.userSide.other())
             val o = block()
+            // The game wasn't waiting for this input (a stray or repeated tap): nothing happened, just re-read what it wants.
+            if (o.ignored) { refreshPending(); return }
             vm.recordGame()
             if (sim.atHalftime) halftime = true
             handle(o, bu, bo)

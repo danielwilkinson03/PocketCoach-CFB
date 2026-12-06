@@ -719,7 +719,9 @@ fun DefenseEditor(initial: CustomDefense, onSave: (CustomDefense) -> Unit, onCan
                 else -> null
             }
             warn?.let { Text("• $it", style = FoType.small.copy(color = Fo.Gold), modifier = Modifier.padding(top = 6.dp)) }
-            BigButton("Save defense", Modifier.fillMaxWidth().padding(top = 8.dp), gold = true) { onSave(play) }
+            val defProblems = CustomPlays.problems(play)
+            defProblems.forEach { Text("• $it", style = FoType.small.copy(color = Fo.Bad), modifier = Modifier.padding(top = 6.dp)) }
+            BigButton("Save defense", Modifier.fillMaxWidth().padding(top = 8.dp), gold = true, enabled = defProblems.isEmpty()) { onSave(play) }
             Gap(20.dp)
         }
     }

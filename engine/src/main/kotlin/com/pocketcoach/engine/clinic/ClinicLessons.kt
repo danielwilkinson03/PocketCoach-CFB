@@ -658,7 +658,7 @@ object ClinicLessons {
                 listOf(
                     "College overtime: each team gets the ball at the 25, with one timeout per period. From the third overtime, teams alternate two-point tries, and whoever calls that side calls the play.",
                     "A turnover returned for a touchdown in overtime ends the game. A safety gives the defense 2 points and ends the possession.",
-                    "Going for two in regulation works the same way: you call the snap from the 3. A defensive foul on the try moves the ball half the distance and the try is run again.",
+                    "Going for two in regulation works the same way: you call the snap from the 3. A defensive foul on the try moves the ball half the distance and the try is run again. An offensive foul is walked off the other way (5 yards for a false start, 10 for holding) and the try is run again from there.",
                 ),
             ),
         ),

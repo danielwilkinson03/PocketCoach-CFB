@@ -517,4 +517,35 @@ class QaSimRegressionTest {
         // 4th down goes through the 4th-down card.
         refused(GameSim(setup(TeamSide.AWAY, true, true, true, 3, GameStart(2, 20, 7, 10, TeamSide.AWAY, 80, 4, 8))), "4th down")
     }
+
+    // 21. An offensive foul on a two-point try is walked off and the try is snapped again (it used to end the try).
+    @Test
+    fun offensiveFoulOnATwoPointTryReplaysItFromFartherBack() {
+        var fouls = 0
+        for (seed in 0 until 300L) {
+            val st = GameStart(4, 0, 24, 24, TeamSide.AWAY, 75, overtime = true)
+            val g = GameSim(setup(TeamSide.AWAY, true, true, true, seed, st))
+            var steps = 0
+            while (!g.isOver && steps++ < 600) {
+                when (g.pending()) {
+                    is Pending.OffenseCall -> g.submitOffense(if (seed % 2 == 0L) "slants" else "inside_zone", false, Tempo.NORMAL, 3)
+                    is Pending.DefenseCall -> g.submitDefense("gl_62", 3)
+                    is Pending.FourthDown -> g.decideFourth(FourthDownChoice.GO)
+                    else -> g.simNext(false)
+                }
+            }
+            assertTrue(g.isOver)
+            var found = false
+            for ((k, p) in g.plays.withIndex()) if (p.kind == PlayKind.PAT && p.text.contains("on the offense")) {
+                found = true
+                fouls++
+                assertTrue(p.text.contains("5 yards") || p.text.contains("10 yards"), p.text)
+                val from = Regex("from the (\\d+)").find(p.text)!!.groupValues[1].toInt()
+                assertTrue(from in 8..33, p.text)
+                assertEquals(PlayKind.PAT, g.plays[k + 1].kind, "the try is snapped again after: ${p.text}")
+            }
+            if (found) assertEquals(fingerprint(g), fingerprint(GameSim.replay(setup(TeamSide.AWAY, true, true, true, seed, st), g.actions.toList())))
+        }
+        assertTrue(fouls > 0, "some offensive fouls on tries in 300 overtime games")
+    }
 }

@@ -1307,7 +1307,8 @@ class GameSim(val setup: GameSetup) {
 
     /**
      * One snap of a two-point try from the 3 (also every overtime possession from the 3rd overtime on).
-     * A defensive foul gives half the distance and the try is snapped again.
+     * A defensive foul gives half the distance and the try is snapped again. An offensive foul (false start,
+     * holding) is walked off the other way and the try is snapped again from farther back.
      */
     private fun twoPointSnap(off: OffenseCall, def: DefPlay, look: DefLook, user: Boolean, withAnimation: Boolean = true): SnapOutcome {
         val side = possession
@@ -1327,6 +1328,18 @@ class GameSim(val setup: GameSetup) {
             ballOn = halfTheDistance(max(1, r.penalty.yards))
             distance = 100 - ballOn
             val text = "${r.penalty.text} on the defense. Half the distance: the try is snapped again from the ${100 - ballOn}."
+            log += text
+            record(b, PlayKind.PAT, text, events, r.type, 0, r.anim, user)
+            return SnapOutcome(text, anim, events, beforeBall, side, user)
+        }
+        if (r.type == PlayType.PENALTY && r.penalty?.onOffense == true) {
+            // Offensive foul on the try: walked off from the spot (false start 5, holding 10), and the try is replayed.
+            events += GameEvent.PENALTY
+            val back = abs(r.penalty.yards)
+            ballOn = halfTheDistance(-back)
+            distance = 100 - ballOn
+            stats(side).let { it.penalties++; it.penaltyYds += beforeBall - ballOn }
+            val text = "${r.penalty.text} on the offense, $back yards. The try is snapped again from the ${100 - ballOn}."
             log += text
             record(b, PlayKind.PAT, text, events, r.type, 0, r.anim, user)
             return SnapOutcome(text, anim, events, beforeBall, side, user)
@@ -1747,8 +1760,9 @@ class GameSim(val setup: GameSetup) {
          * 5: trick plays, fakes and kickoff choices (computer coaches call them).
          * 6: QA fixes: input guards, end-zone touchbacks, overtime fixes, two-point tries called by the user,
          *    computer timeouts and last-play field goals, later onside kicks, fewer and better-spread sacks.
+         * 7: an offensive foul on a two-point try is walked off and the try replayed (it used to end the try).
          */
-        const val RULES_VERSION = 6
+        const val RULES_VERSION = 7
         /** Longest field goal the user can try (the 4th-down card's limit). */
         const val MAX_FIELD_GOAL = 65
         /** The early field goal button shows with this many seconds or fewer left in a half. */

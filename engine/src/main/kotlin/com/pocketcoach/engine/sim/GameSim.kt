@@ -1768,8 +1768,10 @@ class GameSim(val setup: GameSetup) {
          * 6: QA fixes: input guards, end-zone touchbacks, overtime fixes, two-point tries called by the user,
          *    computer timeouts and last-play field goals, later onside kicks, fewer and better-spread sacks.
          * 7: an offensive foul on a two-point try is walked off and the try replayed (it used to end the try).
+         * 8: realism tuning to real FBS averages: more runs, more penalties (more kinds), harder field goals,
+         *    surer extra points, more 4th-down tries, sacks count as rushes in the box score.
          */
-        const val RULES_VERSION = 7
+        const val RULES_VERSION = 8
         /** Longest field goal the user can try (the 4th-down card's limit). */
         const val MAX_FIELD_GOAL = 65
         /** The early field goal button shows with this many seconds or fewer left in a half. */

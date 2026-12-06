@@ -3,6 +3,9 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Realism tuning (December 2026)
+- Simulated games now match real FBS 2024 averages per team: points, plays, run/pass mix, yards per play, 3rd and 4th downs, punts, field goals, extra points, penalties (more kinds, NCAA yardage), sacks, turnovers and red zone. Sacks count as rushes in box scores. Score-only box scores for other games match too. Checked by `SimRealismTest`. Rules version 8 (half-finished games restart).
+
 ## QA pass (December 2026)
 A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every scenario and Historic Moment, and a read of every app screen) and its fixes.
 - **Long careers**: other schools' rosters now age class by class (they used to turn into 50 freshmen with new names by season 5), so the draft keeps 257 picks, the Heisman is not always a freshman, your juniors no longer all turn pro, and a new job late in a career inherits a real roster.

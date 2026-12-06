@@ -210,11 +210,30 @@ object ClinicLessons {
             ),
             ClinicPage(
                 "Box score and drive chart",
-                listOf("Pause any time and open the tabs. The same tabs are on the final screen."),
+                listOf(
+                    "Pause any time and open the tabs. The same tabs are on the final screen.",
+                    "Like a real college box score, a sack counts as a quarterback run for a loss: it comes off rushing yards, not passing yards. A flag that wipes out a snap isn't counted as a play.",
+                ),
                 Table(listOf(
                     "Box score" to "Score by quarter, team stats, 3rd and 4th downs, penalties, time of possession, player stats.",
                     "Plays" to "Every snap, newest first, grouped by drive.",
                     "Drives" to "Each possession on a mini field: where it started, where it ended and how.",
+                )),
+            ),
+            ClinicPage(
+                "Flags",
+                listOf(
+                    "Teams draw about 6 accepted penalties a game, like real FBS teams. A foul that would only help the team that committed it (holding on a run that lost yards) is declined.",
+                    "A loud road crowd causes extra false starts unless you use the silent count.",
+                ),
+                Table(listOf(
+                    "False start, illegal formation or shift" to "5 yards on the offense, before the snap.",
+                    "Offside, encroachment, neutral zone" to "5 yards on the defense, before the snap.",
+                    "Offensive holding" to "10 yards, the gain is wiped out.",
+                    "Defensive pass interference" to "Up to 15 yards and a first down.",
+                    "Offensive pass interference" to "15 yards, the catch is wiped out.",
+                    "Defensive holding" to "5 yards and a first down.",
+                    "Roughing the passer, face mask, unnecessary roughness" to "15 yards and a first down.",
                 )),
             ),
         ),
@@ -640,8 +659,9 @@ object ClinicLessons {
             ClinicPage(
                 "4th down",
                 listOf(
-                    "Go for it, punt or kick. Your staff gives advice, but it's your call. Field goals get much harder past about 50 yards, and the kicker's ratings matter.",
-                    "Short yardage near midfield is often worth going for, especially when you're behind late.",
+                    "Go for it, punt or kick. Your staff gives advice, but it's your call.",
+                    "Kicks work like real college kicking: almost automatic inside 30 yards, about 85% from the 30s, about two in three from the 40s, and a coin flip past 50. A strong, accurate kicker adds a few yards of range, and wind, cold and rain take some away. Extra points go in about 98% of the time.",
+                    "Short yardage near midfield is often worth going for, especially when you're behind late. Computer coaches go for it about twice a game, like real ones: 4th and short past midfield, and 4th and a few in the no-man's-land between punting and field goal range.",
                 ),
             ),
             ClinicPage(

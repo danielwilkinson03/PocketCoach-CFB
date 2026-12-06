@@ -21,7 +21,7 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
 object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, callSheet, createPlay, replayAndStats,
+            welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, quickPlay, historicMoments,
             week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
@@ -65,8 +65,11 @@ object ClinicLessons {
             ClinicPage(
                 "Keep your job",
                 listOf(
-                    "Your boss sets 2 or 3 goals each season. Results move the hot seat meter on the Week screen.",
-                    "Miss your goals two years running and you can be fired. Win and your reputation brings better job offers.",
+                    "Your boss sets 2 or 3 goals each season, sized to your roster: a game-by-game projection of your schedule, plus what the job demands.",
+                    "Big jobs expect more than the projection: a blue blood must make the playoff, a contender must beat its projection. Rebuilding jobs ask for less and give you time.",
+                    "Head coaches are also judged on the rivalry game. Coordinators are judged on wins and their own unit's points.",
+                    "Results move the hot seat meter on the Week screen. Losing as a big favorite hurts most, an upset win helps most, and big jobs react harder.",
+                    "Miss your goals two years running and you can be fired (three at a rebuilding job on Normal). Your first season at a new job is a honeymoon unless firing is set to Ruthless.",
                     "If you're fired you must move on: at least three smaller programs make offers, and if you don't pick one you take the first.",
                 ),
             ),
@@ -185,6 +188,70 @@ object ClinicLessons {
                 "You're up 4 with three minutes left. Which tempo helps most?",
                 listOf("Hurry-up", "Normal", "Milk clock"),
                 2, "Milk clock lets the play clock run down before the snap, so the game clock burns while you hold the lead.",
+            ),
+        ),
+    )
+
+    private val clockManagement = ClinicLesson(
+        id = "clock_management", chapter = ClinicChapter.GAME_DAY, title = "Managing the clock",
+        summary = "Kneel, spike, run it down, hurry-up and the college clock rules.",
+        pages = listOf(
+            ClinicPage(
+                "The clock tools",
+                listOf(
+                    "Above the play carousel you'll see the clock tools that make sense right now.",
+                    "Kneel: the quarterback takes a knee and loses a yard. With the clock running, the play clock runs all the way down first, and the clock keeps running after it.",
+                    "Spike: a quick snap thrown into the ground. It stops the clock but costs you a down, so it's never offered on 4th down.",
+                ),
+                Table(listOf(
+                    "Kneel" to "About 40 seconds off a running clock, clock keeps running",
+                    "Spike" to "A few seconds, clock stops, lose a down",
+                    "Run to :03 + TO" to "Head coach: burn the clock to 0:03, then timeout",
+                    "Kick field goal" to "Head coach: any down, last 40 seconds of a half or overtime",
+                )),
+            ),
+            ClinicPage(
+                "One last play",
+                listOf(
+                    "Tied or down by 1 or 2 late, and already in easy range? Don't risk a fumble. Run the ball, keep the clock moving, then tap Run to :03 + TO when the play clock can get you there.",
+                    "With the clock stopped at 0:03, kick right away with the Kick field goal button. You don't have to wait for 4th down.",
+                    "No timeouts left? You can still send the field goal team out with the clock running, but they need about 8 seconds to get set.",
+                ),
+            ),
+            ClinicPage(
+                "Victory formation",
+                listOf(
+                    "When you have the lead and kneeling on every down left runs out the clock, the Kneel button lights up. The other team can stop the clock only with its timeouts.",
+                    "Computer coaches do this too, and they also kneel out the end of the first half when they're backed up with nothing to gain.",
+                ),
+            ),
+            ClinicPage(
+                "Hurry-up stays on",
+                listOf(
+                    "The tempo you pick sticks from snap to snap, even after a change of possession, until you change it. Turn on Hurry-up for a two-minute drill and it stays on.",
+                    "Hurry-up gets you to the line fast, so less clock runs before the snap. Milk clock lets the play clock run down to burn time.",
+                ),
+            ),
+            ClinicPage(
+                "College clock rules",
+                listOf(
+                    "The clock stops at 2:00 of each half for the two-minute timeout.",
+                    "Before that, a first down doesn't stop the clock. In the last two minutes, the clock stops to move the chains and starts again when the ball is ready, with a 25-second play clock. That's why teams spike after a first down.",
+                    "Incompletions stop the clock until the next snap. Running out of bounds does too in the last two minutes; earlier, the clock starts again when the ball is ready.",
+                    "10-second runoff: if the offense jumps early or runs out the play clock with the clock running in the last minute of a half, 10 seconds come off the clock (unless the defense is behind late). A computer offense may burn a timeout to save the time.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Down 2 with 40 seconds left, ball at their 15, one timeout, clock running. What's the smart call?",
+                listOf("Throw to the end zone", "Run to :03 + TO, then kick", "Spike it right away"), 1,
+                "A short field goal wins it. Burn the clock to 0:03, stop it with your timeout, and kick so they never get the ball back.",
+            ),
+            ClinicQuestion(
+                "You just got a first down with 45 seconds left and no timeouts. How do you stop the clock?",
+                listOf("Kneel", "Spike it", "Call Milk clock"), 1,
+                "A spike stops the clock for the cost of a down. In the last two minutes the clock restarts on the ready signal after a first down, so you have to stop it yourself.",
             ),
         ),
     )
@@ -648,7 +715,7 @@ object ClinicLessons {
                 "Timeouts and halftime",
                 listOf(
                     "You get 3 timeouts a half. Save them to stop the clock late. The other sideline uses theirs too, even while you're calling plays.",
-                    "With one play left in a half and the ball in range, computer head coaches kick the field goal on any down, stopping a running clock with a timeout first.",
+                    "With one play left in a half and the ball in range, computer head coaches kick the field goal on any down: they run the clock down to 0:03 and call timeout first.",
                     "You can too. When you call your own offense as head coach, a \"Kick field goal\" button shows on the play-call screen on 1st to 3rd down when you're in range with 40 seconds or less left in a half, or in overtime. With the clock running the kick team has to hurry on, which takes about 8 seconds, so call a timeout first if time is short.",
                     "At halftime the head coach can change who calls each side and adjust the game plan for the second half.",
                 ),

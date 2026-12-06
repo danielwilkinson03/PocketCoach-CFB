@@ -120,13 +120,17 @@ class TieBreakersTest {
         for (seed in 1L..2L) {
             val c = SeasonEngine.newCareer(pack, CareerMode.PICK_ANY, "georgia", Role.HC, Difficulty.NORMAL, seed)
             var guard = 0
-            while (c.playoffSeeds.isEmpty() && c.phase != SeasonPhase.REVIEW && guard++ < 40) {
+            // Play the regular season, then the title games, and pick the field (before any playoff game changes the poll).
+            while (c.phase == SeasonPhase.REGULAR && guard++ < 40) {
                 if (c.userGameThisWeek() == null) { SeasonEngine.endWeek(c); continue }
                 SeasonEngine.prepareForGame(c)
                 val sim = GameSim(SeasonEngine.gameSetup(c, PlayMode.QUICK_SIM, true, true))
                 sim.simToEnd()
                 SeasonEngine.finishUserGame(c, sim)
             }
+            val rng = kotlin.random.Random(seed)
+            for (g in c.schedule.filter { it.week == c.confChampWeek && !it.played }) { SeasonEngine.simOther(c, g, rng); SeasonEngine.applyResult(c, g) }
+            Postseason.selectPlayoffAndBowls(c)
             assertEquals(12, c.playoffSeeds.size, "12-team field")
             val field = c.playoffSeeds.map { c.ts(it)!! }
             for (conf in Postseason.POWER4) {

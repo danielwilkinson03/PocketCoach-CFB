@@ -3,9 +3,11 @@ package com.pocketcoach.engine.season
 import kotlin.random.Random
 
 /**
- * Conference title games at their real sites, the 12-team College Football Playoff (five highest-ranked
- * conference champions plus seven at-large teams, seeded straight by ranking, first round on campus,
- * quarterfinals and semifinals in the New Year's Six bowls) and the real bowl lineup.
+ * Conference title games at their real sites (the top two in each league's standings, ties broken by
+ * [TieBreakers]), the 12-team College Football Playoff (2026 rules: the four Power 4 champions, the
+ * highest-ranked team from the other six leagues, Notre Dame if it is in the top 12, and at-large teams,
+ * seeded straight by ranking, first round on campus, quarterfinals and semifinals in the New Year's Six
+ * bowls) and the real bowl lineup.
  */
 object Postseason {
     private val pack get() = com.pocketcoach.engine.data.DataPackLoader
@@ -14,9 +16,19 @@ object Postseason {
         val sites = pack.schedule()?.championships?.associateBy { it.conference } ?: emptyMap()
         for (conf in c.conferences.filter { hasTitleGame(c, it) }) {
             val busy = c.schedule.filter { it.week == c.confChampWeek }.flatMap { listOf(it.homeId, it.awayId) }.toSet()
-            val table = SeasonEngine.standings(c, conf).filter { it.id !in busy }
+            val standings = TieBreakers.standings(c, conf)
+            val table = standings.table.filter { it.id !in busy }
             if (table.size < 2) continue
             val (a, b) = table[0] to table[1]
+            // In your league, say when a tiebreaker decided who plays (and who hosts).
+            if (conf == c.userTeam.conference) {
+                val third = table.getOrNull(2)
+                val why = listOfNotNull(
+                    third?.let { standings.decidedBy(b.id, it.id) }?.let { "${c.info(b.id).school} beat out ${c.info(third.id).school} for the last spot on the $conf tiebreaker (${it.label})." },
+                    standings.decidedBy(a.id, b.id)?.let { "${c.info(a.id).school} is the No. 1 seed over ${c.info(b.id).school} on the tiebreaker (${it.label})." },
+                )
+                why.forEach { c.news.add(0, it) }
+            }
             val site = sites[conf]
             val neutral = site?.neutral ?: true
             c.schedule += ScheduledGame(
@@ -78,7 +90,13 @@ object Postseason {
             // 2027 format: the four Power 4 champions plus the best Group of 6 team.
             24 -> ranked.filter { it.confChampion && c.info(it.id).conference in POWER4 }.take(4) +
                 listOfNotNull(ranked.firstOrNull { c.info(it.id).conference !in POWER4 && c.info(it.id).conference != "Independent" })
-            12 -> ranked.filter { it.confChampion }.take(5)
+            // 2026 format: the four Power 4 champions, the highest-ranked team from the other six leagues
+            // (champion or not), and Notre Dame if it finishes in the top 12. Earlier years: five best champions.
+            12 -> if (c.season < 2026) ranked.filter { it.confChampion }.take(5) else (
+                ranked.filter { it.confChampion && c.info(it.id).conference in POWER4 }.take(4) +
+                    listOfNotNull(ranked.firstOrNull { c.info(it.id).conference !in POWER4 && c.info(it.id).conference != "Independent" }) +
+                    ranked.take(12).filter { it.id in TieBreakers.playoffRules().autoBidIfTop12 }
+                ).distinct()
             else -> emptyList()
         }
         val atLarge = ranked.filter { it !in auto }.take(size - auto.size)

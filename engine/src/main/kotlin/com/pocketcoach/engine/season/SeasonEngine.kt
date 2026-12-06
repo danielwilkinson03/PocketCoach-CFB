@@ -418,7 +418,11 @@ object SeasonEngine {
         scored.take(25).forEachIndexed { i, (t, _) -> t.rank = i + 1 }
     }
 
-    /** Every school's national power score, best first (record, strength, schedule, conference, titles). */
+    /**
+     * Every school's national power score, best first (record, strength, schedule, conference, titles). It drives
+     * the poll and stands in for the computer metrics (SportSource Team Rating, SP+, SOR, KPI) that real
+     * conferences use in their tiebreakers.
+     */
     fun powerScores(c: Career): List<Pair<TeamSeason, Double>> {
         val confStrength = c.teams.groupBy { c.info(it.id).conference }.mapValues { (_, v) -> v.map { it.strength }.average() }
         val scored = c.teams.map { t ->
@@ -440,9 +444,8 @@ object SeasonEngine {
 
     fun top25(c: Career): List<TeamSeason> = c.teams.filter { it.rank in 1..25 }.sortedBy { it.rank }
 
-    fun standings(c: Career, conference: String): List<TeamSeason> =
-        c.teams.filter { c.info(it.id).conference == conference }
-            .sortedWith(compareByDescending<TeamSeason> { it.confWins - it.confLosses }.thenByDescending { it.wins - it.losses }.thenBy { if (it.rank == 0) 99 else it.rank })
+    /** A conference's standings, ties broken by that conference's real tiebreaker procedure ([TieBreakers]). */
+    fun standings(c: Career, conference: String): List<TeamSeason> = TieBreakers.standings(c, conference).table
 
     // ---------- season end and offseason ----------
 

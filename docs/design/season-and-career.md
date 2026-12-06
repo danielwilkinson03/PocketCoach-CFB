@@ -84,6 +84,8 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - **Top 25 poll** each week that behaves like the real AP poll (preseason hype, big drops after losses).
 - **Playoff committee ranking** from late season, used to pick the playoff field.
 - **Playoff size is a setting**: 12 teams (the real 2026 format) or 24 teams (the announced format from 2027, with no conference title games), plus 4 for a classic feel. Default follows the real-world format for the season year.
+- **Conference standings and title games follow each league's real 2026 tiebreaker rules** (Daniel, Dec 2026: "all rules should be the same as real life"). The rule lists are data in `datapack/conference_rules.json`. Where a league uses a computer rating we don't have (SportSource, SP+, SOR, KPI), the game's own power rating stands in.
+- **2026 playoff bids**: Power 4 champions, the highest-ranked Group of Six team (champion or not), Notre Dame if top 12, then at-large; straight seeding.
 - Teams that miss the playoff but have 6+ wins go to bowls.
 
 ## Dynasty

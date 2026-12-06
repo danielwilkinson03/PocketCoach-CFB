@@ -31,6 +31,10 @@ data class PlayResult(
     val outOfBounds: Boolean = false,
     /** The defender who made the sack or interception (for player stats). */
     val defenderId: Int? = null,
+    /** For [PlayType.FUMBLE_LOST]: what the play was before the ball came out (a run, a catch, a sack), for the box score. */
+    val fumbledPlay: PlayType? = null,
+    /** For turnovers: the defense ends up with a touchback (caught or recovered in its own end zone and not brought out). */
+    val touchback: Boolean = false,
 )
 
 /** Everything the resolver needs to know about the situation. */
@@ -377,7 +381,7 @@ class PlayResolver(
         }
         // Speed option: QB may pitch instead.
         val pitch = play.id == "speed_option" && chance(0.45)
-        val designed = trickCarrier ?: off.first { it.key == rd.carrier }
+        val designed = trickCarrier ?: off.firstOrNull { it.key == rd.carrier } ?: off.first { it.key == Slots.RB }
         val rbSlot = off.first { it.key == Slots.RB }
         val carrier = when {
             trickCarrier != null -> trickCarrier
@@ -479,6 +483,7 @@ class PlayResolver(
             bigHit = bigHit,
             ballCarrierId = carrier.player.id,
             outOfBounds = outOfBounds,
+            fumbledPlay = if (fumble) PlayType.RUN else null,
         )
     }
 
@@ -685,7 +690,7 @@ class PlayResolver(
 
         data class Option(val route: Route, val cover: Slot, val open: Double, val read: Int)
         val tLook = needed.toFloat()
-        val options = routes.filter { !screen || it.depthClass == 0 }.map { r ->
+        val options = routes.filter { !screen || it.depthClass == 0 }.mapTo(mutableListOf()) { r ->
             val recv = r.slot.player
             val rr = recv.ratings
             val rm = fatigueMult(recv, ctx.offenseFatigue)
@@ -695,7 +700,8 @@ class PlayResolver(
                 .minByOrNull { it.value.dist(spot) }?.let { e -> def.first { it.key == e.key } } else null
             // Custom defenses can mix man and zone: a receiver nobody mans up is only free if no zone sits near him either.
             val uncovered = dp.man && manDef == null && (!dp.id.startsWith(CustomPlays.DEF_PREFIX) || zoneDef == null)
-            val cover = manDef ?: zoneDef ?: def.filter { it.key !in dp.rushers }.minBy { it.start.dist(spot) }
+            // Everyone rushing (a drawn all-out blitz): the nearest man, even a rusher, is the only one who can get there.
+            val cover = manDef ?: zoneDef ?: def.filter { it.key !in dp.rushers }.minByOrNull { it.start.dist(spot) } ?: def.minBy { it.start.dist(spot) }
             val cvr = cover.player.ratings
             val cm = fatigueMult(cover.player, ctx.defenseFatigue)
             val recvSkill = (rr.routeRunning * 0.4 + rr.speed * 0.35 + rr.release * 0.25) * rm
@@ -722,9 +728,13 @@ class PlayResolver(
             }
             val read = play.reads.indexOf(r.slot.key).let { if (it < 0) 9 else it }
             Option(r, cover, open, read)
-        }.ifEmpty {
-            val r = routes.first()
-            listOf(Option(r, def.first { it.key == "LB_M" }, 0.0, 0))
+        }
+        val qbPath = setup?.passerPath ?: qbDropPath(ctx, qbSlot)
+        val extra = setup?.extra ?: emptyMap()
+        val preBall = setup?.ball
+        if (options.isEmpty()) {
+            if (routes.isEmpty()) return nobodyOpen(ctx, off, def, routes, qbSlot, qbPath, rushGroup, timeToPressure, needed, man, zones, extra, preBall, tReady)
+            options += Option(routes.first(), def.firstOrNull { it.key == "LB_M" } ?: def.first(), 0.0, 0)
         }
         // Progression: first read that looks open enough, else the best he sees, else the checkdown.
         val noise = 0.3 + (100 - qr.decisions) / 80.0
@@ -736,10 +746,7 @@ class PlayResolver(
             ?: seen.maxBy { it.second - it.first.read * 0.08 }.first
 
         val pressured = !screen && timeToPressure < needed
-        val rusher = rushGroup.maxByOrNull { it.player.ratings.passRush + rng.nextInt(20) } ?: def.first()
-        val qbPath = setup?.passerPath ?: qbDropPath(ctx, qbSlot)
-        val extra = setup?.extra ?: emptyMap()
-        val preBall = setup?.ball
+        val rusher = pickRusher(rushGroup) ?: def.first()
         if (trick != null && exchangeFumbled(trick, trickPassHandlers(trick, off))) {
             val tLoose = (if (setup != null) tReady else 1.2f).coerceAtLeast(0.6f)
             val y = clampYards(ctx, qbPath.at(tLoose).y.roundToInt().coerceAtMost(-1) - rng.nextInt(0, 3))
@@ -747,12 +754,12 @@ class PlayResolver(
                 PlayType.FUMBLE_LOST, y, "${play.name}: the exchange is botched! ${rusher.player.shortName} falls on it.", clockStops = true,
                 durationSeconds = 5,
                 anim = if (ctx.withAnimation) animateSack(ctx, off, def, routes, qbPath, rusher, tLoose, y, man, zones, qbSlot.key, extra, preBall, tReady) else null,
-                turnoverReturn = rng.nextInt(0, 4), ballCarrierId = qb.id,
+                turnoverReturn = rng.nextInt(0, 4), ballCarrierId = qb.id, fumbledPlay = PlayType.RUN,
             )
         }
         if (pressured) {
             val pocket = (qr.decisions + qr.speed) / 2.0
-            val sackP = (0.30 - soft((pocket - rush) / 300.0, 0.08)).coerceIn(0.15, 0.45)
+            val sackP = (SACK_BASE - soft((pocket - rush) / 300.0, 0.07)).coerceIn(SACK_MIN, SACK_MAX)
             when {
                 chance(sackP) -> {
                     val tSack = (timeToPressure + 0.35).toFloat().coerceAtLeast(tReady + 0.25f)
@@ -764,6 +771,7 @@ class PlayResolver(
                         if (strip) PlayType.FUMBLE_LOST else PlayType.SACK, y, text, clockStops = strip,
                         durationSeconds = 5, anim = if (ctx.withAnimation) animateSack(ctx, off, def, routes, qbPath, rusher, tSack, y, man, zones, qbSlot.key, extra, preBall, tReady) else null,
                         bigHit = true, ballCarrierId = qb.id, passerId = qb.id, defenderId = rusher.player.id,
+                        fumbledPlay = if (strip) PlayType.SACK else null,
                     )
                 }
                 qr.speed >= 70 && chance(0.5) -> {
@@ -833,14 +841,25 @@ class PlayResolver(
         val roll = rng.nextDouble()
         if (roll < pInt) {
             val ret = (rng.nextDouble() * rng.nextDouble() * 40).toInt()
-            val pick6 = (ctx.ballOn + depth) - ret <= 0
-            val text = if (pick6) "INTERCEPTED by ${cover.player.shortName}... and he takes it back for a TOUCHDOWN!"
-            else "INTERCEPTED! ${cover.player.shortName} jumps the ${pick.route.def.name.lowercase()}."
+            // Where the interceptor ends up, on his own team's yard line (0 or less = still in his end zone).
+            val caughtAt = 100 - (ctx.ballOn + depth)
+            val endsAt = caughtAt + ret
+            // Picked off in the end zone: he takes a knee unless he can bring it out past the 20.
+            val touchback = caughtAt <= 0 && endsAt < GameSim.TOUCHBACK_SPOT
+            val pick6 = endsAt >= 100
+            val capped = depth.coerceAtMost(100 - ctx.ballOn)
+            val text = when {
+                pick6 -> "INTERCEPTED by ${cover.player.shortName}... and he takes it back for a TOUCHDOWN!"
+                touchback -> "INTERCEPTED in the end zone by ${cover.player.shortName}! Touchback."
+                else -> "INTERCEPTED! ${cover.player.shortName} jumps the ${pick.route.def.name.lowercase()}."
+            }
             return PlayResult(
-                PlayType.INTERCEPTION, depth.coerceAtMost(100 - ctx.ballOn), text, clockStops = true, durationSeconds = 6,
-                anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, pick.route, cover, tThrow, catchPt, PassResult.INTERCEPTED, 0, ret, man, zones, air,
-                    passerKey = qbSlot.key, extra = extra, preBall = preBall, tReady = tReady) else null,
-                turnoverReturn = ret, passerId = qb.id, defenderId = cover.player.id,
+                PlayType.INTERCEPTION, capped, text, clockStops = true, durationSeconds = 6,
+                anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, pick.route, cover, tThrow, catchPt, PassResult.INTERCEPTED, 0,
+                    if (touchback) 0 else ret, man, zones, air, passerKey = qbSlot.key, extra = extra, preBall = preBall, tReady = tReady) else null,
+                // Counted from the capped spot, so the game puts the ball exactly where the text says.
+                turnoverReturn = if (touchback) 0 else endsAt - (100 - (ctx.ballOn + capped)),
+                passerId = qb.id, defenderId = cover.player.id, touchback = touchback,
             )
         }
         if (roll < pInt + pComplete) {
@@ -900,6 +919,7 @@ class PlayResolver(
                     if (td) PassResult.TOUCHDOWN else if (oob) PassResult.COMPLETE_OOB else PassResult.COMPLETE, total, 0, man, zones, air,
                     passerKey = qbSlot.key, extra = extra, preBall = preBall, tReady = tReady, ladder = ladder) else null,
                 bigHit = chance(0.15), ballCarrierId = recv.id, passerId = qb.id, outOfBounds = oob,
+                fumbledPlay = if (fumble) PlayType.PASS_COMPLETE else null,
             )
         }
         val why = when {
@@ -916,6 +936,53 @@ class PlayResolver(
     }
 
     private enum class PassResult { COMPLETE, COMPLETE_OOB, TOUCHDOWN, INCOMPLETE, INTERCEPTED, THROWN_AWAY }
+
+    /**
+     * Who gets home on a sack: any rusher can, the best pass rushers most often (an elite edge rusher gets
+     * about a third to two fifths of his team's sacks, like a real All-American).
+     */
+    private fun pickRusher(rushGroup: List<Slot>): Slot? {
+        if (rushGroup.isEmpty()) return null
+        val w = rushGroup.map { s ->
+            val pr = (s.player.ratings.passRush - 35).coerceAtLeast(5).toDouble()
+            pr * pr * (if (s.label == "DL") 1.0 else 0.7)
+        }
+        var r = rng.nextDouble() * w.sum()
+        for ((i, s) in rushGroup.withIndex()) {
+            r -= w[i]
+            if (r <= 0) return s
+        }
+        return rushGroup.last()
+    }
+
+    /** A pass with nobody to throw to (a drawn play whose only route is the thrower's): he holds it, then eats it or throws it away. */
+    private fun nobodyOpen(
+        ctx: PlayContext, off: List<Slot>, def: List<Slot>, routes: List<Route>, qbSlot: Slot, qbPath: SampledPath, rushGroup: List<Slot>,
+        timeToPressure: Double, needed: Double, man: Map<String, String>, zones: Map<String, Pt>,
+        extra: Map<String, SampledPath>, preBall: ((Float) -> Pt)?, tReady: Float,
+    ): PlayResult {
+        val qb = qbSlot.player
+        val rusher = pickRusher(rushGroup) ?: def.first()
+        if (rushGroup.isNotEmpty() && (timeToPressure < needed + 1.0 || chance(0.4))) {
+            val tSack = (min(timeToPressure, needed + 1.0) + 0.35).toFloat().coerceAtLeast(tReady + 0.25f)
+            val y = clampYards(ctx, qbPath.at(tSack).y.roundToInt().coerceAtMost(-2) - rng.nextInt(0, 3))
+            return PlayResult(
+                PlayType.SACK, y, "${ctx.call.play.name}: nobody open. ${qb.shortName} sacked by ${rusher.player.shortName} for a loss of ${-y}.",
+                clockStops = false, durationSeconds = 5,
+                anim = if (ctx.withAnimation) animateSack(ctx, off, def, routes, qbPath, rusher, tSack, y, man, zones, qbSlot.key, extra, preBall, tReady) else null,
+                bigHit = true, ballCarrierId = qb.id, passerId = qb.id, defenderId = rusher.player.id,
+            )
+        }
+        val tThrow = (needed + 0.8).toFloat().coerceAtLeast(tReady + 0.2f)
+        val away = Pt(if (qbPath.at(tThrow).x < 0) -28f else 28f, 2f)
+        val target = Route(qbSlot, RouteDef("Throwaway", listOf(Pt(0f, 0f)), 1), qbPath)
+        return PlayResult(
+            PlayType.INCOMPLETE, 0, "${ctx.call.play.name}: nobody open. ${qb.shortName} throws it away.", clockStops = true, durationSeconds = 5,
+            anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, target, rusher, tThrow, away, PassResult.THROWN_AWAY, 0, 0, man, zones,
+                passerKey = qbSlot.key, extra = extra, preBall = preBall, tReady = tReady) else null,
+            passerId = qb.id,
+        )
+    }
 
     private fun concat(a: SampledPath, untilT: Float, b: SampledPath): SampledPath {
         val n = ((untilT / a.dt).toInt() + 1).coerceAtLeast(1)
@@ -1047,7 +1114,7 @@ class PlayResolver(
         td: Boolean, oob: Boolean, man: Map<String, String>, zones: Map<String, Pt>,
         passerKey: String = Slots.QB, extra: Map<String, SampledPath> = emptyMap(), preBall: ((Float) -> Pt)? = null, tReady: Float = 0f,
     ): PlayAnim {
-        val side = if (chance(0.5)) -1f else 1f
+        val side = if (animRng.nextBoolean()) -1f else 1f
         val at = qbPath.at(tFlush)
         val escape = Pt(at.x + side * 5f, at.y + 0.5f)
         val endY = if (td) (100 - ctx.ballOn) + 1.5f else yards.toFloat()
@@ -1264,7 +1331,7 @@ class PlayResolver(
         val under = qb.start.y > -2f
         val center = Pt(0f, -0.7f)
         val endY = if (td) (100 - ctx.ballOn) + 1.5f else yards.toFloat()
-        var endX = clampX(holeX * 1.2f + (if (yards > 8) side * min(yards * 0.3f, 10f) else 0f) + (rng.nextFloat() - 0.5f) * 3f)
+        var endX = clampX(holeX * 1.2f + (if (yards > 8) side * min(yards * 0.3f, 10f) else 0f) + (animRng.nextFloat() - 0.5f) * 3f)
         if (oob) endX = 26.6f * side
         val endPt = Pt(endX, endY)
         val holePt = Pt(holeX, 0.5f)
@@ -1359,4 +1426,11 @@ class PlayResolver(
 
     @Suppress("unused")
     private fun clamp01(f: Float) = min(1f, max(0f, f))
+
+    companion object {
+        /** Sack chance once the rush gets home before the throw (FBS teams are sacked on about 6% of dropbacks). */
+        const val SACK_BASE = 0.19
+        const val SACK_MIN = 0.08
+        const val SACK_MAX = 0.30
+    }
 }

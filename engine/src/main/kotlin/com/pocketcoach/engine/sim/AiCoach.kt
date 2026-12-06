@@ -291,6 +291,29 @@ object AiCoach {
         }
     }
 
+    /** How a computer coach gets the field goal off on the last play of a half. */
+    enum class LastPlayKick { KICK, TIMEOUT_THEN_KICK, RUSH_KICK_UNIT }
+
+    /** Seconds the clock runs while the field goal team sprints on with no timeout left. */
+    const val KICK_UNIT_RUSH_SECONDS = 8
+
+    /**
+     * End of a half on 1st to 3rd down: kick the field goal when only one play is left. Before halftime any
+     * makeable kick is worth it; at the end of the game only one that ties or wins. With the clock running,
+     * use a timeout first, or hurry the kicking team on if none are left.
+     */
+    fun endOfHalfKick(g: GameSim): LastPlayKick? {
+        if (g.overtime > 0 || (g.quarter != 2 && g.quarter != 4) || g.down >= 4) return null
+        if (g.clock > 25) return null
+        val diff = g.score(g.possession) - g.score(g.possession.other())
+        if (g.quarter == 4 && diff !in -3..0) return null
+        if (g.fgProbability() < (if (g.quarter == 4) 0.2 else 0.3)) return null
+        if (!g.clockRunning) return if (g.clock <= 6) LastPlayKick.KICK else null
+        val ownsTimeouts = !(g.setup.userBigDecisions && g.possession == g.userSide)
+        if (g.timeouts(g.possession) > 0 && ownsTimeouts) return LastPlayKick.TIMEOUT_THEN_KICK
+        return if (g.clock > KICK_UNIT_RUSH_SECONDS) LastPlayKick.RUSH_KICK_UNIT else null
+    }
+
     /** Computer-controlled timeouts late in halves. */
     fun maybeTimeout(g: GameSim): TeamSide? {
         if (!g.clockRunning) return null

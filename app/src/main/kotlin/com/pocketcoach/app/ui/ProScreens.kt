@@ -84,15 +84,18 @@ fun ColumnScope.DraftStep(vm: AppViewModel, c: Career) {
         return
     }
     val picks = draft.picks.sortedBy { it.pick }
-    var shown by rememberSaveable(draft.year) { mutableIntStateOf(0) }
+    // Kept in the view model, so a look at the news mid-draft doesn't send the reveal back to pick 1.
+    val shown = vm.draftReveal[draft.year] ?: 0
     val done = shown >= picks.size
     val revealed = picks.take(shown)
     val latest = revealed.lastOrNull()
     val yours = revealed.filter { it.coached }
     fun reveal(to: Int) {
+        val now = vm.draftReveal[draft.year] ?: 0
         val target = to.coerceAtMost(picks.size)
-        if (picks.subList(shown.coerceAtMost(target), target).any { it.coached }) vm.haptics.touchdown() else vm.haptics.tick()
-        shown = target
+        if (target <= now) return
+        if (picks.subList(now, target).any { it.coached }) vm.haptics.touchdown() else vm.haptics.tick()
+        vm.draftReveal[draft.year] = target
     }
     Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
         PcCard(Modifier.fillMaxWidth()) {
@@ -145,7 +148,8 @@ fun ColumnScope.DraftStep(vm: AppViewModel, c: Career) {
     }
     Box(Modifier.padding(14.dp)) {
         BigButton(if (done) "Start the ${c.season + 1} season" else "Finish the draft", Modifier.fillMaxWidth(), gold = done) {
-            if (done) vm.offseasonNext() else reveal(picks.size)
+            // Revealing the last picks turns this into "Start the season" under the same finger: a quick second tap is dropped.
+            if (done) vm.offseasonNext() else { reveal(picks.size); vm.markAction() }
         }
     }
 }
@@ -276,7 +280,10 @@ private fun DraftHistory(c: Career, modifier: Modifier) {
 @Composable
 fun ProPlayerScreen(vm: AppViewModel, id: Int, back: Screen) {
     val c = vm.career ?: return
-    val p = c.pros.players.firstOrNull { it.id == id } ?: return
+    val p = c.pros.players.firstOrNull { it.id == id } ?: run {
+        GonePage("Pro player", "This player is no longer in the pro records.") { vm.go(back) }
+        return
+    }
     val labels = Pros.statLabels(p.position)
     val cols = labels.indices.filter { labels[it].isNotBlank() }
     Column(Modifier.fillMaxSize()) {

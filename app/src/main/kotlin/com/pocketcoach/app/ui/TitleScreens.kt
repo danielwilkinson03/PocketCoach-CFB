@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -67,9 +69,16 @@ fun TitleScreen(vm: AppViewModel) {
                             Text(info.detail, style = FoType.small)
                         }
                         Text(if (confirm == slot) "Tap again to delete" else "Delete", style = FoType.small.copy(color = Fo.Bad),
-                            modifier = Modifier.clickable { if (confirm == slot) { vm.deleteSlot(slot); confirm = 0 } else confirm = slot }.padding(10.dp))
+                            modifier = Modifier.heightIn(min = 48.dp).clickable { if (confirm == slot) { vm.deleteSlot(slot); confirm = 0 } else confirm = slot }
+                                .wrapContentHeight(Alignment.CenterVertically).padding(horizontal = 10.dp))
                     }
                 }
+            }
+        }
+        vm.loadError?.let { err ->
+            PcCard(Modifier.fillMaxWidth().padding(vertical = 4.dp), highlight = true, onClick = { vm.loadError = null }) {
+                Text(err, style = FoType.bodyStrong.copy(color = Fo.Bad))
+                Text("Tap to dismiss", style = FoType.small.copy(color = Fo.Muted))
             }
         }
         Gap(6.dp)

@@ -72,11 +72,25 @@ sealed interface Screen {
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
+    companion object {
+        /** Taps on a slow button this soon after a slow action finished are dropped (see [guarded]). */
+        const val SLOW_ACTION_GAP_MS = 600L
+    }
+
     val store = SaveStore(app)
     val haptics = Haptics(app)
     val sound = Sound(app)
     val prefs = AppPrefs(app).also { it.load() }
     val clinic = ClinicProgress(app)
+
+    /** Switching the launcher icon takes hundreds of system calls: done on one background thread, in tap order. */
+    private val iconWorker = java.util.concurrent.Executors.newSingleThreadExecutor()
+
+    fun applyIcon(teamId: String?) {
+        val app = getApplication<Application>()
+        val p = pack
+        iconWorker.execute { IconSwitcher.apply(app, p, teamId) }
+    }
 
     /** Which save slot is open. */
     var slot by mutableIntStateOf(store.lastSlot)
@@ -113,12 +127,57 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val userIsHc: Boolean get() = exhibition != null || career?.role == Role.HC
     val playFast: Boolean get() = career?.settings?.playSpeedFast ?: false
 
+    /** When the last slow action (week advance, kickoff, offseason step...) finished, for [guarded]. */
+    private var lastSlowActionEnd = 0L
+
+    /**
+     * Run a slow action unless another one finished under 600 ms ago. Everything here runs on the main thread,
+     * so a second tap made while the screen was frozen arrives right after the first action ends; this drops it.
+     */
+    fun guarded(block: () -> Unit) {
+        if (android.os.SystemClock.elapsedRealtime() - lastSlowActionEnd < SLOW_ACTION_GAP_MS) return
+        try {
+            block()
+        } finally {
+            lastSlowActionEnd = android.os.SystemClock.elapsedRealtime()
+        }
+    }
+
+    /** A quick tap that changes what a slow button under the same finger does (e.g. "Finish the draft"). */
+    fun markAction() {
+        lastSlowActionEnd = android.os.SystemClock.elapsedRealtime()
+    }
+
+    /** Draft night: how many picks have been revealed, by draft year (survives a trip to the news). */
+    val draftReveal = androidx.compose.runtime.mutableStateMapOf<Int, Int>()
+
+    /** Shown on the title screen when a save slot can't be opened. */
+    var loadError by mutableStateOf<String?>(null)
+
     private fun saveEx() {
         exStore.save(exSave)
         exSave = exSave.copy()
     }
 
-    fun startExhibition(cfg: ExhibitionConfig) {
+    fun startExhibition(cfg: ExhibitionConfig) = guarded { startExhibitionNow(cfg) }
+
+    private fun startExhibitionNow(start: ExhibitionConfig) {
+        var cfg = start
+        // Today's first try left unfinished and replaced by a new game counts as a loss.
+        val old = exSave.live?.config
+        if (old != null && old.daily >= 0 && old.daily == exSave.dailyLastDay) exSave.dailyStreak = 0
+        if (cfg.daily >= 0) {
+            if (exSave.dailyLastDay == cfg.daily) {
+                // Today's try is used up: this one is just for fun.
+                cfg = cfg.copy(daily = -1)
+            } else {
+                // The first try of the day counts from the kickoff, so quitting can't buy a fresh first try.
+                val continues = exSave.dailyLastDay == cfg.daily - 1 && exSave.dailyLastWon
+                if (!continues) exSave.dailyStreak = 0
+                exSave.dailyLastDay = cfg.daily
+                exSave.dailyLastWon = false
+            }
+        }
         exhibition = cfg
         exSave.lastUserTeamId = cfg.userTeamId
         exSave.lastOpponentId = cfg.opponentId
@@ -147,11 +206,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (sim == null) { exSave.live = null; saveEx(); return }
         exhibition = live.config
         game = sim
+        if (!sim.isOver) sound.gameStart(sim.userSide == com.pocketcoach.engine.sim.TeamSide.HOME && !sim.setup.neutralSite)
         screen = if (sim.isOver) Screen.PostGame else Screen.Game
     }
 
     /** Leave a standalone game without finishing it. */
     fun quitExhibition() {
+        // Quitting today's first try counts as a loss for the streak.
+        val cfg = exhibition
+        if (cfg != null && cfg.daily >= 0 && exSave.dailyLastDay == cfg.daily) {
+            exSave.dailyStreak = 0
+            exSave.dailyLastWon = false
+        }
         exSave.live = null
         saveEx()
         exhibition = null
@@ -171,17 +237,28 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (cfg.historicId != null && won) {
             exSave.historicWins[cfg.historicId!!] = (exSave.historicWins[cfg.historicId!!] ?: 0) + 1
         }
-        if (cfg.daily >= 0 && sim != null && sim.isOver) Exhibition.recordDaily(exSave, cfg.daily, won)
+        if (cfg.daily >= 0 && sim != null && sim.isOver) recordDailyResult(cfg.daily, won)
         saveEx()
         game = null
         sound.stop()
-        if (again) { startExhibition(cfg.copy(seed = System.currentTimeMillis())); return }
+        if (again) { startExhibitionNow(cfg.copy(seed = System.currentTimeMillis())); return }
         exhibition = null
         screen = when {
             cfg.historicId != null -> Screen.HistoricList
             cfg.scenarioId != null -> Screen.Scenarios
             else -> Screen.Exhibition()
         }
+    }
+
+    /**
+     * Today's first try just finished. Its start already set the day and cleared a broken streak (see
+     * [startExhibitionNow]), so a win adds one to the streak and a loss ends it.
+     */
+    private fun recordDailyResult(day: Long, won: Boolean) {
+        if (exSave.dailyLastDay != day) { Exhibition.recordDaily(exSave, day, won); return }
+        exSave.dailyStreak = if (won) exSave.dailyStreak + 1 else 0
+        exSave.dailyBestStreak = maxOf(exSave.dailyBestStreak, exSave.dailyStreak)
+        exSave.dailyLastWon = won
     }
 
     /** Call grades in this standalone game (Historic Moments and scenarios), newest last. */
@@ -203,7 +280,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Post-game "Try again" / "Rematch": same teams and setup, new dice. */
-    fun playAgain() = finishExhibition(again = true)
+    fun playAgain() = guarded { finishExhibition(again = true) }
     // ---------- play editor ----------
 
     /** The play open in the editor (not saved until the editor's Save). */
@@ -216,9 +293,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         // Keep the chosen home-screen icon after an update that changes the icon set (off the main thread).
-        prefs.iconTeam?.let { team -> Thread { IconSwitcher.apply(app, pack, team) }.start() }
+        prefs.iconTeam?.let { team -> applyIcon(team) }
         career = store.load(slot)
         career?.let { applySettings(it) }
+    }
+
+    override fun onCleared() {
+        store.flush()
+        super.onCleared()
     }
 
     private fun applySettings(c: Career) {
@@ -228,8 +310,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         sound.enabled = c.settings.sound
     }
 
+    /** Where the depth chart's back button goes: the hub tab it was opened from. */
+    var depthChartBack by mutableStateOf<Screen>(Screen.Hub())
+        private set
+
     fun go(s: Screen) {
         haptics.tick()
+        if (s == Screen.DepthChart) {
+            val from = screen
+            // Coming back from a player's page keeps the earlier choice.
+            if (from is Screen.Hub) depthChartBack = from
+            else if (from != Screen.DepthChart && from !is Screen.PlayerDetail) depthChartBack = Screen.Hub()
+        }
         screen = s
     }
 
@@ -245,7 +337,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Open a save slot. A game left in progress picks up exactly where it was. */
     fun continueCareer(s: Int = slot) {
-        val c = (if (s == slot) career else null) ?: store.load(s) ?: return
+        val c = (if (s == slot) career else null) ?: store.load(s)
+        if (c == null) {
+            loadError = "Slot $s: " + (store.loadProblem(s) ?: "This save couldn't be found.")
+            return
+        }
+        loadError = null
         slot = s
         store.lastSlot = s
         career = c
@@ -255,6 +352,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (resumed != null) {
             exhibition = null
             game = resumed
+            if (!resumed.isOver) sound.gameStart(c.userGameThisWeek()?.homeId == c.userTeamId && !resumed.setup.neutralSite)
             screen = if (resumed.isOver) Screen.PostGame else Screen.Game
             return
         }
@@ -303,15 +401,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }.isSuccess
     }
 
-    /** Restore a backup file into [s] (an empty slot, or one the player agreed to replace). True on success. */
-    fun importFrom(uri: android.net.Uri, s: Int): Boolean {
+    /**
+     * Restore a backup file into [s] (an empty slot, or one the player agreed to replace).
+     * Null on success, otherwise what went wrong in plain words.
+     */
+    fun importFrom(uri: android.net.Uri, s: Int): String? {
         val text = runCatching {
             getApplication<Application>().contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
-        }.getOrNull() ?: return false
-        store.importText(s, text) ?: return false
+        }.getOrNull() ?: return "Couldn't read that file."
+        store.importText(s, text)?.let { return it }
         if (s == slot) { career = null; game = null }
         slots = store.slots()
-        return true
+        return null
     }
 
     fun toTitle() {
@@ -323,7 +424,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------- game day ----------
 
-    fun startGame(mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean) {
+    fun startGame(mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean) = guarded { startGameNow(mode, hcOffense, hcDefense) }
+
+    private fun startGameNow(mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean) {
+        // Only from the pre-game screen, once: a second tap must not re-roll a quick-simmed game.
+        if (screen != Screen.PreGame) return
         update {
             it.settings.defaultMode = mode
             it.settings.hcCallsOffense = hcOffense
@@ -356,13 +461,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         update { SeasonEngine.recordLiveGame(it, sim) }
     }
 
-    fun simRestOfGame() {
+    fun simRestOfGame() = guarded {
         game?.simToEnd()
         recordGame()
         screen = Screen.PostGame
     }
 
-    fun finishGame() {
+    fun finishGame() = guarded { finishGameNow() }
+
+    private fun finishGameNow() {
         val sim = game ?: return
         if (exhibition != null) { finishExhibition(again = false); return }
         update { SeasonEngine.finishUserGame(it, sim) }
@@ -385,6 +492,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** A clip of a play in the current game, for starring from a replay. */
     fun clipOf(r: com.pocketcoach.engine.sim.PlayRecord): com.pocketcoach.engine.sim.Clip? {
+        // Standalone games aren't part of a career, so their plays can't go into a career's highlights.
+        if (exhibition != null) return null
         val sim = game ?: return null
         val c = career ?: return null
         val home = sim.setup.home.info; val away = sim.setup.away.info
@@ -400,7 +509,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var simReport by mutableStateOf<SimReport?>(null)
 
     /** Smart sim-ahead: staff run each week and games are quick-simmed until [target] or something needs you. */
-    fun simAhead(target: SimTarget) {
+    fun simAhead(target: SimTarget) = guarded {
         var report: SimReport? = null
         update { report = SimAhead.run(it, target) }
         simReport = report
@@ -409,13 +518,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Offseason: let staff handle the portal and jump to Signing Day. */
-    fun simToSigningDay() {
+    fun simToSigningDay() = guarded {
         update { SimAhead.toSigningDay(it) }
         screen = Screen.Offseason
     }
 
     /** Bye or postseason week without a user game. */
-    fun advanceWeek() {
+    fun advanceWeek() = guarded {
+        // Never skip the user's own game (a second tap could land after the hub switched to "Continue").
+        if (career?.userGameThisWeek() != null) return@guarded
         update { SeasonEngine.endWeek(it) }
         afterWeek()
     }
@@ -431,15 +542,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Leave the season review: take a job (or stay) and start the offseason calendar. */
-    fun beginOffseason(offer: JobOffer?) {
+    fun beginOffseason(offer: JobOffer?) = guarded {
         update { SeasonEngine.beginOffseason(it, offer) }
         screen = Screen.Offseason
     }
 
     /** Next offseason step (portal, Signing Day, spring). Spring ends with the new season. */
-    fun offseasonNext(springFocus: Focus? = null) {
+    fun offseasonNext(springFocus: Focus? = null) = guarded {
         update { SeasonEngine.advanceOffseason(it, springFocus) }
-        val c = career ?: return
+        val c = career ?: return@guarded
         screen = if (c.phase == SeasonPhase.REGULAR) Screen.Hub() else Screen.Offseason
     }
 }

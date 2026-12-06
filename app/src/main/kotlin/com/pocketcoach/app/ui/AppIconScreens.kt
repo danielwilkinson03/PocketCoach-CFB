@@ -34,7 +34,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pocketcoach.app.AppViewModel
-import com.pocketcoach.app.IconSwitcher
 import com.pocketcoach.app.Screen
 import com.pocketcoach.engine.model.TeamTheme
 import com.pocketcoach.engine.model.ThemeColors
@@ -100,7 +99,7 @@ fun AppIconScreen(vm: AppViewModel, back: Screen) {
         picked = id
         vm.prefs.iconTeam = id
         vm.haptics.tick()
-        IconSwitcher.apply(vm.getApplication<android.app.Application>(), vm.pack, id)
+        vm.applyIcon(id)
     }
     Column(Modifier.fillMaxSize()) {
         ScreenHeader("App icon", onBack = { vm.go(back) })

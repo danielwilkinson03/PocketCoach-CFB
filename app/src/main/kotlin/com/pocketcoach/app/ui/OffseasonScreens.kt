@@ -186,7 +186,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.PortalStep(vm: AppVie
     }
     Box(Modifier.padding(14.dp)) {
         BigButton(if (st.portalStage == PortalStage.OPEN && st.portalRound < 3) "Next portal day" else "Close the portal", Modifier.fillMaxWidth(), gold = true) {
-            if (st.portalStage == PortalStage.OPEN && st.portalRound < 3) vm.update { if (st.staffHandlesRecruiting) SeasonEngine.portalStaffWork(it); Recruiting.portalNextRound(it).forEach { line -> it.news.add(0, line) } }
+            if (st.portalStage == PortalStage.OPEN && st.portalRound < 3) vm.guarded { vm.update { if (st.staffHandlesRecruiting) SeasonEngine.portalStaffWork(it); Recruiting.portalNextRound(it).forEach { line -> it.news.add(0, line) } } }
             else vm.offseasonNext()
         }
     }

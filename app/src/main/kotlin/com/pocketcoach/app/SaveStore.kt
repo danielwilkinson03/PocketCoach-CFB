@@ -19,6 +19,15 @@ class SaveStore(context: Context) {
     private fun meta(slot: Int) = File(dir, "career_slot$slot.meta")
     private val lastFile = File(dir, "last_slot")
 
+    /**
+     * Saves waiting to be written, newest per slot: (save text, slot-list summary). The text is encoded on the
+     * main thread (the career is only ever changed there), then written by one background thread; a later save
+     * for the same slot replaces one that hasn't been written yet. [flush] writes whatever is waiting right away.
+     */
+    private val pending = java.util.concurrent.ConcurrentHashMap<Int, Pair<String, String>>()
+    private val lock = Any()
+    private val writer = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "save-writer").apply { isDaemon = true } }
+
     init {
         val legacy = File(dir, "career.json")
         if (legacy.exists() && !file(1).exists()) {
@@ -27,13 +36,14 @@ class SaveStore(context: Context) {
         }
     }
 
-    fun exists(slot: Int) = file(slot).exists()
+    fun exists(slot: Int) = pending.containsKey(slot) || file(slot).exists()
 
     fun slots(): List<SlotInfo?> = (1..SLOTS).map { slot ->
-        if (!file(slot).exists()) null
+        val waiting = pending[slot]
+        if (waiting == null && !file(slot).exists()) null
         else {
-            val lines = runCatching { meta(slot).readLines() }.getOrDefault(emptyList())
-            SlotInfo(slot, lines.getOrNull(0) ?: "Saved career", lines.getOrNull(1) ?: "", file(slot).lastModified())
+            val lines = waiting?.second?.lines() ?: runCatching { meta(slot).readLines() }.getOrDefault(emptyList())
+            SlotInfo(slot, lines.getOrNull(0) ?: "Saved career", lines.getOrNull(1) ?: "", if (waiting != null) System.currentTimeMillis() else file(slot).lastModified())
         }
     }
 
@@ -41,22 +51,64 @@ class SaveStore(context: Context) {
         get() = runCatching { lastFile.readText().trim().toInt() }.getOrDefault(1).coerceIn(1, SLOTS)
         set(v) { runCatching { lastFile.writeText("$v") } }
 
-    fun firstFreeSlot(): Int? = (1..SLOTS).firstOrNull { !file(it).exists() }
+    fun firstFreeSlot(): Int? = (1..SLOTS).firstOrNull { !exists(it) }
 
-    fun load(slot: Int): Career? = runCatching { SaveCodec.decode(file(slot).readText()) }.getOrNull()
+    fun load(slot: Int): Career? {
+        flush()
+        return runCatching { SaveCodec.decode(file(slot).readText()) }.getOrNull()
+    }
 
+    /**
+     * Why a slot's save won't open, in plain words: made by a newer version of the app, or damaged.
+     * Null if the file isn't there.
+     */
+    fun loadProblem(slot: Int): String? {
+        flush()
+        val text = runCatching { file(slot).readText() }.getOrNull() ?: return null
+        return problemWith(text, fromSlot = true)
+    }
+
+    /** Queue the career to be written (see [pending]). Encoding happens here, on the caller's thread. */
     fun save(slot: Int, c: Career) {
+        val text = runCatching { SaveCodec.encode(c) }.getOrNull() ?: return
+        pending[slot] = text to metaText(c)
+        writer.execute { writeWaiting(slot) }
+    }
+
+    /** Write every waiting save now, on this thread (when the app goes to the background). */
+    fun flush() {
+        for (slot in pending.keys.toList()) writeWaiting(slot)
+    }
+
+    private fun writeWaiting(slot: Int) {
+        synchronized(lock) {
+            val job = pending.remove(slot)
+            if (job != null) writeNow(slot, job.first, job.second)
+        }
+    }
+
+    /** Temp file first, then rename over the old save, so a crash or a full phone never leaves half a save. */
+    private fun writeNow(slot: Int, text: String, metaLines: String) {
         val f = file(slot)
         val tmp = File(dir, "career_slot$slot.json.tmp")
-        tmp.writeText(SaveCodec.encode(c))
+        val written = runCatching { tmp.writeText(text) }.isSuccess
+        if (!written) {
+            // Out of space or similar: keep the previous save as it was.
+            runCatching { tmp.delete() }
+            return
+        }
         if (!tmp.renameTo(f)) {
             f.delete()
             tmp.renameTo(f)
         }
-        writeMeta(slot, c)
+        runCatching { meta(slot).writeText(metaLines) }
     }
 
     private fun writeMeta(slot: Int, c: Career) {
+        runCatching { meta(slot).writeText(metaText(c)) }
+    }
+
+    private fun metaText(c: Career): String {
         val us = c.userSeason
         val title = "${c.userTeam.school} · ${c.role.longLabel}"
         val detail = "${c.season} · ${us.record}" + when {
@@ -64,25 +116,44 @@ class SaveStore(context: Context) {
             c.offseasonStep.name != "NONE" -> " · ${c.offseasonStep.label}"
             else -> " · week ${c.week}"
         }
-        runCatching { meta(slot).writeText("$title\n$detail\n") }
+        return "$title\n$detail\n"
     }
 
     /** The slot's save as text, for "Back up to a file". Null if the slot is empty. */
-    fun exportText(slot: Int): String? = runCatching { file(slot).readText() }.getOrNull()
+    fun exportText(slot: Int): String? {
+        flush()
+        return runCatching { file(slot).readText() }.getOrNull()
+    }
 
     /**
      * Load a backup file into [slot]. The text must decode as a career (old versions are migrated),
-     * otherwise nothing is written and null comes back.
+     * otherwise nothing is written and the reason comes back (see [problemWith]). Null means it worked.
      */
-    fun importText(slot: Int, text: String): Career? {
-        val c = runCatching { SaveCodec.decode(text) }.getOrNull() ?: return null
+    fun importText(slot: Int, text: String): String? {
+        val c = runCatching { SaveCodec.decode(text) }.getOrNull() ?: return problemWith(text)
         save(slot, c)
-        return c
+        flush()
+        return null
     }
 
     fun delete(slot: Int) {
-        file(slot).delete()
-        meta(slot).delete()
+        synchronized(lock) {
+            pending.remove(slot)
+            file(slot).delete()
+            meta(slot).delete()
+        }
+    }
+
+    /** Why [text] doesn't load as a save: made by a newer app, damaged, or not a save at all. */
+    fun problemWith(text: String, fromSlot: Boolean = false): String {
+        val obj = runCatching { kotlinx.serialization.json.Json.parseToJsonElement(text) as? kotlinx.serialization.json.JsonObject }.getOrNull()
+        val version = obj?.get("saveVersion")?.let { (it as? kotlinx.serialization.json.JsonPrimitive)?.content?.toIntOrNull() }
+        return when {
+            version != null && version > Career.CURRENT_SAVE_VERSION ->
+                "This save was made by a newer version of PocketCoach. Update the app to open it."
+            fromSlot || (obj != null && version != null) -> "This save is damaged and can't be opened."
+            else -> "That file isn't a PocketCoach save."
+        }
     }
 
     companion object { const val SLOTS = 5 }

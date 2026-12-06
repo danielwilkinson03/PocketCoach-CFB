@@ -764,7 +764,7 @@ private fun NameBuilderDialog(current: String, offense: Boolean, taken: List<Str
         text = {
             Column(Modifier.heightIn(max = 440.dp).verticalScroll(rememberScrollState())) {
                 Text((built ?: current).uppercase(), style = FoType.title.copy(fontSize = 18.sp, color = if (built != null) Fo.Text else Fo.Muted), maxLines = 1)
-                Text(if (built == null) "Now. Tap a first word to start a new name." else "New name", style = FoType.small.copy(color = Fo.Muted))
+                Text(if (built == null) "Current name. Tap a first word to build a new one." else "New name", style = FoType.small.copy(color = Fo.Muted))
                 Gap(8.dp)
                 NameWordGrid("FIRST WORD", PlayNames.firstWords(offense), first) { w -> first = if (first == w) null else w }
                 Gap(6.dp)

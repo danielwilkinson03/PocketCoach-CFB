@@ -82,17 +82,22 @@ object AiCoach {
         val late = g.quarter >= 4 && (g.clock < 360 || (diff <= -9 && g.clock < 720))
         val w = baseConceptWeights(down, dist, team.qb.ratings.speed >= 75)
         val twoMinute = (g.quarter == 2 || g.quarter == 4) && g.clock <= 120
-        if ((late && diff < 0) || (twoMinute && diff <= 0) || (g.quarter == 2 && g.clock <= 90 && g.ballOn >= 35)) {
+        val driving = drivingForPoints(g)
+        if ((late && diff < 0) || (twoMinute && driving) || (g.quarter == 2 && g.clock <= 90 && g.ballOn >= 35)) {
             // Two-minute drill: chunk throws to the sideline, almost no runs, a shot when time is short and the field long.
             val desperate = g.clock <= 40 && g.ballOn < 60
             w[OffConcept.INSIDE_RUN] = if (dist <= 2) 0.6 else 0.12; w[OffConcept.OUTSIDE_RUN] = 0.12; w[OffConcept.QB_OPTION] = 0.05
             w[OffConcept.QUICK_PASS] = 1.6; w[OffConcept.MEDIUM_PASS] = 2.6; w[OffConcept.SCREEN] = 0.2; w[OffConcept.PLAY_ACTION] = 0.15
             w[OffConcept.DEEP_SHOT] = if (desperate) 2.5 else 0.9
+            // Last snap from just out of range: throw it up.
+            if (g.clock <= 8 && g.ballOn >= 45 && g.fgProbability() < 0.2) { w.keys.forEach { w[it] = 0.02 }; w[OffConcept.DEEP_SHOT] = 1.0 }
         }
+        // Backed up with the half (or a tied game) running out: run the ball, don't risk a turnover.
+        val runOut = twoMinute && !driving && diff >= 0
         // Protecting a lead: run the ball and keep the clock moving. A big second-half lead means vanilla football.
-        val protect = (late && diff > 0) || (g.quarter >= 3 && diff >= 17) || (g.quarter == 2 && diff >= 28 && !twoMinute)
+        val protect = runOut || (late && diff > 0) || (g.quarter >= 3 && diff >= 17) || (g.quarter == 2 && diff >= 28 && !twoMinute)
         if (protect) {
-            val big = diff >= 24 || late
+            val big = diff >= 24 || late || runOut
             w[OffConcept.INSIDE_RUN] = if (big) 3.4 else 2.6; w[OffConcept.OUTSIDE_RUN] = 1.4
             w[OffConcept.DEEP_SHOT] = 0.08; w[OffConcept.PLAY_ACTION] = if (big) 0.25 else 0.45
             if (dist < 8 || big) { w[OffConcept.MEDIUM_PASS] = 0.5; w[OffConcept.QUICK_PASS] = 0.8; w[OffConcept.SCREEN] = 0.25 }
@@ -161,6 +166,20 @@ object AiCoach {
         val w = baseDefenseWeights(down, dist, DefTendency.BLITZ_HAPPY_ON_3RD in team.defTendencies)
         if (g.ballOn >= 95) { w.clear(); w[DefCall.GOAL_LINE] = 2.0; w[DefCall.MAN_PRESS] = 1.0; w[DefCall.BLITZ] = 0.6 }
         if (g.quarter >= 4 && g.clock < 120 && diff in 1..8) w[DefCall.PREVENT] = 2.0
+        // Behind late while they milk the clock: sell out to stop the run and get the ball back.
+        if (g.quarter == 4 && g.overtime == 0 && g.clock < 360 && diff < 0 && dist <= 6) {
+            w[DefCall.RUN_STUFF] = (w[DefCall.RUN_STUFF] ?: 0.7) + 1.4; w[DefCall.BLITZ] = (w[DefCall.BLITZ] ?: 0.5) + 0.4
+            w[DefCall.PREVENT] = 0.0
+        }
+        // End of the first half with them out of range: keep everything in front.
+        if (g.quarter == 2 && g.clock <= 40 && g.ballOn < 60) {
+            w[DefCall.TWO_DEEP] = (w[DefCall.TWO_DEEP] ?: 1.2) + 1.2; w[DefCall.PREVENT] = 0.5; w[DefCall.BLITZ] = 0.2
+        }
+        // Hail Mary coming: everybody deep.
+        val needsTd = g.quarter == 2 || diff in 1..8
+        if ((g.quarter == 2 || g.quarter == 4) && g.overtime == 0 && g.clock <= 10 && g.ballOn in 40..85 && needsTd && g.fgProbability() < 0.25) {
+            w.clear(); w[DefCall.PREVENT] = 4.0; w[DefCall.TWO_DEEP] = 1.0
+        }
         // Way ahead in the second half: no exotic blitzes, keep everything in front.
         if (g.quarter >= 3 && diff >= 21) { w[DefCall.BLITZ] = 0.15; w[DefCall.MAN_PRESS] = 0.4; w[DefCall.BASE_ZONE] = 2.2; w[DefCall.TWO_DEEP] = 1.6 }
         if (g.userOnOffense && g.learningAgainstUser()) {
@@ -203,20 +222,122 @@ object AiCoach {
         return DefLook.of(shown, team.defTendencies, hint)
     }
 
+    // ---------- the head coach's big decisions ----------
+
+    /**
+     * What a first down at [ballOn] (yards from the offense's own goal) is worth in points, on average, in
+     * college football: about 1 point at your own 25, 2.8 at midfield, 4.2 at their 30 and 6 at their 1.
+     */
+    fun expectedPoints(ballOn: Int): Double {
+        val x = ballOn.coerceIn(1, 99)
+        return if (x <= 70) -0.6 + 0.068 * x else 4.16 + 0.06 * (x - 70)
+    }
+
+    /** What the other team's drive after a kickoff is worth (they usually start near their 25). */
+    private const val AFTER_KICKOFF = 1.1
+
+    /** Chance to pick up a 4th and [dist] here: real college rates (about 70% on 4th and 1, 30% on 4th and 10), then the matchup. */
+    fun conversionChance(g: GameSim, dist: Int = g.distance): Double {
+        val base = if (dist <= 7) 0.70 - 0.05 * (dist - 1) else 0.40 - 0.035 * (dist - 7)
+        val edge = (g.offenseTeam.offenseRating - g.defenseTeam.defenseRating) / 100.0 * 0.8
+        // The field shrinks near the goal line: less room to get open.
+        val tight = if (g.ballOn >= 75 && dist >= 3) 0.04 else 0.0
+        return (base + edge - tight).coerceIn(0.08, 0.9)
+    }
+
+    /**
+     * How bold this head coach is on 4th down, from -0.35 (old-school punter) to +0.35 (analytics gambler).
+     * Every school's coach has his own fixed style; better play callers trust their offense a little more.
+     */
+    fun aggressiveness(team: GameTeam): Double {
+        val style = ((team.info.id.hashCode() ushr 3) % 1000) / 1000.0 - 0.5 // -0.5..0.5, fixed per school
+        return style * 0.5 + (team.offenseCoach - 60) / 100.0 * 0.25
+    }
+
+    /** Where the other team should start after our punt from [ballOn]: about 36 yards net, pinned inside the 20 from near midfield. */
+    private fun puntStart(ballOn: Int): Int = maxOf(100 - ballOn - 36, if (ballOn >= 62) 18 else 12)
+
+    /** Expected points of each 4th-down choice: go, kick the field goal, punt. */
+    class FourthDownValues(val go: Double, val fieldGoal: Double, val punt: Double, val convert: Double)
+
+    fun fourthDownValues(g: GameSim): FourthDownValues {
+        val dist = g.distance
+        val p = conversionChance(g, dist)
+        val success = if (g.ballOn + dist >= 100) 7.0 - AFTER_KICKOFF else expectedPoints((g.ballOn + dist + 2).coerceAtMost(99))
+        val go = p * success - (1 - p) * expectedPoints(100 - g.ballOn)
+        val fgP = g.fgProbability()
+        val fg = fgP * (3.0 - AFTER_KICKOFF) - (1 - fgP) * expectedPoints((100 - (g.ballOn - 7)).coerceAtLeast(20))
+        val punt = -expectedPoints(puntStart(g.ballOn))
+        return FourthDownValues(go, fg, punt, p)
+    }
+
+    /**
+     * The computer head coach on 4th down, like a real one: weigh what each choice is worth in points (field
+     * position, distance, kicker, the matchup), lean conservative the way real coaches do (more so in his own
+     * territory or protecting a lead), then let the scoreboard and the clock overrule it late in the game.
+     */
     fun fourthDown(g: GameSim): FourthDownChoice {
-        val fg = g.fgDistance()
-        val fgP = g.fgProbability(fg)
+        val fgP = g.fgProbability()
         val diff = g.score(g.possession) - g.score(g.possession.other())
-        val late = g.quarter == 4 && g.clock < 300
-        if (g.overtime > 0) return if (diff < 0 && fgP > 0.4 && diff >= -3) FourthDownChoice.FIELD_GOAL
-            else if (diff < -3 || g.distance <= 2 || fgP < 0.4) FourthDownChoice.GO else FourthDownChoice.FIELD_GOAL
-        if (late && diff < 0 && (diff < -3 || fgP < 0.3)) return FourthDownChoice.GO
-        if (g.distance <= 1 && g.ballOn >= 30 && !(late && diff > 0)) return FourthDownChoice.GO
-        // Modern college coaches go for it about twice a game (FBS 2024: 1.9 tries, 54% converted).
-        if (g.distance <= 2 && g.ballOn >= 50 && !(late && diff > 0)) return FourthDownChoice.GO
-        if (g.distance <= 4 && g.ballOn in 48..72 && fgP < 0.65) return FourthDownChoice.GO
-        if (fgP >= 0.45) return FourthDownChoice.FIELD_GOAL
-        return FourthDownChoice.PUNT
+        val dist = g.distance
+        val q = g.quarter
+        val clock = g.clock
+        if (g.overtime > 0) return overtimeFourth(g, diff, fgP)
+        // Last snap of a half: points if the kick has a chance, otherwise a heave beats a punt near midfield.
+        if ((q == 2 || q == 4) && clock <= 12) {
+            val heave = if (g.ballOn >= 50) FourthDownChoice.GO else FourthDownChoice.PUNT
+            return when {
+                q == 2 || diff == 0 -> if (fgP >= 0.2) FourthDownChoice.FIELD_GOAL else heave
+                diff < 0 -> if (diff >= -3 && fgP >= 0.2) FourthDownChoice.FIELD_GOAL else FourthDownChoice.GO
+                else -> if (fgP >= 0.5) FourthDownChoice.FIELD_GOAL else FourthDownChoice.PUNT
+            }
+        }
+        // Time to punt, stop them and still get the ball back: about 2:30 with three timeouts.
+        val needBack = 150 + 35 * (3 - g.timeouts(g.possession).coerceIn(0, 3))
+        if (q == 4 && diff < 0) {
+            if (diff >= -3) {
+                // A field goal ties or wins: kick a makeable one, unless it's 4th and goal at the 1 with time to spare.
+                val goalLineGamble = dist <= 1 && g.ballOn >= 97 && clock > 90
+                if (!goalLineGamble && fgP >= (if (clock <= 120) 0.3 else 0.55)) return FourthDownChoice.FIELD_GOAL
+            }
+            if (clock <= needBack) return FourthDownChoice.GO
+            if (diff <= -9 && clock <= needBack + 120 && (g.ballOn >= 30 || dist <= 4)) {
+                // Two scores down: a kick that makes it a one-score game is worth taking, otherwise keep the ball.
+                return if (diff >= -11 && fgP >= 0.6 && dist >= 4) FourthDownChoice.FIELD_GOAL else FourthDownChoice.GO
+            }
+            if (diff in -8..-4 && clock <= needBack + 60) return FourthDownChoice.GO
+            if (diff < -16 && clock <= 480 && (g.ballOn >= 45 || clock <= 300)) return FourthDownChoice.GO
+        }
+        if (q == 4 && diff == 0 && clock <= 120 && fgP >= 0.35) return FourthDownChoice.FIELD_GOAL
+        val v = fourthDownValues(g)
+        // Real coaches go for it less than the math says, most of all backed up in their own end.
+        // Longer yardage scares them more than the math says, and a near-sure field goal is hard to pass up.
+        var margin = 0.6 + 0.12 * (dist - 1) + maxOf(0, 50 - g.ballOn) * 0.08 - aggressiveness(g.offenseTeam)
+        if (fgP >= 0.75) margin += 0.6 else if (fgP >= 0.55) margin += 0.35
+        if (q == 4 && diff > 0 && clock <= 360) margin += 0.6 // protect the lead: make them go the length of the field
+        if (q >= 3 && diff <= -9) margin -= if (q == 4) 0.6 else 0.3 // chasing: more aggressive
+        if (q >= 3 && diff >= 17) margin += 0.4 // way ahead: no need to gamble
+        margin = margin.coerceAtLeast(0.15)
+        if (dist >= 15 && !(q == 4 && diff < 0)) margin += 1.0
+        val kick = if (v.fieldGoal >= v.punt && fgP >= 0.25) FourthDownChoice.FIELD_GOAL else FourthDownChoice.PUNT
+        val kickValue = if (kick == FourthDownChoice.FIELD_GOAL) v.fieldGoal else v.punt
+        // Leading late: points that make it a two-score game beat a coin flip on 4th down.
+        if (q == 4 && diff > 0 && clock <= 360 && fgP >= 0.5 && diff + 3 >= 9 && diff < 9) return FourthDownChoice.FIELD_GOAL
+        return if (v.go - margin > kickValue) FourthDownChoice.GO else kick
+    }
+
+    private fun overtimeFourth(g: GameSim, diff: Int, fgP: Double): FourthDownChoice {
+        val dist = g.distance
+        return when {
+            // Answering: a field goal ties (down 3) or wins (tied); down more than 3 the drive must score a touchdown.
+            g.otAnswering && diff == 0 -> if (fgP >= 0.25) FourthDownChoice.FIELD_GOAL else FourthDownChoice.GO
+            g.otAnswering && diff == -3 -> if (fgP >= 0.35 && !(dist <= 1 && g.ballOn >= 97)) FourthDownChoice.FIELD_GOAL else FourthDownChoice.GO
+            diff < 0 -> FourthDownChoice.GO
+            // Going first: take the points unless it's 4th and goal from right there.
+            dist <= 1 && g.ballOn >= 95 -> FourthDownChoice.GO
+            fgP >= 0.45 -> FourthDownChoice.FIELD_GOAL
+            else -> FourthDownChoice.GO // nobody punts in overtime
+        }
     }
 
     /**
@@ -293,22 +414,47 @@ object AiCoach {
         return if (planned == KickoffChoice.DEEP && g.overtime == 0 && roll < surprise) KickoffChoice.ONSIDE else planned
     }
 
-    fun goForTwo(diffAfterTd: Int, quarter: Int, clock: Int): Boolean {
-        if (quarter < 4) return false
-        return diffAfterTd in listOf(-2, -5, -10, 1, 5) && clock < 600
+    /**
+     * The two-point chart real coaches carry, used in the 4th quarter. [g] is lined up for the try, so the
+     * score already includes the touchdown. Down 2: tie it. Down 5: make it a field goal game. Down 10: make it
+     * one score. Up 1, 5 or 12: stretch the lead to 3, 7 or 14. Everything else (and the first three
+     * quarters): kick. In overtime only a try that ties the game is worth it, until the rules force two.
+     */
+    fun goForTwo(g: GameSim): Boolean {
+        val diff = g.score(g.possession) - g.score(g.possession.other())
+        if (g.overtime > 0) return diff == -2
+        if (g.quarter < 4) return false
+        return diff in TWO_POINT_BEHIND || diff in TWO_POINT_AHEAD
+    }
+
+    private val TWO_POINT_BEHIND = setOf(-2, -5, -10)
+    private val TWO_POINT_AHEAD = setOf(1, 5, 12)
+
+    /**
+     * Should the offense try to score before the half (or at the end of a tied game)? Only with enough clock
+     * for the field it has to cover; backed up with little time, a smart coach runs out the clock.
+     */
+    fun drivingForPoints(g: GameSim): Boolean {
+        val diff = g.score(g.possession) - g.score(g.possession.other())
+        if (g.quarter == 4 && diff < 0) return true
+        if (g.quarter == 4 && diff > 0) return false
+        if (g.quarter != 2 && g.quarter != 4) return false
+        return g.ballOn + g.clock * 0.6 + g.timeouts(g.possession) * 8 >= 75
     }
 
     fun tempo(g: GameSim): Tempo {
         val diff = g.score(g.possession) - g.score(g.possession.other())
-        val twoMin = (g.quarter == 2 || g.quarter == 4) && g.clock <= 150
+        val q = g.quarter
+        val twoMin = (q == 2 || q == 4) && g.clock <= 150
         return when {
             playingForKick(g) -> Tempo.MILK
-            twoMin && (diff <= 0 || g.quarter == 2) -> Tempo.HURRY
-            g.quarter == 4 && diff < 0 && g.clock < 420 -> Tempo.HURRY
-            g.quarter == 4 && diff <= -9 && diff >= -24 && g.clock < 720 -> Tempo.HURRY
-            g.quarter == 4 && diff > 0 && g.clock < 480 -> Tempo.MILK
-            g.quarter >= 3 && diff >= 17 -> Tempo.MILK
-            g.quarter == 2 && diff >= 28 -> Tempo.MILK
+            g.overtime > 0 -> Tempo.NORMAL
+            twoMin && (q == 2 || diff <= 0) -> if (drivingForPoints(g)) Tempo.HURRY else Tempo.MILK
+            q == 4 && diff < 0 && g.clock < 420 -> Tempo.HURRY
+            q == 4 && diff <= -9 && diff >= -24 && g.clock < 720 -> Tempo.HURRY
+            q == 4 && diff > 0 && g.clock < 480 -> Tempo.MILK
+            q >= 3 && diff >= 17 -> Tempo.MILK
+            q == 2 && diff >= 28 -> Tempo.MILK
             else -> Tempo.NORMAL
         }
     }
@@ -339,18 +485,37 @@ object AiCoach {
         return if (g.clock > KICK_UNIT_RUSH_SECONDS) LastPlayKick.RUSH_KICK_UNIT else null
     }
 
-    /** Computer-controlled timeouts late in halves. */
+    /**
+     * Computer-controlled timeouts late in halves, the way real coaches use them: the offense stops the clock
+     * on a drive that needs points (holding the last one for the field goal unit when a kick would do), and a
+     * defense that's behind late stops the clock so it can get the ball back. Before the half, a defense calls
+     * timeouts to force a backed-up offense to punt with time left. Leaders never waste them.
+     */
     fun maybeTimeout(g: GameSim): TeamSide? {
-        if (!g.clockRunning) return null
+        if (!g.clockRunning || g.overtime > 0) return null
+        val q = g.quarter
+        if (q != 2 && q != 4) return null
         val offense = g.possession
         val defense = offense.other()
         val diff = g.score(offense) - g.score(defense)
-        val userOwnsTimeouts = g.setup.userBigDecisions
-        fun aiOwns(side: TeamSide) = !(userOwnsTimeouts && side == g.userSide)
-        if ((g.quarter == 2 || g.quarter == 4) && g.clock <= 90) {
-            // Not when it's better to let the clock run down for the winning kick.
-            if (diff <= 0 && g.timeouts(offense) > 0 && aiOwns(offense) && !playingForKick(g)) return offense
-            if (g.quarter == 4 && diff > 0 && diff <= 16 && g.timeouts(defense) > 0 && aiOwns(defense)) return defense
+        val clock = g.clock
+        fun aiOwns(side: TeamSide) = g.aiOwnsTimeouts(side)
+        val offTo = g.timeouts(offense)
+        if (offTo > 0 && aiOwns(offense) && drivingForPoints(g) && !playingForKick(g)) {
+            val window = if (q == 4 && diff <= -9) 150 else 90
+            // Keep the last one for the field goal team when a kick is all this drive needs.
+            val kickWouldDo = q == 2 || diff in -3..0
+            val holdLast = offTo == 1 && kickWouldDo && clock > 30
+            if (clock <= window && !holdLast) return offense
+        }
+        val defTo = g.timeouts(defense)
+        if (defTo > 0 && aiOwns(defense)) {
+            if (q == 4 && diff in 1..16) {
+                // Behind late: stop the clock after their plays so there's time left for our own drive.
+                val start = 110 + 40 * defTo + (if (diff >= 9) 60 else 0)
+                if (clock <= start) return defense
+            }
+            if (q == 2 && clock in 31..75 && g.down >= 2 && g.ballOn <= 35 && !drivingForPoints(g)) return defense
         }
         return null
     }

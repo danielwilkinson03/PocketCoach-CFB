@@ -23,7 +23,7 @@ object ClinicLessons {
         listOf(
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
-            callingDefense, bigDecisions, quickPlay, historicMoments,
+            callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
             week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
         )
     }
@@ -754,6 +754,48 @@ object ClinicLessons {
                 "4th and 1 at their 45, down 6 with four minutes left. What do most good coaches do?",
                 listOf("Punt", "Go for it", "Try a 62-yard field goal"), 1,
                 "One yard, midfield, trailing late: go for it. A punt gives the ball back with little time to get it again.",
+            ),
+        ),
+    )
+
+    private val otherSideline = ClinicLesson(
+        id = "other_sideline", chapter = ClinicChapter.DEFENSE, title = "How the other sideline thinks",
+        summary = "Computer coaches decide 4th downs, two-point tries and timeouts like real ones.",
+        pages = listOf(
+            ClinicPage(
+                "4th downs",
+                listOf(
+                    "Computer head coaches weigh what each choice is worth in points: the distance, the field position, their kicker and how their offense matches up with your defense.",
+                    "Like real coaches they are a bit more careful than the math says, most of all deep in their own end. Every school's coach has his own style, so some gamble far more than others.",
+                    "Late in the game the scoreboard takes over: a team that's behind with little time stops punting, a team that's ahead plays it safe and takes points that make it a two-score game.",
+                ),
+            ),
+            ClinicPage(
+                "Two-point tries",
+                listOf(
+                    "In the 4th quarter they follow the real two-point chart. Down 2: tie it. Down 5: make it a field goal game. Down 10: make it one score. Up 1, 5 or 12: stretch the lead to 3, 7 or 14.",
+                    "Earlier than that they kick the extra point.",
+                ),
+            ),
+            ClinicPage(
+                "The clock",
+                listOf(
+                    "A trailing defense burns its timeouts late so it gets the ball back with time left. Before halftime, a defense may call timeouts to make a backed-up offense punt.",
+                    "On offense they save the last timeout for the field goal team when a kick is all they need. Backed up with the half running out, they just run the ball.",
+                    "Facing a Hail Mary, defenses drop everybody deep. Behind late while you run the clock, they load the box to stop the run.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You lead by 4 with 2:30 left and run the ball. The other team has all 3 timeouts. What will they do?",
+                listOf("Save them for overtime", "Call timeouts after your plays to stop the clock", "Nothing, the game is over"), 1,
+                "A trailing defense stops the clock after your runs so it can get the ball back with time to score.",
+            ),
+            ClinicQuestion(
+                "A computer team scores a 4th-quarter touchdown and now trails by 2. What does the chart say?",
+                listOf("Kick the extra point", "Go for two to tie it"), 1,
+                "Down 2 after the touchdown, a successful two-point try ties the game.",
             ),
         ),
     )

@@ -249,6 +249,34 @@ halftime. Whatever you hand off, the head coach still:
 - Watches the dots play out with the same pre-snap information, so problems
   can be spotted and the plan adjusted.
 
+## How computer coaches decide (built, December 2026)
+Daniel asked for computer coaches that make smart, logical, realistic decisions.
+All of it lives in `AiCoach`; the same logic powers your staff's advice.
+- **4th downs**: each choice (go, field goal, punt) is valued in expected points
+  from field position, distance, the kicker's real chance and the matchup.
+  Coaches are more careful than the math, most of all in their own end, on longer
+  yardage and when a near-sure field goal is there. Each school's head coach has a
+  fixed style from old-school to gambler. Late in the 4th the scoreboard decides:
+  trailing with too little time to punt and get the ball back means go; a tying or
+  winning field goal gets kicked; leading late plays safe and takes a field goal
+  that makes it a two-score game. Overtime: nobody punts.
+- **Two-point chart** (4th quarter only): go when down 2, 5 or 10, or up 1, 5 or
+  12 after the touchdown. Otherwise kick.
+- **Timeouts**: an offense driving for points stops the clock in the last 90
+  seconds (150 when two scores down) and keeps its last timeout for the field
+  goal team; a defense behind late uses its timeouts from about 3:50 (three left)
+  to get the ball back; before halftime a defense may force a backed-up offense
+  to punt with time left. Leaders never waste them.
+- **Clock sense**: backed up with the half (or a tied game) running out and too
+  far to go, the offense runs the ball instead of hurrying.
+- **Situational calls**: 3rd and medium is mostly passes past the sticks; a
+  Hail Mary from just out of range on the last snap; the defense drops everyone
+  deep against it, keeps everything in front late in the first half, and loads
+  the box when behind late against a team running the clock.
+- Calibrated to real FBS numbers (2024-25 seasons), together with the stats
+  realism tuning: about 1.8-2 fourth-down tries per team per game (real 1.9),
+  about 4.2 punts (real 4.1) and 1.3-1.6 field goal tries (real 1.6).
+
 ## Special teams
 Kickoffs, punts and field goals are mostly automatic. The player decides
 whether to go for it, punt or kick (whoever has big decisions), and can call a

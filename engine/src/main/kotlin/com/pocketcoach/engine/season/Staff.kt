@@ -162,6 +162,6 @@ object Staff {
     fun fire(c: Career, coach: Coach) {
         if (c.role != Role.HC || coach.role == Role.HC) return
         c.staff.remove(coach)
-        c.news.add(0, "You fired ${coach.role.label} ${coach.name}.")
+        c.news.add(0, endSentence("You fired ${coach.role.label} ${coach.name}"))
     }
 }

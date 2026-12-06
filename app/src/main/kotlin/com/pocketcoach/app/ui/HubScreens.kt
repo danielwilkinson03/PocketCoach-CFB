@@ -206,7 +206,9 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
         NewsPanel(c, act)
         HighlightsPanel(c, act)
         Panel("Season", trailing = "Hot seat ${hotSeatLabel(c.hotSeat)}", trailingColor = hotSeatColor(c.hotSeat)) {
-            c.goals.forEachIndexed { i, g -> PanelRow(g.text, status = Goals.progress(c, g), first = i == 0) }
+            val level = Goals.level(c)
+            PanelRow(level.label, detail = level.blurb, first = true)
+            c.goals.forEach { g -> PanelRow(g.text, detail = g.note.ifEmpty { null }, status = Goals.progress(c, g)) }
         }
     }
 }

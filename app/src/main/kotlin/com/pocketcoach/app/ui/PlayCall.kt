@@ -273,6 +273,9 @@ fun OffenseCarousel(
     custom: List<OffPlay> = emptyList(),
     isPinned: (String) -> Boolean = { false },
     onPin: ((String) -> Unit)? = null,
+    /** The tempo is the game's, not the carousel's: hurry-up stays on between snaps until you turn it off. */
+    tempo: Tempo = Tempo.NORMAL,
+    onTempo: (Tempo) -> Unit = {},
     onCall: (OffPlay, Boolean, Tempo) -> Unit,
 ) {
     // Tab keys: "all", "mine" (plays you drew) or an OffConcept name.
@@ -280,7 +283,6 @@ fun OffenseCarousel(
     var formation by remember { mutableStateOf<Formation?>(null) }
     var index by remember { mutableIntStateOf(0) }
     var flipped by remember { mutableStateOf(false) }
-    var tempo by remember { mutableStateOf(Tempo.NORMAL) }
     val plays = remember(tab, formation, nearGoal, custom) {
         if (tab == "mine" && custom.isNotEmpty()) {
             val mine = custom.filter { nearGoal || it.formation != Formation.GOAL_LINE }.ifEmpty { custom }
@@ -299,7 +301,7 @@ fun OffenseCarousel(
     ) { m -> PlayArtCanvas(remember(play, flipped) { PlayArt.offense(play, flipped) }, true, m, ghost) }
     Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         MiniChip(if (flipped) "⇆ Flipped" else "⇆ Flip", flipped, Modifier.weight(1f)) { flipped = !flipped }
-        Tempo.entries.forEach { t -> MiniChip(t.label, tempo == t, Modifier.weight(1f)) { tempo = t } }
+        Tempo.entries.forEach { t -> MiniChip(t.label, tempo == t, Modifier.weight(1f)) { onTempo(t) } }
     }
     if (onPin != null && !play.isCustom) {
         val pinned = isPinned(play.id)

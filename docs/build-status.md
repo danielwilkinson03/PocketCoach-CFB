@@ -3,6 +3,13 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Clock management (December 2026)
+- **Clock tools above the play carousel**: Kneel (victory formation; lights up when kneeling runs out the clock), Spike, and Run to :03 + timeout (head coach), next to the early Kick field goal button. Tempo now sticks between snaps until you change it.
+- **College clock rules**: two-minute timeout at 2:00 of each half; late first downs restart the clock on the ready signal (25-second play clock), so spikes matter; 10-second runoff for offensive pre-snap fouls in the last minute; a delay of game runs the play clock off the game clock.
+- **Computer coaches** kneel out wins and the end of a half, spike after late first downs, and play for a sure winning kick (run the ball, save the timeout, run it to 0:03, timeout, kick).
+- New coach's clinic lesson "Managing the clock". Sim rules version 8: a game saved halfway through in an older build restarts from kickoff. Save format unchanged.
+- Simplified: the user's own offense never burns a timeout to avoid a 10-second runoff (computer offenses can); kneels and spikes have no dot animation.
+
 ## QA pass (December 2026)
 A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every scenario and Historic Moment, and a read of every app screen) and its fixes.
 - **Long careers**: other schools' rosters now age class by class (they used to turn into 50 freshmen with new names by season 5), so the draft keeps 257 picks, the Heisman is not always a freshman, your juniors no longer all turn pro, and a new job late in a career inherits a real roster.
@@ -11,7 +18,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Awards, news and text**: careers no longer close early for linemen and kickers; no trivial "national records"; the show's Heisman watch, ranking arrows and analyst records are right; trophies only change hands in the rivalry game; Senior Day promotions stick; plural and punctuation slips fixed; save files grow more slowly.
 - **App**: the game pauses when you leave the app and the screen stays on; double taps can't advance twice; halftime always shows; depth-chart drag lands where you drop it; saves are written in the background; readable text on bright team colors; resumed games have sound; clear messages for a save that won't open.
 - Sim rules version 6: a game saved halfway through in an older build restarts from kickoff. Save format is still version 12.
-- Not done yet: no kneel-down or spike. (Since fixed: painted turf colors now come from the data pack; sound and vibration are phone-wide settings on the title screen and Career tab; a head coach calling his own offense can kick a field goal before 4th down late in a half or in overtime; drawn plays are named by tapping words, no keyboard; an offensive foul on a two-point try is walked off and the try replayed; slow simulations run in the background behind a "Simulating..." screen.)
+- Since fixed: painted turf colors now come from the data pack; sound and vibration are phone-wide settings on the title screen and Career tab; a head coach calling his own offense can kick a field goal before 4th down late in a half or in overtime; drawn plays are named by tapping words, no keyboard; an offensive foul on a two-point try is walked off and the try replayed; slow simulations run in the background behind a "Simulating..." screen. Kneel-downs and spikes arrived with clock management, above.
 
 ## Exhibition games and scenarios (December 2026)
 - **Quick play on the title screen**: Exhibition and Scenarios buttons, plus a Resume card when a standalone game was left in progress. Standalone games never touch a career save (their own file, `exhibition.json`).

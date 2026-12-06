@@ -326,3 +326,48 @@ object CustomPlays {
         return e.coerceIn(-1.0, 1.2)
     }
 }
+
+/**
+ * Names for drawn plays, built by tapping words (the app has no keyboard): a first word, an optional second
+ * word and an optional number 1-9, like "Trips Flood 3" or "Storm Robber". Separate lists for offense and defense.
+ */
+object PlayNames {
+    const val MAX_LENGTH = 28
+
+    val offenseFirst = listOf("Gun", "Trips", "Bunch", "Ace", "Heavy", "Spread", "Empty", "Jet", "Power", "Pistol", "Twins", "Wing", "Tight", "Quick")
+    val offenseSecond = listOf("Right", "Left", "Cross", "Flood", "Smash", "Dagger", "Mesh", "Go", "Zone", "Sweep", "Screen", "Stick", "Slant", "Wheel", "Counter", "Shot")
+    val defenseFirst = listOf("Storm", "Blitz", "Cover", "Fire", "Thunder", "Bear", "Okie", "Nickel", "Dime", "Tiger", "Sam", "Will", "Mike", "Bandit")
+    val defenseSecond = listOf("Right", "Left", "Cloud", "Robber", "Zone", "Press", "Sky", "Bracket", "Trap", "Spy", "Edge", "Zero", "Drop", "Sink", "Lock", "Cat")
+
+    fun firstWords(offense: Boolean) = if (offense) offenseFirst else defenseFirst
+    fun secondWords(offense: Boolean) = if (offense) offenseSecond else defenseSecond
+
+    /** "Trips" + "Flood" + 3 -> "Trips Flood 3". */
+    fun build(first: String, second: String?, number: Int?): String =
+        listOfNotNull(first, second, number?.takeIf { it in 1..9 }?.toString()).joinToString(" ").take(MAX_LENGTH)
+
+    /** [name], or "[name] (2)", "(3)"... if another play on the same side already has it (case ignored). */
+    fun unique(name: String, taken: Collection<String>): String {
+        val used = taken.map { it.trim().lowercase() }.toSet()
+        val base = name.trim().take(MAX_LENGTH - 4)
+        if (name.trim().lowercase() !in used) return name.trim().take(MAX_LENGTH)
+        var n = 2
+        while ("$base ($n)".lowercase() in used) n++
+        return "$base ($n)"
+    }
+
+    /** A random pick from the word lists (first word, second word, number or null) whose name no other play on this side has yet. */
+    fun randomParts(offense: Boolean, taken: Collection<String>, rnd: kotlin.random.Random = kotlin.random.Random.Default): Triple<String, String, Int?> {
+        var parts = Triple(firstWords(offense).random(rnd), secondWords(offense).random(rnd), null as Int?)
+        repeat(40) {
+            parts = Triple(firstWords(offense).random(rnd), secondWords(offense).random(rnd), if (rnd.nextBoolean()) rnd.nextInt(1, 10) else null)
+            val n = build(parts.first, parts.second, parts.third)
+            if (taken.none { it.equals(n, ignoreCase = true) }) return parts
+        }
+        return parts // all tries taken (a huge playbook): unique() still adds a number when it is used
+    }
+
+    /** Names already used by the other plays on the same side of the ball (not [exceptId], the play being named). */
+    fun takenOffense(book: CustomPlaybook, exceptId: String) = book.offense.filter { it.id != exceptId }.map { it.name }
+    fun takenDefense(book: CustomPlaybook, exceptId: String) = book.defense.filter { it.id != exceptId }.map { it.name }
+}

@@ -85,7 +85,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Alumni coming home**: retired pros in the coordinator hiring pool and as NIL donors.
 - **NFL pipeline** recruiting motive, and draft projections on the player screen.
 - College awards (Heisman, All-America, national awards) raise draft stock and show on draft night and pro career pages.
-- NFL teams live in `datapack/nfl.json` (hand-made, not fetched from ESPN yet). Only schools you've coached at (and first-rounders) get pro careers; other schools' picks are kept for the latest draft only.
+- NFL teams live in `datapack/nfl.json` (fetched from ESPN with the data refresh, see CLAUDE.md). Only schools you've coached at (and first-rounders) get pro careers; other schools' picks are kept for the latest draft only.
 - Save version 7 (old saves get their school's NFL history at the next offseason).
 
 ## Opponents learn your tendencies (December 2026)

@@ -59,7 +59,8 @@ class RivalryTest {
         for (s in st.series) {
             val games = c.schedule.filter { it.played && it.involves(s.a) && it.involves(s.b) }
             assertEquals(before["${s.a}|${s.b}"]!! + games.size, s.meetingsTotal, s.name)
-            val last = games.maxByOrNull { it.week }
+            // A title-game or bowl rematch counts in the series, but the trophy goes with the rivalry game itself.
+            val last = games.filter { it.label.isEmpty() }.maxByOrNull { it.week }
             if (last != null && s.trophy.isNotEmpty()) assertEquals(last.winnerId(), s.holder, s.trophy)
         }
         // Program records grew by the games played.

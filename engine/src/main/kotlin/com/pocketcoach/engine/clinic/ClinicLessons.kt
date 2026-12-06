@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, callSheet, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
+            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
         )
     }
 
@@ -958,6 +958,47 @@ object ClinicLessons {
                 "What happens to your hot seat when you lose a rivalry game?",
                 listOf("Nothing extra", "It heats up more than a normal loss", "It cools down"), 1,
                 "Fans and boosters care most about the rival. A rivalry loss adds extra heat; a win takes some off.",
+            ),
+        ),
+    )
+
+    private val titleRace = ClinicLesson(
+        id = "title_race_tiebreakers", chapter = ClinicChapter.WEEK, title = "Standings, tiebreakers and the playoff",
+        summary = "How the title game and the playoff field are picked.",
+        pages = listOf(
+            ClinicPage(
+                "Who plays for the title",
+                listOf(
+                    "The top two teams in conference winning percentage meet in the title game, and the No. 1 seed hosts if the game is on campus. The Sun Belt is the one league with divisions: its East and West champions meet.",
+                    "When teams finish tied, each conference uses its own real 2026 tiebreaker list. The standings on the Rankings tab are always sorted with those rules.",
+                ),
+            ),
+            ClinicPage(
+                "How ties are broken",
+                listOf(
+                    "Head-to-head comes first almost everywhere. In a three-way tie it only counts if all three played each other, or one team beat (or lost to) all the others.",
+                    "Next come league by league steps: record against common opponents (SEC, Big Ten, Big 12), strength of conference schedule, the SEC's capped scoring margin, the Big 12's total wins, or computer rankings (ACC, MAC, American, Mountain West). The game's own power rating stands in for the computer numbers. A random draw is the last resort.",
+                    "Once a step separates a team, the rest start over at step one. The ACC also pulls a team with a different number of league games into the tie when its wins or losses match.",
+                ),
+            ),
+            ClinicPage(
+                "The 12-team playoff",
+                listOf(
+                    "The SEC, Big Ten, Big 12 and ACC champions get automatic bids, plus the highest-ranked team from the other six leagues, champion or not. Notre Dame gets in if it finishes in the top 12. The rest are at-large picks.",
+                    "Seeds go straight by the final ranking: the top four get byes, and seeds 5 to 8 host the first round.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Three teams tie for first, but not all of them played each other. When does head-to-head decide it?",
+                listOf("Never", "Only if one team beat (or lost to) both others", "Always, using total wins in those games"), 1,
+                "Without a full round robin, head-to-head only moves a team that beat all the others (it advances) or lost to all of them (it drops out).",
+            ),
+            ClinicQuestion(
+                "Which Group of Six team gets the automatic playoff bid in 2026?",
+                listOf("The best-ranked conference champion", "The highest-ranked team from those leagues, champion or not", "None, they need an at-large spot"), 1,
+                "From 2026 the bid goes to the highest-ranked team from the American, C-USA, MAC, Mountain West, Pac-12 or Sun Belt, even if it lost its title game.",
             ),
         ),
     )

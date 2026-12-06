@@ -1,0 +1,75 @@
+{
+  "note": "Hand-made from each conference's published 2026 football tiebreaker policy. Steps are applied in order; in a multi-team tie, once a step separates teams the rest restart at step 1, and two left go to the two-team list. Computer metrics (SportSource Team Rating, SP+, SOR, KPI) are stood in for by the game's own power rating.",
+  "season": 2026,
+  "playoff": {
+    "note": "2026 CFP: 12 teams. The SEC, Big Ten, Big 12 and ACC champions and the highest-ranked team from the other six FBS conferences get automatic bids; Notre Dame gets one if it finishes in the top 12. Seeded straight by final ranking; seeds 1-4 get byes.",
+    "autoBidIfTop12": ["notre-dame"]
+  },
+  "conferences": [
+    {
+      "conference": "SEC",
+      "source": "SEC football tie-breaking procedures (2024, unchanged for 2026)",
+      "twoTeam": ["HEAD_TO_HEAD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "OPPONENT_WIN_PCT", "CAPPED_MARGIN", "DRAW"],
+      "multiTeam": ["HEAD_TO_HEAD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "OPPONENT_WIN_PCT", "CAPPED_MARGIN", "DRAW"]
+    },
+    {
+      "conference": "Big Ten",
+      "source": "Big Ten football championship game tiebreaker procedures",
+      "twoTeam": ["HEAD_TO_HEAD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "OPPONENT_WIN_PCT", "TEAM_RATING", "DRAW"],
+      "multiTeam": ["HEAD_TO_HEAD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "OPPONENT_WIN_PCT", "TEAM_RATING", "DRAW"]
+    },
+    {
+      "conference": "Big 12",
+      "source": "Big 12 football tiebreaker policy",
+      "twoTeam": ["HEAD_TO_HEAD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "OPPONENT_WIN_PCT", "TOTAL_WINS", "TEAM_RATING", "DRAW"],
+      "multiTeam": ["HEAD_TO_HEAD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "OPPONENT_WIN_PCT", "TOTAL_WINS", "TEAM_RATING", "DRAW"]
+    },
+    {
+      "conference": "ACC",
+      "source": "ACC football championship tiebreaker policy (new July 2026)",
+      "unevenGamesJoinTie": true,
+      "twoTeam": ["HEAD_TO_HEAD", "TEAM_RATING", "DRAW"],
+      "multiTeam": ["HEAD_TO_HEAD", "TEAM_RATING", "DRAW"]
+    },
+    {
+      "conference": "American",
+      "source": "American Conference football championship tiebreaker",
+      "twoTeam": ["HEAD_TO_HEAD", "CFP_RANK_WON_LAST", "COMPUTER_AVG", "DRAW"],
+      "multiTeam": ["HEAD_TO_HEAD", "CFP_RANK_WON_LAST", "COMPUTER_AVG", "DRAW"]
+    },
+    {
+      "conference": "Mountain West",
+      "source": "Mountain West football championship tiebreaker",
+      "twoTeam": ["HEAD_TO_HEAD", "CFP_RANK_WON_LAST", "COMPUTER_AVG", "OVERALL_FBS_PCT", "COMMON_BY_PLACE", "COMMON_OPPONENTS", "DRAW"],
+      "multiTeam": ["HEAD_TO_HEAD", "CFP_RANK_WON_LAST", "COMPUTER_AVG", "OVERALL_FBS_PCT", "COMMON_BY_PLACE", "COMMON_OPPONENTS", "DRAW"]
+    },
+    {
+      "conference": "Pac-12",
+      "source": "Pac-12 2026 football championship game tiebreakers",
+      "twoTeam": ["HEAD_TO_HEAD", "COMMON_BY_PLACE", "COMMON_OPPONENTS", "CFP_RANK", "TEAM_RATING", "DRAW"],
+      "multiTeam": ["ROUND_ROBIN", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "OPPONENT_WIN_PCT", "TEAM_RATING", "DRAW"]
+    },
+    {
+      "conference": "MAC",
+      "source": "MAC football championship tiebreaker",
+      "twoTeam": ["HEAD_TO_HEAD", "OPPONENT_WIN_PCT", "TEAM_RATING", "DRAW"],
+      "multiTeam": ["HEAD_TO_HEAD", "OPPONENT_WIN_PCT", "TEAM_RATING", "DRAW"]
+    },
+    {
+      "conference": "Conference USA",
+      "source": "Conference USA football championship game tiebreaker policy",
+      "twoTeam": ["HEAD_TO_HEAD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "COMPUTER_AVG", "OPPONENT_WIN_PCT", "DRAW"],
+      "multiTeam": ["GROUP_RECORD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "COMPUTER_AVG", "OPPONENT_WIN_PCT", "DRAW"]
+    },
+    {
+      "conference": "Sun Belt",
+      "source": "Sun Belt football tie-breaking procedures (East and West division champions meet)",
+      "divisions": {
+        "East": ["appalachian-state", "coastal-carolina", "georgia-southern", "georgia-state", "james-madison", "marshall", "old-dominion"],
+        "West": ["arkansas-state", "louisiana", "louisiana-tech", "ul-monroe", "south-alabama", "southern-miss", "troy"]
+      },
+      "twoTeam": ["HEAD_TO_HEAD", "DIVISION_PCT", "DIVISION_BY_PLACE", "COMMON_NONDIVISION", "CFP_RANK_WON_LAST", "COMPUTER_AVG", "OVERALL_FBS_PCT", "DRAW"],
+      "multiTeam": ["GROUP_RECORD", "DIVISION_PCT", "DIVISION_BY_PLACE", "COMMON_NONDIVISION", "CFP_RANK_WON_LAST", "COMPUTER_AVG", "OVERALL_FBS_PCT", "DRAW"]
+    }
+  ]
+}

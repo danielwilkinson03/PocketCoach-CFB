@@ -411,6 +411,17 @@ object SeasonEngine {
     // ---------- rankings ----------
 
     fun updateRankings(c: Career) {
+        val scored = powerScores(c).entries.sortedByDescending { it.value }.map { c.ts(it.key)!! }
+        c.teams.forEach { it.rank = 0 }
+        scored.take(25).forEachIndexed { i, t -> t.rank = i + 1 }
+    }
+
+    /**
+     * The game's power rating for every team: record, strength, schedule and margin. It drives the poll, and
+     * stands in for the computer metrics (SportSource Team Rating, SP+, SOR, KPI) that real conferences use
+     * in their tiebreakers.
+     */
+    fun powerScores(c: Career): Map<String, Double> {
         val confStrength = c.teams.groupBy { c.info(it.id).conference }.mapValues { (_, v) -> v.map { it.strength }.average() }
         val scored = c.teams.map { t ->
             val played = t.wins + t.losses
@@ -419,10 +430,9 @@ object SeasonEngine {
             val score = if (played == 0) t.strength * 1.0 + t.prestige * 0.4 + conf * 0.2
             else t.wins * 9.0 - t.losses * 12.0 + t.strength * 0.6 + t.prestige * 0.15 + oppStrength * 0.35 + conf * 0.2 +
                 (t.pointsFor - t.pointsAgainst) / played.toDouble() * 0.15 + (if (t.confChampion) 6 else 0)
-            t to score
-        }.sortedByDescending { it.second }
-        c.teams.forEach { it.rank = 0 }
-        scored.take(25).forEachIndexed { i, (t, _) -> t.rank = i + 1 }
+            t.id to score
+        }.toMap()
+        return scored
     }
 
     fun rankText(c: Career, id: String): String {
@@ -432,9 +442,8 @@ object SeasonEngine {
 
     fun top25(c: Career): List<TeamSeason> = c.teams.filter { it.rank in 1..25 }.sortedBy { it.rank }
 
-    fun standings(c: Career, conference: String): List<TeamSeason> =
-        c.teams.filter { c.info(it.id).conference == conference }
-            .sortedWith(compareByDescending<TeamSeason> { it.confWins - it.confLosses }.thenByDescending { it.wins - it.losses }.thenBy { if (it.rank == 0) 99 else it.rank })
+    /** A conference's standings, ties broken by that conference's real tiebreaker procedure ([TieBreakers]). */
+    fun standings(c: Career, conference: String): List<TeamSeason> = TieBreakers.standings(c, conference).table
 
     // ---------- season end and offseason ----------
 

@@ -47,6 +47,7 @@ import com.pocketcoach.engine.model.PositionGroup
 import com.pocketcoach.engine.season.Career
 import com.pocketcoach.engine.season.Goals
 import com.pocketcoach.engine.season.SeasonEngine
+import com.pocketcoach.engine.season.TieBreakers
 import com.pocketcoach.engine.season.SeasonPhase
 import com.pocketcoach.engine.season.WeekPlanner
 
@@ -424,7 +425,9 @@ fun RankingsTab(c: Career, act: HubActions) {
         }
         val top = view == "Top 25"
         TableHeader("#" to 0.45f, "Team" to 3f, (if (top) "Record" else "Conf") to 1f, (if (top) "Off / Def" else "Overall") to 1.1f, end = setOf(2, 3))
-        val list = if (top) SeasonEngine.top25(c) else SeasonEngine.standings(c, view)
+        val table = if (top) null else TieBreakers.standings(c, view)
+        val list = table?.table ?: SeasonEngine.top25(c)
+        val divisions = table?.divisionOf ?: emptyMap()
         LazyColumn(Modifier.fillMaxSize()) {
             items(list, key = { it.id }) { t ->
                 val info = c.info(t.id)
@@ -436,7 +439,8 @@ fun RankingsTab(c: Career, act: HubActions) {
                     Text(if (t.rank in 1..25) "${t.rank}" else "–", style = FoType.body.copy(color = Fo.Text2), modifier = Modifier.weight(0.45f))
                     Row(Modifier.weight(3f), verticalAlignment = Alignment.CenterVertically) {
                         TeamBadge(info, 22.dp); HGap(8.dp)
-                        Text(info.school, style = FoType.bodyStrong.copy(color = if (mine) LocalAccent.current else Fo.Text), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(info.school, style = FoType.bodyStrong.copy(color = if (mine) LocalAccent.current else Fo.Text), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                        divisions[t.id]?.let { HGap(6.dp); Text(it, style = FoType.small.copy(color = Fo.Text2), maxLines = 1) }
                     }
                     Text(if (top) t.record else "${t.confWins}-${t.confLosses}", style = FoType.body, modifier = Modifier.weight(1f), textAlign = TextAlign.End)
                     Text(if (top) "${t.offense} / ${t.defense}" else t.record, style = FoType.body.copy(color = Fo.Text2), modifier = Modifier.weight(1.1f), textAlign = TextAlign.End)

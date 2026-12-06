@@ -274,6 +274,7 @@ object ClinicLessons {
                 listOf(
                     "On the Team tab, tap MY PLAYBOOK, then NEW PLAY. Start from a formation (everyone blocks) or copy a playbook play and change it.",
                     "Your plays live in your save. On game day they sit under the ★ My plays tab and in their normal tab.",
+                    "To name a play, tap its name at the top of the editor and build one from football words: a first word, an optional second word and a number (\"Trips Flood 3\", \"Storm Robber\"), or tap Random name. No typing needed; if another play already has that name, a number in brackets is added.",
                 ),
                 OffArt("curl_flat"),
             ),

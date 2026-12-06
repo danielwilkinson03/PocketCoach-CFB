@@ -23,7 +23,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -59,6 +58,7 @@ import com.pocketcoach.engine.sim.DefJob
 import com.pocketcoach.engine.sim.Formation
 import com.pocketcoach.engine.sim.OffConcept
 import com.pocketcoach.engine.sim.PlayArt
+import com.pocketcoach.engine.sim.PlayNames
 import com.pocketcoach.engine.sim.Playbook
 import com.pocketcoach.engine.sim.Pt
 import com.pocketcoach.engine.sim.RouteDef
@@ -102,8 +102,8 @@ fun PlaybookScreen(vm: AppViewModel) {
         LazyColumn(Modifier.fillMaxSize().padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (choosing) {
                 item {
-                    if (offense) NewOffenseChooser(onPick = { draft -> choosing = false; vm.editOffense(draft) }, book.newOffenseId(), "My play ${book.offense.size + 1}")
-                    else NewDefenseChooser(onPick = { draft -> choosing = false; vm.editDefense(draft) }, book.newDefenseId(), "My defense ${book.defense.size + 1}")
+                    if (offense) NewOffenseChooser(onPick = { draft -> choosing = false; vm.editOffense(draft) }, book.newOffenseId(), PlayNames.unique("My play ${book.offense.size + 1}", book.offense.map { it.name }))
+                    else NewDefenseChooser(onPick = { draft -> choosing = false; vm.editDefense(draft) }, book.newDefenseId(), PlayNames.unique("My defense ${book.defense.size + 1}", book.defense.map { it.name }))
                 }
             }
             if (count == 0 && !choosing) item {
@@ -120,7 +120,7 @@ fun PlaybookScreen(vm: AppViewModel) {
                         p.name, "${play.concept.label} · ${play.formation.label}", play.blurb, confirmDelete == p.id,
                         art = { m -> PlayArtCanvas(remember(play) { PlayArt.offense(play, false) }, true, m) },
                         onEdit = { vm.editOffense(p) },
-                        onCopy = { vm.update { it.customPlays = it.customPlays.save(p.copy(id = it.customPlays.newOffenseId(), name = p.name + " copy")) } },
+                        onCopy = { vm.update { it.customPlays = it.customPlays.save(p.copy(id = it.customPlays.newOffenseId(), name = PlayNames.unique(p.name + " copy", it.customPlays.offense.map { o -> o.name }))) } },
                         onDelete = {
                             if (confirmDelete == p.id) { vm.update { it.customPlays = it.customPlays.deleteOffense(p.id) }; confirmDelete = null } else confirmDelete = p.id
                         },
@@ -133,7 +133,7 @@ fun PlaybookScreen(vm: AppViewModel) {
                         p.name, "${play.category.label} · ${play.rushers.size} rush", play.blurb, confirmDelete == p.id,
                         art = { m -> PlayArtCanvas(remember(play) { PlayArt.defense(play) }, false, m) },
                         onEdit = { vm.editDefense(p) },
-                        onCopy = { vm.update { it.customPlays = it.customPlays.save(p.copy(id = it.customPlays.newDefenseId(), name = p.name + " copy")) } },
+                        onCopy = { vm.update { it.customPlays = it.customPlays.save(p.copy(id = it.customPlays.newDefenseId(), name = PlayNames.unique(p.name + " copy", it.customPlays.defense.map { o -> o.name }))) } },
                         onDelete = {
                             if (confirmDelete == p.id) { vm.update { it.customPlays = it.customPlays.deleteDefense(p.id) }; confirmDelete = null } else confirmDelete = p.id
                         },
@@ -257,7 +257,7 @@ private fun slotName(k: String, label: String) = when (k) {
 
 /** The whole offensive editor. Holds its own draft and undo history; [onSave] gets the finished play. */
 @Composable
-fun OffenseEditor(initial: CustomOffense, onSave: (CustomOffense) -> Unit, onCancel: () -> Unit) {
+fun OffenseEditor(initial: CustomOffense, onSave: (CustomOffense) -> Unit, onCancel: () -> Unit, takenNames: List<String> = emptyList()) {
     var play by remember { mutableStateOf(initial) }
     val undo = remember { mutableStateListOf<CustomOffense>() }
     var sel by remember { mutableStateOf<String?>(null) }
@@ -520,7 +520,7 @@ fun OffenseEditor(initial: CustomOffense, onSave: (CustomOffense) -> Unit, onCan
         }
     }
 
-    if (renaming) RenameDialog(play.name, onDone = { n -> if (n.isNotBlank()) change(play.copy(name = n.trim().take(28))); renaming = false })
+    if (renaming) NameBuilderDialog(play.name, offense = true, taken = takenNames, onDone = { n -> if (n != null) change(play.copy(name = n)); renaming = false })
     if (leaving) LeaveDialog(onLeave = { leaving = false; onCancel() }, onStay = { leaving = false })
 }
 
@@ -599,7 +599,7 @@ private val zonePresets: List<Pair<String, Pt>> = listOf(
 )
 
 @Composable
-fun DefenseEditor(initial: CustomDefense, onSave: (CustomDefense) -> Unit, onCancel: () -> Unit) {
+fun DefenseEditor(initial: CustomDefense, onSave: (CustomDefense) -> Unit, onCancel: () -> Unit, takenNames: List<String> = emptyList()) {
     var play by remember { mutableStateOf(initial) }
     val undo = remember { mutableStateListOf<CustomDefense>() }
     var sel by remember { mutableStateOf<String?>(null) }
@@ -725,7 +725,7 @@ fun DefenseEditor(initial: CustomDefense, onSave: (CustomDefense) -> Unit, onCan
             Gap(20.dp)
         }
     }
-    if (renaming) RenameDialog(play.name, onDone = { n -> if (n.isNotBlank()) change(play.copy(name = n.trim().take(28))); renaming = false })
+    if (renaming) NameBuilderDialog(play.name, offense = false, taken = takenNames, onDone = { n -> if (n != null) change(play.copy(name = n)); renaming = false })
     if (leaving) LeaveDialog(onLeave = { leaving = false; onCancel() }, onStay = { leaving = false })
 }
 
@@ -748,17 +748,62 @@ private fun EditorTopBar(name: String, sub: String, onBack: () -> Unit, onRename
     }
 }
 
+/**
+ * Name a play by tapping words (the app never opens the keyboard): a first word, an optional second word and an
+ * optional number, with a live preview. A name another play on this side already has gets "(2)" added.
+ */
 @Composable
-private fun RenameDialog(current: String, onDone: (String) -> Unit) {
-    var text by remember { mutableStateOf(current) }
+private fun NameBuilderDialog(current: String, offense: Boolean, taken: List<String>, onDone: (String?) -> Unit) {
+    var first by remember { mutableStateOf<String?>(null) }
+    var second by remember { mutableStateOf<String?>(null) }
+    var number by remember { mutableStateOf<Int?>(null) }
+    val built = first?.let { PlayNames.unique(PlayNames.build(it, second, number), taken) }
     AlertDialog(
-        onDismissRequest = { onDone("") },
+        onDismissRequest = { onDone(null) },
         title = { Text("Name this play", style = FoType.title) },
-        text = { OutlinedTextField(text, { text = it.take(28) }, singleLine = true) },
-        confirmButton = { TextButton(onClick = { onDone(text) }) { Text("SAVE NAME", style = FoType.label.copy(color = Fo.Gold)) } },
-        dismissButton = { TextButton(onClick = { onDone("") }) { Text("CANCEL", style = FoType.label) } },
+        text = {
+            Column(Modifier.heightIn(max = 440.dp).verticalScroll(rememberScrollState())) {
+                Text((built ?: current).uppercase(), style = FoType.title.copy(fontSize = 18.sp, color = if (built != null) Fo.Text else Fo.Muted), maxLines = 1)
+                Text(if (built == null) "Now. Tap a first word to start a new name." else "New name", style = FoType.small.copy(color = Fo.Muted))
+                Gap(8.dp)
+                NameWordGrid("FIRST WORD", PlayNames.firstWords(offense), first) { w -> first = if (first == w) null else w }
+                Gap(6.dp)
+                NameWordGrid("SECOND WORD (OPTIONAL)", PlayNames.secondWords(offense), second) { w -> second = if (second == w) null else w }
+                Gap(6.dp)
+                Text("NUMBER (OPTIONAL)", style = FoType.label)
+                (1..9).chunked(5).forEach { row ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        row.forEach { n -> MiniChip("$n", number == n, Modifier.weight(1f)) { number = if (number == n) null else n } }
+                        repeat(5 - row.size) { Box(Modifier.weight(1f)) }
+                    }
+                }
+                Gap(8.dp)
+                SmallButton("Random name", Modifier.fillMaxWidth()) {
+                    val (a, b, n) = PlayNames.randomParts(offense, taken)
+                    first = a; second = b; number = n
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { onDone(built) }, enabled = built != null) {
+                Text("SAVE NAME", style = FoType.label.copy(color = if (built != null) Fo.Gold else Fo.Muted))
+            }
+        },
+        dismissButton = { TextButton(onClick = { onDone(null) }) { Text("CANCEL", style = FoType.label) } },
         containerColor = Fo.Card,
     )
+}
+
+/** One word list of the name builder: three chips to a row, tap again to clear. */
+@Composable
+private fun NameWordGrid(label: String, words: List<String>, selected: String?, onPick: (String) -> Unit) {
+    Text(label, style = FoType.label)
+    words.chunked(3).forEach { row ->
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            row.forEach { w -> MiniChip(w, selected == w, Modifier.weight(1f)) { onPick(w) } }
+            repeat(3 - row.size) { Box(Modifier.weight(1f)) }
+        }
+    }
 }
 
 @Composable
@@ -778,12 +823,14 @@ private fun LeaveDialog(onLeave: () -> Unit, onStay: () -> Unit) {
 fun PlayEditorScreen(vm: AppViewModel, offense: Boolean) {
     if (offense) {
         val d = vm.draftOffense ?: run { vm.go(Screen.Playbook); return }
+        val taken = vm.career?.let { PlayNames.takenOffense(it.customPlays, d.id) } ?: emptyList()
         OffenseEditor(d, onSave = { p -> vm.update { it.customPlays = it.customPlays.save(p) }; vm.draftOffense = null; vm.go(Screen.Playbook) },
-            onCancel = { vm.draftOffense = null; vm.go(Screen.Playbook) })
+            onCancel = { vm.draftOffense = null; vm.go(Screen.Playbook) }, takenNames = taken)
     } else {
         val d = vm.draftDefense ?: run { vm.go(Screen.Playbook); return }
+        val taken = vm.career?.let { PlayNames.takenDefense(it.customPlays, d.id) } ?: emptyList()
         DefenseEditor(d, onSave = { p -> vm.update { it.customPlays = it.customPlays.save(p) }; vm.draftDefense = null; vm.go(Screen.Playbook) },
-            onCancel = { vm.draftDefense = null; vm.go(Screen.Playbook) })
+            onCancel = { vm.draftDefense = null; vm.go(Screen.Playbook) }, takenNames = taken)
     }
 }
 

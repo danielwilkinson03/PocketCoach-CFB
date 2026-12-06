@@ -114,7 +114,7 @@ fun BigButton(
 fun SmallButton(text: String, modifier: Modifier = Modifier, selected: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
     if (LocalStudio.current) {
         Box(
-            modifier.heightIn(min = 44.dp).clip(PanelShape)
+            modifier.heightIn(min = 48.dp).clip(PanelShape)
                 .background(if (selected) Fo.CardHi else Color.Transparent)
                 .border(BorderStroke(1.dp, if (selected) LocalAccent.current else if (LocalOnBar.current) Color.White.copy(alpha = 0.45f) else Fo.Line), PanelShape)
                 .clickable(enabled = enabled, onClick = onClick)

@@ -3,6 +3,8 @@ name: Build and test
 on:
   push:
     branches: ["**", "!data-refresh/**", "!ci-screenshots"]
+  # Every other branch is already built on push, so a pull request only builds here when it comes from a
+  # data-refresh/** branch (those aren't built on push). See the "if" on each job.
   pull_request:
   workflow_dispatch:
 
@@ -11,6 +13,7 @@ permissions:
 
 jobs:
   build:
+    if: github.event_name != 'pull_request' || startsWith(github.head_ref, 'data-refresh/')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -74,6 +77,7 @@ jobs:
   screenshots:
     # Renders game screens on the build server and pushes the images to the ci-screenshots branch,
     # so the look can be reviewed without a phone. Does not block the APK build.
+    if: github.event_name != 'pull_request' || startsWith(github.head_ref, 'data-refresh/')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     continue-on-error: true
@@ -87,17 +91,45 @@ jobs:
       - name: Record screenshots
         run: ./gradlew :app:recordPaparazziDebug
       - name: Push screenshots to ci-screenshots branch
+        # One folder per branch: fetch the existing branch, replace only this branch's folder, and push
+        # (no force), retrying on top of the newest ci-screenshots if another run pushed first.
+        env:
+          SHOT_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
+          set -e
+          if [ -z "$SHOT_BRANCH" ]; then echo "No branch name"; exit 1; fi
           mkdir -p /tmp/shots
           cp app/src/test/snapshots/images/*.png /tmp/shots/
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git checkout --orphan ci-screenshots
-          git rm -rf --cached . > /dev/null
-          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          mkdir -p "${GITHUB_REF_NAME}"
-          cp /tmp/shots/*.png "${GITHUB_REF_NAME}/"
-          echo "Screenshots from ${GITHUB_SHA}" > "${GITHUB_REF_NAME}/README.md"
-          git add -A
-          git commit -m "Screenshots for ${GITHUB_REF_NAME} at ${GITHUB_SHA}"
-          git push -f origin ci-screenshots
+          WORK=/tmp/ci-shots
+          for attempt in 1 2 3 4 5; do
+            cd "$GITHUB_WORKSPACE"
+            git worktree remove --force "$WORK" 2>/dev/null || true
+            rm -rf "$WORK"
+            git worktree prune
+            if git fetch --depth=1 origin +refs/heads/ci-screenshots:refs/remotes/origin/ci-screenshots; then
+              git worktree add --detach "$WORK" refs/remotes/origin/ci-screenshots
+              cd "$WORK"
+            else
+              # First run ever: start the branch empty.
+              git worktree add --detach "$WORK" HEAD
+              cd "$WORK"
+              git checkout --orphan "ci-shots-new-$attempt"
+              git rm -rf -q .
+            fi
+            rm -rf "./${SHOT_BRANCH}"
+            mkdir -p "./${SHOT_BRANCH}"
+            cp /tmp/shots/*.png "./${SHOT_BRANCH}/"
+            echo "Screenshots from ${GITHUB_SHA}" > "./${SHOT_BRANCH}/README.md"
+            git add -A
+            git commit -q -m "Screenshots for ${SHOT_BRANCH} at ${GITHUB_SHA}" || echo "No changes to commit"
+            if git push origin HEAD:refs/heads/ci-screenshots; then
+              echo "Pushed screenshots to ci-screenshots/${SHOT_BRANCH}"
+              exit 0
+            fi
+            echo "Push failed (attempt $attempt); retrying on the newest ci-screenshots."
+            sleep $((attempt * 5))
+          done
+          echo "Couldn't push the screenshots after 5 attempts."
+          exit 1

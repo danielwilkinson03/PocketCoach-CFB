@@ -42,9 +42,16 @@ import com.pocketcoach.app.ui.TitleScreen
 class MainActivity : ComponentActivity() {
     private val vm: AppViewModel by viewModels()
 
+    override fun onPause() {
+        super.onPause()
+        // Saves are written in the background; finish them now in case the app is closed from here.
+        vm.store.flush()
+    }
+
     override fun onStop() {
         super.onStop()
         vm.sound.stop()
+        vm.store.flush()
     }
 
     override fun onStart() {
@@ -79,6 +86,8 @@ fun themeFor(vm: AppViewModel, s: Screen): ThemeColors {
     val menu = when (s) {
         Screen.Title, Screen.NewCareer, Screen.Scenarios, Screen.HistoricList -> true
         is Screen.HistoricBrief, is Screen.Exhibition -> true
+        // A standalone game (exhibition, scenario, Historic Moment) and its box score aren't part of a career.
+        Screen.Game, Screen.PostGame -> vm.exhibition != null
         is Screen.AppIcon -> s.back == Screen.Title
         is Screen.Clinic -> s.back == Screen.Title
         is Screen.ClinicLesson -> s.back == Screen.Title || s.back == Screen.Clinic(Screen.Title)
@@ -97,7 +106,8 @@ fun App(vm: AppViewModel) {
         Screen.Title -> null
         Screen.NewCareer -> Screen.Title
         is Screen.Hub -> if (s.tab != HubTab.WEEK) Screen.Hub() else null
-        Screen.Practice, Screen.GamePlan, Screen.DepthChart, Screen.LockerRoom, Screen.PreGame -> Screen.Hub()
+        Screen.Practice, Screen.GamePlan, Screen.LockerRoom, Screen.PreGame -> Screen.Hub()
+        Screen.DepthChart -> vm.depthChartBack
         is Screen.PlayerDetail -> s.back
         is Screen.Prospect -> s.back
         Screen.Nil -> Screen.Hub(HubTab.RECRUIT)

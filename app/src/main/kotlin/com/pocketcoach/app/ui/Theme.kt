@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.geometry.Offset
@@ -211,8 +212,13 @@ private fun PcMaterial(content: @Composable () -> Unit) {
 /** Team colors come from the data pack as "#RRGGBB". */
 fun teamColor(hex: String): Color = runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrDefault(Pc.Card)
 
-/** Pick white or navy text for readability on a team color. */
-fun onColor(c: Color): Color = if ((0.299 * c.red + 0.587 * c.green + 0.114 * c.blue) > 0.6) Pc.NavyDark else Color.White
+/** Pick white or navy text on a team color: whichever has the higher WCAG contrast ratio (as the engine's TeamTheme does). */
+fun onColor(c: Color): Color {
+    val bg = c.toArgb() and 0xFFFFFF
+    val white = com.pocketcoach.engine.model.TeamTheme.contrast(bg, 0xFFFFFF)
+    val ink = com.pocketcoach.engine.model.TeamTheme.contrast(bg, Pc.NavyDark.toArgb() and 0xFFFFFF)
+    return if (ink > white) Pc.NavyDark else Color.White
+}
 
 /** The accent of the current theme (the school's color that reads on graphite). Fills the one main action and marks selection. */
 val LocalAccent = staticCompositionLocalOf { Fo.Accent }

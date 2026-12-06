@@ -3,7 +3,6 @@ package com.pocketcoach.app.ui
 import androidx.compose.foundation.background
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.clickable
@@ -21,8 +20,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -649,21 +646,8 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
         }
         SectionLabel("Settings")
         PcCard(Modifier.fillMaxWidth()) {
-            ToggleRow("Vibration", c.settings.vibration) { on -> vm.update { it.settings.vibration = on } }
             ToggleRow("Staff advice during games", c.settings.advice) { on -> vm.update { it.settings.advice = on } }
             ToggleRow("Fast play animation", c.settings.playSpeedFast) { on -> vm.update { it.settings.playSpeedFast = on } }
-            ToggleRow("Crowd and band sound", c.settings.sound) { on -> vm.update { it.settings.sound = on } }
-            // While dragging only the sound changes; the career is saved once, when the finger lifts.
-            var crowd by remember(c.settings.crowdVolume) { mutableFloatStateOf(c.settings.crowdVolume / 100f) }
-            var band by remember(c.settings.bandVolume) { mutableFloatStateOf(c.settings.bandVolume / 100f) }
-            Text("Crowd volume", style = FoType.small)
-            Slider(value = crowd, onValueChange = { f -> crowd = f; vm.sound.crowdVolume = f },
-                onValueChangeFinished = { vm.update { it.settings.crowdVolume = (crowd * 100).toInt() } },
-                colors = SliderDefaults.colors(thumbColor = Fo.Gold, activeTrackColor = Fo.Gold))
-            Text("Band volume", style = FoType.small)
-            Slider(value = band, onValueChange = { f -> band = f; vm.sound.bandVolume = f },
-                onValueChangeFinished = { vm.update { it.settings.bandVolume = (band * 100).toInt() } },
-                colors = SliderDefaults.colors(thumbColor = Fo.Gold, activeTrackColor = Fo.Gold))
             Gap(6.dp)
             Text("Playoff format", style = FoType.small)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(vertical = 4.dp)) {
@@ -687,6 +671,8 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Text("${vm.clinic.doneCount} of ${vm.clinic.total} lessons finished", style = FoType.bodyStrong)
             Text("Lessons on every system, plus film-room reps for reading defenses.", style = FoType.small.copy(color = Fo.Muted))
         }
+        SectionLabel("Sound and vibration")
+        SoundCard(vm)
         SectionLabel("Text and colors")
         AccessibilityCard(vm)
         Gap(8.dp)

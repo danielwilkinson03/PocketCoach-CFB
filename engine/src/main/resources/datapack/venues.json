@@ -364,7 +364,8 @@
      "snow": 0.31,
      "wind": 12
     }
-   }
+   },
+   "turfColor": "#1F4FB8"
   },
   {
    "name": "Allegacy Federal Credit Union Stadium",
@@ -1401,7 +1402,8 @@
      "snow": 0.0,
      "wind": 12
     }
-   }
+   },
+   "turfColor": "#138A8A"
   },
   {
    "name": "Bryant-Denny Stadium",

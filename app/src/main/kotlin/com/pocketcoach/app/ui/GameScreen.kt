@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.Screen
+import com.pocketcoach.engine.data.DataPackLoader
 import com.pocketcoach.engine.model.TeamInfo
 import com.pocketcoach.engine.sim.FourthDownChoice
 import com.pocketcoach.engine.sim.GamePlanPoint
@@ -576,12 +577,11 @@ private fun TeamScore(abbr: String, score: Int, color: Color, hasBall: Boolean, 
     }
 }
 
-/** Field turf for the few schools with famous colored fields; everyone else plays on green. */
-private fun turfFor(home: TeamInfo): Color = when (home.id) {
-    "boise-state" -> Color(0xFF1F4FB8)
-    "coastal-carolina" -> Color(0xFF138A8A)
-    else -> Pc.Field
-}
+/** Field turf: the home stadium's painted color from the data pack (a famous few), otherwise green. */
+private fun turfFor(home: TeamInfo): Color =
+    DataPackLoader.venue(home.stadium, home.city)?.turfColor?.let { hex ->
+        runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrNull()
+    } ?: Pc.Field
 
 @Composable
 internal fun FieldView(

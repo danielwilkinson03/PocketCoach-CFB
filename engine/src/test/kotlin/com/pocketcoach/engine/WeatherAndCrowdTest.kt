@@ -162,6 +162,21 @@ class WeatherAndCrowdTest {
         assertTrue(big.capacity > 90_000)
     }
 
+    /** Painted fields come from the data pack (not app code): the two famous colored fields, and every color parses. */
+    @Test
+    fun paintedFieldColorsLiveInTheDataPack() {
+        fun turfOf(teamId: String): String? {
+            val t = pack.teams.first { it.id == teamId }
+            return DataPackLoader.venue(t.stadium, t.city)?.turfColor
+        }
+        assertEquals("#1F4FB8", turfOf("boise-state"))
+        assertEquals("#138A8A", turfOf("coastal-carolina"))
+        assertEquals(null, turfOf("ohio-state"))
+        val colored = DataPackLoader.venues().mapNotNull { it.turfColor }
+        assertEquals(2, colored.size, "only the famous painted fields")
+        colored.forEach { assertTrue(Regex("#[0-9A-Fa-f]{6}").matches(it), "turf color $it parses as #RRGGBB") }
+    }
+
     /** A whole real season: kickoff times and weather look like real college football. */
     @Test
     fun realSeasonConditionsLookRight() {

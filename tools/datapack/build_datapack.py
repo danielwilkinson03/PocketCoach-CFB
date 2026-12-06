@@ -9,6 +9,7 @@ Writes engine/src/main/resources/datapack/:
   rosters.json   real roster names, positions, class years, hometowns (ratings are generated in the game)
   bowls.json     the real 2026-27 bowl and playoff lineup
   venues.json    real stadiums: roof, turf, elevation, time zone, biggest crowd, and local climate by month
+                 (plus hand-kept painted field colors from venue_overrides.json)
   logos/         team logos (light and dark versions)
 
 Everything real lives in that one folder so it can be swapped for a fictional pack if needed.
@@ -303,6 +304,9 @@ def build_venues(schedules):
         return None
     venues = load("venues.json")
     climate = load("climate.json") if os.path.exists(path_c) else {}
+    # Hand-kept facts no free source has (painted field colors), merged in by stadium name.
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "venue_overrides.json")) as f:
+        overrides = json.load(f).get("venues", {})
     crowd = Counter()
     for evs in schedules.values():
         for e in evs:
@@ -322,7 +326,13 @@ def build_venues(schedules):
             "timezone": v.get("timezone") or "", "capacity": crowd.get(name, 0),
             "climate": climate.get(key, {}),
         }
+        turf_color = overrides.get(name, {}).get("turfColor")
+        if turf_color:
+            rec["turfColor"] = turf_color
         out.append(rec)
+    missing = sorted(set(overrides) - {r["name"] for r in out})
+    if missing:
+        print(f"venue_overrides.json names stadiums not in the snapshot: {', '.join(missing)}")
     print(f"{len(out)} venues, {sum(1 for r in out if r['indoor'])} indoor, {sum(1 for r in out if r['climate'])} with climate")
     return out
 

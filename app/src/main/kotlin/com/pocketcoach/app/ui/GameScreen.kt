@@ -106,6 +106,8 @@ fun GameScreen(vm: AppViewModel) {
     val log = remember { mutableStateListOf<String>() }
     var paused by remember { mutableStateOf(false) }
     var playClock by remember { mutableIntStateOf(40) }
+    /** Tempo sticks between snaps (hurry-up stays on until you turn it off). */
+    var tempo by remember { mutableStateOf(Tempo.NORMAL) }
     var shownClock by remember { mutableIntStateOf(sim.clock) }
     var showRead by remember { mutableStateOf(true) }
     // Follows the game itself, so halftime also shows after a 4th-down kick ends the half or when a saved game resumes there.
@@ -166,7 +168,7 @@ fun GameScreen(vm: AppViewModel) {
         if (pending is Pending.OffenseCall && (pending as Pending.OffenseCall).noise >= 0.8f) vm.haptics.crowdRumble((pending as Pending.OffenseCall).noise)
         if (pending is Pending.OffenseCall || pending is Pending.DefenseCall) vm.sound.betweenPlays()
         val p = pending
-        playClock = if (sim.clockRunning) 40 else 25
+        playClock = sim.playClockSeconds
         shownClock = sim.clock
         when (p) {
             is Pending.OffenseCall -> lastPicture = p.picture.map { Dot(it.first, it.second, it.third) }
@@ -293,7 +295,8 @@ fun GameScreen(vm: AppViewModel) {
         while (true) {
             delay(1000)
             playClock--
-            if (sim.clockRunning && shownClock > 0) shownClock--
+            // The live clock stops on its own at the two-minute timeout.
+            if (sim.clockRunning && shownClock > sim.clockFloor()) shownClock--
             if (playClock in 1..5) vm.haptics.heartbeat(playClock <= 2)
             if (sim.clockRunning && shownClock <= 0) {
                 doSnap(user = false) { sim.expireClock() }
@@ -386,7 +389,7 @@ fun GameScreen(vm: AppViewModel) {
                         }
                         if (showRead) ReadLine(p.look.describe().joinToString(" · ")) { showRead = false } else ReadToggle { showRead = true }
                         val sit = CallSheets.situation(sim)
-                        val elapsedNow = { (if (sim.clockRunning) 40 else 25) - playClock }
+                        val elapsedNow = { sim.playClockSeconds - playClock }
                         val callOff = { id: String, flipped: Boolean, tempo: Tempo ->
                             gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeOffense(sim, snap, id, flipped, tempo) }
                             doSnap { sim.submitOffense(id, flipped, tempo, elapsedNow()) }
@@ -394,23 +397,40 @@ fun GameScreen(vm: AppViewModel) {
                         if (sheetCareer != null) {
                             CallSheetStrip(sheetOffense(sheetCareer, sit, sim.ballOn >= 85), sit) { id ->
                                 // Two-minute calls go at hurry-up tempo, like a real sheet's no-huddle section.
-                                callOff(id, false, if (sit == SheetSituation.TWO_MINUTE) Tempo.HURRY else Tempo.NORMAL)
+                                callOff(id, false, if (sit == SheetSituation.TWO_MINUTE) Tempo.HURRY else tempo)
                             }
                         }
+                        ClockTools(
+                            sim = sim,
+                            onKneel = { doSnap { sim.submitKneel(elapsedNow()) } },
+                            onSpike = { doSnap { sim.submitSpike(elapsedNow()) } },
+                            onKick = { doSnap { sim.kickFieldGoalNow(elapsedNow()) } },
+                            onBleed = {
+                                if (!tapBlocked() && sim.bleedAndTimeout()) {
+                                    lastText = sim.log.takeLast(2).joinToString(" ")
+                                    vm.haptics.tick()
+                                    vm.recordGame()
+                                    refreshPending()
+                                    lastUserSnapEnd = android.os.SystemClock.elapsedRealtime()
+                                }
+                            },
+                        )
                         Box(Modifier.crowdShake(p.noise)) { OffenseCarousel(
                             nearGoal = sim.ballOn >= 85,
                             custom = sim.customOffense,
                             isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, true, sit, id) } ?: false },
                             onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, true, sit, id) { lastText = it } },
-                        ) { play, flipped, tempo ->
-                            callOff(play.id, flipped, tempo)
+                            tempo = tempo,
+                            onTempo = { tempo = it },
+                        ) { play, flipped, t ->
+                            callOff(play.id, flipped, t)
                         } }
                     }
                     is Pending.DefenseCall -> {
                         p.advice?.let { AdviceLine(if (isHc) "DC" else "HC", it) }
                         ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""}") {}
                         val sit = CallSheets.situation(sim)
-                        val elapsedNow = { (if (sim.clockRunning) 40 else 25) - playClock }
+                        val elapsedNow = { sim.playClockSeconds - playClock }
                         val callDef = { id: String ->
                             gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeDefense(sim, snap, id) }
                             doSnap { sim.submitDefense(id, elapsedNow()) }
@@ -526,6 +546,25 @@ fun GameScreen(vm: AppViewModel) {
                 ReplayViewer(item, starred = if (vm.exhibition != null) null else vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replayRec = null }, startSpeed = if (r.highlightScore >= 40) 0.5f else 1f)
             }
         }
+    }
+}
+
+/**
+ * Clock tools above the play carousel: kneel, spike, run the clock down to 0:03 and call timeout, and (head coach)
+ * kick the field goal before 4th down. Only the ones that make sense right now are shown.
+ */
+@Composable
+private fun ClockTools(sim: GameSim, onKneel: () -> Unit, onSpike: () -> Unit, onKick: () -> Unit, onBleed: () -> Unit) {
+    if (!sim.atScrimmage) return
+    val victory = sim.kneelEndsIt && sim.score(sim.possession) > sim.score(sim.possession.other())
+    if (victory) {
+        Text("Victory formation: kneeling on every down runs out the clock.", style = PcType.small.copy(color = Pc.Gold), modifier = Modifier.padding(bottom = 2.dp))
+    }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        MiniChip(if (victory) "🏁 Kneel" else "Kneel", victory, Modifier.weight(1f)) { onKneel() }
+        if (sim.canSpike) MiniChip("Spike", false, Modifier.weight(1f)) { onSpike() }
+        if (sim.canBleed) MiniChip("Run to :03 + TO", false, Modifier.weight(1.4f)) { onBleed() }
+        if (sim.canKickNow) MiniChip("FG ${sim.fgDistance()} yd · ${(sim.fgProbability() * 100).toInt()}%", false, Modifier.weight(1.4f)) { onKick() }
     }
 }
 

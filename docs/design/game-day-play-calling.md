@@ -147,8 +147,25 @@ show. Nothing on screen is invented after the fact.
   5 seconds (see `look-and-feel.md`).
 - **Pause** stops both clocks but **hides the play menus and the field**, so
   pausing can't be used to study the defense or think for free.
-- Clock rules follow college football (clock stops on incompletions, out of
-  bounds, and briefly on first downs, etc.).
+- Clock rules follow college football (clock stops on incompletions and, in the
+  last two minutes of a half, out of bounds). Since 2023 first downs stop the clock
+  only in the last two minutes of a half, and then only to move the chains: it
+  starts again on the ready signal with a 25-second play clock. The **two-minute
+  timeout** (since 2024) stops the clock at 2:00 of each half. **10-second runoff:**
+  an offensive pre-snap foul (false start, delay of game) with the clock running in
+  the last minute takes 10 seconds off, unless the defense trails late; a computer
+  offense may use a timeout instead. A delay of game runs the whole play clock off.
+- **Clock tools** (Daniel, Dec 2026), shown above the play carousel when they make
+  sense: **Kneel** (victory formation: lets the play clock run, -1 yard, clock keeps
+  running; lights up when kneeling out the clock wins), **Spike** (stops the clock,
+  costs a down, not on 4th), **Run to :03 + TO** (head coach: bleed the clock to 0:03
+  and call timeout for one last play), and **FG** (head coach: kick on any down; with
+  the clock running the kicking team needs about 8 seconds).
+- **Tempo sticks**: the tempo you pick (Hurry-up / Normal / Milk clock) stays on
+  between snaps until you change it.
+- **Computer coaches** kneel out wins (and the end of a half when backed up), spike
+  after late first downs when chasing points, and with a sure winning kick late they
+  run the ball, keep their timeouts, run the clock to 0:03, call timeout and kick.
 - **Timeouts:** 3 per half, used by whoever controls game management (see Roles).
 - **Blowouts:** once a game is out of reach (about 35 up in the 3rd quarter, 24 up
   in the 4th), coaches send in the backups and send the starters back if it gets

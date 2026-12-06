@@ -51,18 +51,18 @@ fun AccessibilityCard(vm: AppViewModel) {
 fun SoundCard(vm: AppViewModel) {
     val prefs = vm.prefs
     PcCard(Modifier.fillMaxWidth()) {
-        ToggleRow("Vibration", prefs.vibration) { on -> prefs.setVibration(on); vm.applyAudio() }
-        ToggleRow("Crowd and band sound", prefs.sound) { on -> prefs.setSound(on); vm.applyAudio() }
+        ToggleRow("Vibration", prefs.vibration) { on -> prefs.saveVibration(on); vm.applyAudio() }
+        ToggleRow("Crowd and band sound", prefs.sound) { on -> prefs.saveSound(on); vm.applyAudio() }
         // While dragging only the live sound changes; the setting is saved once, when the finger lifts.
         var crowd by remember(prefs.crowdVolume) { mutableFloatStateOf(prefs.crowdVolume / 100f) }
         var band by remember(prefs.bandVolume) { mutableFloatStateOf(prefs.bandVolume / 100f) }
         Text("Crowd volume", style = FoType.small)
         Slider(value = crowd, onValueChange = { f -> crowd = f; vm.sound.crowdVolume = f },
-            onValueChangeFinished = { prefs.setCrowdVolume((crowd * 100).toInt()); vm.applyAudio() },
+            onValueChangeFinished = { prefs.saveCrowdVolume((crowd * 100).toInt()); vm.applyAudio() },
             colors = SliderDefaults.colors(thumbColor = Fo.Gold, activeTrackColor = Fo.Gold))
         Text("Band volume", style = FoType.small)
         Slider(value = band, onValueChange = { f -> band = f; vm.sound.bandVolume = f },
-            onValueChangeFinished = { prefs.setBandVolume((band * 100).toInt()); vm.applyAudio() },
+            onValueChangeFinished = { prefs.saveBandVolume((band * 100).toInt()); vm.applyAudio() },
             colors = SliderDefaults.colors(thumbColor = Fo.Gold, activeTrackColor = Fo.Gold))
         Text("These apply on this phone to every career and to quick games.", style = FoType.small.copy(color = Fo.Muted))
     }

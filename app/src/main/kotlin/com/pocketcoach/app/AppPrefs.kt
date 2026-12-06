@@ -68,22 +68,22 @@ class AppPrefs(context: Context) {
         soundPlayer.bandVolume = bandVolume / 100f
     }
 
-    fun setVibration(on: Boolean) {
+    fun saveVibration(on: Boolean) {
         vibration = on
         prefs.edit().putBoolean(KEY_VIBRATION, on).apply()
     }
 
-    fun setSound(on: Boolean) {
+    fun saveSound(on: Boolean) {
         sound = on
         prefs.edit().putBoolean(KEY_SOUND, on).apply()
     }
 
-    fun setCrowdVolume(v: Int) {
+    fun saveCrowdVolume(v: Int) {
         crowdVolume = v.coerceIn(0, 100)
         prefs.edit().putInt(KEY_CROWD, crowdVolume).apply()
     }
 
-    fun setBandVolume(v: Int) {
+    fun saveBandVolume(v: Int) {
         bandVolume = v.coerceIn(0, 100)
         prefs.edit().putInt(KEY_BAND, bandVolume).apply()
     }

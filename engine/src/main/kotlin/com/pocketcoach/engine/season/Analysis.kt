@@ -28,6 +28,12 @@ object Analysis {
     /** Spread of a single game's margin in the score model (two teams' noise combined). */
     private val MARGIN_SD = 9.0 * sqrt(2.0)
 
+    /** Average points per team in a played-out game of yours. */
+    private const val BASE_POINTS = 25.0
+
+    /** How far a played-out game of yours runs behind the score model's margin, on average. */
+    private const val USER_GAME_EDGE = 3.0
+
     fun matchup(c: Career): MatchupReport? {
         val game = c.userGameThisWeek() ?: return null
         val oppId = game.opponentOf(c.userTeamId)
@@ -42,8 +48,11 @@ object Analysis {
             game.homeId == c.userTeamId -> 1.5
             else -> -1.5
         }
-        val pf = 27 + (ourOff - theirDef) * 0.9 + home
-        val pa = 27 + (theirOff - ourDef) * 0.9 - home
+        // Calibrated against quick-simmed games of your own (a few hundred, all levels): they score a little less
+        // than computer-vs-computer games, and your side runs about 3 points behind the plain score model
+        // (your players carry their week's fatigue and morale into the game).
+        val pf = BASE_POINTS + (ourOff - theirDef) * 0.9 + home - USER_GAME_EDGE / 2
+        val pa = BASE_POINTS + (theirOff - ourDef) * 0.9 - home + USER_GAME_EDGE / 2
         return MatchupReport(
             winPercent = (normalCdf((pf - pa) / MARGIN_SD) * 100).roundToInt().coerceIn(1, 99),
             projectedFor = pf.roundToInt().coerceAtLeast(0),

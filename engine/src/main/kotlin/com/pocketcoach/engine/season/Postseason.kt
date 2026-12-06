@@ -88,6 +88,9 @@ object Postseason {
 
         // Bowls: the real lineup, best bowls first. 6-win teams are eligible; 5-win teams fill empty slots.
         val w = c.firstPostseasonWeek
+        // Teams still playing a regular-season game this week (Army-Navy) bowl the week after.
+        val busy = c.schedule.filter { it.week == w && !it.played }.flatMap { listOf(it.homeId, it.awayId) }.toSet()
+        val packSeason = pack.schedule()?.season ?: pack.load().season
         val bowls = bowlLineup()
         val eligible = ranked.filter { it.id !in c.playoffSeeds && it.wins >= 6 }.toMutableList()
         val fillers = ranked.filter { it.id !in c.playoffSeeds && it.wins == 5 }
@@ -103,20 +106,50 @@ object Postseason {
             val b = eligible.removeAt(pickIdx)
             val bowl = bowls.getOrNull(n)
             val label = bowl?.name ?: "${BOWL_NAMES[n % BOWL_NAMES.size]} Bowl"
-            c.schedule += ScheduledGame(w, a.id, b.id, false, label, neutral = true, venue = bowl?.venue ?: "", city = bowl?.city ?: "", date = bowl?.date ?: "")
+            val date = bowl?.date?.let { if (c.season == packSeason) it else Schedule.shiftDate(it, c.season - packSeason) } ?: ""
+            val week = if (a.id in busy || b.id in busy) w + 1 else w
+            c.schedule += ScheduledGame(week, a.id, b.id, false, label, neutral = true, venue = bowl?.venue ?: "", city = bowl?.city ?: "", date = date)
             n++
             if (n > 80) break
         }
+        moveLateGames(c)
         val seed = c.playoffSeeds.indexOf(c.userTeamId)
+        val bowl = c.schedule.firstOrNull { it.week >= w && it.involves(c.userTeamId) && it.label.isNotEmpty() && !it.label.startsWith("Playoff") && it.label != "National Championship" }
         c.news.add(
             0,
             when {
                 seed in 0 until byes(size) -> "${c.userTeam.school} is the No. ${seed + 1} seed and has a first-round bye!"
                 seed >= 0 -> "${c.userTeam.school} made the ${size}-team playoff as the No. ${seed + 1} seed."
-                c.userGameThisWeek() != null -> "${c.userTeam.school} is going bowling: ${c.userGameThisWeek()!!.label}."
+                bowl != null -> "${c.userTeam.school} is going bowling: ${bowl.label}."
                 else -> "${c.userTeam.school} missed the postseason."
             },
         )
+    }
+
+    /**
+     * A regular-season game played after the title games (Army-Navy) never shares a week with a team's playoff
+     * game: if one of them is still in the playoff that week, the game moves back a week until both are free.
+     */
+    fun moveLateGames(c: Career) {
+        var guard = 0
+        while (guard++ < 10) {
+            val g = c.schedule.firstOrNull { late ->
+                !late.played && late.week > c.regularWeeks && late.label.isEmpty() &&
+                    c.schedule.any { it !== late && it.week == late.week && (it.involves(late.homeId) || it.involves(late.awayId)) }
+            } ?: return
+            c.schedule[c.schedule.indexOf(g)] = ScheduledGame(g.week + 1, g.homeId, g.awayId, g.conference, g.label, g.neutral,
+                venue = g.venue, city = g.city, date = g.date, fcsName = g.fcsName, rivalry = g.rivalry)
+        }
+    }
+
+    /** The season is over: anything left on the calendar (a moved Army-Navy game) is played now. */
+    private fun playLeftovers(c: Career) {
+        val rng = Random(c.worldSeed + c.season * 17L + 5)
+        for (g in c.schedule.filter { !it.played }) {
+            SeasonEngine.simOther(c, g, rng)
+            SeasonEngine.applyResult(c, g)
+            if (g.involves(c.userTeamId)) c.news.add(0, "${g.rivalry.ifBlank { "Final" }}: ${c.info(g.homeId).school} ${g.homeScore}, ${c.info(g.awayId).school} ${g.awayScore}.")
+        }
     }
 
     /** Pair teams by bracket position and schedule one playoff round. */
@@ -154,12 +187,14 @@ object Postseason {
         val lastRound = c.schedule.filter { it.week == lastWeek && it.label in names }
         if (lastRound.any { it.label == "National Championship" }) {
             c.champion = lastRound.first { it.label == "National Championship" }.winnerId()
+            playLeftovers(c)
             c.phase = SeasonPhase.REVIEW
             c.news.add(0, "${c.info(c.champion!!).school} wins the national championship!")
             return
         }
         val label = lastRound.firstOrNull()?.label
         if (label == null) {
+            playLeftovers(c)
             c.phase = SeasonPhase.REVIEW
             return
         }
@@ -168,6 +203,7 @@ object Postseason {
         // Bye teams join in round two.
         val entering = if (idx == 0 && byes(size) > 0) c.playoffSeeds.take(byes(size)) else emptyList()
         scheduleRound(c, week, winners + entering, size, names[idx + 1])
+        moveLateGames(c)
     }
 
     /** User is out (or never in): play out remaining postseason weeks instantly. */

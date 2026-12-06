@@ -281,14 +281,14 @@ object ClinicLessons {
                 "Runs, fakes and tricks",
                 listOf(
                     "Give a back the ball, then aim the run lane and pick the blocking: zone, gap, outside, option or draw.",
-                    "Passes can add a play action fake. Trick plays (flea flicker, halfback pass, Philly Special, reverses...) sit in their own row.",
+                    "Passes can add a play action fake. Trick plays (flea flicker, halfback pass, Philly Special, reverses...) sit in their own row. A trick pass needs a route for someone other than the player throwing it.",
                     "Call type sets the quarterback's drop and timing. It is worked out from your drawing, and you can change it.",
                 ),
             ),
             ClinicPage(
                 "Design a defense",
                 listOf(
-                    "Start from any defense, tap a defender and choose Rush, Zone or Man. Drag a zone bubble, or tap deep third, hook, flat and the rest.",
+                    "Start from any defense, tap a defender and choose Rush, Zone or Man. Drag a zone bubble, or tap deep third, hook, flat and the rest. At least one defender has to cover.",
                     "Your defenders still line up by rule against the offense, so the pre-snap look and disguises work like always.",
                 ),
                 DefArt("fire_zone"),
@@ -526,6 +526,7 @@ object ClinicLessons {
                 listOf(
                     "On 4th down the head coach can fake a punt or field goal. It works best on short yardage when the return team isn't expecting it.",
                     "On kickoffs you can kick deep, squib or onside. Onside kicks work about half the time as a surprise, but only about 1 in 8 when they know it's coming.",
+                    "They know it's coming when you trail late and can't get the ball back otherwise: about two minutes left with three timeouts (a little more for each one used), or two scores down inside five minutes. Earlier than that, coaches kick deep and trust the defense.",
                 ),
             ),
         ),
@@ -637,14 +638,17 @@ object ClinicLessons {
             ClinicPage(
                 "Timeouts and halftime",
                 listOf(
-                    "You get 3 timeouts a half. Save them to stop the clock late.",
+                    "You get 3 timeouts a half. Save them to stop the clock late. The other sideline uses theirs too, even while you're calling plays.",
+                    "With one play left in a half and the ball in range, computer head coaches kick the field goal on any down, stopping a running clock with a timeout first.",
                     "At halftime the head coach can change who calls each side and adjust the game plan for the second half.",
                 ),
             ),
             ClinicPage(
                 "Overtime",
                 listOf(
-                    "College overtime: each team gets the ball at the 25. From the third overtime, teams alternate two-point tries.",
+                    "College overtime: each team gets the ball at the 25, with one timeout per period. From the third overtime, teams alternate two-point tries, and whoever calls that side calls the play.",
+                    "A turnover returned for a touchdown in overtime ends the game. A safety gives the defense 2 points and ends the possession.",
+                    "Going for two in regulation works the same way: you call the snap from the 3. A defensive foul on the try moves the ball half the distance and the try is run again.",
                 ),
             ),
         ),
@@ -710,12 +714,13 @@ object ClinicLessons {
                 listOf(
                     "In the last six minutes, each call is graded the moment you make it: the game plays out the rest of the way dozens of times for your call and for every other kind of call.",
                     "The grade compares your win chance with the best option, so a smart call that gets unlucky still grades well.",
+                    "Every option plays out on the same dice, and a gap smaller than the what-if games' own luck doesn't count against you.",
                 ),
                 Table(listOf(
-                    "Great call" to "Within 3% of the best option.",
+                    "Great call" to "Within 3% of the best option (after luck).",
                     "Good call" to "Within 8%.",
-                    "Risky call" to "Gave up 9 to 15%.",
-                    "Costly call" to "Gave up more than 15%.",
+                    "Risky call" to "Clearly gave up 9 to 15%.",
+                    "Costly call" to "Clearly gave up more than 15%.",
                 )),
             ),
             ClinicPage(

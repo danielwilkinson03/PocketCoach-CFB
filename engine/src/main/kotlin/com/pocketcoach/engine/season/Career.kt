@@ -132,6 +132,11 @@ class SeasonRecord(
     val finish: String,
     val goalsMet: Int,
     val goalsTotal: Int,
+    /** The season's coaching grade 0-100 that feeds reputation (-1 in saves before reputation grades). */
+    val grade: Int = -1,
+    /** Reputation before and after this season (-1 in older saves). */
+    val reputationBefore: Int = -1,
+    val reputationAfter: Int = -1,
 )
 
 @Serializable

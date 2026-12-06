@@ -1046,12 +1046,31 @@ object ClinicLessons {
             ClinicPage(
                 "Climbing the ladder",
                 listOf(
-                    "Wins, titles, unit rankings and player growth raise your reputation. Good coordinators get head coaching offers.",
+                    "Your reputation (0 to 100) is what the country thinks of you. Good coordinators get head coaching offers, and the biggest head coaching jobs only call coaches with big names.",
                     "As head coach you hire coordinators within a budget. Their ratings drive their play calling, advice and recruiting. Great ones get hired away after big seasons. A cheaper replacement can always be hired.",
                 ),
             ),
+            ClinicPage(
+                "Reputation and prestige",
+                listOf(
+                    "Each season gets a grade out of 100: the size of the job, how far you beat what the program should win, and what you won. 7-5 at a small school is a good year; 7-5 at a blue blood is a bad one. Coordinators get a bit less of the credit.",
+                    "Reputation moves part of the way toward your last four grades (the newest count most), plus a little for every title. A solid coach settles where the resume says, gains slow down near the top, and only titles keep you in the 90s. A bad year costs more than a good year gains, but rings soften the fall.",
+                    "School prestige drifts toward where the program finished and its long-term brand. Blue bloods survive a down year, and it takes years of winning to turn a middle program into a power.",
+                ),
+                Table(listOf(
+                    "40s" to "Unknown coordinator",
+                    "60s" to "Solid head coach",
+                    "80s" to "Big-time winner",
+                    "90s" to "Titles on the resume",
+                )),
+            ),
         ),
         quiz = listOf(
+            ClinicQuestion(
+                "You've had four good seasons in a row but no title. Where does your reputation settle?",
+                listOf("It keeps climbing to 100", "Around your season grades, short of the top", "It resets every year"), 1,
+                "Reputation follows your recent resume. Gains slow near the top, and the 90s take titles.",
+            ),
             ClinicQuestion(
                 "What makes job offers better?",
                 listOf("Reputation", "Simming every game", "A bigger NIL budget"), 0,

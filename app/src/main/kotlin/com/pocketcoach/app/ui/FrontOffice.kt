@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -87,39 +88,46 @@ fun FoTopBar(
     onAction: (() -> Unit)? = null,
     right: @Composable (RowScope.() -> Unit)? = null,
 ) {
+    val onBar = Color.White
     Column {
         Row(
-            Modifier.fillMaxWidth().background(Fo.Navy).heightIn(min = 60.dp).padding(start = if (onBack != null) 4.dp else 16.dp, end = 12.dp),
+            Modifier.fillMaxWidth().background(Fo.Bar).heightIn(min = 60.dp).padding(start = if (onBack != null) 4.dp else 16.dp, end = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (onBack != null) {
                 Box(Modifier.size(48.dp).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
-                    LineIcon(LineIcons.Back, Fo.Text, 22.dp, 1.8f, contentDescription = "Back")
+                    LineIcon(LineIcons.Back, onBar, 22.dp, 1.8f, contentDescription = "Back")
                 }
             } else if (team != null) {
                 TeamBadge(team, 30.dp)
                 HGap(10.dp)
             }
             Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
-                Text(title, style = FoType.title, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                if (subtitle != null) Text(subtitle, style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(title, style = FoType.title.copy(color = onBar), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (subtitle != null) Text(subtitle, style = FoType.small.copy(color = OnBarSoft), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            right?.invoke(this)
+            CompositionLocalProvider(LocalOnBar provides true) { right?.invoke(this) }
             if (action != null && onAction != null) {
-                val accent = LocalAccent.current
                 Row(
-                    Modifier.heightIn(min = 44.dp).clip(PanelShape).background(accent).clickable(onClick = onAction).padding(horizontal = 14.dp),
+                    Modifier.heightIn(min = 44.dp).clip(PanelShape).background(Fo.BarFillBrush).clickable(onClick = onAction).padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(action, style = FoType.bodyStrong.copy(color = onColor(accent), fontWeight = FontWeight.SemiBold, fontSize = 13.sp))
+                    Text(action, style = FoType.bodyStrong.copy(color = Fo.OnBarFill, fontWeight = FontWeight.SemiBold, fontSize = 13.sp))
                     HGap(4.dp)
-                    LineIcon(LineIcons.Chevron, onColor(accent), 14.dp, 2.2f)
+                    LineIcon(LineIcons.Chevron, Fo.OnBarFill, 14.dp, 2.2f)
                 }
             }
         }
-        Hairline()
+        // The school's second color as a thin stripe under the bar.
+        Box(Modifier.fillMaxWidth().height(3.dp).background(Fo.AccentBrush))
     }
 }
+
+/** Secondary text on the top bar: white at 80%, which reads on every bar color (bars carry white at 4.5:1). */
+val OnBarSoft = Color.White.copy(alpha = 0.8f)
+
+/** True inside the top bar, so buttons there draw borders that show on the school color. */
+val LocalOnBar = androidx.compose.runtime.staticCompositionLocalOf { false }
 
 @Composable
 fun Hairline(color: Color = Fo.Line) = Box(Modifier.fillMaxWidth().height(1.dp).background(color))

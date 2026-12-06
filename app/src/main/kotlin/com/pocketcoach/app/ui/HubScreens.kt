@@ -667,6 +667,8 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
         }
         SectionLabel("Text and colors")
         AccessibilityCard(vm)
+        Gap(8.dp)
+        AppIconRow(vm, Screen.Hub(HubTab.CAREER))
         SectionLabel("Coaching staff")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Staff) }) {
             c.staff.sortedBy { it.role.ordinal }.forEach { co -> KeyValue("${co.role.label}: ${co.name}", "calling ${co.calling}") }

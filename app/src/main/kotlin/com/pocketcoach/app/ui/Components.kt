@@ -33,6 +33,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -54,7 +56,7 @@ fun PcCard(
     val shape = if (studio) PanelShape else CardShape
     var m = modifier.clip(shape).background(if (studio) Fo.Card else Pc.Card)
     m = when {
-        highlight -> m.border(BorderStroke(if (studio) 1.dp else 2.dp, if (studio) Fo.Gold else Pc.Gold), shape)
+        highlight -> m.border(BorderStroke(if (studio) 1.dp else 2.dp, if (studio) LocalAccent.current else Pc.Gold), shape)
         studio -> m.border(BorderStroke(1.dp, Fo.Line), shape)
         else -> m
     }
@@ -73,7 +75,7 @@ fun BigButton(
 ) {
     if (LocalStudio.current) {
         // Front Office: the screen's one main action is a solid accent bar; everything else is outlined.
-        val bg = when { !enabled -> Fo.CardHi; gold -> LocalAccent.current; else -> Fo.Card }
+        val bg: Brush = when { !enabled -> SolidColor(Fo.CardHi); gold -> Fo.AccentBrush; else -> SolidColor(Fo.Card) }
         val fg = if (!enabled) Fo.Faint else if (gold) onColor(LocalAccent.current) else Fo.Text
         Column(
             modifier.heightIn(min = 48.dp).clip(PanelShape).background(bg)
@@ -114,7 +116,7 @@ fun SmallButton(text: String, modifier: Modifier = Modifier, selected: Boolean =
         Box(
             modifier.heightIn(min = 44.dp).clip(PanelShape)
                 .background(if (selected) Fo.CardHi else Color.Transparent)
-                .border(BorderStroke(1.dp, if (selected) LocalAccent.current else Fo.Line), PanelShape)
+                .border(BorderStroke(1.dp, if (selected) LocalAccent.current else if (LocalOnBar.current) Color.White.copy(alpha = 0.45f) else Fo.Line), PanelShape)
                 .clickable(enabled = enabled, onClick = onClick)
                 .padding(horizontal = 12.dp, vertical = 6.dp),
             contentAlignment = Alignment.Center,

@@ -27,7 +27,13 @@ class AppPrefs(context: Context) {
         prefs.edit().putBoolean(KEY_CB, on).apply()
     }
 
+    /** The school whose colors the home-screen icon wears (null = default icon). */
+    var iconTeam: String?
+        get() = prefs.getString(KEY_ICON, null)
+        set(v) { prefs.edit().putString(KEY_ICON, v).apply() }
+
     companion object {
+        private const val KEY_ICON = "icon_team"
         private const val KEY_TEXT = "text_scale"
         private const val KEY_CB = "colorblind"
         /** Choices on the settings screen. On top of the phone's own font size setting. */

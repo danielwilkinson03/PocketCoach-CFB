@@ -120,6 +120,8 @@ data class VenueInfo(
     val capacity: Int = 0,
     /** Month number ("9" = September) to typical weather. */
     val climate: Map<String, MonthClimate> = emptyMap(),
+    /** Painted field color ("#1F4FB8") for the few famous non-green fields; null = green. Hand-kept in tools/datapack/venue_overrides.json. */
+    val turfColor: String? = null,
 )
 
 @Serializable

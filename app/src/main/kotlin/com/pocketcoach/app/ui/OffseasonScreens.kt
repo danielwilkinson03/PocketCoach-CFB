@@ -11,7 +11,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -237,6 +239,17 @@ fun StaffScreen(vm: AppViewModel) {
     val c = vm.career ?: return
     @Suppress("UNUSED_VARIABLE") val v = vm.version
     var msg by remember { mutableStateOf<String?>(null) }
+    var confirmFire by remember { mutableStateOf<Coach?>(null) }
+    confirmFire?.let { co ->
+        AlertDialog(
+            onDismissRequest = { confirmFire = null },
+            title = { Text("Fire ${co.name}?", style = FoType.title) },
+            text = { Text("${co.name} (${co.role.longLabel}) will be let go. This can't be undone.", style = FoType.body) },
+            confirmButton = { TextButton(onClick = { confirmFire = null; vm.update { Staff.fire(it, co) } }) { Text("YES, FIRE", style = FoType.label.copy(color = Fo.Bad)) } },
+            dismissButton = { TextButton(onClick = { confirmFire = null }) { Text("CANCEL", style = FoType.label) } },
+            containerColor = Fo.Card,
+        )
+    }
     Column(Modifier.fillMaxSize()) {
         ScreenHeader("Coaching staff", onBack = { vm.go(if (c.phase == com.pocketcoach.engine.season.SeasonPhase.OFFSEASON) Screen.Offseason else Screen.Hub(com.pocketcoach.app.HubTab.CAREER)) })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
@@ -248,7 +261,7 @@ fun StaffScreen(vm: AppViewModel) {
             SectionLabel("Your staff")
             c.staff.sortedBy { it.role.ordinal }.forEach { co ->
                 CoachCard(co) {
-                    if (c.role == Role.HC && co.role != Role.HC) SmallButton("Fire", Modifier.fillMaxWidth()) { vm.update { Staff.fire(it, co) } }
+                    if (c.role == Role.HC && co.role != Role.HC) SmallButton("Fire", Modifier.fillMaxWidth()) { confirmFire = co }
                 }
             }
             if (c.role != Role.HC) Text("The head coach hires and fires coordinators.", style = FoType.small.copy(color = Fo.Muted))

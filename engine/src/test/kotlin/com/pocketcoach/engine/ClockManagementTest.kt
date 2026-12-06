@@ -90,8 +90,8 @@ class ClockManagementTest {
         assertEquals(0, g.homeTimeouts)
         assertFalse(g.clockRunning)
         assertTrue(g.pending() is Pending.OffenseCall)
-        assertTrue(g.canKickNow)
-        g.kickFieldGoalNow(0)
+        assertTrue(g.earlyFieldGoalOffered())
+        g.kickFieldGoalEarly(0)
         val kick = g.plays.last { it.kind == PlayKind.FIELD_GOAL }
         assertEquals(GameSim.BLEED_TO, kick.clock)
         // Too far from 0:03 for one play clock.
@@ -109,7 +109,7 @@ class ClockManagementTest {
             when (g.pending()) {
                 is Pending.OffenseCall -> when {
                     g.canBleed -> g.bleedAndTimeout()
-                    g.canKickNow && g.fgDistance() <= 35 -> g.kickFieldGoalNow(3)
+                    g.earlyFieldGoalOffered() && g.fgDistance() <= 35 -> g.kickFieldGoalEarly(3)
                     g.canSpike && g.down == 1 -> g.submitSpike(2)
                     steps % 7 == 0 -> g.submitKneel(1)
                     else -> g.submitOffense("slants", false, Tempo.HURRY, 4)

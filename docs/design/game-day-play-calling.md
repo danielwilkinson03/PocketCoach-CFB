@@ -159,8 +159,9 @@ show. Nothing on screen is invented after the fact.
   sense: **Kneel** (victory formation: lets the play clock run, -1 yard, clock keeps
   running; lights up when kneeling out the clock wins), **Spike** (stops the clock,
   costs a down, not on 4th), **Run to :03 + TO** (head coach: bleed the clock to 0:03
-  and call timeout for one last play), and **FG** (head coach: kick on any down; with
-  the clock running the kicking team needs about 8 seconds).
+  and call timeout for one last play), plus the **Kick field goal** button (head
+  coach: any down in the last 40 seconds of a half or in overtime; with the clock
+  running the kicking team needs about 8 seconds).
 - **Tempo sticks**: the tempo you pick (Hurry-up / Normal / Milk clock) stays on
   between snaps until you change it.
 - **Computer coaches** kneel out wins (and the end of a half when backed up), spike

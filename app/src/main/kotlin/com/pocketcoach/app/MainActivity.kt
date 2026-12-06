@@ -51,6 +51,8 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         vm.sound.stop()
+        // Safe while a simulation runs in the background: only saves encoded before it started are waiting, and its
+        // own save is queued on the main thread once it has finished (see AppViewModel.runSlow).
         vm.store.flush()
     }
 
@@ -64,8 +66,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             PocketCoachTheme {
-                val game = vm.screen == Screen.Game
-                AppTheme.use(themeFor(vm, vm.screen))
+                val busy = vm.busyLabel != null
+                val game = vm.screen == Screen.Game && !busy
+                // While a simulation runs nothing reads the career (it is being changed on another thread): keep the colors.
+                if (!busy) AppTheme.use(themeFor(vm, vm.screen))
                 Box(Modifier.fillMaxSize().background(if (game) Pc.NavyDark else Fo.NavyDark)) {
                     // The status bar area takes the top bar's color, so the school's header runs to the top edge.
                     if (!game) Box(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.safeDrawing).background(Fo.Bar))
@@ -100,6 +104,27 @@ fun themeFor(vm: AppViewModel, s: Screen): ThemeColors {
 
 @Composable
 fun App(vm: AppViewModel) {
+    // A slow simulation is running in the background: draw only the "Simulating..." screen, and swallow back.
+    val busyLabel = vm.busyLabel
+    if (busyLabel != null) {
+        BackHandler { }
+        CompositionLocalProvider(LocalStudio provides true, LocalAccent provides Fo.Accent) {
+            com.pocketcoach.app.ui.SimulatingScreen(busyLabel)
+        }
+        return
+    }
+    vm.busyError?.let { msg ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { vm.busyError = null },
+            text = { androidx.compose.material3.Text(msg, style = com.pocketcoach.app.ui.FoType.body) },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { vm.busyError = null }) {
+                    androidx.compose.material3.Text("OK", style = com.pocketcoach.app.ui.FoType.label.copy(color = Fo.Accent))
+                }
+            },
+            containerColor = Fo.Card,
+        )
+    }
     val s = vm.screen
     // System back goes to the natural parent screen. The game screen handles back itself (it pauses).
     val parent: Screen? = when (s) {

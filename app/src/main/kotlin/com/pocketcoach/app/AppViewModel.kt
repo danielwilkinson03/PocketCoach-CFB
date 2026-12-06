@@ -131,16 +131,90 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private var lastSlowActionEnd = 0L
 
     /**
-     * Run a slow action unless another one finished under 600 ms ago. Everything here runs on the main thread,
-     * so a second tap made while the screen was frozen arrives right after the first action ends; this drops it.
+     * Run a slow action unless one is running in the background ([busyLabel]) or another finished under 600 ms
+     * ago (a second tap made while the screen was frozen arrives right after the first action ends; this drops it).
      */
     fun guarded(block: () -> Unit) {
+        if (busyLabel != null) return
         if (android.os.SystemClock.elapsedRealtime() - lastSlowActionEnd < SLOW_ACTION_GAP_MS) return
         try {
             block()
         } finally {
             lastSlowActionEnd = android.os.SystemClock.elapsedRealtime()
         }
+    }
+
+    // ---------- slow actions in the background ----------
+
+    /**
+     * What is being simulated in the background ("Simulating week 7"), or null. While it is set the career and the
+     * game are being changed on another thread, so the app draws only the "Simulating..." screen (nothing else may
+     * read them), back and taps do nothing, [guarded] drops every slow action and nothing is saved.
+     */
+    var busyLabel by mutableStateOf<String?>(null)
+        private set
+
+    /** Shown once after a background simulation failed and the last save was reloaded. */
+    var busyError by mutableStateOf<String?>(null)
+
+    /** Slow simulations (weeks, sim-ahead, quick sims, offseason steps) run here, one at a time. */
+    private val simWorker = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "sim-worker").apply { isDaemon = true } }
+    private val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
+
+    /**
+     * Run [work] on the background thread behind the "Simulating..." screen, then [then] back on the main thread
+     * (save, redraw, navigate). [work] may only change the career and game objects, never screen state. If it
+     * fails, the busy state is cleared and the last save is reloaded, so a half-changed career is never kept or saved.
+     */
+    private fun runSlow(label: String, work: () -> Unit, then: () -> Unit) {
+        if (busyLabel != null) return
+        busyLabel = label
+        val s = slot
+        simWorker.execute {
+            val error = try { work(); null } catch (t: Throwable) { t }
+            mainHandler.post { finishSlow(s, error, then) }
+        }
+    }
+
+    private fun finishSlow(s: Int, error: Throwable?, then: () -> Unit) {
+        try {
+            if (error == null) then() else recoverFromSlowError(s)
+        } finally {
+            busyLabel = null
+            lastSlowActionEnd = android.os.SystemClock.elapsedRealtime()
+        }
+    }
+
+    /** A background simulation threw: drop the half-changed game (and career), and reload the last save. */
+    private fun recoverFromSlowError(s: Int) {
+        game = null
+        sound.stop()
+        if (exhibition != null) {
+            // A standalone game: no career was touched. Its last saved inputs can be resumed from the title screen.
+            exhibition = null
+            busyError = "Something went wrong while simulating. Your game can be resumed from the title screen."
+            screen = Screen.Title
+            return
+        }
+        val c = if (career != null) store.load(s) else null
+        career = c
+        version++
+        slots = store.slots()
+        busyError = "Something went wrong while simulating." + if (c != null) " Your last save was reloaded." else ""
+        screen = when {
+            c == null -> Screen.Title
+            c.phase == SeasonPhase.REVIEW -> Screen.Review
+            c.phase == SeasonPhase.OFFSEASON -> Screen.Offseason
+            else -> Screen.Hub()
+        }
+    }
+
+    /** After background work on the career: redraw and autosave (on the main thread). */
+    private fun savedAfterSlow() {
+        val c = career ?: return
+        version++
+        store.save(slot, c)
+        slots = store.slots()
     }
 
     /** A quick tap that changes what a slow button under the same finger does (e.g. "Finish the draft"). */
@@ -295,20 +369,21 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // Keep the chosen home-screen icon after an update that changes the icon set (off the main thread).
         prefs.iconTeam?.let { team -> applyIcon(team) }
         career = store.load(slot)
-        career?.let { applySettings(it) }
+        // Sound and vibration are phone-wide now: the first run after the update copies them from the last career.
+        prefs.seedAudio(career?.settings)
+        applyAudio()
     }
 
     override fun onCleared() {
+        // A background simulation still running is left to finish; its result is never half-saved (saves only
+        // happen on the main thread once it is done), so the last complete save stays on disk.
         store.flush()
+        simWorker.shutdown()
         super.onCleared()
     }
 
-    private fun applySettings(c: Career) {
-        haptics.enabled = c.settings.vibration
-        sound.crowdVolume = c.settings.crowdVolume / 100f
-        sound.bandVolume = c.settings.bandVolume / 100f
-        sound.enabled = c.settings.sound
-    }
+    /** Push the phone-wide sound and vibration settings ([AppPrefs]) into [sound] and [haptics]. */
+    fun applyAudio() = prefs.applyAudio(sound, haptics)
 
     /** Where the depth chart's back button goes: the hub tab it was opened from. */
     var depthChartBack by mutableStateOf<Screen>(Screen.Hub())
@@ -329,7 +404,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun update(block: (Career) -> Unit) {
         val c = career ?: return
         block(c)
-        applySettings(c)
         version++
         store.save(slot, c)
         slots = store.slots()
@@ -346,7 +420,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         slot = s
         store.lastSlot = s
         career = c
-        applySettings(c)
         version++
         val resumed = SeasonEngine.resumeLiveGame(c)
         if (resumed != null) {
@@ -381,7 +454,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         game = null
         store.save(slot, c)
         slots = store.slots()
-        applySettings(c)
         version++
         screen = Screen.Hub()
     }
@@ -429,25 +501,39 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun startGameNow(mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean) {
         // Only from the pre-game screen, once: a second tap must not re-roll a quick-simmed game.
         if (screen != Screen.PreGame) return
+        val c = career ?: return
+        if (mode == PlayMode.QUICK_SIM) {
+            // The whole game is simulated at once: in the background, behind the "Simulating..." screen.
+            exhibition = null
+            var sim: GameSim? = null
+            runSlow("Simulating the game", work = {
+                c.settings.defaultMode = mode
+                c.settings.hcCallsOffense = hcOffense
+                c.settings.hcCallsDefense = hcDefense
+                SeasonEngine.prepareForGame(c)
+                val g = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense)
+                g.simToEnd()
+                SeasonEngine.recordLiveGame(c, g)
+                sim = g
+            }, then = {
+                game = sim
+                savedAfterSlow()
+                screen = Screen.PostGame
+            })
+            return
+        }
         update {
             it.settings.defaultMode = mode
             it.settings.hcCallsOffense = hcOffense
             it.settings.hcCallsDefense = hcDefense
             SeasonEngine.prepareForGame(it)
         }
-        val c = career ?: return
         exhibition = null
         val sim = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense)
         game = sim
-        if (mode == PlayMode.QUICK_SIM) {
-            sim.simToEnd()
-            recordGame()
-            screen = Screen.PostGame
-        } else {
-            recordGame()
-            sound.gameStart(c.userGameThisWeek()?.homeId == c.userTeamId)
-            screen = Screen.Game
-        }
+        recordGame()
+        sound.gameStart(c.userGameThisWeek()?.homeId == c.userTeamId)
+        screen = Screen.Game
     }
 
     /** Save the game in progress (its inputs) so closing the app mid-game loses nothing. */
@@ -462,9 +548,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun simRestOfGame() = guarded {
-        game?.simToEnd()
-        recordGame()
-        screen = Screen.PostGame
+        val sim = game ?: return@guarded
+        runSlow("Simulating the rest of the game", work = { sim.simToEnd() }, then = {
+            recordGame()
+            screen = Screen.PostGame
+        })
     }
 
     fun finishGame() = guarded { finishGameNow() }
@@ -472,10 +560,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun finishGameNow() {
         val sim = game ?: return
         if (exhibition != null) { finishExhibition(again = false); return }
-        update { SeasonEngine.finishUserGame(it, sim) }
-        game = null
+        val c = career ?: return
         sound.stop()
-        afterWeek()
+        // Finishing the game plays out the rest of the week (every other game, rankings, news): in the background.
+        runSlow("Simulating the rest of week ${c.week}", work = {
+            SeasonEngine.finishUserGame(c, sim)
+            reviewIfSeasonOver(c)
+        }, then = {
+            game = null
+            savedAfterSlow()
+            showAfterWeek()
+        })
     }
 
     // ---------- highlights ----------
@@ -510,47 +605,68 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Smart sim-ahead: staff run each week and games are quick-simmed until [target] or something needs you. */
     fun simAhead(target: SimTarget) = guarded {
+        val c = career ?: return@guarded
         var report: SimReport? = null
-        update { report = SimAhead.run(it, target) }
-        simReport = report
-        haptics.tick()
-        afterWeek()
+        runSlow("Simulating ahead from week ${c.week}", work = {
+            report = SimAhead.run(c, target)
+            reviewIfSeasonOver(c)
+        }, then = {
+            savedAfterSlow()
+            simReport = report
+            haptics.tick()
+            showAfterWeek()
+        })
     }
 
     /** Offseason: let staff handle the portal and jump to Signing Day. */
     fun simToSigningDay() = guarded {
-        update { SimAhead.toSigningDay(it) }
-        screen = Screen.Offseason
+        val c = career ?: return@guarded
+        runSlow("Simulating to Signing Day", work = { SimAhead.toSigningDay(c) }, then = {
+            savedAfterSlow()
+            screen = Screen.Offseason
+        })
     }
 
     /** Bye or postseason week without a user game. */
     fun advanceWeek() = guarded {
+        val c = career ?: return@guarded
         // Never skip the user's own game (a second tap could land after the hub switched to "Continue").
-        if (career?.userGameThisWeek() != null) return@guarded
-        update { SeasonEngine.endWeek(it) }
-        afterWeek()
+        if (c.userGameThisWeek() != null) return@guarded
+        runSlow("Simulating week ${c.week}", work = {
+            SeasonEngine.endWeek(c)
+            reviewIfSeasonOver(c)
+        }, then = {
+            savedAfterSlow()
+            showAfterWeek()
+        })
     }
 
-    private fun afterWeek() {
+    /** Background part of the end of a week: when the season just ended, build the season review. */
+    private fun reviewIfSeasonOver(c: Career) {
+        if (c.phase == SeasonPhase.REVIEW) SeasonEngine.reviewSeason(c)
+    }
+
+    /** Main-thread part: the season review, or back to the week hub. */
+    private fun showAfterWeek() {
         val c = career ?: return
-        if (c.phase == SeasonPhase.REVIEW) {
-            update { SeasonEngine.reviewSeason(it) }
-            screen = Screen.Review
-        } else {
-            screen = Screen.Hub()
-        }
+        screen = if (c.phase == SeasonPhase.REVIEW) Screen.Review else Screen.Hub()
     }
 
     /** Leave the season review: take a job (or stay) and start the offseason calendar. */
     fun beginOffseason(offer: JobOffer?) = guarded {
-        update { SeasonEngine.beginOffseason(it, offer) }
-        screen = Screen.Offseason
+        val c = career ?: return@guarded
+        runSlow("Starting the offseason", work = { SeasonEngine.beginOffseason(c, offer) }, then = {
+            savedAfterSlow()
+            screen = Screen.Offseason
+        })
     }
 
     /** Next offseason step (portal, Signing Day, spring). Spring ends with the new season. */
     fun offseasonNext(springFocus: Focus? = null) = guarded {
-        update { SeasonEngine.advanceOffseason(it, springFocus) }
         val c = career ?: return@guarded
-        screen = if (c.phase == SeasonPhase.REGULAR) Screen.Hub() else Screen.Offseason
+        runSlow("Simulating the offseason", work = { SeasonEngine.advanceOffseason(c, springFocus) }, then = {
+            savedAfterSlow()
+            screen = if (c.phase == SeasonPhase.REGULAR) Screen.Hub() else Screen.Offseason
+        })
     }
 }

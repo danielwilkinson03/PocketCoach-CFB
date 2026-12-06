@@ -3,6 +3,9 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Realism tuning (December 2026)
+- Simulated games now match real FBS 2024 averages per team: points, plays, run/pass mix, yards per play, 3rd and 4th downs, punts, field goals, extra points, penalties (more kinds, NCAA yardage), sacks, turnovers and red zone. Sacks count as rushes in box scores. Score-only box scores for other games match too. Checked by `SimRealismTest`. Rules version 9 (half-finished games restart).
+
 ## Clock management (December 2026)
 - **Clock tools above the play carousel**: Kneel (victory formation; lights up when kneeling runs out the clock), Spike, and Run to :03 + timeout (head coach), next to the early Kick field goal button. Tempo now sticks between snaps until you change it.
 - **College clock rules**: two-minute timeout at 2:00 of each half; late first downs restart the clock on the ready signal (25-second play clock), so spikes matter; 10-second runoff for offensive pre-snap fouls in the last minute; a delay of game runs the play clock off the game clock.

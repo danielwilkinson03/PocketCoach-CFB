@@ -200,4 +200,64 @@ class SimRealismTest {
         assertTrue(drives >= 30, "enough late drives to measure: $drives")
         assertTrue(rate in 20.0..60.0, "a two-minute drill should score sometimes, not always: $rate%")
     }
+
+    /**
+     * Real FBS averages per team per game, 2024 season (cfbstats.com national team totals, all games):
+     * 28.0 points, 66.8 plays, 36.1 rushes (sacks count as rushes, NCAA style) for 4.42 a carry, 30.7 passes for
+     * 7.4 a throw and about 62% complete, 5.79 yards a play, 40.3% on 3rd down, 1.9 fourth-down tries (53.8%),
+     * 4.06 punts, 1.58 field goal tries (75.6%), 97.9% on extra points, 6.0 penalties for 52.5 yards, 2.1 sacks,
+     * 3.65 red zone trips (83.9% scored, 62.1% touchdowns).
+     * The bands leave room for random matchups and for the gap between a 400-game sample and a real season.
+     */
+    @Test
+    fun seasonAveragesMatchRealFbs() {
+        val a = RealismMeasure.measure(400)
+        println("FBS averages per team game:\n$a")
+        fun check(key: String, range: ClosedFloatingPointRange<Double>) = assertTrue(a[key] in range, "$key ${"%.2f".format(a[key])} should be in $range")
+        check("points", 24.0..32.0)
+        check("plays", 62.0..72.0)
+        check("rushAtt", 31.0..41.0)
+        check("passAtt", 27.0..36.0)
+        check("ypc", 3.9..5.0)
+        check("ypa", 6.6..8.2)
+        check("ypp", 5.3..6.3)
+        check("comp%", 58.0..66.0)
+        check("3rd%", 36.0..45.0)
+        check("4thAtt", 1.1..2.6)
+        check("4th%", 42.0..66.0)
+        check("punts", 3.3..4.9)
+        check("fgAtt", 1.1..2.0)
+        check("fg%", 70.0..85.0)
+        check("pat%", 95.0..99.5)
+        check("penalties", 5.0..7.0)
+        check("penaltyYds", 40.0..62.0)
+        check("sacks", 1.6..2.6)
+        check("turnovers", 1.0..1.6)
+        check("rzScore%", 78.0..92.0)
+        check("rzTd%", 55.0..72.0)
+    }
+
+    /** Box scores made up for games you don't play (from the final score only) should read like real ones too. */
+    @Test
+    fun scoreOnlyBoxScoresLookReal() {
+        val rng = kotlin.random.Random(5)
+        val jr = java.util.Random(9)
+        val tot = mutableMapOf<com.pocketcoach.engine.season.Stat, Double>()
+        val n = 2000
+        repeat(n) {
+            val t = TeamFactory.aiTeam(pack.teams[rng.nextInt(pack.teams.size)], 1L, 2026, idBase = 100_000)
+            val pts = (28 + 10 * jr.nextGaussian()).toInt().coerceAtLeast(0)
+            com.pocketcoach.engine.season.NationalStats.offense(rng, t, pts) { _, s, v -> tot[s] = (tot[s] ?: 0.0) + v }
+        }
+        fun per(s: com.pocketcoach.engine.season.Stat) = (tot[s] ?: 0.0) / n
+        val att = per(com.pocketcoach.engine.season.Stat.PASS_ATT)
+        val comp = per(com.pocketcoach.engine.season.Stat.PASS_CMP) * 100 / att
+        val ypa = per(com.pocketcoach.engine.season.Stat.PASS_YDS) / att
+        val ints = per(com.pocketcoach.engine.season.Stat.INT_THROWN)
+        println("Score-only box: %.1f passes, %.1f%% complete, %.2f a throw, %.2f picks".format(att, comp, ypa, ints))
+        assertTrue(att in 27.0..35.0, "pass attempts $att")
+        assertTrue(comp in 58.0..66.0, "completion rate $comp")
+        assertTrue(ypa in 6.6..8.2, "yards a throw $ypa")
+        assertTrue(ints in 0.5..0.95, "interceptions $ints")
+    }
 }

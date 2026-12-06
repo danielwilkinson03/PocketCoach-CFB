@@ -37,23 +37,32 @@ object AiCoach {
         return OffenseCall(play, rng.nextBoolean())
     }
 
-    /** Situational concept weights before game score, clock and field position. */
+    /**
+     * Situational concept weights before game score, clock and field position. Tuned to real FBS play calling
+     * (2024: about 36 runs to 31 passes a game): run-first on 1st and 10 and short yardage, mostly passes on
+     * 3rd and long, a mix in between.
+     */
     private fun baseConceptWeights(down: Int, dist: Int, qbFast: Boolean): MutableMap<OffConcept, Double> {
         val w = mutableMapOf(
-            OffConcept.INSIDE_RUN to 1.6, OffConcept.OUTSIDE_RUN to 1.1, OffConcept.QUICK_PASS to 1.2,
+            OffConcept.INSIDE_RUN to 4.0, OffConcept.OUTSIDE_RUN to 2.5, OffConcept.QUICK_PASS to 1.2,
             OffConcept.MEDIUM_PASS to 1.0, OffConcept.DEEP_SHOT to 0.45, OffConcept.SCREEN to 0.35,
-            OffConcept.PLAY_ACTION to 0.55, OffConcept.QB_OPTION to (if (qbFast) 0.5 else 0.15),
+            OffConcept.PLAY_ACTION to 0.6, OffConcept.QB_OPTION to (if (qbFast) 0.6 else 0.2),
         )
+        if (down >= 2 && dist in 3..7) {
+            // 2nd and medium is still a running down; 3rd and medium leans pass.
+            val runCut = if (down == 2) 1.0 else 0.4
+            w[OffConcept.INSIDE_RUN] = 2.9 * runCut; w[OffConcept.OUTSIDE_RUN] = 1.6 * runCut
+            w[OffConcept.QB_OPTION] = w.getValue(OffConcept.QB_OPTION) * (runCut + 0.2)
+            if (down >= 3) { w[OffConcept.QUICK_PASS] = 1.8; w[OffConcept.MEDIUM_PASS] = 1.4; w[OffConcept.PLAY_ACTION] = 0.3 }
+        }
         if (dist >= 8 && down >= 2) {
-            w[OffConcept.INSIDE_RUN] = 0.35; w[OffConcept.OUTSIDE_RUN] = 0.3
-            w[OffConcept.MEDIUM_PASS] = 1.8; w[OffConcept.DEEP_SHOT] = 0.9; w[OffConcept.SCREEN] = 0.6
+            val third = down >= 3
+            w[OffConcept.INSIDE_RUN] = if (third) 0.35 else 1.8; w[OffConcept.OUTSIDE_RUN] = if (third) 0.2 else 1.0
+            w[OffConcept.QB_OPTION] = w.getValue(OffConcept.QB_OPTION) * (if (third) 0.4 else 0.8)
+            w[OffConcept.MEDIUM_PASS] = 1.8; w[OffConcept.DEEP_SHOT] = if (third) 0.7 else 0.8; w[OffConcept.SCREEN] = 0.6
+            if (third) w[OffConcept.PLAY_ACTION] = 0.2
         }
-        if (down >= 3 && dist in 3..7) {
-            // 3rd (or 4th) and medium: mostly throws that get past the sticks.
-            w[OffConcept.INSIDE_RUN] = 0.7; w[OffConcept.OUTSIDE_RUN] = 0.35; w[OffConcept.QUICK_PASS] = 1.9
-            w[OffConcept.MEDIUM_PASS] = 1.7; w[OffConcept.SCREEN] = 0.35; w[OffConcept.PLAY_ACTION] = 0.3; w[OffConcept.DEEP_SHOT] = 0.3
-        }
-        if (dist <= 2) { w[OffConcept.INSIDE_RUN] = 2.6; w[OffConcept.QB_OPTION] = (w[OffConcept.QB_OPTION] ?: 0.2) + 0.4; w[OffConcept.DEEP_SHOT] = 0.3 }
+        if (dist <= 2) { w[OffConcept.INSIDE_RUN] = 3.6; w[OffConcept.QB_OPTION] = (w[OffConcept.QB_OPTION] ?: 0.2) + 0.4; w[OffConcept.DEEP_SHOT] = 0.3 }
         return w
     }
 

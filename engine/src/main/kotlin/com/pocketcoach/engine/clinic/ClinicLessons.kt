@@ -277,11 +277,30 @@ object ClinicLessons {
             ),
             ClinicPage(
                 "Box score and drive chart",
-                listOf("Pause any time and open the tabs. The same tabs are on the final screen."),
+                listOf(
+                    "Pause any time and open the tabs. The same tabs are on the final screen.",
+                    "Like a real college box score, a sack counts as a quarterback run for a loss: it comes off rushing yards, not passing yards. A flag that wipes out a snap isn't counted as a play.",
+                ),
                 Table(listOf(
                     "Box score" to "Score by quarter, team stats, 3rd and 4th downs, penalties, time of possession, player stats.",
                     "Plays" to "Every snap, newest first, grouped by drive.",
                     "Drives" to "Each possession on a mini field: where it started, where it ended and how.",
+                )),
+            ),
+            ClinicPage(
+                "Flags",
+                listOf(
+                    "Teams draw about 6 accepted penalties a game, like real FBS teams. A foul that would only help the team that committed it (holding on a run that lost yards) is declined.",
+                    "A loud road crowd causes extra false starts unless you use the silent count.",
+                ),
+                Table(listOf(
+                    "False start, illegal formation or shift" to "5 yards on the offense, before the snap.",
+                    "Offside, encroachment, neutral zone" to "5 yards on the defense, before the snap.",
+                    "Offensive holding" to "10 yards, the gain is wiped out.",
+                    "Defensive pass interference" to "Up to 15 yards and a first down.",
+                    "Offensive pass interference" to "15 yards, the catch is wiped out.",
+                    "Defensive holding" to "5 yards and a first down.",
+                    "Roughing the passer, face mask, unnecessary roughness" to "15 yards and a first down.",
                 )),
             ),
         ),
@@ -707,8 +726,9 @@ object ClinicLessons {
             ClinicPage(
                 "4th down",
                 listOf(
-                    "Go for it, punt or kick. Your staff gives advice, but it's your call. Field goals get much harder past about 50 yards, and the kicker's ratings matter.",
-                    "Short yardage near midfield is often worth going for, especially when you're behind late.",
+                    "Go for it, punt or kick. Your staff gives advice, but it's your call.",
+                    "Kicks work like real college kicking: almost automatic inside 30 yards, about 85% from the 30s, about two in three from the 40s, and a coin flip past 50. A strong, accurate kicker adds a few yards of range, and wind, cold and rain take some away. Extra points go in about 98% of the time.",
+                    "Short yardage near midfield is often worth going for, especially when you're behind late. Computer coaches go for it about twice a game, like real ones: 4th and short past midfield, and 4th and a few in the no-man's-land between punting and field goal range.",
                 ),
             ),
             ClinicPage(
@@ -1164,12 +1184,31 @@ object ClinicLessons {
             ClinicPage(
                 "Climbing the ladder",
                 listOf(
-                    "Wins, titles, unit rankings and player growth raise your reputation. Good coordinators get head coaching offers.",
+                    "Your reputation (0 to 100) is what the country thinks of you. Good coordinators get head coaching offers, and the biggest head coaching jobs only call coaches with big names.",
                     "As head coach you hire coordinators within a budget. Their ratings drive their play calling, advice and recruiting. Great ones get hired away after big seasons. A cheaper replacement can always be hired.",
                 ),
             ),
+            ClinicPage(
+                "Reputation and prestige",
+                listOf(
+                    "Each season gets a grade out of 100: the size of the job, how far you beat what the program should win, and what you won. 7-5 at a small school is a good year; 7-5 at a blue blood is a bad one. Coordinators get a bit less of the credit.",
+                    "Reputation moves part of the way toward your last four grades (the newest count most), plus a little for every title. A solid coach settles where the resume says, gains slow down near the top, and only titles keep you in the 90s. A bad year costs more than a good year gains, but rings soften the fall.",
+                    "School prestige drifts toward where the program finished and its long-term brand. Blue bloods survive a down year, and it takes years of winning to turn a middle program into a power.",
+                ),
+                Table(listOf(
+                    "40s" to "Unknown coordinator",
+                    "60s" to "Solid head coach",
+                    "80s" to "Big-time winner",
+                    "90s" to "Titles on the resume",
+                )),
+            ),
         ),
         quiz = listOf(
+            ClinicQuestion(
+                "You've had four good seasons in a row but no title. Where does your reputation settle?",
+                listOf("It keeps climbing to 100", "Around your season grades, short of the top", "It resets every year"), 1,
+                "Reputation follows your recent resume. Gains slow near the top, and the 90s take titles.",
+            ),
             ClinicQuestion(
                 "What makes job offers better?",
                 listOf("Reputation", "Simming every game", "A bigger NIL budget"), 0,

@@ -55,8 +55,9 @@ The side you don't control is run by an AI coordinator with its own ratings and 
 - **Difficulty setting** (decided): Relaxed / Normal / Ruthless / Firing off.
 
 ## Moving up and moving schools
-- **Reputation** score grows with wins, titles, unit rankings and player development.
-- After the season, schools with openings send offers based on reputation vs. school prestige.
+- **Reputation** (0-100, `season/Reputation.kt`) is what the country thinks of you now, not a running total. Each season gets a grade (0-100): job size (prestige), wins over what the program should win, record, conference title, playoff and playoff wins, national title, final ranking, goals; coordinators get ~85% of the credit. Only a national title earns above 94. Reputation moves 40% of the way up (50% down) toward the last four grades weighted 4-3-2-1, plus a legacy bonus for titles. A solid coach settles where the resume says; the 90s need titles. In-season bumps (press conferences, storylines) shrink above 50 and vanish at 90+.
+- **Prestige** (5-99) drifts each offseason: 80% last year, 12% this season's national finish (on the prestige ladder), 8% long-term brand, then the order is laid halfway back onto the data pack's prestige ladder so the country keeps its real shape.
+- After the season, schools with openings send offers based on reputation vs. school prestige. Head coaches reach jobs up to 12 prestige points above their reputation; coordinators up to 20.
 - Coordinators who perform well get HC offers. HCs can be offered bigger jobs.
 - As HC, your coordinators may leave for HC jobs elsewhere; you hire replacements from a pool of AI coaches (ratings, scheme, salary vs. staff budget).
 

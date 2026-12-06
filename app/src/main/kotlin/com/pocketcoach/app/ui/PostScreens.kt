@@ -162,7 +162,12 @@ fun ReviewScreen(vm: AppViewModel) {
                     else "The boss is pleased. Your job is safe.",
                     style = FoType.bodyStrong.copy(color = if (c.fired) Fo.Bad else Fo.Text),
                 )
-                KeyValue("Reputation", "${c.reputation} / 100")
+                val rec = c.history.lastOrNull { it.season == c.season }
+                if (rec != null && rec.grade >= 0 && rec.reputationBefore >= 0) {
+                    KeyValue("Season grade", "${rec.grade} / 100")
+                    val diff = c.reputation - rec.reputationBefore
+                    KeyValue("Reputation", "${rec.reputationBefore} → ${c.reputation} (${if (diff >= 0) "+" else ""}$diff)")
+                } else KeyValue("Reputation", "${c.reputation} / 100")
             }
             SectionLabel("Final top 10")
             PcCard(Modifier.fillMaxWidth()) {

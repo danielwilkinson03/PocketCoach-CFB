@@ -28,8 +28,10 @@ object Jobs {
                 result += JobOffer(it.id, Role.HC, "They want you to run the whole program.")
             }
         }
-        // Bigger programs in the same role.
-        pool.filter { it.prestige in (current + 3)..(rep + 25) }.shuffled(rng).take(if (rep >= 40) 2 else 1).forEach {
+        // Bigger programs in the same role. Big head coaching jobs only call coaches with a big name; a hot
+        // coordinator can jump a little further because the head coach's name is on the program.
+        val reach = if (c.role == Role.HC) 12 else 20
+        pool.filter { it.prestige in (current + 3)..(rep + reach) }.shuffled(rng).take(if (rep >= 40) 2 else 1).forEach {
             result += JobOffer(it.id, c.role, "A step up: bigger stage, bigger expectations.")
         }
         return result.distinctBy { it.teamId }.take(3)

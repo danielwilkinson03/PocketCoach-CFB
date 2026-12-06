@@ -541,7 +541,8 @@ class QaSimRegressionTest {
                 fouls++
                 assertTrue(p.text.contains("5 yards") || p.text.contains("10 yards"), p.text)
                 val from = Regex("from the (\\d+)").find(p.text)!!.groupValues[1].toInt()
-                assertTrue(from in 8..33, p.text)
+                // 5 or 10 back from wherever the try was (a defensive foul before it can move it as close as the 1).
+                assertTrue(from in 6..33, p.text)
                 assertEquals(PlayKind.PAT, g.plays[k + 1].kind, "the try is snapped again after: ${p.text}")
             }
             if (found) assertEquals(fingerprint(g), fingerprint(GameSim.replay(setup(TeamSide.AWAY, true, true, true, seed, st), g.actions.toList())))

@@ -176,6 +176,17 @@ show. Nothing on screen is invented after the fact.
   tests over hundreds of simulated games (`SimRealismTest`): about 26-28 points,
   62% completions and 2-3 sacks per team in an even game; an elite team beats a
   bottom team or FCS school by about 45 (like 52-3), not by 100+.
+- **Season averages (December 2026, Daniel asked for "as realistic as possible"):**
+  across random FBS matchups a team averages what real FBS teams did in 2024
+  (cfbstats.com national totals): about 28 points, 67 plays (36 runs, 31 passes),
+  5.8 yards a play, 40% on 3rd down, about 2 fourth-down tries, 4 punts, 1.6 field
+  goal tries at about 76-80%, 98% extra points, 6 penalties for about 50 yards,
+  2 sacks and 1.3 turnovers. `SimRealismTest.seasonAveragesMatchRealFbs` checks
+  each one. Computer offenses run first on 1st and 10 and short yardage and throw
+  on 3rd and long. Sacks count as rushes in the box score (NCAA rule). Penalties
+  include false starts, illegal formations, offside, holding, pass interference
+  both ways, defensive holding and personal fouls, with NCAA yardage. Box scores
+  made up for games you don't play use the same averages.
 
 ## Weather and stadium pulse (decided, December 2026)
 Daniel approved weather and crowd noise plus extra road-game pressure, as realistic as possible

@@ -213,7 +213,8 @@ class PlayResolver(
         val bigDown = ctx.down >= 3
         val noise = ctx.hostileCrowd
         val silentCut = if (ctx.silentCount) 0.4 else 1.0
-        val falseStart = 0.010 + noise * (if (bigDown) 0.03 else 0.012) * silentCut
+        // Flag rates are tuned so a game has about 6 accepted penalties a team, like real FBS games (2024: 6.0 for 52 yards).
+        val falseStart = 0.017 + noise * (if (bigDown) 0.03 else 0.012) * silentCut
         if (chance(falseStart)) {
             val loud = noise >= 0.55
             return PlayResult(
@@ -229,10 +230,18 @@ class PlayResolver(
                 durationSeconds = 0, anim = null, penalty = Penalty("Delay of game", -5, onOffense = true),
             )
         }
-        if (chance(0.008)) {
+        if (chance(0.005)) {
+            val what = if (chance(0.5)) "Illegal formation" else "Illegal shift"
             return PlayResult(
-                PlayType.PENALTY, 5, "Offside on the defense, 5 yards.", clockStops = true,
-                durationSeconds = 0, anim = null, penalty = Penalty("Offside", 5, onOffense = false),
+                PlayType.PENALTY, -5, "$what on the offense, 5 yards.", clockStops = true,
+                durationSeconds = 0, anim = null, penalty = Penalty(what, -5, onOffense = true),
+            )
+        }
+        if (chance(0.015)) {
+            val what = listOf("Offside", "Encroachment", "Neutral zone infraction")[rng.nextInt(3)]
+            return PlayResult(
+                PlayType.PENALTY, 5, "$what on the defense, 5 yards.", clockStops = true,
+                durationSeconds = 0, anim = null, penalty = Penalty(what, 5, onOffense = false),
             )
         }
 
@@ -244,23 +253,49 @@ class PlayResolver(
             if (m == null || r.anim == null) r else r.copy(anim = withMotion(r.anim, m, off, ctx.call.flipped))
         }
 
-        if (result.type != PlayType.PENALTY && chance(0.035)) {
-            val holding = !play.isPass || chance(0.6)
-            return if (holding && result.yards > 0) {
-                result.copy(
-                    type = PlayType.PENALTY, yards = -10, text = "Holding on the offense wipes it out. 10-yard penalty.",
-                    clockStops = true, penalty = Penalty("Holding", -10, onOffense = true),
-                )
-            } else if (play.isPass && result.type == PlayType.INCOMPLETE) {
-                val y = (8 + rng.nextInt(15)).coerceAtMost(99 - ctx.ballOn)
-                result.copy(
-                    type = PlayType.PENALTY, yards = y, text = "Pass interference on the defense! $y yards and a first down.",
-                    clockStops = true, penalty = Penalty("Pass interference", y, onOffense = false, automaticFirst = true),
-                )
-            } else result
+        return afterTheSnapFlags(ctx, result)
+    }
+
+    /**
+     * Fouls during the play. Accepted only when they help the other side, like the real thing: holding on a run
+     * that lost yards is declined. NCAA yardage: holding 10 from the spot of the snap, defensive pass interference
+     * up to 15 and a first down, offensive pass interference 15, defensive holding 5 and a first down,
+     * personal fouls 15 (and a first down against the defense).
+     */
+    private fun afterTheSnapFlags(ctx: PlayContext, result: PlayResult): PlayResult {
+        if (result.type == PlayType.PENALTY || result.type == PlayType.INTERCEPTION || result.type == PlayType.FUMBLE_LOST) return result
+        val play = ctx.call.play
+        val td = ctx.ballOn + result.yards >= 100
+        val roomToGoal = 99 - ctx.ballOn
+        fun flag(type: Penalty, text: String) = result.copy(type = PlayType.PENALTY, yards = type.yards, text = text, clockStops = true, penalty = type)
+        // Offensive holding: wipes out a gain.
+        if (result.yards > 0 && chance(if (play.isPass) 0.028 else 0.033)) {
+            return flag(Penalty("Holding", -10, onOffense = true), "Holding on the offense wipes it out. 10-yard penalty.")
+        }
+        if (play.isPass) {
+            if (result.type == PlayType.INCOMPLETE && chance(0.06)) {
+                val y = (8 + rng.nextInt(15)).coerceAtMost(15).coerceAtMost(roomToGoal)
+                return flag(Penalty("Pass interference", y, onOffense = false, automaticFirst = true), "Pass interference on the defense! $y yards and a first down.")
+            }
+            if (result.type == PlayType.PASS_COMPLETE && !td && chance(0.008)) {
+                return flag(Penalty("Offensive pass interference", -15, onOffense = true), "Offensive pass interference wipes out the catch. 15 yards.")
+            }
+            if ((result.type == PlayType.INCOMPLETE || result.type == PlayType.SACK || result.yards < 5) && chance(0.012)) {
+                val y = 5.coerceAtMost(roomToGoal)
+                return flag(Penalty("Defensive holding", y, onOffense = false, automaticFirst = true), "Defensive holding. 5 yards and a first down.")
+            }
+            if (result.type == PlayType.INCOMPLETE && chance(0.025)) {
+                val y = 15.coerceAtMost(roomToGoal)
+                return flag(Penalty("Roughing the passer", y, onOffense = false, automaticFirst = true), "Roughing the passer! 15 yards and a first down.")
+            }
+        } else if (result.yards <= 2 && !td && chance(0.012)) {
+            val y = 15.coerceAtMost(roomToGoal)
+            val what = if (chance(0.5)) "Face mask" else "Unnecessary roughness"
+            return flag(Penalty(what, y, onOffense = false, automaticFirst = true), "$what on the defense. 15 yards and a first down.")
         }
         return result
     }
+
 
     /**
      * Pre-snap motion: hold everyone still while the man in motion jogs from where he first lined up
@@ -425,12 +460,12 @@ class PlayResolver(
             else -> 2.8
         }
         val mean = if (shortYardage) 1.9 + 0.5 * trench + 0.3 * edge
-        else 4.1 + 1.1 * (edge + shadeBonus) + 0.85 * trench + 0.6 * skillGap
+        else 4.8 + 1.1 * (edge + shadeBonus) + 0.85 * trench + 0.6 * skillGap
         var yards = (mean + gauss() * (if (shortYardage) 1.4 else spread)).roundToInt()
         val tflP = (if (rd.scheme == RunScheme.OUTSIDE) 0.08 else 0.055) - 0.02 * trench - 0.02 * edge
         if (!shortYardage && chance(tflP)) yards = -rng.nextInt(1, 4)
         val safetySpeed = def.filter { it.label == "S" }.map { it.player.ratings.speed }.average()
-        val breakP = (0.035 + 0.02 * (edge + shadeBonus) + soft((cr.speed - safetySpeed) / 350.0 + (cr.elusiveness - tackleD) / 450.0, 0.04) + 0.01 * skillGap +
+        val breakP = (0.04 + 0.02 * (edge + shadeBonus) + soft((cr.speed - safetySpeed) / 350.0 + (cr.elusiveness - tackleD) / 450.0, 0.04) + 0.01 * skillGap +
             (if (rd.scheme == RunScheme.OUTSIDE) 0.01 else 0.0)).coerceIn(0.005, 0.18) * ctx.conditions.footing
         val broke = !shortYardage && yards > 3 && chance(breakP)
         if (broke) yards += 8 + (rng.nextDouble() * rng.nextDouble() * 70).toInt()
@@ -443,7 +478,7 @@ class PlayResolver(
         }
         yards = clampYards(ctx, yards)
 
-        val fumble = chance(0.011 * (1.0 + soft((70 - cr.carrying) / 60.0, 0.35)) * (if (ctx.defCall == DefCall.RUN_STUFF) 1.2 else 1.0) * ctx.conditions.fumbleMult(ctx.offenseIsAway)) || botched
+        val fumble = chance(0.009 * (1.0 + soft((70 - cr.carrying) / 60.0, 0.35)) * (if (ctx.defCall == DefCall.RUN_STUFF) 1.2 else 1.0) * ctx.conditions.fumbleMult(ctx.offenseIsAway)) || botched
         val td = ctx.ballOn + yards >= 100
         val outOfBounds = !td && !fumble && abs(holeX) > 5f && yards > 4 && chance(if (ctx.hurryUp) 0.5 else 0.25)
         val bigHit = chance(0.12) || (yards <= 0 && chance(0.3))
@@ -867,11 +902,11 @@ class PlayResolver(
             val dc = ctx.defCall
             var yac = when {
                 screen -> 4.0 + gauss() * 5 + (if (dc == DefCall.BLITZ) 9.0 else 0.0) + (if (dc == DefCall.RUN_STUFF) -2.0 else 0.0)
-                depth < 6 -> 2.5 + gauss() * 3
-                depth < 15 -> 3.0 + gauss() * 3.5
+                depth < 6 -> 3.5 + gauss() * 3
+                depth < 15 -> 3.8 + gauss() * 3.5
                 else -> 4.0 + gauss() * 8
             } + soft((rr.elusiveness + rr.speed - cover.player.ratings.tackling - cover.player.ratings.speed) / 25.0, 1.5)
-            if (chance(0.04 + pick.open * 0.02 + (rr.speed - 80) / 400.0)) yac += 10 + rng.nextDouble() * rng.nextDouble() * 60
+            if (chance(0.05 + pick.open * 0.02 + (rr.speed - 80) / 400.0)) yac += 10 + rng.nextDouble() * rng.nextDouble() * 60
             if (!dp.man && depth >= 15) yac -= 2
             var total = (depth + yac.coerceAtLeast(0.0) * ctx.conditions.footing).roundToInt()
             // Hook and ladder: the catcher pitches to a teammate running past him.

@@ -196,12 +196,12 @@ object Media {
         m.pledge?.let { p ->
             if (ctx.won) {
                 c.hotSeat = (c.hotSeat + p.winHotSeat).coerceIn(0, 100)
-                c.reputation = (c.reputation + p.winReputation).coerceIn(0, 100)
+                Reputation.nudge(c, p.winReputation)
                 boostRecruits(c, p.winRecruiting, 0)
                 c.news.add(0, "Promise kept: \"${p.text}\" ${c.userTeam.school} delivered.")
             } else {
                 c.hotSeat = (c.hotSeat + p.loseHotSeat).coerceIn(0, 100)
-                c.reputation = (c.reputation + p.loseReputation).coerceIn(0, 100)
+                Reputation.nudge(c, p.loseReputation)
                 c.chemistry = (c.chemistry + p.loseChemistry).coerceIn(0, 100)
                 c.news.add(0, "Promise broken: fans throw \"${p.text}\" back at the ${c.role.label}.")
             }
@@ -357,7 +357,7 @@ object Media {
         q.answered = answerIndex
         c.chemistry = (c.chemistry + a.chemistry).coerceIn(0, 100)
         c.hotSeat = (c.hotSeat + a.hotSeat).coerceIn(0, 100)
-        c.reputation = (c.reputation + a.reputation).coerceIn(0, 100)
+        Reputation.nudge(c, a.reputation)
         boostRecruits(c, a.recruiting, a.playingTimeRecruits)
         a.playerId?.let { setMorale(c, it, a.playerMorale) }
         a.otherPlayerId?.let { setMorale(c, it, a.otherMorale) }
@@ -495,12 +495,12 @@ object Media {
                     if (line != null && bigGame(p.position, line)) {
                         s.stage++
                         s.quietWeeks = 0
-                        c.reputation = (c.reputation + 1).coerceAtMost(100)
+                        Reputation.nudge(c, 1)
                         s.chapters += "Another big day: ${statText(line)}. Season: ${plural(s.yards, "yard")}, ${s.touchdowns} TD."
                         if (s.stage >= 4) {
                             s.active = false
                             s.chapters += "${p.name} is the Heisman front-runner. Recruits across the country are watching your program."
-                            c.reputation = (c.reputation + 3).coerceAtMost(100)
+                            Reputation.nudge(c, 3)
                             setMorale(c, p.id, 1)
                             boostRecruits(c, 25, 0)
                             report(c, "${p.name} is the Heisman front-runner", s.chapters.last(), big = true)

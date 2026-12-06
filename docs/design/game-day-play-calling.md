@@ -273,10 +273,9 @@ All of it lives in `AiCoach`; the same logic powers your staff's advice.
   Hail Mary from just out of range on the last snap; the defense drops everyone
   deep against it, keeps everything in front late in the first half, and loads
   the box when behind late against a team running the clock.
-- Calibrated to real FBS numbers (2024-25 seasons): about 1.8-2 fourth-down tries
-  per team per game converted ~53%, ~1.7 field goal tries. Punts run a little
-  high (about 5.4 vs 4.2 real) because of how often drives stall in the sim, which
-  belongs to overall play realism.
+- Calibrated to real FBS numbers (2024-25 seasons), together with the stats
+  realism tuning: about 1.8-2 fourth-down tries per team per game (real 1.9),
+  about 4.2 punts (real 4.1) and 1.3-1.6 field goal tries (real 1.6).
 
 ## Special teams
 Kickoffs, punts and field goals are mostly automatic. The player decides

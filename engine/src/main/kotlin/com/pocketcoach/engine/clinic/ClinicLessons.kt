@@ -65,8 +65,11 @@ object ClinicLessons {
             ClinicPage(
                 "Keep your job",
                 listOf(
-                    "Your boss sets 2 or 3 goals each season. Results move the hot seat meter on the Week screen.",
-                    "Miss your goals two years running and you can be fired. Win and your reputation brings better job offers.",
+                    "Your boss sets 2 or 3 goals each season, sized to your roster: a game-by-game projection of your schedule, plus what the job demands.",
+                    "Big jobs expect more than the projection: a blue blood must make the playoff, a contender must beat its projection. Rebuilding jobs ask for less and give you time.",
+                    "Head coaches are also judged on the rivalry game. Coordinators are judged on wins and their own unit's points.",
+                    "Results move the hot seat meter on the Week screen. Losing as a big favorite hurts most, an upset win helps most, and big jobs react harder.",
+                    "Miss your goals two years running and you can be fired (three at a rebuilding job on Normal). Your first season at a new job is a honeymoon unless firing is set to Ruthless.",
                     "If you're fired you must move on: at least three smaller programs make offers, and if you don't pick one you take the first.",
                 ),
             ),

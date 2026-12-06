@@ -44,9 +44,14 @@ Offseason depth (decided): **full calendar from the start**. Every phase above i
 The side you don't control is run by an AI coordinator with its own ratings and scheme.
 
 ## Job security
-- Each season the boss sets **2-3 goals** sized to the program (e.g. "win 8 games", "beat our rival", "top-30 offense").
-- A **hot seat meter** moves with results during the season and with goals at season end.
-- Missing goals two years in a row puts you at real risk of being fired. If fired, you get offers from weaker programs.
+- Each season the boss sets **2-3 goals** sized to the roster and the job (decided December 2026: realistic, and high-level jobs carry high expectations):
+  - The boss projects the regular season game by game from both teams' ratings (the same numbers as the matchup panel). Each goal shows that projection.
+  - **Job level** comes from school prestige: Blue-blood (85+), Contender (70+), Solid (45+), Rebuilding. Bigger jobs ask for more than the projection (blue blood +1 win, contender +0.5, solid even, rebuilding -0.5).
+  - HC: win total; "make the playoff" at blue bloods and contenders projected for 9+ wins, otherwise a conference-win total; "beat our rival" when the schedule has a named rivalry (rebuilding jobs skip a rival they have under a 35% chance to beat).
+  - OC / DC: win total plus points scored / allowed per game against the projection (blue blood 2 points better, contender 1, solid 0.5).
+- A **hot seat meter** moves after each game by how surprising the result was (a loss as a big favorite hurts most, an upset win helps most), plus, for coordinators, their unit's points against the projection. Bigger jobs move it harder (blue blood 1.35x, rebuilding 0.8x).
+- At season end it moves with goals met and missed and with wins against the projection.
+- Missing most goals two years in a row puts you at real risk of being fired. A first season at a new job is a honeymoon (no firing) except on Ruthless, where a blue blood can still fire you. Normal gives a rebuilding job three years; Relaxed gives three years everywhere except blue bloods (two). If fired, you get offers from weaker programs.
 - **Difficulty setting** (decided): Relaxed / Normal / Ruthless / Firing off.
 
 ## Moving up and moving schools

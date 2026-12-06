@@ -384,11 +384,11 @@ object Pros {
             if (yours) {
                 val tag = "former ${c.info(p.school).abbr} ${p.position.label} ${p.name}"
                 if (l.honors and MVP != 0) news += "NFL MVP: your $tag (${teamName(p.team)})."
-                else if (l.honors and POY != 0) news += "${if (p.position.side == Side.DEFENSE) "Defensive" else "Offensive"} Player of the Year: your $tag."
-                if (l.honors and ROY != 0) news += "Rookie of the Year: your $tag."
-                if (l.honors and ALL_PRO != 0) news += "First-team All-Pro: your $tag."
-                else if (l.honors and PRO_BOWL != 0) news += "Pro Bowl: your $tag."
-                if (l.honors and RING != 0) news += "Super Bowl ring for your $tag."
+                else if (l.honors and POY != 0) news += endSentence("${if (p.position.side == Side.DEFENSE) "Defensive" else "Offensive"} Player of the Year: your $tag")
+                if (l.honors and ROY != 0) news += endSentence("Rookie of the Year: your $tag")
+                if (l.honors and ALL_PRO != 0) news += endSentence("First-team All-Pro: your $tag")
+                else if (l.honors and PRO_BOWL != 0) news += endSentence("Pro Bowl: your $tag")
+                if (l.honors and RING != 0) news += endSentence("Super Bowl ring for your $tag")
             }
             // Contracts: rookie deals run 4 years (5 for first-rounders); then free agency.
             p.contractYearsLeft--

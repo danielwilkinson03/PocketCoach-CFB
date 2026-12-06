@@ -102,6 +102,7 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
         const val KICK = 13
         /** The user's field goal on 1st to 3rd down (see [GameSim.kickFieldGoalEarly]). */
         const val EARLY_FG = 14
+        const val KNEEL = 15; const val SPIKE = 16; const val BLEED = 17
     }
 }
 
@@ -177,6 +178,9 @@ class GameSim(val setup: GameSetup) {
                     GameAction.SILENT -> g.setSilentCount(a.flag)
                     GameAction.KICK -> g.decideKickoff(KickoffChoice.entries[a.n])
                     GameAction.EARLY_FG -> g.kickFieldGoalEarly(a.elapsed)
+                    GameAction.KNEEL -> g.submitKneel(a.elapsed)
+                    GameAction.SPIKE -> g.submitSpike(a.elapsed)
+                    GameAction.BLEED -> g.bleedAndTimeout()
                 }
             }
             return g
@@ -248,7 +252,23 @@ class GameSim(val setup: GameSetup) {
     var awayScore = 0; private set
     var homeTimeouts = 3; private set
     var awayTimeouts = 3; private set
-    var clockRunning = false; private set
+    var clockRunning = false
+        private set(v) { field = v; readyClock = false }
+    /**
+     * The clock was stopped for an administrative reason (moving the chains after a first down in the last two
+     * minutes, a 10-second runoff) and starts again on the ready-for-play signal: it is running, but the offense
+     * gets a 25-second play clock.
+     */
+    private var readyClock = false
+
+    /** Seconds on the play clock for the coming snap: 40 when the clock kept running after the last play, else 25. */
+    val playClockSeconds get() = if (clockRunning && !readyClock) 40 else 25
+
+    /**
+     * Where the running game clock stops on its own before the snap: 2:00 for the two-minute timeout (college
+     * football since 2024), else 0. The screen's live clock stops here too.
+     */
+    fun clockFloor(): Int = if (overtime == 0 && (quarter == 2 || quarter == 4) && clock > TWO_MINUTE_MARK) TWO_MINUTE_MARK else 0
     var overtime = 0; private set
     val log = mutableListOf<String>()
     /** Every input so far, so a game in progress can be saved and rebuilt exactly (see [replay]). */
@@ -485,9 +505,18 @@ class GameSim(val setup: GameSetup) {
             if (AiCoach.fourthDown(this) != FourthDownChoice.GO) return Pending.Auto
             forcedGo = true
         }
+        // A computer offense kneeling or spiking needs no defensive call.
+        if (aiClockPlay() != null) return Pending.Auto
         if (!userControlsSnap()) return Pending.Auto
         prepareSnap()
         return callPending()
+    }
+
+    /** The computer offense's kneel-down or spike for this snap, if it wants one (never on a snap the user calls). */
+    private fun aiClockPlay(): AiCoach.ClockPlay? {
+        if (phase != Phase.SCRIMMAGE || twoPointTry) return null
+        if (userOnOffense && userControlsSnap()) return null
+        return AiCoach.clockPlay(this)
     }
 
     /** The play-call screen for the prepared snap (scrimmage down or two-point try). */
@@ -726,6 +755,129 @@ class GameSim(val setup: GameSetup) {
         return runScrimmage(aiOffCall!!, play, look, true)
     }
 
+    // ---------- clock management ----------
+
+    /** On a scrimmage down the user calls on offense (not a two-point try). */
+    private fun userOffenseSnap() = awaiting is Pending.OffenseCall && phase == Phase.SCRIMMAGE && !twoPointTry
+
+    /** Spiking is offered while the clock runs in regulation, before 4th down. */
+    val canSpike get() = phase == Phase.SCRIMMAGE && !twoPointTry && clockRunning && overtime == 0 && down < 4 && clock > 1
+
+    /**
+     * Run the clock down to 0:03 and call timeout: head coach only, with a timeout left, the clock running and
+     * close enough to 0:03 that the play clock gets it there.
+     */
+    val canBleed get() = phase == Phase.SCRIMMAGE && !twoPointTry && userOnOffense && setup.userBigDecisions && overtime == 0 &&
+        clockRunning && clock > BLEED_TO + 1 && clock - BLEED_TO < playClockSeconds && timeouts(possession) > 0
+
+    /** True when kneeling on every down left runs out the clock, whatever the defense does with its timeouts. */
+    val kneelEndsIt get() = phase == Phase.SCRIMMAGE && !twoPointTry && overtime == 0 &&
+        (quarter == 2 || quarter == 4) && AiCoach.canKneelOut(this)
+
+    /** Victory formation: the quarterback takes a knee. With the clock running, the play clock runs all the way down first. */
+    fun submitKneel(elapsed: Int): SnapOutcome {
+        if (!userOffenseSnap()) return ignoredInput()
+        awaiting = null
+        actions += GameAction(GameAction.KNEEL, elapsed = elapsed)
+        prepareSnap()
+        // The other sideline can still stop the clock first.
+        AiCoach.maybeTimeout(this)?.let { side -> timeoutInner(side) }
+        runOffPreSnap(max(elapsed, playClockSeconds - 1))
+        expiredBeforeSnap()?.let { return it }
+        return kneel(user = true)
+    }
+
+    /** Spike the ball: a quick snap thrown into the ground. It costs a down and stops the clock. */
+    fun submitSpike(elapsed: Int): SnapOutcome {
+        if (!userOffenseSnap() || !canSpike) return ignoredInput()
+        awaiting = null
+        actions += GameAction(GameAction.SPIKE, elapsed = elapsed)
+        runOffPreSnap(max(elapsed, SPIKE_SETUP_SECONDS))
+        expiredBeforeSnap()?.let { return it }
+        return spike(user = true)
+    }
+
+    /**
+     * Let the clock run down to 0:03 (as far as the play clock allows), then call timeout, so there is time for one
+     * last play or kick. Returns false when it isn't allowed now.
+     */
+    fun bleedAndTimeout(): Boolean {
+        if (!userOffenseSnap() || !canBleed) return false
+        actions += GameAction(GameAction.BLEED)
+        awaiting = null
+        bleed(possession)
+        return true
+    }
+
+    /** Run the clock to 0:03 and call timeout (stops early at the two-minute timeout, which saves the timeout). */
+    private fun bleed(side: TeamSide) {
+        val from = clock
+        runOffPreSnap(clock - BLEED_TO)
+        val t = "${team(side).info.abbr} lets the clock run from ${fmtClock(from)} to ${fmtClock(clock)}."
+        log += t
+        if (clockRunning) timeoutInner(side)
+    }
+
+    /** One snap that isn't a called play (kneel or spike): the shared bookkeeping. */
+    private fun clockSnap(user: Boolean, kneel: Boolean): SnapOutcome {
+        if (drive == null) openDrive()
+        val b = snapshot()
+        val beforeBall = ballOn
+        val beforePoss = possession
+        val clockBefore = clock
+        val wasDown = down
+        clearPrepared()
+        forcedGo = false
+        fourthSuggested = false
+        drive?.let { it.plays++ }
+        val ts = stats(possession)
+        ts.plays++
+        drivePlays++
+        val qb = offenseTeam.qb
+        val line = playerStats.getOrPut(qb.id) { StatLine() }
+        val events = mutableSetOf<GameEvent>()
+        var text: String
+        val yards: Int
+        if (kneel) {
+            yards = if (ballOn > 1) -1 else 0
+            clock = max(0, clock - KNEEL_SECONDS)
+            line.rushAtt++; line.rushYds += yards
+            ts.rushAtt++; ts.rushYds += yards
+            ballOn += yards
+            distance -= yards
+            text = "${qb.shortName} takes a knee."
+            clockRunning = overtime == 0
+        } else {
+            yards = 0
+            clock = max(0, clock - 1)
+            line.passAtt++
+            ts.passAtt++
+            events += GameEvent.INCOMPLETE
+            text = "${qb.shortName} spikes it to stop the clock at ${fmtClock(clock)}."
+            clockRunning = false
+        }
+        down++
+        if (wasDown == 3) ts.thirdAtt++
+        if (wasDown == 4) ts.fourthAtt++
+        if (down > 4) {
+            text += " Turnover on downs."
+            events += GameEvent.TURNOVER
+            closeDrive("Downs")
+            changePossession(100 - ballOn)
+            clockRunning = false
+        } else if (clockRunning && crossedTwoMinutes(clockBefore)) {
+            clockRunning = false
+            text += " Two-minute timeout."
+        }
+        log += text
+        record(b, PlayKind.SCRIMMAGE, text, events, if (kneel) PlayType.RUN else PlayType.INCOMPLETE, yards, null, user)
+        val end = endOfPeriodIfNeeded(null)
+        return SnapOutcome(listOfNotNull(text, end?.text).joinToString(" "), null, events + (end?.events ?: emptySet()), beforeBall, beforePoss, user)
+    }
+
+    private fun kneel(user: Boolean) = clockSnap(user, kneel = true)
+    private fun spike(user: Boolean) = clockSnap(user, kneel = false)
+
     /** What an input returns when the game wasn't waiting for it: nothing happened and nothing was recorded. */
     private fun ignoredInput() = SnapOutcome("", null, emptySet(), ballOn, possession, false, ignored = true)
 
@@ -868,24 +1020,86 @@ class GameSim(val setup: GameSetup) {
         if (!awaitingCall()) return ignoredInput()
         awaiting = null
         actions += GameAction(GameAction.DELAY)
+        // The whole play clock ran off the game clock (stopping at the two-minute timeout).
+        val wasRunning = clockRunning
+        runOffPreSnap(playClockSeconds)
+        expiredBeforeSnap()?.let { return it }
+        val running = wasRunning && clockRunning
         val b = snapshot()
         val before = ballOn
         // Five yards, or half the distance to the goal when that's less.
         ballOn = if (ballOn - 5 < 1) max(1, ballOn / 2) else ballOn - 5
         distance += before - ballOn
         clockRunning = false
-        val t = "Delay of game, 5 yards."
-        log += t
+        var t = "Delay of game, 5 yards."
         stats(possession).let { it.penalties++; it.penaltyYds += before - ballOn }
+        if (running) tenSecondRunoff()?.let { t += " $it" }
+        log += t
         record(b, PlayKind.PENALTY, t, setOf(GameEvent.PENALTY))
-        return SnapOutcome(t, null, setOf(GameEvent.PENALTY), before, possession, true)
+        val end = endOfPeriodIfNeeded(null)
+        if (end != null) clearPrepared()
+        return SnapOutcome(listOfNotNull(t, end?.text).joinToString(" "), null, setOf(GameEvent.PENALTY) + (end?.events ?: emptySet()), before, possession, true)
     }
 
     private fun applyPreSnapRunoff(tempo: Tempo, elapsed: Int) {
-        if (!clockRunning || overtime > 0) return
         val min = when (tempo) { Tempo.HURRY -> 6; Tempo.NORMAL -> 12; Tempo.MILK -> 36 }
-        val runoff = max(elapsed, min).coerceAtMost(clock)
-        clock -= runoff
+        runOffPreSnap(max(elapsed, min))
+    }
+
+    /**
+     * The game clock runs while the offense gets set: at most what the play clock allows, and it stops at the
+     * two-minute timeout. Does nothing while the clock is stopped.
+     */
+    private fun runOffPreSnap(seconds: Int) {
+        if (!clockRunning || overtime > 0) return
+        val floor = clockFloor()
+        clock -= seconds.coerceIn(0, playClockSeconds - 1).coerceAtMost(clock - floor)
+        if (floor > 0 && clock == floor) twoMinuteTimeout()
+    }
+
+    /** College football's two-minute timeout: the clock stops at 2:00 of each half. */
+    private fun twoMinuteTimeout() {
+        clockRunning = false
+        val t = "Two-minute timeout."
+        log += t
+        record(snapshot(false), PlayKind.TIMEOUT, t, emptySet())
+    }
+
+    /** A play that ran the clock across 2:00 of a half: the clock stops after it for the two-minute timeout. */
+    private fun crossedTwoMinutes(clockBefore: Int): Boolean =
+        overtime == 0 && (quarter == 2 || quarter == 4) && clockBefore > TWO_MINUTE_MARK && clock in 1..TWO_MINUTE_MARK
+
+    /** The clock ran out while the offense got set (the play clock was longer than the game clock). */
+    private fun expiredBeforeSnap(): SnapOutcome? {
+        if (clock > 0 || overtime > 0) return null
+        clockRunning = false
+        clearPrepared()
+        return endOfPeriodIfNeeded("Time runs out.") ?: SnapOutcome("Time runs out.", null, emptySet(), ballOn, possession, true)
+    }
+
+    /** Whether the computer makes this team's timeout calls (it doesn't when the user is the head coach). */
+    /** The computer manages this side's timeouts unless the user's head coach does (in a quick sim nobody can, so the computer does). */
+    internal fun aiOwnsTimeouts(side: TeamSide) = !(setup.userBigDecisions && side == setup.userSide && mode != PlayMode.QUICK_SIM)
+
+    /**
+     * The college 10-second runoff: an offensive foul that stops a running clock in the last minute of a half lets
+     * the defense take 10 seconds off. The defense declines when the clock is on the offense's side (late in the
+     * game while trailing); a computer offense saves the time with a timeout when it needs it. Afterwards the clock
+     * starts on the ready signal. Returns the line for the play-by-play, or null when the rule didn't apply.
+     */
+    private fun tenSecondRunoff(): String? {
+        if (overtime > 0 || (quarter != 2 && quarter != 4) || clock !in 1..60) return null
+        val offense = possession
+        val lead = score(offense) - score(offense.other())
+        if (quarter == 4 && lead > 0) return null
+        if (timeouts(offense) > 0 && aiOwnsTimeouts(offense) && (quarter == 2 || lead <= 0) && clock > 10) {
+            timeoutInner(offense)
+            return "${team(offense).info.abbr} uses a timeout to avoid the 10-second runoff."
+        }
+        clock -= min(10, clock)
+        clockRunning = true
+        readyClock = true
+        return if (clock == 0) "10-second runoff, and that's time." else "10-second runoff."
     }
 
     // ---------- AI-driven steps ----------
@@ -920,16 +1134,17 @@ class GameSim(val setup: GameSetup) {
             }
             Phase.SCRIMMAGE -> {
                 if (down < 4 && overtime == 0) AiCoach.endOfHalfKick(this)?.let { plan ->
-                    // Last play of the half: stop the clock if it's running, then kick.
+                    // Last play of the half: run the clock down to 0:03 and stop it with a timeout, then kick.
                     when (plan) {
-                        AiCoach.LastPlayKick.TIMEOUT_THEN_KICK -> timeoutInner(possession)
-                        AiCoach.LastPlayKick.RUSH_KICK_UNIT -> clock -= AiCoach.KICK_UNIT_RUSH_SECONDS
+                        AiCoach.LastPlayKick.TIMEOUT_THEN_KICK -> bleed(possession)
+                        AiCoach.LastPlayKick.RUSH_KICK_UNIT -> runOffPreSnap(AiCoach.KICK_UNIT_RUSH_SECONDS)
                         AiCoach.LastPlayKick.KICK -> {}
                     }
                     clearPrepared()
+                    expiredBeforeSnap()?.let { return it }
                     return fieldGoal()
                 }
-                if (down == 4 && !forcedGo && overtime < 3) {
+                if (down == 4 && !forcedGo && overtime < 3 && aiClockPlay() == null) {
                     val choice = AiCoach.fourthDown(this)
                     if (choice != FourthDownChoice.GO && AiCoach.wantsFake(this, choice, fakesRun[possession] ?: 0, trickRng)) {
                         return fakeKick(punt = choice == FourthDownChoice.PUNT)
@@ -938,12 +1153,21 @@ class GameSim(val setup: GameSetup) {
                     if (choice == FourthDownChoice.FIELD_GOAL) return fieldGoal()
                 }
                 forcedGo = false
+                // Victory formation or a spike.
+                aiClockPlay()?.let { play ->
+                    if (play == AiCoach.ClockPlay.KNEEL) {
+                        AiCoach.maybeTimeout(this)?.let { side -> timeoutInner(side) }
+                        runOffPreSnap(playClockSeconds - 1)
+                    } else runOffPreSnap(AI_SPIKE_SECONDS)
+                    expiredBeforeSnap()?.let { return it }
+                    return if (play == AiCoach.ClockPlay.KNEEL) kneel(user = false) else spike(user = false)
+                }
                 // AI clock management at the end of halves.
                 AiCoach.maybeTimeout(this)?.let { side -> timeoutInner(side) }
                 prepareSnap()
                 val tempo = AiCoach.tempo(this)
                 if (clockRunning && overtime == 0) {
-                    clock -= (when (tempo) { Tempo.HURRY -> 13; Tempo.NORMAL -> 31; Tempo.MILK -> 39 }).coerceAtMost(clock)
+                    runOffPreSnap(when (tempo) { Tempo.HURRY -> 13; Tempo.NORMAL -> 31; Tempo.MILK -> 39 })
                     if (clock <= 0) {
                         clockRunning = false
                         clearPrepared()
@@ -1023,6 +1247,8 @@ class GameSim(val setup: GameSetup) {
         if (setup.separateAnimRng) animRng.inner = Random(setup.seed * 31 + plays.size * 7919L + 17)
         val beforeDown = down
         val beforeDistance = distance
+        val clockBefore = clock
+        val wasRunning = clockRunning
         var ctx = context(off, def, makeAnim)
         if (user && setup.scouting) {
             val onOffense = possession == setup.userSide
@@ -1078,6 +1304,8 @@ class GameSim(val setup: GameSetup) {
                 ballOn = newBall
                 if (p.automaticFirst || gained >= distance) newFirstDown(events) else distance -= gained
                 clockRunning = false
+                // A false start or delay with the clock running in the last minute: the 10-second runoff.
+                if (p.onOffense && r.durationSeconds == 0 && wasRunning) tenSecondRunoff()?.let { text += " $it" }
             }
             PlayType.INTERCEPTION, PlayType.FUMBLE_LOST -> {
                 events += GameEvent.TURNOVER
@@ -1116,7 +1344,9 @@ class GameSim(val setup: GameSetup) {
                     text += " SAFETY!"
                 } else if (r.yards >= distance) {
                     newFirstDown(events)
-                    clockRunning = !r.clockStops && !(inTwoMinute())
+                    clockRunning = !r.clockStops
+                    // Last two minutes of a half: the clock stops to move the chains and starts again on the ready signal.
+                    if (clockRunning && inTwoMinute()) readyClock = true
                 } else {
                     distance -= r.yards
                     down++
@@ -1134,6 +1364,10 @@ class GameSim(val setup: GameSetup) {
                     clockRunning = true
                 }
             }
+        }
+        if (clockRunning && phase == Phase.SCRIMMAGE && r.type != PlayType.PENALTY && crossedTwoMinutes(clockBefore)) {
+            clockRunning = false
+            text += " Two-minute timeout."
         }
         if (r.type != PlayType.PENALTY) {
             val converted = GameEvent.FIRST_DOWN in events || (GameEvent.TOUCHDOWN in events && GameEvent.TURNOVER !in events)
@@ -1528,7 +1762,8 @@ class GameSim(val setup: GameSetup) {
                 text = "$what $who for $gain yards. First down!"
                 newFirstDown(events)
                 if (gain >= 20) events += GameEvent.BIG_PLAY
-                clockRunning = !inTwoMinute()
+                clockRunning = true
+                if (inTwoMinute()) readyClock = true
             }
         } else {
             val intercepted = isPass && trickRng.nextDouble() < 0.12
@@ -1762,14 +1997,32 @@ class GameSim(val setup: GameSetup) {
          * 6: QA fixes: input guards, end-zone touchbacks, overtime fixes, two-point tries called by the user,
          *    computer timeouts and last-play field goals, later onside kicks, fewer and better-spread sacks.
          * 7: an offensive foul on a two-point try is walked off and the try replayed (it used to end the try).
-         * 8: smarter computer coaches (4th downs by expected points and the scoreboard, the two-point chart,
+         * 8: clock management: kneel-downs, spikes, run-down-and-timeout, the two-minute timeout, the clock
+         *    restarting on the ready signal after late first downs, the 10-second runoff, delay of game running the
+         *    play clock off; computer coaches use all of these and play for a sure winning kick.
+         * 9: smarter computer coaches (4th downs by expected points and the scoreboard, the two-point chart,
          *    timeouts to get the ball back, running out the half, situational play calls and defenses).
          */
-        const val RULES_VERSION = 8
+        const val RULES_VERSION = 9
         /** Longest field goal the user can try (the 4th-down card's limit). */
         const val MAX_FIELD_GOAL = 65
         /** The early field goal button shows with this many seconds or fewer left in a half. */
         const val EARLY_FG_SECONDS = 40
+
+        /** College football's two-minute timeout (since 2024) stops the clock at 2:00 of each half. */
+        const val TWO_MINUTE_MARK = 120
+
+        /** Run-down-and-timeout stops the clock with this many seconds left: time for one last play. */
+        const val BLEED_TO = 3
+
+        /** Game clock a kneel-down takes. */
+        const val KNEEL_SECONDS = 2
+
+        /** Least time a spike takes to set up when the clock is running (the user's own thinking time counts too). */
+        const val SPIKE_SETUP_SECONDS = 5
+
+        /** Time a computer offense takes to line up and spike. */
+        const val AI_SPIKE_SECONDS = 7
 
         /** Touchbacks on punts and turnovers (kickoffs come out to the 25). */
         const val TOUCHBACK_SPOT = 20

@@ -114,10 +114,19 @@ class ChemistryEvent(val title: String, val body: String, val choices: List<Chem
 class ChemistryChoice(val label: String, val effect: String, val teamChem: Int, val playerMorale: Int)
 
 @Serializable
-class Goal(val text: String, val kind: GoalKind, val target: Int, var met: Boolean? = null)
+class Goal(
+    val text: String,
+    val kind: GoalKind,
+    val target: Int,
+    var met: Boolean? = null,
+    /** Why the boss set this target (the preseason projection behind it). */
+    val note: String = "",
+    /** The rival for [GoalKind.BEAT_RIVAL]. */
+    val opponentId: String = "",
+)
 
 @Serializable
-enum class GoalKind { WINS, POINTS_FOR_PER_GAME, POINTS_AGAINST_PER_GAME, BOWL_ELIGIBLE, MAKE_PLAYOFF, CONF_WINS }
+enum class GoalKind { WINS, POINTS_FOR_PER_GAME, POINTS_AGAINST_PER_GAME, BOWL_ELIGIBLE, MAKE_PLAYOFF, CONF_WINS, BEAT_RIVAL }
 
 @Serializable
 class JobOffer(val teamId: String, val role: Role, val pitch: String)
@@ -185,6 +194,8 @@ class Career(
     var hotSeat: Int = 20,
     var reputation: Int = 30,
     var missedGoalSeasons: Int = 0,
+    /** The boss's preseason projection of regular-season wins (0 = not set; older saves). */
+    var expectedWins: Double = 0.0,
     var history: MutableList<SeasonRecord> = mutableListOf(),
     var news: MutableList<String> = mutableListOf(),
     var offers: MutableList<JobOffer> = mutableListOf(),

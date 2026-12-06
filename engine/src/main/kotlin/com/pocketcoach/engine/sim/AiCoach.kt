@@ -93,6 +93,11 @@ object AiCoach {
             w[OffConcept.DEEP_SHOT] = 0.08; w[OffConcept.PLAY_ACTION] = if (big) 0.25 else 0.45
             if (dist < 8 || big) { w[OffConcept.MEDIUM_PASS] = 0.5; w[OffConcept.QUICK_PASS] = 0.8; w[OffConcept.SCREEN] = 0.25 }
         }
+        // Already in easy field goal range late with the kick winning it: run the ball, keep it in bounds, burn the clock.
+        if (playingForKick(g)) {
+            w.keys.toList().forEach { w[it] = 0.05 }
+            w[OffConcept.INSIDE_RUN] = 4.0; w[OffConcept.OUTSIDE_RUN] = 0.4; w[OffConcept.QB_OPTION] = 0.2
+        }
         if (lastBigGain && OffTendency.LOVES_DEEP_SHOTS in team.offTendencies) w[OffConcept.DEEP_SHOT] = (w[OffConcept.DEEP_SHOT] ?: 0.5) + 1.5
         if (g.ballOn >= 90) { w[OffConcept.DEEP_SHOT] = 0.05; w[OffConcept.PLAY_ACTION] = 1.0 }
         // Weather: keep it on the ground in rain and snow, stay away from deep balls in the wind.
@@ -433,6 +438,7 @@ object AiCoach {
         val q = g.quarter
         val twoMin = (q == 2 || q == 4) && g.clock <= 150
         return when {
+            playingForKick(g) -> Tempo.MILK
             g.overtime > 0 -> Tempo.NORMAL
             twoMin && (q == 2 || diff <= 0) -> if (drivingForPoints(g)) Tempo.HURRY else Tempo.MILK
             q == 4 && diff < 0 && g.clock < 420 -> Tempo.HURRY
@@ -457,13 +463,16 @@ object AiCoach {
      */
     fun endOfHalfKick(g: GameSim): LastPlayKick? {
         if (g.overtime > 0 || (g.quarter != 2 && g.quarter != 4) || g.down >= 4) return null
-        if (g.clock > 25) return null
         val diff = g.score(g.possession) - g.score(g.possession.other())
         if (g.quarter == 4 && diff !in -3..0) return null
-        if (g.fgProbability() < (if (g.quarter == 4) 0.2 else 0.3)) return null
+        val fgP = g.fgProbability()
+        // A sure kick that wins it: no need to run another play once the clock can be run down to 0:03.
+        val sure = g.quarter == 4 && diff in -2..0 && fgP >= SURE_KICK && g.clockRunning && g.timeouts(g.possession) > 0 &&
+            g.aiOwnsTimeouts(g.possession)
+        if (g.clock > (if (sure) GameSim.BLEED_TO + 39 else 25)) return null
+        if (fgP < (if (g.quarter == 4) 0.2 else 0.3)) return null
         if (!g.clockRunning) return if (g.clock <= 6) LastPlayKick.KICK else null
-        val ownsTimeouts = !(g.setup.userBigDecisions && g.possession == g.userSide && g.mode != PlayMode.QUICK_SIM)
-        if (g.timeouts(g.possession) > 0 && ownsTimeouts) return LastPlayKick.TIMEOUT_THEN_KICK
+        if (g.timeouts(g.possession) > 0 && g.aiOwnsTimeouts(g.possession)) return LastPlayKick.TIMEOUT_THEN_KICK
         return if (g.clock > KICK_UNIT_RUSH_SECONDS) LastPlayKick.RUSH_KICK_UNIT else null
     }
 
@@ -481,9 +490,9 @@ object AiCoach {
         val defense = offense.other()
         val diff = g.score(offense) - g.score(defense)
         val clock = g.clock
-        fun aiOwns(side: TeamSide) = !(g.setup.userBigDecisions && side == g.userSide && g.mode != PlayMode.QUICK_SIM)
+        fun aiOwns(side: TeamSide) = g.aiOwnsTimeouts(side)
         val offTo = g.timeouts(offense)
-        if (offTo > 0 && aiOwns(offense) && drivingForPoints(g)) {
+        if (offTo > 0 && aiOwns(offense) && drivingForPoints(g) && !playingForKick(g)) {
             val window = if (q == 4 && diff <= -9) 150 else 90
             // Keep the last one for the field goal team when a kick is all this drive needs.
             val kickWouldDo = q == 2 || diff in -3..0
@@ -500,5 +509,66 @@ object AiCoach {
             if (q == 2 && clock in 31..75 && g.down >= 2 && g.ballOn <= 35 && !drivingForPoints(g)) return defense
         }
         return null
+    }
+
+    // ---------- clock management ----------
+
+    /** Field goal chance at which a coach plays for the kick at the end of the game. */
+    const val SURE_KICK = 0.8
+
+    /**
+     * Late in a game the kick wins (down 1 or 2, or tied) and the offense is already in easy range: run the ball,
+     * let the clock run, and kick on the last play.
+     */
+    fun playingForKick(g: GameSim): Boolean {
+        if (g.overtime > 0 || g.quarter != 4 || g.clock > 100 || g.down >= 4) return false
+        val diff = g.score(g.possession) - g.score(g.possession.other())
+        return diff in -2..0 && g.fgDistance() <= 42 && g.fgProbability() >= SURE_KICK
+    }
+
+    enum class ClockPlay { KNEEL, SPIKE }
+
+    /**
+     * Game clock that kneeling on every down left can burn: two seconds a kneel, plus the play clock running
+     * before each snap ([firstGap] before this one, 0 when the clock is stopped) unless a clock stoppage takes it
+     * away. [stops]: the defense's timeouts plus the two-minute timeout; assume they stop the longest waits.
+     */
+    fun kneelSeconds(down: Int, firstGap: Int, stops: Int): Int {
+        val kneels = (5 - down).coerceAtLeast(0)
+        if (kneels == 0) return 0
+        val gaps = (listOf(firstGap).filter { it > 0 } + List(kneels - 1) { 39 }).sortedDescending()
+        return kneels * GameSim.KNEEL_SECONDS + gaps.drop(stops).sum()
+    }
+
+    /** True when the offense can kneel out the half from here, whatever the defense does. */
+    fun canKneelOut(g: GameSim): Boolean {
+        val stops = g.timeouts(g.possession.other()) + (if (g.clockFloor() > 0) 1 else 0)
+        return g.clock <= kneelSeconds(g.down, if (g.clockRunning) g.playClockSeconds - 1 else 0, stops)
+    }
+
+    /**
+     * Victory formation or a spike for the computer offense. Kneel when the clock can be run out: with the lead at
+     * the end of the game, tied deep in its own end, or before halftime when nothing is to be gained. Spike after a
+     * late first down to stop the clock when chasing points, saving timeouts for later.
+     */
+    fun clockPlay(g: GameSim): ClockPlay? {
+        if (g.overtime > 0 || (g.quarter != 2 && g.quarter != 4)) return null
+        val diff = g.score(g.possession) - g.score(g.possession.other())
+        if (canKneelOut(g)) {
+            val kneel = when {
+                g.quarter == 4 -> diff > 0 || (diff == 0 && g.ballOn < 30 && g.clock <= 30)
+                else -> (g.ballOn < 50 && g.clock <= 45) || (g.ballOn < 25 && g.clock <= 75)
+            }
+            if (kneel) return ClockPlay.KNEEL
+        }
+        if (!g.clockRunning || g.clock !in 12..60 || g.down >= 3) return null
+        val chasing = if (g.quarter == 4) diff <= 0 else g.ballOn >= 40
+        if (!chasing || playingForKick(g)) return null
+        val timeouts = if (g.aiOwnsTimeouts(g.possession)) g.timeouts(g.possession) else 0
+        return when {
+            g.down == 1 && (timeouts == 0 || g.clock <= 45) -> ClockPlay.SPIKE
+            g.down == 2 && timeouts == 0 && g.clock <= 35 -> ClockPlay.SPIKE
+            else -> null
+        }
     }
 }

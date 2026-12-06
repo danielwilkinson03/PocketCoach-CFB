@@ -273,4 +273,26 @@ class CustomPlaysTest {
         val d = PlayArt.defense(CustomPlays.toDefPlay(mixedDefense()))
         assertEquals(CustomPlays.defenseKeys.toSet(), d.map { it.key }.toSet())
     }
+
+    @Test
+    fun tapBuiltNamesStayUnique() {
+        val n = com.pocketcoach.engine.sim.PlayNames
+        assertEquals("Trips Flood 3", n.build("Trips", "Flood", 3))
+        assertEquals("Storm", n.build("Storm", null, null))
+        assertEquals("Trips Flood", n.unique("Trips Flood", listOf("Gun Mesh")))
+        assertEquals("Trips Flood (2)", n.unique("Trips Flood", listOf("trips flood")))
+        assertEquals("Trips Flood (3)", n.unique("Trips Flood", listOf("Trips Flood", "Trips Flood (2)")))
+        val book = CustomPlaybook().save(flood("cp_1").copy(name = "Gun Mesh")).save(counterTrey("cp_2"))
+        // Renaming a play to its own name is fine; taking another play's name gets a number.
+        assertEquals("Gun Mesh", n.unique("Gun Mesh", n.takenOffense(book, "cp_1")))
+        assertEquals("Gun Mesh (2)", n.unique("Gun Mesh", n.takenOffense(book, "cp_2")))
+        val taken = mutableListOf<String>()
+        repeat(30) { i ->
+            val (a, b, num) = n.randomParts(i % 2 == 0, taken, kotlin.random.Random(i.toLong()))
+            val r = n.unique(n.build(a, b, num), taken)
+            assertTrue(r.length <= n.MAX_LENGTH && taken.none { it.equals(r, true) }, r)
+            taken += r
+        }
+        (n.offenseFirst + n.offenseSecond + n.defenseFirst + n.defenseSecond).forEach { assertTrue(it.isNotBlank() && it.length <= 8, it) }
+    }
 }

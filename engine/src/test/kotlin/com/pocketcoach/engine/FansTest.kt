@@ -81,9 +81,9 @@ class FansTest {
     }
 
     @Test
-    fun anOldVersion12SaveLoadsWithNeutralFansAndKeepsPlaying() {
-        val text = javaClass.classLoader!!.getResource("saves/v12.json")!!.readText()
-        assertTrue(text.contains("\"saveVersion\":12"))
+    fun anOldVersion14SaveLoadsWithNeutralFansAndKeepsPlaying() {
+        val text = javaClass.classLoader!!.getResource("saves/v14.json")!!.readText()
+        assertTrue(text.contains("\"saveVersion\":14"))
         val c = SaveCodec.decode(text)
         assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
         assertEquals(Fans.NEUTRAL, c.fans.mood)

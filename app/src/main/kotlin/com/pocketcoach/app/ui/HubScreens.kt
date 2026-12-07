@@ -185,10 +185,12 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                         report.edges.take(6).forEach { e -> EdgeRow(e.label, e.edge, flagged = e == worst && e.edge <= -5) }
                     }
                 }
-                val wx = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.conditions(c, game) }
-                val crowd = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.crowd(c, game, wx) }
+                val atmo = act.vm?.version ?: 0
+                val wx = remember(c.season, c.week, atmo) { com.pocketcoach.engine.season.GameDay.conditions(c, game) }
+                val crowd = remember(c.season, c.week, atmo) { com.pocketcoach.engine.season.GameDay.crowd(c, game, wx) }
                 Gap(4.dp)
                 ForecastLine(wx, crowd, userHome = home, neutral = game.neutral)
+                BigGameBanner(c, game, act.vm?.version ?: 0, act.vm?.let { vm -> { block: (Career) -> Unit -> vm.update(block) } })
             }
             PrepPanel(c, act)
             act.vm?.let { SimAheadButtons(it, c) }
@@ -396,7 +398,7 @@ fun ScheduleTab(c: Career, act: HubActions) {
                         Column {
                             val r = c.ts(oppId)?.rank ?: 0
                             Text((if (g.neutral) "vs " else if (home) "vs " else "at ") + (if (r in 1..25) "No. $r " else "") + opp.school, style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            val tag = listOf(g.rivalry, g.label, g.date.takeIf { it.isNotBlank() }?.let { prettyDate(it) } ?: "").filter { it.isNotBlank() }.distinct().joinToString(" · ")
+                            val tag = listOf(g.rivalry, g.label, bigGameTag(c, g), g.date.takeIf { it.isNotBlank() }?.let { prettyDate(it) } ?: "").filter { it.isNotBlank() }.distinct().joinToString(" · ")
                             if (tag.isNotBlank()) Text(tag, style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
@@ -629,6 +631,17 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Gap(4.dp)
             Meter(c.fans.mood, color = fanMoodColor(c.fans.mood))
             Text("Tap for the fan feed and what moved them.", style = FoType.small.copy(color = Fo.Muted))
+        }
+        SectionLabel("Contract")
+        PcCard(Modifier.fillMaxWidth()) {
+            val deal = com.pocketcoach.engine.season.Contracts.state(c)
+            val k = deal.current!!
+            val money = com.pocketcoach.engine.season.Recruiting::money
+            KeyValue("Salary", "${money(k.salaryK)} a year")
+            KeyValue("Years left", "${k.yearsLeft} of ${k.years}" + if (k.extensions > 0) " (extended ${k.extensions}x)" else "")
+            KeyValue("If you're fired", "school owes ${money(com.pocketcoach.engine.season.Contracts.firedPayoutK(k))}")
+            KeyValue("To leave early", "you owe ${money(com.pocketcoach.engine.season.Contracts.leaveBuyoutK(k))}")
+            KeyValue("Career earnings", money(deal.earningsK))
         }
         SectionLabel("Awards & history")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Honors()) }) {

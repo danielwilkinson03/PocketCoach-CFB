@@ -92,6 +92,7 @@ object SeasonEngine {
         c.goals = Goals.forSeason(c).toMutableList()
         c.staffRating = TeamFactory.coachRating(c.info(c.userTeamId).prestige, c.worldSeed + c.season)
         Staff.ensureStaff(c)
+        Contracts.state(c)
         Facilities.startOfSeason(c)
         c.offseasonStep = OffseasonStep.NONE
         c.liveGame = null
@@ -478,7 +479,11 @@ object SeasonEngine {
         Reputation.closeSeason(c)
         c.history[c.history.lastIndex] = SeasonRecord(c.season, c.userTeamId, c.role, us.wins, us.losses, finish, met, total, grade, before, c.reputation)
         Honors.coachRing(c)
+        // Paid for the season; a deal that ran out is renewed or not (which can put you on the market).
+        Contracts.closeSeason(c, grade)
         c.offers = Jobs.offers(c).toMutableList()
+        c.offers.forEach { Contracts.terms(c, it) }
+        Contracts.offerExtension(c, grade)
         // Players reveal their development traits at season end.
         c.roster = c.roster.map { it.copy(devTraitRevealed = true) }.toMutableList()
     }
@@ -493,7 +498,7 @@ object SeasonEngine {
      * After the season review: take a job or stay. Program ratings drift, your coordinators may be hired away,
      * and the offseason calendar starts with the transfer portal's "keep your players" phase.
      */
-    fun beginOffseason(c: Career, accept: JobOffer?) {
+    fun beginOffseason(c: Career, accept: JobOffer?, signExtension: Boolean = true) {
         if (c.phase == SeasonPhase.OFFSEASON) return
         val rng = Random(c.worldSeed + c.season * 31L)
         // The NFL season ends, then scouts grade every senior and junior (your juniors decide by January 15).
@@ -517,6 +522,7 @@ object SeasonEngine {
             val now = if (t.rating > 0) t.rating else info.overall
             t.rating = (now * 0.6 + sustainable * 0.4 + rng.nextInt(-2, 3)).toInt().coerceIn(55, 95)
         }
+        if (accept != null) Contracts.takeJob(c, accept) else Contracts.stay(c, signExtension)
         if (accept != null) {
             val oldTeam = c.userTeamId
             c.userTeamId = accept.teamId

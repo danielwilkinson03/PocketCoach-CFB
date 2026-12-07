@@ -263,7 +263,7 @@ class Career(
     var contracts: ContractState = ContractState(),
     /** Homecoming, color-out and pregame-show picks for this season (save version 14+). */
     var atmosphere: AtmosphereState = AtmosphereState(),
-    /** Offseason position changes (save version 15+), kept so this offseason's moves can be undone. */
+    /** Offseason position changes (save version 16+), kept so this offseason's moves can be undone. */
     var positionMoves: MutableList<PositionMove> = mutableListOf(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -278,7 +278,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 15
+        const val CURRENT_SAVE_VERSION = 16
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

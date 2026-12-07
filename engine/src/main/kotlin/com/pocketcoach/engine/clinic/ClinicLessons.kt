@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, captains, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, nilPortal, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
+            week, captains, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, earlyEnrollees, nilPortal, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
         )
     }
 
@@ -1117,6 +1117,54 @@ object ClinicLessons {
                 "When is an official visit worth the most?",
                 listOf("During a bye week", "On a home-game week", "After Signing Day"), 1,
                 "Game-day visits on a home weekend give the biggest boost.",
+            ),
+        ),
+    )
+
+    private val earlyEnrollees = ClinicLesson(
+        id = "early_enrollees", chapter = ClinicChapter.PROGRAM, title = "Early enrollees",
+        summary = "Some signees skip the last semester of high school to start in January.",
+        pages = listOf(
+            ClinicPage(
+                "January or summer",
+                listOf(
+                    "In real college football about half of a big program's high school signees finish high school in December and enroll in January. They lift with the team all winter, learn the playbook and practice in the spring. The rest of the class reports in the summer.",
+                    "Only recruits who sign in the December early signing period can enroll early. A recruit who waits until National Signing Day in February arrives in the summer.",
+                    "Five-stars and quarterbacks enroll early most often. Signees of small programs do it less.",
+                ),
+            ),
+            ClinicPage(
+                "Why it matters",
+                listOf(
+                    "Early enrollees grow about 2 overall points from winter workouts and spring practice before their first season, plus your spring practice focus if it covers their position group. Summer arrivals start at their recruit rating.",
+                    "Only early enrollees are on campus for the spring game, so a freshman who turns heads there is one of them.",
+                    "Transfers from the January portal window also practice in the spring and get the spring focus growth.",
+                ),
+                Table(listOf(
+                    "Early enrollee" to "Winter + spring: about +2, plus the spring focus",
+                    "Winter transfer" to "Spring focus only",
+                    "Summer arrival" to "No head start",
+                )),
+            ),
+            ClinicPage(
+                "Asking a commit to come early",
+                listOf(
+                    "A recruit's page shows when he plans to enroll once he's committed to you, and the board marks early enrollees with EE.",
+                    "If a commit plans to arrive in the summer, you can ask him to enroll early for 1 recruiting hour. You get one ask per recruit. Players who want early playing time or a close bond with the coach say yes most; homebodies want to finish their senior year at home.",
+                    "Ask before he signs: once he signs, his plans are set.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A recruit signs on National Signing Day in February. When does he join the team?",
+                listOf("January, for spring practice", "The summer", "Right away"), 1,
+                "Only December signees can enroll early; February signees arrive in the summer.",
+            ),
+            ClinicQuestion(
+                "Your QB commit plans to arrive in the summer. What can you do?",
+                listOf("Nothing", "Ask him to enroll early before he signs", "Ask him after Signing Day"), 1,
+                "You get one ask per commit, and only before he signs.",
             ),
         ),
     )

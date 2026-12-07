@@ -112,7 +112,7 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
         /** Let the play clock run to :03, then timeout; take a delay of game on purpose; fake spike. */
         const val LATE_TO = 20; const val BURN_DELAY = 21; const val FAKE_SPIKE = 22
         /** The user's head coach challenge of the last play: [n] is that snap's number (see [GameSim.challenge]). */
-        const val CHALLENGE = 40
+        const val CHALLENGE = 60
     }
 }
 

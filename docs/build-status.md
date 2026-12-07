@@ -7,8 +7,14 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Real moves on time**: James Madison leaves the Sun Belt for the American in 2027 (agreed in real life, `datapack/realignment.json`).
 - **Leagues keep reshaping over long careers**: money-driven invites (league payout, school brand, program standing, recent winning, distance to the league's footprint), backfills from the level below, at most 3 made-up moves a year. Notre Dame and the service academies stay put.
 - **Your veto**: Career > Conferences lists coming moves with Veto / Allow, shows an invite to your own school as Accept / Decline, each league's lineup and payout, past moves, and a Realistic / Real moves only / Off setting.
-- League schedules are redrawn for leagues that changed (rivalries kept as non-conference games), Sun Belt divisions stay even, and a moving school's NIL pool drifts toward its new league. News stories for every announcement and move. Clinic lesson "Conference realignment". Save version 17.
+- League schedules are redrawn for leagues that changed (rivalries kept as non-conference games), Sun Belt divisions stay even, and a moving school's NIL pool drifts toward its new league. News stories for every announcement and move. Clinic lesson "Conference realignment". Save version 18.
 - Simplified: no new conferences are founded and no FCS schools move up; payouts are fixed rough figures.
+
+## Film grades (December 2026)
+- **Weekly 0-100 film grades** for every player on your team after each game, graded snap by snap from the play itself (blocks, routes, throws, tackles, coverage, penalties). Season grade, trend, and game-by-game grades on the player page.
+- **Film grades screen** (Team tab, or Film on the depth chart): what the film says about the depth chart (a backup outgrading a starter, a starter in a slump), best and worst of the last game, every position's last, season and trend. The depth chart shows each player's season grade and adds a Film grade row to the starter-vs-backup comparison. The final score screen lists the top and bottom grades.
+- New coach's clinic lesson "Film grades". Save format version 17 (older saves start with an empty film room).
+- Simplified: only your own team is graded; two-point tries and kick returns aren't graded; grades advise but don't change the staff's Auto-fill.
 
 ## Early enrollees (December 2026)
 - About half of a big program's high school signees (5-stars and QBs most, small schools least) sign in December and enroll in January. They grow about 2 overall in winter and spring plus the spring practice focus, and star in the spring game news. Summer arrivals get no head start; winter transfers get the spring focus.

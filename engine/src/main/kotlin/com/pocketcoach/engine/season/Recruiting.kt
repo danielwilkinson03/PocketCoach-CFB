@@ -50,41 +50,43 @@ enum class RecruitAction(val label: String, val hours: Int) {
 @OptIn(ExperimentalSerializationApi::class)
 @Serializable
 class Prospect(
+    // Fields marked EncodeDefault NEVER are left out of the save while they hold their default (most of the 470
+    // prospects are untouched), which keeps save files small; loading fills the defaults back in.
     val id: Int,
     val player: Player,
     val stars: Int,
     val motives: List<Motive>,
     /** 0..3 scouting depth. Transfers are fully visible. */
-    var scouted: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var scouted: Int = 0,
     /** Yearly NIL asking price in $K. */
     val nilAsk: Int,
     /** School id -> interest 0..1000. */
     val interest: MutableMap<String, Int> = mutableMapOf(),
     val offers: MutableSet<String> = mutableSetOf(),
-    var committedTo: String? = null,
-    var signed: Boolean = false,
-    var visited: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var committedTo: String? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var signed: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var visited: Boolean = false,
     /** The user's yearly NIL offer in $K and the best rival offer. */
-    var userNil: Int = 0,
-    var topRivalNil: Int = 0,
-    val transfer: Boolean = false,
-    val fromTeam: String = "",
-    var calls: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var userNil: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var topRivalNil: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val transfer: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val fromTeam: String = "",
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var calls: Int = 0,
     /** National ranking among all prospects (1 = best). */
     var nationalRank: Int = 0,
     /** Weekly interest (0..100) in the user's school and in the best rival, oldest first. Added in save v1 without a format change. */
-    val trendYou: MutableList<Int> = mutableListOf(),
-    val trendTop: MutableList<Int> = mutableListOf(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val trendYou: MutableList<Int> = mutableListOf(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val trendTop: MutableList<Int> = mutableListOf(),
     /** Week of the home game picked for his official visit (0 = none set). Save v18. */
-    var visitWeek: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var visitWeek: Int = 0,
     /** You visited his home during a contact period. */
-    var inHome: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var inHome: Boolean = false,
     /** He worked out at your summer camp. */
-    var campAttended: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var campAttended: Boolean = false,
     /** Signed in the December early signing period (only December signees can enroll in January). Save v15. */
-    var signedEarly: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var signedEarly: Boolean = false,
     /** You asked him to enroll early: 0 not asked, 1 he said yes, 2 he said no. Save v15. */
-    var earlyAsk: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var earlyAsk: Int = 0,
     /** Save v19: junior college or international recruits. Left out of the save when default (a high schooler) to keep saves small. */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val origin: RecruitOrigin = RecruitOrigin.HIGH_SCHOOL,
     /** The junior college ("Hutchinson CC (KS)") or the pathway or academy ("ProKick Australia"). */

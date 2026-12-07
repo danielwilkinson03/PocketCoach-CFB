@@ -55,7 +55,7 @@ class Prospect(
     var userNil: Int = 0,
     /** Best rival total offer (school pay plus NIL) per year, in $K. */
     var topRivalNil: Int = 0,
-    /** The user's yearly revenue-share (school pay) offer in $K, on top of [userNil] (save version 19+). */
+    /** The user's yearly revenue-share (school pay) offer in $K, on top of [userNil] (save version 20+). */
     var userRev: Int = 0,
     val transfer: Boolean = false,
     val fromTeam: String = "",
@@ -577,7 +577,8 @@ object Recruiting {
             RecruitAction.IN_HOME -> { p.inHome = true; p.calls += 2; RecruitingTrail.inHomeGain(c, p) }
             RecruitAction.RAISE_NIL -> { p.userNil = newNil!!.coerceAtLeast(0); p.userRev = newRev!!.coerceAtLeast(0); 25 }
         }
-        val gain = (add * (0.45 + fit) * RecruitingTrail.pipelineFactor(c, p)).roundToInt()
+        // Pipelines help; a coach on his way out (farewell season) recruits with less pull.
+        val gain = (add * (0.45 + fit) * RecruitingTrail.pipelineFactor(c, p) * Retirement.recruitingFactor(c)).roundToInt()
         p.interest[c.userTeamId] = ((p.interest[c.userTeamId] ?: 0) + gain).coerceAtMost(1000)
         checkCommit(c, p)
         // A raise for a player who already committed changes his deal on the books.

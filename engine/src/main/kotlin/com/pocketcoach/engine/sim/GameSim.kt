@@ -235,6 +235,13 @@ class GameSim(val setup: GameSetup) {
     private val fakesRun = mutableMapOf<TeamSide, Int>()
     /** Who gets credit for a tackle has its own dice too, so stats never change what happens on the field. */
     private val statRng = Random(setup.seed xor 0x7AC1EL)
+
+    /** The coaches' film grades for every player, snap by snap (own dice, see [FilmGrader]). */
+    val film = FilmGrader(setup.seed)
+
+    /** Film grades for this game: everyone who played enough snaps (kickers and punters after one kick). */
+    fun filmGrades(): Map<Int, FilmLine> =
+        film.results(setOf(setup.home, setup.away).flatMap { t -> t.players.filter { it.position == com.pocketcoach.engine.model.Position.K || it.position == com.pocketcoach.engine.model.Position.P }.map { it.id } }.toSet())
     /** Dice for pre-snap checks, kept apart so they never shift the field dice. */
     private val scoutRng = SwappableRandom(Random(setup.seed xor 0x7E4DE4C1L))
 
@@ -1592,7 +1599,8 @@ class GameSim(val setup: GameSetup) {
         // A fake spike that got the snap off says so in the play-by-play.
         var text = playNote?.takeIf { r.durationSeconds > 0 }?.let { "$it ${r.text}" } ?: r.text
         playNote = null
-        recordStats(r, offStats)
+        val tackler = recordStats(r, offStats)
+        film.snap(r, offenseTeam, defenseTeam, ::playerOf, ballOn, beforeDown, beforeDistance, tackler)
 
         when (r.type) {
             PlayType.PENALTY -> {
@@ -1694,7 +1702,8 @@ class GameSim(val setup: GameSetup) {
      * Box score for one snap, team and players together so they always add up. A fumble counts as the play it
      * was (the run, the catch, the sack) and then the turnover: no touchdown, and no tackle credit.
      */
-    private fun recordStats(r: PlayResult, ts: TeamStats) {
+    /** Returns who was credited with the tackle on a run or catch, if anyone. */
+    private fun recordStats(r: PlayResult, ts: TeamStats): Int? {
         fun line(id: Int) = playerStats.getOrPut(id) { StatLine() }
         val fumbled = r.type == PlayType.FUMBLE_LOST
         val play = if (fumbled) r.fumbledPlay ?: PlayType.RUN else r.type
@@ -1705,8 +1714,10 @@ class GameSim(val setup: GameSetup) {
         }
         if (r.type == PlayType.INTERCEPTION) r.defenderId?.let { line(it).defInts++ }
         // Tackles on runs and catches: credited to a likely defender (linebackers and safeties most often).
+        var tackler: Int? = null
         if (!fumbled && (r.type == PlayType.RUN || r.type == PlayType.SCRAMBLE || r.type == PlayType.PASS_COMPLETE) && !td) {
-            creditTackle(r.type == PlayType.PASS_COMPLETE, r.yards)?.let { line(it).tackles++ }
+            tackler = creditTackle(r.type == PlayType.PASS_COMPLETE, r.yards)
+            tackler?.let { line(it).tackles++ }
         }
         when (play) {
             PlayType.RUN, PlayType.SCRAMBLE -> {
@@ -1730,6 +1741,7 @@ class GameSim(val setup: GameSetup) {
             }
             PlayType.FUMBLE_LOST, PlayType.PENALTY -> {}
         }
+        return tackler
     }
 
     private fun creditTackle(pass: Boolean, yards: Int): Int? {
@@ -1851,6 +1863,7 @@ class GameSim(val setup: GameSetup) {
         }
         val good = rng.nextDouble() < chance
         if (good) { addScore(side, 1); events += GameEvent.PAT_GOOD } else events += GameEvent.PAT_MISSED
+        film.pat(team(side).kicker.id, good)
         val text = if (good) "Extra point is good." else "Extra point is NO GOOD!"
         log += text
         record(b, PlayKind.PAT, text, events)
@@ -2127,12 +2140,15 @@ class GameSim(val setup: GameSetup) {
         var dist = (40 + (p.kickPower - 70) / 3.0 + rng.nextDouble() * 12 - 6 + conditions.puntYards(puntTail)).toInt().coerceAtLeast(18)
         val landing = ballOn + dist
         val text: String
+        val punterId = offenseTeam.punter.id
         if (landing >= 100) {
+            film.punt(punterId, 80 - before)
             changePossession(20)
             text = "Punt into the end zone, touchback."
         } else {
             val ret = if (rng.nextDouble() < 0.4) 0 else rng.nextInt(0, 14)
             dist -= ret
+            film.punt(punterId, dist)
             changePossession((100 - (before + dist)).coerceIn(1, 99))
             text = if (ret == 0) "Punt of $dist yards, fair catch at the ${yardText(ballOn)}." else "Punt, returned to the ${yardText(ballOn)}."
         }
@@ -2154,6 +2170,7 @@ class GameSim(val setup: GameSetup) {
         val side = possession
         val b = snapshot()
         closeDrive(if (good) "Field goal" else "Missed FG")
+        film.fieldGoal(team(side).kicker.id, dist, good)
         val events = mutableSetOf<GameEvent>()
         val text: String
         clock = max(0, clock - 5)

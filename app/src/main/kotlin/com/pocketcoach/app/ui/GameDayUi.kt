@@ -175,3 +175,16 @@ internal fun SilentCountChip(on: Boolean, noise: Float, onToggle: () -> Unit) {
     }
 }
 
+
+/** A change in the weather during the game ("Rain starting to fall."), shown at the bottom of the field. */
+@Composable
+internal fun WeatherBanner(text: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier.fillMaxWidth().background(Pc.NavyDark.copy(alpha = 0.85f)).padding(horizontal = 10.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("WEATHER", style = PcType.label.copy(fontSize = 11.sp, color = Pc.Gold, fontWeight = FontWeight.Bold))
+        Box(Modifier.width(8.dp))
+        Text(text, style = PcType.small.copy(fontSize = 12.sp, color = Pc.Text), maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+    }
+}

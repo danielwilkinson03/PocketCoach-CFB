@@ -59,7 +59,8 @@ object TopPlays {
 
     private fun gameTeam(c: Career, id: String, idBase: Int) =
         if (id == "fcs") TeamFactory.aiTeam(Career.FCS_TEAM, c.worldSeed + c.week, c.season, 8, idBase = idBase)
-        else TeamFactory.aiTeam(c.info(id), c.worldSeed, c.season, c.ts(id)?.prestige ?: c.info(id).prestige, idBase = idBase, ratingNow = c.ts(id)?.rating ?: 0)
+        else if (c.ts(id) == null) TeamFactory.aiTeam(c.info(id), c.worldSeed, c.season, idBase = idBase)
+        else League.gameTeam(c, id, idBase = idBase)
 
     /** Play the game out quickly, choose the best play that fits the real final, then draw just that play. */
     private fun bestPlay(c: Career, g: ScheduledGame, i: Int): Clip? {

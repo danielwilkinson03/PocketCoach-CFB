@@ -154,6 +154,10 @@ class SeasonRecord(
     /** Reputation before and after this season (-1 in older saves). */
     val reputationBefore: Int = -1,
     val reputationAfter: Int = -1,
+    /** Won the conference title (save version 14+; older seasons read the finish text). */
+    val confChamp: Boolean = false,
+    /** Final ranking (0 = unranked or not recorded; save version 14+). */
+    val finalRank: Int = 0,
 )
 
 @Serializable
@@ -259,6 +263,8 @@ class Career(
     var honors: HonorsState = HonorsState(),
     /** Your contract, career earnings and any extension on the table (save version 13+; built on first use). */
     var contracts: ContractState = ContractState(),
+    /** Every game you've coached, for your coach profile (save version 14+; starts with the season in progress). */
+    var coachLog: CoachLog = CoachLog(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -272,7 +278,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 13
+        const val CURRENT_SAVE_VERSION = 14
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

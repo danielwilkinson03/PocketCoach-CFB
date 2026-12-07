@@ -363,6 +363,7 @@ object SeasonEngine {
     }
 
     fun applyResult(c: Career, g: ScheduledGame) {
+        if (g.involves(c.userTeamId)) CoachProfile.recordGame(c, g)
         val headlines = Rivalries.recordGame(c, g)
         if (headlines.isNotEmpty()) {
             if (g.involves(c.userTeamId)) headlines.forEach { c.news.add(0, it) } else c.legacy.pending += headlines
@@ -474,9 +475,9 @@ object SeasonEngine {
         // Reputation follows your resume (graded seasons), not a running total.
         val grade = Reputation.seasonGrade(c, met, total)
         val before = c.reputation
-        c.history += SeasonRecord(c.season, c.userTeamId, c.role, us.wins, us.losses, finish, met, total, grade, before)
+        c.history += SeasonRecord(c.season, c.userTeamId, c.role, us.wins, us.losses, finish, met, total, grade, before, confChamp = us.confChampion, finalRank = us.rank)
         Reputation.closeSeason(c)
-        c.history[c.history.lastIndex] = SeasonRecord(c.season, c.userTeamId, c.role, us.wins, us.losses, finish, met, total, grade, before, c.reputation)
+        c.history[c.history.lastIndex] = SeasonRecord(c.season, c.userTeamId, c.role, us.wins, us.losses, finish, met, total, grade, before, c.reputation, us.confChampion, us.rank)
         Honors.coachRing(c)
         // Paid for the season; a deal that ran out is renewed or not (which can put you on the market).
         Contracts.closeSeason(c, grade)

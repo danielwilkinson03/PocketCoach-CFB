@@ -436,6 +436,981 @@
    "pos": {
     "Cameron Latu": "TE"
    }
+  },
+  {
+   "id": "big12_2009",
+   "title": "One second left",
+   "season": 2009,
+   "seasontype": 2,
+   "teams": [
+    "texas",
+    "nebraska"
+   ],
+   "user": "texas",
+   "drive": {
+    "team": "texas",
+    "period": 4
+   },
+   "blurb": "Big 12 title game. Ndamukong Suh has battered Colt McCoy all night, and Texas trails by two late.",
+   "rating": {
+    "texas": 94,
+    "nebraska": 85
+   },
+   "stars": {
+    "Colt McCoy": 94,
+    "Jordan Shipley": 88,
+    "Ndamukong Suh": [
+     99,
+     "DT",
+     "nebraska"
+    ],
+    "Earl Thomas": [
+     91,
+     "S",
+     "texas"
+    ]
+   }
+  },
+  {
+   "id": "camback_2010",
+   "title": "The Camback",
+   "season": 2010,
+   "seasontype": 2,
+   "teams": [
+    "auburn",
+    "alabama"
+   ],
+   "user": "auburn",
+   "drive": {
+    "team": "alabama",
+    "period": 4
+   },
+   "blurb": "Auburn came back from 24-0 down in Tuscaloosa and leads by one. Alabama gets one last chance.",
+   "rating": {
+    "auburn": 94,
+    "alabama": 92
+   },
+   "stars": {
+    "Cam Newton": 99,
+    "Nick Fairley": [
+     96,
+     "DT",
+     "auburn"
+    ],
+    "Mark Ingram": 92,
+    "Julio Jones": 94,
+    "Greg McElroy": 86,
+    "Trent Richardson": 89
+   },
+   "pos": {
+    "Philip Lutzenkirchen": "TE"
+   }
+  },
+  {
+   "id": "boise_nevada_2010",
+   "title": "Missed in Reno",
+   "season": 2010,
+   "seasontype": 2,
+   "teams": [
+    "boise-state",
+    "nevada"
+   ],
+   "user": "boise-state",
+   "drive": {
+    "team": "boise-state",
+    "period": 4
+   },
+   "blurb": "Unbeaten Boise State's title hopes are on the line. Nevada just tied it with seconds to go.",
+   "rating": {
+    "boise-state": 92,
+    "nevada": 86
+   },
+   "stars": {
+    "Kellen Moore": 93,
+    "Titus Young": 89,
+    "Austin Pettis": 86,
+    "Doug Martin": 87,
+    "Colin Kaepernick": 90,
+    "Vai Taua": 85
+   }
+  },
+  {
+   "id": "under_lights_2011",
+   "title": "Under the Lights",
+   "season": 2011,
+   "seasontype": 2,
+   "teams": [
+    "michigan",
+    "notre-dame"
+   ],
+   "user": "michigan",
+   "drive": {
+    "team": "michigan",
+    "period": 4
+   },
+   "blurb": "The Big House's first night game. Notre Dame just took the lead with 30 seconds left. Denard Robinson has one shot.",
+   "rating": {
+    "michigan": 86,
+    "notre-dame": 85
+   },
+   "stars": {
+    "Denard Robinson": 92,
+    "Jeremy Gallon": 82,
+    "Roy Roundtree": 83,
+    "Michael Floyd": 90,
+    "Tommy Rees": 80
+   },
+   "pos": {
+    "Kevin Koger": "TE",
+    "Tyler Eifert": "TE"
+   }
+  },
+  {
+   "id": "lsu_bama_2011",
+   "title": "Game of the Century",
+   "season": 2011,
+   "seasontype": 2,
+   "teams": [
+    "lsu",
+    "alabama"
+   ],
+   "user": "lsu",
+   "drive": {
+    "team": "lsu",
+    "period": 5
+   },
+   "blurb": "No. 1 vs No. 2, tied 6-6 in overtime. Alabama missed its kick. A field goal wins it for LSU.",
+   "rating": {
+    "lsu": 95,
+    "alabama": 96
+   },
+   "stars": {
+    "Spencer Ware": 84,
+    "Tyrann Mathieu": [
+     94,
+     "CB",
+     "lsu"
+    ],
+    "Morris Claiborne": [
+     93,
+     "CB",
+     "lsu"
+    ],
+    "Trent Richardson": 96,
+    "AJ McCarron": 84,
+    "Dont'a Hightower": [
+     92,
+     "LB",
+     "alabama"
+    ],
+    "Mark Barron": [
+     92,
+     "S",
+     "alabama"
+    ]
+   }
+  },
+  {
+   "id": "fiesta_2012",
+   "title": "Luck's last drive",
+   "season": 2011,
+   "seasontype": 3,
+   "teams": [
+    "stanford",
+    "oklahoma-state"
+   ],
+   "user": "stanford",
+   "drive": {
+    "team": "stanford",
+    "period": 4
+   },
+   "blurb": "Fiesta Bowl, tied late. Andrew Luck gets the ball back in his last college game.",
+   "rating": {
+    "stanford": 92,
+    "oklahoma-state": 93
+   },
+   "stars": {
+    "Andrew Luck": 97,
+    "Stepfan Taylor": 86,
+    "Coby Fleener": 88,
+    "Brandon Weeden": 92,
+    "Justin Blackmon": 96,
+    "Joseph Randle": 86
+   },
+   "pos": {
+    "Coby Fleener": "TE",
+    "Zach Ertz": "TE",
+    "Levine Toilolo": "TE"
+   }
+  },
+  {
+   "id": "manziel_2012",
+   "title": "Johnny Football in Tuscaloosa",
+   "season": 2012,
+   "seasontype": 2,
+   "teams": [
+    "texas-a-m",
+    "alabama"
+   ],
+   "user": "texas-a-m",
+   "drive": {
+    "team": "alabama",
+    "period": 4
+   },
+   "blurb": "Freshman Johnny Manziel built a lead on No. 1 Alabama. Bama drives for the win. Stop them.",
+   "rating": {
+    "texas-a-m": 88,
+    "alabama": 96
+   },
+   "stars": {
+    "Johnny Manziel": 95,
+    "Mike Evans": 88,
+    "Ryan Swope": 84,
+    "Damontre Moore": [
+     91,
+     "DE",
+     "texas-a-m"
+    ],
+    "AJ McCarron": 90,
+    "Eddie Lacy": 90,
+    "Amari Cooper": 88,
+    "T.J. Yeldon": 86
+   }
+  },
+  {
+   "id": "nd_stanford_2012",
+   "title": "Goal-line stand",
+   "season": 2012,
+   "seasontype": 2,
+   "teams": [
+    "notre-dame",
+    "stanford"
+   ],
+   "user": "notre-dame",
+   "drive": {
+    "team": "stanford",
+    "period": 5
+   },
+   "blurb": "Overtime in the rain. Notre Dame scored a touchdown. Stanford needs seven to answer.",
+   "rating": {
+    "notre-dame": 92,
+    "stanford": 90
+   },
+   "stars": {
+    "Everett Golson": 80,
+    "Theo Riddick": 84,
+    "Tyler Eifert": 90,
+    "Manti Te'o": [
+     96,
+     "LB",
+     "notre-dame"
+    ],
+    "Stepfan Taylor": 88,
+    "Zach Ertz": 87
+   },
+   "pos": {
+    "Tyler Eifert": "TE",
+    "Zach Ertz": "TE",
+    "Levine Toilolo": "TE"
+   }
+  },
+  {
+   "id": "rose_2014",
+   "title": "Fourth and one in Pasadena",
+   "season": 2013,
+   "seasontype": 3,
+   "teams": [
+    "michigan-state",
+    "stanford"
+   ],
+   "user": "michigan-state",
+   "drive": {
+    "team": "stanford",
+    "period": 4
+   },
+   "blurb": "Rose Bowl. Michigan State leads by four. Stanford drives for the win. Hold the line.",
+   "rating": {
+    "michigan-state": 90,
+    "stanford": 91
+   },
+   "stars": {
+    "Connor Cook": 84,
+    "Jeremy Langford": 85,
+    "Darqueze Dennard": [
+     93,
+     "CB",
+     "michigan-state"
+    ],
+    "Kevin Hogan": 84,
+    "Tyler Gaffney": 88,
+    "Ty Montgomery": 86,
+    "Shayne Skov": [
+     90,
+     "LB",
+     "stanford"
+    ]
+   }
+  },
+  {
+   "id": "sugar_2015",
+   "title": "Buckeyes stun Bama",
+   "season": 2014,
+   "seasontype": 3,
+   "teams": [
+    "ohio-state",
+    "alabama"
+   ],
+   "user": "ohio-state",
+   "drive": {
+    "team": "alabama",
+    "period": 4
+   },
+   "blurb": "First playoff semifinal. Ohio State, on its third-string QB, leads No. 1 Alabama. Bama gets one last shot.",
+   "rating": {
+    "ohio-state": 93,
+    "alabama": 95
+   },
+   "stars": {
+    "Cardale Jones": 86,
+    "Ezekiel Elliott": 93,
+    "Michael Thomas": 84,
+    "Joey Bosa": [
+     97,
+     "DE",
+     "ohio-state"
+    ],
+    "Blake Sims": 85,
+    "Amari Cooper": 96,
+    "T.J. Yeldon": 87,
+    "Derrick Henry": 90
+   },
+   "pos": {
+    "O.J. Howard": "TE",
+    "Jeff Heuerman": "TE"
+   }
+  },
+  {
+   "id": "msu_osu_2015",
+   "title": "Rain in Columbus",
+   "season": 2015,
+   "seasontype": 2,
+   "teams": [
+    "michigan-state",
+    "ohio-state"
+   ],
+   "user": "michigan-state",
+   "drive": {
+    "team": "michigan-state",
+    "period": 4
+   },
+   "blurb": "No. 2 Ohio State is unbeaten. Michigan State, without its starting QB, has the ball late with the score tied.",
+   "rating": {
+    "michigan-state": 89,
+    "ohio-state": 96
+   },
+   "stars": {
+    "LJ Scott": 84,
+    "Shilique Calhoun": [
+     91,
+     "DE",
+     "michigan-state"
+    ],
+    "Ezekiel Elliott": 95,
+    "J.T. Barrett": 88,
+    "Joey Bosa": [
+     97,
+     "DE",
+     "ohio-state"
+    ]
+   }
+  },
+  {
+   "id": "the_spot_2016",
+   "title": "The Spot",
+   "season": 2016,
+   "seasontype": 2,
+   "teams": [
+    "ohio-state",
+    "michigan"
+   ],
+   "user": "ohio-state",
+   "drive": {
+    "team": "ohio-state",
+    "period": 6
+   },
+   "blurb": "Double overtime. Michigan kicked a field goal. J.T. Barrett needs a touchdown to win it.",
+   "rating": {
+    "ohio-state": 95,
+    "michigan": 94
+   },
+   "stars": {
+    "J.T. Barrett": 89,
+    "Curtis Samuel": 90,
+    "Mike Weber": 84,
+    "Malik Hooker": [
+     93,
+     "S",
+     "ohio-state"
+    ],
+    "Jabrill Peppers": [
+     95,
+     "LB",
+     "michigan"
+    ],
+    "Jourdan Lewis": [
+     92,
+     "CB",
+     "michigan"
+    ],
+    "Wilton Speight": 84
+   },
+   "pos": {
+    "Jake Butt": "TE",
+    "Marcus Baugh": "TE"
+   }
+  },
+  {
+   "id": "rose_2017",
+   "title": "Rose Bowl shootout",
+   "season": 2016,
+   "seasontype": 3,
+   "teams": [
+    "usc",
+    "penn-state"
+   ],
+   "user": "usc",
+   "drive": {
+    "team": "usc",
+    "period": 4
+   },
+   "blurb": "A wild Rose Bowl, tied in the final minute. Sam Darnold gets the ball with a chance to win it.",
+   "rating": {
+    "usc": 92,
+    "penn-state": 90
+   },
+   "stars": {
+    "Sam Darnold": 93,
+    "JuJu Smith-Schuster": 90,
+    "Ronald Jones II": 87,
+    "Adoree' Jackson": [
+     93,
+     "CB",
+     "usc"
+    ],
+    "Trace McSorley": 88,
+    "Saquon Barkley": 97,
+    "Chris Godwin": 88,
+    "Mike Gesicki": 85
+   },
+   "pos": {
+    "Mike Gesicki": "TE"
+   }
+  },
+  {
+   "id": "rose_2018",
+   "title": "Sony's walk-off",
+   "season": 2017,
+   "seasontype": 3,
+   "teams": [
+    "georgia",
+    "oklahoma"
+   ],
+   "user": "georgia",
+   "drive": {
+    "team": "georgia",
+    "period": 6
+   },
+   "blurb": "Playoff semifinal, double overtime. Georgia just blocked Oklahoma's kick. Score and you're in the title game.",
+   "rating": {
+    "georgia": 94,
+    "oklahoma": 93
+   },
+   "stars": {
+    "Jake Fromm": 87,
+    "Nick Chubb": 92,
+    "Sony Michel": 91,
+    "Roquan Smith": [
+     95,
+     "LB",
+     "georgia"
+    ],
+    "Baker Mayfield": 98,
+    "Rodney Anderson": 88,
+    "Mark Andrews": 90
+   },
+   "pos": {
+    "Mark Andrews": "TE",
+    "Isaac Nauta": "TE"
+   }
+  },
+  {
+   "id": "dicker_2018",
+   "title": "Dicker the Kicker",
+   "season": 2018,
+   "seasontype": 2,
+   "teams": [
+    "texas",
+    "oklahoma"
+   ],
+   "user": "texas",
+   "drive": {
+    "team": "texas",
+    "period": 4
+   },
+   "blurb": "Red River. Kyler Murray erased a 21-point lead to tie it. Texas gets the ball back late.",
+   "rating": {
+    "texas": 86,
+    "oklahoma": 92
+   },
+   "stars": {
+    "Sam Ehlinger": 87,
+    "Collin Johnson": 85,
+    "Lil'Jordan Humphrey": 86,
+    "Kyler Murray": 97,
+    "CeeDee Lamb": 89,
+    "Marquise Brown": 92
+   }
+  },
+  {
+   "id": "fiesta_2019",
+   "title": "Fiesta Bowl survival",
+   "season": 2019,
+   "seasontype": 3,
+   "teams": [
+    "clemson",
+    "ohio-state"
+   ],
+   "user": "clemson",
+   "drive": {
+    "team": "ohio-state",
+    "period": 4
+   },
+   "blurb": "Playoff semifinal. Trevor Lawrence just put Clemson ahead. Justin Fields has one last drive.",
+   "rating": {
+    "clemson": 96,
+    "ohio-state": 96
+   },
+   "stars": {
+    "Trevor Lawrence": 94,
+    "Travis Etienne": 93,
+    "Tee Higgins": 90,
+    "Justyn Ross": 88,
+    "Isaiah Simmons": [
+     96,
+     "LB",
+     "clemson"
+    ],
+    "Justin Fields": 94,
+    "J.K. Dobbins": 93,
+    "Chris Olave": 87,
+    "Chase Young": [
+     99,
+     "DE",
+     "ohio-state"
+    ]
+   }
+  },
+  {
+   "id": "nd_clemson_2020",
+   "title": "Double overtime in South Bend",
+   "season": 2020,
+   "seasontype": 2,
+   "teams": [
+    "notre-dame",
+    "clemson"
+   ],
+   "user": "notre-dame",
+   "drive": {
+    "team": "clemson",
+    "period": 6
+   },
+   "blurb": "Notre Dame scored first in the second overtime. Stop No. 1 Clemson to win it.",
+   "rating": {
+    "notre-dame": 91,
+    "clemson": 96
+   },
+   "stars": {
+    "Ian Book": 87,
+    "Kyren Williams": 86,
+    "Jeremiah Owusu-Koramoah": [
+     92,
+     "LB",
+     "notre-dame"
+    ],
+    "D.J. Uiagalelei": 85,
+    "Travis Etienne": 93,
+    "Amari Rodgers": 86
+   },
+   "pos": {
+    "Michael Mayer": "TE",
+    "Tommy Tremble": "TE"
+   }
+  },
+  {
+   "id": "bryce_2021",
+   "title": "97 yards, no timeouts",
+   "season": 2021,
+   "seasontype": 2,
+   "teams": [
+    "alabama",
+    "auburn"
+   ],
+   "user": "alabama",
+   "drive": {
+    "team": "alabama",
+    "period": 4
+   },
+   "blurb": "Iron Bowl. Alabama hasn't scored a touchdown all day and trails by seven late. Bryce Young has a long way to go.",
+   "rating": {
+    "alabama": 95,
+    "auburn": 84
+   },
+   "stars": {
+    "Bryce Young": 95,
+    "Jameson Williams": 92,
+    "John Metchie III": 88,
+    "Brian Robinson Jr.": 86,
+    "Will Anderson Jr.": [
+     98,
+     "DE",
+     "alabama"
+    ],
+    "Tank Bigsby": 87
+   },
+   "pos": {
+    "Cameron Latu": "TE",
+    "Jahleel Billingsley": "TE"
+   }
+  },
+  {
+   "id": "peach_2022",
+   "title": "Bennett's answer",
+   "season": 2022,
+   "seasontype": 3,
+   "teams": [
+    "georgia",
+    "ohio-state"
+   ],
+   "user": "georgia",
+   "drive": {
+    "team": "georgia",
+    "period": 4
+   },
+   "blurb": "Playoff semifinal. Ohio State leads by six late. The defending champs need a touchdown.",
+   "rating": {
+    "georgia": 96,
+    "ohio-state": 94
+   },
+   "stars": {
+    "Stetson Bennett": 90,
+    "Brock Bowers": 92,
+    "Jalen Carter": [
+     98,
+     "DT",
+     "georgia"
+    ],
+    "C.J. Stroud": 96,
+    "Marvin Harrison Jr.": 95,
+    "Emeka Egbuka": 88
+   },
+   "pos": {
+    "Brock Bowers": "TE",
+    "Darnell Washington": "TE",
+    "Cade Stover": "TE"
+   }
+  },
+  {
+   "id": "sugar_2024",
+   "title": "Hold on in New Orleans",
+   "season": 2023,
+   "seasontype": 3,
+   "teams": [
+    "washington",
+    "texas"
+   ],
+   "user": "washington",
+   "drive": {
+    "team": "texas",
+    "period": 4
+   },
+   "blurb": "Playoff semifinal. Washington leads, and Texas drives for the win. Keep them out of the end zone.",
+   "rating": {
+    "washington": 92,
+    "texas": 93
+   },
+   "stars": {
+    "Michael Penix Jr.": 94,
+    "Rome Odunze": 93,
+    "Ja'Lynn Polk": 85,
+    "Bralen Trice": [
+     90,
+     "DE",
+     "washington"
+    ],
+    "Quinn Ewers": 88,
+    "Xavier Worthy": 89,
+    "Adonai Mitchell": 87
+   },
+   "pos": {
+    "Ja'Tavion Sanders": "TE"
+   }
+  },
+  {
+   "id": "the_game_2023",
+   "title": "The Game, 2023",
+   "season": 2023,
+   "seasontype": 2,
+   "teams": [
+    "michigan",
+    "ohio-state"
+   ],
+   "user": "michigan",
+   "drive": {
+    "team": "ohio-state",
+    "period": 4
+   },
+   "blurb": "Michigan leads Ohio State late. Kyle McCord and Marvin Harrison Jr. get one last drive. Stop them.",
+   "rating": {
+    "michigan": 96,
+    "ohio-state": 95
+   },
+   "stars": {
+    "J.J. McCarthy": 90,
+    "Blake Corum": 92,
+    "Roman Wilson": 86,
+    "Will Johnson": [
+     92,
+     "CB",
+     "michigan"
+    ],
+    "Kyle McCord": 85,
+    "Marvin Harrison Jr.": 97,
+    "TreVeyon Henderson": 88,
+    "Emeka Egbuka": 87
+   },
+   "pos": {
+    "Colston Loveland": "TE",
+    "Cade Stover": "TE"
+   }
+  },
+  {
+   "id": "oregon_osu_2024",
+   "title": "Clock runs out in Eugene",
+   "season": 2024,
+   "seasontype": 2,
+   "teams": [
+    "oregon",
+    "ohio-state"
+   ],
+   "user": "oregon",
+   "drive": {
+    "team": "ohio-state",
+    "period": 4
+   },
+   "blurb": "Oregon leads by one at Autzen. Will Howard and Ohio State get one last chance.",
+   "rating": {
+    "oregon": 93,
+    "ohio-state": 95
+   },
+   "stars": {
+    "Dillon Gabriel": 92,
+    "Tez Johnson": 87,
+    "Evan Stewart": 85,
+    "Jordan Burch": [
+     88,
+     "DE",
+     "oregon"
+    ],
+    "Will Howard": 89,
+    "Jeremiah Smith": 92,
+    "Emeka Egbuka": 88,
+    "TreVeyon Henderson": 89
+   },
+   "pos": {
+    "Terrance Ferguson": "TE",
+    "Gee Scott Jr.": "TE"
+   }
+  },
+  {
+   "id": "orange_2025",
+   "title": "Orange Bowl walk-off",
+   "season": 2024,
+   "seasontype": 3,
+   "teams": [
+    "notre-dame",
+    "penn-state"
+   ],
+   "user": "notre-dame",
+   "drive": {
+    "team": "notre-dame",
+    "period": 4
+   },
+   "blurb": "Playoff semifinal, tied late. Notre Dame gets the ball back with a shot at the title game.",
+   "rating": {
+    "notre-dame": 93,
+    "penn-state": 93
+   },
+   "stars": {
+    "Riley Leonard": 86,
+    "Jeremiyah Love": 90,
+    "Xavier Watts": [
+     92,
+     "S",
+     "notre-dame"
+    ],
+    "Drew Allar": 87,
+    "Tyler Warren": 94,
+    "Abdul Carter": [
+     98,
+     "DE",
+     "penn-state"
+    ],
+    "Nicholas Singleton": 86
+   },
+   "pos": {
+    "Tyler Warren": "TE",
+    "Mitchell Evans": "TE"
+   }
+  },
+  {
+   "id": "title_2025",
+   "title": "Close it out",
+   "season": 2024,
+   "seasontype": 3,
+   "teams": [
+    "ohio-state",
+    "notre-dame"
+   ],
+   "user": "ohio-state",
+   "drive": {
+    "team": "ohio-state",
+    "period": 4
+   },
+   "blurb": "National title game. Notre Dame has cut into the lead. Ohio State needs first downs to finish it.",
+   "rating": {
+    "ohio-state": 96,
+    "notre-dame": 93
+   },
+   "stars": {
+    "Will Howard": 89,
+    "Jeremiah Smith": 93,
+    "Emeka Egbuka": 88,
+    "Quinshon Judkins": 88,
+    "TreVeyon Henderson": 89,
+    "Riley Leonard": 86,
+    "Jeremiyah Love": 90,
+    "Xavier Watts": [
+     92,
+     "S",
+     "notre-dame"
+    ]
+   },
+   "pos": {
+    "Mitchell Evans": "TE",
+    "Gee Scott Jr.": "TE"
+   }
+  },
+  {
+   "id": "backyard_brawl_2007",
+   "title": "13-9",
+   "season": 2007,
+   "seasontype": 2,
+   "teams": [
+    "pittsburgh",
+    "west-virginia"
+   ],
+   "user": "pittsburgh",
+   "drive": {
+    "team": "west-virginia",
+    "period": 4
+   },
+   "blurb": "No. 2 West Virginia needs a win at Pitt to reach the title game. Pitt, a four-touchdown underdog, leads late.",
+   "rating": {
+    "pittsburgh": 76,
+    "west-virginia": 91
+   },
+   "stars": {
+    "LeSean McCoy": 88,
+    "Pat White": 92,
+    "Steve Slaton": 90,
+    "Noel Devine": 86
+   }
+  },
+  {
+   "id": "ole_miss_2008",
+   "title": "Upset in the Swamp",
+   "season": 2008,
+   "seasontype": 2,
+   "teams": [
+    "ole-miss",
+    "florida"
+   ],
+   "user": "ole-miss",
+   "drive": {
+    "team": "florida",
+    "period": 4
+   },
+   "blurb": "Unranked Ole Miss leads No. 4 Florida by one. Tim Tebow has one last drive.",
+   "rating": {
+    "ole-miss": 80,
+    "florida": 94
+   },
+   "stars": {
+    "Jevan Snead": 82,
+    "Dexter McCluster": 86,
+    "Peria Jerry": [
+     88,
+     "DT",
+     "ole-miss"
+    ],
+    "Tim Tebow": 96,
+    "Percy Harvin": 94,
+    "Jeffery Demps": 85
+   },
+   "pos": {
+    "Aaron Hernandez": "TE"
+   }
+  },
+  {
+   "id": "rocky_block_2009",
+   "title": "Rocky Block",
+   "season": 2009,
+   "seasontype": 2,
+   "teams": [
+    "alabama",
+    "tennessee"
+   ],
+   "user": "alabama",
+   "drive": {
+    "team": "tennessee",
+    "period": 4
+   },
+   "blurb": "Unbeaten No. 1 Alabama leads by two. Tennessee drives for a game-winning field goal.",
+   "rating": {
+    "alabama": 95,
+    "tennessee": 82
+   },
+   "stars": {
+    "Mark Ingram": 94,
+    "Greg McElroy": 83,
+    "Julio Jones": 88,
+    "Rolando McClain": [
+     95,
+     "LB",
+     "alabama"
+    ],
+    "Terrence Cody": [
+     92,
+     "DT",
+     "alabama"
+    ],
+    "Montario Hardesty": 85,
+    "Eric Berry": [
+     96,
+     "S",
+     "tennessee"
+    ]
+   }
   }
  ]
 }

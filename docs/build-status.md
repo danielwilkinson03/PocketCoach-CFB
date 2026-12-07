@@ -7,7 +7,17 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Playable spring game** on the Spring practice step: the returning roster (no seniors, early NFL entries or departing transfers) splits into two squads named for the school colors (Team Crimson vs Team White). Call the plays for one squad (your usual side), play key moments, watch the staff call it, or quick sim. Skipping it lets the staff run it.
 - **Position battles**: up to 4 close races for the last starting spot (QB first, then the closest of RB, WR, TE, DL, LB, CB, S, within 5 overall). The two players start for opposite squads; the winner is decided mostly by his spring game stats, a little by overall, a little by luck. Winners get +1 overall and start ahead of the player they beat next season (the staff's lineup honors it while both are healthy and the winner isn't 3+ points worse).
 - Spring game MVPs and battle results make the news. A spring game left halfway resumes where it was. It doesn't count toward stats, records, film or highlights.
-- New coach's clinic lesson "The spring game". Save format version 14 (old saves load with no spring game yet).
+- New coach's clinic lesson "The spring game". Save format version 15 (old saves load with no spring game yet).
+
+## Big-game atmosphere (December 2026)
+- **Saturday Countdown goes on the road**: every week the show broadcasts live from the biggest game's campus, announced in the news. The preview show opens with a "Live from ..." segment with fan signs and a guest picker (a real Heisman winner from that school).
+- **Prime time**: the show's game is moved to a night kickoff when both teams are ranked or it's a rivalry.
+- **Blackouts, whiteouts and color-outs**: one home game a season per school, named from its colors. The head coach can move it once a season from the week card.
+- **Homecoming**: one mid-season home game per school.
+- All of them make the home crowd louder (shown under Stadium pulse and on the week card and schedule), lift official visits that week, and a few results carry small rewards (homecoming donation, a win on national TV).
+- Stadium upgrades were already feeding crowd noise and still do.
+- Save format version 14 (older saves load). A game left half-finished in an older build restarts from kickoff.
+- Simplified: computer-vs-computer games don't simulate crowd noise (only their scores), so atmosphere only changes your own games.
 
 ## Coach contracts and buyouts (December 2026)
 - **Contracts** for every job: salary at real 2025 market rates, years, guaranteed money if fired, a buyout to leave. Career tab shows the deal and career earnings.

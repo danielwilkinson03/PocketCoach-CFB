@@ -4,7 +4,8 @@ Build rivalries.json and programs.json for the data pack from the Wikipedia/ESPN
     python3 tools/datapack/build_history.py tools/datapack/raw/history
 
 Inputs (from fetch_history.py): rivalries.json and programs.json (Wikipedia article text as of the
-baseline date, after the 2025 season) and recent_games.json (ESPN results for the last few seasons).
+baseline date, after the 2025 season) and recent_games.json (ESPN results for the last few seasons);
+from fetch_rivalry_games.py: rivalry_games.json (each rivalry's meetings since 2006, for the past-meetings recap).
 Writes engine/src/main/resources/datapack/rivalries.json and programs.json: all-time series records,
 trophy holders, streaks, program records, national and conference titles, bowl and playoff records.
 """
@@ -153,6 +154,10 @@ def nums(s):
 def build_rivalries(recent):
     cur = json.load(open(os.path.join(HERE, "rivalries_curated.json")))
     pages = load("rivalries.json")["pages"]
+    try:
+        meetings_list = load("rivalry_games.json")["games"]
+    except FileNotFoundError:
+        meetings_list = {}
     out, unknown = [], []
     for r in cur["rivalries"]:
         a, b = r["teams"]
@@ -235,6 +240,10 @@ def build_rivalries(recent):
         if not entry["known"]:
             unknown.append(r["name"])
             fill_from_recent(entry, recent)
+        # The last ten real meetings (ESPN, from fetch_rivalry_games.py) for the rivalry-week recap, newest last.
+        past = [g for g in meetings_list.get(f"{a}|{b}", []) if g["season"] <= LAST_SEASON][-10:]
+        if past:
+            entry["recent"] = [{"season": g["season"], "scoreA": g["scoreA"], "scoreB": g["scoreB"], "home": g["home"]} for g in past]
         out.append(entry)
     groups = []
     for gid, g in cur.get("groups", {}).items():

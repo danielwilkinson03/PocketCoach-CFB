@@ -127,6 +127,12 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - **College Football Hall of Fame**: the real rule that only first-team All-Americans qualify, chosen **3 seasons** after their college careers end (Daniel, Dec 5 2026; the real wait is 10), up to 6 a year. Your own coaching résumé is tracked against the real coaching standard (10 seasons as head coach, 100 games, .600).
 - Real history lives in the data folder (`history.json`: every Heisman winner since 1935 and the official FBS records), so it can be swapped with the rest of the real data.
 
+## Eligibility (five seasons to play five)
+- Follows the NCAA's age-based rule adopted June 23, 2026: every player gets five seasons to play five. No redshirts, no four-game limit, no medical hardship waivers; every season on a roster counts. (Daniel, Dec 7 2026: real 2026 rules only, no classic redshirt option.)
+- Classes run FR, SO, JR, SR, then a fifth season as a senior ("5th"). A fifth-year senior always leaves after the season.
+- After his fourth season a senior chooses: the NFL Draft, a fifth season, or moving on. Those with a draft grade decide with the juniors by January 15 (you can ask them back; passing on the draft means coming back). The rest decide when the portal's keep phase opens: about 85% of starters, 65% of second-stringers and 40% of deeper backups return. Computer teams use the same odds.
+- The free data doesn't say which listed seniors are already fifth-years, so a stable 40% of the data pack's seniors start as fifth-years. About half of senior transfers are graduate transfers in their fifth season.
+
 ## NFL draft and pro careers
 Daniel approved this in the Dec 2026 feature picks: draft night, realistic simulated NFL careers for former players, and retired pros coming back as coaches or donors.
 - **January**: the NFL season ends (Super Bowl, standings that set the draft order). Scouts grade every senior and junior in the country. Computer schools' juniors decide by where they're projected; yours wait for you until the January 15 deadline: ask him to stay (odds depend on his projection, team chemistry, your reputation, his morale and whether you're the head coach) or let him decide.
@@ -152,3 +158,8 @@ Daniel's call: retire when you choose, with an optional farewell season. No seco
 - **Retire now.** Allowed between seasons (season review or offseason), including instead of taking a new job after being fired.
 - **Yearbook.** Built at retirement (`Retirement.yearbook`): season-by-season, coaching stops, totals, your coaching awards and Rings of Honor, the College Football Hall of Fame verdict by the real coaching rule (10 seasons, 100 games, .600 as head coach), players you coached who were honored or drafted (with their NFL careers), records set on your watch, trophies, head-to-head records, the farewell tour and your starred plays. It is self-contained (copies of the teams it mentions), so data updates never change it.
 - **Retired section.** The save leaves the five slots for `retired/` (full final save + yearbook + summary). The title screen lists retired coaches; the yearbook can be saved as a web page or the whole retired career backed up to a file (restoring it puts it back in the Retired section).
+
+## Rivalry week
+- **Countdown**: the Week screen counts the days to your next regular-season rivalry game all season (title-game and bowl rematches don't count). It opens the rivalry page: series facts, your coaching record, and past meetings (the real last ten before 2026 from ESPN, then the save's own games).
+- **Hate week** (week of the game): a news story, a "Hate week" segment on Saturday Countdown with recent results, and the rivalry question always asked at the press conference after your previous game (streak or trophy aware, with a fourth answer "This one is for our fans": hot seat -1, recruits +10).
+- **Approach** (once, before kickoff; skipping = business as usual): Embrace the hate = your team's game-day fire +1 (can reach +2), rivalry result swing win hot seat -2 extra / chemistry +2, loss hot seat +3 / chemistry -2. Business as usual = no edge, a loss is softened (hot seat -2, chemistry +1 back). Bring back the legends = chemistry +4 now, recruits on the board +10. Saved in `Career.rivalryWeek` (save version 20). These sizes are Claude's choice, small on purpose.

@@ -192,7 +192,7 @@ internal fun GameDepthOverlay(sim: GameSim, startSide: Side? = null, onChanged: 
                             Text(shortName(p.name), style = PcType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(
                                 listOfNotNull(
-                                    p.year.label,
+                                    p.classLabel,
                                     if (p.injured) "injured" else null,
                                     if (p.id in onField) "on the field" else if (us.onBreather(p.id)) "catching his breath" else null,
                                     "${us.snaps(p.id)} snaps",

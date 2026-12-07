@@ -279,7 +279,9 @@ class Career(
     var farewellNotes: MutableList<String> = mutableListOf(),
     /** Set when you retire: the career is over and this save lives in the Retired section. */
     var retired: Yearbook? = null,
-    /** How hard each position group rotates in your games (save version 20+); missing groups use the staff's default. */
+    /** Your hate-week approach for this week's rivalry game (save version 20+). */
+    var rivalryWeek: RivalryWeekState = RivalryWeekState(),
+    /** How hard each position group rotates in your games (save version 21+); missing groups use the staff's default. */
     var rotation: MutableMap<com.pocketcoach.engine.model.Position, com.pocketcoach.engine.sim.RotationPlan> = mutableMapOf(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -294,7 +296,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 20
+        const val CURRENT_SAVE_VERSION = 21
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

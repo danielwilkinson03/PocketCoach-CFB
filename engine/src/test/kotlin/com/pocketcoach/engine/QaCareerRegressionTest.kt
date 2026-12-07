@@ -12,6 +12,7 @@ import com.pocketcoach.engine.season.Difficulty
 import com.pocketcoach.engine.season.Honors
 import com.pocketcoach.engine.season.Intensity
 import com.pocketcoach.engine.season.Jobs
+import com.pocketcoach.engine.season.League
 import com.pocketcoach.engine.season.OffseasonStep
 import com.pocketcoach.engine.season.ProPlayer
 import com.pocketcoach.engine.season.Pros
@@ -114,7 +115,7 @@ class QaCareerRegressionTest {
             assertTrue(c.roster.count { it.position == Position.K } >= 2 && c.roster.count { it.position == Position.P } >= 2, "two kickers and punters on your roster")
             if (si >= 4) {
                 for (id in listOf("georgia", "kent-state")) {
-                    val t = TeamFactory.aiTeam(c.info(id), c.worldSeed, c.season).players
+                    val t = League.roster(c, id).players
                     assertTrue(t.size >= 75 && t.count { it.year == ClassYear.SR } >= 6, "$id still has a full roster with seniors in ${c.season}: ${t.size}, ${t.groupingBy { it.year }.eachCount()}")
                 }
             }
@@ -131,7 +132,7 @@ class QaCareerRegressionTest {
             assertTrue(draft.picks.map { it.school }.toSet().size >= 40, "players drafted from many schools")
             SeasonEngine.advanceOffseason(c) // next season
             for (school in gone.map { it.first }.toSet()) {
-                val roster = TeamFactory.aiTeam(c.info(school), c.worldSeed, c.season).players.filter { it.year != ClassYear.FR }.map { it.name + "|" + it.position }.toSet()
+                val roster = League.roster(c, school).players.filter { it.year != ClassYear.FR }.map { it.name + "|" + it.position }.toSet()
                 val back = gone.filter { it.first == school && it.second in roster }
                 assertTrue(back.isEmpty(), "drafted / declared players are gone from $school in ${c.season}: $back")
             }
@@ -149,8 +150,7 @@ class QaCareerRegressionTest {
         c.season = pack.season + 5
         SeasonEngine.startSeason(c)
         playSeason(c)
-        val seen = TeamFactory.aiRoster(c.info("michigan"), c.worldSeed, c.season, c.ts("michigan")!!.prestige, ratingNow = c.ts("michigan")!!.rating,
-            growthWeeks = c.schedule.count { it.involves("michigan") }).players
+        val seen = League.roster(c, "michigan", c.schedule.count { it.involves("michigan") }).players
         SeasonEngine.beginOffseason(c, com.pocketcoach.engine.season.JobOffer("michigan", Role.HC, "test"))
         assertEquals("michigan", c.userTeamId)
         assertTrue(c.roster.size >= 75, "a full roster (${c.roster.size})")

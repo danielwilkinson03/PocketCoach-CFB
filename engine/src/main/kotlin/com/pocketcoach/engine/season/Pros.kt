@@ -562,7 +562,7 @@ object Pros {
             if (t.id == c.userTeamId) continue
             // The same players you saw on the field all season, grown by the same rules as yours (see Development),
             // so scouts grade everyone on one yardstick and your good development shows on the board.
-            val roster = TeamFactory.aiRoster(c.info(t.id), c.worldSeed, c.season, t.prestige, ratingNow = t.rating, growthWeeks = c.schedule.count { it.involves(t.id) })
+            val roster = League.roster(c, t.id, c.schedule.count { it.involves(t.id) })
             roster.players.forEach { add(it, t.id, false) }
             roster.earlyEntrants.forEach { earlyEntrants += t.id to it }
         }

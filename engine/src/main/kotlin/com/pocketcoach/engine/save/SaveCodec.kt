@@ -53,6 +53,10 @@ object SaveCodec {
         // 11 -> 12: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
+        // 12 -> 13: computer teams keep real rosters that their signing classes and transfers join (Career.league).
+        // Empty in old saves: it is built the first time it is needed from the same rosters the old rules made,
+        // so every computer team looks exactly as it did before the update.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

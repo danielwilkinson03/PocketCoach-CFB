@@ -481,9 +481,11 @@ object Pros {
         fun n(x: Double) = max(0, (x * (1 + gauss(rng) * 0.12)).roundToInt())
         return when (p.position) {
             Position.QB -> {
-                val att = n(part * 560 + 4)
+                // Attempts and yards per attempt vary less than other stats, so even a career year stays near the NFL
+                // record (5,477 yards): about 660 attempts at most, and 8.3 yards an attempt.
+                val att = ((part * 560 + 4) * (1 + (gauss(rng) * 0.07).coerceIn(-0.18, 0.16))).roundToInt().coerceAtLeast(0)
                 val pct = (0.60 + 0.06 * q + gauss(rng) * 0.015).coerceIn(0.5, 0.74)
-                val ypa = 6.5 + 1.3 * q + gauss(rng) * 0.35
+                val ypa = (6.5 + 1.3 * q + gauss(rng) * 0.35).coerceIn(4.8, 8.3)
                 // Attempts and yards per attempt already vary, so yards don't get a second dose of noise.
                 listOf((att * ypa).roundToInt(), n(att * (0.034 + 0.02 * q)), n(att * (0.028 - 0.01 * q).coerceAtLeast(0.012)), if (att > 0) (pct * 1000).roundToInt() else 0)
             }

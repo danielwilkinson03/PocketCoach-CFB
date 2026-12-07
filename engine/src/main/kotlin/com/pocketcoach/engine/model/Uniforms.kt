@@ -98,7 +98,7 @@ object Uniforms {
     fun legalAgainst(info: TeamInfo, other: Uniform): List<Uniform> = forTeam(info).filter { !clash(it, other) }
 
     /** What the game means for the computer's choice of an alternate. */
-    data class Occasion(val night: Boolean = false, val rivalry: Boolean = false, val bigGame: Boolean = false, val postseason: Boolean = false)
+    data class Occasion(val night: Boolean = false, val rivalry: Boolean = false, val bigGame: Boolean = false, val postseason: Boolean = false, val blackout: Boolean = false)
 
     /**
      * The home team's choice. Most weeks it is the usual home set; schools with real alternates break one out now and
@@ -113,9 +113,11 @@ object Uniforms {
         if (occasion.night) chance += 0.10
         if (occasion.rivalry || occasion.bigGame) chance += 0.12
         if (occasion.postseason) chance += 0.08
+        val dark = alts.filter { !it.light && TeamTheme.luminance(it.jersey) < 0.03 }
+        // The fans' Blackout: the team usually dresses for it too.
+        if (occasion.blackout && dark.isNotEmpty() && rng.nextDouble() < 0.75) return dark.random(rng)
         if (alts.isNotEmpty() && rng.nextDouble() < chance.coerceAtMost(0.6)) {
             // A blackout looks best under the lights.
-            val dark = alts.filter { !it.light && TeamTheme.luminance(it.jersey) < 0.03 }
             return if (occasion.night && dark.isNotEmpty() && rng.nextBoolean()) dark.random(rng) else alts.random(rng)
         }
         return sets[0]

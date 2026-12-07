@@ -31,10 +31,12 @@ object UniformDay {
     fun occasion(c: Career, g: ScheduledGame): Uniforms.Occasion {
         val wx = GameDay.conditions(c, g)
         val ranked = (c.ts(g.homeId)?.rank ?: 0) in 1..25 && (c.ts(g.awayId)?.rank ?: 0) in 1..25
+        val big = Atmosphere.forGame(c, g)
         return Uniforms.Occasion(
-            night = wx.kickoff == KickoffSlot.NIGHT,
+            night = wx.kickoff == KickoffSlot.NIGHT || big.primeTime,
             rivalry = g.rivalry.isNotBlank(),
-            bigGame = ranked,
+            bigGame = ranked || big.showOnCampus || big.homecoming,
+            blackout = big.colorOut == "Blackout",
             postseason = g.week >= c.confChampWeek,
         )
     }

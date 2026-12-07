@@ -394,6 +394,7 @@ fun PreGameScreen(vm: AppViewModel) {
             val crowd = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.crowd(c, game, wx) }
             Gap(6.dp)
             ConditionsCard(wx, crowd, userHome = game.homeId == c.userTeamId, neutral = game.neutral)
+            BigGameBanner(c, game, vm.version, null)
             RivalryBanner(c, c.userTeamId, opp.id, game.rivalry)
             SectionLabel("Uniforms")
             if (homeLook != null) {
@@ -401,6 +402,8 @@ fun PreGameScreen(vm: AppViewModel) {
                 Text("The home team picks first. Sets too close to their jerseys are off limits.", style = FoType.small)
             } else {
                 Text("You're the home team, so you pick first. ${opp.school} will wear whatever contrasts with you.", style = FoType.small)
+                val colorOut = remember(c.season, c.week) { com.pocketcoach.engine.season.Atmosphere.forGame(c, game).colorOut }
+                if (colorOut.isNotBlank()) Text("It's your $colorOut: the fans are all wearing one color today.", style = FoType.small.copy(color = Fo.Gold))
             }
             Gap(6.dp)
             UniformPicker(uniformOptions, uniform) { uniform = it; vm.haptics.tick() }

@@ -275,6 +275,26 @@ class ScreenshotTest {
         }
     }
 
+    /** Future non-conference schedules: a season with real locked games, a signed home-and-home and the deal list. */
+    @Test
+    fun futureScheduleScreen() {
+        val pack = DataPackLoader.load()
+        val c = com.pocketcoach.engine.season.SeasonEngine.newCareer(pack, com.pocketcoach.engine.season.CareerMode.PICK_ANY, "mississippi-state",
+            com.pocketcoach.engine.model.Role.HC, com.pocketcoach.engine.season.Difficulty.NORMAL, 3L)
+        val season = c.season + 1
+        val kind = com.pocketcoach.engine.season.FutureKind.HOME_AND_HOME
+        com.pocketcoach.engine.season.FutureSchedule.candidates(c, kind, season).firstOrNull { it.second == null }?.let {
+            com.pocketcoach.engine.season.FutureSchedule.book(c, com.pocketcoach.engine.season.Proposal(kind, it.first, season))
+        }
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Box(Modifier.fillMaxSize().background(Pc.Navy)) {
+                    com.pocketcoach.app.ui.FutureScheduleContent(c, 0, onBack = {}, update = {}, startKind = com.pocketcoach.engine.season.FutureKind.BUY_GAME)
+                }
+            }
+        }
+    }
+
     /** Draft night pieces and the NFL alumni list, from a real career and a real draft. */
     @Test
     fun draftNight() {

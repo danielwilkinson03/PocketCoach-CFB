@@ -127,13 +127,16 @@ class QaCareerRegressionTest {
             while (c.offseasonStep != OffseasonStep.DRAFT) SeasonEngine.advanceOffseason(c)
             userDeclared += c.pros.board.count { it.school == c.userTeamId && it.year == ClassYear.JR && it.declared == true }
             val gone = c.pros.board.filter { it.school != c.userTeamId && it.declared == true }.map { it.school to (it.first + " " + it.last + "|" + it.position) }.toSet()
+            // Transfers arriving at a school this offseason; one can share a name and position with a player who left.
+            val arriving = c.recruiting?.prospects.orEmpty().filter { it.transfer && it.committedTo != null }
+                .map { it.committedTo to (it.player.name + "|" + it.player.position) }.toSet()
             val draft = c.pros.drafts.last()
             assertEquals(Pros.TOTAL_PICKS, draft.picks.size, "a full draft in ${draft.year}")
             assertTrue(draft.picks.map { it.school }.toSet().size >= 40, "players drafted from many schools")
             SeasonEngine.advanceOffseason(c) // next season
             for (school in gone.map { it.first }.toSet()) {
                 val roster = League.roster(c, school).players.filter { it.year != ClassYear.FR }.map { it.name + "|" + it.position }.toSet()
-                val back = gone.filter { it.first == school && it.second in roster }
+                val back = gone.filter { it.first == school && it.second in roster && it !in arriving }
                 assertTrue(back.isEmpty(), "drafted / declared players are gone from $school in ${c.season}: $back")
             }
             assertTrue(c.roster.size <= Recruiting.ROSTER_LIMIT)

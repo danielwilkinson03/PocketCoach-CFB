@@ -575,7 +575,10 @@ object Pros {
             max(sorted.getOrElse(q - 1) { sorted.lastOrNull() ?: 70.0 }, CUTOFF_FLOOR[pos] ?: 80.0)
         }
         fun value(cd: Cand) = cd.base - thresholds[cd.p.position]!! + PREMIUM[cd.p.position]!!
-        val ranked = cands.sortedByDescending { value(it) }.take(BOARD_SIZE)
+        // Computer players coming back to school (juniors, and fourth-year seniors using a fifth season) aren't in the
+        // draft, so the board's places go to players who are: the draft fills all 257 picks.
+        val ranked = cands.filter { it.mine || Eligibility.finalSeason(it.p) || (it.school to it.p.id) in earlyEntrants }
+            .sortedByDescending { value(it) }.take(BOARD_SIZE)
         st.board = ranked.mapIndexed { i, cd ->
             val pick = i + 1
             val declared: Boolean? = when {

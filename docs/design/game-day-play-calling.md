@@ -95,6 +95,42 @@ tools stay above the picker.
   Singleback 12/11/13, I-form 21, Goal line 22/13). Drawn defenses can be tied to a package or "Match the offense".
 - Rules version 16 (games in progress from older builds restart). No save format change: drawn plays gained an
   optional field that old saves don't have.
+## At the line: audibles, hot routes and defensive checks (decided, December 2026)
+
+Daniel asked (December 7, 2026): once a play is selected, offense and defense get
+into formation, and audibles, hot routes and defensive checks are available until
+the offense snaps the ball.
+
+- **CALL lines everyone up.** The field shows both teams in formation for the
+  called play (the defense aligns to the real formation), with your routes drawn on
+  the grass. The play and game clocks keep running. Tap **SNAP** to run it.
+- **Offense at the line:** *Audible* to another play from the same formation (no
+  trick plays: everyone is already lined up), *Flip* the play, and *hot routes*:
+  tap a receiver, then Slant, Hitch, Quick out, Drag, Out, Curl, Fade / go, Flat
+  (backs) or Stay in and block. A quick hot route becomes the first read and is
+  thrown on time (1.7 seconds), so it beats a blitz (in tests, two hot slants cut
+  sacks against Cover 0 by more than half). A kept-in blocker adds protection.
+  Changing several routes weakens the play's built-in answer to the coverage.
+- **The computer defense reacts to your formation** at the line (it used to do this
+  invisibly at the snap): when it knows your habits from a formation, you see it
+  shift, and can audible in answer.
+- **Defense at the line:** tap a defensive call and your defense lines up showing
+  that look. A computer quarterback reads it and may check to a better play from
+  the same formation (smarter QBs and better coordinators check more; "QB checks at
+  the line!"). Then you can *check* to any other coverage, *send a linebacker*,
+  *bring the safety*, *back out* to a four-man rush, or *flip the pressure*. Tap
+  **SET** and the offense snaps. The offense reads the look you lined up in, so a
+  late check is a disguise, but the QB gets a second, weaker look at a late shift.
+- **Missed calls:** every change can be missed by someone ("Not everyone heard the
+  audible!", "Busted coverage"), costing that side the play. Offense: about 3% for
+  an audible, 1.5% per hot route, much more on the road in a loud stadium, scaled by
+  the QB's decisions and awareness. Defense: about 3% per change, scaled by the
+  coordinator and linebacker awareness. (Claude's tuning, not yet confirmed by Daniel.)
+- A timeout sends everyone back to the huddle (pick again). Kneel, spike and the
+  early field goal stay on the play picker, before lining up.
+- Saved games: lining up and the changes at the line are recorded inputs
+  (`GameAction.LINEUP`, `PRESNAP`), so a game saved mid-snap resumes lined up.
+  Rules version 16 (games in progress from older builds restart).
 
 ## Create-a-play (decided, December 2026)
 

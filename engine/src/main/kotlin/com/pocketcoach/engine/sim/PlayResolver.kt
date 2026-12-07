@@ -95,6 +95,8 @@ data class PlayContext(
     val familiarity: Double = 0.0,
     /** The defense's personnel. Null = sub in whatever matches the offense (see [DefPackage.match]). */
     val defPackage: DefPackage? = null,
+    /** Added to the offense's edge by what happened at the line (a missed audible or a busted defensive check). */
+    val preSnapEdge: Double = 0.0,
 ) {
     val defCall get() = defPlay.category
 }
@@ -449,7 +451,8 @@ class PlayResolver(
 
     private fun edgeFor(ctx: PlayContext) =
         Matchups.edge(if (ctx.call.play.trick?.isPass == false) OffConcept.OUTSIDE_RUN else ctx.call.concept, ctx.defCall) * 0.8 +
-            designEdge(ctx.call.play, ctx.defPlay) + planEdge(ctx) - ctx.familiarity + personnelEdge(ctx)
+            designEdge(ctx.call.play, ctx.defPlay) * (1.0 - 0.25 * ctx.call.play.hot.size).coerceAtLeast(0.0) + planEdge(ctx) - ctx.familiarity +
+            ctx.preSnapEdge + personnelEdge(ctx)
 
     /** Who is on the field: a linebacker on a fourth receiver, or a dime back against a fullback (see [DefPackage.mismatchEdge]). */
     private fun personnelEdge(ctx: PlayContext): Double {
@@ -826,12 +829,14 @@ class PlayResolver(
         }
 
         data class Option(val route: Route, val cover: Slot, val open: Double, val read: Int)
+        // A quick hot route is thrown on time, before the rest of the play has developed.
+        fun quickHot(r: Route) = r.slot.key in play.hot && r.depthClass <= 1
         val tLook = needed.toFloat()
         val options = routes.filter { !screen || it.depthClass == 0 }.mapTo(mutableListOf()) { r ->
             val recv = r.slot.player
             val rr = recv.ratings
             val rm = fatigueMult(recv, ctx.offenseFatigue)
-            val spot = r.at(tLook + 0.5f)
+            val spot = r.at((if (quickHot(r)) min(tLook, HOT_TIME.toFloat()) else tLook) + 0.5f)
             val manDef = man.entries.firstOrNull { it.value == r.slot.key }?.key?.let { k -> def.first { it.key == k } }
             val zoneDef = if (!dp.man || manDef == null) zones.entries.filter { it.key !in dp.rushers }
                 .minByOrNull { it.value.dist(spot) }?.let { e -> def.first { it.key == e.key } } else null
@@ -882,7 +887,8 @@ class PlayResolver(
         val pick = if (nonQbThrower) ordered.first() else seen.firstOrNull { it.second >= threshold && it.first.read < 9 }?.first
             ?: seen.maxBy { it.second - it.first.read * 0.08 }.first
 
-        val pressured = !screen && timeToPressure < needed
+        val onTime = if (quickHot(pick.route)) min(needed, HOT_TIME) else needed
+        val pressured = !screen && timeToPressure < onTime
         val rusher = pickRusher(rushGroup) ?: def.first()
         passFilm = SnapFilm(
             emptyList(), emptyList(), targetId = pick.route.slot.player.id, coverId = pick.cover.player.id,
@@ -944,7 +950,7 @@ class PlayResolver(
         }
 
         // The throw.
-        val tThrow = (if (pressured) timeToPressure.toFloat() else needed.toFloat().coerceAtMost(pick.route.path.duration + 0.4f))
+        val tThrow = (if (pressured) timeToPressure.toFloat() else onTime.toFloat().coerceAtMost(pick.route.path.duration + 0.4f))
             .coerceAtLeast(tReady + 0.15f)
         val from = qbPath.at(tThrow)
         var air = 0.35f + pick.route.at(tThrow).dist(from) / 22f
@@ -1598,5 +1604,7 @@ class PlayResolver(
         const val SACK_BASE = 0.19
         const val SACK_MIN = 0.08
         const val SACK_MAX = 0.30
+        /** Seconds before a quick hot route is thrown. */
+        const val HOT_TIME = 1.7
     }
 }

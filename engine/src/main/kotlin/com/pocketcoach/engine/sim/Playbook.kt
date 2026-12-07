@@ -127,6 +127,8 @@ data class OffPlay(
     val playAction: Boolean = false,
     /** Who is on the field, when it isn't the formation's usual group (four receivers from Doubles, say). */
     val personnelOverride: Personnel? = null,
+    /** Receivers hot-routed at the line (see [PreSnap.withHotRoutes]): a quick one is thrown on time against pressure. */
+    val hot: Set<String> = emptySet(),
 ) {
     val isPass get() = run == null
     val isCustom get() = id.startsWith(CustomPlays.OFF_PREFIX)

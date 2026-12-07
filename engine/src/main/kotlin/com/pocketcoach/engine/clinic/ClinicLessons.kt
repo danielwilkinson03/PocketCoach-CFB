@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, interviews, rulesCommittee, nflDraft, honors, retirement,
+            week, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -994,7 +994,10 @@ object ClinicLessons {
             ),
             ClinicPage(
                 "Today's moment",
-                listOf("Every day there's one featured moment on the title screen. Only your first try of the day counts: win on back-to-back days to build a streak."),
+                listOf(
+                    "Every day there's one featured moment on the title screen. Only your first try of the day counts: win on back-to-back days to build a streak.",
+                    "Want a nudge? Turn on the daily reminder (title screen or Career tab settings) and pick a time. Your phone gets one notification that day only if you haven't played yet. Tap it to jump straight to today's moment.",
+                ),
             ),
         ),
         quiz = listOf(
@@ -1404,6 +1407,50 @@ object ClinicLessons {
         ),
     )
 
+    private val rivalryWeek = ClinicLesson(
+        id = "rivalry_week", chapter = ClinicChapter.WEEK, title = "Rivalry week: the countdown and hate week",
+        summary = "The buildup to the game your fans care about most.",
+        pages = listOf(
+            ClinicPage(
+                "The countdown",
+                listOf(
+                    "All season the Week screen counts down the days to your next rivalry game. Tap it for the series: first meeting, current and longest streaks, the biggest win, your own record against them, and the past meetings.",
+                    "The past meetings are real: the last ten games of each series before 2026 (from ESPN), then every game you play.",
+                ),
+            ),
+            ClinicPage(
+                "Hate week",
+                listOf(
+                    "The week of the game the news runs a hate-week story, the preview show does a rivalry segment with the recent results, and the press conference after your last game always asks about the rival.",
+                    "The talk is built from the real series and this season: who is on a streak, who holds the trophy, last year's score, rankings and the conference race.",
+                ),
+            ),
+            ClinicPage(
+                "How you handle the week",
+                listOf(
+                    "Pick one approach before kickoff on the hate-week card. Once the game starts the choice is locked. If you skip it, it's business as usual.",
+                ),
+                Table(listOf(
+                    "Embrace the hate" to "Your team plays with extra fire. A win cools your seat more; a loss heats it more",
+                    "Business as usual" to "No edge. A loss stings less with fans and boosters",
+                    "Bring back the legends" to "Team chemistry up now, recruits on your board warm up",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You chose \"Embrace the hate\" and lost. What happens?",
+                listOf("Nothing extra", "Your hot seat heats up more than after a normal rivalry loss", "You lose the trophy forever"), 1,
+                "Embracing the hate raises the stakes both ways: more fire on Saturday, more heat if you lose.",
+            ),
+            ClinicQuestion(
+                "When can you change your hate-week approach?",
+                listOf("Any time during the game", "Never; one pick before kickoff", "After the game"), 1,
+                "You pick once during rivalry week, and kickoff locks it in.",
+            ),
+        ),
+    )
+
     private val bigGames = ClinicLesson(
         id = "big_game_atmosphere", chapter = ClinicChapter.WEEK, title = "Big games: the show, prime time, blackouts, homecoming",
         summary = "Some Saturdays the whole stadium shows up early.",
@@ -1653,6 +1700,41 @@ object ClinicLessons {
         ),
     )
 
+    private val eligibility = ClinicLesson(
+        id = "five_in_five", chapter = ClinicChapter.PROGRAM, title = "Five seasons to play five",
+        summary = "How long players stay: the NCAA's 2026 eligibility rule and fifth-year seniors.",
+        pages = listOf(
+            ClinicPage(
+                "The real rule",
+                listOf(
+                    "In June 2026 the NCAA replaced redshirts with an age-based rule: every player gets five seasons to play five. The clock starts the year after high school.",
+                    "There is no four-game redshirt limit and no medical hardship waiver any more. Every season on the roster counts, whether he plays every snap or none, so play your freshmen whenever they help.",
+                ),
+            ),
+            ClinicPage(
+                "Classes on the roster",
+                listOf(
+                    "Players go FR, SO, JR, SR, then a fifth season shown as 5th. The player card's Eligibility line says how many seasons he has left.",
+                    "After his fourth season a senior chooses: the NFL Draft, a fifth season, or moving on. A draft prospect decides with your juniors by January 15 (you can ask him back). The rest decide when the portal's keep phase opens: starters usually return, deep backups often move on. The news says who.",
+                ),
+            ),
+            ClinicPage(
+                "Planning",
+                listOf(
+                    "A fifth-year senior leaves after the season, no matter what. Plan recruiting around those spots and around fourth-year seniors who may not return.",
+                    "Every other school follows the same rule, so experienced fifth-year starters show up all over the country.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A freshman plays in all 12 games. How many seasons can he still play after this one?",
+                listOf("3", "4", "It depends on a redshirt"), 1,
+                "Five seasons to play five: every season counts, so after his first he has four left. Redshirts no longer exist.",
+            ),
+        ),
+    )
+
     private val contracts = ClinicLesson(
         id = "contracts", chapter = ClinicChapter.PROGRAM, title = "Contracts and buyouts",
         summary = "Salary, years, extensions, negotiating and buyouts.",
@@ -1840,6 +1922,53 @@ object ClinicLessons {
         ),
     )
 
+    private val coachingTree = ClinicLesson(
+        id = "coaching_tree", chapter = ClinicChapter.PROGRAM, title = "Your coaching tree",
+        summary = "Assistants who worked for you, the head coaches they become, and hiring them back.",
+        pages = listOf(
+            ClinicPage(
+                "How the tree grows",
+                listOf(
+                    "Real head coaches are judged partly by their coaching tree: the assistants who worked under them and went on to run programs of their own.",
+                    "Any coordinator who coaches at least part of a season on your staff joins your tree when he leaves: hired away as a head coach, fired, or left behind when you take a new job. A coach you hire and let go before he coaches a game doesn't count.",
+                    "As a coordinator, the head coach you work for goes at the top of your tree as a coach you worked under.",
+                ),
+            ),
+            ClinicPage(
+                "Their careers keep going",
+                listOf(
+                    "Every offseason, your former assistants move on like real coaches: good coordinators get head coaching jobs at smaller schools, winning head coaches move up, and losing ones get fired. Older coaches retire.",
+                    "Head coaches in your tree send their own assistants out to run programs, so the tree branches into a second and third generation.",
+                    "Follow it all on the Career tab: each coach's current job, head coaching record, titles and full resume.",
+                ),
+                Table(listOf(
+                    "Gold border" to "A head coach right now",
+                    "Line on the left" to "Came from another tree coach's staff",
+                    "Tap a coach" to "Every stop on his resume",
+                )),
+            ),
+            ClinicPage(
+                "Hiring from your tree",
+                listOf(
+                    "As head coach, after the season your hiring pool includes coaches from your tree who aren't head coaches right now and would take the job, marked \"Your coaching tree\".",
+                    "They know your system, so they ask about 10% less than the market. A coach at a bigger program than yours won't come back for the same job.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your OC is hired away as a head coach after a 10-win season. What happens?",
+                listOf("He's gone for good", "He joins your coaching tree and you can follow his career", "He comes back next year automatically"), 1,
+                "Coordinators who leave join your tree. You can follow his record, and if he's ever not a head coach, hire him back.",
+            ),
+            ClinicQuestion(
+                "Who from your tree can show up in your hiring pool?",
+                listOf("Only current head coaches", "Coaches in your tree who aren't head coaches right now", "Anyone in the country"), 1,
+                "Head coaches won't leave their programs to be your coordinator, but your other former assistants might.",
+            ),
+        ),
+    )
+
     private val nflDraft = ClinicLesson(
         id = "nfl_draft", chapter = ClinicChapter.PROGRAM, title = "The NFL Draft and your pros",
         summary = "Juniors turning pro, draft night, NFL careers and alumni coming home.",
@@ -1847,8 +1976,8 @@ object ClinicLessons {
             ClinicPage(
                 "Juniors deciding",
                 listOf(
-                    "In January, NFL scouts grade every senior and junior. Your juniors with a draft grade show where they're projected.",
-                    "Before the January 15 deadline, ask a junior to come back or let him decide. First-round talents almost always go; mid-round players often stay if your team is close and he's happy.",
+                    "In January, NFL scouts grade every senior and junior. Your juniors and fourth-year seniors with a draft grade show where they're projected.",
+                    "Before the January 15 deadline, ask one to come back (for his senior year, or a fifth season) or let him decide. First-round talents almost always go; mid-round players often stay if your team is close and he's happy.",
                     "Every other school's roster works the same way: its freshmen grow into seniors, a new class arrives each year, and juniors who turn pro are gone the next season.",
                 ),
             ),

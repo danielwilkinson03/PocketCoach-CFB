@@ -222,7 +222,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.KeepStep(vm: AppViewM
         st.raises.forEach { r ->
             val p = c.roster.firstOrNull { it.id == r.playerId } ?: return@forEach
             PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = r.answer == null) {
-                Text("${p.position.label} ${p.name} (${p.overall}, ${p.year.label})", style = FoType.bodyStrong)
+                Text("${p.position.label} ${p.name} (${p.overall}, ${p.classLabel})", style = FoType.bodyStrong)
                 Text("Wants ${Recruiting.money(r.askK)} next season. NIL left: ${Recruiting.money(Recruiting.nilLeftK(c))}.", style = FoType.small)
                 Gap(4.dp)
                 when (r.answer) {
@@ -404,6 +404,11 @@ fun StaffScreen(vm: AppViewModel) {
                 }
             }
             if (c.role != Role.HC) Text("The head coach hires and fires coordinators.", style = FoType.small.copy(color = Fo.Muted))
+            SectionLabel("Coaching tree")
+            PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.CoachingTree(Screen.Staff)) }) {
+                Text(coachingTreeLine(c), style = FoType.bodyStrong)
+                Text("Coaches marked \"Your coaching tree\" in the hiring pool worked under you before. They know your system and cost about 10% less.", style = FoType.small.copy(color = Fo.Muted))
+            }
             if (c.role == Role.HC && c.coachPool.isNotEmpty()) {
                 SectionLabel("Available coaches")
                 msg?.let { Text(it, style = FoType.bodyStrong.copy(color = Fo.Bad)) }

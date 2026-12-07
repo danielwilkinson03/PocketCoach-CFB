@@ -291,6 +291,7 @@ object Honors {
             if (c.role == role) return "You" to true
             Staff.coach(c, role)?.let { return it.name to false }
         }
+        CoachingTree.coachAt(c, teamId, role)?.let { return it.name to false }
         val rng = Random(c.worldSeed xor (teamId.hashCode().toLong() * 31 + role.ordinal))
         return "${Names.first[rng.nextInt(Names.first.size)]} ${Names.last[rng.nextInt(Names.last.size)]}" to false
     }
@@ -631,7 +632,7 @@ object Honors {
                 news += "National record: ${l.name} (${c.info(l.teamId).school}) now has ${s.amount(v)} in his career."
         }
         // Careers end by the roster, not the stat sheet (linemen and specialists have no stat rows): a senior's career
-        // ends with his last season, and anyone no longer on his school's roster (early to the NFL, the portal) is done.
+        // ends with his last season (his fifth, or his fourth if he moves on), and anyone no longer on his school's roster (early to the NFL, the portal) is done.
         val rosters = HashMap<String, Map<String, Player>>()
         fun onRoster(teamId: String, key: String): Player? = rosters.getOrPut(teamId) {
             NationalStats.lineup(c, teamId)?.players?.associateBy { PlayerKeys.of(teamId, it) } ?: emptyMap()
@@ -642,7 +643,8 @@ object Honors {
                 l.lastSeason = season
                 l.year = p.year
             }
-            if (p == null || p.year == ClassYear.SR) {
+            // A fourth-year senior may come back for a fifth season; if he doesn't, he's off the roster next year.
+            if (p == null || com.pocketcoach.engine.model.Eligibility.finalSeason(p)) {
                 l.done = true
                 l.finalSeason = l.lastSeason
                 ringOfHonor(c, l)?.let { if (l.teamId == c.userTeamId) news += it }

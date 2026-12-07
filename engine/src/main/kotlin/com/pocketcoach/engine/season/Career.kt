@@ -137,7 +137,7 @@ class JobOffer(
     var terms: ContractTerms? = null,
     /** The result of contract talks, once you've negotiated (one try per offer). */
     var talks: String = "",
-    /** Save version 20+: an interview comes before the offer ([Interviews]). Older offers were firm offers. */
+    /** Save version 22+: an interview comes before the offer ([Interviews]). Older offers were firm offers. */
     var status: OfferStatus = OfferStatus.OFFERED,
     var interview: InterviewResult? = null,
     /** A school above your usual range that will only hire you after a great interview. */
@@ -284,6 +284,10 @@ class Career(
     var farewellNotes: MutableList<String> = mutableListOf(),
     /** Set when you retire: the career is over and this save lives in the Retired section. */
     var retired: Yearbook? = null,
+    /** Your hate-week approach for this week's rivalry game (save version 20+). */
+    var rivalryWeek: RivalryWeekState = RivalryWeekState(),
+    /** Your coaching tree: assistants who worked under you, their branches and your mentors (save version 21+). */
+    var tree: CoachingTreeState = CoachingTreeState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -297,7 +301,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 20
+        const val CURRENT_SAVE_VERSION = 22
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

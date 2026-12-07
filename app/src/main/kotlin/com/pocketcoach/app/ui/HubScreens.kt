@@ -193,6 +193,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                 ForecastLine(wx, crowd, userHome = home, neutral = game.neutral)
                 BigGameBanner(c, game, act.vm?.version ?: 0, act.vm?.let { vm -> { block: (Career) -> Unit -> vm.update(block) } })
             }
+            RivalryCountdownCard(c, version, act)
             PrepPanel(c, act)
             act.vm?.let { SimAheadButtons(it, c) }
         } else {
@@ -315,13 +316,14 @@ private fun NewsPanel(c: Career, act: HubActions) {
 
 private val extraTodos = setOf(
     com.pocketcoach.engine.season.TodoTarget.RECRUITING, com.pocketcoach.engine.season.TodoTarget.PRESS,
-    com.pocketcoach.engine.season.TodoTarget.STORYLINES,
+    com.pocketcoach.engine.season.TodoTarget.STORYLINES, com.pocketcoach.engine.season.TodoTarget.RIVALRY,
 )
 
 private fun todoTarget(t: com.pocketcoach.engine.season.TodoTarget): Screen = when (t) {
     com.pocketcoach.engine.season.TodoTarget.RECRUITING -> Screen.Hub(HubTab.RECRUIT)
     com.pocketcoach.engine.season.TodoTarget.PRESS -> Screen.Press
     com.pocketcoach.engine.season.TodoTarget.STORYLINES -> Screen.Storylines
+    com.pocketcoach.engine.season.TodoTarget.RIVALRY -> Screen.RivalryWeek()
     com.pocketcoach.engine.season.TodoTarget.CALL_SHEET -> Screen.CallSheet(Screen.Hub())
     com.pocketcoach.engine.season.TodoTarget.PRACTICE -> Screen.Practice
     com.pocketcoach.engine.season.TodoTarget.GAME_PLAN -> Screen.GamePlan
@@ -517,7 +519,7 @@ fun PlayerRow(p: Player, c: Career, trailing: (@Composable RowScope.() -> Unit)?
         Column(Modifier.weight(3f)) {
             Text(p.name, style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row {
-                Text("${p.year.label}${if (p.redshirted) " (RS)" else ""} · ", style = FoType.small)
+                Text("${p.classLabel} · ", style = FoType.small)
                 Text(if (p.injured) "Injured, ${p.injuryWeeks} wk" else "Energy $energy", style = FoType.small.copy(color = if (p.injured) Fo.Gold else energyColor(energy)))
             }
         }
@@ -548,7 +550,7 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
     val mates = c.roster.filter { it.position == p.position }.sortedByDescending { it.overall }
     val rank = mates.indexOfFirst { it.id == p.id } + 1
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader(p.name, onBack = { vm.go(back) }, subtitle = "${p.position.label} · ${p.year.label}${if (p.redshirted) " (RS)" else ""} · ${p.homeState}")
+        ScreenHeader(p.name, onBack = { vm.go(back) }, subtitle = "${p.position.label} · ${p.classLabel} · ${p.homeState}")
         Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(1.dp)) {
                 listOf(
@@ -572,6 +574,8 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
             PlayerFilmPanel(c, p)
             Panel("Profile") {
                 KeyValueRow("Morale", moraleFace(p.morale), moraleColor(p.morale))
+                Hairline(Fo.LineSoft)
+                KeyValueRow("Eligibility", com.pocketcoach.engine.season.FifthYears.eligibilityText(c, p))
                 Hairline(Fo.LineSoft)
                 KeyValueRow("Development", if (p.devTraitRevealed) p.devTrait.name.lowercase().replace('_', ' ').replaceFirstChar { it.uppercase() } else "Not known yet")
                 com.pocketcoach.engine.season.Pros.projection(c, p)?.let {
@@ -709,6 +713,8 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
         }
         SectionLabel("Sound and vibration")
         SoundCard(vm)
+        SectionLabel("Daily reminder")
+        ReminderCard(vm)
         SectionLabel("Text and colors")
         AccessibilityCard(vm)
         Gap(8.dp)
@@ -717,6 +723,11 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Staff) }) {
             c.staff.sortedBy { it.role.ordinal }.forEach { co -> KeyValue("${co.role.label}: ${co.name}", "calling ${co.calling}") }
             Text("Tap to see your staff${if (c.role == com.pocketcoach.engine.model.Role.HC) " and hire coordinators" else ""}.", style = FoType.small.copy(color = Fo.Muted))
+        }
+        SectionLabel("Coaching tree")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.CoachingTree(Screen.Hub(HubTab.CAREER))) }) {
+            Text(coachingTreeLine(c), style = FoType.bodyStrong)
+            Text("Tap to follow the assistants who worked under you, the head coaches they became, and the coaches you worked for.", style = FoType.small.copy(color = Fo.Muted))
         }
         SectionLabel("Facilities")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Facilities) }) {

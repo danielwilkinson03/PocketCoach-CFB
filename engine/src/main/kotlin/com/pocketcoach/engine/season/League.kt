@@ -4,6 +4,7 @@ import com.pocketcoach.engine.data.Names
 import com.pocketcoach.engine.data.RosterGen
 import com.pocketcoach.engine.model.ClassYear
 import com.pocketcoach.engine.model.DevTrait
+import com.pocketcoach.engine.model.Eligibility
 import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.save.CompactPlayers
@@ -101,11 +102,12 @@ object League {
     fun program(c: Career, teamId: String): Program? = ensure(c).programs[teamId]
 
     /** The head coach's skill at a computer school (one place to read it, so a richer coach model can plug in here). */
-    fun coachSkill(c: Career, teamId: String): Int = program(c, teamId)?.coach ?: 60
+    fun coachSkill(c: Career, teamId: String): Int =
+        CoachingTree.coachAt(c, teamId, com.pocketcoach.engine.model.Role.HC)?.calling ?: program(c, teamId)?.coach ?: 60
 
     /**
      * A computer team's roster as it stands after [growthWeeks] game weeks of this season (see [Development]), with
-     * the juniors who will leave early for the NFL draft after the season. Players are numbered from [idBase].
+     * the players who leave with eligibility left after the season (early NFL entries, fourth-year seniors moving on). Players are numbered from [idBase].
      */
     fun roster(c: Career, teamId: String, growthWeeks: Int = 0, idBase: Int = VIEW_ID_BASE): com.pocketcoach.engine.data.RosterGen.AgedRoster {
         val prog = program(c, teamId)
@@ -116,7 +118,12 @@ object League {
         val seed = TeamFactory.teamSeed(c.worldSeed, teamId, c.season)
         val base = prog.players.mapIndexed { i, p -> p.copy(id = idBase + i) }
         val grown = Development.growComputerRoster(base, seed, growthWeeks)
-        val early = grown.filter { it.year == ClassYear.JR && leavesEarly(c, teamId, it) }.map { it.id }.toSet()
+        val tiers = HashMap<Int, Int>()
+        for (pos in Position.entries) {
+            val n = RosterGen.startersAt(pos)
+            grown.filter { it.position == pos }.sortedByDescending { it.overall }.forEachIndexed { i, p -> tiers[p.id] = if (i < n) 0 else if (i < 2 * n) 1 else 2 }
+        }
+        val early = grown.filter { leavesWithEligibility(c, teamId, it, tiers[it.id] ?: 2) }.map { it.id }.toSet()
         return com.pocketcoach.engine.data.RosterGen.AgedRoster(grown, early)
     }
 
@@ -147,6 +154,18 @@ object League {
     fun leavesEarly(c: Career, teamId: String, p: Player): Boolean {
         val chance = RosterGen.earlyEntryChance(p)
         return chance > 0 && Random(mix(c.worldSeed xor teamId.hashCode().toLong(), (p.name + p.position.name).hashCode().toLong() * 31 + c.season)).nextDouble() < chance
+    }
+
+    /**
+     * Does a player with eligibility left go after the season? A junior or fourth-year senior turns pro by his draft
+     * grade; a fourth-year senior who isn't drafted uses his fifth season or moves on, by his depth tier (0 = starter).
+     */
+    fun leavesWithEligibility(c: Career, teamId: String, p: Player, tier: Int): Boolean {
+        if (!Eligibility.draftChoice(p)) return false
+        if (leavesEarly(c, teamId, p)) return true
+        if (!Eligibility.fourthYearSenior(p)) return false
+        val dice = Random(mix(c.worldSeed xor teamId.hashCode().toLong(), (p.name + p.position.name).hashCode().toLong() * 37 + c.season * 11L + 5))
+        return dice.nextDouble() >= Eligibility.returnChance(tier)
     }
 
     // ---------- recruiting pull ----------
@@ -297,7 +316,7 @@ object League {
             val rng = Random(mix(c.worldSeed xor t.id.hashCode().toLong(), c.season * 1_009L + 3))
             val pool = st?.prospects.orEmpty().filter { !it.transfer && it.committedTo == t.id }.sortedByDescending { it.trueOverall }.take(MAX_CLASS)
             val view = roster(c, t.id, c.schedule.count { it.involves(t.id) })
-            val staying = view.players.filter { it.year != ClassYear.SR && it.id !in view.earlyEntrants && departingKey(t.id, it) !in leavers }
+            val staying = view.players.filter { !Eligibility.finalSeason(it) && it.id !in view.earlyEntrants && departingKey(t.id, it) !in leavers }
             val incomingTransfers = st?.prospects.orEmpty().filter { it.transfer && it.committedTo == t.id }.map { it.player }
             val have = (staying + incomingTransfers).groupingBy { it.position }.eachCount()
             val poolAt = pool.groupingBy { it.position }.eachCount()
@@ -373,7 +392,7 @@ object League {
             val starters = Position.entries.flatMap { pos -> view.players.filter { it.position == pos }.sortedByDescending { it.overall }.take(RosterGen.startersAt(pos)) }.map { it.id }.toSet()
             val newCoach = if (prog.coachYears == 0) 0.06 else 0.0
             for (p in view.players) {
-                if (p.year == ClassYear.SR || p.id in view.earlyEntrants || p.position == Position.K || p.position == Position.P) continue
+                if (Eligibility.finalSeason(p) || p.id in view.earlyEntrants || p.position == Position.K || p.position == Position.P) continue
                 val chance = when {
                     p.id !in starters && p.overall >= rating - 12 -> 0.12
                     p.id in starters && t.prestige < 45 && p.overall >= 76 -> 0.22
@@ -409,7 +428,7 @@ object League {
             val quietExit = if (prog.coachYears == 0) 0.12 else 0.06
             val staying = view.players.filter { p ->
                 when {
-                    p.year == ClassYear.SR -> false
+                    Eligibility.finalSeason(p) -> false
                     p.id in view.earlyEntrants -> false
                     departingKey(t.id, p) in leavers || departingKey(t.id, p) in drafted -> false
                     p.year <= ClassYear.SO && p.id !in starters && rng.nextDouble() < quietExit -> false
@@ -451,7 +470,7 @@ object League {
         }
         val coach = coachDev.toInt() + if (rng.nextDouble() < kotlin.math.abs(coachDev % 1.0)) (if (coachDev > 0) 1 else -1) else 0
         val gain = minOf(room, (base + rng.nextInt(-1, 3) + coach).coerceAtLeast(0))
-        return p.copy(ratings = RosterGen.shift(p.ratings, p.position, gain), year = ClassYear.entries[(p.year.ordinal + 1).coerceAtMost(3)])
+        return Eligibility.nextClass(p.copy(ratings = RosterGen.shift(p.ratings, p.position, gain)))
     }
 
     /** When you leave a school, the roster you built stays there and the school hires a new head coach. */

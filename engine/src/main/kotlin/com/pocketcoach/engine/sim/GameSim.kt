@@ -1,6 +1,8 @@
 package com.pocketcoach.engine.sim
 
 import com.pocketcoach.engine.model.Player
+import com.pocketcoach.engine.model.Position
+import com.pocketcoach.engine.model.Side
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.max
@@ -103,6 +105,10 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
         /** The user's field goal on 1st to 3rd down (see [GameSim.kickFieldGoalEarly]). */
         const val EARLY_FG = 14
         const val KNEEL = 15; const val SPIKE = 16; const val BLEED = 17
+        /** In-game depth chart change: [id] is "POS:id,id,..." (the whole new order at that position). */
+        const val DEPTH = 18
+        /** Who plays: [id] is the side (OFFENSE/DEFENSE), [n] the [SubMode]. */
+        const val SUBS = 19
     }
 }
 
@@ -181,6 +187,11 @@ class GameSim(val setup: GameSetup) {
                     GameAction.KNEEL -> g.submitKneel(a.elapsed)
                     GameAction.SPIKE -> g.submitSpike(a.elapsed)
                     GameAction.BLEED -> g.bleedAndTimeout()
+                    GameAction.DEPTH -> {
+                        val pos = Position.entries.firstOrNull { it.name == a.id.substringBefore(":") }
+                        if (pos != null) g.setDepthOrder(pos, a.id.substringAfter(":").split(",").mapNotNull { it.toIntOrNull() })
+                    }
+                    GameAction.SUBS -> Side.entries.firstOrNull { it.name == a.id }?.let { g.setSubs(it, SubMode.entries[a.n]) }
                 }
             }
             return g
@@ -346,8 +357,8 @@ class GameSim(val setup: GameSetup) {
 
     init {
         // Teams can be reused (a replay builds the game again from the same setup): everyone starts in.
-        setup.home.resting = false
-        setup.away.resting = false
+        setup.home.resetForNewGame()
+        setup.away.resetForNewGame()
         // Coin toss: the away team receives first.
         kickingTeam = TeamSide.HOME
         openingReceiver = TeamSide.AWAY
@@ -462,6 +473,75 @@ class GameSim(val setup: GameSetup) {
         if (possession == setup.userSide && callsOffense && mode != PlayMode.QUICK_SIM) silentCount else crowdNoise() >= 0.45
 
     /** Toggle the silent count for your offense. */
+    // ---------- in-game depth chart and subs ----------
+
+    /**
+     * Sides of the ball whose lineup the user runs in this game, as on the weekly depth chart: the head coach all of
+     * it (kickers too), a coordinator only his own side. Changes last for this game only.
+     */
+    val userDepthSides: Set<Side>
+        get() = when {
+            setup.userBigDecisions -> Side.entries.toSet()
+            else -> buildSet {
+                if (setup.userCallsOffense) add(Side.OFFENSE)
+                if (setup.userCallsDefense) add(Side.DEFENSE)
+            }
+        }
+
+    fun userControlsDepth(pos: Position): Boolean = pos.side in userDepthSides
+
+    /** Move [playerId] to spot [to] (0 = starter) at [pos] on your depth chart for the rest of this game. */
+    fun moveInDepth(pos: Position, playerId: Int, to: Int) {
+        val t = team(setup.userSide)
+        val ids = t.depthOrder(pos).map { it.id }.toMutableList()
+        if (!ids.remove(playerId)) return
+        ids.add(to.coerceIn(0, ids.size), playerId)
+        setDepthOrder(pos, ids)
+    }
+
+    /** Your depth chart at [pos] for the rest of this game (recorded, so a saved game replays with it). */
+    fun setDepthOrder(pos: Position, ids: List<Int>) {
+        if (!userControlsDepth(pos) || isOver) return
+        val t = team(setup.userSide)
+        if (t.depthOrder(pos).map { it.id } == ids) return
+        actions += GameAction(GameAction.DEPTH, id = pos.name + ":" + ids.joinToString(","))
+        t.setDepth(pos, ids)
+    }
+
+    /** Your call on who plays on one side of the ball: backups now, starters now, or let the staff decide. */
+    fun setSubs(side: Side, mode: SubMode) {
+        if (side == Side.SPECIAL || side !in userDepthSides || isOver) return
+        val t = team(setup.userSide)
+        if (t.subs(side) == mode) return
+        actions += GameAction(GameAction.SUBS, id = side.name, n = mode.ordinal)
+        val was = t.restingNow(side)
+        t.setSubs(side, mode)
+        val now = t.restingNow(side)
+        val unit = if (side == Side.OFFENSE) "offense" else "defense"
+        if (!was && now) log += "${t.info.abbr} sends in the backups on $unit."
+        else if (was && !now) log += "${t.info.abbr} puts the $unit starters back in."
+    }
+
+    /** Your sides of the ball (offense, defense) whose backups are playing right now. */
+    fun userRestingSides(): Set<Side> = userDepthSides.filter { it != Side.SPECIAL && team(setup.userSide).restingNow(it) }.toSet()
+
+    /**
+     * The game is out of hand (21+ in the second half, either way) and you run a lineup: the screen offers
+     * a one-tap "sub in backups" (or "starters back in" once they're resting).
+     */
+    fun blowoutSubsOffered(): Boolean {
+        if (isOver || overtime > 0 || userDepthSides.none { it != Side.SPECIAL }) return false
+        val margin = abs(score(setup.userSide) - score(setup.userSide.other()))
+        return (quarter >= 3 && margin >= 21) || userRestingSides().isNotEmpty()
+    }
+
+    /** One tap: backups in on every side you run, or (if any are resting) the starters back in. */
+    fun toggleBackups() {
+        val sides = userDepthSides.filter { it != Side.SPECIAL }
+        val anyResting = userRestingSides().isNotEmpty()
+        sides.forEach { setSubs(it, if (anyResting) SubMode.STARTERS else SubMode.BACKUPS) }
+    }
+
     fun setSilentCount(on: Boolean) {
         actions += GameAction(GameAction.SILENT, flag = on)
         silentCount = on
@@ -1228,12 +1308,14 @@ class GameSim(val setup: GameSetup) {
             val pull = (q == 3 && margin >= 35) || (q == 3 && clock <= 300 && margin >= 28) || (q == 4 && margin >= 24) ||
                 (q == 4 && clock <= 420 && margin >= 21)
             val back = margin < 17 || q < 3
+            // The user's own sub calls win over the staff's rule; then the staff's change isn't announced.
+            val announce = t.subs(Side.OFFENSE) == SubMode.AUTO && t.subs(Side.DEFENSE) == SubMode.AUTO
             if (!t.resting && pull && (lead > 0 || margin >= 28)) {
                 t.resting = true
-                log += "${t.info.abbr} sends in the backups."
+                if (announce) log += "${t.info.abbr} sends in the backups."
             } else if (t.resting && back) {
                 t.resting = false
-                log += "${t.info.abbr} puts the starters back in."
+                if (announce) log += "${t.info.abbr} puts the starters back in."
             }
         }
     }

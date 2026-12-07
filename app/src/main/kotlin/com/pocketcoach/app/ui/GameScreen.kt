@@ -556,8 +556,9 @@ fun GameScreen(vm: AppViewModel) {
                             gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeDefense(sim, snap, id) }
                             doSnap {
                                 sim.adjustDefense(lineUi.adjust)
-                                sim.submitDefense(id, elapsed, linePkg)
+                                val pkg = linePkg
                                 linePkg = null
+                                sim.submitDefense(id, elapsed, pkg)
                             }
                         }
                     } else {

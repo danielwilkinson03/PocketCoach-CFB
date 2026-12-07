@@ -26,9 +26,11 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - name: Survey free recordings
         if: "!contains(github.event.head_commit.message, '[build-only]')"
+        env:
+          MSG: ${{ github.event.head_commit.message }}
         run: |
           mkdir -p tools/audio/raw
-          if [[ "${{ github.event.head_commit.message }}" == *"[crowd-only]"* ]]; then
+          if [[ "$MSG" == *"[crowd-only]"* ]]; then
             python tools/audio/discover_crowd.py 2>&1 | tee tools/audio/raw/crowd_log.txt || true
           else
             python tools/audio/discover_audio.py 2>&1 | tee tools/audio/raw/discover_log.txt || true

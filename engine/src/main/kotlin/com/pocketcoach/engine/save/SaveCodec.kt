@@ -68,7 +68,9 @@ object SaveCodec {
         // Empty in old saves: it is built the first time it is needed from the same rosters the old rules made,
         // so every computer team looks exactly as it did before the update.
         { it },
-        // 16 -> 17: coach profile game log ("coachLog") and conference title / final rank on season records. The log
+        // 16 -> 17: weekly film grades for your players ("film" starts empty and fills in from the next game).
+        { it },
+        // 17 -> 18: coach profile game log ("coachLog") and conference title / final rank on season records. The log
         // starts empty and fills in the season in progress the first time it's used; older seasons keep their totals.
         { it },
     )

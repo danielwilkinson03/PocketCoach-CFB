@@ -5,8 +5,14 @@ Update this file whenever a feature lands or a stub is replaced.
 
 ## Coach profile and career stats (December 2026)
 - Career tab > Coach profile (`season/CoachProfile.kt`, `ui/CoachProfileScreens.kt`): four tabs. Overview: career record, titles, playoff trips, by role, by school, postseason records (conference title games, bowls, playoff, national title games), records by situation (home/away/neutral, conference, rivalry, vs ranked/top 10/top 5, as a ranked team, one-score games, blowouts), signature wins, toughest losses, coaching honors, streaks. Seasons: every year with finish, final rank and grade, plus every postseason game. Opponents: record, streak and last result vs every team. Produced: Heismans, national awards, All-Americans, draft picks, Pro Bowls, All-Pros, rings, Hall of Famers.
-- Every game you coach is logged with both teams' rankings going into it (`Career.coachLog`, save version 17). Older saves start the log with the season in progress; older seasons still count in the season table and the by-role and by-school records, and opponent W-L reaches back to save version 8 via the rivalry book.
+- Every game you coach is logged with both teams' rankings going into it (`Career.coachLog`, save version 18). Older saves start the log with the season in progress; older seasons still count in the season table and the by-role and by-school records, and opponent W-L reaches back to save version 8 via the rivalry book.
 - Not yet: coaches produced. The coaching tree (separate PR) will add a summary to the Produced tab once both are merged.
+
+## Film grades (December 2026)
+- **Weekly 0-100 film grades** for every player on your team after each game, graded snap by snap from the play itself (blocks, routes, throws, tackles, coverage, penalties). Season grade, trend, and game-by-game grades on the player page.
+- **Film grades screen** (Team tab, or Film on the depth chart): what the film says about the depth chart (a backup outgrading a starter, a starter in a slump), best and worst of the last game, every position's last, season and trend. The depth chart shows each player's season grade and adds a Film grade row to the starter-vs-backup comparison. The final score screen lists the top and bottom grades.
+- New coach's clinic lesson "Film grades". Save format version 17 (older saves start with an empty film room).
+- Simplified: only your own team is graded; two-point tries and kick returns aren't graded; grades advise but don't change the staff's Auto-fill.
 
 ## Early enrollees (December 2026)
 - About half of a big program's high school signees (5-stars and QBs most, small schools least) sign in December and enroll in January. They grow about 2 overall in winter and spring plus the spring practice focus, and star in the spring game news. Summer arrivals get no head start; winter transfers get the spring focus.

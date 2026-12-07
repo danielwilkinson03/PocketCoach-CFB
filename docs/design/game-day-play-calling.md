@@ -243,6 +243,16 @@ and the game-day screen, with plain-English notes on what it will do.
 - Night games: louder crowds. The field is drawn under the lights; rain and snow fall on it.
 - Computer coaches run more and throw deep less in bad weather.
 
+**Weather changes during the game** (Daniel approved, December 2026). Before kickoff the game rolls
+how the weather will turn, checked every 5 game minutes (`Weather.evolve`, saved with the game's
+conditions so a mid-game save rebuilds exactly). Rain only starts out of clouds, and moves in
+about as often as the stadium's climate says for that month (roughly 0.42 x the share of rainy
+days, so ~12% in a wet October, almost never in the desert). Showers stop in about 4 of 10 games,
+downpours ease, rain turns to snow at 32 F, wind drifts, sometimes switches ends (~20% of games),
+and it cools after an afternoon kickoff. Changes a coach would notice show as a WEATHER banner on
+the field and a line in the play-by-play; the pre-game card shows the odds as a forecast, never
+the outcome. The new weather counts from the next snap, for both the plays and the computer coaches.
+
 **Stadium pulse** is the home crowd's energy (0 to 100: Calm, Loud, Rocking, Deafening, Stadium
 shaking), shown live under the score bar. It starts from program brand, real crowd size, night
 games, rivalries, ranked matchups and domes, rises with home big plays, sacks, turnovers and
@@ -369,5 +379,5 @@ Daniel picked this from the December 2026 ideas list. It follows the real 2026 c
 - **Close calls.** A few plays a game are bang-bang: a sideline catch, a runner down at the 1 or in the end zone, a spot right at the line to gain on 3rd or 4th down, fumble or down by contact, an interception or a trap. On those, the officials' ruling on the field can be wrong. The engine decides what really happened first; the dots always show the truth, and the text shows the ruling on the field.
 - **The booth.** The replay booth always checks touchdowns and turnovers ruled on the field, and stops the game for other close calls when it sees a likely mistake. A ruling is overturned only with clear video; otherwise it is upheld (2025 wording: "upheld" or "overturned").
 - **Challenges (head coach only).** Two per game; winning either of the first two earns a third. A challenge needs a timeout: a lost challenge costs it, a won challenge doesn't. It must come before the next snap and can't target a play the booth already reviewed. A CLOSE CALL card shows the ruling, a hint from the booth coaches (right more often than not) and Challenge / Watch replay / Let it go. Computer-run snaps wait about 8 seconds for the decision. As OC or DC, and in quick sims, the computer head coach decides.
-- **How it's built.** `sim/ReplayReview.kt` finds close calls and settles reviews on its own dice per snap, so reviews never shift the field dice. A user challenge is recorded as `GameAction.CHALLENGE` (n = the challenged snap) and the game is rebuilt from its inputs with the challenge settled on that snap (`GameSim.challenge`). Rules version 14.
+- **How it's built.** `sim/ReplayReview.kt` finds close calls and settles reviews on its own dice per snap, so reviews never shift the field dice. A user challenge is recorded as `GameAction.CHALLENGE` (n = the challenged snap) and the game is rebuilt from its inputs with the challenge settled on that snap (`GameSim.challenge`). Rules version 15.
 - **Tuning (Claude's call, not yet confirmed by Daniel).** About 2 reviews a game, about 40% overturned, about 0.25 computer challenges a game (`ReplayReviewTest`).

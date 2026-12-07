@@ -6,7 +6,7 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Early enrollees (December 2026)
 - About half of a big program's high school signees (5-stars and QBs most, small schools least) sign in December and enroll in January. They grow about 2 overall in winter and spring plus the spring practice focus, and star in the spring game news. Summer arrivals get no head start; winter transfers get the spring focus.
 - A commit's page shows January or Summer under Enrollment, and the board marks early enrollees "EE". You can ask a summer commit to enroll early (1 hour, one ask, before he signs). The Signing Day and spring practice screens list your early enrollees.
-- Save format version 17 (older saves load; a save made between December and February signing days keeps its early enrollees).
+- Save format version 15 (older saves load; a save made between December and February signing days keeps its early enrollees).
 - Simplified: computer teams' early enrollees aren't tracked (their rosters don't use the recruiting class yet).
 
 ## Rule changes over time (December 2026)

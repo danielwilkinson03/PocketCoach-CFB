@@ -62,7 +62,7 @@ class FanState(
  */
 object Fans {
     const val NEUTRAL = 55
-    const val MAX_POSTS = 150
+    const val MAX_POSTS = 60
     const val MAX_DRIVERS = 8
 
     fun state(c: Career): FanState {

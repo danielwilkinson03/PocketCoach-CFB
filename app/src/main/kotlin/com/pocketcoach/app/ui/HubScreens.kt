@@ -133,7 +133,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
     val report = remember(version, c.season, c.week) { com.pocketcoach.engine.season.Analysis.matchup(c) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         act.vm?.let { SimReportCard(it) }
-        act.vm?.let { ClinicTipCard(it, Screen.Hub()) }
+        act.vm?.let { if (!it.guide.active) ClinicTipCard(it, Screen.Hub()) }
         act.vm?.let { PressCard(it, c) }
         act.vm?.let { CommitteeCard(it, c) }
         if (game != null) {

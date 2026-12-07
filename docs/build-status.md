@@ -18,6 +18,14 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Coaching carousel**: each offer shows its terms and who pays your buyout; negotiate once per offer (more money, more security, or both). Your school can offer an extension after a good season, before a deal runs out, or to counter a bigger school.
 - Fired coaches collect their guaranteed money; deals that run out on a hot seat aren't renewed. Big guaranteed deals buy a little hot-seat patience. Save version 13.
 
+## Future non-conference scheduling (December 2026)
+- **Future schedules** (Schedule tab, and the offseason screen for head coaches): your school's next 10 seasons week by week. Conference games follow the league rotation; non-conference rivals that meet every year (Florida-Florida State, Iowa-Iowa State, Army-Navy...) stay on the calendar.
+- **Real signed games are locked**: about 1,260 real future non-conference games (2027-2040) from every school's Wikipedia future-schedule table (as of December 2026) are on the calendar and can't be changed. Most come from both schools' tables; a few odd table layouts are missed.
+- **Sign your own games** as head coach: home-and-home series, buy games (FBS or FCS), guarantee games at a bigger school, and neutral-site classics at the real neutral-site stadiums. Schools say yes or no for realistic reasons (prestige gap, open dates). Home games bring gate money into the facilities fund when the season starts; buy games cost a guarantee. Backing out of a game two or more seasons away costs a buyout.
+- Open dates left when a season starts are filled by the athletic director. Each school keeps its real number of non-conference games and its conference weeks.
+- Save format version 15 (older saves get the real signed games the first time they're opened). New clinic lesson "Scheduling non-conference games".
+- Simplified: real games without a date go in the first week both schools are free; computer schools don't sign new games of their own (their open dates are filled each season).
+
 ## Realism tuning (December 2026)
 - Simulated games now match real FBS 2024 averages per team: points, plays, run/pass mix, yards per play, 3rd and 4th downs, punts, field goals, extra points, penalties (more kinds, NCAA yardage), sacks, turnovers and red zone. Sacks count as rushes in box scores. Score-only box scores for other games match too. Checked by `SimRealismTest`. Rules version 9 (half-finished games restart).
 

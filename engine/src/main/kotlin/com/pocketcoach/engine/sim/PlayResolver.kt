@@ -67,6 +67,8 @@ data class PlayContext(
      * negative when the offense keeps seeing the same coverage. Taken off the offense's edge.
      */
     val familiarity: Double = 0.0,
+    /** The defense's personnel. Null = sub in whatever matches the offense (see [DefPackage.match]). */
+    val defPackage: DefPackage? = null,
 ) {
     val defCall get() = defPlay.category
 }
@@ -108,18 +110,23 @@ class PlayResolver(
         val o = ctx.offense
         val spots = ctx.call.play.lineup()
         val ol = o.ol
-        val wr = o.wrs
-        val te = o.starters(com.pocketcoach.engine.model.Position.TE, 3)
         val flip = ctx.call.flipped
+        // Receivers and tight ends come off the depth chart in order: the split end, flanker and slot get the top
+        // three receivers, a fourth receiver plays the tight end's spot in 10 personnel; tight ends (and the
+        // fullback) fill from the tight end spot outward.
+        val wrOrder = listOf(Slots.X, Slots.Z, Slots.SL, Slots.TE, Slots.RB).filter { spots[it]?.label == "WR" }
+        val teOrder = listOf(Slots.TE, Slots.SL, Slots.X, Slots.Z).filter { spots[it]?.label == "TE" || spots[it]?.label == "FB" }
+        val wr = o.starters(com.pocketcoach.engine.model.Position.WR, wrOrder.size.coerceAtLeast(3))
+        val te = o.starters(com.pocketcoach.engine.model.Position.TE, teOrder.size.coerceAtLeast(3))
         return spots.map { (key, spot) ->
             val p: Player = when (key) {
                 Slots.LT -> ol[0]; Slots.LG -> ol[1]; Slots.C -> ol[2]; Slots.RG -> ol[3]; Slots.RT -> ol[4]
                 Slots.QB -> o.qb
-                Slots.RB -> o.rb
-                Slots.X -> if (spot.label == "TE") te.getOrElse(2) { te.last() } else wr[0]
-                Slots.Z -> wr[1]
-                Slots.TE -> te[0]
-                else -> if (spot.label == "WR") wr[2] else te.getOrElse(1) { te[0] }
+                Slots.RB -> if (spot.label == "WR") wr.getOrElse(wrOrder.indexOf(key)) { wr.last() } else o.rb
+                else -> when (spot.label) {
+                    "WR" -> wr.getOrElse(wrOrder.indexOf(key)) { wr.last() }
+                    else -> te.getOrElse(teOrder.indexOf(key)) { te.last() }
+                }
             }
             Slot(key, spot.label, p, if (flip) flipPt(spot.at) else spot.at, true)
         }
@@ -133,35 +140,61 @@ class PlayResolver(
         return if (s < 0) -1f else 1f
     }
 
+    /** The defense's personnel for this snap: the call's own, or whatever matches the offense on the field. */
+    fun packageFor(ctx: PlayContext): DefPackage = ctx.defPackage ?: ctx.defPlay.pkg
+        ?: DefPackage.match(ctx.call.play.personnel, ctx.down, ctx.distance, ctx.ballOn, ctx.defCall)
+
     fun defenseSlots(ctx: PlayContext, look: DefLook, off: List<Slot>): List<Slot> {
         val d = ctx.defense
-        val dl = d.dl
-        val lb = d.lbs
-        val cb = d.cbs
-        val s = d.safeties
+        val pkg = packageFor(ctx)
         val recv = receiversOf(off)
         val leftWide = recv.filter { it.start.x < 0 }.minByOrNull { it.start.x }?.start ?: Pt(-12f, 0f)
         val rightWide = recv.filter { it.start.x > 0 }.maxByOrNull { it.start.x }?.start ?: Pt(12f, 0f)
         val str = strength(off)
         val slotRecv = recv.filter { it.start != leftWide && it.start != rightWide && abs(it.start.x) > 8f }
             .minByOrNull { abs(it.start.x - str * 12f) }
-        val nickel = slotRecv != null && ctx.defCall != DefCall.GOAL_LINE && look.boxDefenders < 8
+        // Who is on the field. Linemen and linebackers by the depth chart; the third-down rush package puts the
+        // four best pass rushers up front, even if one of them is a linebacker.
+        val lbAll = d.lbs
+        val dlAll = d.dl
+        val cb = d.cbs
+        val s = d.safeties
+        // The extra man for a package: the next one on the depth chart who isn't already out there.
+        fun extra(pos: com.pocketcoach.engine.model.Position, onField: List<Player>, n: Int) =
+            d.starters(pos, n).firstOrNull { it !in onField }
+        val dl: List<Player>
+        val lb: List<Player>
+        if (pkg == DefPackage.RUSH) {
+            val rushers = (dlAll + lbAll).distinct().sortedByDescending { it.ratings.passRush }.take(4)
+            dl = rushers
+            lb = (lbAll + dlAll).distinct().filter { it !in rushers }
+        } else { dl = dlAll; lb = lbAll }
+        val dbsInSlot = pkg == DefPackage.NICKEL || pkg == DefPackage.DIME || pkg == DefPackage.RUSH
         val cbDepth = if (look.cornersPress) 1.2f else 7f
         val lShade = if (look.leftCbInside) 1.6f else 0f
         val rShade = if (look.rightCbInside) -1.6f else 0f
         val lbDepth = 4.5f
+        // Dime: the sixth DB (fourth corner or third safety, whoever covers better) plays the middle linebacker's job.
+        val dimeBack = if (pkg != DefPackage.DIME) cb.last() else
+            listOfNotNull(extra(com.pocketcoach.engine.model.Position.CB, cb, 4), extra(com.pocketcoach.engine.model.Position.S, s, 3))
+                .maxByOrNull { it.ratings.manCoverage + it.ratings.zoneCoverage } ?: cb.last()
         val slots = mutableListOf(
             Slot("DE_L", "DL", dl[0], Pt(-5.6f, 1f), false),
             Slot("DT_L", "DL", dl[1], Pt(-1.6f, 1f), false),
             Slot("DT_R", "DL", dl[2], Pt(1.6f, 1f), false),
             Slot("DE_R", "DL", dl[3], Pt(5.6f, 1f), false),
             Slot("LB_W", "LB", lb[0], Pt(-4f * str, if (look.linebackerWalkUp) 1.6f else lbDepth), false),
-            Slot("LB_M", "LB", lb[1], Pt(0f, lbDepth + 0.5f), false),
+            if (pkg == DefPackage.DIME) Slot("LB_M", "CB", dimeBack, Pt(0f, lbDepth + 2f), false)
+            else Slot("LB_M", "LB", lb[1], Pt(0f, lbDepth + 0.5f), false),
             Slot("CB_L", "CB", cb[0], Pt(leftWide.x + lShade, cbDepth), false),
             Slot("CB_R", "CB", cb[1], Pt(rightWide.x + rShade, cbDepth), false),
         )
-        slots += if (nickel) Slot("NB", "CB", cb[2], Pt(slotRecv!!.start.x - str * 1f, if (look.cornersPress) 1.5f else 5.5f), false)
-        else Slot("NB", "LB", lb[2], Pt(4f * str, if (look.boxDefenders >= 8) 2.5f else lbDepth), false)
+        slots += when {
+            pkg == DefPackage.GOAL_LINE -> Slot("NB", "DL", extra(com.pocketcoach.engine.model.Position.DL, dlAll, 5) ?: lb.getOrElse(2) { lb.last() }, Pt(4f * str, 1f), false)
+            dbsInSlot && slotRecv != null -> Slot("NB", "CB", cb[2], Pt(slotRecv.start.x - str * 1f, if (look.cornersPress) 1.5f else 5.5f), false)
+            dbsInSlot -> Slot("NB", "CB", cb[2], Pt(6f * str, if (look.cornersPress) 3f else 5.5f), false)
+            else -> Slot("NB", "LB", lb.getOrElse(2) { lb.last() }, Pt(4f * str, if (look.boxDefenders >= 8) 2.5f else lbDepth), false)
+        }
         when (look.deepSafeties) {
             2 -> {
                 slots += Slot("FS", "S", s[0], Pt(-10f * str, 13f), false)
@@ -383,7 +416,14 @@ class PlayResolver(
 
     private fun edgeFor(ctx: PlayContext) =
         Matchups.edge(if (ctx.call.play.trick?.isPass == false) OffConcept.OUTSIDE_RUN else ctx.call.concept, ctx.defCall) * 0.8 +
-            designEdge(ctx.call.play, ctx.defPlay) + planEdge(ctx) - ctx.familiarity
+            designEdge(ctx.call.play, ctx.defPlay) + planEdge(ctx) - ctx.familiarity + personnelEdge(ctx)
+
+    /** Who is on the field: a linebacker on a fourth receiver, or a dime back against a fullback (see [DefPackage.mismatchEdge]). */
+    private fun personnelEdge(ctx: PlayContext): Double {
+        val play = ctx.call.play
+        val isPass = play.isPass && play.trick?.isPass != false
+        return DefPackage.mismatchEdge(play.personnel, packageFor(ctx), isPass, play.concept == OffConcept.PLAY_ACTION || play.playAction)
+    }
 
     private fun clampYards(ctx: PlayContext, y: Int): Int = y.coerceIn(-ctx.ballOn, 100 - ctx.ballOn)
 

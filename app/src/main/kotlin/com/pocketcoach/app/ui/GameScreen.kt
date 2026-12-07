@@ -440,6 +440,9 @@ fun GameScreen(vm: AppViewModel) {
                             onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, true, sit, id) { lastText = it } },
                             tempo = tempo,
                             onTempo = { tempo = it },
+                            byPersonnel = vm.prefs.pickByPersonnel,
+                            onByPersonnel = { vm.prefs.savePickByPersonnel(it) },
+                            answer = { pers, t -> sim.expectedPackage(pers, t) },
                         ) { play, flipped, t ->
                             callOff(play.id, flipped, t)
                         } }
@@ -452,23 +455,27 @@ fun GameScreen(vm: AppViewModel) {
                             vm.haptics.tick()
                             refresh++
                         }
-                        ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""}") {}
+                        ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""} · ${p.personnel.code} personnel (${p.personnel.label})") {}
                         val sit = CallSheets.situation(sim)
                         val elapsedNow = { sim.playClockSeconds - playClock }
-                        val callDef = { id: String ->
+                        val callDef = { id: String, pkg: com.pocketcoach.engine.sim.DefPackage? ->
                             gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeDefense(sim, snap, id) }
-                            doSnap { sim.submitDefense(id, elapsedNow()) }
+                            doSnap { sim.submitDefense(id, elapsedNow(), pkg) }
                         }
                         if (sheetCareer != null) {
-                            CallSheetStrip(sheetDefense(sheetCareer, sit, sim.ballOn >= 90), sit) { id -> callDef(id) }
+                            CallSheetStrip(sheetDefense(sheetCareer, sit, sim.ballOn >= 90), sit) { id -> callDef(id, null) }
                         }
                         DefensePicker(
                             goalLine = sim.ballOn >= 90,
                             custom = sim.customDefense,
                             isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, false, sit, id) } ?: false },
                             onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, false, sit, id) { lastText = it } },
-                        ) { def ->
-                            callDef(def.id)
+                            byPersonnel = vm.prefs.pickByPersonnel,
+                            onByPersonnel = { vm.prefs.savePickByPersonnel(it) },
+                            match = p.match,
+                            locked = p.locked,
+                        ) { def, pkg ->
+                            callDef(def.id, pkg)
                         }
                     }
                     is Pending.FourthDown -> {

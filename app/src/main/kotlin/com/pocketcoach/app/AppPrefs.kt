@@ -27,6 +27,9 @@ class AppPrefs(context: Context) {
         private set
     var bandVolume by mutableIntStateOf(70)
         private set
+    /** The play picker opens on personnel packages instead of concepts. */
+    var pickByPersonnel by mutableStateOf(false)
+        private set
 
     /** Copy the stored values into [A11y] so every screen picks them up. */
     fun load() {
@@ -36,6 +39,12 @@ class AppPrefs(context: Context) {
         sound = prefs.getBoolean(KEY_SOUND, true)
         crowdVolume = prefs.getInt(KEY_CROWD, 80)
         bandVolume = prefs.getInt(KEY_BAND, 70)
+        pickByPersonnel = prefs.getBoolean(KEY_PICK_PERSONNEL, false)
+    }
+
+    fun savePickByPersonnel(on: Boolean) {
+        pickByPersonnel = on
+        prefs.edit().putBoolean(KEY_PICK_PERSONNEL, on).apply()
     }
 
     /** True once sound and vibration live here (first run after the update copies them from the last career). */
@@ -105,6 +114,7 @@ class AppPrefs(context: Context) {
 
     companion object {
         private const val KEY_ICON = "icon_team"
+        private const val KEY_PICK_PERSONNEL = "pick_by_personnel"
         private const val KEY_TEXT = "text_scale"
         private const val KEY_CB = "colorblind"
         private const val KEY_VIBRATION = "vibration"

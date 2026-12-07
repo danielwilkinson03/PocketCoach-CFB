@@ -116,7 +116,14 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
 sealed interface Pending {
     /** [noise]: crowd noise against your offense, 0..1.15 (the screen shakes and the headset crackles when it's loud). */
     data class OffenseCall(val look: DefLook, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?, val noise: Float = 0f) : Pending
-    data class DefenseCall(val formation: Formation, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?, val flipped: Boolean = false) : Pending
+    /**
+     * [personnel]: who the offense sent out. [match]: the package your staff would send to match it.
+     * [locked]: the offense is going no-huddle with the same players, so there's no time to sub: you stay in this package.
+     */
+    data class DefenseCall(
+        val formation: Formation, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?, val flipped: Boolean = false,
+        val personnel: Personnel = Personnel.ELEVEN, val match: DefPackage = DefPackage.NICKEL, val locked: DefPackage? = null,
+    ) : Pending
     /** [suggestOnly]: you are the OC; the head coach decides, but listens to you (more as your reputation grows). */
     data class FourthDown(val fieldGoalDistance: Int, val advice: String, val suggestOnly: Boolean = false) : Pending
     data class Pat(val advice: String) : Pending
@@ -170,7 +177,7 @@ class GameSim(val setup: GameSetup) {
                 g.pending()
                 when (a.kind) {
                     GameAction.OFF -> g.submitOffense(a.id, a.flag, Tempo.entries[a.n], a.elapsed)
-                    GameAction.DEF -> g.submitDefense(a.id, a.elapsed)
+                    GameAction.DEF -> g.submitDefense(a.id, a.elapsed, if (a.n > 0) DefPackage.entries.getOrNull(a.n - 1) else null)
                     GameAction.FOURTH -> g.decideFourth(FourthDownChoice.entries[a.n])
                     GameAction.PAT -> g.decidePat(PatChoice.entries[a.n])
                     GameAction.TIMEOUT -> g.callTimeout(TeamSide.entries[a.n])
@@ -609,7 +616,10 @@ class GameSim(val setup: GameSetup) {
             val f = aiOffCall!!.formation
             val picture = resolver.preSnapPicture(ctx.copy(call = aiOffCall!!), DefLook.of(DefCall.BASE_ZONE, emptySet()))
             if (cachedAdvice == null) cachedAdvice = defenseAdvice(f) ?: ""
-            Pending.DefenseCall(f, picture, cachedAdvice!!.ifEmpty { null }, aiOffCall!!.flipped)
+            val pers = aiOffCall!!.play.personnel
+            val locked = stuckPackage(pers, AiCoach.tempo(this))
+            val match = locked ?: DefPackage.match(pers, down, distance, ballOn, DefCall.BASE_ZONE)
+            Pending.DefenseCall(f, picture, cachedAdvice!!.ifEmpty { null }, aiOffCall!!.flipped, pers, match, locked)
         }
     }
 
@@ -780,6 +790,7 @@ class GameSim(val setup: GameSetup) {
         if (awaiting !is Pending.OffenseCall) return ignoredInput()
         awaiting = null
         actions += GameAction(GameAction.OFF, playId, elapsed, flipped, tempo.ordinal)
+        userTempo = tempo
         if (phase == Phase.PAT) {
             prepareTry()
             return twoPointSnap(OffenseCall(offPlay(playId), flipped), aiDefCall!!, shownLook!!, user = true)
@@ -818,11 +829,15 @@ class GameSim(val setup: GameSetup) {
         return kickoff(choice)
     }
 
-    /** User called a defensive play from the playbook. */
-    fun submitDefense(defPlayId: String, elapsed: Int): SnapOutcome {
+    /**
+     * User called a defensive play from the playbook. [pkg]: the personnel to send out; null lets the staff
+     * match the offense (or the play's own package, for a drawn defense).
+     */
+    fun submitDefense(defPlayId: String, elapsed: Int, pkg: DefPackage? = null): SnapOutcome {
         if (awaiting !is Pending.DefenseCall) return ignoredInput()
         awaiting = null
-        actions += GameAction(GameAction.DEF, defPlayId, elapsed)
+        actions += GameAction(GameAction.DEF, defPlayId, elapsed, n = pkg?.let { it.ordinal + 1 } ?: 0)
+        userPackage = pkg
         val play = defPlay(defPlayId)
         val look = DefLook.of(play.category, defenseTeam.defTendencies)
         if (phase == Phase.PAT) {
@@ -1282,6 +1297,41 @@ class GameSim(val setup: GameSetup) {
 
     // ---------- scrimmage ----------
 
+    // ---------- personnel ----------
+
+    /** The user's own pick of defensive personnel for the next snap (null = match the offense). */
+    private var userPackage: DefPackage? = null
+    /** The tempo the user picked for the next snap on offense. */
+    private var userTempo: Tempo? = null
+    /** The last scrimmage snap: who had the ball, the offense's personnel and the defense's package, and its play number. */
+    private var lastSnap: Triple<TeamSide, Personnel, DefPackage>? = null
+    private var lastSnapAt = -1
+
+    /**
+     * No-huddle: when the offense snaps again right away with the same players, the defense has no time to
+     * sub (in college the defense only gets to match when the offense subs). Returns the package it is stuck in.
+     */
+    private fun stuckPackage(p: Personnel, tempo: Tempo): DefPackage? {
+        val last = lastSnap ?: return null
+        if (tempo != Tempo.HURRY || lastSnapAt != plays.size || phase != Phase.SCRIMMAGE || twoPointTry) return null
+        return if (last.first == possession && last.second == p) last.third else null
+    }
+
+    /** What the defense will most likely send out if your offense calls a play from [p] at [tempo] (for the play picker). */
+    fun expectedPackage(p: Personnel, tempo: Tempo): DefPackage =
+        stuckPackage(p, tempo) ?: DefPackage.match(p, down, distance, ballOn, DefCall.BASE_ZONE)
+
+    /** Who the defense sends out for this snap. */
+    private fun packageFor(off: OffenseCall, def: DefPlay, user: Boolean): DefPackage {
+        val userDefends = user && possession != setup.userSide
+        val tempo = if (user && possession == setup.userSide) userTempo ?: Tempo.NORMAL else AiCoach.tempo(this)
+        val p = off.play.personnel
+        return stuckPackage(p, tempo)
+            ?: (if (userDefends) userPackage else null)
+            ?: def.pkg
+            ?: DefPackage.match(p, down, distance, ballOn, def.category)
+    }
+
     private fun context(off: OffenseCall, def: DefPlay, anim: Boolean) = PlayContext(
         offense = offenseTeam, defense = defenseTeam, call = off, defPlay = def, ballOn = ballOn, down = down,
         distance = distance, hostileCrowd = crowdNoise(),
@@ -1331,7 +1381,9 @@ class GameSim(val setup: GameSetup) {
         val beforeDistance = distance
         val clockBefore = clock
         val wasRunning = clockRunning
-        var ctx = context(off, def, makeAnim)
+        val pkg = packageFor(off, def, user)
+        userPackage = null; userTempo = null
+        var ctx = context(off, def, makeAnim).copy(defPackage = pkg)
         if (user && setup.scouting) {
             val onOffense = possession == setup.userSide
             ctx = ctx.copy(familiarity = if (onOffense)
@@ -1339,6 +1391,8 @@ class GameSim(val setup: GameSetup) {
                 else -tendencies.repetitionPenalty(false, def.id, null, offenseTeam.offenseCoach))
         }
         val r = resolver.resolve(ctx, look)
+        lastSnap = Triple(possession, off.play.personnel, pkg)
+        lastSnapAt = plays.size + 1
         // A pre-snap flag means the defense never saw the trick.
         off.play.trick?.let { t -> if (r.durationSeconds > 0) tricksRun[possession to t] = (tricksRun[possession to t] ?: 0) + 1 }
         if (user) {
@@ -1642,7 +1696,9 @@ class GameSim(val setup: GameSetup) {
         val b = snapshot(false)
         val makeAnim = withAnimation || (setup.recordAnims && setup.separateAnimRng && !fastForward && (setup.animateOnly < 0 || setup.animateOnly == plays.size))
         if (setup.separateAnimRng) animRng.inner = Random(setup.seed * 31 + plays.size * 7919L + 17)
-        val r = resolver.resolve(context(off, def, makeAnim), look)
+        val pkg = packageFor(off, def, user)
+        userPackage = null; userTempo = null
+        val r = resolver.resolve(context(off, def, makeAnim).copy(defPackage = pkg), look)
         if (r.durationSeconds > 0) off.play.trick?.let { t -> tricksRun[side to t] = (tricksRun[side to t] ?: 0) + 1 }
         clearPrepared()
         val events = mutableSetOf<GameEvent>()
@@ -2096,8 +2152,11 @@ class GameSim(val setup: GameSetup) {
          * 10: smarter computer coaches (4th downs by expected points and the scoreboard, the two-point chart,
          *    timeouts to get the ball back, running out the half, situational play calls and defenses).
          * 11: a caught pass only goes out of bounds when the receiver can reach the sideline from the catch.
+         * 12: personnel packages: plays carry their personnel (10, 11, 12, 21, 22), a fourth receiver or extra tight
+         *    end fills the flexible spots, defenses sub base/nickel/dime/rush/goal line to match (or stay put
+         *    against no-huddle), and the user's defense can pick its own package.
          */
-        const val RULES_VERSION = 11
+        const val RULES_VERSION = 12
         /** Longest field goal the user can try (the 4th-down card's limit). */
         const val MAX_FIELD_GOAL = 65
         /** The early field goal button shows with this many seconds or fewer left in a half. */

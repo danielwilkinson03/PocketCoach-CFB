@@ -101,11 +101,11 @@ data class Player(
     val height: Int = 0,
     val weight: Int = 0,
     val jersey: Int = 0,
-    /** Games left to sit out for a suspension (team, conference or NCAA). [Discipline.INDEFINITE] = until further notice. Save v17+. */
+    /** Games left to sit out for a suspension (team, conference or NCAA). [Discipline.INDEFINITE] = until further notice. Save v18+. */
     val suspendedGames: Int = 0,
-    /** Academically ineligible right now (grades). Save v17+. */
+    /** Academically ineligible right now (grades). Save v18+. */
     val academicHold: Boolean = false,
-    /** Cumulative GPA x100 (e.g. 285 = 2.85); 0 = not set yet (filled in on first use). Save v17+. */
+    /** Cumulative GPA x100 (e.g. 285 = 2.85); 0 = not set yet (filled in on first use). Save v18+. */
     val gpa: Int = 0,
 ) {
     val name: String get() = "$firstName $lastName"

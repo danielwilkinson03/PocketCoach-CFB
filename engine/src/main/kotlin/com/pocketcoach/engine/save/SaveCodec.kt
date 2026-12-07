@@ -68,7 +68,9 @@ object SaveCodec {
         // Empty in old saves: it is built the first time it is needed from the same rosters the old rules made,
         // so every computer team looks exactly as it did before the update.
         { it },
-        // 16 -> 17: discipline, suspensions and academics. New player fields (suspendedGames, academicHold, gpa)
+        // 16 -> 17: weekly film grades for your players ("film" starts empty and fills in from the next game).
+        { it },
+        // 17 -> 18: discipline, suspensions and academics. New player fields (suspendedGames, academicHold, gpa)
         // default to none; GPAs are filled in from each player's hidden aptitude when the save loads.
         { it },
     )
@@ -99,7 +101,7 @@ object SaveCodec {
             version++
             obj = JsonObject(obj + ("saveVersion" to JsonPrimitive(version)))
         }
-        // Players from saves before version 17 (and anyone new) get their GPA from their hidden aptitude.
+        // Players from saves before version 18 (and anyone new) get their GPA from their hidden aptitude.
         return json.decodeFromJsonElement(Career.serializer(), obj).also { com.pocketcoach.engine.season.Discipline.ensure(it) }
     }
 }

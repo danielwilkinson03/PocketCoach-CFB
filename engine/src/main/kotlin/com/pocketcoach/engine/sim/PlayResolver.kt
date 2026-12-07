@@ -35,6 +35,30 @@ data class PlayResult(
     val fumbledPlay: PlayType? = null,
     /** For turnovers: the defense ends up with a touchback (caught or recovered in its own end zone and not brought out). */
     val touchback: Boolean = false,
+    /** Who was on the field and who did what, for the film grades (see [FilmGrader]). Null for pre-snap flags. */
+    val film: SnapFilm? = null,
+)
+
+/** How a pass that wasn't caught went wrong, for the film grades. */
+enum class PassMiss { DROPPED, OFF_TARGET, BROKEN_UP, THROWN_AWAY }
+
+/**
+ * What the coaches see on film for one snap: everyone on the field by job, plus the matchups that decided it.
+ * Filled in by [PlayResolver] without rolling any dice, so grading never changes what happens in a game.
+ */
+data class SnapFilm(
+    /** Offense on the field: player id to job ("QB", "RB", "WR", "TE", "OL", "FB"). */
+    val offense: List<Pair<Int, String>>,
+    /** Defense on the field: player id to job ("DL", "LB", "CB", "S"). */
+    val defense: List<Pair<Int, String>>,
+    /** Pass plays: the receiver the ball went to and the man covering him. */
+    val targetId: Int? = null,
+    val coverId: Int? = null,
+    /** Pass plays: who rushed, whether the rush got there before the throw, and the rusher who got there first. */
+    val rushers: List<Int> = emptyList(),
+    val pressured: Boolean = false,
+    val rusherId: Int? = null,
+    val miss: PassMiss? = null,
 )
 
 /** Everything the resolver needs to know about the situation. */
@@ -86,6 +110,9 @@ class PlayResolver(
     private val animRng: Random = rng,
 ) {
     private val choreo = Choreographer(animRng)
+
+    /** The pass matchups of the snap being resolved (target, cover man, rush), for [SnapFilm]. */
+    private var passFilm: SnapFilm? = null
 
     private fun gauss(): Double {
         val u1 = rng.nextDouble().coerceAtLeast(1e-9)
@@ -250,9 +277,13 @@ class PlayResolver(
         val off = offenseSlots(ctx)
         val def = defenseSlots(ctx, look, off)
         val play = ctx.call.play
+        passFilm = null
         val result = (if (play.isPass) pass(ctx, off, def) else run(ctx, off, def)).let { r ->
             val m = play.motion
             if (m == null || r.anim == null) r else r.copy(anim = withMotion(r.anim, m, off, ctx.call.flipped))
+        }.let { r ->
+            val base = passFilm ?: SnapFilm(emptyList(), emptyList())
+            r.copy(film = base.copy(offense = off.map { it.player.id to it.label }, defense = def.map { it.player.id to it.label }))
         }
 
         return afterTheSnapFlags(ctx, result)
@@ -813,6 +844,10 @@ class PlayResolver(
 
         val pressured = !screen && timeToPressure < needed
         val rusher = pickRusher(rushGroup) ?: def.first()
+        passFilm = SnapFilm(
+            emptyList(), emptyList(), targetId = pick.route.slot.player.id, coverId = pick.cover.player.id,
+            rushers = rushGroup.map { it.player.id }, pressured = pressured, rusherId = rusher.player.id,
+        )
         if (trick != null && exchangeFumbled(trick, trickPassHandlers(trick, off))) {
             val tLoose = (if (setup != null) tReady else 1.2f).coerceAtLeast(0.6f)
             val y = clampYards(ctx, qbPath.at(tLoose).y.roundToInt().coerceAtMost(-1) - rng.nextInt(0, 3))
@@ -857,6 +892,7 @@ class PlayResolver(
                     val tThrow = timeToPressure.toFloat().coerceAtLeast(tReady + 0.2f)
                     val side = if (pick.route.slot.start.x < 0) -1f else 1f
                     val away = Pt(side * 28f, max(2f, pick.route.at(tThrow).y))
+                    passFilm = passFilm?.copy(miss = PassMiss.THROWN_AWAY)
                     return PlayResult(
                         PlayType.INCOMPLETE, 0, "Pressure! ${qb.shortName} throws it away.", clockStops = true, durationSeconds = 5,
                         anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, pick.route, pick.cover, tThrow, away, PassResult.THROWN_AWAY, 0, 0, man, zones,
@@ -1000,6 +1036,11 @@ class PlayResolver(
             chance(0.3) -> "dropped by ${recv.shortName}"
             else -> "off target"
         }
+        passFilm = passFilm?.copy(miss = when {
+            why.startsWith("broken") -> PassMiss.BROKEN_UP
+            why.startsWith("dropped") -> PassMiss.DROPPED
+            else -> PassMiss.OFF_TARGET
+        })
         return PlayResult(
             PlayType.INCOMPLETE, 0, "${play.name}: ${qb.shortName} looking for ${recv.shortName}, incomplete, $why.", clockStops = true, durationSeconds = 5,
             anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, pick.route, cover, tThrow, catchPt, PassResult.INCOMPLETE, 0, 0, man, zones, air,

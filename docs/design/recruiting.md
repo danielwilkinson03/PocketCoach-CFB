@@ -98,3 +98,13 @@ The AI head coach accepts more often when your unit performs well, which ties re
 - Whether a recruit plans to is fixed per recruit and school (a hash, not the world's dice), shown on his page once he commits to you, and marked EE on the board.
 - You can ask a commit who plans a summer arrival to enroll early: 1 hour, one ask per recruit, before he signs. Playing time and coach-relationship motives make a yes likelier; close-to-home makes it less likely.
 - Early enrollees grow about 2 overall in winter and spring plus the spring practice focus; winter portal transfers get the spring focus; summer arrivals get no head start. Only early enrollees appear in the spring game news.
+
+## Computer programs recruit for real (December 2026)
+
+Daniel asked that computer teams' actual signing classes and portal moves become their future rosters, and that long careers feel real: some programs build dynasties, others fall off.
+
+- Every computer team keeps its actual roster in the save (`Career.league`). On Signing Day each school signs the national-pool recruits who committed to it, then fills the rest of its class with players off the national board, as good as the school's recruiting pull. After the draft, seniors, early NFL entrants and portal transfers leave, a few backups quietly transfer out, everyone grows and moves up a class, and the class and incoming transfers join.
+- The national transfer portal is made of real players from computer rosters (backups good enough to start elsewhere, small-school standouts moving up). Where they sign is where they play. Your own departures who sign with a computer school show up on its roster.
+- Recruiting pull = prestige, the team's current strength and its long-term brand, plus recent finishes, head coach and NIL money measured against what's normal for a school of that prestige. Winning raises pull, which feeds more winning.
+- Falls: computer head coaches retire (more likely with tenure), get fired after rough years (faster at big programs), or get hired away by bigger schools; new hires vary widely in skill. Coach skill affects recruiting, player development and game-day calls.
+- Measured with 30-year headless careers on two worlds: the country's spread holds (top five ~89-92, bottom ten ~62-64), about 14 of each final top 25 repeat the next year (real: about 14), 50+ schools reach a top-10 finish, dynasties form (one school won 9 titles in a run), and blue bloods slump at times (e.g. Alabama, LSU, Michigan stretches unranked).

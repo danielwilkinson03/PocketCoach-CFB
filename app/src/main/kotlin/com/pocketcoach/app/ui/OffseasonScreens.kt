@@ -301,12 +301,39 @@ private fun androidx.compose.foundation.layout.ColumnScope.SpringStep(vm: AppVie
             Gap(6.dp)
             early.forEach { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Offseason)) }; Gap(4.dp) }
         }
+        NationalClasses(c)
         if (com.pocketcoach.engine.season.RulesCommittee.pending(c) != null) {
             SectionLabel("Last call on the rules")
             BigButton("Rules committee", Modifier.fillMaxWidth(), sub = rulebookLine(c)) { vm.go(Screen.Rulebook) }
         }
     }
     Box(Modifier.padding(14.dp)) { BigButton("Spring game, then NFL Draft night", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext(focus) } }
+}
+
+/** Signing Day results across the country: the top classes and where the recruits you chased signed. */
+@Composable
+private fun NationalClasses(c: com.pocketcoach.engine.season.Career) {
+    val top = com.pocketcoach.engine.season.League.topClasses(c, 10)
+    if (top.isEmpty()) return
+    val st = Recruiting.state(c)
+    val lost = st.board.mapNotNull { id -> st.prospects.firstOrNull { it.id == id } }
+        .filter { !it.transfer && it.committedTo != null && it.committedTo != c.userTeamId }.sortedByDescending { it.stars * 100 + it.trueOverall }.take(6)
+    SectionLabel("National top classes")
+    PcCard(Modifier.fillMaxWidth()) {
+        val yours = Recruiting.classRank(c)
+        top.forEach { (id, prog) ->
+            val shown = prog.classRank + if (yours <= prog.classRank) 1 else 0
+            KeyValue("No. $shown ${c.info(id).school}", "${prog.signeeStars.count { it == 5 }}× 5★ · ${prog.signeeStars.count { it == 4 }}× 4★ · ${prog.signees.size} signed")
+        }
+        Text("Yours: No. $yours. Every school's signees join its roster next season.", style = FoType.small.copy(color = Fo.Muted))
+    }
+    if (lost.isNotEmpty()) {
+        SectionLabel("Recruits you chased who signed elsewhere")
+        PcCard(Modifier.fillMaxWidth()) {
+            lost.forEach { p -> KeyValue("${p.stars}★ ${p.position.label} ${p.name}", c.info(p.committedTo!!).school) }
+            Text("You'll see them on those rosters, and across the field, from next season.", style = FoType.small.copy(color = Fo.Muted))
+        }
+    }
 }
 
 /** Coaching staff: your coordinators (or head coach), the budget, and the hiring pool. */

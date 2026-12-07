@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, earlyEnrollees, nilPortal, revenueSharing, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
+            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
         )
     }
 
@@ -1182,7 +1182,7 @@ object ClinicLessons {
             ClinicPage(
                 "NIL",
                 listOf(
-                    "Booster NIL is money from your collective, on top of the school's own pay (see Revenue sharing). Deals last several years, so overspending on one class leaves less for the next.",
+                    "Your school has a yearly NIL pool. Deals last several years, so overspending on one class leaves less for the next.",
                     "\"NIL left\" is what you can still promise: open offers count against it until the player commits or goes elsewhere. You can't offer or raise past it, and a recruit who flips away takes his deal with him.",
                     "Scholarships work the same way: open offers count against your 105 roster spots, so a class can't overfill.",
                     "Rival schools bid too. You see their offers as a range, not exact numbers. Boosters can add money if you pitch them.",
@@ -1201,6 +1201,37 @@ object ClinicLessons {
                 "Why be careful with huge NIL deals?",
                 listOf("They only last one season", "They take money from future years too", "Recruits don't care about NIL"), 1,
                 "Deals are multi-year, so they eat into next year's budget.",
+            ),
+        ),
+    )
+
+    private val programsRiseAndFall = ClinicLesson(
+        id = "programs_rise_fall", chapter = ClinicChapter.PROGRAM, title = "How other programs rise and fall",
+        summary = "Every school builds its roster from real classes and transfers.",
+        pages = listOf(
+            ClinicPage(
+                "Real rosters everywhere",
+                listOf(
+                    "Every other school keeps its actual players from year to year. Seniors graduate, stars leave early for the NFL, and backups transfer out.",
+                    "The recruits you battle for don't vanish when they pick someone else: on Signing Day they join that school, and you'll face them for the next four years.",
+                    "Transfers in the portal come off real rosters too. Wherever they sign is where they play next season.",
+                ),
+            ),
+            ClinicPage(
+                "Dynasties and slides",
+                listOf(
+                    "A school recruits on its prestige, how good the team is now, its brand, how it has finished lately, its head coach and its NIL money.",
+                    "Winning brings better classes, which bring more winning. That's how dynasties form.",
+                    "Programs fall too: great coaches retire or get hired away, a bad hire gets fired after a few rough years, and a slipping team recruits worse until it turns things around.",
+                    "Watch the national top classes after Signing Day to see who is loading up for the years ahead.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A 5-star you recruited signs with your rival. What happens?",
+                listOf("He disappears from the game", "He joins your rival's roster next season", "He enters the NFL draft"), 1,
+                "Every school's signees join its roster, so you'll see him across the field.",
             ),
         ),
     )

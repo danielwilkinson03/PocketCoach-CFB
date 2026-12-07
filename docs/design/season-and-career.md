@@ -73,7 +73,7 @@ Built in `season/Contracts.kt` (save version 13, `Career.contracts`).
 - Career earnings show on the Career tab.
 
 ## Rival coaches and feuds
-Every computer school has a named head coach (season/RivalCoaches.kt, `Career.coaches`, save v19). Claude's choices, not yet confirmed by Daniel:
+Every computer school has a named head coach (season/RivalCoaches.kt, `Career.coaches`, save v20). Claude's choices, not yet confirmed by Daniel:
 - **Personalities** (Fiery, Showman, Old school, Professor, CEO, Grinder, Players' coach) set his 4th-down boldness, how often he runs trick plays and fakes, his temper (how fast feuds start and how slowly they cool) and whether he shows mercy. Each coach starts with his school's old fixed 4th-down habit, so schools play the same as before; the style moves with him when he changes jobs.
 - **Careers**: who coaches where (hiring, firing, skill) comes from the computer programs' carousel in `League` (PR 99); RivalCoaches follows it and keeps each coach's age, stops with records and how each ended, conference titles, playoff trips and national titles, so a coach hired away carries his personality and feud with him. Your coordinators hired away replace the head coach at a smaller school. Taking a job with a coach in it pushes him out (+30 feud).
 - **Feud meter** 0-100 with you: rises for late scores or 4th-down tries up 21+ in the 4th quarter (both ways), upsets, last-minute wins, big blowouts, rivalry wins and bulletin-board press quotes; scaled by his temper and 1.4x in rivalries. Calling off the dogs cools it; offseasons cool it (grudge holders slower). Levels: Friendly, Cool (20), Heated (40), Bitter feud (65).
@@ -151,3 +151,12 @@ Daniel approved this in the Dec 2026 feature picks: draft night, realistic simul
 - [x] Offseason depth: **full calendar from the start** (Daniel, Dec 5 2026).
 - [x] Firing: **on, with a difficulty setting** (Daniel, Dec 5 2026).
 - [x] NFL draft night, simulated pro careers, alumni returning as coaches or donors (Daniel, Dec 5 2026).
+
+## Retirement and the career yearbook (December 2026)
+
+Daniel's call: retire when you choose, with an optional farewell season. No second career: retiring ends the save.
+
+- **Farewell season.** Announce it during the regular season (that season is your last) or at the season review / in the offseason (next season is). Not while fired. The team rallies (chemistry +6); recruits shy away from a lame duck (interest you build x0.7 as head coach, x0.85 as a coordinator); you can't be fired, get no job offers and no extension. Road games and rivalry games add farewell-tour moments; your last home game gets a send-off. After that season's review, the main button is "Retire".
+- **Retire now.** Allowed between seasons (season review or offseason), including instead of taking a new job after being fired.
+- **Yearbook.** Built at retirement (`Retirement.yearbook`): season-by-season, coaching stops, totals, your coaching awards and Rings of Honor, the College Football Hall of Fame verdict by the real coaching rule (10 seasons, 100 games, .600 as head coach), players you coached who were honored or drafted (with their NFL careers), records set on your watch, trophies, head-to-head records, the farewell tour and your starred plays. It is self-contained (copies of the teams it mentions), so data updates never change it.
+- **Retired section.** The save leaves the five slots for `retired/` (full final save + yearbook + summary). The title screen lists retired coaches; the yearbook can be saved as a web page or the whole retired career backed up to a file (restoring it puts it back in the Retired section).

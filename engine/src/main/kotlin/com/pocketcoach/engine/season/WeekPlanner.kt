@@ -62,7 +62,7 @@ object WeekPlanner {
         val injuryFactor = Facilities.practiceInjuryFactor(c)
         c.roster = c.roster.map { p ->
             if (p.injured) return@map p
-            val days = c.prep.practice[p.position.group] ?: emptyList()
+            val days = (c.prep.practice[p.position.group] ?: emptyList()).let { if (Discipline.skipsThursday(c, p)) it.take(3) else it }
             val rested = p.id in c.prep.rested
             var injuryWeeks = 0
             val practice = Development.practiceFactor(days, Development.focusCovers(c.prep.focus, p.position.group), rested)
@@ -82,11 +82,11 @@ object WeekPlanner {
         }
     }
 
-    private fun bestLineupIfStarterHurt(c: Career) {
+    fun bestLineupIfStarterHurt(c: Career) {
         for ((pos, ids) in c.depth) {
             val first = ids.firstOrNull() ?: continue
-            if (c.roster.firstOrNull { it.id == first }?.injured == true) {
-                val healthy = ids.filter { id -> c.roster.firstOrNull { it.id == id }?.injured == false }
+            if (c.roster.firstOrNull { it.id == first }?.available == false) {
+                val healthy = ids.filter { id -> c.roster.firstOrNull { it.id == id }?.available == true }
                 val hurt = ids - healthy.toSet()
                 c.depth[pos] = (healthy + hurt).toMutableList()
             }
@@ -195,6 +195,7 @@ object WeekPlanner {
             val n = RosterGen.startersAt(pos).let { if (pos == Position.CB) 2 else it }
             ordered(c, pos).take(n).forEach { p ->
                 if (p.injured) w += "Starter ${p.shortName} (${pos.label}) is injured."
+                else if (!p.available) w += "Starter ${p.shortName} (${pos.label}) can't play: ${p.outReason!!.lowercase()}."
                 else if (projectedEnergy(c, p) < 65) w += "Starter ${p.shortName} (${pos.label}) is very tired."
             }
         }
@@ -216,7 +217,7 @@ object WeekPlanner {
     fun afterGame(c: Career, sim: GameSim, won: Boolean): Set<Int> {
         val hurt = mutableSetOf<Int>()
         val rng = Random(c.worldSeed + c.season * 7L + c.week * 3L)
-        val starterIds = Position.entries.flatMap { pos -> ordered(c, pos).filter { !it.injured }.take(RosterGen.startersAt(pos)) }.map { it.id }.toSet()
+        val starterIds = Position.entries.flatMap { pos -> ordered(c, pos).filter { it.available }.take(RosterGen.startersAt(pos)) }.map { it.id }.toSet()
         val injuries = mutableListOf<String>()
         val injuryFactor = Facilities.gameInjuryFactor(c)
         c.roster = c.roster.map { p ->

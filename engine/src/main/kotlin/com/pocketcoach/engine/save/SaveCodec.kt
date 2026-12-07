@@ -53,6 +53,9 @@ object SaveCodec {
         // 11 -> 12: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
+        // 12 -> 13: discipline, suspensions and academics. New player fields (suspendedGames, academicHold, gpa)
+        // default to none; GPAs are filled in from each player's hidden aptitude on first use.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)
@@ -66,6 +69,7 @@ object SaveCodec {
             version++
             obj = JsonObject(obj + ("saveVersion" to JsonPrimitive(version)))
         }
-        return json.decodeFromJsonElement(Career.serializer(), obj)
+        // Players from saves before version 13 (and anyone new) get their GPA from their hidden aptitude.
+        return json.decodeFromJsonElement(Career.serializer(), obj).also { com.pocketcoach.engine.season.Discipline.ensure(it) }
     }
 }

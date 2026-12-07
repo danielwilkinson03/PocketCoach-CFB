@@ -11,7 +11,7 @@ object TeamFactory {
     fun bestDepth(players: List<Player>): Map<Position, List<Int>> =
         Position.entries.associateWith { pos ->
             players.filter { it.position == pos }
-                .sortedWith(compareBy<Player> { it.injured }.thenByDescending { it.overall })
+                .sortedWith(compareBy<Player> { !it.available }.thenByDescending { it.overall })
                 .map { it.id }
         }
 

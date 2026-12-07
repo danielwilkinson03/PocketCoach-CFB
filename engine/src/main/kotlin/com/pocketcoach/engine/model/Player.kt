@@ -101,11 +101,29 @@ data class Player(
     val height: Int = 0,
     val weight: Int = 0,
     val jersey: Int = 0,
+    /** Games left to sit out for a suspension (team, conference or NCAA). [Discipline.INDEFINITE] = until further notice. Save v13+. */
+    val suspendedGames: Int = 0,
+    /** Academically ineligible right now (grades). Save v13+. */
+    val academicHold: Boolean = false,
+    /** Cumulative GPA x100 (e.g. 285 = 2.85); 0 = not set yet (filled in on first use). Save v13+. */
+    val gpa: Int = 0,
 ) {
     val name: String get() = "$firstName $lastName"
     val shortName: String get() = "${firstName.first()}. $lastName"
     val overall: Int get() = Overall.of(position, ratings)
     val injured: Boolean get() = injuryWeeks > 0
+    val suspended: Boolean get() = suspendedGames > 0
+    /** Can play this week: healthy, not suspended and academically eligible. */
+    val available: Boolean get() = !injured && !suspended && !academicHold
+    /** Why he can't play, or null when he can ("Injured, 2 wk", "Suspended, 1 game", "Academically ineligible"). */
+    val outReason: String?
+        get() = when {
+            injured -> "Injured, $injuryWeeks wk"
+            suspendedGames >= 99 -> "Suspended indefinitely"
+            suspended -> "Suspended, $suspendedGames game${if (suspendedGames == 1) "" else "s"}"
+            academicHold -> "Academically ineligible"
+            else -> null
+        }
 }
 
 object Overall {

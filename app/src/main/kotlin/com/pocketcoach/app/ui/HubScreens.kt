@@ -335,6 +335,7 @@ private fun InboxPanel(c: Career, act: HubActions) {
             add(Triple("Head trainer", "${it.name} (${it.position.label}) is out ${it.injuryWeeks} week${if (it.injuryWeeks == 1) "" else "s"}", Screen.PlayerDetail(it.id, Screen.Hub())))
         }
         c.event?.let { add(Triple("Locker room", it.title, Screen.LockerRoom)) }
+        c.discipline.case?.let { add(Triple("Director of operations", "${it.title}. Your call.", Screen.LockerRoom)) }
         rst.weekLog.take(2).forEach { add(Triple("Recruiting coordinator", it, Screen.Hub(HubTab.RECRUIT))) }
         if (c.desk.stories.isEmpty()) (c.lastWeekSummary + c.news).take(3).forEach { add(Triple("Around the country", it, null)) }
     }.take(5)
@@ -498,12 +499,13 @@ fun PlayerRow(p: Player, c: Career, trailing: (@Composable () -> Unit)? = null, 
         Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(p.position.label, style = FoType.label.copy(fontSize = 12.sp, color = if (p.injured) Fo.Gold else Fo.Muted), modifier = Modifier.weight(0.5f))
+        val out = p.outReason
+        Text(p.position.label, style = FoType.label.copy(fontSize = 12.sp, color = if (out != null) Fo.Gold else Fo.Muted), modifier = Modifier.weight(0.5f))
         Column(Modifier.weight(3f)) {
             Text(p.name, style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row {
                 Text("${p.year.label}${if (p.redshirted) " (RS)" else ""} · ", style = FoType.small)
-                Text(if (p.injured) "Injured, ${p.injuryWeeks} wk" else "Energy $energy", style = FoType.small.copy(color = if (p.injured) Fo.Gold else energyColor(energy)))
+                Text(out ?: "Energy $energy", style = FoType.small.copy(color = if (out != null) Fo.Gold else energyColor(energy)), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         Text(moraleFace(p.morale), style = FoType.small.copy(color = moraleColor(p.morale)), modifier = Modifier.weight(1f), textAlign = TextAlign.End)
@@ -538,7 +540,7 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(1.dp)) {
                 listOf(
                     "Overall" to "${p.overall}", "Potential" to "${p.potential}",
-                    "Depth" to "$rank of ${mates.size}", "Energy" to if (p.injured) "Out ${p.injuryWeeks}w" else "${p.energy}",
+                    "Depth" to "$rank of ${mates.size}", "Energy" to if (p.injured) "Out ${p.injuryWeeks}w" else if (!p.available) "Out" else "${p.energy}",
                 ).forEachIndexed { i, (k, v) ->
                     Column(Modifier.weight(1f).background(Fo.Card).padding(horizontal = 10.dp, vertical = 8.dp)) {
                         Text(k.uppercase(), style = FoType.label.copy(fontSize = 10.sp))
@@ -556,6 +558,14 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
             }
             Panel("Profile") {
                 KeyValueRow("Morale", moraleFace(p.morale), moraleColor(p.morale))
+                Hairline(Fo.LineSoft)
+                val gpa = p.gpa
+                val min = com.pocketcoach.engine.season.Discipline.minimumGpa(p.year)
+                KeyValueRow("GPA", com.pocketcoach.engine.season.Discipline.gpaText(gpa), if (min > 0 && gpa < min + 15) Fo.Gold else Fo.Text)
+                if (!p.injured && p.outReason != null) {
+                    Hairline(Fo.LineSoft)
+                    KeyValueRow("Status", p.outReason!!, Fo.Gold)
+                }
                 Hairline(Fo.LineSoft)
                 KeyValueRow("Development", if (p.devTraitRevealed) p.devTrait.name.lowercase().replace('_', ' ').replaceFirstChar { it.uppercase() } else "Not known yet")
                 com.pocketcoach.engine.season.Pros.projection(c, p)?.let {

@@ -109,7 +109,7 @@ class GameTeam(
 
     private fun pick(pos: Position, n: Int, rest: Boolean): List<Player> {
         val ordered = depthOrder(pos)
-        val healthy = ordered.filter { !it.injured }
+        val healthy = ordered.filter { it.available }
         val pick = if (rest && pos != Position.K && pos != Position.P && healthy.size > n) {
             (healthy.drop(n) + healthy.take(n).reversed()).take(n)
         } else healthy.take(n)

@@ -73,6 +73,8 @@ object SeasonEngine {
 
     fun startSeason(c: Career) {
         val rng = Random(c.worldSeed + c.season * 101L)
+        // Spring grades, summer school and the NCAA's eligibility checks, before the season's ratings are set.
+        Discipline.seasonStart(c)
         // Computer teams: generate this season's rosters to get their strength.
         for (t in c.teams) {
             if (t.id == c.userTeamId) continue
@@ -113,7 +115,8 @@ object SeasonEngine {
     fun userGameTeam(c: Career, plan: Set<com.pocketcoach.engine.sim.GamePlanPoint>): GameTeam {
         val info = c.userTeam
         val seed = TeamFactory.teamSeed(c.worldSeed, info.id, c.season)
-        val roster = c.roster.map { p ->
+        // Suspended and academically ineligible players don't dress (injured players stay listed, as before).
+        val roster = c.roster.filter { !it.suspended && !it.academicHold }.map { p ->
             // Upset players play slightly worse; it shows up as lower energy.
             if (p.morale == Morale.UPSET) p.copy(energy = max(40, p.energy - 8)) else p
         }
@@ -240,6 +243,7 @@ object SeasonEngine {
         if (!c.prep.planSet) WeekPlanner.staffGamePlan(c)
         if (!c.prep.depthSet) WeekPlanner.bestLineup(c)
         if (!c.prep.lockerSet) c.event?.let { WeekPlanner.answerEvent(c, it.choices.size / 2) }
+        if (c.discipline.case != null) Discipline.staffDecides(c)
         if (!c.prep.practiceApplied) {
             WeekPlanner.applyPractice(c)
             c.prep.practiceApplied = true
@@ -261,6 +265,7 @@ object SeasonEngine {
         NationalStats.recordUserGame(c, sim, game)
         c.news.addAll(0, Honors.recordWatch(c, game.week))
         val won = game.winnerId() == c.userTeamId
+        val dressed = WeekTodo.starterIds(c)
         val hurtToday = WeekPlanner.afterGame(c, sim, won)
         val opp = c.info(game.opponentOf(c.userTeamId))
         val us = if (game.homeId == c.userTeamId) sim.homeScore else sim.awayScore
@@ -277,6 +282,8 @@ object SeasonEngine {
         val line = TopPlays.gameLine(c, game)
         val userClips = sim.highlights(3).mapNotNull { r -> Clip.of(r, sim, c.season, c.week, line, userGame = true, id = clipId(c, r.index)) }
         endWeek(c, userClips, hurtToday)
+        // A fight ejection: the conference's suspension starts with the next game.
+        Discipline.afterGame(c, dressed)
         Media.pressAfterGame(c, media)
     }
 
@@ -329,6 +336,9 @@ object SeasonEngine {
         updateRankings(c)
         News.rankingsOut(c)
         WeekPlanner.recoverAndHeal(c, hurtInGame, bye)
+        // Suspensions count games, not weeks: a bye doesn't shorten one.
+        if (c.schedule.any { it.week == c.week && it.involves(c.userTeamId) && it.played }) Discipline.gamePlayed(c)
+        if (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP) Discipline.weekly(c)
         if (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP) {
             Recruiting.weekly(c)
             // Early signing period: the week of the conference title games (early December).
@@ -348,6 +358,8 @@ object SeasonEngine {
                 if (c.userGameThisWeek() == null) endWeek(c)
             }
             c.phase == SeasonPhase.CONF_CHAMP -> {
+                // Fall semester ends: grades decide who is eligible for the bowl or playoff.
+                Discipline.fallGrades(c)
                 c.phase = SeasonPhase.POSTSEASON
                 Postseason.selectPlayoffAndBowls(c)
                 Honors.announceAwards(c)
@@ -528,6 +540,7 @@ object SeasonEngine {
             c.hotSeat = 15
             c.missedGoalSeasons = 0
             c.chemistry = 55
+            c.discipline = DisciplineState(log = c.discipline.log)
             c.staff.clear()
             Staff.ensureStaff(c)
             // Your old school's NIL deals stay there; the new school's commits become yours.

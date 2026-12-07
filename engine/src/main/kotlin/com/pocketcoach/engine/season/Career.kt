@@ -179,7 +179,7 @@ class Settings(
     var simStopRecruit: Boolean = true,
     var simStopBigGame: Boolean = true,
     var simStopLocker: Boolean = true,
-    /** Sim ahead stops for a discipline or academic decision (save version 15+). */
+    /** Sim ahead stops for a discipline or academic decision (save version 16+). */
     var simStopDiscipline: Boolean = true,
 )
 
@@ -265,7 +265,7 @@ class Career(
     var contracts: ContractState = ContractState(),
     /** Homecoming, color-out and pregame-show picks for this season (save version 14+). */
     var atmosphere: AtmosphereState = AtmosphereState(),
-    /** Discipline cases, suspensions and academics (save version 15+). */
+    /** Discipline cases, suspensions and academics (save version 16+). */
     var discipline: DisciplineState = DisciplineState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -280,7 +280,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 15
+        const val CURRENT_SAVE_VERSION = 16
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

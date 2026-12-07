@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
+            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, contracts, nflDraft, honors,
         )
     }
 
@@ -1337,6 +1337,53 @@ object ClinicLessons {
                 "What makes job offers better?",
                 listOf("Reputation", "Simming every game", "A bigger NIL budget"), 0,
                 "Schools make offers based on your reputation compared to their prestige.",
+            ),
+        ),
+    )
+
+    private val contracts = ClinicLesson(
+        id = "contracts", chapter = ClinicChapter.PROGRAM, title = "Contracts and buyouts",
+        summary = "Salary, years, extensions, negotiating and buyouts.",
+        pages = listOf(
+            ClinicPage(
+                "Your deal",
+                listOf(
+                    "Every job comes with a contract: a yearly salary, a number of years and two buyouts. Pay follows the real market: a top head coach makes over \$10 million a year, a typical Power 4 head coach \$4 to 7 million, a Group of 5 head coach about \$1 to 2 million. Coordinators make far less.",
+                    "Your reputation raises what schools will pay. See your deal and career earnings on the Career tab.",
+                ),
+                Table(listOf(
+                    "If you're fired" to "The school pays the guaranteed share of what's left on your deal.",
+                    "If you leave" to "You owe your school a buyout. It shrinks as the years run down.",
+                    "Contract runs out" to "The school renews it or lets you go. A hot seat means you go.",
+                )),
+            ),
+            ClinicPage(
+                "Extensions and leverage",
+                listOf(
+                    "After a strong season, or with a deal about to run out, your school may offer an extension with a raise. You choose on the Coaching carousel whether to sign it when you stay.",
+                    "When a bigger school calls, your school may come close to matching the offer to keep you.",
+                    "Years of guaranteed money also buy a little patience: firing a coach with a big buyout is expensive, so the boss waits a bit longer.",
+                ),
+            ),
+            ClinicPage(
+                "Negotiating a new job",
+                listOf(
+                    "You get one try at talks on each job offer: ask for more money, more security (an extra year, more guaranteed) or both.",
+                    "Your leverage is your reputation compared to the job, plus other offers in hand. The school may say yes, meet you halfway or hold firm. Ask for everything with little leverage and it may pull the offer.",
+                    "A school stepping up to hire you pays your old buyout. Take a smaller job and you pay it yourself.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You leave for a bigger school with three years left on your deal. Who usually pays your buyout?",
+                listOf("You do", "The school hiring you", "Nobody"), 1,
+                "A school stepping up to hire you pays the buyout. Only when you take a smaller job do you pay it yourself.",
+            ),
+            ClinicQuestion(
+                "When does asking for everything carry the most risk?",
+                listOf("With several other offers in hand", "When you have little leverage", "Never"), 1,
+                "With little leverage the school may decide you're asking too much and pull the offer.",
             ),
         ),
     )

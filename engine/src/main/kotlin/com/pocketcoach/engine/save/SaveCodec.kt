@@ -87,7 +87,9 @@ object SaveCodec {
         // 22 -> 23: junior college and international recruits (Prospect.origin and friends default to a high
         // schooler). If this cycle's class is still open, its JUCO and international prospects are added on first use.
         { it },
-        // 23 -> 24: the spring game ("spring" starts empty; it is set up when spring practice opens).
+        // 23 -> 24: job interviews. Offers already in the save have no "status" and default to firm offers.
+        { it },
+        // 24 -> 25: the spring game ("spring" starts empty; it is set up when spring practice opens).
         { it },
     )
 

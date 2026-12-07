@@ -55,6 +55,18 @@ class GameTeam(
     /** Starters are resting (a blowout, the automatic rule): the next men up on the depth chart play instead. Kickers stay. */
     var resting: Boolean = false
 
+    /**
+     * Players hurt during this game and not (yet) back in: they sit until the trainers clear them. See
+     * [GameSim.injuries].
+     */
+    val sidelined: MutableSet<Int> = mutableSetOf()
+
+    /** Who was already sidelined when this copy was made (a what-if game starts with the same players out). */
+    private val sidelinedAtStart: MutableSet<Int> = mutableSetOf()
+
+    /** Multiplier on this team's chance of injuries in a game (the weight room). */
+    var injuryFactor: Double = 1.0
+
     /** The depth chart for this game only: in-game changes go here, never into the weekly depth chart. */
     private val gameDepth: MutableMap<Position, List<Int>> = depth.toMutableMap()
 
@@ -93,6 +105,7 @@ class GameTeam(
         gameDepth.clear(); gameDepth.putAll(depth)
         subModes.clear()
         liveMatchups = emptySet()
+        sidelined.clear(); sidelined.addAll(sidelinedAtStart)
     }
 
     /**
@@ -104,6 +117,9 @@ class GameTeam(
             it.resting = resting
             it.liveMatchups = liveMatchups
             it.subModes.putAll(subModes)
+            it.sidelinedAtStart.addAll(sidelined)
+            it.sidelined.addAll(sidelined)
+            it.injuryFactor = injuryFactor
         }
 
     /** Everyone at [pos] in this game's order: the depth chart first, then anyone it leaves out. */
@@ -119,12 +135,12 @@ class GameTeam(
 
     private fun pick(pos: Position, n: Int, rest: Boolean): List<Player> {
         val ordered = depthOrder(pos)
-        val healthy = ordered.filter { !it.injured }
+        val healthy = ordered.filter { !it.injured && it.id !in sidelined }
         val pick = if (rest && pos != Position.K && pos != Position.P && healthy.size > n) {
             (healthy.drop(n) + healthy.take(n).reversed()).take(n)
         } else healthy.take(n)
-        // Pad with anyone (injured or out of position) so a lineup is always full.
-        return if (pick.size >= n) pick else pick + ordered.filter { it !in pick }.take(n - pick.size)
+        // Pad with anyone (hurt today, then injured) so a lineup is always full.
+        return if (pick.size >= n) pick else pick + ordered.filter { it !in pick }.sortedBy { it.injured }.take(n - pick.size)
     }
 
     fun starter(pos: Position): Player = starters(pos, 1).firstOrNull()

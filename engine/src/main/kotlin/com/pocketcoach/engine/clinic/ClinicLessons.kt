@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, matchups, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, injuries, matchups, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -120,6 +120,9 @@ object ClinicLessons {
                 listOf(
                     "Under \"Sound and vibration\" on the title screen or the Career tab, turn vibration and the crowd and band on or off, and set the crowd and band volume.",
                     "These belong to your phone, not to one career, so they apply to every career, exhibition, scenario and Historic Moment. Volume is saved when you lift your finger off the slider.",
+                    "The crowd is a real stadium recording that follows the game: it swells on third downs and late in close games, roars for the home team's big plays, boos the visitors and groans when things go wrong. Road games sound different from home games because the crowd is always the home crowd.",
+                    "After a score, the home band plays the school's real fight song when the game has a recording of it, and the visiting band answers with theirs, farther away. A drumline plays between plays when it's calm.",
+                    "Under \"School songs and chants\" you can add your own recordings for any school: its fight song, up to six chants that the home crowd starts when its defense needs a stop, and a crowd recording. They stay on your phone.",
                 ),
             ),
             ClinicPage(
@@ -1019,7 +1022,7 @@ object ClinicLessons {
                     "Set Light, Normal, Hard or Rest for each position group, Monday to Thursday. Hard grows players faster but tires them and risks injuries.",
                     "Watch the energy bar: tired players play worse on Saturday. Pick a weekly focus to aim the growth, and rest individual players who need it.",
                     "Bye weeks count too: your practice plan still runs (growth and injury risk), and players get extra rest. Use the \"Bye week development\" plan to make the most of it.",
-                    "An injury \"out 2 weeks\" means he misses your next 2 games.",
+                    "An injury \"out 2 weeks\" means he misses your next 2 games. The Injury report lesson covers the rest.",
                 ),
             ),
             ClinicPage(
@@ -1039,7 +1042,7 @@ object ClinicLessons {
             ClinicPage(
                 "Depth chart and locker room",
                 listOf(
-                    "Drag players by the handle to set starters. Best lineup sorts by rating and skips injuries.",
+                    "Drag players by the handle to set starters. Best lineup sorts by rating and moves players who are out to the bottom. A questionable starter keeps his spot: if he doesn't suit up, the next man plays.",
                     "Starting the same group week after week builds chemistry. Benching a star or ignoring playing time hurts morale, and upset players may transfer.",
                     "The locker room has at most one situation a week, answered in one tap.",
                 ),
@@ -1055,6 +1058,58 @@ object ClinicLessons {
                 "You practice Hard every day all season. How much faster do your players grow than a rival's?",
                 listOf("Twice as fast or more", "Up to about 40% faster", "No faster at all"), 1,
                 "Practice gives a modest edge. Every team grows during the season, and most growth comes in the offseason.",
+            ),
+        ),
+    )
+
+    private val injuries = ClinicLesson(
+        id = "injury_report", chapter = ClinicChapter.WEEK, title = "Injuries and the injury report",
+        summary = "Who is hurt, for how long, and whether to play him.",
+        pages = listOf(
+            ClinicPage(
+                "Injuries on the field",
+                listOf(
+                    "Players get hurt during games, on both teams: two or three a game leave the field, most often the ball carrier or a player in a big hit or a sack.",
+                    "About half are knocks (a stinger, cramps, getting shaken up). He sits a few plays and jogs back on, then is listed probable next week.",
+                    "Others are questionable to return: the trainers look at him on the sideline and he comes back or is ruled out. Your next man up plays meanwhile; the in-game depth chart shows who is out.",
+                    "Real injuries have real timelines: an ankle sprain is 1 to 3 weeks, a high ankle sprain 3 to 6, an MCL sprain 2 to 6, a broken collarbone 6 to 10, a torn ACL ends the season.",
+                ),
+            ),
+            ClinicPage(
+                "Concussion protocol",
+                listOf(
+                    "A player with a possible concussion leaves the game and cannot come back that day. That's the rule in college football.",
+                    "Then he goes through the five-step return-to-play protocol: rest until symptom-free, light exercise, football drills, non-contact practice, then full contact. Usually 1 to 2 weeks.",
+                    "Only the doctors can clear him: you can't put a player in the protocol on the field. A second concussion in the same season takes longer, a third much longer.",
+                ),
+            ),
+            ClinicPage(
+                "The availability report",
+                listOf(
+                    "Since 2025 every FBS team lists players before each game as probable, questionable, doubtful or out. Yours and your opponent's are on the Injury report screen.",
+                    "The head trainer gives a range of weeks for each injury. A better training room (Facilities) makes the estimate sharper and heals players faster.",
+                    "Questionable (one week from healthy) and doubtful (two weeks) players can play hurt. Pick Play him, Sit him, or Trainers decide (they lean toward playing questionable players and sitting doubtful ones).",
+                ),
+            ),
+            ClinicPage(
+                "Play him or sit him?",
+                listOf(
+                    "Playing hurt, a questionable player is at about 91% and has roughly a 15% chance of a setback; doubtful is about 82% and a 1 in 3 chance. Sturdy players (high injury resistance) risk less.",
+                    "A setback adds a week or two out. Sitting him is free: he is healthy next week.",
+                    "Rule of thumb: play a hurt star in a game that decides your season, sit him against a team you should beat comfortably.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your QB took a hit and is in the concussion protocol. Can you play him if the game is close?",
+                listOf("Yes, if you mark him Play him", "No, only the doctors can clear him", "Only in the second half"), 1,
+                "A concussed player never returns the same day, and only the doctors clear him after the five-step protocol.",
+            ),
+            ClinicQuestion(
+                "Your star corner is questionable against a team you should beat easily. What's the safer call?",
+                listOf("Play him", "Sit him", "It makes no difference"), 1,
+                "Playing hurt risks a setback for a small gain. Against a weaker team, resting him keeps him healthy for the games that matter.",
             ),
         ),
     )

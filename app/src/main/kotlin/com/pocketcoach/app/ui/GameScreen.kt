@@ -187,6 +187,29 @@ fun GameScreen(vm: AppViewModel) {
         refresh++
     }
 
+    /** The latest change in the weather, shown over the field for a few plays. */
+    var weatherBanner by remember { mutableStateOf<String?>(null) }
+    var weatherBannerAt by remember { mutableIntStateOf(0) }
+    fun weatherSound() {
+        val wx = sim.conditions
+        vm.sound.weather(
+            if (wx.indoor) 0f else when (wx.sky) { com.pocketcoach.engine.sim.Sky.RAIN -> 0.5f; com.pocketcoach.engine.sim.Sky.DOWNPOUR -> 1f; com.pocketcoach.engine.sim.Sky.SNOW -> 0.12f; else -> 0f },
+            if (wx.indoor) 0 else wx.windMph,
+        )
+    }
+    /** Show any weather change since the last play (rain moving in, wind switching). */
+    fun showWeatherNews() {
+        val news = generateSequence { sim.takeWeatherNews() }.toList()
+        if (news.isEmpty()) {
+            if (weatherBanner != null && sim.plays.size - weatherBannerAt > 6) weatherBanner = null
+            return
+        }
+        news.forEach { log.add(0, it) }
+        weatherBanner = news.last().removePrefix("Weather: ")
+        weatherBannerAt = sim.plays.size
+        weatherSound()
+    }
+
     /** Handle a finished snap: queue its animation, then show the result. */
     fun handle(o: SnapOutcome, bu: Int, bo: Int) {
         val good = userGood(o, bu, bo)
@@ -202,6 +225,7 @@ fun GameScreen(vm: AppViewModel) {
         } else {
             lastText = o.text
             log.add(0, o.text)
+            showWeatherNews()
             vm.haptics.react(o.events, good)
             vm.sound.react(o.events, good)
             refreshPending()
@@ -251,11 +275,7 @@ fun GameScreen(vm: AppViewModel) {
     }
 
     LaunchedEffect(Unit) {
-        val wx = sim.conditions
-        vm.sound.weather(
-            if (wx.indoor) 0f else when (wx.sky) { com.pocketcoach.engine.sim.Sky.RAIN -> 0.5f; com.pocketcoach.engine.sim.Sky.DOWNPOUR -> 1f; com.pocketcoach.engine.sim.Sky.SNOW -> 0.12f; else -> 0f },
-            if (wx.indoor) 0 else wx.windMph,
-        )
+        weatherSound()
         refreshPending()
     }
 
@@ -278,6 +298,7 @@ fun GameScreen(vm: AppViewModel) {
         if (o != null) {
             lastText = o.text
             log.add(0, o.text)
+            showWeatherNews()
             vm.haptics.react(o.events, pendingGood)
             vm.sound.react(o.events, pendingGood)
         }
@@ -352,6 +373,7 @@ fun GameScreen(vm: AppViewModel) {
                 FieldView(dots, ball, ballOn, firstDown, teamColor(offInfo.primaryColor), teamColor(defInfo.primaryColor), sim.setup.home.info, offSide == TeamSide.HOME,
                     art = if (a == null) lineUi?.art(sim) ?: emptyList() else emptyList())
                 WeatherOverlay(sim.conditions)
+                weatherBanner?.let { WeatherBanner(it, Modifier.align(Alignment.BottomCenter)) }
                 Text(
                     lastText,
                     style = PcType.bodyStrong.copy(fontSize = 14.sp),

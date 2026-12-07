@@ -43,6 +43,7 @@ import com.pocketcoach.engine.season.Career
 import com.pocketcoach.engine.season.Prospect
 import com.pocketcoach.engine.season.RecruitAction
 import com.pocketcoach.engine.season.Recruiting
+import com.pocketcoach.engine.season.RecruitingTrail
 
 /** One prospect as a table row: position, name, stars and hometown, your interest, the leader, status. */
 @Composable
@@ -80,6 +81,7 @@ fun ProspectRow(c: Career, p: Prospect, onClick: () -> Unit) {
         val (status, col) = when {
             p.committedTo == c.userTeamId -> (if (p.signed) "Signed" else "Committed") to Fo.Good
             p.committedTo != null -> "To ${c.info(p.committedTo!!).abbr}" to Fo.Muted
+            p.visitWeek > 0 && !p.visited -> "Visit wk ${p.visitWeek}" to Fo.Text
             p.visited -> "Visited" to Fo.Text
             c.userTeamId in p.offers -> "Offered" to Fo.Text2
             leader != null && leader != c.userTeamId && (p.interest[leader] ?: 0) - mine > 150 -> "Behind" to Fo.Gold
@@ -122,8 +124,14 @@ fun RecruitTab(vm: AppViewModel, c: Career) {
             }
         }
         Hairline()
-        SubTabs(listOf(0 to "My board (${st.board.size})", 1 to "Find prospects", 2 to "NIL"), if (showBoard) 0 else 1) {
-            when (it) { 0 -> showBoard = true; 1 -> showBoard = false; else -> vm.go(Screen.Nil) }
+        val period = RecruitingTrail.period(c)
+        Column(Modifier.fillMaxWidth().clickable { vm.go(Screen.Pipelines(Screen.Hub(HubTab.RECRUIT))) }.padding(horizontal = 16.dp, vertical = 8.dp)) {
+            Text(period.label.uppercase() + "  ›", style = FoType.label.copy(color = LocalAccent.current))
+            Text(period.rules, style = FoType.small)
+        }
+        Hairline()
+        SubTabs(listOf(0 to "My board (${st.board.size})", 1 to "Find prospects", 3 to "Pipelines", 2 to "NIL"), if (showBoard) 0 else 1) {
+            when (it) { 0 -> showBoard = true; 1 -> showBoard = false; 3 -> vm.go(Screen.Pipelines(Screen.Hub(HubTab.RECRUIT))); else -> vm.go(Screen.Nil) }
         }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             MiniChip("All", pos == null, Modifier) { pos = null }
@@ -162,6 +170,7 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
         return
     }
     var result by remember { mutableStateOf<String?>(null) }
+    var pickVisit by remember(p.id) { mutableStateOf(false) }
     var nilK by remember(p.id) { mutableIntStateOf(if (p.userNil > 0) p.userNil else Recruiting.suggestedNil(p)) }
     val accent = LocalAccent.current
     val sub = if (p.transfer) "${p.position.label} · transfer from ${c.info(p.fromTeam).school} · ${p.player.year.label}"
@@ -179,6 +188,19 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
                         Text(value, style = FoType.data.copy(fontSize = 16.sp, color = if (i == 1) accent else Fo.Text), maxLines = 1)
                     }
                 }
+            }
+            if (!p.transfer) {
+                val hs = RecruitingTrail.highSchool(c, p)
+                val pipe = RecruitingTrail.pipeline(c, p.state)
+                val tags = listOfNotNull(
+                    "$hs, ${p.state}",
+                    if (RecruitingTrail.isFeeder(c, p)) "feeder school" else null,
+                    if (pipe >= 15) "${RecruitingTrail.pipelineLabel(pipe).lowercase()} ${p.state} pipeline" else null,
+                    if (p.campAttended) "came to your camp" else null,
+                    if (p.inHome) "home visit done" else null,
+                    if (p.visitWeek > 0 && !p.visited) "official visit week ${p.visitWeek}" else null,
+                )
+                Text(tags.joinToString(" · "), style = FoType.small.copy(color = if (pipe >= 15 || RecruitingTrail.isFeeder(c, p)) accent else Fo.Text2))
             }
             val schools = p.topSchools(3)
             Panel(
@@ -243,12 +265,39 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 4.dp)) {
                             row.forEach { a ->
                                 val why = Recruiting.canAct(c, p, a)
-                                SmallButton("${a.label} · ${a.hours}h", Modifier.weight(1f), enabled = why == null) {
-                                    vm.update { result = Recruiting.act(it, p, a, if (a == RecruitAction.OFFER || a == RecruitAction.RAISE_NIL) nilK else null) }
+                                SmallButton("${a.label} · ${RecruitingTrail.hoursFor(c, a)}h", Modifier.weight(1f), enabled = why == null) {
+                                    if (a == RecruitAction.VISIT && RecruitingTrail.visitGames(c).isNotEmpty()) pickVisit = true
+                                    else vm.update { result = Recruiting.act(it, p, a, if (a == RecruitAction.OFFER || a == RecruitAction.RAISE_NIL) nilK else null) }
                                     vm.haptics.tick()
                                 }
                             }
                             if (row.size == 1) Box(Modifier.weight(1f))
+                        }
+                    }
+                    listOf(RecruitAction.VISIT, RecruitAction.IN_HOME).forEach { a ->
+                        val why = Recruiting.canAct(c, p, a)
+                        if (why != null && why != "Not enough hours" && !p.signed) Text("${a.label}: $why", style = FoType.small.copy(color = Fo.Muted))
+                    }
+                    if (pickVisit && Recruiting.canAct(c, p, RecruitAction.VISIT) == null) {
+                        Gap(8.dp)
+                        Text("PICK THE GAME FOR HIS OFFICIAL VISIT", style = FoType.label)
+                        Text("A big game sells the program. Win and he leaves sold; lose and it can backfire.", style = FoType.small)
+                        RecruitingTrail.visitGames(c).forEach { g ->
+                            val opp = g.opponentOf(c.userTeamId)
+                            val rank = c.ts(opp)?.rank ?: 0
+                            val appeal = RecruitingTrail.gameAppeal(c, g)
+                            PanelRow(
+                                "Week ${g.week} vs ${if (rank in 1..25) "No. $rank " else ""}${if (g.fcsName.isNotEmpty()) g.fcsName else c.info(opp).school}",
+                                detail = listOfNotNull(RecruitingTrail.appealLabel(appeal), g.rivalry.ifEmpty { null }).joinToString(" · "),
+                                status = "Pick", statusColor = accent,
+                            ) {
+                                vm.update { result = Recruiting.act(it, p, RecruitAction.VISIT, visitWeek = g.week) }
+                                pickVisit = false
+                            }
+                        }
+                        PanelRow("Campus visit now", detail = "No game. A smaller boost, right away.", status = "Pick", statusColor = accent) {
+                            vm.update { result = Recruiting.act(it, p, RecruitAction.VISIT) }
+                            pickVisit = false
                         }
                     }
                     Gap(10.dp)
@@ -313,6 +362,77 @@ fun NilScreen(vm: AppViewModel) {
                 if (st.deals.isEmpty()) Text("None yet.", style = FoType.small)
                 st.deals.sortedByDescending { it.perYearK }.forEach { d ->
                     KeyValue(d.playerName, "${Recruiting.money(d.perYearK)} × ${d.years} yr from ${d.startSeason}")
+                }
+            }
+        }
+    }
+}
+
+/** The recruiting trail: where you are on the calendar, your state pipelines, feeder high schools and summer camp. */
+@Composable
+fun PipelinesScreen(vm: AppViewModel, back: Screen) {
+    val c = vm.career ?: return
+    @Suppress("UNUSED_VARIABLE") val v = vm.version
+    val trail = RecruitingTrail.ensure(c)
+    val accent = LocalAccent.current
+    val period = RecruitingTrail.period(c)
+    Column(Modifier.fillMaxSize()) {
+        ScreenHeader("Recruiting trail", onBack = { vm.go(back) }, subtitle = "Calendar, pipelines and camps")
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Panel("Now: ${period.label}") {
+                Column(Modifier.padding(12.dp)) {
+                    Text(period.rules, style = FoType.small.copy(color = Fo.Text))
+                    RecruitingTrail.nextChange(c)?.let { Text(it, style = FoType.small, modifier = Modifier.padding(top = 4.dp)) }
+                }
+            }
+            Panel("The calendar") {
+                val r = c.regularWeeks
+                listOf(
+                    "Summer (June)" to "Quiet · your summer camp",
+                    "Weeks 1 to ${r - 2}" to "Evaluation · official visits on home weekends",
+                    "Week ${r - 1} to title week" to "Contact · in-home visits",
+                    "Early signing period" to "End of title week",
+                    "Bowls" to "Dead · no visits",
+                    "January (portal)" to "Contact · in-home visits",
+                    "Signing Day" to "Dead · calls only",
+                    "Spring" to "Quiet · pick next summer's camp",
+                ).forEachIndexed { i, (k, value) -> PanelRow(k, detail = value, first = i == 0) }
+            }
+            Panel("State pipelines", trailing = "Signees make them stronger") {
+                val pipes = trail.pipelines.entries.sortedByDescending { it.value }
+                if (pipes.isEmpty()) Text("None yet.", style = FoType.small, modifier = Modifier.padding(12.dp))
+                pipes.take(12).forEach { (state, s) ->
+                    Row(Modifier.fillMaxWidth().height(32.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(state, style = FoType.bodyStrong, modifier = Modifier.width(36.dp))
+                        Box(Modifier.weight(1f).height(4.dp).background(Fo.Line)) {
+                            Box(Modifier.fillMaxWidth((s / 100f).coerceIn(0f, 1f)).fillMaxHeight().background(accent))
+                        }
+                        Text(RecruitingTrail.pipelineLabel(s), style = FoType.small, modifier = Modifier.width(70.dp), textAlign = TextAlign.End)
+                    }
+                }
+                Text("Effort on a prospect from a pipeline state goes further, and he starts out warmer toward you.", style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(12.dp))
+            }
+            Panel("Feeder high schools") {
+                val feeders = trail.feeders.entries.filter { it.value >= RecruitingTrail.FEEDER_MIN }.sortedByDescending { it.value }
+                if (feeders.isEmpty()) Text("Sign two players from the same high school to make it a feeder.", style = FoType.small, modifier = Modifier.padding(12.dp))
+                feeders.take(10).forEachIndexed { i, (key, n) ->
+                    PanelRow(key.substringBefore("|"), detail = key.substringAfter("|"), status = "$n players", first = i == 0)
+                }
+            }
+            Panel("Last summer camp") {
+                Column(Modifier.padding(12.dp)) {
+                    if (trail.campReport.isEmpty()) Text("No camp report yet.", style = FoType.small)
+                    trail.campReport.forEach { Text(it, style = FoType.small.copy(color = Fo.Text), modifier = Modifier.padding(vertical = 2.dp)) }
+                    val plan = trail.campPlan
+                    Text(
+                        if (plan == null) "Next summer: pick a camp during spring practice (staff run a mega camp if you don't)."
+                        else "Next summer: ${plan.kind.label}" + when (plan.kind) {
+                            com.pocketcoach.engine.season.CampKind.POSITION -> " (${plan.group.label.lowercase()})"
+                            com.pocketcoach.engine.season.CampKind.SATELLITE -> " in ${plan.state}"
+                            else -> ""
+                        } + ".",
+                        style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 6.dp),
+                    )
                 }
             }
         }

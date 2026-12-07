@@ -285,7 +285,7 @@ class Career(
     var rivalryWeek: RivalryWeekState = RivalryWeekState(),
     /** Your coaching tree: assistants who worked under you, their branches and your mentors (save version 21+). */
     var tree: CoachingTreeState = CoachingTreeState(),
-    /** Every computer school's head coach: personalities, careers and feuds with you (save version 23+; built on first use). */
+    /** Every computer school's head coach: personalities, careers and feuds with you (save version 24+; built on first use). */
     var coaches: CoachLeagueState = CoachLeagueState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -300,7 +300,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 23
+        const val CURRENT_SAVE_VERSION = 24
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

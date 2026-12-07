@@ -28,7 +28,9 @@ import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.Screen
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.Role
+import com.pocketcoach.engine.season.Ask
 import com.pocketcoach.engine.season.Coach
+import com.pocketcoach.engine.season.Contracts
 import com.pocketcoach.engine.season.Focus
 import com.pocketcoach.engine.season.OffseasonStep
 import com.pocketcoach.engine.season.PortalStage
@@ -40,27 +42,57 @@ import com.pocketcoach.engine.season.SpringGame
 import com.pocketcoach.engine.sim.PlayMode
 import com.pocketcoach.engine.data.RosterGen
 
-/** After the review: stay or take a job. Then the offseason calendar begins. */
+/** After the review: stay or take a job (with its contract), negotiate, or sign your school's extension. Then the offseason calendar begins. */
 @Composable
 fun CarouselScreen(vm: AppViewModel) {
     val c = vm.career ?: return
     @Suppress("UNUSED_VARIABLE") val v = vm.version
     var pick by rememberSaveable { mutableIntStateOf(-1) }
+    var signExt by rememberSaveable { mutableStateOf(true) }
     val mustLeave = c.fired
+    val deal = Contracts.state(c)
+    val mine = Contracts.contract(c)
     Column(Modifier.fillMaxSize()) {
         ScreenHeader("Coaching carousel", onBack = { vm.go(Screen.Review) })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            PcCard(Modifier.fillMaxWidth()) {
+                Text("Your contract", style = FoType.small)
+                Text(if (mustLeave) "Ended at ${c.userTeam.school}" else Contracts.line(mine), style = FoType.bodyStrong)
+                if (!mustLeave && mine.yearsLeft > 0) Text("Buyout to leave: ${Recruiting.money(Contracts.leaveBuyoutK(mine))}", style = FoType.small.copy(color = Fo.Muted))
+                if (deal.lastPayoutK > 0) Text("${c.userTeam.school} pays you ${Recruiting.money(deal.lastPayoutK)} in buyout money.", style = FoType.small.copy(color = Fo.Good))
+            }
             if (c.offers.isEmpty()) PcCard(Modifier.fillMaxWidth()) { Text("No job offers this year.", style = FoType.body) }
             if (!mustLeave) {
                 PcCard(Modifier.fillMaxWidth(), highlight = pick == -1, onClick = { pick = -1 }) {
                     Text("Stay at ${c.userTeam.school}", style = FoType.bodyStrong)
                     Text("Keep building your program. Your commits and NIL deals stay with you.", style = FoType.small)
+                    val ext = deal.extension
+                    if (ext != null) {
+                        Gap(4.dp)
+                        Text("Extension offered ${deal.extensionNote}:", style = FoType.small.copy(color = Fo.Gold))
+                        Text(Contracts.termsLine(ext), style = FoType.bodyStrong)
+                        if (mine.yearsLeft == 0) {
+                            Text("Your deal has run out, so staying means signing it.", style = FoType.small.copy(color = Fo.Muted))
+                        } else if (pick == -1) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 4.dp)) {
+                                MiniChip("Sign it", signExt, Modifier.weight(1f)) { signExt = true }
+                                MiniChip("Keep my deal", !signExt, Modifier.weight(1f)) { signExt = false }
+                            }
+                        }
+                    } else if (mine.yearsLeft == 0) {
+                        Text("Your deal has run out. Staying means a one-year deal at the same pay.", style = FoType.small.copy(color = Fo.Muted))
+                    }
                 }
             } else {
-                Text("You were fired. Pick a new job to keep your career going.", style = FoType.bodyStrong.copy(color = Fo.Bad))
+                Text(
+                    if (deal.notRenewed) "Your contract ran out and ${c.userTeam.school} chose not to renew it. Pick a new job to keep your career going."
+                    else "You were fired. Pick a new job to keep your career going.",
+                    style = FoType.bodyStrong.copy(color = Fo.Bad),
+                )
             }
-            c.offers.forEachIndexed { i, o ->
+            c.offers.toList().forEachIndexed { i, o ->
                 val t = c.info(o.teamId)
+                val terms = Contracts.terms(c, o)
                 PcCard(Modifier.fillMaxWidth(), highlight = pick == i, onClick = { pick = i; vm.haptics.tick() }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         TeamBadge(t)
@@ -71,16 +103,44 @@ fun CarouselScreen(vm: AppViewModel) {
                             Text("${t.conference} · team rating ${c.ts(o.teamId)?.rating ?: t.overall}", style = FoType.small.copy(color = Fo.Muted))
                         }
                     }
+                    Gap(4.dp)
+                    Text(Contracts.termsLine(terms), style = FoType.bodyStrong.copy(color = Fo.Gold))
+                    if (!mustLeave && mine.yearsLeft > 0) {
+                        val buyout = Recruiting.money(Contracts.leaveBuyoutK(mine))
+                        Text(if (Contracts.newSchoolPaysBuyout(c, o)) "They'll pay your $buyout buyout." else "You'd pay your own $buyout buyout.", style = FoType.small)
+                    }
+                    if (o.talks.isNotEmpty()) {
+                        Text(o.talks, style = FoType.small.copy(color = Fo.Text2))
+                    } else if (pick == i) {
+                        Gap(4.dp)
+                        Text("Negotiate (one try). Leverage: ${leverageWord(Contracts.leverage(c, o))}", style = FoType.small)
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 4.dp)) {
+                            Ask.entries.forEach { ask ->
+                                SmallButton(ask.label, Modifier.weight(1f)) {
+                                    vm.update { Contracts.negotiate(it, o, ask) }
+                                    if (o !in c.offers) pick = -1
+                                    vm.haptics.tick()
+                                }
+                            }
+                        }
+                        Text(Ask.entries.joinToString(" ") { it.blurb }, style = FoType.small.copy(color = Fo.Muted))
+                    }
                 }
             }
         }
         Box(Modifier.padding(14.dp)) {
             val canGo = !mustLeave || pick >= 0 || c.offers.isEmpty()
             BigButton(if (pick >= 0) "Take the job" else "Start the offseason", Modifier.fillMaxWidth(), gold = true, enabled = canGo) {
-                vm.beginOffseason(c.offers.getOrNull(pick))
+                vm.beginOffseason(c.offers.getOrNull(pick), signExt)
             }
         }
     }
+}
+
+private fun leverageWord(l: Double) = when {
+    l >= 0.6 -> "strong"
+    l >= 0.35 -> "fair"
+    else -> "weak"
 }
 
 /** The offseason calendar: keep your players, the portal window, Signing Day, spring practice. */

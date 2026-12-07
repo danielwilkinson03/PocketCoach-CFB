@@ -1,0 +1,6934 @@
+{
+"asOf": "2026-12-07",
+"source": "Wikipedia future-schedule tables (CC BY-SA 4.0)",
+"annual": [
+[
+"air-force",
+"army"
+],
+[
+"air-force",
+"navy"
+],
+[
+"army",
+"navy"
+],
+[
+"clemson",
+"south-carolina"
+],
+[
+"colorado-state",
+"wyoming"
+],
+[
+"florida",
+"florida-state"
+],
+[
+"fresno-state",
+"san-jose-state"
+],
+[
+"georgia",
+"georgia-tech"
+],
+[
+"iowa",
+"iowa-state"
+],
+[
+"kentucky",
+"louisville"
+],
+[
+"navy",
+"notre-dame"
+],
+[
+"new-mexico",
+"new-mexico-state"
+],
+[
+"notre-dame",
+"stanford"
+],
+[
+"washington",
+"washington-state"
+]
+],
+"games": [
+{
+"season": 2027,
+"home": "air-force",
+"away": "army"
+},
+{
+"season": 2027,
+"home": "air-force",
+"away": "baylor"
+},
+{
+"season": 2027,
+"home": "air-force",
+"away": "fcs",
+"fcsName": "Lafayette"
+},
+{
+"season": 2027,
+"home": "navy",
+"away": "air-force"
+},
+{
+"season": 2027,
+"home": "arizona-state",
+"away": "akron",
+"date": "2027-08-28"
+},
+{
+"season": 2027,
+"home": "colorado-state",
+"away": "akron"
+},
+{
+"season": 2027,
+"home": "akron",
+"away": "fcs",
+"fcsName": "Maine"
+},
+{
+"season": 2027,
+"home": "rutgers",
+"away": "akron"
+},
+{
+"season": 2027,
+"home": "alabama",
+"away": "fcs",
+"fcsName": "Mercer"
+},
+{
+"season": 2027,
+"home": "alabama",
+"away": "marshall"
+},
+{
+"season": 2027,
+"home": "ohio-state",
+"away": "alabama",
+"date": "2027-09-18"
+},
+{
+"season": 2027,
+"home": "appalachian-state",
+"away": "boise-state"
+},
+{
+"season": 2027,
+"home": "charlotte",
+"away": "appalachian-state"
+},
+{
+"season": 2027,
+"home": "south-carolina",
+"away": "appalachian-state"
+},
+{
+"season": 2027,
+"home": "colorado-state",
+"away": "arizona"
+},
+{
+"season": 2027,
+"home": "arizona",
+"away": "fcs",
+"fcsName": "Northern Arizona"
+},
+{
+"season": 2027,
+"home": "arizona",
+"away": "washington-state"
+},
+{
+"season": 2027,
+"home": "arizona-state",
+"away": "fcs",
+"date": "2027-09-04",
+"fcsName": "Cal Poly"
+},
+{
+"season": 2027,
+"home": "arizona-state",
+"away": "texas-a-m",
+"date": "2027-09-11"
+},
+{
+"season": 2027,
+"home": "arkansas",
+"away": "fcs",
+"fcsName": "Gardner–Webb"
+},
+{
+"season": 2027,
+"home": "arkansas",
+"away": "oklahoma-state"
+},
+{
+"season": 2027,
+"home": "tulsa",
+"away": "arkansas"
+},
+{
+"season": 2027,
+"home": "arkansas-state",
+"away": "fcs",
+"fcsName": "Central Arkansas"
+},
+{
+"season": 2027,
+"home": "arkansas-state",
+"away": "memphis"
+},
+{
+"season": 2027,
+"home": "missouri-state",
+"away": "arkansas-state"
+},
+{
+"season": 2027,
+"home": "virginia",
+"away": "arkansas-state"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "army"
+},
+{
+"season": 2027,
+"home": "auburn",
+"away": "fcs",
+"fcsName": "Austin Peay"
+},
+{
+"season": 2027,
+"home": "auburn",
+"away": "middle-tennessee"
+},
+{
+"season": 2027,
+"home": "notre-dame",
+"away": "auburn",
+"date": "2027-09-25"
+},
+{
+"season": 2027,
+"home": "ball-state",
+"away": "fcs",
+"fcsName": "UT Martin"
+},
+{
+"season": 2027,
+"home": "iowa",
+"away": "ball-state",
+"date": "2027-09-04"
+},
+{
+"season": 2027,
+"home": "kentucky",
+"away": "ball-state"
+},
+{
+"season": 2027,
+"home": "ball-state",
+"away": "western-kentucky"
+},
+{
+"season": 2027,
+"home": "baylor",
+"away": "fcs",
+"fcsName": "Incarnate Word"
+},
+{
+"season": 2027,
+"home": "maryland",
+"away": "baylor"
+},
+{
+"season": 2027,
+"home": "boise-state",
+"away": "fcs",
+"fcsName": "Western Illinois"
+},
+{
+"season": 2027,
+"home": "boise-state",
+"away": "marshall"
+},
+{
+"season": 2027,
+"home": "boise-state",
+"away": "south-florida"
+},
+{
+"season": 2027,
+"home": "boston-college",
+"away": "cincinnati"
+},
+{
+"season": 2027,
+"home": "boston-college",
+"away": "fcs",
+"fcsName": "Rhode Island"
+},
+{
+"season": 2027,
+"home": "rutgers",
+"away": "boston-college"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "boston-college"
+},
+{
+"season": 2027,
+"home": "boston-college",
+"away": "utep",
+"date": "2027-09-04"
+},
+{
+"season": 2027,
+"home": "bowling-green",
+"away": "fcs",
+"date": "2027-09-18",
+"fcsName": "Mercyhurst"
+},
+{
+"season": 2027,
+"home": "iowa-state",
+"away": "bowling-green",
+"date": "2027-09-04"
+},
+{
+"season": 2027,
+"home": "marshall",
+"away": "bowling-green",
+"date": "2027-09-25"
+},
+{
+"season": 2027,
+"home": "ohio-state",
+"away": "bowling-green",
+"date": "2027-08-28"
+},
+{
+"season": 2027,
+"home": "buffalo",
+"away": "fcs",
+"fcsName": "Central Connecticut"
+},
+{
+"season": 2027,
+"home": "buffalo",
+"away": "fiu"
+},
+{
+"season": 2027,
+"home": "michigan",
+"away": "buffalo",
+"date": "2027-08-28"
+},
+{
+"season": 2027,
+"home": "troy",
+"away": "buffalo"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "buffalo"
+},
+{
+"season": 2027,
+"home": "byu",
+"away": "fcs",
+"fcsName": "Weber State"
+},
+{
+"season": 2027,
+"home": "notre-dame",
+"away": "byu"
+},
+{
+"season": 2027,
+"home": "byu",
+"away": "oregon-state"
+},
+{
+"season": 2027,
+"home": "california",
+"away": "old-dominion"
+},
+{
+"season": 2027,
+"home": "california",
+"away": "sacramento-state"
+},
+{
+"season": 2027,
+"home": "ucla",
+"away": "california"
+},
+{
+"season": 2027,
+"home": "central-michigan",
+"away": "fcs",
+"date": "2027-09-03",
+"fcsName": "Monmouth"
+},
+{
+"season": 2027,
+"home": "michigan-state",
+"away": "central-michigan",
+"date": "2027-08-28"
+},
+{
+"season": 2027,
+"home": "central-michigan",
+"away": "old-dominion",
+"date": "2027-09-18"
+},
+{
+"season": 2027,
+"home": "wyoming",
+"away": "central-michigan",
+"date": "2027-09-25"
+},
+{
+"season": 2027,
+"home": "charlotte",
+"away": "fcs",
+"fcsName": "Elon"
+},
+{
+"season": 2027,
+"home": "old-dominion",
+"away": "charlotte"
+},
+{
+"season": 2027,
+"home": "ole-miss",
+"away": "charlotte"
+},
+{
+"season": 2027,
+"home": "cincinnati",
+"away": "fcs",
+"fcsName": "Central Connecticut"
+},
+{
+"season": 2027,
+"home": "missouri",
+"away": "cincinnati"
+},
+{
+"season": 2027,
+"home": "cincinnati",
+"away": "missouri-state"
+},
+{
+"season": 2027,
+"home": "clemson",
+"away": "fcs",
+"fcsName": "Wofford"
+},
+{
+"season": 2027,
+"home": "clemson",
+"away": "georgia-state"
+},
+{
+"season": 2027,
+"home": "clemson",
+"away": "notre-dame",
+"date": "2027-10-30"
+},
+{
+"season": 2027,
+"home": "south-carolina",
+"away": "clemson"
+},
+{
+"season": 2027,
+"home": "coastal-carolina",
+"away": "east-carolina"
+},
+{
+"season": 2027,
+"home": "liberty",
+"away": "coastal-carolina"
+},
+{
+"season": 2027,
+"home": "oregon",
+"away": "coastal-carolina"
+},
+{
+"season": 2027,
+"home": "colorado",
+"away": "fcs",
+"fcsName": "Colgate"
+},
+{
+"season": 2027,
+"home": "colorado",
+"away": "northern-illinois"
+},
+{
+"season": 2027,
+"home": "colorado",
+"away": "northwestern"
+},
+{
+"season": 2027,
+"home": "colorado-state",
+"away": "fcs",
+"fcsName": "Houston Baptist"
+},
+{
+"season": 2027,
+"home": "unlv",
+"away": "colorado-state"
+},
+{
+"season": 2027,
+"home": "delaware",
+"away": "fcs",
+"date": "2027-09-02",
+"fcsName": "LIU"
+},
+{
+"season": 2027,
+"home": "illinois",
+"away": "delaware",
+"date": "2027-09-11"
+},
+{
+"season": 2027,
+"home": "delaware",
+"away": "james-madison",
+"date": "2027-09-18"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "delaware",
+"date": "2027-11-27"
+},
+{
+"season": 2027,
+"home": "duke",
+"away": "liberty"
+},
+{
+"season": 2027,
+"home": "duke",
+"away": "notre-dame"
+},
+{
+"season": 2027,
+"home": "rice",
+"away": "duke",
+"date": "2027-08-28"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "duke",
+"date": "2027-09-11"
+},
+{
+"season": 2027,
+"home": "east-carolina",
+"away": "fcs",
+"fcsName": "Western Carolina"
+},
+{
+"season": 2027,
+"home": "east-carolina",
+"away": "georgia-state"
+},
+{
+"season": 2027,
+"home": "nc-state",
+"away": "east-carolina"
+},
+{
+"season": 2027,
+"home": "northwestern",
+"away": "east-carolina"
+},
+{
+"season": 2027,
+"home": "eastern-michigan",
+"away": "fcs",
+"fcsName": "Mercyhurst"
+},
+{
+"season": 2027,
+"home": "georgia-southern",
+"away": "eastern-michigan"
+},
+{
+"season": 2027,
+"home": "michigan",
+"away": "eastern-michigan",
+"date": "2027-09-11"
+},
+{
+"season": 2027,
+"home": "eastern-michigan",
+"away": "san-diego-state"
+},
+{
+"season": 2027,
+"home": "san-jose-state",
+"away": "eastern-michigan"
+},
+{
+"season": 2027,
+"home": "fiu",
+"away": "florida-atlantic"
+},
+{
+"season": 2027,
+"home": "illinois",
+"away": "fiu",
+"date": "2027-08-28"
+},
+{
+"season": 2027,
+"home": "fiu",
+"away": "uconn"
+},
+{
+"season": 2027,
+"home": "florida",
+"away": "fcs",
+"fcsName": "Charleston Southern"
+},
+{
+"season": 2027,
+"home": "florida",
+"away": "florida-state"
+},
+{
+"season": 2027,
+"home": "florida",
+"away": "south-alabama"
+},
+{
+"season": 2027,
+"home": "missouri",
+"away": "florida-atlantic"
+},
+{
+"season": 2027,
+"home": "florida-atlantic",
+"away": "ul-monroe"
+},
+{
+"season": 2027,
+"home": "florida-state",
+"away": "fcs",
+"fcsName": "East Tennessee State"
+},
+{
+"season": 2027,
+"home": "florida-state",
+"away": "ul-monroe"
+},
+{
+"season": 2027,
+"home": "fresno-state",
+"away": "fcs",
+"fcsName": "Utah Tech"
+},
+{
+"season": 2027,
+"home": "rice",
+"away": "fresno-state"
+},
+{
+"season": 2027,
+"home": "fresno-state",
+"away": "sacramento-state"
+},
+{
+"season": 2027,
+"home": "fresno-state",
+"away": "san-jose-state"
+},
+{
+"season": 2027,
+"home": "washington",
+"away": "fresno-state"
+},
+{
+"season": 2027,
+"home": "georgia",
+"away": "fcs",
+"fcsName": "McNeese"
+},
+{
+"season": 2027,
+"home": "georgia-tech",
+"away": "georgia",
+"date": "2027-11-27"
+},
+{
+"season": 2027,
+"home": "georgia-southern",
+"away": "fcs",
+"fcsName": "Samford"
+},
+{
+"season": 2027,
+"home": "houston",
+"away": "georgia-southern"
+},
+{
+"season": 2027,
+"home": "kansas-state",
+"away": "georgia-southern"
+},
+{
+"season": 2027,
+"home": "georgia-state",
+"away": "fcs",
+"fcsName": "Gardner–Webb"
+},
+{
+"season": 2027,
+"home": "georgia-state",
+"away": "uab"
+},
+{
+"season": 2027,
+"home": "georgia-tech",
+"away": "fcs",
+"date": "2027-10-09",
+"fcsName": "Hampton"
+},
+{
+"season": 2027,
+"home": "tennessee",
+"away": "georgia-tech",
+"date": "2027-08-28"
+},
+{
+"season": 2027,
+"home": "hawaii",
+"away": "fcs",
+"fcsName": "Northwestern State"
+},
+{
+"season": 2027,
+"home": "new-mexico-state",
+"away": "hawaii"
+},
+{
+"season": 2027,
+"home": "san-diego-state",
+"away": "hawaii"
+},
+{
+"season": 2027,
+"home": "hawaii",
+"away": "ucla"
+},
+{
+"season": 2027,
+"home": "houston",
+"away": "fcs",
+"fcsName": "Prairie View A&M"
+},
+{
+"season": 2027,
+"home": "houston",
+"away": "lsu",
+"neutral": true,
+"venue": "NRG Stadium",
+"city": "Houston"
+},
+{
+"season": 2027,
+"home": "notre-dame",
+"away": "illinois",
+"date": "2027-09-04"
+},
+{
+"season": 2027,
+"home": "indiana",
+"away": "fcs",
+"fcsName": "Indiana State"
+},
+{
+"season": 2027,
+"home": "indiana",
+"away": "jacksonville-state"
+},
+{
+"season": 2027,
+"home": "indiana",
+"away": "kennesaw-state"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "indiana"
+},
+{
+"season": 2027,
+"home": "iowa",
+"away": "fcs",
+"date": "2027-08-28",
+"fcsName": "North Dakota"
+},
+{
+"season": 2027,
+"home": "iowa-state",
+"away": "iowa",
+"date": "2027-09-11"
+},
+{
+"season": 2027,
+"home": "iowa-state",
+"away": "fcs",
+"fcsName": "South Dakota State"
+},
+{
+"season": 2027,
+"home": "jacksonville-state",
+"away": "fcs",
+"fcsName": "West Georgia"
+},
+{
+"season": 2027,
+"home": "jacksonville-state",
+"away": "south-alabama"
+},
+{
+"season": 2027,
+"home": "uab",
+"away": "jacksonville-state"
+},
+{
+"season": 2027,
+"home": "james-madison",
+"away": "fcs",
+"fcsName": "Duquesne"
+},
+{
+"season": 2027,
+"home": "maryland",
+"away": "james-madison"
+},
+{
+"season": 2027,
+"home": "james-madison",
+"away": "unlv"
+},
+{
+"season": 2027,
+"home": "kansas",
+"away": "fcs",
+"fcsName": "Southeast Missouri State"
+},
+{
+"season": 2027,
+"home": "kansas",
+"away": "louisiana-tech"
+},
+{
+"season": 2027,
+"home": "washington-state",
+"away": "kansas"
+},
+{
+"season": 2027,
+"home": "kansas-state",
+"away": "fcs",
+"fcsName": "South Dakota"
+},
+{
+"season": 2027,
+"home": "nc-state",
+"away": "kansas-state",
+"date": "2027-09-25"
+},
+{
+"season": 2027,
+"home": "kennesaw-state",
+"away": "fcs",
+"fcsName": "Mississippi Valley State"
+},
+{
+"season": 2027,
+"home": "louisiana",
+"away": "kennesaw-state"
+},
+{
+"season": 2027,
+"home": "vanderbilt",
+"away": "kennesaw-state"
+},
+{
+"season": 2027,
+"home": "kent-state",
+"away": "fcs",
+"fcsName": "Mercyhurst"
+},
+{
+"season": 2027,
+"home": "notre-dame",
+"away": "kent-state",
+"date": "2027-08-28"
+},
+{
+"season": 2027,
+"home": "smu",
+"away": "kent-state"
+},
+{
+"season": 2027,
+"home": "kentucky",
+"away": "fcs",
+"fcsName": "Murray State"
+},
+{
+"season": 2027,
+"home": "louisville",
+"away": "kentucky"
+},
+{
+"season": 2027,
+"home": "liberty",
+"away": "fcs",
+"fcsName": "Delaware State"
+},
+{
+"season": 2027,
+"home": "liberty",
+"away": "uconn"
+},
+{
+"season": 2027,
+"home": "virginia-tech",
+"away": "liberty",
+"date": "2027-09-04"
+},
+{
+"season": 2027,
+"home": "louisiana",
+"away": "fcs",
+"fcsName": "East Texas A&M"
+},
+{
+"season": 2027,
+"home": "tulane",
+"away": "louisiana"
+},
+{
+"season": 2027,
+"home": "ucf",
+"away": "louisiana"
+},
+{
+"season": 2027,
+"home": "louisiana-tech",
+"away": "fcs",
+"fcsName": "Nicholls"
+},
+{
+"season": 2027,
+"home": "nc-state",
+"away": "louisiana-tech",
+"date": "2027-10-02"
+},
+{
+"season": 2027,
+"home": "louisiana-tech",
+"away": "tulsa"
+},
+{
+"season": 2027,
+"home": "south-florida",
+"away": "louisville"
+},
+{
+"season": 2027,
+"home": "lsu",
+"away": "fcs",
+"fcsName": "Northwestern State"
+},
+{
+"season": 2027,
+"home": "lsu",
+"away": "utsa"
+},
+{
+"season": 2027,
+"home": "ohio",
+"away": "marshall"
+},
+{
+"season": 2027,
+"home": "maryland",
+"away": "fcs",
+"fcsName": "Youngstown State"
+},
+{
+"season": 2027,
+"home": "middle-tennessee",
+"away": "memphis"
+},
+{
+"season": 2027,
+"home": "memphis",
+"away": "southern-miss"
+},
+{
+"season": 2027,
+"home": "memphis",
+"away": "toledo"
+},
+{
+"season": 2027,
+"home": "miami",
+"away": "troy"
+},
+{
+"season": 2027,
+"home": "miami",
+"away": "utah",
+"neutral": true,
+"city": "Las Vegas, NV"
+},
+{
+"season": 2027,
+"home": "miami-oh",
+"away": "fcs",
+"fcsName": "Stonehill"
+},
+{
+"season": 2027,
+"home": "miami-oh",
+"away": "nebraska"
+},
+{
+"season": 2027,
+"home": "purdue",
+"away": "miami-oh"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "miami-oh"
+},
+{
+"season": 2027,
+"home": "western-kentucky",
+"away": "miami-oh"
+},
+{
+"season": 2027,
+"home": "texas",
+"away": "michigan",
+"date": "2027-09-04"
+},
+{
+"season": 2027,
+"home": "michigan-state",
+"away": "fcs",
+"fcsName": "Duquesne"
+},
+{
+"season": 2027,
+"home": "michigan-state",
+"away": "notre-dame",
+"date": "2027-09-18"
+},
+{
+"season": 2027,
+"home": "middle-tennessee",
+"away": "fcs",
+"fcsName": "North Alabama"
+},
+{
+"season": 2027,
+"home": "south-alabama",
+"away": "middle-tennessee"
+},
+{
+"season": 2027,
+"home": "minnesota",
+"away": "fcs",
+"fcsName": "Lindenwood"
+},
+{
+"season": 2027,
+"home": "mississippi-state",
+"away": "minnesota"
+},
+{
+"season": 2027,
+"home": "minnesota",
+"away": "san-jose-state"
+},
+{
+"season": 2027,
+"home": "mississippi-state",
+"away": "fcs",
+"fcsName": "Chattanooga"
+},
+{
+"season": 2027,
+"home": "mississippi-state",
+"away": "missouri-state"
+},
+{
+"season": 2027,
+"home": "missouri",
+"away": "fcs",
+"fcsName": "Illinois State"
+},
+{
+"season": 2027,
+"home": "missouri-state",
+"away": "fcs",
+"fcsName": "Fordham"
+},
+{
+"season": 2027,
+"home": "navy",
+"away": "fcs",
+"fcsName": "The Citadel"
+},
+{
+"season": 2027,
+"home": "notre-dame",
+"away": "navy",
+"date": "2027-11-20"
+},
+{
+"season": 2027,
+"home": "nc-state",
+"away": "fcs",
+"fcsName": "Campbell"
+},
+{
+"season": 2027,
+"home": "notre-dame",
+"away": "nc-state"
+},
+{
+"season": 2027,
+"home": "texas-tech",
+"away": "nc-state"
+},
+{
+"season": 2027,
+"home": "nebraska",
+"away": "northern-illinois",
+"neutral": true,
+"venue": "Arrowhead Stadium",
+"city": "Kansas City, Mo"
+},
+{
+"season": 2027,
+"home": "nevada",
+"away": "fcs",
+"fcsName": "Idaho State"
+},
+{
+"season": 2027,
+"home": "nevada",
+"away": "troy"
+},
+{
+"season": 2027,
+"home": "usc",
+"away": "nevada"
+},
+{
+"season": 2027,
+"home": "utah-state",
+"away": "nevada"
+},
+{
+"season": 2027,
+"home": "new-mexico",
+"away": "fcs",
+"fcsName": "Northern Colorado"
+},
+{
+"season": 2027,
+"home": "new-mexico",
+"away": "new-mexico-state"
+},
+{
+"season": 2027,
+"home": "oregon-state",
+"away": "new-mexico"
+},
+{
+"season": 2027,
+"home": "texas-tech",
+"away": "new-mexico"
+},
+{
+"season": 2027,
+"home": "texas",
+"away": "new-mexico-state"
+},
+{
+"season": 2027,
+"home": "north-carolina",
+"away": "fcs",
+"fcsName": "North Alabama"
+},
+{
+"season": 2027,
+"home": "north-carolina",
+"away": "ucf"
+},
+{
+"season": 2027,
+"home": "north-carolina",
+"away": "uconn"
+},
+{
+"season": 2027,
+"home": "north-dakota-state",
+"away": "fcs",
+"fcsName": "Montana State"
+},
+{
+"season": 2027,
+"home": "north-dakota-state",
+"away": "sacramento-state"
+},
+{
+"season": 2027,
+"home": "north-texas",
+"away": "fcs",
+"fcsName": "Tarleton State"
+},
+{
+"season": 2027,
+"home": "san-jose-state",
+"away": "north-texas"
+},
+{
+"season": 2027,
+"home": "tcu",
+"away": "north-texas"
+},
+{
+"season": 2027,
+"home": "north-texas",
+"away": "wyoming"
+},
+{
+"season": 2027,
+"home": "northern-illinois",
+"away": "fcs",
+"fcsName": "Stony Brook"
+},
+{
+"season": 2027,
+"home": "northern-illinois",
+"away": "south-florida"
+},
+{
+"season": 2027,
+"home": "stanford",
+"away": "notre-dame",
+"date": "2027-11-27"
+},
+{
+"season": 2027,
+"home": "virginia",
+"away": "notre-dame"
+},
+{
+"season": 2027,
+"home": "notre-dame",
+"away": "virginia-tech",
+"date": "2027-11-06"
+},
+{
+"season": 2027,
+"home": "notre-dame",
+"away": "wake-forest",
+"neutral": true,
+"venue": "Bank of America Stadium",
+"city": "Charlotte, NC",
+"date": "2027-10-09"
+},
+{
+"season": 2027,
+"home": "ohio",
+"away": "fcs",
+"fcsName": "Towson"
+},
+{
+"season": 2027,
+"home": "texas-state",
+"away": "ohio"
+},
+{
+"season": 2027,
+"home": "west-virginia",
+"away": "ohio"
+},
+{
+"season": 2027,
+"home": "ohio-state",
+"away": "fcs",
+"date": "2027-09-11",
+"fcsName": "New Hampshire"
+},
+{
+"season": 2027,
+"home": "smu",
+"away": "oklahoma",
+"neutral": true,
+"city": "Arlington"
+},
+{
+"season": 2027,
+"home": "oklahoma",
+"away": "utah-state"
+},
+{
+"season": 2027,
+"home": "oklahoma-state",
+"away": "fcs",
+"fcsName": "Western Illinois"
+},
+{
+"season": 2027,
+"home": "oklahoma-state",
+"away": "tulsa"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "old-dominion"
+},
+{
+"season": 2027,
+"home": "ole-miss",
+"away": "fcs",
+"fcsName": "Eastern Illinois"
+},
+{
+"season": 2027,
+"home": "ole-miss",
+"away": "oregon-state"
+},
+{
+"season": 2027,
+"home": "oregon",
+"away": "fcs",
+"fcsName": "Eastern Washington"
+},
+{
+"season": 2027,
+"home": "oregon",
+"away": "western-kentucky"
+},
+{
+"season": 2027,
+"home": "oregon-state",
+"away": "fcs",
+"fcsName": "Portland State"
+},
+{
+"season": 2027,
+"home": "san-jose-state",
+"away": "oregon-state"
+},
+{
+"season": 2027,
+"home": "penn-state",
+"away": "syracuse",
+"date": "2027-09-04"
+},
+{
+"season": 2027,
+"home": "penn-state",
+"away": "temple",
+"date": "2027-09-18"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "pittsburgh"
+},
+{
+"season": 2027,
+"home": "pittsburgh",
+"away": "western-michigan",
+"date": "2027-09-11"
+},
+{
+"season": 2027,
+"home": "pittsburgh",
+"away": "wisconsin",
+"date": "2027-08-28"
+},
+{
+"season": 2027,
+"home": "purdue",
+"away": "fcs",
+"fcsName": "Albany"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "purdue"
+},
+{
+"season": 2027,
+"home": "west-virginia",
+"away": "purdue"
+},
+{
+"season": 2027,
+"home": "rice",
+"away": "fcs",
+"fcsName": "Lamar"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "rice"
+},
+{
+"season": 2027,
+"home": "western-michigan",
+"away": "rice",
+"date": "2027-09-25"
+},
+{
+"season": 2027,
+"home": "rutgers",
+"away": "fcs",
+"fcsName": "LIU"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "rutgers"
+},
+{
+"season": 2027,
+"home": "sacramento-state",
+"away": "san-jose-state"
+},
+{
+"season": 2027,
+"home": "ul-monroe",
+"away": "sam-houston"
+},
+{
+"season": 2027,
+"home": "sam-houston",
+"away": "utsa"
+},
+{
+"season": 2027,
+"home": "san-jose-state",
+"away": "fcs",
+"fcsName": "Cal Poly"
+},
+{
+"season": 2027,
+"home": "san-jose-state",
+"away": "fcs",
+"fcsName": "Chattanooga"
+},
+{
+"season": 2027,
+"home": "san-jose-state",
+"away": "fcs",
+"fcsName": "Howard"
+},
+{
+"season": 2027,
+"home": "san-jose-state",
+"away": "fcs",
+"fcsName": "Mercyhurst"
+},
+{
+"season": 2027,
+"home": "san-jose-state",
+"away": "fcs",
+"fcsName": "Robert Morris"
+},
+{
+"season": 2027,
+"home": "san-jose-state",
+"away": "fcs",
+"fcsName": "Sacred Heart"
+},
+{
+"season": 2027,
+"home": "san-jose-state",
+"away": "fcs",
+"fcsName": "Utah Tech"
+},
+{
+"season": 2027,
+"home": "stanford",
+"away": "san-jose-state"
+},
+{
+"season": 2027,
+"home": "san-jose-state",
+"away": "toledo"
+},
+{
+"season": 2027,
+"home": "washington",
+"away": "san-jose-state"
+},
+{
+"season": 2027,
+"home": "san-jose-state",
+"away": "washington-state"
+},
+{
+"season": 2027,
+"home": "smu",
+"away": "fcs",
+"fcsName": "Stephen F. Austin"
+},
+{
+"season": 2027,
+"home": "south-alabama",
+"away": "fcs",
+"fcsName": "West Georgia"
+},
+{
+"season": 2027,
+"home": "south-carolina",
+"away": "fcs",
+"fcsName": "Furman"
+},
+{
+"season": 2027,
+"home": "south-florida",
+"away": "fcs",
+"fcsName": "Florida A&M"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "south-florida"
+},
+{
+"season": 2027,
+"home": "southern-miss",
+"away": "fcs",
+"fcsName": "Southeastern Louisiana"
+},
+{
+"season": 2027,
+"home": "southern-miss",
+"away": "tulane"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "southern-miss"
+},
+{
+"season": 2027,
+"home": "west-virginia",
+"away": "southern-miss"
+},
+{
+"season": 2027,
+"home": "stanford",
+"away": "vanderbilt"
+},
+{
+"season": 2027,
+"home": "syracuse",
+"away": "fcs",
+"fcsName": "Fordham"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "syracuse"
+},
+{
+"season": 2027,
+"home": "tcu",
+"away": "fcs",
+"fcsName": "Alcorn State"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "temple"
+},
+{
+"season": 2027,
+"home": "temple",
+"away": "umass"
+},
+{
+"season": 2027,
+"home": "tennessee",
+"away": "fcs",
+"fcsName": "Tennessee State"
+},
+{
+"season": 2027,
+"home": "tennessee",
+"away": "western-michigan",
+"date": "2027-09-18"
+},
+{
+"season": 2027,
+"home": "texas",
+"away": "utep",
+"date": "2027-09-11"
+},
+{
+"season": 2027,
+"home": "texas-a-m",
+"away": "fcs",
+"fcsName": "Texas Southern"
+},
+{
+"season": 2027,
+"home": "texas-a-m",
+"away": "texas-state"
+},
+{
+"season": 2027,
+"home": "texas-state",
+"away": "fcs",
+"fcsName": "UTRGV"
+},
+{
+"season": 2027,
+"home": "utsa",
+"away": "texas-state"
+},
+{
+"season": 2027,
+"home": "texas-tech",
+"away": "fcs",
+"fcsName": "Arkansas–Pine Bluff"
+},
+{
+"season": 2027,
+"home": "texas-tech",
+"away": "usc"
+},
+{
+"season": 2027,
+"home": "toledo",
+"away": "fcs",
+"fcsName": "New Haven"
+},
+{
+"season": 2027,
+"home": "toledo",
+"away": "fcs",
+"fcsName": "Youngstown State"
+},
+{
+"season": 2027,
+"home": "utah-state",
+"away": "toledo"
+},
+{
+"season": 2027,
+"home": "troy",
+"away": "fcs",
+"fcsName": "Southeastern Louisiana"
+},
+{
+"season": 2027,
+"home": "tulane",
+"away": "fcs",
+"fcsName": "Nicholls"
+},
+{
+"season": 2027,
+"home": "wake-forest",
+"away": "tulane"
+},
+{
+"season": 2027,
+"home": "tulsa",
+"away": "fcs",
+"fcsName": "Texas Southern"
+},
+{
+"season": 2027,
+"home": "uab",
+"away": "fcs",
+"fcsName": "Samford"
+},
+{
+"season": 2027,
+"home": "ucf",
+"away": "fcs",
+"fcsName": "UT-Martin"
+},
+{
+"season": 2027,
+"home": "ucla",
+"away": "fcs",
+"fcsName": "UC Davis"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "umass"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "wake-forest"
+},
+{
+"season": 2027,
+"home": "uconn",
+"away": "wyoming"
+},
+{
+"season": 2027,
+"home": "wisconsin",
+"away": "umass",
+"date": "2027-09-18"
+},
+{
+"season": 2027,
+"home": "usc",
+"away": "unlv"
+},
+{
+"season": 2027,
+"home": "utah",
+"away": "fcs",
+"date": "2027-08-26",
+"fcsName": "Southern Utah"
+},
+{
+"season": 2027,
+"home": "utah",
+"away": "wyoming",
+"date": "2027-09-11"
+},
+{
+"season": 2027,
+"home": "utah-state",
+"away": "fcs",
+"fcsName": "Mercyhurst"
+},
+{
+"season": 2027,
+"home": "utep",
+"away": "fcs",
+"fcsName": "Houston Christian"
+},
+{
+"season": 2027,
+"home": "utsa",
+"away": "fcs",
+"fcsName": "Abilene Christian"
+},
+{
+"season": 2027,
+"home": "vanderbilt",
+"away": "fcs",
+"fcsName": "Eastern Kentucky"
+},
+{
+"season": 2027,
+"home": "virginia",
+"away": "fcs",
+"fcsName": "William & Mary"
+},
+{
+"season": 2027,
+"home": "virginia-tech",
+"away": "fcs",
+"date": "2027-08-28",
+"fcsName": "The Citadel"
+},
+{
+"season": 2027,
+"home": "wake-forest",
+"away": "fcs",
+"fcsName": "Campbell"
+},
+{
+"season": 2027,
+"home": "washington",
+"away": "fcs",
+"fcsName": "Portland State"
+},
+{
+"season": 2027,
+"home": "washington",
+"away": "washington-state"
+},
+{
+"season": 2027,
+"home": "washington-state",
+"away": "fcs",
+"fcsName": "Idaho"
+},
+{
+"season": 2027,
+"home": "west-virginia",
+"away": "fcs",
+"fcsName": "VMI"
+},
+{
+"season": 2027,
+"home": "western-kentucky",
+"away": "fcs",
+"fcsName": "Southern Illinois"
+},
+{
+"season": 2027,
+"home": "western-michigan",
+"away": "fcs",
+"date": "2027-09-02",
+"fcsName": "Bryant"
+},
+{
+"season": 2027,
+"home": "wisconsin",
+"away": "fcs",
+"date": "2027-09-11",
+"fcsName": "Southern Illinois"
+},
+{
+"season": 2027,
+"home": "wyoming",
+"away": "fcs",
+"fcsName": "Southern Utah"
+},
+{
+"season": 2028,
+"home": "army",
+"away": "air-force"
+},
+{
+"season": 2028,
+"home": "air-force",
+"away": "navy"
+},
+{
+"season": 2028,
+"home": "utsa",
+"away": "air-force"
+},
+{
+"season": 2028,
+"home": "akron",
+"away": "fcs",
+"fcsName": "Lafayette"
+},
+{
+"season": 2028,
+"home": "vanderbilt",
+"away": "akron"
+},
+{
+"season": 2028,
+"home": "west-virginia",
+"away": "akron"
+},
+{
+"season": 2028,
+"home": "wyoming",
+"away": "akron"
+},
+{
+"season": 2028,
+"home": "alabama",
+"away": "fcs",
+"fcsName": "UT Martin"
+},
+{
+"season": 2028,
+"home": "alabama",
+"away": "georgia-state"
+},
+{
+"season": 2028,
+"home": "alabama",
+"away": "ohio-state",
+"date": "2028-09-09"
+},
+{
+"season": 2028,
+"home": "appalachian-state",
+"away": "charlotte"
+},
+{
+"season": 2028,
+"home": "appalachian-state",
+"away": "fcs",
+"fcsName": "Western Carolina"
+},
+{
+"season": 2028,
+"home": "appalachian-state",
+"away": "nc-state",
+"date": "2028-09-30"
+},
+{
+"season": 2028,
+"home": "toledo",
+"away": "appalachian-state"
+},
+{
+"season": 2028,
+"home": "arizona",
+"away": "colorado-state"
+},
+{
+"season": 2028,
+"home": "arizona",
+"away": "fcs",
+"fcsName": "Prairie View A&M"
+},
+{
+"season": 2028,
+"home": "nebraska",
+"away": "arizona"
+},
+{
+"season": 2028,
+"home": "arizona-state",
+"away": "fcs",
+"date": "2028-09-02",
+"fcsName": "Northern Arizona"
+},
+{
+"season": 2028,
+"home": "arizona-state",
+"away": "florida"
+},
+{
+"season": 2028,
+"home": "san-diego-state",
+"away": "arizona-state",
+"date": "2028-09-09"
+},
+{
+"season": 2028,
+"home": "arizona-state",
+"away": "southern-miss",
+"date": "2028-08-26"
+},
+{
+"season": 2028,
+"home": "arkansas",
+"away": "memphis"
+},
+{
+"season": 2028,
+"home": "notre-dame",
+"away": "arkansas",
+"date": "2028-09-16"
+},
+{
+"season": 2028,
+"home": "georgia-tech",
+"away": "arkansas-state",
+"date": "2028-09-02"
+},
+{
+"season": 2028,
+"home": "memphis",
+"away": "arkansas-state"
+},
+{
+"season": 2028,
+"home": "arkansas-state",
+"away": "missouri-state"
+},
+{
+"season": 2028,
+"home": "boston-college",
+"away": "army"
+},
+{
+"season": 2028,
+"home": "auburn",
+"away": "fcs",
+"fcsName": "North Alabama"
+},
+{
+"season": 2028,
+"home": "auburn",
+"away": "georgia-southern"
+},
+{
+"season": 2028,
+"home": "auburn",
+"away": "notre-dame",
+"date": "2028-10-28"
+},
+{
+"season": 2028,
+"home": "ball-state",
+"away": "fcs",
+"fcsName": "Indiana State"
+},
+{
+"season": 2028,
+"home": "penn-state",
+"away": "ball-state",
+"date": "2028-09-02"
+},
+{
+"season": 2028,
+"home": "western-kentucky",
+"away": "ball-state"
+},
+{
+"season": 2028,
+"home": "baylor",
+"away": "maryland"
+},
+{
+"season": 2028,
+"home": "baylor",
+"away": "north-texas"
+},
+{
+"season": 2028,
+"home": "boise-state",
+"away": "cincinnati"
+},
+{
+"season": 2028,
+"home": "boise-state",
+"away": "georgia-southern"
+},
+{
+"season": 2028,
+"home": "byu",
+"away": "boston-college"
+},
+{
+"season": 2028,
+"home": "boston-college",
+"away": "fcs",
+"fcsName": "New Hampshire"
+},
+{
+"season": 2028,
+"home": "notre-dame",
+"away": "boston-college"
+},
+{
+"season": 2028,
+"home": "minnesota",
+"away": "bowling-green",
+"date": "2028-09-09"
+},
+{
+"season": 2028,
+"home": "south-alabama",
+"away": "bowling-green",
+"date": "2028-09-16"
+},
+{
+"season": 2028,
+"home": "south-carolina",
+"away": "bowling-green",
+"date": "2028-08-26"
+},
+{
+"season": 2028,
+"home": "buffalo",
+"away": "fcs",
+"fcsName": "Stony Brook"
+},
+{
+"season": 2028,
+"home": "buffalo",
+"away": "jacksonville-state"
+},
+{
+"season": 2028,
+"home": "ohio-state",
+"away": "buffalo",
+"date": "2028-09-02"
+},
+{
+"season": 2028,
+"home": "uconn",
+"away": "buffalo"
+},
+{
+"season": 2028,
+"home": "minnesota",
+"away": "california"
+},
+{
+"season": 2028,
+"home": "california",
+"away": "san-jose-state"
+},
+{
+"season": 2028,
+"home": "california",
+"away": "ucla"
+},
+{
+"season": 2028,
+"home": "michigan",
+"away": "central-michigan",
+"date": "2028-09-02"
+},
+{
+"season": 2028,
+"home": "tennessee",
+"away": "central-michigan",
+"date": "2028-09-09"
+},
+{
+"season": 2028,
+"home": "troy",
+"away": "central-michigan",
+"date": "2028-09-16"
+},
+{
+"season": 2028,
+"home": "charlotte",
+"away": "fcs",
+"fcsName": "Charleston Southern"
+},
+{
+"season": 2028,
+"home": "michigan",
+"away": "charlotte",
+"date": "2028-09-09"
+},
+{
+"season": 2028,
+"home": "cincinnati",
+"away": "eastern-michigan"
+},
+{
+"season": 2028,
+"home": "cincinnati",
+"away": "fcs",
+"fcsName": "Eastern Kentucky"
+},
+{
+"season": 2028,
+"home": "clemson",
+"away": "fcs",
+"fcsName": "The Citadel"
+},
+{
+"season": 2028,
+"home": "notre-dame",
+"away": "clemson",
+"date": "2028-10-07"
+},
+{
+"season": 2028,
+"home": "clemson",
+"away": "south-carolina"
+},
+{
+"season": 2028,
+"home": "clemson",
+"away": "troy"
+},
+{
+"season": 2028,
+"home": "east-carolina",
+"away": "coastal-carolina"
+},
+{
+"season": 2028,
+"home": "coastal-carolina",
+"away": "liberty"
+},
+{
+"season": 2028,
+"home": "colorado",
+"away": "fcs",
+"fcsName": "Northern Colorado"
+},
+{
+"season": 2028,
+"home": "florida",
+"away": "colorado"
+},
+{
+"season": 2028,
+"home": "colorado",
+"away": "umass"
+},
+{
+"season": 2028,
+"home": "colorado-state",
+"away": "unlv"
+},
+{
+"season": 2028,
+"home": "colorado-state",
+"away": "wyoming"
+},
+{
+"season": 2028,
+"home": "delaware",
+"away": "fcs",
+"date": "2028-09-16",
+"fcsName": "Morgan State"
+},
+{
+"season": 2028,
+"home": "james-madison",
+"away": "delaware",
+"date": "2028-09-02"
+},
+{
+"season": 2028,
+"home": "maryland",
+"away": "delaware",
+"date": "2028-09-09"
+},
+{
+"season": 2028,
+"home": "delaware",
+"away": "western-michigan",
+"date": "2028-09-23"
+},
+{
+"season": 2028,
+"home": "duke",
+"away": "tcu",
+"date": "2028-09-09"
+},
+{
+"season": 2028,
+"home": "temple",
+"away": "duke",
+"date": "2028-09-16"
+},
+{
+"season": 2028,
+"home": "uconn",
+"away": "duke",
+"date": "2028-10-14"
+},
+{
+"season": 2028,
+"home": "east-carolina",
+"away": "fcs",
+"fcsName": "Charleston Southern"
+},
+{
+"season": 2028,
+"home": "east-carolina",
+"away": "nc-state",
+"date": "2028-09-02"
+},
+{
+"season": 2028,
+"home": "wake-forest",
+"away": "east-carolina"
+},
+{
+"season": 2028,
+"home": "eastern-michigan",
+"away": "fcs",
+"fcsName": "LIU"
+},
+{
+"season": 2028,
+"home": "indiana",
+"away": "eastern-michigan"
+},
+{
+"season": 2028,
+"home": "eastern-michigan",
+"away": "marshall"
+},
+{
+"season": 2028,
+"home": "fiu",
+"away": "old-dominion"
+},
+{
+"season": 2028,
+"home": "florida",
+"away": "fcs",
+"fcsName": "Furman"
+},
+{
+"season": 2028,
+"home": "florida-state",
+"away": "florida"
+},
+{
+"season": 2028,
+"home": "nc-state",
+"away": "florida"
+},
+{
+"season": 2028,
+"home": "ucf",
+"away": "florida-atlantic"
+},
+{
+"season": 2028,
+"home": "florida-state",
+"away": "georgia"
+},
+{
+"season": 2028,
+"home": "fresno-state",
+"away": "fcs",
+"fcsName": "Cal Poly"
+},
+{
+"season": 2028,
+"home": "georgia-southern",
+"away": "fresno-state"
+},
+{
+"season": 2028,
+"home": "fresno-state",
+"away": "stanford"
+},
+{
+"season": 2028,
+"home": "usc",
+"away": "fresno-state"
+},
+{
+"season": 2028,
+"home": "georgia",
+"away": "georgia-tech",
+"date": "2028-11-25"
+},
+{
+"season": 2028,
+"home": "georgia-state",
+"away": "kennesaw-state"
+},
+{
+"season": 2028,
+"home": "uab",
+"away": "georgia-state"
+},
+{
+"season": 2028,
+"home": "georgia-tech",
+"away": "fcs",
+"date": "2028-11-18",
+"fcsName": "Mercer"
+},
+{
+"season": 2028,
+"home": "hawaii",
+"away": "fcs",
+"fcsName": "Fordham"
+},
+{
+"season": 2028,
+"home": "hawaii",
+"away": "kansas"
+},
+{
+"season": 2028,
+"home": "ucla",
+"away": "hawaii"
+},
+{
+"season": 2028,
+"home": "houston",
+"away": "oklahoma"
+},
+{
+"season": 2028,
+"home": "houston",
+"away": "sam-houston"
+},
+{
+"season": 2028,
+"home": "unlv",
+"away": "houston"
+},
+{
+"season": 2028,
+"home": "illinois",
+"away": "notre-dame",
+"date": "2028-09-02"
+},
+{
+"season": 2028,
+"home": "illinois",
+"away": "ohio"
+},
+{
+"season": 2028,
+"home": "indiana",
+"away": "fcs",
+"fcsName": "Austin Peay"
+},
+{
+"season": 2028,
+"home": "indiana",
+"away": "miami-oh"
+},
+{
+"season": 2028,
+"home": "iowa",
+"away": "fcs",
+"date": "2028-09-02",
+"fcsName": "UT Martin"
+},
+{
+"season": 2028,
+"home": "iowa",
+"away": "iowa-state",
+"date": "2028-09-09"
+},
+{
+"season": 2028,
+"home": "iowa",
+"away": "western-michigan",
+"date": "2028-09-16"
+},
+{
+"season": 2028,
+"home": "iowa-state",
+"away": "fcs",
+"fcsName": "Northern Iowa"
+},
+{
+"season": 2028,
+"home": "iowa-state",
+"away": "notre-dame",
+"date": "2028-09-02"
+},
+{
+"season": 2028,
+"home": "iowa-state",
+"away": "tulane"
+},
+{
+"season": 2028,
+"home": "jacksonville-state",
+"away": "uab"
+},
+{
+"season": 2028,
+"home": "james-madison",
+"away": "fcs",
+"fcsName": "HCU"
+},
+{
+"season": 2028,
+"home": "ohio",
+"away": "james-madison"
+},
+{
+"season": 2028,
+"home": "virginia",
+"away": "james-madison"
+},
+{
+"season": 2028,
+"home": "kansas",
+"away": "fcs",
+"fcsName": "Lindenwood"
+},
+{
+"season": 2028,
+"home": "kansas",
+"away": "washington-state"
+},
+{
+"season": 2028,
+"home": "kansas-state",
+"away": "nc-state",
+"date": "2028-09-16"
+},
+{
+"season": 2028,
+"home": "kansas-state",
+"away": "texas-state"
+},
+{
+"season": 2028,
+"home": "north-carolina",
+"away": "kennesaw-state"
+},
+{
+"season": 2028,
+"home": "kentucky",
+"away": "kent-state"
+},
+{
+"season": 2028,
+"home": "rutgers",
+"away": "kent-state"
+},
+{
+"season": 2028,
+"home": "kentucky",
+"away": "fcs",
+"fcsName": "Eastern Illinois"
+},
+{
+"season": 2028,
+"home": "kentucky",
+"away": "louisville"
+},
+{
+"season": 2028,
+"home": "liberty",
+"away": "fcs",
+"fcsName": "VMI"
+},
+{
+"season": 2028,
+"home": "liberty",
+"away": "louisiana"
+},
+{
+"season": 2028,
+"home": "virginia-tech",
+"away": "liberty",
+"date": "2028-09-02"
+},
+{
+"season": 2028,
+"home": "louisiana",
+"away": "fcs",
+"fcsName": "McNeese"
+},
+{
+"season": 2028,
+"home": "tcu",
+"away": "louisiana"
+},
+{
+"season": 2028,
+"home": "louisiana",
+"away": "tulsa"
+},
+{
+"season": 2028,
+"home": "louisiana-tech",
+"away": "fcs",
+"fcsName": "Mississippi Valley State"
+},
+{
+"season": 2028,
+"home": "mississippi-state",
+"away": "louisiana-tech"
+},
+{
+"season": 2028,
+"home": "north-texas",
+"away": "louisiana-tech"
+},
+{
+"season": 2028,
+"home": "texas",
+"away": "louisiana-tech"
+},
+{
+"season": 2028,
+"home": "texas-a-m",
+"away": "louisville"
+},
+{
+"season": 2028,
+"home": "lsu",
+"away": "fcs",
+"fcsName": "Southern"
+},
+{
+"season": 2028,
+"home": "lsu",
+"away": "smu"
+},
+{
+"season": 2028,
+"home": "lsu",
+"away": "ul-monroe"
+},
+{
+"season": 2028,
+"home": "marshall",
+"away": "fcs",
+"fcsName": "Central Connecticut"
+},
+{
+"season": 2028,
+"home": "marshall",
+"away": "ohio"
+},
+{
+"season": 2028,
+"home": "wisconsin",
+"away": "marshall",
+"date": "2028-09-02"
+},
+{
+"season": 2028,
+"home": "maryland",
+"away": "fcs",
+"fcsName": "Towson"
+},
+{
+"season": 2028,
+"home": "toledo",
+"away": "memphis"
+},
+{
+"season": 2028,
+"home": "notre-dame",
+"away": "miami"
+},
+{
+"season": 2028,
+"home": "miami",
+"away": "south-florida"
+},
+{
+"season": 2028,
+"home": "miami-oh",
+"away": "western-kentucky"
+},
+{
+"season": 2028,
+"home": "oklahoma-state",
+"away": "michigan-state"
+},
+{
+"season": 2028,
+"home": "michigan-state",
+"away": "western-michigan",
+"date": "2028-09-02"
+},
+{
+"season": 2028,
+"home": "middle-tennessee",
+"away": "fcs",
+"fcsName": "Eastern Kentucky"
+},
+{
+"season": 2028,
+"home": "middle-tennessee",
+"away": "south-alabama"
+},
+{
+"season": 2028,
+"home": "southern-miss",
+"away": "middle-tennessee"
+},
+{
+"season": 2028,
+"home": "minnesota",
+"away": "fcs",
+"fcsName": "North Dakota"
+},
+{
+"season": 2028,
+"home": "mississippi-state",
+"away": "fcs",
+"fcsName": "North Alabama"
+},
+{
+"season": 2028,
+"home": "missouri",
+"away": "fcs",
+"fcsName": "Southeast Missouri"
+},
+{
+"season": 2028,
+"home": "missouri",
+"away": "northern-illinois"
+},
+{
+"season": 2028,
+"home": "missouri",
+"away": "san-diego-state"
+},
+{
+"season": 2028,
+"home": "oklahoma",
+"away": "missouri-state"
+},
+{
+"season": 2028,
+"home": "navy",
+"away": "fcs",
+"fcsName": "Holy Cross"
+},
+{
+"season": 2028,
+"home": "navy",
+"away": "notre-dame",
+"date": "2028-11-18"
+},
+{
+"season": 2028,
+"home": "nc-state",
+"away": "vanderbilt"
+},
+{
+"season": 2028,
+"home": "nebraska",
+"away": "utep",
+"date": "2028-09-02"
+},
+{
+"season": 2028,
+"home": "smu",
+"away": "nevada"
+},
+{
+"season": 2028,
+"home": "utah",
+"away": "nevada",
+"date": "2028-09-09"
+},
+{
+"season": 2028,
+"home": "new-mexico-state",
+"away": "new-mexico"
+},
+{
+"season": 2028,
+"home": "new-mexico",
+"away": "oregon-state"
+},
+{
+"season": 2028,
+"home": "umass",
+"away": "new-mexico-state"
+},
+{
+"season": 2028,
+"home": "north-carolina",
+"away": "fcs",
+"fcsName": "North Carolina A&T"
+},
+{
+"season": 2028,
+"home": "oregon",
+"away": "north-dakota-state"
+},
+{
+"season": 2028,
+"home": "north-texas",
+"away": "fcs",
+"fcsName": "East Texas A&M"
+},
+{
+"season": 2028,
+"home": "north-texas",
+"away": "utep",
+"date": "2028-09-23"
+},
+{
+"season": 2028,
+"home": "northern-illinois",
+"away": "fcs",
+"fcsName": "Rhode Island"
+},
+{
+"season": 2028,
+"home": "ohio-state",
+"away": "northern-illinois",
+"date": "2028-09-16"
+},
+{
+"season": 2028,
+"home": "pittsburgh",
+"away": "northern-illinois"
+},
+{
+"season": 2028,
+"home": "northwestern",
+"away": "ucf"
+},
+{
+"season": 2028,
+"home": "pittsburgh",
+"away": "notre-dame"
+},
+{
+"season": 2028,
+"home": "purdue",
+"away": "notre-dame"
+},
+{
+"season": 2028,
+"home": "notre-dame",
+"away": "stanford",
+"date": "2028-10-14"
+},
+{
+"season": 2028,
+"home": "notre-dame",
+"away": "texas",
+"date": "2028-09-09"
+},
+{
+"season": 2028,
+"home": "virginia-tech",
+"away": "notre-dame",
+"date": "2028-11-04"
+},
+{
+"season": 2028,
+"home": "oklahoma",
+"away": "temple"
+},
+{
+"season": 2028,
+"home": "oklahoma-state",
+"away": "fcs",
+"fcsName": "Southeastern Louisiana"
+},
+{
+"season": 2028,
+"home": "tulsa",
+"away": "oklahoma-state"
+},
+{
+"season": 2028,
+"home": "ole-miss",
+"away": "fcs",
+"fcsName": "Alcorn State"
+},
+{
+"season": 2028,
+"home": "ole-miss",
+"away": "south-alabama"
+},
+{
+"season": 2028,
+"home": "oregon-state",
+"away": "oregon"
+},
+{
+"season": 2028,
+"home": "oregon",
+"away": "sacramento-state"
+},
+{
+"season": 2028,
+"home": "oregon-state",
+"away": "fcs",
+"fcsName": "Idaho"
+},
+{
+"season": 2028,
+"home": "syracuse",
+"away": "penn-state",
+"date": "2028-09-09"
+},
+{
+"season": 2028,
+"home": "penn-state",
+"away": "umass",
+"date": "2028-09-16"
+},
+{
+"season": 2028,
+"home": "uconn",
+"away": "pittsburgh"
+},
+{
+"season": 2028,
+"home": "purdue",
+"away": "fcs",
+"fcsName": "Western Illinois"
+},
+{
+"season": 2028,
+"home": "wake-forest",
+"away": "purdue"
+},
+{
+"season": 2028,
+"home": "rice",
+"away": "fcs",
+"fcsName": "UTRGV"
+},
+{
+"season": 2028,
+"home": "uconn",
+"away": "rice"
+},
+{
+"season": 2028,
+"home": "rutgers",
+"away": "fcs",
+"fcsName": "Norfolk State"
+},
+{
+"season": 2028,
+"home": "uconn",
+"away": "rutgers"
+},
+{
+"season": 2028,
+"home": "sam-houston",
+"away": "ul-monroe"
+},
+{
+"season": 2028,
+"home": "stanford",
+"away": "san-jose-state"
+},
+{
+"season": 2028,
+"home": "san-jose-state",
+"away": "toledo"
+},
+{
+"season": 2028,
+"home": "south-alabama",
+"away": "fcs",
+"fcsName": "Alabama State"
+},
+{
+"season": 2028,
+"home": "south-carolina",
+"away": "fcs",
+"fcsName": "Wofford"
+},
+{
+"season": 2028,
+"home": "south-florida",
+"away": "fcs",
+"fcsName": "Bethune-Cookman"
+},
+{
+"season": 2028,
+"home": "south-florida",
+"away": "southern-miss"
+},
+{
+"season": 2028,
+"home": "south-florida",
+"away": "uconn"
+},
+{
+"season": 2028,
+"home": "stanford",
+"away": "fcs",
+"fcsName": "Portland State"
+},
+{
+"season": 2028,
+"home": "syracuse",
+"away": "fcs",
+"fcsName": "Colgate"
+},
+{
+"season": 2028,
+"home": "syracuse",
+"away": "uconn"
+},
+{
+"season": 2028,
+"home": "tcu",
+"away": "fcs",
+"fcsName": "Northwestern State"
+},
+{
+"season": 2028,
+"home": "temple",
+"away": "uconn"
+},
+{
+"season": 2028,
+"home": "utah-state",
+"away": "temple"
+},
+{
+"season": 2028,
+"home": "tennessee",
+"away": "fcs",
+"fcsName": "Chattanooga"
+},
+{
+"season": 2028,
+"home": "tennessee",
+"away": "west-virginia"
+},
+{
+"season": 2028,
+"home": "texas",
+"away": "utsa"
+},
+{
+"season": 2028,
+"home": "texas-a-m",
+"away": "fcs",
+"fcsName": "Abilene Christian"
+},
+{
+"season": 2028,
+"home": "texas-state",
+"away": "fcs",
+"fcsName": "Texas Southern"
+},
+{
+"season": 2028,
+"home": "utep",
+"away": "texas-state",
+"date": "2028-09-16"
+},
+{
+"season": 2028,
+"home": "texas-state",
+"away": "utsa"
+},
+{
+"season": 2028,
+"home": "texas-tech",
+"away": "fcs",
+"fcsName": "Stephen F. Austin"
+},
+{
+"season": 2028,
+"home": "texas-tech",
+"away": "wyoming"
+},
+{
+"season": 2028,
+"home": "troy",
+"away": "fcs",
+"fcsName": "West Georgia"
+},
+{
+"season": 2028,
+"home": "uab",
+"away": "troy"
+},
+{
+"season": 2028,
+"home": "ul-monroe",
+"away": "tulsa"
+},
+{
+"season": 2028,
+"home": "ucf",
+"away": "fcs",
+"fcsName": "Maine"
+},
+{
+"season": 2028,
+"home": "wake-forest",
+"away": "uconn"
+},
+{
+"season": 2028,
+"home": "washington",
+"away": "unlv"
+},
+{
+"season": 2028,
+"home": "utah",
+"away": "fcs",
+"date": "2028-08-31",
+"fcsName": "Utah Tech"
+},
+{
+"season": 2028,
+"home": "wisconsin",
+"away": "utah",
+"date": "2028-09-16"
+},
+{
+"season": 2028,
+"home": "utep",
+"away": "utah-state",
+"date": "2028-09-09"
+},
+{
+"season": 2028,
+"home": "vanderbilt",
+"away": "fcs",
+"fcsName": "Tennessee State"
+},
+{
+"season": 2028,
+"home": "vanderbilt",
+"away": "virginia"
+},
+{
+"season": 2028,
+"home": "virginia",
+"away": "fcs",
+"fcsName": "Richmond"
+},
+{
+"season": 2028,
+"home": "virginia-tech",
+"away": "fcs",
+"date": "2028-08-26",
+"fcsName": "Gardner–Webb"
+},
+{
+"season": 2028,
+"home": "wake-forest",
+"away": "fcs",
+"fcsName": "Elon"
+},
+{
+"season": 2028,
+"home": "washington",
+"away": "fcs",
+"fcsName": "Eastern Washington"
+},
+{
+"season": 2028,
+"home": "washington",
+"away": "washington-state"
+},
+{
+"season": 2028,
+"home": "washington-state",
+"away": "fcs",
+"fcsName": "UC Davis"
+},
+{
+"season": 2028,
+"home": "west-virginia",
+"away": "fcs",
+"fcsName": "Youngstown State"
+},
+{
+"season": 2028,
+"home": "wisconsin",
+"away": "fcs",
+"date": "2028-09-09",
+"fcsName": "William & Mary"
+},
+{
+"season": 2028,
+"home": "wyoming",
+"away": "fcs",
+"fcsName": "Idaho State"
+},
+{
+"season": 2029,
+"home": "arizona",
+"away": "air-force"
+},
+{
+"season": 2029,
+"home": "air-force",
+"away": "army"
+},
+{
+"season": 2029,
+"home": "navy",
+"away": "air-force"
+},
+{
+"season": 2029,
+"home": "akron",
+"away": "fcs",
+"fcsName": "Mercyhurst"
+},
+{
+"season": 2029,
+"home": "georgia",
+"away": "akron"
+},
+{
+"season": 2029,
+"home": "akron",
+"away": "james-madison"
+},
+{
+"season": 2029,
+"home": "wisconsin",
+"away": "akron",
+"date": "2029-09-22"
+},
+{
+"season": 2029,
+"home": "alabama",
+"away": "fcs",
+"fcsName": "Gardner–Webb"
+},
+{
+"season": 2029,
+"home": "alabama",
+"away": "louisiana-tech"
+},
+{
+"season": 2029,
+"home": "notre-dame",
+"away": "alabama",
+"date": "2029-09-01"
+},
+{
+"season": 2029,
+"home": "charlotte",
+"away": "appalachian-state"
+},
+{
+"season": 2029,
+"home": "appalachian-state",
+"away": "east-carolina",
+"neutral": true,
+"city": "Duke's Mayo Classic, Bank of America Stadium, Charlotte, NC"
+},
+{
+"season": 2029,
+"home": "south-carolina",
+"away": "appalachian-state"
+},
+{
+"season": 2029,
+"home": "hawaii",
+"away": "arizona"
+},
+{
+"season": 2029,
+"home": "arizona",
+"away": "virginia-tech",
+"date": "2029-09-08"
+},
+{
+"season": 2029,
+"home": "arizona-state",
+"away": "fcs",
+"date": "2029-09-01",
+"fcsName": "Northern Arizona"
+},
+{
+"season": 2029,
+"home": "arizona-state",
+"away": "san-diego-state",
+"date": "2029-09-15"
+},
+{
+"season": 2029,
+"home": "arkansas",
+"away": "fcs",
+"fcsName": "West Florida"
+},
+{
+"season": 2029,
+"home": "arkansas",
+"away": "tulsa"
+},
+{
+"season": 2029,
+"home": "arkansas",
+"away": "utah",
+"date": "2029-09-15"
+},
+{
+"season": 2029,
+"home": "arkansas-state",
+"away": "memphis"
+},
+{
+"season": 2029,
+"home": "missouri",
+"away": "army"
+},
+{
+"season": 2029,
+"home": "auburn",
+"away": "fcs",
+"fcsName": "West Georgia"
+},
+{
+"season": 2029,
+"home": "auburn",
+"away": "jacksonville-state"
+},
+{
+"season": 2029,
+"home": "miami",
+"away": "auburn"
+},
+{
+"season": 2029,
+"home": "indiana",
+"away": "ball-state"
+},
+{
+"season": 2029,
+"home": "north-texas",
+"away": "baylor"
+},
+{
+"season": 2029,
+"home": "boise-state",
+"away": "cincinnati"
+},
+{
+"season": 2029,
+"home": "boise-state",
+"away": "washington"
+},
+{
+"season": 2029,
+"home": "boise-state",
+"away": "western-michigan",
+"date": "2029-09-22"
+},
+{
+"season": 2029,
+"home": "boston-college",
+"away": "byu"
+},
+{
+"season": 2029,
+"home": "uconn",
+"away": "boston-college"
+},
+{
+"season": 2029,
+"home": "michigan",
+"away": "bowling-green",
+"date": "2029-08-25"
+},
+{
+"season": 2029,
+"home": "tennessee",
+"away": "bowling-green",
+"date": "2029-09-15"
+},
+{
+"season": 2029,
+"home": "delaware",
+"away": "buffalo",
+"date": "2029-09-15"
+},
+{
+"season": 2029,
+"home": "buffalo",
+"away": "fcs",
+"fcsName": "Stonehill"
+},
+{
+"season": 2029,
+"home": "illinois",
+"away": "buffalo",
+"date": "2029-09-08"
+},
+{
+"season": 2029,
+"home": "buffalo",
+"away": "uconn"
+},
+{
+"season": 2029,
+"home": "byu",
+"away": "colorado-state"
+},
+{
+"season": 2029,
+"home": "byu",
+"away": "fcs",
+"fcsName": "Idaho State"
+},
+{
+"season": 2029,
+"home": "ucla",
+"away": "california"
+},
+{
+"season": 2029,
+"home": "california",
+"away": "wisconsin",
+"date": "2029-09-01"
+},
+{
+"season": 2029,
+"home": "wyoming",
+"away": "california"
+},
+{
+"season": 2029,
+"home": "central-michigan",
+"away": "new-mexico",
+"date": "2029-09-08"
+},
+{
+"season": 2029,
+"home": "rutgers",
+"away": "central-michigan",
+"date": "2029-09-15"
+},
+{
+"season": 2029,
+"home": "charlotte",
+"away": "fcs",
+"fcsName": "Wofford"
+},
+{
+"season": 2029,
+"home": "james-madison",
+"away": "charlotte"
+},
+{
+"season": 2029,
+"home": "ohio-state",
+"away": "charlotte",
+"date": "2029-09-08"
+},
+{
+"season": 2029,
+"home": "clemson",
+"away": "fcs",
+"fcsName": "Furman"
+},
+{
+"season": 2029,
+"home": "clemson",
+"away": "notre-dame",
+"date": "2029-11-03"
+},
+{
+"season": 2029,
+"home": "south-carolina",
+"away": "clemson"
+},
+{
+"season": 2029,
+"home": "coastal-carolina",
+"away": "delaware",
+"date": "2029-09-22"
+},
+{
+"season": 2029,
+"home": "liberty",
+"away": "coastal-carolina"
+},
+{
+"season": 2029,
+"home": "colorado-state",
+"away": "colorado"
+},
+{
+"season": 2029,
+"home": "colorado",
+"away": "florida"
+},
+{
+"season": 2029,
+"home": "colorado-state",
+"away": "fcs",
+"fcsName": "Northern Colorado"
+},
+{
+"season": 2029,
+"home": "wyoming",
+"away": "colorado-state"
+},
+{
+"season": 2029,
+"home": "delaware",
+"away": "fcs",
+"date": "2029-09-08",
+"fcsName": "Bucknell"
+},
+{
+"season": 2029,
+"home": "pittsburgh",
+"away": "delaware",
+"date": "2029-09-01"
+},
+{
+"season": 2029,
+"home": "duke",
+"away": "middle-tennessee",
+"date": "2029-09-15"
+},
+{
+"season": 2029,
+"home": "tcu",
+"away": "duke",
+"date": "2029-09-08"
+},
+{
+"season": 2029,
+"home": "uconn",
+"away": "duke",
+"date": "2029-09-29"
+},
+{
+"season": 2029,
+"home": "east-carolina",
+"away": "liberty"
+},
+{
+"season": 2029,
+"home": "east-carolina",
+"away": "old-dominion"
+},
+{
+"season": 2029,
+"home": "eastern-michigan",
+"away": "georgia-southern"
+},
+{
+"season": 2029,
+"home": "san-jose-state",
+"away": "eastern-michigan"
+},
+{
+"season": 2029,
+"home": "north-texas",
+"away": "fiu"
+},
+{
+"season": 2029,
+"home": "fiu",
+"away": "south-florida"
+},
+{
+"season": 2029,
+"home": "florida",
+"away": "florida-state"
+},
+{
+"season": 2029,
+"home": "florida-state",
+"away": "notre-dame",
+"date": "2029-11-10"
+},
+{
+"season": 2029,
+"home": "fresno-state",
+"away": "san-jose-state"
+},
+{
+"season": 2029,
+"home": "stanford",
+"away": "fresno-state"
+},
+{
+"season": 2029,
+"home": "georgia-tech",
+"away": "georgia",
+"date": "2029-11-24"
+},
+{
+"season": 2029,
+"home": "georgia-southern",
+"away": "fcs",
+"fcsName": "Charleston Southern"
+},
+{
+"season": 2029,
+"home": "kentucky",
+"away": "georgia-southern"
+},
+{
+"season": 2029,
+"home": "georgia-southern",
+"away": "sam-houston"
+},
+{
+"season": 2029,
+"home": "georgia-state",
+"away": "uab"
+},
+{
+"season": 2029,
+"home": "wake-forest",
+"away": "georgia-state"
+},
+{
+"season": 2029,
+"home": "notre-dame",
+"away": "georgia-tech",
+"date": "2029-11-03"
+},
+{
+"season": 2029,
+"home": "hawaii",
+"away": "san-diego-state"
+},
+{
+"season": 2029,
+"home": "missouri",
+"away": "illinois",
+"date": "2029-09-15"
+},
+{
+"season": 2029,
+"home": "indiana",
+"away": "fcs",
+"fcsName": "Eastern Illinois"
+},
+{
+"season": 2029,
+"home": "indiana",
+"away": "western-kentucky"
+},
+{
+"season": 2029,
+"home": "iowa",
+"away": "fcs",
+"date": "2029-09-01",
+"fcsName": "Northern Iowa"
+},
+{
+"season": 2029,
+"home": "iowa-state",
+"away": "iowa",
+"date": "2029-09-08"
+},
+{
+"season": 2029,
+"home": "iowa",
+"away": "northern-illinois",
+"date": "2029-09-15"
+},
+{
+"season": 2029,
+"home": "iowa-state",
+"away": "fcs",
+"fcsName": "North Dakota"
+},
+{
+"season": 2029,
+"home": "tulane",
+"away": "iowa-state"
+},
+{
+"season": 2029,
+"home": "jacksonville-state",
+"away": "north-dakota-state"
+},
+{
+"season": 2029,
+"home": "james-madison",
+"away": "fcs",
+"fcsName": "Central Connecticut"
+},
+{
+"season": 2029,
+"home": "ucf",
+"away": "james-madison"
+},
+{
+"season": 2029,
+"home": "kansas",
+"away": "fcs",
+"fcsName": "Colgate"
+},
+{
+"season": 2029,
+"home": "kansas",
+"away": "nevada"
+},
+{
+"season": 2029,
+"home": "virginia",
+"away": "kansas"
+},
+{
+"season": 2029,
+"home": "kansas-state",
+"away": "sam-houston"
+},
+{
+"season": 2029,
+"home": "washington-state",
+"away": "kansas-state"
+},
+{
+"season": 2029,
+"home": "kentucky",
+"away": "fcs",
+"fcsName": "Eastern Kentucky"
+},
+{
+"season": 2029,
+"home": "louisville",
+"away": "kentucky"
+},
+{
+"season": 2029,
+"home": "louisiana-tech",
+"away": "fcs",
+"fcsName": "Central Arkansas"
+},
+{
+"season": 2029,
+"home": "tulsa",
+"away": "louisiana-tech"
+},
+{
+"season": 2029,
+"home": "louisville",
+"away": "texas-a-m"
+},
+{
+"season": 2029,
+"home": "lsu",
+"away": "fcs",
+"fcsName": "McNeese"
+},
+{
+"season": 2029,
+"home": "lsu",
+"away": "rice"
+},
+{
+"season": 2029,
+"home": "lsu",
+"away": "smu",
+"neutral": true,
+"venue": "AT&T Stadium",
+"city": "Arlington"
+},
+{
+"season": 2029,
+"home": "ohio",
+"away": "marshall"
+},
+{
+"season": 2029,
+"home": "maryland",
+"away": "toledo"
+},
+{
+"season": 2029,
+"home": "virginia-tech",
+"away": "maryland",
+"date": "2029-09-15"
+},
+{
+"season": 2029,
+"home": "memphis",
+"away": "unlv"
+},
+{
+"season": 2029,
+"home": "miami",
+"away": "temple"
+},
+{
+"season": 2029,
+"home": "miami-oh",
+"away": "fcs",
+"fcsName": "Norfolk State"
+},
+{
+"season": 2029,
+"home": "michigan",
+"away": "western-michigan",
+"date": "2029-09-01"
+},
+{
+"season": 2029,
+"home": "michigan-state",
+"away": "oklahoma-state"
+},
+{
+"season": 2029,
+"home": "middle-tennessee",
+"away": "fcs",
+"fcsName": "Tennessee State"
+},
+{
+"season": 2029,
+"home": "middle-tennessee",
+"away": "northern-illinois"
+},
+{
+"season": 2029,
+"home": "mississippi-state",
+"away": "fcs",
+"fcsName": "West Georgia"
+},
+{
+"season": 2029,
+"home": "mississippi-state",
+"away": "southern-miss"
+},
+{
+"season": 2029,
+"home": "missouri",
+"away": "missouri-state"
+},
+{
+"season": 2029,
+"home": "northern-illinois",
+"away": "missouri"
+},
+{
+"season": 2029,
+"home": "texas-tech",
+"away": "missouri-state"
+},
+{
+"season": 2029,
+"home": "notre-dame",
+"away": "navy",
+"date": "2029-10-27"
+},
+{
+"season": 2029,
+"home": "ohio-state",
+"away": "navy",
+"date": "2029-09-01"
+},
+{
+"season": 2029,
+"home": "nc-state",
+"away": "fcs",
+"fcsName": "North Carolina A&T"
+},
+{
+"season": 2029,
+"home": "nc-state",
+"away": "notre-dame",
+"date": "2029-10-06"
+},
+{
+"season": 2029,
+"home": "south-florida",
+"away": "nc-state",
+"date": "2029-09-08"
+},
+{
+"season": 2029,
+"home": "nc-state",
+"away": "troy",
+"date": "2029-08-25"
+},
+{
+"season": 2029,
+"home": "nebraska",
+"away": "nevada"
+},
+{
+"season": 2029,
+"home": "oklahoma",
+"away": "nebraska"
+},
+{
+"season": 2029,
+"home": "nevada",
+"away": "utah-state"
+},
+{
+"season": 2029,
+"home": "new-mexico",
+"away": "new-mexico-state"
+},
+{
+"season": 2029,
+"home": "north-texas",
+"away": "fcs",
+"fcsName": "North Alabama"
+},
+{
+"season": 2029,
+"home": "rice",
+"away": "northwestern"
+},
+{
+"season": 2029,
+"home": "south-florida",
+"away": "notre-dame",
+"date": "2029-09-15"
+},
+{
+"season": 2029,
+"home": "syracuse",
+"away": "notre-dame"
+},
+{
+"season": 2029,
+"home": "texas",
+"away": "notre-dame",
+"date": "2029-09-22"
+},
+{
+"season": 2029,
+"home": "notre-dame",
+"away": "wake-forest"
+},
+{
+"season": 2029,
+"home": "west-virginia",
+"away": "ohio"
+},
+{
+"season": 2029,
+"home": "ohio-state",
+"away": "fcs",
+"date": "2029-09-15",
+"fcsName": "Youngstown State"
+},
+{
+"season": 2029,
+"home": "san-diego-state",
+"away": "oklahoma"
+},
+{
+"season": 2029,
+"home": "oklahoma-state",
+"away": "fcs",
+"fcsName": "Lindenwood"
+},
+{
+"season": 2029,
+"home": "oklahoma-state",
+"away": "tulsa"
+},
+{
+"season": 2029,
+"home": "ole-miss",
+"away": "fcs",
+"fcsName": "Southeast Missouri"
+},
+{
+"season": 2029,
+"home": "south-alabama",
+"away": "ole-miss"
+},
+{
+"season": 2029,
+"home": "oregon",
+"away": "oregon-state"
+},
+{
+"season": 2029,
+"home": "oregon",
+"away": "utah-state"
+},
+{
+"season": 2029,
+"home": "oregon-state",
+"away": "sacramento-state"
+},
+{
+"season": 2029,
+"home": "oregon-state",
+"away": "san-jose-state"
+},
+{
+"season": 2029,
+"home": "wake-forest",
+"away": "oregon-state"
+},
+{
+"season": 2029,
+"home": "pittsburgh",
+"away": "fcs",
+"fcsName": "Richmond"
+},
+{
+"season": 2029,
+"home": "ucf",
+"away": "pittsburgh"
+},
+{
+"season": 2029,
+"home": "pittsburgh",
+"away": "west-virginia"
+},
+{
+"season": 2029,
+"home": "purdue",
+"away": "fcs",
+"fcsName": "Indiana State"
+},
+{
+"season": 2029,
+"home": "purdue",
+"away": "uconn"
+},
+{
+"season": 2029,
+"home": "vanderbilt",
+"away": "purdue"
+},
+{
+"season": 2029,
+"home": "rice",
+"away": "fcs",
+"fcsName": "Houston Christian"
+},
+{
+"season": 2029,
+"home": "toledo",
+"away": "rice"
+},
+{
+"season": 2029,
+"home": "rutgers",
+"away": "uconn"
+},
+{
+"season": 2029,
+"home": "sacramento-state",
+"away": "fcs",
+"fcsName": "Southern Utah"
+},
+{
+"season": 2029,
+"home": "sam-houston",
+"away": "troy"
+},
+{
+"season": 2029,
+"home": "uconn",
+"away": "southern-miss"
+},
+{
+"season": 2029,
+"home": "syracuse",
+"away": "fcs",
+"fcsName": "Morgan State"
+},
+{
+"season": 2029,
+"home": "toledo",
+"away": "syracuse"
+},
+{
+"season": 2029,
+"home": "tcu",
+"away": "fcs",
+"fcsName": "Southeastern Louisiana"
+},
+{
+"season": 2029,
+"home": "tcu",
+"away": "texas-state"
+},
+{
+"season": 2029,
+"home": "umass",
+"away": "temple"
+},
+{
+"season": 2029,
+"home": "tennessee",
+"away": "fcs",
+"fcsName": "Chattanooga"
+},
+{
+"season": 2029,
+"home": "tennessee",
+"away": "washington"
+},
+{
+"season": 2029,
+"home": "texas",
+"away": "ul-monroe"
+},
+{
+"season": 2029,
+"home": "texas",
+"away": "utep",
+"date": "2029-09-15"
+},
+{
+"season": 2029,
+"home": "texas-state",
+"away": "fcs",
+"fcsName": "Lamar"
+},
+{
+"season": 2029,
+"home": "utsa",
+"away": "texas-state"
+},
+{
+"season": 2029,
+"home": "texas-tech",
+"away": "fcs",
+"fcsName": "Incarnate Word"
+},
+{
+"season": 2029,
+"home": "troy",
+"away": "fcs",
+"fcsName": "Austin Peay"
+},
+{
+"season": 2029,
+"home": "troy",
+"away": "uab"
+},
+{
+"season": 2029,
+"home": "ucf",
+"away": "umass"
+},
+{
+"season": 2029,
+"home": "ucla",
+"away": "fcs",
+"fcsName": "UC Davis"
+},
+{
+"season": 2029,
+"home": "uconn",
+"away": "wyoming"
+},
+{
+"season": 2029,
+"home": "unlv",
+"away": "utsa"
+},
+{
+"season": 2029,
+"home": "utah",
+"away": "fcs",
+"date": "2029-08-30",
+"fcsName": "Weber State"
+},
+{
+"season": 2029,
+"home": "vanderbilt",
+"away": "fcs",
+"fcsName": "UT Martin"
+},
+{
+"season": 2029,
+"home": "virginia",
+"away": "fcs",
+"fcsName": "Hampton"
+},
+{
+"season": 2029,
+"home": "wake-forest",
+"away": "fcs",
+"fcsName": "Norfolk State"
+},
+{
+"season": 2029,
+"home": "washington-state",
+"away": "fcs",
+"fcsName": "Idaho"
+},
+{
+"season": 2029,
+"home": "west-virginia",
+"away": "fcs",
+"fcsName": "Robert Morris"
+},
+{
+"season": 2029,
+"home": "western-michigan",
+"away": "fcs",
+"date": "2029-09-15",
+"fcsName": "Stony Brook"
+},
+{
+"season": 2029,
+"home": "wisconsin",
+"away": "fcs",
+"date": "2029-08-25",
+"fcsName": "Illinois State"
+},
+{
+"season": 2029,
+"home": "wyoming",
+"away": "fcs",
+"fcsName": "Western Illinois"
+},
+{
+"season": 2030,
+"home": "army",
+"away": "air-force"
+},
+{
+"season": 2030,
+"home": "air-force",
+"away": "navy"
+},
+{
+"season": 2030,
+"home": "cincinnati",
+"away": "akron"
+},
+{
+"season": 2030,
+"home": "akron",
+"away": "fcs",
+"fcsName": "Sacred Heart"
+},
+{
+"season": 2030,
+"home": "james-madison",
+"away": "akron"
+},
+{
+"season": 2030,
+"home": "west-virginia",
+"away": "akron"
+},
+{
+"season": 2030,
+"home": "georgia-tech",
+"away": "alabama",
+"date": "2030-08-31"
+},
+{
+"season": 2030,
+"home": "alabama",
+"away": "notre-dame",
+"date": "2030-09-14"
+},
+{
+"season": 2030,
+"home": "charlotte",
+"away": "appalachian-state"
+},
+{
+"season": 2030,
+"home": "appalachian-state",
+"away": "toledo"
+},
+{
+"season": 2030,
+"home": "virginia-tech",
+"away": "arizona",
+"date": "2030-08-30"
+},
+{
+"season": 2030,
+"home": "arizona",
+"away": "wyoming"
+},
+{
+"season": 2030,
+"home": "arkansas",
+"away": "memphis"
+},
+{
+"season": 2030,
+"home": "arkansas",
+"away": "texas-tech"
+},
+{
+"season": 2030,
+"home": "army",
+"away": "eastern-michigan"
+},
+{
+"season": 2030,
+"home": "auburn",
+"away": "miami"
+},
+{
+"season": 2030,
+"home": "liberty",
+"away": "ball-state"
+},
+{
+"season": 2030,
+"home": "baylor",
+"away": "louisiana-tech",
+"neutral": true,
+"city": "Shreveport, LA"
+},
+{
+"season": 2030,
+"home": "boise-state",
+"away": "fcs",
+"fcsName": "Idaho State"
+},
+{
+"season": 2030,
+"home": "boise-state",
+"away": "houston"
+},
+{
+"season": 2030,
+"home": "boise-state",
+"away": "memphis"
+},
+{
+"season": 2030,
+"home": "boston-college",
+"away": "fcs",
+"fcsName": "Maine"
+},
+{
+"season": 2030,
+"home": "boston-college",
+"away": "notre-dame"
+},
+{
+"season": 2030,
+"home": "boston-college",
+"away": "uconn"
+},
+{
+"season": 2030,
+"home": "south-florida",
+"away": "bowling-green",
+"date": "2030-09-14"
+},
+{
+"season": 2030,
+"home": "buffalo",
+"away": "fcs",
+"fcsName": "Wagner"
+},
+{
+"season": 2030,
+"home": "buffalo",
+"away": "louisiana"
+},
+{
+"season": 2030,
+"home": "miami",
+"away": "buffalo"
+},
+{
+"season": 2030,
+"home": "northern-illinois",
+"away": "byu"
+},
+{
+"season": 2030,
+"home": "byu",
+"away": "virginia-tech",
+"date": "2030-09-14"
+},
+{
+"season": 2030,
+"home": "wisconsin",
+"away": "california",
+"date": "2030-08-31"
+},
+{
+"season": 2030,
+"home": "michigan-state",
+"away": "central-michigan",
+"date": "2030-08-31"
+},
+{
+"season": 2030,
+"home": "san-diego-state",
+"away": "central-michigan"
+},
+{
+"season": 2030,
+"home": "central-michigan",
+"away": "troy",
+"date": "2030-09-07"
+},
+{
+"season": 2030,
+"home": "charlotte",
+"away": "fcs",
+"fcsName": "Western Carolina"
+},
+{
+"season": 2030,
+"home": "nc-state",
+"away": "charlotte",
+"date": "2030-09-07"
+},
+{
+"season": 2030,
+"home": "cincinnati",
+"away": "fcs",
+"fcsName": "Murray State"
+},
+{
+"season": 2030,
+"home": "cincinnati",
+"away": "michigan-state"
+},
+{
+"season": 2030,
+"home": "notre-dame",
+"away": "clemson",
+"date": "2030-10-19"
+},
+{
+"season": 2030,
+"home": "clemson",
+"away": "south-carolina"
+},
+{
+"season": 2030,
+"home": "east-carolina",
+"away": "coastal-carolina"
+},
+{
+"season": 2030,
+"home": "eastern-michigan",
+"away": "coastal-carolina"
+},
+{
+"season": 2030,
+"home": "coastal-carolina",
+"away": "liberty"
+},
+{
+"season": 2030,
+"home": "colorado",
+"away": "colorado-state"
+},
+{
+"season": 2030,
+"home": "missouri",
+"away": "colorado"
+},
+{
+"season": 2030,
+"home": "colorado",
+"away": "smu"
+},
+{
+"season": 2030,
+"home": "colorado-state",
+"away": "wyoming"
+},
+{
+"season": 2030,
+"home": "indiana",
+"away": "delaware",
+"date": "2030-09-14"
+},
+{
+"season": 2030,
+"home": "western-michigan",
+"away": "delaware",
+"date": "2030-09-07"
+},
+{
+"season": 2030,
+"home": "notre-dame",
+"away": "duke"
+},
+{
+"season": 2030,
+"home": "duke",
+"away": "rice",
+"date": "2030-09-07"
+},
+{
+"season": 2030,
+"home": "duke",
+"away": "uconn",
+"date": "2030-08-31"
+},
+{
+"season": 2030,
+"home": "east-carolina",
+"away": "fcs",
+"fcsName": "Norfolk State"
+},
+{
+"season": 2030,
+"home": "east-carolina",
+"away": "nc-state"
+},
+{
+"season": 2030,
+"home": "old-dominion",
+"away": "east-carolina"
+},
+{
+"season": 2030,
+"home": "south-carolina",
+"away": "east-carolina"
+},
+{
+"season": 2030,
+"home": "eastern-michigan",
+"away": "fcs",
+"fcsName": "Mercyhurst"
+},
+{
+"season": 2030,
+"home": "michigan",
+"away": "eastern-michigan",
+"date": "2030-09-07"
+},
+{
+"season": 2030,
+"home": "ucf",
+"away": "fiu"
+},
+{
+"season": 2030,
+"home": "fiu",
+"away": "western-michigan",
+"date": "2030-09-14"
+},
+{
+"season": 2030,
+"home": "florida",
+"away": "fcs",
+"fcsName": "Florida A&M"
+},
+{
+"season": 2030,
+"home": "florida-state",
+"away": "florida"
+},
+{
+"season": 2030,
+"home": "ucf",
+"away": "florida"
+},
+{
+"season": 2030,
+"home": "iowa",
+"away": "florida-atlantic",
+"date": "2030-08-31"
+},
+{
+"season": 2030,
+"home": "missouri",
+"away": "florida-atlantic"
+},
+{
+"season": 2030,
+"home": "notre-dame",
+"away": "florida-state"
+},
+{
+"season": 2030,
+"home": "fresno-state",
+"away": "kansas"
+},
+{
+"season": 2030,
+"home": "texas-tech",
+"away": "fresno-state"
+},
+{
+"season": 2030,
+"home": "georgia",
+"away": "fcs",
+"fcsName": "North Carolina A&T"
+},
+{
+"season": 2030,
+"home": "georgia",
+"away": "georgia-tech",
+"date": "2030-11-30"
+},
+{
+"season": 2030,
+"home": "georgia",
+"away": "ohio-state",
+"date": "2030-09-14"
+},
+{
+"season": 2030,
+"home": "georgia-southern",
+"away": "fcs",
+"fcsName": "Chattanooga"
+},
+{
+"season": 2030,
+"home": "ole-miss",
+"away": "georgia-southern"
+},
+{
+"season": 2030,
+"home": "sam-houston",
+"away": "georgia-southern"
+},
+{
+"season": 2030,
+"home": "georgia-state",
+"away": "fcs",
+"fcsName": "West Georgia"
+},
+{
+"season": 2030,
+"home": "uab",
+"away": "georgia-state"
+},
+{
+"season": 2030,
+"home": "georgia-state",
+"away": "wake-forest"
+},
+{
+"season": 2030,
+"home": "stanford",
+"away": "hawaii"
+},
+{
+"season": 2030,
+"home": "washington",
+"away": "hawaii"
+},
+{
+"season": 2030,
+"home": "indiana",
+"away": "fcs",
+"fcsName": "Indiana State"
+},
+{
+"season": 2030,
+"home": "indiana",
+"away": "miami-oh"
+},
+{
+"season": 2030,
+"home": "iowa",
+"away": "iowa-state",
+"date": "2030-09-07"
+},
+{
+"season": 2030,
+"home": "iowa-state",
+"away": "fcs",
+"fcsName": "South Dakota"
+},
+{
+"season": 2030,
+"home": "iowa-state",
+"away": "unlv"
+},
+{
+"season": 2030,
+"home": "james-madison",
+"away": "fcs",
+"fcsName": "Norfolk State"
+},
+{
+"season": 2030,
+"home": "unlv",
+"away": "james-madison"
+},
+{
+"season": 2030,
+"home": "kansas",
+"away": "virginia"
+},
+{
+"season": 2030,
+"home": "kansas-state",
+"away": "oregon-state"
+},
+{
+"season": 2030,
+"home": "north-carolina",
+"away": "kennesaw-state"
+},
+{
+"season": 2030,
+"home": "kentucky",
+"away": "kent-state"
+},
+{
+"season": 2030,
+"home": "rutgers",
+"away": "kent-state"
+},
+{
+"season": 2030,
+"home": "kentucky",
+"away": "louisville"
+},
+{
+"season": 2030,
+"home": "louisiana",
+"away": "new-mexico-state"
+},
+{
+"season": 2030,
+"home": "louisville",
+"away": "notre-dame",
+"date": "2030-11-02"
+},
+{
+"season": 2030,
+"home": "louisville",
+"away": "south-florida"
+},
+{
+"season": 2030,
+"home": "lsu",
+"away": "tulane"
+},
+{
+"season": 2030,
+"home": "marshall",
+"away": "fcs",
+"fcsName": "Austin Peay"
+},
+{
+"season": 2030,
+"home": "toledo",
+"away": "marshall"
+},
+{
+"season": 2030,
+"home": "maryland",
+"away": "fcs",
+"fcsName": "Towson"
+},
+{
+"season": 2030,
+"home": "wake-forest",
+"away": "maryland"
+},
+{
+"season": 2030,
+"home": "southern-miss",
+"away": "memphis"
+},
+{
+"season": 2030,
+"home": "uconn",
+"away": "miami-oh"
+},
+{
+"season": 2030,
+"home": "northern-illinois",
+"away": "middle-tennessee"
+},
+{
+"season": 2030,
+"home": "middle-tennessee",
+"away": "southern-miss"
+},
+{
+"season": 2030,
+"home": "minnesota",
+"away": "fcs",
+"fcsName": "North Dakota"
+},
+{
+"season": 2030,
+"home": "oklahoma-state",
+"away": "mississippi-state"
+},
+{
+"season": 2030,
+"home": "mississippi-state",
+"away": "troy"
+},
+{
+"season": 2030,
+"home": "missouri",
+"away": "fcs",
+"fcsName": "Southeast Missouri"
+},
+{
+"season": 2030,
+"home": "north-texas",
+"away": "missouri"
+},
+{
+"season": 2030,
+"home": "tulsa",
+"away": "missouri-state"
+},
+{
+"season": 2030,
+"home": "wisconsin",
+"away": "missouri-state",
+"date": "2030-09-14"
+},
+{
+"season": 2030,
+"home": "navy",
+"away": "fcs",
+"fcsName": "Towson"
+},
+{
+"season": 2030,
+"home": "navy",
+"away": "notre-dame"
+},
+{
+"season": 2030,
+"home": "nc-state",
+"away": "fcs",
+"fcsName": "Campbell"
+},
+{
+"season": 2030,
+"home": "south-carolina",
+"away": "nc-state"
+},
+{
+"season": 2030,
+"home": "troy",
+"away": "nc-state"
+},
+{
+"season": 2030,
+"home": "nebraska",
+"away": "oklahoma"
+},
+{
+"season": 2030,
+"home": "ohio-state",
+"away": "nevada",
+"date": "2030-09-07"
+},
+{
+"season": 2030,
+"home": "notre-dame",
+"away": "north-carolina"
+},
+{
+"season": 2030,
+"home": "north-texas",
+"away": "texas-state"
+},
+{
+"season": 2030,
+"home": "washington-state",
+"away": "north-texas"
+},
+{
+"season": 2030,
+"home": "wyoming",
+"away": "north-texas"
+},
+{
+"season": 2030,
+"home": "northern-illinois",
+"away": "fcs",
+"fcsName": "Western Illinois"
+},
+{
+"season": 2030,
+"home": "usc",
+"away": "notre-dame",
+"date": "2030-08-31"
+},
+{
+"season": 2030,
+"home": "tennessee",
+"away": "ohio"
+},
+{
+"season": 2030,
+"home": "oklahoma",
+"away": "tulsa"
+},
+{
+"season": 2030,
+"home": "tulsa",
+"away": "oklahoma-state"
+},
+{
+"season": 2030,
+"home": "virginia-tech",
+"away": "old-dominion",
+"date": "2030-09-21"
+},
+{
+"season": 2030,
+"home": "oregon-state",
+"away": "ole-miss"
+},
+{
+"season": 2030,
+"home": "oregon-state",
+"away": "utep",
+"date": "2030-09-21"
+},
+{
+"season": 2030,
+"home": "pittsburgh",
+"away": "toledo"
+},
+{
+"season": 2030,
+"home": "west-virginia",
+"away": "pittsburgh"
+},
+{
+"season": 2030,
+"home": "tcu",
+"away": "purdue"
+},
+{
+"season": 2030,
+"home": "rice",
+"away": "san-jose-state"
+},
+{
+"season": 2030,
+"home": "temple",
+"away": "rutgers"
+},
+{
+"season": 2030,
+"home": "san-jose-state",
+"away": "sacramento-state"
+},
+{
+"season": 2030,
+"home": "utsa",
+"away": "sam-houston"
+},
+{
+"season": 2030,
+"home": "south-alabama",
+"away": "uab"
+},
+{
+"season": 2030,
+"home": "south-florida",
+"away": "umass"
+},
+{
+"season": 2030,
+"home": "stanford",
+"away": "fcs",
+"fcsName": "William & Mary"
+},
+{
+"season": 2030,
+"home": "tennessee",
+"away": "fcs",
+"fcsName": "UT Martin"
+},
+{
+"season": 2030,
+"home": "washington",
+"away": "tennessee"
+},
+{
+"season": 2030,
+"home": "texas",
+"away": "utsa"
+},
+{
+"season": 2030,
+"home": "texas-state",
+"away": "fcs",
+"fcsName": "UTRGV"
+},
+{
+"season": 2030,
+"home": "texas-tech",
+"away": "texas-state"
+},
+{
+"season": 2030,
+"home": "texas-state",
+"away": "utsa"
+},
+{
+"season": 2030,
+"home": "utah",
+"away": "ucla",
+"date": "2030-09-07"
+},
+{
+"season": 2030,
+"home": "utah",
+"away": "fcs",
+"date": "2030-08-29",
+"fcsName": "Utah Tech"
+},
+{
+"season": 2030,
+"home": "utah",
+"away": "utah-state",
+"date": "2030-09-14"
+},
+{
+"season": 2030,
+"home": "vanderbilt",
+"away": "fcs",
+"fcsName": "North Alabama"
+},
+{
+"season": 2030,
+"home": "virginia",
+"away": "fcs",
+"fcsName": "VMI"
+},
+{
+"season": 2030,
+"home": "washington-state",
+"away": "fcs",
+"fcsName": "Eastern Washington"
+},
+{
+"season": 2030,
+"home": "west-virginia",
+"away": "fcs",
+"fcsName": "Rhode Island"
+},
+{
+"season": 2030,
+"home": "wisconsin",
+"away": "fcs",
+"fcsName": "Northern Iowa"
+},
+{
+"season": 2030,
+"home": "wyoming",
+"away": "fcs",
+"fcsName": "Northern Colorado"
+},
+{
+"season": 2031,
+"home": "air-force",
+"away": "arizona"
+},
+{
+"season": 2031,
+"home": "air-force",
+"away": "army"
+},
+{
+"season": 2031,
+"home": "navy",
+"away": "air-force"
+},
+{
+"season": 2031,
+"home": "akron",
+"away": "fcs",
+"fcsName": "Bucknell"
+},
+{
+"season": 2031,
+"home": "rutgers",
+"away": "akron"
+},
+{
+"season": 2031,
+"home": "boston-college",
+"away": "alabama"
+},
+{
+"season": 2031,
+"home": "alabama",
+"away": "georgia-tech",
+"date": "2031-08-30"
+},
+{
+"season": 2031,
+"home": "liberty",
+"away": "appalachian-state"
+},
+{
+"season": 2031,
+"home": "arizona",
+"away": "nebraska"
+},
+{
+"season": 2031,
+"home": "florida",
+"away": "arizona-state"
+},
+{
+"season": 2031,
+"home": "stanford",
+"away": "arizona-state",
+"date": "2031-09-06"
+},
+{
+"season": 2031,
+"home": "arkansas",
+"away": "texas-tech"
+},
+{
+"season": 2031,
+"home": "mississippi-state",
+"away": "arkansas-state"
+},
+{
+"season": 2031,
+"home": "army",
+"away": "cincinnati"
+},
+{
+"season": 2031,
+"home": "middle-tennessee",
+"away": "army"
+},
+{
+"season": 2031,
+"home": "auburn",
+"away": "troy"
+},
+{
+"season": 2031,
+"home": "ball-state",
+"away": "liberty"
+},
+{
+"season": 2031,
+"home": "boise-state",
+"away": "fcs",
+"fcsName": "Idaho"
+},
+{
+"season": 2031,
+"home": "boise-state",
+"away": "houston"
+},
+{
+"season": 2031,
+"home": "boise-state",
+"away": "memphis"
+},
+{
+"season": 2031,
+"home": "uconn",
+"away": "boston-college"
+},
+{
+"season": 2031,
+"home": "old-dominion",
+"away": "bowling-green",
+"date": "2031-09-13"
+},
+{
+"season": 2031,
+"home": "buffalo",
+"away": "delaware",
+"date": "2031-09-20"
+},
+{
+"season": 2031,
+"home": "jacksonville-state",
+"away": "buffalo"
+},
+{
+"season": 2031,
+"home": "byu",
+"away": "fcs",
+"fcsName": "Southern Utah"
+},
+{
+"season": 2031,
+"home": "byu",
+"away": "navy"
+},
+{
+"season": 2031,
+"home": "byu",
+"away": "smu"
+},
+{
+"season": 2031,
+"home": "san-jose-state",
+"away": "california"
+},
+{
+"season": 2031,
+"home": "michigan",
+"away": "central-michigan",
+"date": "2031-08-30"
+},
+{
+"season": 2031,
+"home": "charlotte",
+"away": "nc-state",
+"date": "2031-09-06"
+},
+{
+"season": 2031,
+"home": "charlotte",
+"away": "old-dominion"
+},
+{
+"season": 2031,
+"home": "michigan-state",
+"away": "cincinnati"
+},
+{
+"season": 2031,
+"home": "clemson",
+"away": "notre-dame",
+"date": "2031-10-11"
+},
+{
+"season": 2031,
+"home": "south-carolina",
+"away": "clemson"
+},
+{
+"season": 2031,
+"home": "coastal-carolina",
+"away": "east-carolina"
+},
+{
+"season": 2031,
+"home": "colorado",
+"away": "fcs",
+"fcsName": "Northern Colorado"
+},
+{
+"season": 2031,
+"home": "colorado",
+"away": "missouri"
+},
+{
+"season": 2031,
+"home": "smu",
+"away": "colorado"
+},
+{
+"season": 2031,
+"home": "wyoming",
+"away": "colorado-state"
+},
+{
+"season": 2031,
+"home": "delaware",
+"away": "james-madison",
+"date": "2031-09-13"
+},
+{
+"season": 2031,
+"home": "east-carolina",
+"away": "old-dominion"
+},
+{
+"season": 2031,
+"home": "marshall",
+"away": "eastern-michigan"
+},
+{
+"season": 2031,
+"home": "old-dominion",
+"away": "fiu"
+},
+{
+"season": 2031,
+"home": "florida",
+"away": "florida-state"
+},
+{
+"season": 2031,
+"home": "florida-atlantic",
+"away": "missouri"
+},
+{
+"season": 2031,
+"home": "kansas",
+"away": "fresno-state"
+},
+{
+"season": 2031,
+"home": "georgia",
+"away": "fcs",
+"fcsName": "Western Carolina"
+},
+{
+"season": 2031,
+"home": "georgia-tech",
+"away": "georgia",
+"date": "2031-11-29"
+},
+{
+"season": 2031,
+"home": "ohio-state",
+"away": "georgia",
+"date": "2031-08-30"
+},
+{
+"season": 2031,
+"home": "georgia-southern",
+"away": "middle-tennessee"
+},
+{
+"season": 2031,
+"home": "western-michigan",
+"away": "georgia-southern",
+"date": "2031-09-13"
+},
+{
+"season": 2031,
+"home": "iowa-state",
+"away": "iowa",
+"date": "2031-09-06"
+},
+{
+"season": 2031,
+"home": "iowa-state",
+"away": "fcs",
+"fcsName": "Northern Iowa"
+},
+{
+"season": 2031,
+"home": "ole-miss",
+"away": "jacksonville-state"
+},
+{
+"season": 2031,
+"home": "south-alabama",
+"away": "jacksonville-state"
+},
+{
+"season": 2031,
+"home": "james-madison",
+"away": "liberty"
+},
+{
+"season": 2031,
+"home": "north-carolina",
+"away": "james-madison"
+},
+{
+"season": 2031,
+"home": "missouri",
+"away": "kansas"
+},
+{
+"season": 2031,
+"home": "oregon-state",
+"away": "kansas-state"
+},
+{
+"season": 2031,
+"home": "liberty",
+"away": "fcs",
+"fcsName": "East Tennessee State"
+},
+{
+"season": 2031,
+"home": "tulsa",
+"away": "louisiana-tech"
+},
+{
+"season": 2031,
+"home": "utah",
+"away": "lsu",
+"date": "2031-09-06"
+},
+{
+"season": 2031,
+"home": "marshall",
+"away": "toledo"
+},
+{
+"season": 2031,
+"home": "western-kentucky",
+"away": "marshall"
+},
+{
+"season": 2031,
+"home": "maryland",
+"away": "wake-forest"
+},
+{
+"season": 2031,
+"home": "nebraska",
+"away": "miami"
+},
+{
+"season": 2031,
+"home": "notre-dame",
+"away": "miami"
+},
+{
+"season": 2031,
+"home": "nebraska",
+"away": "miami-oh"
+},
+{
+"season": 2031,
+"home": "michigan-state",
+"away": "western-michigan",
+"date": "2031-08-30"
+},
+{
+"season": 2031,
+"home": "middle-tennessee",
+"away": "fcs",
+"fcsName": "UT Martin"
+},
+{
+"season": 2031,
+"home": "mississippi-state",
+"away": "oklahoma-state"
+},
+{
+"season": 2031,
+"home": "missouri",
+"away": "north-texas"
+},
+{
+"season": 2031,
+"home": "missouri-state",
+"away": "wyoming"
+},
+{
+"season": 2031,
+"home": "notre-dame",
+"away": "navy"
+},
+{
+"season": 2031,
+"home": "notre-dame",
+"away": "nc-state",
+"date": "2031-11-22"
+},
+{
+"season": 2031,
+"home": "north-carolina",
+"away": "notre-dame"
+},
+{
+"season": 2031,
+"home": "north-carolina",
+"away": "purdue"
+},
+{
+"season": 2031,
+"home": "north-texas",
+"away": "fcs",
+"fcsName": "Central Arkansas"
+},
+{
+"season": 2031,
+"home": "utep",
+"away": "north-texas",
+"date": "2031-09-06"
+},
+{
+"season": 2031,
+"home": "north-texas",
+"away": "western-michigan",
+"date": "2031-09-20"
+},
+{
+"season": 2031,
+"home": "san-diego-state",
+"away": "northern-illinois"
+},
+{
+"season": 2031,
+"home": "northwestern",
+"away": "rice"
+},
+{
+"season": 2031,
+"home": "ucf",
+"away": "northwestern"
+},
+{
+"season": 2031,
+"home": "pittsburgh",
+"away": "notre-dame"
+},
+{
+"season": 2031,
+"home": "notre-dame",
+"away": "south-florida",
+"date": "2031-09-13"
+},
+{
+"season": 2031,
+"home": "notre-dame",
+"away": "usc",
+"date": "2031-08-30"
+},
+{
+"season": 2031,
+"home": "virginia",
+"away": "notre-dame"
+},
+{
+"season": 2031,
+"home": "notre-dame",
+"away": "washington",
+"date": "2031-09-27"
+},
+{
+"season": 2031,
+"home": "oklahoma",
+"away": "san-diego-state"
+},
+{
+"season": 2031,
+"home": "oklahoma-state",
+"away": "tulsa"
+},
+{
+"season": 2031,
+"home": "oregon",
+"away": "oregon-state"
+},
+{
+"season": 2031,
+"home": "sam-houston",
+"away": "oregon-state"
+},
+{
+"season": 2031,
+"home": "pittsburgh",
+"away": "west-virginia"
+},
+{
+"season": 2031,
+"home": "san-jose-state",
+"away": "rice"
+},
+{
+"season": 2031,
+"home": "rice",
+"away": "toledo"
+},
+{
+"season": 2031,
+"home": "rutgers",
+"away": "temple"
+},
+{
+"season": 2031,
+"home": "tulsa",
+"away": "sam-houston"
+},
+{
+"season": 2031,
+"home": "san-diego-state",
+"away": "ucla"
+},
+{
+"season": 2031,
+"home": "san-jose-state",
+"away": "stanford"
+},
+{
+"season": 2031,
+"home": "san-jose-state",
+"away": "washington-state"
+},
+{
+"season": 2031,
+"home": "uab",
+"away": "south-alabama"
+},
+{
+"season": 2031,
+"home": "south-florida",
+"away": "western-kentucky"
+},
+{
+"season": 2031,
+"home": "tennessee",
+"away": "fcs",
+"fcsName": "Austin Peay"
+},
+{
+"season": 2031,
+"home": "texas",
+"away": "utep",
+"date": "2031-09-13"
+},
+{
+"season": 2031,
+"home": "texas-state",
+"away": "utep",
+"date": "2031-09-27"
+},
+{
+"season": 2031,
+"home": "utsa",
+"away": "texas-state"
+},
+{
+"season": 2031,
+"home": "toledo",
+"away": "washington-state"
+},
+{
+"season": 2031,
+"home": "ucla",
+"away": "unlv"
+},
+{
+"season": 2031,
+"home": "utah-state",
+"away": "utah",
+"date": "2031-08-28"
+},
+{
+"season": 2031,
+"home": "utah-state",
+"away": "fcs",
+"fcsName": "Idaho State"
+},
+{
+"season": 2031,
+"home": "vanderbilt",
+"away": "fcs",
+"fcsName": "West Georgia"
+},
+{
+"season": 2031,
+"home": "virginia",
+"away": "vanderbilt"
+},
+{
+"season": 2031,
+"home": "washington-state",
+"away": "virginia"
+},
+{
+"season": 2031,
+"home": "virginia-tech",
+"away": "fcs",
+"date": "2031-09-06",
+"fcsName": "North Alabama"
+},
+{
+"season": 2031,
+"home": "virginia-tech",
+"away": "wisconsin",
+"date": "2031-08-30"
+},
+{
+"season": 2031,
+"home": "west-virginia",
+"away": "fcs",
+"fcsName": "VMI"
+},
+{
+"season": 2032,
+"home": "army",
+"away": "air-force"
+},
+{
+"season": 2032,
+"home": "air-force",
+"away": "navy"
+},
+{
+"season": 2032,
+"home": "air-force",
+"away": "utsa"
+},
+{
+"season": 2032,
+"home": "alabama",
+"away": "arizona"
+},
+{
+"season": 2032,
+"home": "minnesota",
+"away": "alabama"
+},
+{
+"season": 2032,
+"home": "alabama",
+"away": "south-florida"
+},
+{
+"season": 2032,
+"home": "oregon-state",
+"away": "appalachian-state"
+},
+{
+"season": 2032,
+"home": "arizona-state",
+"away": "fcs",
+"date": "2032-09-04",
+"fcsName": "Idaho State"
+},
+{
+"season": 2032,
+"home": "arizona-state",
+"away": "stanford",
+"date": "2032-09-11"
+},
+{
+"season": 2032,
+"home": "oklahoma-state",
+"away": "arkansas"
+},
+{
+"season": 2032,
+"home": "auburn",
+"away": "fcs",
+"fcsName": "North Alabama"
+},
+{
+"season": 2032,
+"home": "boise-state",
+"away": "rice"
+},
+{
+"season": 2032,
+"home": "byu",
+"away": "michigan-state"
+},
+{
+"season": 2032,
+"home": "california",
+"away": "wyoming"
+},
+{
+"season": 2032,
+"home": "old-dominion",
+"away": "central-michigan",
+"date": "2032-09-18"
+},
+{
+"season": 2032,
+"home": "louisiana",
+"away": "charlotte"
+},
+{
+"season": 2032,
+"home": "nc-state",
+"away": "charlotte"
+},
+{
+"season": 2032,
+"home": "cincinnati",
+"away": "missouri"
+},
+{
+"season": 2032,
+"home": "notre-dame",
+"away": "clemson",
+"date": "2032-10-16"
+},
+{
+"season": 2032,
+"home": "clemson",
+"away": "south-carolina"
+},
+{
+"season": 2032,
+"home": "east-carolina",
+"away": "coastal-carolina"
+},
+{
+"season": 2032,
+"home": "colorado",
+"away": "north-texas"
+},
+{
+"season": 2032,
+"home": "colorado-state",
+"away": "fcs",
+"fcsName": "Northern Colorado"
+},
+{
+"season": 2032,
+"home": "colorado-state",
+"away": "wyoming"
+},
+{
+"season": 2032,
+"home": "james-madison",
+"away": "delaware",
+"date": "2032-09-18"
+},
+{
+"season": 2032,
+"home": "delaware",
+"away": "temple",
+"date": "2032-09-02"
+},
+{
+"season": 2032,
+"home": "florida-state",
+"away": "florida"
+},
+{
+"season": 2032,
+"home": "florida-state",
+"away": "notre-dame"
+},
+{
+"season": 2032,
+"home": "san-jose-state",
+"away": "fresno-state"
+},
+{
+"season": 2032,
+"home": "texas-tech",
+"away": "fresno-state"
+},
+{
+"season": 2032,
+"home": "fresno-state",
+"away": "ucla"
+},
+{
+"season": 2032,
+"home": "georgia",
+"away": "georgia-tech",
+"date": "2032-11-27"
+},
+{
+"season": 2032,
+"home": "georgia-southern",
+"away": "kennesaw-state"
+},
+{
+"season": 2032,
+"home": "middle-tennessee",
+"away": "georgia-southern"
+},
+{
+"season": 2032,
+"home": "georgia-tech",
+"away": "notre-dame",
+"date": "2032-10-30"
+},
+{
+"season": 2032,
+"home": "kansas",
+"away": "hawaii"
+},
+{
+"season": 2032,
+"home": "illinois",
+"away": "western-michigan",
+"date": "2032-09-04"
+},
+{
+"season": 2032,
+"home": "uconn",
+"away": "indiana"
+},
+{
+"season": 2032,
+"home": "liberty",
+"away": "james-madison"
+},
+{
+"season": 2032,
+"home": "kansas",
+"away": "missouri"
+},
+{
+"season": 2032,
+"home": "kansas-state",
+"away": "nc-state"
+},
+{
+"season": 2032,
+"home": "kentucky",
+"away": "toledo"
+},
+{
+"season": 2032,
+"home": "louisiana",
+"away": "liberty"
+},
+{
+"season": 2032,
+"home": "ole-miss",
+"away": "louisiana-tech"
+},
+{
+"season": 2032,
+"home": "notre-dame",
+"away": "louisville"
+},
+{
+"season": 2032,
+"home": "lsu",
+"away": "utah",
+"date": "2032-09-11"
+},
+{
+"season": 2032,
+"home": "toledo",
+"away": "marshall"
+},
+{
+"season": 2032,
+"home": "marshall",
+"away": "western-kentucky"
+},
+{
+"season": 2032,
+"home": "miami",
+"away": "notre-dame"
+},
+{
+"season": 2032,
+"home": "purdue",
+"away": "miami-oh"
+},
+{
+"season": 2032,
+"home": "unlv",
+"away": "miami-oh"
+},
+{
+"season": 2032,
+"home": "middle-tennessee",
+"away": "fcs",
+"fcsName": "Chattanooga"
+},
+{
+"season": 2032,
+"home": "mississippi-state",
+"away": "tulane"
+},
+{
+"season": 2032,
+"home": "missouri",
+"away": "northern-illinois"
+},
+{
+"season": 2032,
+"home": "missouri-state",
+"away": "tulsa"
+},
+{
+"season": 2032,
+"home": "navy",
+"away": "notre-dame"
+},
+{
+"season": 2032,
+"home": "nebraska",
+"away": "notre-dame",
+"date": "2032-10-30"
+},
+{
+"season": 2032,
+"home": "wyoming",
+"away": "new-mexico-state"
+},
+{
+"season": 2032,
+"home": "purdue",
+"away": "north-carolina"
+},
+{
+"season": 2032,
+"home": "north-texas",
+"away": "san-jose-state"
+},
+{
+"season": 2032,
+"home": "usc",
+"away": "notre-dame"
+},
+{
+"season": 2032,
+"home": "notre-dame",
+"away": "wake-forest"
+},
+{
+"season": 2032,
+"home": "virginia-tech",
+"away": "ole-miss",
+"date": "2032-09-04"
+},
+{
+"season": 2032,
+"home": "oregon-state",
+"away": "oregon"
+},
+{
+"season": 2032,
+"home": "oregon-state",
+"away": "tulsa"
+},
+{
+"season": 2032,
+"home": "west-virginia",
+"away": "pittsburgh"
+},
+{
+"season": 2032,
+"home": "temple",
+"away": "rutgers"
+},
+{
+"season": 2032,
+"home": "san-jose-state",
+"away": "sacramento-state"
+},
+{
+"season": 2032,
+"home": "tcu",
+"away": "sam-houston"
+},
+{
+"season": 2032,
+"home": "stanford",
+"away": "vanderbilt"
+},
+{
+"season": 2032,
+"home": "temple",
+"away": "toledo"
+},
+{
+"season": 2032,
+"home": "utep",
+"away": "texas-tech",
+"date": "2032-09-18"
+},
+{
+"season": 2032,
+"home": "texas-tech",
+"away": "washington-state"
+},
+{
+"season": 2032,
+"home": "troy",
+"away": "uab"
+},
+{
+"season": 2032,
+"home": "tulsa",
+"away": "ul-monroe"
+},
+{
+"season": 2032,
+"home": "virginia",
+"away": "west-virginia",
+"neutral": true,
+"city": "Charlotte, NC"
+},
+{
+"season": 2032,
+"home": "wisconsin",
+"away": "virginia-tech",
+"date": "2032-09-18"
+},
+{
+"season": 2032,
+"home": "wyoming",
+"away": "fcs",
+"fcsName": "Cal Poly"
+},
+{
+"season": 2033,
+"home": "air-force",
+"away": "army"
+},
+{
+"season": 2033,
+"home": "navy",
+"away": "air-force"
+},
+{
+"season": 2033,
+"home": "arizona",
+"away": "alabama"
+},
+{
+"season": 2033,
+"home": "alabama",
+"away": "minnesota"
+},
+{
+"season": 2033,
+"home": "appalachian-state",
+"away": "south-carolina"
+},
+{
+"season": 2033,
+"home": "wyoming",
+"away": "arizona"
+},
+{
+"season": 2033,
+"home": "arkansas",
+"away": "oklahoma-state"
+},
+{
+"season": 2033,
+"home": "missouri",
+"away": "army"
+},
+{
+"season": 2033,
+"home": "middle-tennessee",
+"away": "ball-state"
+},
+{
+"season": 2033,
+"home": "ball-state",
+"away": "wyoming"
+},
+{
+"season": 2033,
+"home": "boston-college",
+"away": "notre-dame"
+},
+{
+"season": 2033,
+"home": "byu",
+"away": "coastal-carolina"
+},
+{
+"season": 2033,
+"home": "virginia-tech",
+"away": "byu",
+"date": "2033-09-10"
+},
+{
+"season": 2033,
+"home": "nebraska",
+"away": "cincinnati"
+},
+{
+"season": 2033,
+"home": "clemson",
+"away": "notre-dame",
+"date": "2033-10-15"
+},
+{
+"season": 2033,
+"home": "south-carolina",
+"away": "clemson"
+},
+{
+"season": 2033,
+"home": "coastal-carolina",
+"away": "east-carolina"
+},
+{
+"season": 2033,
+"home": "colorado",
+"away": "colorado-state"
+},
+{
+"season": 2033,
+"home": "north-texas",
+"away": "colorado"
+},
+{
+"season": 2033,
+"home": "colorado-state",
+"away": "fcs",
+"fcsName": "Northern Colorado"
+},
+{
+"season": 2033,
+"home": "wyoming",
+"away": "colorado-state"
+},
+{
+"season": 2033,
+"home": "temple",
+"away": "delaware",
+"date": "2033-09-01"
+},
+{
+"season": 2033,
+"home": "duke",
+"away": "notre-dame",
+"date": "2033-09-24"
+},
+{
+"season": 2033,
+"home": "western-michigan",
+"away": "fiu",
+"date": "2033-09-10"
+},
+{
+"season": 2033,
+"home": "florida",
+"away": "florida-state"
+},
+{
+"season": 2033,
+"home": "florida",
+"away": "ucf"
+},
+{
+"season": 2033,
+"home": "fresno-state",
+"away": "san-jose-state"
+},
+{
+"season": 2033,
+"home": "georgia-tech",
+"away": "georgia",
+"date": "2033-11-26"
+},
+{
+"season": 2033,
+"home": "kennesaw-state",
+"away": "georgia-southern"
+},
+{
+"season": 2033,
+"home": "missouri",
+"away": "illinois",
+"date": "2033-09-17"
+},
+{
+"season": 2033,
+"home": "james-madison",
+"away": "liberty"
+},
+{
+"season": 2033,
+"home": "miami-oh",
+"away": "james-madison"
+},
+{
+"season": 2033,
+"home": "liberty",
+"away": "old-dominion"
+},
+{
+"season": 2033,
+"home": "louisiana-tech",
+"away": "san-diego-state"
+},
+{
+"season": 2033,
+"home": "louisville",
+"away": "notre-dame"
+},
+{
+"season": 2033,
+"home": "marshall",
+"away": "toledo"
+},
+{
+"season": 2033,
+"home": "unlv",
+"away": "miami-oh"
+},
+{
+"season": 2033,
+"home": "michigan",
+"away": "notre-dame",
+"date": "2033-09-03"
+},
+{
+"season": 2033,
+"home": "troy",
+"away": "middle-tennessee"
+},
+{
+"season": 2033,
+"home": "mississippi-state",
+"away": "fcs",
+"fcsName": "Chattanooga"
+},
+{
+"season": 2033,
+"home": "missouri",
+"away": "missouri-state"
+},
+{
+"season": 2033,
+"home": "san-diego-state",
+"away": "missouri"
+},
+{
+"season": 2033,
+"home": "notre-dame",
+"away": "nc-state"
+},
+{
+"season": 2033,
+"home": "nc-state",
+"away": "south-carolina"
+},
+{
+"season": 2033,
+"home": "notre-dame",
+"away": "nebraska",
+"date": "2033-10-29"
+},
+{
+"season": 2033,
+"home": "notre-dame",
+"away": "pittsburgh"
+},
+{
+"season": 2033,
+"home": "notre-dame",
+"away": "usc"
+},
+{
+"season": 2033,
+"home": "notre-dame",
+"away": "virginia-tech",
+"date": "2033-11-05"
+},
+{
+"season": 2033,
+"home": "oklahoma",
+"away": "tulsa"
+},
+{
+"season": 2033,
+"home": "ole-miss",
+"away": "purdue"
+},
+{
+"season": 2033,
+"home": "oregon",
+"away": "texas-tech"
+},
+{
+"season": 2033,
+"home": "pittsburgh",
+"away": "west-virginia"
+},
+{
+"season": 2033,
+"home": "rutgers",
+"away": "temple"
+},
+{
+"season": 2033,
+"home": "unlv",
+"away": "sam-houston"
+},
+{
+"season": 2033,
+"home": "washington",
+"away": "san-jose-state"
+},
+{
+"season": 2033,
+"home": "vanderbilt",
+"away": "stanford"
+},
+{
+"season": 2033,
+"home": "toledo",
+"away": "fcs",
+"fcsName": "Youngstown State"
+},
+{
+"season": 2033,
+"home": "uab",
+"away": "troy"
+},
+{
+"season": 2033,
+"home": "utah",
+"away": "utah-state",
+"date": "2033-09-01"
+},
+{
+"season": 2033,
+"home": "utah",
+"away": "wisconsin",
+"date": "2033-09-10"
+},
+{
+"season": 2034,
+"home": "army",
+"away": "air-force"
+},
+{
+"season": 2034,
+"home": "air-force",
+"away": "navy"
+},
+{
+"season": 2034,
+"home": "alabama",
+"away": "boston-college"
+},
+{
+"season": 2034,
+"home": "virginia-tech",
+"away": "alabama",
+"date": "2034-09-02"
+},
+{
+"season": 2034,
+"home": "south-carolina",
+"away": "appalachian-state"
+},
+{
+"season": 2034,
+"home": "arizona-state",
+"away": "fcs",
+"date": "2034-08-31",
+"fcsName": "Northern Arizona"
+},
+{
+"season": 2034,
+"home": "texas-tech",
+"away": "arkansas"
+},
+{
+"season": 2034,
+"home": "troy",
+"away": "army"
+},
+{
+"season": 2034,
+"home": "auburn",
+"away": "missouri-state"
+},
+{
+"season": 2034,
+"home": "ball-state",
+"away": "middle-tennessee"
+},
+{
+"season": 2034,
+"home": "byu",
+"away": "south-florida"
+},
+{
+"season": 2034,
+"home": "clemson",
+"away": "east-carolina"
+},
+{
+"season": 2034,
+"home": "notre-dame",
+"away": "clemson",
+"date": "2034-10-14"
+},
+{
+"season": 2034,
+"home": "clemson",
+"away": "south-carolina"
+},
+{
+"season": 2034,
+"home": "east-carolina",
+"away": "coastal-carolina"
+},
+{
+"season": 2034,
+"home": "colorado-state",
+"away": "colorado"
+},
+{
+"season": 2034,
+"home": "colorado-state",
+"away": "wyoming"
+},
+{
+"season": 2034,
+"home": "florida",
+"away": "nc-state"
+},
+{
+"season": 2034,
+"home": "san-jose-state",
+"away": "fresno-state"
+},
+{
+"season": 2034,
+"home": "georgia",
+"away": "georgia-tech",
+"date": "2034-11-25"
+},
+{
+"season": 2034,
+"home": "nc-state",
+"away": "georgia"
+},
+{
+"season": 2034,
+"home": "georgia-southern",
+"away": "western-michigan",
+"date": "2034-09-23"
+},
+{
+"season": 2034,
+"home": "illinois",
+"away": "missouri",
+"date": "2034-09-16"
+},
+{
+"season": 2034,
+"home": "liberty",
+"away": "james-madison"
+},
+{
+"season": 2034,
+"home": "james-madison",
+"away": "miami-oh"
+},
+{
+"season": 2034,
+"home": "san-diego-state",
+"away": "louisiana-tech"
+},
+{
+"season": 2034,
+"home": "mississippi-state",
+"away": "memphis"
+},
+{
+"season": 2034,
+"home": "miami",
+"away": "notre-dame",
+"date": "2034-10-26"
+},
+{
+"season": 2034,
+"home": "notre-dame",
+"away": "michigan",
+"date": "2034-09-02"
+},
+{
+"season": 2034,
+"home": "middle-tennessee",
+"away": "troy"
+},
+{
+"season": 2034,
+"home": "missouri",
+"away": "san-diego-state"
+},
+{
+"season": 2034,
+"home": "nebraska",
+"away": "oklahoma-state"
+},
+{
+"season": 2034,
+"home": "tulsa",
+"away": "new-mexico-state"
+},
+{
+"season": 2034,
+"home": "wyoming",
+"away": "north-texas"
+},
+{
+"season": 2034,
+"home": "pittsburgh",
+"away": "notre-dame"
+},
+{
+"season": 2034,
+"home": "notre-dame",
+"away": "syracuse"
+},
+{
+"season": 2034,
+"home": "notre-dame",
+"away": "virginia",
+"date": "2034-11-18"
+},
+{
+"season": 2034,
+"home": "washington",
+"away": "notre-dame",
+"date": "2034-11-11"
+},
+{
+"season": 2034,
+"home": "purdue",
+"away": "ole-miss"
+},
+{
+"season": 2034,
+"home": "west-virginia",
+"away": "pittsburgh"
+},
+{
+"season": 2034,
+"home": "sacramento-state",
+"away": "san-jose-state"
+},
+{
+"season": 2034,
+"home": "stanford",
+"away": "san-jose-state"
+},
+{
+"season": 2034,
+"home": "tulsa",
+"away": "toledo"
+},
+{
+"season": 2035,
+"home": "air-force",
+"away": "army"
+},
+{
+"season": 2035,
+"home": "navy",
+"away": "air-force"
+},
+{
+"season": 2035,
+"home": "alabama",
+"away": "virginia-tech",
+"date": "2035-09-01"
+},
+{
+"season": 2035,
+"home": "army",
+"away": "louisiana-tech"
+},
+{
+"season": 2035,
+"home": "boise-state",
+"away": "rice"
+},
+{
+"season": 2035,
+"home": "notre-dame",
+"away": "boston-college"
+},
+{
+"season": 2035,
+"home": "ohio-state",
+"away": "boston-college",
+"date": "2035-09-15"
+},
+{
+"season": 2035,
+"home": "louisiana-tech",
+"away": "bowling-green",
+"date": "2035-09-22"
+},
+{
+"season": 2035,
+"home": "byu",
+"away": "missouri"
+},
+{
+"season": 2035,
+"home": "troy",
+"away": "byu"
+},
+{
+"season": 2035,
+"home": "clemson",
+"away": "notre-dame"
+},
+{
+"season": 2035,
+"home": "clemson",
+"away": "oklahoma"
+},
+{
+"season": 2035,
+"home": "south-carolina",
+"away": "clemson"
+},
+{
+"season": 2035,
+"home": "colorado-state",
+"away": "fcs",
+"fcsName": "Northern Colorado"
+},
+{
+"season": 2035,
+"home": "wyoming",
+"away": "colorado-state"
+},
+{
+"season": 2035,
+"home": "notre-dame",
+"away": "duke"
+},
+{
+"season": 2035,
+"home": "middle-tennessee",
+"away": "eastern-michigan"
+},
+{
+"season": 2035,
+"home": "fresno-state",
+"away": "san-jose-state"
+},
+{
+"season": 2035,
+"home": "georgia-tech",
+"away": "georgia",
+"date": "2035-11-24"
+},
+{
+"season": 2035,
+"home": "georgia",
+"away": "nc-state"
+},
+{
+"season": 2035,
+"home": "missouri",
+"away": "illinois",
+"date": "2035-09-15"
+},
+{
+"season": 2035,
+"home": "james-madison",
+"away": "ohio"
+},
+{
+"season": 2035,
+"home": "wyoming",
+"away": "missouri-state"
+},
+{
+"season": 2035,
+"home": "nc-state",
+"away": "notre-dame",
+"date": "2035-11-10"
+},
+{
+"season": 2035,
+"home": "oklahoma-state",
+"away": "nebraska"
+},
+{
+"season": 2035,
+"home": "virginia",
+"away": "notre-dame"
+},
+{
+"season": 2035,
+"home": "pittsburgh",
+"away": "west-virginia"
+},
+{
+"season": 2035,
+"home": "san-jose-state",
+"away": "sacramento-state"
+},
+{
+"season": 2035,
+"home": "tcu",
+"away": "sam-houston"
+},
+{
+"season": 2035,
+"home": "san-jose-state",
+"away": "stanford"
+},
+{
+"season": 2036,
+"home": "army",
+"away": "air-force"
+},
+{
+"season": 2036,
+"home": "air-force",
+"away": "navy"
+},
+{
+"season": 2036,
+"home": "boston-college",
+"away": "ohio-state",
+"date": "2036-09-13"
+},
+{
+"season": 2036,
+"home": "notre-dame",
+"away": "clemson"
+},
+{
+"season": 2036,
+"home": "oklahoma",
+"away": "clemson"
+},
+{
+"season": 2036,
+"home": "clemson",
+"away": "south-carolina"
+},
+{
+"season": 2036,
+"home": "wyoming",
+"away": "colorado-state"
+},
+{
+"season": 2036,
+"home": "eastern-michigan",
+"away": "middle-tennessee"
+},
+{
+"season": 2036,
+"home": "florida-state",
+"away": "florida"
+},
+{
+"season": 2036,
+"home": "florida-state",
+"away": "notre-dame"
+},
+{
+"season": 2036,
+"home": "georgia",
+"away": "georgia-tech",
+"date": "2036-11-29"
+},
+{
+"season": 2036,
+"home": "georgia-tech",
+"away": "notre-dame",
+"date": "2036-09-27"
+},
+{
+"season": 2036,
+"home": "notre-dame",
+"away": "north-carolina"
+},
+{
+"season": 2036,
+"home": "notre-dame",
+"away": "pittsburgh"
+},
+{
+"season": 2036,
+"home": "virginia-tech",
+"away": "notre-dame",
+"date": "2036-09-01"
+},
+{
+"season": 2036,
+"home": "west-virginia",
+"away": "pittsburgh"
+},
+{
+"season": 2036,
+"home": "sacramento-state",
+"away": "san-jose-state"
+},
+{
+"season": 2036,
+"home": "stanford",
+"away": "san-jose-state"
+},
+{
+"season": 2037,
+"home": "air-force",
+"away": "army"
+},
+{
+"season": 2037,
+"home": "navy",
+"away": "air-force"
+},
+{
+"season": 2037,
+"home": "army",
+"away": "buffalo"
+},
+{
+"season": 2037,
+"home": "clemson",
+"away": "notre-dame"
+},
+{
+"season": 2037,
+"home": "south-carolina",
+"away": "clemson"
+},
+{
+"season": 2037,
+"home": "colorado",
+"away": "colorado-state"
+},
+{
+"season": 2037,
+"home": "georgia-tech",
+"away": "georgia",
+"date": "2037-11-28"
+},
+{
+"season": 2037,
+"home": "james-madison",
+"away": "liberty"
+},
+{
+"season": 2037,
+"home": "notre-dame",
+"away": "miami"
+},
+{
+"season": 2037,
+"home": "syracuse",
+"away": "notre-dame"
+},
+{
+"season": 2037,
+"home": "wake-forest",
+"away": "notre-dame"
+},
+{
+"season": 2037,
+"home": "ole-miss",
+"away": "virginia-tech",
+"date": "2037-09-05"
+},
+{
+"season": 2038,
+"home": "buffalo",
+"away": "army"
+},
+{
+"season": 2038,
+"home": "colorado-state",
+"away": "colorado"
+},
+{
+"season": 2038,
+"home": "liberty",
+"away": "james-madison"
+},
+{
+"season": 2039,
+"home": "army",
+"away": "troy"
+},
+{
+"season": 2039,
+"home": "james-madison",
+"away": "liberty"
+},
+{
+"season": 2040,
+"home": "liberty",
+"away": "james-madison"
+}
+]
+}

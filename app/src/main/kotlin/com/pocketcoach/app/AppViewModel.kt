@@ -68,6 +68,7 @@ sealed interface Screen {
     data class PreviewShow(val back: Screen = Hub()) : Screen
     data object Press : Screen
     data object Storylines : Screen
+    data class RivalryWeek(val back: Screen = Hub()) : Screen
     /** Your own drawn plays. */
     data object Playbook : Screen
     data class PlayEditor(val offense: Boolean) : Screen

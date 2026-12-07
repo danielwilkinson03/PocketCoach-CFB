@@ -185,7 +185,7 @@ class Settings(
     var simStopRecruit: Boolean = true,
     var simStopBigGame: Boolean = true,
     var simStopLocker: Boolean = true,
-    /** Conference realignment over the years (save version 23+): realistic, real moves only, or off. */
+    /** Conference realignment over the years (save version 24+): realistic, real moves only, or off. */
     var realignment: RealignMode = RealignMode.REALISTIC,
 )
 
@@ -288,7 +288,7 @@ class Career(
     var rivalryWeek: RivalryWeekState = RivalryWeekState(),
     /** Your coaching tree: assistants who worked under you, their branches and your mentors (save version 21+). */
     var tree: CoachingTreeState = CoachingTreeState(),
-    /** Conference realignment: moves announced, done and vetoed (save version 23+). */
+    /** Conference realignment: moves announced, done and vetoed (save version 24+). */
     var realignment: RealignmentState = RealignmentState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -303,7 +303,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 23
+        const val CURRENT_SAVE_VERSION = 24
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

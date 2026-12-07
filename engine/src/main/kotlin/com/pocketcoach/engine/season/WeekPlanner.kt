@@ -66,7 +66,7 @@ object WeekPlanner {
         val injuryFactor = Facilities.practiceInjuryFactor(c)
         c.roster = c.roster.map { p ->
             if (p.injured) return@map p
-            val days = c.prep.practice[p.position.group] ?: emptyList()
+            val days = (c.prep.practice[p.position.group] ?: emptyList()).let { if (Discipline.skipsThursday(c, p)) it.take(3) else it }
             val rested = p.id in c.prep.rested
             var hurtNow: Player? = null
             val practice = Development.practiceFactor(days, Development.focusCovers(c.prep.focus, p.position.group), rested)
@@ -86,9 +86,9 @@ object WeekPlanner {
         }
     }
 
-    /** Players who are out drop below the healthy ones (a questionable starter keeps his spot: he may play). */
-    private fun bestLineupIfStarterHurt(c: Career) {
-        fun out(id: Int) = c.roster.firstOrNull { it.id == id }?.let { it.injuryStatus == InjuryStatus.OUT } == true
+    /** Players who are out (injured, suspended or ineligible) drop below the healthy ones (a questionable starter keeps his spot: he may play). */
+    fun bestLineupIfStarterHurt(c: Career) {
+        fun out(id: Int) = c.roster.firstOrNull { it.id == id }?.let { it.injuryStatus == InjuryStatus.OUT || it.suspended || it.academicHold } == true
         for ((pos, ids) in c.depth) {
             val first = ids.firstOrNull() ?: continue
             if (out(first)) {
@@ -296,6 +296,7 @@ object WeekPlanner {
             ordered(c, pos).take(n).forEach { p ->
                 // A questionable starter is a call for the injury report, not a depth chart problem.
                 if (p.injured && !Injuries.canPlayHurt(p)) w += "Starter ${p.shortName} (${pos.label}) is injured."
+                else if (!p.injured && !p.available) w += "Starter ${p.shortName} (${pos.label}) can't play: ${p.outReason!!.lowercase()}."
                 else if (projectedEnergy(c, p) < 65) w += "Starter ${p.shortName} (${pos.label}) is very tired."
             }
         }
@@ -319,7 +320,7 @@ object WeekPlanner {
         val rng = Random(c.worldSeed + c.season * 7L + c.week * 3L)
         // Who suited up: healthy players and the questionable ones cleared to play.
         val playedHurt = c.roster.filter { Injuries.canPlayHurt(it) && Injuries.playsThisWeek(c, it) }.map { it.id }.toSet()
-        val starterIds = Position.entries.flatMap { pos -> ordered(c, pos).filter { !it.injured || it.id in playedHurt }.take(RosterGen.startersAt(pos)) }.map { it.id }.toSet()
+        val starterIds = Position.entries.flatMap { pos -> ordered(c, pos).filter { (!it.injured || it.id in playedHurt) && !it.suspended && !it.academicHold }.take(RosterGen.startersAt(pos)) }.map { it.id }.toSet()
         // Games with in-game injuries: the injuries are the ones that happened on the field.
         val fieldInjuries = sim.setup.injuries
         val injuries = mutableListOf<String>()

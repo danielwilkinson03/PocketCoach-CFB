@@ -25,6 +25,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -421,10 +423,12 @@ fun LockerRoomScreen(vm: AppViewModel) {
                     }
                 }
             }
+            DisciplineSection(vm, c)
             SectionLabel("Unhappy players")
             val upset = c.roster.filter { it.morale == com.pocketcoach.engine.model.Morale.UPSET }
             if (upset.isEmpty()) Text("Nobody is upset right now.", style = FoType.small)
             upset.forEach { PlayerRow(it, c); Gap(4.dp) }
+            AcademicsSection(vm, c)
         }
     }
 }
@@ -490,6 +494,74 @@ fun PreGameScreen(vm: AppViewModel) {
         Box(Modifier.padding(14.dp)) {
             BigButton("Kick off", Modifier.fillMaxWidth(), gold = true) { vm.startGame(mode, callOff, callDef) }
         }
+    }
+}
+
+/** Discipline: the decision waiting on you, and who is suspended or ineligible. */
+@Composable
+private fun DisciplineSection(vm: AppViewModel, c: Career) {
+    val case = c.discipline.case
+    SectionLabel("Discipline")
+    if (case != null) {
+        PcCard(Modifier.fillMaxWidth(), highlight = true) {
+            Text(case.kind.label.uppercase(), style = FoType.label)
+            Text(case.title, style = FoType.title)
+            Text(case.body, style = FoType.body)
+            Gap(8.dp)
+            case.choices.forEachIndexed { i, ch ->
+                SmallButton(ch.label, Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+                    vm.update { com.pocketcoach.engine.season.Discipline.answer(it, i) }
+                }
+                Text(ch.effect, style = FoType.small, modifier = Modifier.padding(start = 6.dp, bottom = 4.dp))
+            }
+            Text("Not answered by kickoff, your staff handle it the usual way.", style = FoType.small.copy(color = Fo.Muted))
+        }
+        Gap(6.dp)
+    }
+    val out = com.pocketcoach.engine.season.Discipline.unavailable(c)
+    if (out.isEmpty() && case == null) {
+        PcCard(Modifier.fillMaxWidth()) {
+            Text("Nobody is suspended or ineligible.", style = FoType.body)
+            if (c.role != Role.HC) Text("As a coordinator, the head coach handles team discipline.", style = FoType.small)
+        }
+    }
+    out.forEach { PlayerRow(it, c) { vm.go(Screen.PlayerDetail(it.id, Screen.LockerRoom)) } }
+}
+
+/** Academics: GPAs to watch and the season's log. */
+@Composable
+private fun AcademicsSection(vm: AppViewModel, c: Career) {
+    val watch = c.roster.filter { it.academicHold || it.gpa in 1 until com.pocketcoach.engine.season.Discipline.STUDY_HALL_GPA || (c.discipline.missedClasses[it.id] ?: 0) >= 2 }
+        .sortedBy { it.gpa }
+    SectionLabel("Academics")
+    PcCard(Modifier.fillMaxWidth()) {
+        val avg = c.roster.filter { it.gpa > 0 }.map { it.gpa }.average().takeIf { !it.isNaN() }?.toInt() ?: 0
+        KeyValue("Team GPA", com.pocketcoach.engine.season.Discipline.gpaText(avg))
+        KeyValue("In study hall", "${c.roster.count { com.pocketcoach.engine.season.Discipline.inStudyHall(c, it) }}")
+        KeyValue("In tutoring (skip Thursday)", "${c.discipline.tutoring.size}")
+        Gap(4.dp)
+        Text("Minimum GPA to play: 1.80 going into year two, 1.90 into year three, 2.00 after. Fall grades post after the title games.", style = FoType.small)
+    }
+    if (watch.isNotEmpty()) {
+        Text("Academic watch", style = FoType.bodyStrong, modifier = Modifier.padding(top = 8.dp, bottom = 2.dp))
+        watch.take(12).forEach { p ->
+            val missed = c.discipline.missedClasses[p.id] ?: 0
+            Row(
+                Modifier.fillMaxWidth().clickable { vm.go(Screen.PlayerDetail(p.id, Screen.LockerRoom)) }.heightIn(min = 48.dp).padding(horizontal = 4.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text("${p.position.label} ${p.name}", style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text("${p.year.label}${if (missed > 0) " · missed $missed class${if (missed == 1) "" else "es"}" else ""}${if (p.academicHold) " · ineligible" else ""}", style = FoType.small)
+                }
+                Text(com.pocketcoach.engine.season.Discipline.gpaText(p.gpa), style = FoType.data.copy(color = if (p.academicHold) Fo.Gold else Fo.Text))
+            }
+        }
+    }
+    val log = c.discipline.log.filter { it.season == c.season }
+    if (log.isNotEmpty()) {
+        Text("This season", style = FoType.bodyStrong, modifier = Modifier.padding(top = 8.dp, bottom = 2.dp))
+        log.take(15).forEach { Text("Wk ${it.week}: ${it.text}", style = FoType.small, modifier = Modifier.padding(vertical = 3.dp)) }
     }
 }
 

@@ -60,6 +60,8 @@ data class PlayContext(
     val silentCount: Boolean = false,
     /** Trailing (or tied) in the last two minutes of a half: ball carriers fight to get out of bounds. */
     val hurryUp: Boolean = false,
+    /** The offense wants the clock running: ball carriers cut back inside instead of stepping out (a yard shorter). */
+    val stayInBounds: Boolean = false,
     /**
      * Positive when the defense has seen this exact call over and over (defenders jump it);
      * negative when the offense keeps seeing the same coverage. Taken off the offense's edge.
@@ -475,7 +477,10 @@ class PlayResolver(
 
         val fumble = chance(0.009 * (1.0 + soft((70 - cr.carrying) / 60.0, 0.35)) * (if (ctx.defCall == DefCall.RUN_STUFF) 1.2 else 1.0) * ctx.conditions.fumbleMult(ctx.offenseIsAway)) || botched
         val td = ctx.ballOn + yards >= 100
-        val outOfBounds = !td && !fumble && abs(holeX) > 5f && yards > 4 && chance(if (ctx.hurryUp) 0.5 else 0.25)
+        val nearSideline = !td && !fumble && abs(holeX) > 5f && yards > 4 && chance(if (ctx.hurryUp) 0.5 else 0.25)
+        val outOfBounds = nearSideline && !ctx.stayInBounds
+        // Told to stay in bounds: he cuts back inside into the pursuit instead of stepping out.
+        if (nearSideline && ctx.stayInBounds) yards -= 1
         val bigHit = chance(0.12) || (yards <= 0 && chance(0.3))
 
         val name = carrier.player.shortName
@@ -835,7 +840,7 @@ class PlayResolver(
                     if (chance(0.06)) y += 15 + rng.nextInt(25)
                     y = clampYards(ctx, y)
                     val td = ctx.ballOn + y >= 100
-                    val oob = !td && chance(0.4)
+                    val oob = !td && chance(0.4) && !ctx.stayInBounds
                     val text = if (td) "${qb.shortName} escapes and scrambles in for a TOUCHDOWN!" else "${qb.shortName} flushed out, scrambles for $y${if (oob) " and steps out" else ""}."
                     return PlayResult(
                         PlayType.SCRAMBLE, y, text, clockStops = oob || td, durationSeconds = 6,
@@ -955,9 +960,11 @@ class PlayResolver(
             val td = ctx.ballOn + total >= 100
             // Out of bounds only when he can actually get there: a catch in the middle with a short gain can't end at the sideline.
             val sidelineReach = (26.6f - abs(catchPt.x)) <= (total - depth).coerceAtLeast(0) * 1.3f + 4f
-            val oob = !fumble && !td && !ladderLoose && chance(
+            val nearSideline = !fumble && !td && !ladderLoose && chance(
                 if (ctx.hurryUp) (if (abs(catchPt.x) > 12) 0.65 else 0.2) else if (abs(catchPt.x) > 15) 0.35 else 0.08,
             ) && sidelineReach
+            val oob = nearSideline && !ctx.stayInBounds
+            if (nearSideline && ctx.stayInBounds && total > 1) total -= 1
             val ladderName = ladder?.slot?.player?.shortName
             val text = when {
                 ladderLost -> "${play.name}: ${recv.shortName} pitches it... it's loose! The defense recovers."

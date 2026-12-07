@@ -3,6 +3,7 @@ package com.pocketcoach.engine
 import com.pocketcoach.engine.data.DataPackLoader
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.Role
+import com.pocketcoach.engine.model.Side
 import com.pocketcoach.engine.save.SaveCodec
 import com.pocketcoach.engine.season.Career
 import com.pocketcoach.engine.season.CareerMode
@@ -15,6 +16,7 @@ import com.pocketcoach.engine.sim.Pending
 import com.pocketcoach.engine.sim.PlayMode
 import com.pocketcoach.engine.sim.Rotation
 import com.pocketcoach.engine.sim.RotationPlan
+import com.pocketcoach.engine.sim.SubMode
 import com.pocketcoach.engine.sim.Tempo
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -53,6 +55,9 @@ class RotationTest {
         val us = sim.team(setup.userSide)
         val dl = us.depthOrder(Position.DL).filter { !it.injured }
         val qbs = us.depthOrder(Position.QB).filter { !it.injured }
+        // Starters stay in even in a blowout, so only rotation decides who plays.
+        sim.setSubs(Side.OFFENSE, SubMode.STARTERS)
+        sim.setSubs(Side.DEFENSE, SubMode.STARTERS)
         var lowest = 100
         playAll(sim) { lowest = minOf(lowest, it.team(setup.userSide).groupEnergy(Position.DL)) }
         assertTrue(lowest < 90, "the defensive line wears down during drives (lowest $lowest)")

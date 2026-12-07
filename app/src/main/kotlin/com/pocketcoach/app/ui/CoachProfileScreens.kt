@@ -168,7 +168,6 @@ private fun ProfileOverview(c: Career) {
 private fun ProfileSeasons(c: Career) {
     val seasons = CoachProfile.seasons(c).asReversed()
     Panel("Season by season") {
-        TableHeader("Year" to 0.8f, "School" to 1.3f, "Role" to 0.6f, "W-L" to 0.8f, "Finish" to 1.8f, end = setOf(3), hPad = 12.dp)
         if (seasons.isEmpty()) Text("Your first season shows up here after your first game.", style = FoType.small, modifier = Modifier.padding(12.dp))
         seasons.forEachIndexed { i, s ->
             val finish = buildString {
@@ -177,7 +176,7 @@ private fun ProfileSeasons(c: Career) {
                 if (s.rank in 1..25) append(" · No. ${s.rank}")
                 if (s.grade >= 0) append(" · grade ${s.grade}")
             }
-            Cells("${s.season}" to 0.8f, c.info(s.teamId).abbr to 1.3f, s.role.label to 0.6f, "${s.wins}-${s.losses}" to 0.8f, finish to 1.8f, end = setOf(3), first = i == 0)
+            PanelRow("${s.season}  ${c.info(s.teamId).school} · ${s.role.label}", finish, status = "${s.wins}-${s.losses}", statusColor = Fo.Text, first = i == 0)
         }
     }
     Gap(12.dp)
@@ -191,11 +190,11 @@ private fun ProfileSeasons(c: Career) {
 private fun ProfileOpponents(c: Career) {
     val opps = CoachProfile.opponents(c)
     Panel("Record vs every opponent") {
-        TableHeader("Opponent" to 1.8f, "W-L" to 0.8f, "Streak" to 0.9f, "Last" to 1.3f, end = setOf(1), hPad = 12.dp)
+        TableHeader("Opponent" to 1.7f, "Last" to 1.3f, "Streak" to 0.9f, "W-L" to 0.7f, end = setOf(3), hPad = 12.dp)
         if (opps.isEmpty()) Text("Every team you play is listed here.", style = FoType.small, modifier = Modifier.padding(12.dp))
         opps.forEachIndexed { i, o ->
             val last = o.last?.let { "${it.season} ${if (it.won) "W" else "L"} ${it.score}" } ?: ""
-            Cells(o.name to 1.8f, "${o.wins}-${o.losses}" to 0.8f, CoachProfile.streakText(o.streak) to 0.9f, last to 1.3f, end = setOf(1), first = i == 0)
+            Cells(o.name to 1.7f, last to 1.3f, CoachProfile.streakText(o.streak) to 0.9f, "${o.wins}-${o.losses}" to 0.7f, end = setOf(3), first = i == 0)
         }
     }
 }

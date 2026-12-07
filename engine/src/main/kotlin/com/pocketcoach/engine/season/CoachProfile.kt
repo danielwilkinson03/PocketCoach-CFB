@@ -338,7 +338,7 @@ object CoachProfile {
     }
 
     /** Win percentage as baseball-style text: ".667". */
-    fun pctText(s: Split): String = if (s.games == 0) "---" else if (s.wins == s.games) "1.000" else ".%03d".format((s.pct * 1000).toInt())
+    fun pctText(s: Split): String = if (s.games == 0) "---" else if (s.wins == s.games) "1.000" else ".%03d".format(kotlin.math.round(s.pct * 1000).toInt().coerceAtMost(999))
 
     fun streakText(n: Int): String = when {
         n > 0 -> "Won $n"

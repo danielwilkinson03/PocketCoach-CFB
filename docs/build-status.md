@@ -3,6 +3,11 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Coach profile and career stats (December 2026)
+- Career tab > Coach profile (`season/CoachProfile.kt`, `ui/CoachProfileScreens.kt`): four tabs. Overview: career record, titles, playoff trips, by role, by school, postseason records (conference title games, bowls, playoff, national title games), records by situation (home/away/neutral, conference, rivalry, vs ranked/top 10/top 5, as a ranked team, one-score games, blowouts), signature wins, toughest losses, coaching honors, streaks. Seasons: every year with finish, final rank and grade, plus every postseason game. Opponents: record, streak and last result vs every team. Produced: Heismans, national awards, All-Americans, draft picks, Pro Bowls, All-Pros, rings, Hall of Famers.
+- Every game you coach is logged with both teams' rankings going into it (`Career.coachLog`, save version 15). Older saves start the log with the season in progress; older seasons still count in the season table and the by-role and by-school records, and opponent W-L reaches back to save version 8 via the rivalry book.
+- Not yet: coaches produced. The coaching tree (separate PR) will add a summary to the Produced tab once both are merged.
+
 ## Big-game atmosphere (December 2026)
 - **Saturday Countdown goes on the road**: every week the show broadcasts live from the biggest game's campus, announced in the news. The preview show opens with a "Live from ..." segment with fan signs and a guest picker (a real Heisman winner from that school).
 - **Prime time**: the show's game is moved to a night kickoff when both teams are ranked or it's a rivalry.

@@ -24,7 +24,7 @@ enum class FacilityArea(
     WEIGHT_ROOM("Weight room", "Strength and conditioning center", "More growth every offseason and fewer game injuries", 1, 3.0, 1),
     MEDICAL("Training room", "Sports medicine, rehab and recovery", "Injured players heal faster and fewer get hurt in practice", 1, 3.0, 1),
     INDOOR("Indoor practice facility", "Full indoor field for bad-weather days", "Players improve more from weekly practice", 1, 8.0, 1),
-    FOOTBALL_BUILDING("Football building", "Locker room, players' lounge and recruiting suite", "Recruits care about this most, and official visits go better", 3, 10.0, 1),
+    FOOTBALL_BUILDING("Football building", "Locker room, players' lounge, academic center and recruiting suite", "Recruits care about this most, official visits go better, and the academic center helps grades", 3, 10.0, 1),
     STADIUM("Stadium", "Seating, video board and premium suites", "More donor money each year and better game-day visits", 2, 18.0, 2),
 }
 
@@ -251,5 +251,8 @@ object Facilities {
     }
 
     /** Home crowd boost 0..0.15 from the stadium, for the game-day crowd model. */
+    /** Academic center in the football building: a small lift to every player's semester grades (GPA x100). */
+    fun academicBonus(c: Career): Int = (lvl(c, FacilityArea.FOOTBALL_BUILDING) - 1) * 3
+
     fun stadiumCrowdBonus(c: Career): Double = (lvl(c, FacilityArea.STADIUM) - 1) * 0.0375
 }

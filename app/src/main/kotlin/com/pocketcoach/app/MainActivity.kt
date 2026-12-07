@@ -160,6 +160,7 @@ fun App(vm: AppViewModel) {
         is Screen.Honors -> Screen.Hub(HubTab.CAREER)
         is Screen.AppIcon -> s.back
         is Screen.HomeWidget -> s.back
+        is Screen.FilmRoom -> s.back
         else -> null
     }
     if (parent != null) BackHandler { vm.go(parent) }
@@ -212,5 +213,6 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.Honors -> com.pocketcoach.app.ui.HonorsScreen(vm, s.tab)
         is Screen.AppIcon -> com.pocketcoach.app.ui.AppIconScreen(vm, s.back)
         is Screen.HomeWidget -> com.pocketcoach.app.ui.HomeWidgetScreen(vm, s.back)
+        is Screen.FilmRoom -> com.pocketcoach.app.ui.FilmRoomScreen(vm, s.back)
     }
 }

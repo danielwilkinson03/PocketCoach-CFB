@@ -151,6 +151,7 @@ fun App(vm: AppViewModel) {
         is Screen.ClinicDrill -> s.back
         Screen.Facilities -> vm.career?.let { com.pocketcoach.app.ui.facilitiesBack(it) }
         is Screen.Positions -> if (s.playerId != null) Screen.Positions() else Screen.Offseason
+        Screen.Rulebook -> vm.career?.let { com.pocketcoach.app.ui.rulebookBack(it) }
         is Screen.News -> s.back
         is Screen.PreviewShow -> s.back
         Screen.Press, Screen.Storylines -> Screen.Hub()
@@ -200,6 +201,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.ClinicDrill -> com.pocketcoach.app.ui.ClinicDrillScreen(vm, s.kind, s.back)
         Screen.Facilities -> com.pocketcoach.app.ui.FacilitiesScreen(vm)
         is Screen.Positions -> com.pocketcoach.app.ui.PositionChangesScreen(vm, s.playerId)
+        Screen.Rulebook -> com.pocketcoach.app.ui.RulebookScreen(vm)
         is Screen.News -> com.pocketcoach.app.ui.NewsScreen(vm, s.back)
         is Screen.PreviewShow -> com.pocketcoach.app.ui.PreviewShowScreen(vm, s.back)
         Screen.Press -> com.pocketcoach.app.ui.PressScreen(vm)

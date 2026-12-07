@@ -64,8 +64,12 @@ object SaveCodec {
         // 14 -> 15: early enrollees. A save made between the early signing period and national signing day marks its
         // signed high school recruits as December signees, so the ones who planned to enroll early join spring practice.
         ::markDecemberSignees,
-        // 15 -> 16: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
-        // used, named as the game already showed him (awards), with his school's old 4th-down habits.
+        // 15 -> 16: computer teams keep real rosters that their signing classes and transfers join (Career.league).
+        // Empty in old saves: it is built the first time it is needed from the same rosters the old rules made,
+        // so every computer team looks exactly as it did before the update.
+        { it },
+        // 16 -> 17: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
+        // used, following the computer programs' head coaches (Career.league), with his school's old 4th-down habits.
         { it },
     )
 

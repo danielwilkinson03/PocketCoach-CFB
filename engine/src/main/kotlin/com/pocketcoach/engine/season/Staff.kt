@@ -119,8 +119,8 @@ object Staff {
                 if (rng.nextInt(100) < chance) {
                     val dest = c.teams.filter { it.id != c.userTeamId && c.info(it.id).conference !in Postseason.POWER4 }.randomOrNull(rng)
                     c.staff.remove(co)
-                    // He takes an open job if there is one (and becomes a rival head coach you may face).
-                    val job = RivalCoaches.hireAssistant(c, co, dest?.id, rng)
+                    // He replaces the head coach there and becomes a rival you may face.
+                    val job = RivalCoaches.hireAssistant(c, co, dest?.id)
                     news += "Your ${co.role.label} ${co.name} left to become head coach at ${job?.let { c.info(it).school } ?: "another school"}."
                 }
             }

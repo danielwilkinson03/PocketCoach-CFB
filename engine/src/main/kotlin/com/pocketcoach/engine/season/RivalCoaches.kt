@@ -1,12 +1,10 @@
 package com.pocketcoach.engine.season
 
-import com.pocketcoach.engine.data.Names
 import com.pocketcoach.engine.model.Role
 import com.pocketcoach.engine.sim.CoachStyle
 import com.pocketcoach.engine.sim.GameEvent
 import com.pocketcoach.engine.sim.GameSim
 import com.pocketcoach.engine.sim.PlayKind
-import com.pocketcoach.engine.sim.TeamFactory
 import com.pocketcoach.engine.sim.TeamSide
 import kotlinx.serialization.Serializable
 import kotlin.math.abs
@@ -98,12 +96,8 @@ class HeadCoach(
 class CoachLeagueState(
     val coaches: MutableList<HeadCoach> = mutableListOf(),
     var nextId: Int = 1,
-    /** Last season whose results, firings and retirements were run. */
+    /** Last season added to every coach's record. */
     var reviewedSeason: Int = 0,
-    /** Last offseason whose openings were filled. */
-    var filledSeason: Int = 0,
-    /** Head coaching jobs open right now (filled during the offseason). */
-    var openings: MutableList<String> = mutableListOf(),
     /** The latest coaching carousel: every firing, retirement and hire, newest first. */
     var carousel: MutableList<String> = mutableListOf(),
     /** The handshake after your latest game (shown on the postgame screen). */
@@ -170,39 +164,88 @@ object RivalCoaches {
 
     // ---------- building the league ----------
 
-    /** Make sure every school has a head coach (new careers and saves from before this feature). */
+    /**
+     * Who coaches where comes from the computer programs ([League]: hiring, firing and skill). This keeps a [HeadCoach]
+     * (personality, resume, feud) for each of them: a new name at a school means the old coach left (fired, retired,
+     * hired away or replaced by you) and the new one either moved from another school or is new to head coaching.
+     */
     fun ensure(c: Career) {
         val st = c.coaches
+        val lg = League.ensure(c)
+        val first = st.coaches.isEmpty()
         val rngBase = c.worldSeed xor 0x5EED_C0AC
+        val offseason = c.phase == SeasonPhase.OFFSEASON || c.phase == SeasonPhase.REVIEW
+        fun programName(teamId: String): String =
+            if (teamId == c.userTeamId && c.role == Role.HC) "" else lg.programs[teamId]?.coachName.orEmpty()
+        val start = nextSeason(c, offseason)
+        // 1. Coaches whose school has someone else now: hired away (his name is now another school's coach), or out.
+        for (h in st.coaches.filter { it.active && programName(it.teamId) != it.name }) {
+            val school = c.info(h.teamId).school
+            val dest = c.teams.firstOrNull { t -> t.id != h.teamId && programName(t.id) == h.name && st.coaches.none { it.active && it.teamId == t.id && it.name == h.name } }
+            when {
+                h.teamId == c.userTeamId && c.role == Role.HC -> {
+                    leave(c, h, "Replaced by you")
+                    addHeat(h, 30.0)
+                    note(h, "${c.season}: you took his job at $school")
+                    st.carousel += "$school pushes out ${h.name} to hire you."
+                }
+                dest != null -> {
+                    val to = c.info(dest.id).school
+                    leave(c, h, "Left for $to")
+                    st.carousel += "$to hires ${h.name} away from $school."
+                    // A coach who walked into a sitting coach's job: that man is out (handled when his own turn comes).
+                    st.coaches.firstOrNull { it.active && it.teamId == dest.id }?.let { other ->
+                        if (other.age >= 63) { leave(c, other, "Retired"); other.retired = true } else leave(c, other, "Fired")
+                        st.carousel += "${c.info(dest.id).school} moves on from ${other.name}."
+                    }
+                    h.teamId = dest.id
+                    h.idleYears = 0
+                    h.stops += CoachStop(dest.id, start)
+                    h.countedSeason = maxOf(h.countedSeason, start - 1)
+                }
+                h.age >= 63 -> { leave(c, h, "Retired"); h.retired = true; st.carousel += "$school: ${h.name} retires (${h.record} career)." }
+                else -> { leave(c, h, "Fired"); st.carousel += "$school moves on from ${h.name}." }
+            }
+        }
+        // 2. Schools without a coach: an old name back in the game, or someone new to head coaching.
         for (t in c.teams) {
-            if (t.id == c.userTeamId && c.role == Role.HC) continue
+            val name = programName(t.id).takeIf { it.isNotBlank() } ?: continue
             if (st.coaches.any { it.active && it.teamId == t.id }) continue
-            if (t.id in st.openings) continue
+            val school = c.info(t.id).school
+            val back = st.coaches.firstOrNull { !it.retired && it.teamId.isEmpty() && it.name == name }
+            if (back != null) {
+                st.carousel += "$school gives ${back.name} another shot."
+                back.teamId = t.id
+                back.idleYears = 0
+                back.stops += CoachStop(t.id, start)
+                back.countedSeason = maxOf(back.countedSeason, start - 1)
+                continue
+            }
             val rng = Random(rngBase + t.id.hashCode() * 31L + c.season)
-            // The same name the game already showed for this school's coach (awards, older saves).
-            val nameRng = Random(c.worldSeed xor (t.id.hashCode().toLong() * 31 + Role.HC.ordinal))
-            val name = if (t.id == c.userTeamId) Staff.coach(c, Role.HC)?.name ?: randomName(nameRng) else randomName(nameRng)
-            st.coaches += newCoach(c, t.id, name, rng, veteran = true)
+            val years = lg.programs[t.id]?.coachYears ?: 0
+            val h = newCoach(c, t.id, name, rng, veteran = first && years > 0, years = years, from = start)
+            st.coaches += h
+            if (!first) st.carousel += "$school hires ${h.name}, a first-time head coach."
         }
         if (c.role != Role.HC) syncBoss(c)
     }
 
-    private fun randomName(rng: Random) = "${Names.first[rng.nextInt(Names.first.size)]} ${Names.last[rng.nextInt(Names.last.size)]}"
+    /** First season a coach hired now coaches: next season during the review and offseason. */
+    private fun nextSeason(c: Career, offseason: Boolean) = if (offseason) c.season + 1 else c.season
 
     /** The school's old per-school 4th-down style (before coaches had names), so a school's coach keeps his habits. */
     private fun schoolStyle(teamId: String) = ((teamId.hashCode() ushr 3) % 1000) / 1000.0 - 0.5
 
-    private fun newCoach(c: Career, teamId: String, name: String, rng: Random, veteran: Boolean): HeadCoach {
+    private fun newCoach(c: Career, teamId: String, name: String, rng: Random, veteran: Boolean, years: Int, from: Int): HeadCoach {
         val st = c.coaches
         val personality = CoachPersonality.entries[rng.nextInt(CoachPersonality.entries.size)]
         val habit = if (veteran) schoolStyle(teamId) * 0.25 else rng.nextDouble(-0.12, 0.12)
         val bold = (habit + personality.boldness * 0.8).coerceIn(-0.3, 0.3)
         val prestige = c.ts(teamId)?.prestige ?: 40
-        val age = if (veteran) rng.nextInt(38, 67) else rng.nextInt(37, 53)
+        val age = if (veteran) (38 + years + rng.nextInt(0, 22)).coerceAtMost(68) else rng.nextInt(37, 53)
         val h = HeadCoach(st.nextId++, name, age, teamId, personality, (bold * 100).roundToInt() / 100.0)
         if (veteran) {
-            // A believable resume: years at this school, and often an earlier head coaching job.
-            val years = rng.nextInt(1, ((age - 36) / 2).coerceIn(2, 13))
+            // A believable resume: his years at this school, and often an earlier head coaching job.
             val rate = (0.32 + prestige / 220.0 + rng.nextDouble(-0.1, 0.1)).coerceIn(0.25, 0.85)
             if (age >= 50 && rng.nextInt(100) < 55) {
                 val earlier = rng.nextInt(3, 8)
@@ -213,18 +256,17 @@ object RivalCoaches {
                     h.stops += CoachStop(small.id, c.season - years - earlier, c.season - years - 1, w, g - w, "Left for ${c.info(teamId).school}")
                 }
             }
-            val g = (years - 1) * 12
+            val g = years * 12
             val w = (g * rate).roundToInt().coerceIn(0, g)
-            h.stops += CoachStop(teamId, c.season - years + 1, 0, w, g - w)
+            h.stops += CoachStop(teamId, c.season - years, 0, w, g - w)
             h.seat = rng.nextInt(5, 35)
         } else {
-            h.stops += CoachStop(teamId, c.season + 1)
+            h.stops += CoachStop(teamId, from)
             h.seat = 5
         }
-        h.countedSeason = c.season - 1
+        h.countedSeason = from - 1
         return h
     }
-
     /** As a coordinator, your head coach on the staff list is the league's coach at your school. */
     fun syncBoss(c: Career) {
         if (c.role == Role.HC) return
@@ -361,16 +403,14 @@ object RivalCoaches {
     private fun expectedRate(prestige: Int) = (0.3 + prestige / 160.0).coerceIn(0.3, 0.85)
 
     /**
-     * Season review: add the season to every coach's record, update job security, and fire or retire coaches.
-     * Openings are filled during the offseason ([fillOpenings]). Runs once a season.
+     * Season review: add the season to every coach's record and update his job security (shown on his page; the
+     * firings themselves happen in [League.carousel]). Runs once a season.
      */
-    fun reviewSeason(c: Career): List<String> {
+    fun reviewSeason(c: Career) {
         val st = state(c)
-        if (st.reviewedSeason >= c.season) return emptyList()
+        if (st.reviewedSeason >= c.season) return
         st.reviewedSeason = c.season
         st.carousel.clear()
-        val rng = Random(c.worldSeed + c.season * 7_331L)
-        val out = mutableListOf<String>()
         for (h in st.coaches.filter { it.active }) {
             val stop = h.current ?: continue
             val ts = c.ts(h.teamId) ?: continue
@@ -381,46 +421,33 @@ object RivalCoaches {
                 if (c.champion == h.teamId) h.natTitles++
                 h.countedSeason = c.season
             }
-            if (h.teamId == c.userTeamId) continue // your boss's job follows your career, not the carousel
             val games = (ts.wins + ts.losses).coerceAtLeast(1)
             val gap = ts.wins.toDouble() / games - expectedRate(ts.prestige)
-            val ten = c.season - stop.from + 1
-            h.seat = (h.seat * 0.55 + 20 - gap * 120 + (if (ts.confChampion) -15 else 0) + (if (ten <= 1) -10 else 0)).roundToInt().coerceIn(0, 100)
-            val school = c.info(h.teamId).school
-            val fireChance = when {
-                ten <= 1 -> 0
-                h.seat >= 85 -> 90
-                h.seat >= 70 -> if (ten <= 2) 35 else 70
-                h.seat >= 60 -> 15
-                else -> 0
-            }
-            val retireChance = when {
-                h.age >= 72 -> 70
-                h.age >= 67 -> 30
-                h.age >= 63 -> 10
-                else -> 0
-            } + (if (c.champion == h.teamId && h.age >= 58) 25 else 0)
-            when {
-                rng.nextInt(100) < retireChance -> {
-                    leave(c, h, "Retired"); h.retired = true
-                    st.carousel += "$school: ${h.name} retires after ${plural(ten, "season")} (${h.record} career)."
-                }
-                rng.nextInt(100) < fireChance -> {
-                    leave(c, h, "Fired")
-                    st.carousel += "$school fires ${h.name} (${stop.wins}-${stop.losses} there)."
-                    if (h.heat >= HEATED || h.vsWins + h.vsLosses >= 2) out += "${school} fired ${h.name}, one of your rivals on the sideline."
-                }
-            }
+            h.seat = (h.seat * 0.55 + 20 - gap * 120 + (if (ts.confChampion) -15 else 0) + (if (tenure(c, h) <= 1) -10 else 0)).roundToInt().coerceIn(0, 100)
         }
-        // Out-of-work coaches age; most retire after a few years away.
+    }
+
+    /**
+     * Offseason, after the computer programs' carousel and your move: bring every coach's resume up to date, age
+     * everyone a year, and return news about coaches you have history with.
+     */
+    fun afterCarousel(c: Career): List<String> {
+        val st = c.coaches
+        ensure(c)
+        val out = mutableListOf<String>()
+        for (line in st.carousel) {
+            val h = st.coaches.firstOrNull { line.contains(it.name) && (it.heat >= HEATED || it.vsWins + it.vsLosses >= 2) } ?: continue
+            out += "Coaching carousel: $line"
+            if (out.size >= 3) break
+            }
         for (h in st.coaches.filter { !it.retired && it.teamId.isEmpty() }) {
             h.idleYears++
-            if (h.age >= 64 || h.idleYears >= 4 || (h.idleYears >= 2 && rng.nextInt(100) < 40)) h.retired = true
+            if (h.age >= 64 || h.idleYears >= 4) h.retired = true
         }
         for (h in st.coaches.filter { !it.retired }) h.age++
         trimIdle(c)
         if (st.carousel.isNotEmpty()) {
-            News.coaching(c, "The coaching carousel starts spinning", st.carousel.take(6).joinToString(" "), emptyList(), big = false)
+            News.coaching(c, "The coaching carousel", st.carousel.take(6).joinToString(" "), emptyList())
         }
         return out
     }
@@ -428,7 +455,6 @@ object RivalCoaches {
     private fun leave(c: Career, h: HeadCoach, exit: String) {
         val stop = h.current
         if (stop != null) { stop.to = c.season; stop.exit = exit }
-        if (h.teamId.isNotEmpty() && h.teamId !in c.coaches.openings && h.teamId != c.userTeamId) c.coaches.openings += h.teamId
         h.teamId = ""
         h.idleYears = 0
     }
@@ -439,106 +465,20 @@ object RivalCoaches {
         if (extra > 0) c.coaches.coaches.removeAll(idle.take(extra).toSet())
     }
 
-    /** Is [teamId]'s head coaching job open right now? */
-    fun isOpen(c: Career, teamId: String) = teamId in state(c).openings
-
-    /** You take a head coaching job: the coach there is pushed out (and won't forget it). */
-    fun userTookJob(c: Career, teamId: String, role: Role, oldTeamId: String, oldRole: Role) {
-        val st = state(c)
-        // Your old school: as head coach you leave an opening; as a coordinator your boss stays.
-        if (oldRole == Role.HC && oldTeamId !in st.openings) st.openings += oldTeamId
-        st.openings.remove(teamId)
-        if (role == Role.HC) {
-            st.coaches.firstOrNull { it.active && it.teamId == teamId }?.let { h ->
-                leave(c, h, "Replaced by you")
-                st.openings.remove(teamId)
-                addHeat(h, 30.0)
-                note(h, "${c.season}: you took his job at ${c.info(teamId).school}")
-                st.carousel += "${c.info(teamId).school} pushes out ${h.name} to hire you."
-            }
-        }
-    }
-
-    /** One of your coordinators leaves to become a head coach: he takes an open job (or [fallback]). Returns the school. */
-    fun hireAssistant(c: Career, co: Coach, fallback: String?, rng: Random): String? {
-        val st = state(c)
-        val job = st.openings.filter { c.info(it).conference !in Postseason.POWER4 && it != c.userTeamId }.randomOrNull(rng)
-            ?: fallback?.takeIf { it != c.userTeamId } ?: return null
-        st.openings.remove(job)
-        st.coaches.firstOrNull { it.active && it.teamId == job }?.let { leave(c, it, "Replaced"); st.openings.remove(job); st.carousel += "${c.info(job).school} lets ${it.name} go." }
-        val personality = CoachPersonality.entries[rng.nextInt(CoachPersonality.entries.size)]
-        val h = HeadCoach(st.nextId++, co.name, co.age, job, personality, (rng.nextDouble(-0.1, 0.1) + personality.boldness * 0.8).coerceIn(-0.3, 0.3),
-            mutableListOf(CoachStop(job, c.season + 1)), seat = 5, heat = 0)
-        h.countedSeason = c.season
-        note(h, "${c.season}: left your staff to become a head coach")
-        st.coaches += h
-        st.carousel += "${c.info(job).school} hires your ${co.role.label} ${co.name}."
-        return job
-    }
-
     /**
-     * Offseason: fill every open job, best jobs first. Successful head coaches at smaller schools move up (opening
-     * their old job), out-of-work coaches get second chances, and hot coordinators get their first shot.
+     * One of your coordinators leaves to become head coach at [teamId] (a smaller school): he replaces the coach
+     * there and becomes a rival you may face. Returns the school.
      */
-    fun fillOpenings(c: Career): List<String> {
-        val st = state(c)
-        if (st.filledSeason >= c.season) return emptyList()
-        st.filledSeason = c.season
-        val rng = Random(c.worldSeed + c.season * 9_127L)
-        val out = mutableListOf<String>()
-        var guard = 0
-        while (st.openings.isNotEmpty() && guard++ < 200) {
-            val job = st.openings.maxByOrNull { c.ts(it)?.prestige ?: 0 }!!
-            st.openings.remove(job)
-            if (job == c.userTeamId && c.role == Role.HC) continue
-            if (st.coaches.any { it.active && it.teamId == job }) continue
-            val prestige = c.ts(job)?.prestige ?: 40
-            val school = c.info(job).school
-            // Sitting head coaches who are winning at a smaller school (not in their first year).
-            val climbers = st.coaches.filter { h ->
-                h.active && h.teamId != c.userTeamId && (c.ts(h.teamId)?.prestige ?: 99) <= prestige - 8 && tenure(c, h) >= 2 && h.seat <= 30 && h.age <= 62
-            }.sortedByDescending { h -> resume(c, h) + rng.nextDouble(0.0, 0.15) }
-            val pick = climbers.firstOrNull()?.takeIf { rng.nextInt(100) < 70 }
-            if (pick != null) {
-                val from = pick.teamId
-                leave(c, pick, "Left for $school")
-                hire(c, pick, job)
-                st.carousel += "$school hires ${pick.name} away from ${c.info(from).school}."
-                if (pick.heat >= HEATED || pick.vsWins + pick.vsLosses >= 2) out += "${pick.name} is the new head coach at $school."
-                continue
-            }
-            val second = st.coaches.filter { !it.retired && it.teamId.isEmpty() && it.age <= 63 && (it.stops.lastOrNull()?.exit != "Replaced by you" || rng.nextBoolean()) }
-                .filter { h -> h.stops.maxOfOrNull { c.ts(it.teamId)?.prestige ?: 0 }?.let { it >= prestige - 10 } ?: false }
-                .randomOrNull(rng)?.takeIf { rng.nextInt(100) < 35 }
-            if (second != null) {
-                hire(c, second, job)
-                st.carousel += "$school gives ${second.name} another shot."
-                if (second.heat >= HEATED) out += "${second.name} is back: the new head coach at $school."
-                continue
-            }
-            val fresh = newCoach(c, job, randomName(rng), rng, veteran = false)
-            fresh.countedSeason = c.season
-            st.coaches += fresh
-            st.carousel += "$school promotes a coordinator: ${fresh.name} gets his first head coaching job."
-        }
-        st.openings.clear()
+    fun hireAssistant(c: Career, co: Coach, teamId: String?): String? {
+        if (teamId == null || teamId == c.userTeamId) return null
+        val prog = League.ensure(c).programs[teamId] ?: return null
+        prog.coachName = co.name
+        prog.coach = co.calling.coerceIn(35, 92)
+        prog.coachYears = 0
+        prog.hotSeat = 0
         ensure(c)
-        if (out.isEmpty() && st.carousel.isNotEmpty()) out += "Coaching carousel: ${plural(st.carousel.size, "move")} around the country. See Rival coaches."
-        return out
-    }
-
-    private fun resume(c: Career, h: HeadCoach): Double {
-        val ts = c.ts(h.teamId) ?: return 0.0
-        val rate = ts.wins.toDouble() / (ts.wins + ts.losses).coerceAtLeast(1)
-        return rate - expectedRate(ts.prestige) + h.confTitles * 0.03 + h.playoffTrips * 0.04 + h.natTitles * 0.1
-    }
-
-    private fun hire(c: Career, h: HeadCoach, job: String) {
-        h.teamId = job
-        h.idleYears = 0
-        h.seat = 5
-        h.stops += CoachStop(job, c.season + 1)
-        h.countedSeason = c.season
+        c.coaches.coaches.firstOrNull { it.active && it.teamId == teamId && it.name == co.name }?.let { note(it, "${c.season}: left your staff to become a head coach") }
+        return teamId
     }
 
     /** Offseason: feuds cool with time, slower for coaches who hold grudges. */
@@ -551,7 +491,4 @@ object RivalCoaches {
         state(c).coaches.filter { !it.retired && (it.heat >= 20 || it.vsWins + it.vsLosses > 0) && it.teamId != c.userTeamId }
             .sortedWith(compareByDescending<HeadCoach> { it.heat }.thenByDescending { it.vsWins + it.vsLosses })
 
-    /** Seed for a team's coach ratings (unchanged by this feature). */
-    @Suppress("unused")
-    private fun level(c: Career, teamId: String) = TeamFactory.coachRating(c.ts(teamId)?.prestige ?: 40, c.worldSeed + c.season)
 }

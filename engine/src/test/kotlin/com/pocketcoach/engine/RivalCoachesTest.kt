@@ -66,12 +66,12 @@ class RivalCoachesTest {
     @Test
     fun everySchoolHasANamedCoachWithAPersonality() {
         val c = career("ohio-state", Role.HC)
-        val before = Honors.coachName(c, "michigan", Role.HC).first
         RivalCoaches.ensure(c)
         assertOneCoachPerSchool(c)
         val mich = RivalCoaches.coachAt(c, "michigan")!!
-        // The name the game already used for this coach (awards in older saves) is kept.
-        assertEquals(before, mich.name)
+        // The same coach the computer program has, and the one awards name.
+        assertEquals(c.league.programs["michigan"]!!.coachName, mich.name)
+        assertEquals(mich.name, Honors.coachName(c, "michigan", Role.HC).first)
         assertTrue(mich.age in 38..66 && mich.stops.isNotEmpty())
         assertTrue(c.coaches.coaches.map { it.personality }.toSet().size >= 5, "a mix of personalities")
         assertTrue(RivalCoaches.styleLine(mich).isNotBlank())
@@ -139,22 +139,20 @@ class RivalCoachesTest {
     }
 
     @Test
-    fun theCarouselFiresRetiresAndRefillsEveryJob() {
+    fun coachesFollowTheCarouselAndKeepTheirHistory() {
         val c = career("toledo", Role.HC, seed = 21)
+        RivalCoaches.ensure(c)
         var moves = 0
         repeat(3) {
             playSeason(c)
-            val fired = c.coaches.carousel.count { it.contains(" fires ") }
-            assertTrue(fired in 3..40, "a realistic number of firings: $fired")
-            assertTrue(c.coaches.openings.isNotEmpty())
             SeasonEngine.runOffseason(c, null)
-            assertTrue(c.coaches.openings.isEmpty())
             assertOneCoachPerSchool(c)
+            // Every school's coach is the computer program's coach.
+            for (t in c.teams) if (t.id != c.userTeamId) assertEquals(c.league.programs[t.id]!!.coachName, RivalCoaches.coachAt(c, t.id)!!.name)
             moves += c.coaches.carousel.size
         }
-        assertTrue(moves > 10)
-        assertTrue(c.coaches.coaches.any { it.stops.size >= 2 && it.stops.any { s -> s.exit.startsWith("Left for") && s.to >= 2026 } }, "winners move up")
-        // The whole league survives a save round trip.
+        assertTrue(moves > 10, "carousel moves $moves")
+        assertTrue(c.coaches.coaches.any { !it.active && it.stops.lastOrNull()?.exit?.isNotEmpty() == true }, "coaches leave jobs")
         val again = SaveCodec.decode(SaveCodec.encode(c))
         assertEquals(c.coaches.coaches.size, again.coaches.coaches.size)
     }
@@ -162,15 +160,15 @@ class RivalCoachesTest {
     @Test
     fun takingAJobPushesOutTheCoachAndHeRemembers() {
         val c = career("toledo", Role.HC, seed = 3)
+        RivalCoaches.ensure(c)
         playSeason(c)
-        val target = c.teams.filter { it.id != c.userTeamId && !RivalCoaches.isOpen(c, it.id) }.maxBy { it.prestige }
-        val sitting = RivalCoaches.coachAt(c, target.id)!!
+        val target = c.teams.filter { it.id != c.userTeamId }.maxBy { it.prestige }
         SeasonEngine.runOffseason(c, JobOffer(target.id, Role.HC, "test"))
         assertEquals(target.id, c.userTeamId)
         assertNull(RivalCoaches.coachAt(c, target.id))
-        assertTrue(sitting.teamId != target.id)
-        assertTrue(sitting.heat >= 20, "heat ${sitting.heat}")
-        assertTrue(sitting.notes.any { it.contains("took his job") })
+        val pushed = c.coaches.coaches.first { it.stops.any { s -> s.teamId == target.id && s.exit == "Replaced by you" } }
+        assertTrue(pushed.heat >= 20, "heat ${pushed.heat}")
+        assertTrue(pushed.notes.any { it.contains("took his job") })
         assertOneCoachPerSchool(c)
     }
 
@@ -178,11 +176,9 @@ class RivalCoachesTest {
     fun olderSaveGetsCoachesOnFirstUse() {
         val text = javaClass.classLoader!!.getResource("saves/v12-before-roster-ageing.json")!!.readText()
         val c = SaveCodec.decode(text)
-        assertEquals(16, Career.CURRENT_SAVE_VERSION)
+        assertEquals(17, Career.CURRENT_SAVE_VERSION)
         assertTrue(c.coaches.coaches.isEmpty())
-        val name = Honors.coachName(c, c.teams.first { it.id != c.userTeamId }.id, Role.HC).first
         assertOneCoachPerSchool(c.also { RivalCoaches.ensure(it) })
-        assertEquals(name, Honors.coachName(c, c.teams.first { it.id != c.userTeamId }.id, Role.HC).first)
         val again = SaveCodec.decode(SaveCodec.encode(c))
         assertEquals(c.coaches.coaches.size, again.coaches.coaches.size)
     }

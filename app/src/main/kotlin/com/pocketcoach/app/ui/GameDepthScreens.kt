@@ -145,7 +145,7 @@ internal fun GameDepthOverlay(sim: GameSim, onChanged: () -> Unit, onClose: () -
                                 maxLines = 2,
                             )
                         }
-                        Text("${p.overall}", style = PcType.title, textAlign = TextAlign.End, modifier = Modifier.padding(start = 8.dp))
+                        Text("${p.overallAt(pos)}", style = PcType.title, textAlign = TextAlign.End, modifier = Modifier.padding(start = 8.dp))
                     }
                 }
             }

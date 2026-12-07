@@ -10,8 +10,8 @@ import kotlin.random.Random
 object TeamFactory {
     fun bestDepth(players: List<Player>): Map<Position, List<Int>> =
         Position.entries.associateWith { pos ->
-            players.filter { it.position == pos }
-                .sortedWith(compareBy<Player> { it.injured }.thenByDescending { it.overall })
+            players.filter { it.plays(pos) }
+                .sortedWith(compareBy<Player> { it.injured }.thenByDescending { it.overallAt(pos) })
                 .map { it.id }
         }
 

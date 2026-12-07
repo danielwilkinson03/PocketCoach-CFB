@@ -66,7 +66,8 @@ object WeekPlanner {
             val rested = p.id in c.prep.rested
             var injuryWeeks = 0
             val practice = Development.practiceFactor(days, Development.focusCovers(c.prep.focus, p.position.group), rested)
-            val r = Development.growWeek(p, practice, growth, rng).ratings
+            // A player new to his position keeps learning it in practice (and on game day, even when rested).
+            val grown = PositionChanges.learn(Development.growWeek(p, practice, growth, rng), if (rested) PositionChanges.WEEK_LEARN / 2 else PositionChanges.WEEK_LEARN)
             if (!rested) {
                 val injuryRisk = days.sumOf { it.injury } * (110 - p.ratings.injury) / 60.0 * injuryFactor
                 if (rng.nextDouble() < injuryRisk) {
@@ -74,7 +75,7 @@ object WeekPlanner {
                     injured += "${p.name} (${p.position.label}) hurt in practice, out $injuryWeeks week${if (injuryWeeks > 1) "s" else ""}."
                 }
             }
-            p.copy(ratings = r, energy = projectedEnergy(c, p), injuryWeeks = injuryWeeks)
+            p.copy(ratings = grown.ratings, learning = grown.learning, energy = projectedEnergy(c, p), injuryWeeks = injuryWeeks)
         }.toMutableList()
         if (injured.isNotEmpty()) {
             c.news.addAll(0, injured)
@@ -186,7 +187,7 @@ object WeekPlanner {
         val ids = c.depth[pos] ?: emptyList()
         val byId = c.roster.associateBy { it.id }
         val listed = ids.mapNotNull { byId[it] }
-        return listed + c.roster.filter { it.position == pos && it.id !in ids }
+        return listed + c.roster.filter { it.plays(pos) && it.id !in ids }
     }
 
     fun warnings(c: Career): List<String> {
@@ -221,9 +222,12 @@ object WeekPlanner {
         val injuryFactor = Facilities.gameInjuryFactor(c)
         c.roster = c.roster.map { p ->
             val starter = p.id in starterIds
-            var energy = if (starter) max(40, p.energy - 30) else max(60, p.energy - 8)
+            // A two-way player who starts on both sides plays twice the snaps: more wear, more injury risk.
+            val bothWays = starter && p.twoWay != null && ordered(c, p.twoWay).filter { !it.injured }.take(RosterGen.startersAt(p.twoWay)).any { it.id == p.id } &&
+                ordered(c, p.position).filter { !it.injured }.take(RosterGen.startersAt(p.position)).any { it.id == p.id }
+            var energy = if (bothWays) max(35, p.energy - 42) else if (starter) max(40, p.energy - 30) else max(60, p.energy - 8)
             var injury = p.injuryWeeks
-            if (starter && injury == 0 && rng.nextDouble() < 0.018 * (110 - p.ratings.injury) / 50.0 * injuryFactor) {
+            if (starter && injury == 0 && rng.nextDouble() < 0.018 * (if (bothWays) 1.5 else 1.0) * (110 - p.ratings.injury) / 50.0 * injuryFactor) {
                 injury = 1 + rng.nextInt(4)
                 hurt += p.id
                 injuries += "${p.name} (${p.position.label}) injured in the game, out $injury week${if (injury > 1) "s" else ""}."

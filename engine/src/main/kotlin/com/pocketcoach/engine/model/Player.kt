@@ -101,10 +101,20 @@ data class Player(
     val height: Int = 0,
     val weight: Int = 0,
     val jersey: Int = 0,
+    /** Technique points still to learn after an offseason position change (0 = knows his position). Save v13+. */
+    val learning: Int = 0,
+    /** The position he played before his latest position change, if any. Save v13+. */
+    val movedFrom: Position? = null,
+    /** A rare two-way player also plays this position on the other side of the ball. Save v13+. */
+    val twoWay: Position? = null,
 ) {
     val name: String get() = "$firstName $lastName"
     val shortName: String get() = "${firstName.first()}. $lastName"
     val overall: Int get() = Overall.of(position, ratings)
+    /** How good he is at [pos] (his own position, or a two-way player's second one). */
+    fun overallAt(pos: Position): Int = if (pos == position) overall else Overall.of(pos, ratings)
+    /** Does he play [pos] (his position, or his second position as a two-way player)? */
+    fun plays(pos: Position): Boolean = position == pos || twoWay == pos
     val injured: Boolean get() = injuryWeeks > 0
 }
 

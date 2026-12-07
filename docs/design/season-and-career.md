@@ -88,6 +88,16 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - **2026 playoff bids**: Power 4 champions, the highest-ranked Group of Six team (champion or not), Notre Dame if top 12, then at-large; straight seeding.
 - Teams that miss the playoff but have 6+ wins go to bowls.
 
+## Position changes and two-way players
+Decided (Daniel, December 2026): position changes happen **only in the offseason**, and two-way players are allowed but **rare, like real life**.
+- **When**: from "Keep your players" through spring practice (Position changes button on the offseason screen, or a player's card). Undo is allowed until spring ends. Seniors, players in the portal and juniors leaving for the draft can't move.
+- **Which moves**: only between positions that use similar skills (corner to safety, safety to linebacker, receiver to corner or tight end, tight end to the line, defensive line to offensive line, quarterback to receiver, kicker to punter and so on). Each is a natural move, a good fit or a big change. A coordinator only moves players on his own side of the ball; the head coach can move anyone.
+- **New ratings**: the player keeps his body (speed, strength, size). The new spot's techniques start at his talent minus a gap for the fit (natural 2, good 6, big change 11 points), and his potential moves with him.
+- **Learning curve**: on day one he is 5 / 10 / 15 technique points short of that. Spring practice teaches 6 (9 if the spring focus covers his new group), each practice week of the season teaches 2 (1 when rested). Natural moves are learned by the end of spring, good fits a couple of weeks into the season, big changes about five weeks in.
+- **Playing time**: he lands on the new depth chart where his learned rating puts him. A backup who wins a starting job is happy (less likely to transfer); a starter moved to a backup role is upset (more likely to enter the portal).
+- **Two-way players**: head coach only, one per roster, between a position and a related one on the other side of the ball. Only a star (85+ overall, stamina 88+) and rare athlete qualifies (speed 92+ and agility 90+ for skill spots, strength 92+ with quick feet for linemen), and he must rate 75+ at the second spot. That is about one strong program in five. He is on both depth charts, his second position grows at half speed, and starting on both sides costs extra energy and raises his injury risk by half.
+- Computer-run teams don't move players in this version.
+
 ## Dynasty
 - Unlimited seasons. Players graduate, leave for the pros or transfer; new recruits arrive.
 - Career history screen: record by year, titles, jobs held, players sent to the pros.

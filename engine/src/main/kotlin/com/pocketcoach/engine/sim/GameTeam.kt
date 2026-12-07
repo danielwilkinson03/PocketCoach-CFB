@@ -99,7 +99,7 @@ class GameTeam(
     /** Everyone at [pos] in this game's order: the depth chart first, then anyone it leaves out. */
     fun depthOrder(pos: Position): List<Player> {
         val listed = gameDepth[pos] ?: emptyList()
-        return listed.mapNotNull { byId[it] } + players.filter { it.position == pos && it.id !in listed }
+        return listed.mapNotNull { byId[it] } + players.filter { it.plays(pos) && it.id !in listed }
     }
 
     /** The starters on this game's depth chart, as listed: healthy players in order, ignoring any resting. */
@@ -133,7 +133,7 @@ class GameTeam(
     val punter get() = starter(Position.P)
 
     val offenseRating: Int
-        get() = ((qb.overall * 3 + rb.overall + wrs.sumOf { it.overall } + tes.first().overall + ol.sumOf { it.overall }) / 13.0).toInt()
+        get() = ((qb.overallAt(Position.QB) * 3 + rb.overallAt(Position.RB) + wrs.sumOf { it.overallAt(Position.WR) } + tes.first().overallAt(Position.TE) + ol.sumOf { it.overallAt(Position.OL) }) / 13.0).toInt()
     val defenseRating: Int
-        get() = ((dl.sumOf { it.overall } + lbs.sumOf { it.overall } + cbs.take(2).sumOf { it.overall } + safeties.sumOf { it.overall }) / 11.0).toInt()
+        get() = ((dl.sumOf { it.overallAt(Position.DL) } + lbs.sumOf { it.overallAt(Position.LB) } + cbs.take(2).sumOf { it.overallAt(Position.CB) } + safeties.sumOf { it.overallAt(Position.S) }) / 11.0).toInt()
 }

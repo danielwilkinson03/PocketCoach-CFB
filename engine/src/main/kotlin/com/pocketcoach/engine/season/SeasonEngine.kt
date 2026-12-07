@@ -620,6 +620,8 @@ object SeasonEngine {
     /** Spring game, roster turnover and growth, then the NFL Draft (late April). */
     fun finishSpring(c: Career, springFocus: Focus) {
         val rng = Random(c.worldSeed + c.season * 37L)
+        // Players who changed positions learn most of the new spot in spring ball.
+        PositionChanges.springLearning(c, springFocus).take(4).forEach { c.news.add(0, it) }
         advanceRoster(c, rng, springFocus)
         c.depth = TeamFactory.bestDepth(c.roster).mapValues { it.value.toMutableList() }.toMutableMap()
         val star = c.roster.filter { it.year == ClassYear.FR }.maxByOrNull { it.overall }
@@ -630,6 +632,8 @@ object SeasonEngine {
     /** After draft night: the new season begins. */
     fun startNextSeason(c: Career) {
         Pros.finishDraft(c)
+        // Last offseason's position changes can no longer be undone.
+        c.positionMoves.clear()
         // New season, new roster: last year's film still counts, but less.
         c.userFilm = c.userFilm?.faded(0.5)
         c.season++
@@ -651,7 +655,11 @@ object SeasonEngine {
             }
         }
         val dev = Staff.developmentBonus(c) + Facilities.offseasonGrowthBonus(c)
-        val grown = staying.map { val g = grow(it, rng); if (it.position.group in springFocus.groups || dev > 0) boostGrowth(g, it, (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev) else g }.toMutableList()
+        val grown = staying.map {
+            val g = grow(it, rng)
+            val b = if (it.position.group in springFocus.groups || dev > 0) boostGrowth(g, it, (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev) else g
+            PositionChanges.shareGrowth(it, b)
+        }.toMutableList()
         // Signed recruits and incoming transfers.
         val newcomers = Recruiting.incoming(c)
         for (p in newcomers) {

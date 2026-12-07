@@ -61,6 +61,17 @@ The side you don't control is run by an AI coordinator with its own ratings and 
 - Coordinators who perform well get HC offers. HCs can be offered bigger jobs.
 - As HC, your coordinators may leave for HC jobs elsewhere; you hire replacements from a pool of AI coaches (ratings, scheme, salary vs. staff budget).
 
+## Contracts and buyouts
+Built in `season/Contracts.kt` (save version 13, `Career.contracts`).
+- **Every job has a contract**: salary ($K a year), years, a guarantee (share of the remaining salary the school pays if it fires you) and a leaving buyout (share of the remaining salary you owe to leave early; it shrinks as years run down).
+- **Pay follows the real 2025 market**: top head coaches $10-13M, typical Power 4 head coaches $4-7M, Group of 5 head coaches $0.6-2.5M; Power 4 coordinators $1-3M, Group of 5 coordinators $200-600K. Set by school prestige and league, then reputation (x0.8 at 0 to x1.2 at 100). Head coaches sign 4-6 years (6 at blue bloods), coordinators 2-3.
+- **Season end**: you're paid the season's salary and a year comes off. Fired: you collect the guaranteed share of what's left. A deal that runs out with a hot seat of 60+ (or a season grade under 35) is not renewed and you must find a job (not on "Firing off").
+- **Extensions**: after a season graded 70+, with an expiring or last-year deal, or when a bigger school (or a head coaching job, for a coordinator) calls and the hot seat is under 50, your school offers an extension. A counter to a rival offer comes within 95% of its salary. On the carousel you choose to sign it or keep your deal when staying.
+- **Negotiating**: one try per job offer: more money (+15%), more security (+1 year, +10% guaranteed) or both. Leverage = reputation vs. the school's prestige, other offers in hand, last season's grade (less when fired). Outcomes: full yes, halfway, hold firm; asking for both with weak leverage can get the offer pulled. Results are fixed per save (no reloading for a better roll).
+- **Buyouts when moving**: a school at or above your current prestige (minus 5), or a head coaching job for a coordinator, pays your buyout. Taking a smaller job, you pay it out of your career earnings.
+- **Job security**: years of guaranteed money buy up to 5 extra hot-seat points before a hot-seat firing (Normal and Ruthless). Missed-goal firings are unchanged.
+- Career earnings show on the Career tab.
+
 ## Facilities
 
 Approved December 2026. Each school has five facility areas, each with a level (1 to 5 stars) and a condition that wears down 5-9% a year (rivals keep building, so standing still means slipping):

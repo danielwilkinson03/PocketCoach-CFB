@@ -42,7 +42,7 @@ enum class CampGroup(val label: String, val positions: Set<Position>) {
 @Serializable
 class CampPlan(val kind: CampKind = CampKind.MEGA, val state: String = "", val group: CampGroup = CampGroup.QB)
 
-/** Your program's recruiting ground, kept across seasons (save version 16). */
+/** Your program's recruiting ground, kept across seasons (save version 17). */
 @Serializable
 class TrailState(
     /** The school these pipelines belong to; they are rebuilt from the data pack after a job change. */

@@ -1,7 +1,6 @@
 package com.pocketcoach.engine.season
 
 import com.pocketcoach.engine.data.RosterGen
-import com.pocketcoach.engine.model.ClassYear
 import com.pocketcoach.engine.model.Morale
 import com.pocketcoach.engine.model.Overall
 import com.pocketcoach.engine.model.Player
@@ -160,7 +159,7 @@ object PositionChanges {
         val st = Recruiting.state(c)
         return when {
             !windowOpen(c) -> "Position changes happen in the offseason, before spring practice ends."
-            p.year == ClassYear.SR -> "He's a senior and is moving on."
+            !FifthYears.hasYearLeft(p, FifthYears.movingOn(c)) -> "He's out of eligibility and moving on."
             p.id in st.departing -> "He's in the transfer portal."
             p.id in Pros.declaredJuniorIds(c) -> "He's leaving for the NFL Draft."
             moveThisOffseason(c, p.id) != null -> "He already changed positions this offseason (undo it first)."
@@ -202,7 +201,8 @@ object PositionChanges {
         val fit = moves[p.position]?.get(to) ?: return null
         val m = moved(p, to, fit)
         val learned = learnedOverall(m)
-        val rivals = c.roster.filter { it.id != p.id && (it.position == to || it.twoWay == to) && it.year != ClassYear.SR && it.id !in Recruiting.state(c).departing }
+        val gone = c.roster.filter { !FifthYears.hasYearLeft(it, FifthYears.movingOn(c)) }.map { it.id }.toSet()
+        val rivals = c.roster.filter { it.id != p.id && (it.position == to || it.twoWay == to) && it.id !in gone && it.id !in Recruiting.state(c).departing }
             .map { if (it.position == to) learnedOverall(it) else it.overallAt(to) }
         val spot = rivals.count { it > learned } + 1
         return MovePreview(to, fit, m.overall, learned, m.potential, spot, rivals.size + 1, spot <= startersFor(to), isStarter(c, p))
@@ -276,7 +276,7 @@ object PositionChanges {
         return when {
             c.role != Role.HC -> "Only the head coach can make a player go both ways."
             !windowOpen(c) -> "Two-way roles are set in the offseason."
-            p.year == ClassYear.SR || p.id in Recruiting.state(c).departing || p.id in Pros.declaredJuniorIds(c) -> "He won't be on next year's roster."
+            !FifthYears.hasYearLeft(p, FifthYears.movingOn(c)) || p.id in Recruiting.state(c).departing || p.id in Pros.declaredJuniorIds(c) -> "He won't be on next year's roster."
             second !in twoWayOptions(p) -> "${p.position.label} to ${second.label} isn't a two-way pairing."
             other != null -> "${other.name} is already your two-way player. One per roster: it's that rare."
             p.learning > 0 -> "He's still learning ${p.position.label}."

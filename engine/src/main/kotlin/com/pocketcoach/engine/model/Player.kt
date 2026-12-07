@@ -83,6 +83,7 @@ data class Player(
     val lastName: String,
     val position: Position,
     val year: ClassYear,
+    /** Unused since the NCAA's 2026 five-in-five rule ended redshirts; kept so old saves load. */
     val redshirted: Boolean = false,
     val homeState: String,
     val ratings: Ratings,
@@ -107,6 +108,8 @@ data class Player(
     val movedFrom: Position? = null,
     /** A rare two-way player also plays this position on the other side of the ball. Save v20+. */
     val twoWay: Position? = null,
+    /** A senior playing his fifth and last season (NCAA five-in-five rule, see [Eligibility]). */
+    val fifthYear: Boolean = false,
 ) {
     val name: String get() = "$firstName $lastName"
     val shortName: String get() = "${firstName.first()}. $lastName"
@@ -116,6 +119,49 @@ data class Player(
     /** Does he play [pos] (his position, or his second position as a two-way player)? */
     fun plays(pos: Position): Boolean = position == pos || twoWay == pos
     val injured: Boolean get() = injuryWeeks > 0
+    /** "SR", or "5th" for a senior in his fifth season. */
+    val classLabel: String get() = if (fifthYear && year == ClassYear.SR) "5th" else year.label
+}
+
+/**
+ * College eligibility under the NCAA's age-based model, adopted June 23, 2026: five seasons to play five. There are
+ * no redshirts, no four-game limit and no medical hardship waivers any more; every season on a roster counts, played
+ * or not. A player runs FR, SO, JR, SR, then a fifth season as a senior ([Player.fifthYear]).
+ *
+ * After his fourth season a senior chooses: the NFL Draft, a fifth season, or moving on (graduating). Starters
+ * usually come back; deep backups often move on.
+ */
+object Eligibility {
+    /** Seasons he can still play after this one. */
+    fun seasonsLeftAfter(p: Player): Int = when (p.year) {
+        ClassYear.FR -> 4; ClassYear.SO -> 3; ClassYear.JR -> 2; ClassYear.SR -> if (p.fifthYear) 0 else 1
+    }
+
+    /** This is his last college season. */
+    fun finalSeason(p: Player) = seasonsLeftAfter(p) == 0
+
+    /** A senior in his fourth season, with a fifth still to use. */
+    fun fourthYearSenior(p: Player) = p.year == ClassYear.SR && !p.fifthYear
+
+    /** Old enough for the NFL Draft and still able to come back to school: a junior or a fourth-year senior. */
+    fun draftChoice(p: Player) = p.year == ClassYear.JR || fourthYearSenior(p)
+
+    /**
+     * Chance a fourth-year senior who isn't turning pro comes back for his fifth season, by where he sits on the depth
+     * chart: 0 = a starter, 1 = second string, 2 = deeper.
+     */
+    fun returnChance(depthTier: Int): Double = when (depthTier) { 0 -> 0.85; 1 -> 0.65; else -> 0.4 }
+
+    /** Next season's class: up one year, or a senior's fifth season. */
+    fun nextClass(p: Player): Player = when (p.year) {
+        ClassYear.FR -> p.copy(year = ClassYear.SO)
+        ClassYear.SO -> p.copy(year = ClassYear.JR)
+        ClassYear.JR -> p.copy(year = ClassYear.SR)
+        ClassYear.SR -> p.copy(fifthYear = true)
+    }
+
+    /** Fraction of the data pack's listed seniors who are already in their fifth season (the free data doesn't say). */
+    const val PACK_FIFTH_YEAR_SHARE = 0.4
 }
 
 object Overall {

@@ -154,9 +154,9 @@ class SeasonRecord(
     /** Reputation before and after this season (-1 in older saves). */
     val reputationBefore: Int = -1,
     val reputationAfter: Int = -1,
-    /** Final AP-style rank (0 = unranked, or a save from before save version 18). */
+    /** Final AP-style rank (0 = unranked, or a save from before save version 19). */
     val rank: Int = 0,
-    /** Won the conference title (false in saves before version 18; [finish] still says so when it was the best result). */
+    /** Won the conference title (false in saves before version 19; [finish] still says so when it was the best result). */
     val confChampion: Boolean = false,
 )
 
@@ -229,6 +229,8 @@ class Career(
     var regularWeeks: Int = 12,
     /** Recruiting, portal and NIL for the current cycle (save version 2+). */
     var recruiting: RecruitingState? = null,
+    /** Recruiting pipelines, feeder high schools and the summer camp plan (save version 18+). Built on first use. */
+    var trail: TrailState = TrailState(),
     var offseasonStep: OffseasonStep = OffseasonStep.NONE,
     /** Your coaching staff (save version 2+); empty in older saves until the next season starts. */
     var staff: MutableList<Coach> = mutableListOf(),
@@ -265,13 +267,13 @@ class Career(
     var rulebook: Rulebook = Rulebook(),
     /** Your contract, career earnings and any extension on the table (save version 13+; built on first use). */
     var contracts: ContractState = ContractState(),
-    /** Homecoming, color-out and pregame-show picks for this season (save version 14+). */
+    /** Homecoming, color-out and pregame-show picks for this season (save version 18+). */
     var atmosphere: AtmosphereState = AtmosphereState(),
-    /** Every computer team's roster, signing class and head coach (save version 16+); built from the data pack when empty. */
+    /** Every computer team's roster, signing class and head coach (save version 18+); built from the data pack when empty. */
     var league: LeagueState = LeagueState(),
-    /** Weekly 0-100 film grades for your players (save version 17+); starts empty. */
+    /** Weekly 0-100 film grades for your players (save version 18+); starts empty. */
     var film: FilmRoom = FilmRoom(),
-    /** The season you announced as your last (0 = none). Save version 18+. */
+    /** The season you announced as your last (0 = none). Save version 19+. */
     var farewellSeason: Int = 0,
     /** Moments from the farewell tour, for the yearbook. */
     var farewellNotes: MutableList<String> = mutableListOf(),
@@ -290,7 +292,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 18
+        const val CURRENT_SAVE_VERSION = 19
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

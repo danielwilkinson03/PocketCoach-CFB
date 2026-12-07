@@ -167,11 +167,11 @@ class InterviewsTest {
         assertEquals("Athletic director", Interviews.interviewer(interviewFor(c, "oregon", Role.HC)))
     }
 
-    /** A save written by version 13 (before interviews) at the carousel keeps its offers as firm offers. */
+    /** A save written by version 14 (before interviews) at the carousel keeps its offers as firm offers. */
     @Test
-    fun versionThirteenSaveAtTheCarouselKeepsItsOffers() {
-        val text = javaClass.classLoader!!.getResource("saves/v13-carousel.json")!!.readText()
-        assertTrue(text.contains("\"saveVersion\":13"))
+    fun versionFourteenSaveAtTheCarouselKeepsItsOffers() {
+        val text = javaClass.classLoader!!.getResource("saves/v14-carousel.json")!!.readText()
+        assertTrue(text.contains("\"saveVersion\":14"))
         val c = SaveCodec.decode(text)
         assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
         assertTrue(c.offers.isNotEmpty())
@@ -181,10 +181,10 @@ class InterviewsTest {
         assertEquals(pick.teamId, c.userTeamId)
     }
 
-    /** Writes the v13 fixture (run once with WRITE_V13_SAVE=1). */
+    /** Writes the v14 fixture (run once with WRITE_V14_SAVE=1). */
     @Test
-    fun writeVersionThirteenFixture() {
-        if (System.getenv("WRITE_V13_SAVE") != "1") return
+    fun writeVersionFourteenFixture() {
+        if (System.getenv("WRITE_V14_SAVE") != "1") return
         var c: Career
         var seed = 3L
         do {
@@ -197,7 +197,7 @@ class InterviewsTest {
         val offers = JsonArray(obj["offers"]!!.let { it as JsonArray }.map { o ->
             JsonObject(o.jsonObject - "status" - "interview" - "reach")
         })
-        val out = JsonObject(obj + ("offers" to offers) + ("saveVersion" to JsonPrimitive(13)))
-        File("src/test/resources/saves/v13-carousel.json").writeText(out.toString())
+        val out = JsonObject(obj + ("offers" to offers) + ("saveVersion" to JsonPrimitive(14)))
+        File("src/test/resources/saves/v14-carousel.json").writeText(out.toString())
     }
 }

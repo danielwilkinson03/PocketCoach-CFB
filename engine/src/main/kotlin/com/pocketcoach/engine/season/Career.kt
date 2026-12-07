@@ -137,7 +137,7 @@ class JobOffer(
     var terms: ContractTerms? = null,
     /** The result of contract talks, once you've negotiated (one try per offer). */
     var talks: String = "",
-    /** Save version 14+: an interview comes before the offer ([Interviews]). Older offers were firm offers. */
+    /** Save version 15+: an interview comes before the offer ([Interviews]). Older offers were firm offers. */
     var status: OfferStatus = OfferStatus.OFFERED,
     var interview: InterviewResult? = null,
     /** A school above your usual range that will only hire you after a great interview. */
@@ -264,6 +264,8 @@ class Career(
     var honors: HonorsState = HonorsState(),
     /** Your contract, career earnings and any extension on the table (save version 13+; built on first use). */
     var contracts: ContractState = ContractState(),
+    /** Homecoming, color-out and pregame-show picks for this season (save version 14+). */
+    var atmosphere: AtmosphereState = AtmosphereState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -277,7 +279,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 14
+        const val CURRENT_SAVE_VERSION = 15
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

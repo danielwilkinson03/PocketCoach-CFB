@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">PocketCoach CFB</string>
+    <string name="widget_description">Your season, next game and Daily Moment streak</string>
 </resources>

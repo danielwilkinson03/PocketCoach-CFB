@@ -215,8 +215,10 @@ object Media {
         val rng = Random(c.worldSeed + c.season * 331L + c.week * 17L)
         val opp = c.info(ctx.oppId).school
         val questions = mutableListOf(resultQuestion(c, ctx, opp))
-        val extras = listOfNotNull(playerQuestion(c, ctx), nextGameQuestion(c), hotSeatQuestion(c), recruitingQuestion(c))
-        extras.shuffled(rng).firstOrNull()?.let { questions += it }
+        // Rivalry week starts at this podium: the rivalry question always comes up.
+        val rivalryNext = c.userGameThisWeek()?.let { it.rivalry.isNotBlank() && it.label.isEmpty() } == true
+        if (rivalryNext) nextGameQuestion(c)?.let { questions += it }
+        else listOfNotNull(playerQuestion(c, ctx), nextGameQuestion(c), hotSeatQuestion(c), recruitingQuestion(c)).shuffled(rng).firstOrNull()?.let { questions += it }
         c.media.press = PressConference("After ${if (ctx.won) "beating" else "losing to"} $opp, ${ctx.us}-${ctx.them}", questions)
     }
 
@@ -311,12 +313,36 @@ object Media {
             winHotSeat = -5, winReputation = 4, winRecruiting = 20,
             loseHotSeat = 6, loseReputation = -2, loseChemistry = -2,
         )
+        if (next.rivalry.isNotBlank()) return rivalryQuestion(c, next, oppId, boast)
         return PressQuestion(
-            NATIONAL, if (next.rivalry.isNotBlank()) "${next.rivalry} is next. What does $opp mean to you?" else "No. $oppRank $opp is next. Thoughts?",
+            NATIONAL, "No. $oppRank $opp is next. Thoughts?",
             listOf(
                 PressAnswer("It's just another game", "Nothing changes.", quote = "It's the next game on the schedule."),
                 PressAnswer("We're going to beat them", "Your team is fired up, but so are they. Win: big boost. Lose: it hurts.", chemistry = 3, pledge = boast, firesUpOpponent = true, quote = boast.text),
                 PressAnswer("Huge respect for them", "Classy. Small reputation boost.", reputation = 1, quote = "Huge respect for $opp and their program."),
+            ),
+        )
+    }
+
+    /** Hate week at the podium: the question is about the real series, the streak or the trophy. */
+    private fun rivalryQuestion(c: Career, next: ScheduledGame, oppId: String, boast: Pledge): PressQuestion {
+        val us = c.userTeamId
+        val opp = c.info(oppId).school
+        val s = Rivalries.series(c, us, oppId)
+        val text = when {
+            s != null && s.trophy.isNotEmpty() && s.holder == oppId -> "It's ${next.rivalry} week, and the ${s.trophy} is in $opp's trophy case. What's the message?"
+            s != null && s.streak >= 2 && s.streakTeam == oppId -> "$opp has won ${s.streak} straight in the ${next.rivalry}. How do you end that?"
+            s != null && s.streak >= 2 && s.streakTeam == us -> "You've won ${s.streak} straight against $opp. Do they still count as a rival?"
+            else -> "${next.rivalry} week is here. What does $opp mean to this program?"
+        }
+        val dig = if (s != null && s.streak >= 2 && s.streakTeam == us) "It's only a rivalry if they win once in a while" else "We're going to beat them"
+        return PressQuestion(
+            NATIONAL, text,
+            listOf(
+                PressAnswer(dig, "Your team is fired up, but so are they. Win: big boost. Lose: it hurts.", chemistry = 3, pledge = boast, firesUpOpponent = true, quote = if (dig == "We're going to beat them") boast.text else "$dig."),
+                PressAnswer("This one is for our fans", "Fans and recruits love it. Small hot seat and recruiting boost.", hotSeat = -1, recruiting = 10, quote = "This game belongs to our fans. We know what it means to them."),
+                PressAnswer("Huge respect for them", "Classy. Small reputation boost.", reputation = 1, quote = "Huge respect for $opp and their program."),
+                PressAnswer("It's just another game", "Nothing changes.", quote = "It's the next game on the schedule."),
             ),
         )
     }
@@ -681,7 +707,7 @@ object Media {
         return ids
     }
 
-    private fun boostRecruits(c: Career, all: Int, playingTime: Int) {
+    internal fun boostRecruits(c: Career, all: Int, playingTime: Int) {
         if (all == 0 && playingTime == 0) return
         val st = c.recruiting ?: return
         for (p in st.prospects) {

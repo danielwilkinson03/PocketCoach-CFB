@@ -122,7 +122,8 @@ class QaHonorsNewsRegressionTest {
                             val p = c.roster.first { it.id == pid }
                             r.seniorDayChecks++
                             val starters = WeekPlanner.ordered(c, p.position).take(RosterGen.startersAt(p.position)).map { it.id }
-                            if (pid !in starters) r.problem("Senior Day starter benched by the automatic lineup: ${p.name}")
+                            // A senior hurt in practice that week is rightly moved down; only a healthy one must stay in.
+                            if (pid !in starters && !p.injured) r.problem("Senior Day starter benched by the automatic lineup: ${p.name}")
                         }
                         val sim = GameSim(SeasonEngine.gameSetup(c, PlayMode.QUICK_SIM, true, true))
                         sim.simToEnd()

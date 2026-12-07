@@ -33,8 +33,18 @@ Each tile shows a one-line status (for example "Plan set: Normal / Hard / Normal
 ## Depth chart
 - A vertical list per position group, large rows dragged with the thumb.
 - Each row: name, class year, overall rating, energy, injury tag, morale face.
-- **Best lineup** button auto-sorts by rating, skipping injured players.
+- **Best lineup** button auto-sorts by rating, moving players who are out to the bottom (a questionable starter keeps his spot).
 - Warnings when a starter is injured or very tired.
+
+## Injuries and the injury report
+- Built in `engine/.../model/Injury.kt` (injury kinds and report tags), `sim/InjuryDice.kt` (which injury and how long), `season/Injuries.kt` (report, trainer, play-or-sit, opponent report) and `GameSim` (injuries during games, `GameSetup.injuries`).
+- **Real injury kinds** with real timelines: knocks (shaken up, stinger, cramps, bruise) that cost a few plays, sprains and strains (ankle 1-3 weeks, high ankle 3-6, hamstring 1-4, MCL 2-6, shoulder 1-4...), fractures (collarbone 6-10, hand 2-5, foot 6-10), and season-ending tears (ACL, Achilles). Some positions get some injuries more (QB shoulders, linemen's hands and backs, skill players' hamstrings).
+- **During games**, both teams: about 1.2 players per team per game leave hurt (roughly half only for a few plays, about 0.7 miss later games), near the NCAA Injury Surveillance Program's game rates. Ball carriers, big hits and sacks are riskier; the weight room lowers the user's rate. A hurt player sits ("questionable to return", then back in or ruled out); his backup plays. The clock stops for the injury and restarts on the ready signal.
+- **Concussion protocol**: a concussed player is out for the rest of the game (college rule), then works through the five steps (rest, light exercise, drills, non-contact, full contact). Usually 1-2 weeks; each extra concussion in a season takes longer. Only the doctors clear him.
+- **Availability report** (all FBS since 2025): probable (a knock last game, plays at 97%), questionable (one week left on a sprain or strain), doubtful (two weeks left), out. Questionable and doubtful players can **play hurt**: at about 91% / 82% with a 15% / 32% chance (less for sturdy players) of a setback of 1-2 more weeks. The user picks Play him, Sit him or Trainers decide (they play questionable players 60% of the time, doubtful 20%). Role limits apply (OC offense, DC defense).
+- **Head trainer's estimate**: a range of weeks that a better training room makes sharper.
+- **Opponent report**: each computer team's injuries are rolled week by week from the save's seed (about 3-4 players listed a week), so long injuries carry over, and they really miss your game.
+- Older saves: earlier injuries show as "Undisclosed" and stay out until healed.
 
 ## Film grades (December 2026)
 - After every game the staff grade the film: every player on your team gets a 0-100 grade (60s average, 70s good, 80s very good, 90+ elite, under 50 a rough day). Graded snap by snap from what happened on each play (blocks held or beaten, routes won, throws on target, tackles, pass breakups, penalties), with better players winning more reps. Grading uses its own dice, so it never changes a game.
@@ -63,7 +73,7 @@ Owner's call (December 2026): captains steady chemistry, with no big penalty and
   - talk to the best unhappy teammate once a week so he plays without the upset penalty that week.
 - Captains call the players-only meeting event.
 - **Injuries never cost leadership**: a hurt captain still counts in full. Nothing about captains is random during the season.
-- Old saves hold their vote the first time they load (save version 20).
+- Old saves hold their vote the first time they load (save version 23).
 
 ## Role limits
 - **Head coach:** controls all four tiles for the whole team.

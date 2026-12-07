@@ -68,7 +68,7 @@ Every player has one personality, shown on his profile (and on a recruit's page 
 - **Film junkie** (11%): grows about 15% faster in in-season practice.
 - **Coaster** (10%): grows about 15% slower; slightly likelier to transfer.
 - **Team first** (12%): only upset about playing time when 10+ overall better than the starter (normal is 5), ignores criticism at the podium, rarely transfers.
-- **Leader** (8%): a happy starting leader adds 1 team chemistry after each game (at most 2 a week); leaders call the players-only meeting event; grows a touch faster.
+- **Leader** (8%): a happy starting leader adds 1 team chemistry after each game (at most 2 a week); leaders call the players-only meeting event. Growth factors average out to 1.0 across the country, so long careers stay balanced.
 - **Hothead** (9%): upset when 3+ better than the starter; criticized at the podium, he fires back (-2 team chemistry).
 - **Diva** (8%): upset sitting behind anyone rated lower; praised at the podium, the room loses 1 chemistry; most likely to enter the portal.
 

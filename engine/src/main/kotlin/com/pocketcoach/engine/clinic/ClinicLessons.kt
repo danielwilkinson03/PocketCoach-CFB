@@ -1271,7 +1271,7 @@ object ClinicLessons {
             ClinicPage(
                 "What each one does",
                 listOf(
-                    "Film junkie: grows about 15% faster in practice. Coaster: about 15% slower. Leader: a touch faster.",
+                    "Film junkie: grows about 15% faster in practice. Coaster: about 15% slower. Across a whole roster these even out, so no team gets a free boost.",
                     "Team first: only upset about playing time if he is clearly better (10+ overall) than the starter, shrugs off criticism at the podium, and rarely enters the portal.",
                     "Leader: when he starts and is happy, team chemistry rises each week (up to 2 leaders count). He is the one who calls players-only meetings.",
                     "Hothead: upset sooner when benched (3+ overall better than the starter), and if you criticize him in a press conference he fires back, costing a little team chemistry.",

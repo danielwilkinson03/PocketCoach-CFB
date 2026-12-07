@@ -50,10 +50,10 @@ class OffseasonTest {
         val c = SeasonEngine.newCareer(pack, CareerMode.PICK_ANY, "ohio-state", Role.HC, Difficulty.NORMAL, 21)
         val st = Recruiting.state(c)
         assertTrue(st.prospects.size >= 400, "a national prospect pool")
-        assertTrue(st.prospects.none { it.origin == com.pocketcoach.engine.season.RecruitOrigin.HIGH_SCHOOL && it.scouted > 0 }, "high school ratings hidden until scouted (JUCO film and academy tape start partly scouted)")
+        assertTrue(st.prospects.none { it.origin == com.pocketcoach.engine.season.RecruitOrigin.HIGH_SCHOOL && it.scouted > 0 && !it.campAttended }, "high school ratings hidden until scouted or seen at your camp (JUCO film and academy tape start partly scouted)")
         assertEquals(2, c.staff.size, "head coach has an OC and a DC")
         // The user works a few prospects by hand in week 1.
-        val target = st.prospects.first { it.stars == 5 }
+        val target = st.prospects.first { it.stars == 5 && !it.campAttended }
         assertNull(Recruiting.canAct(c, target, RecruitAction.SCOUT))
         Recruiting.act(c, target, RecruitAction.SCOUT)
         assertEquals(1, target.scouted)

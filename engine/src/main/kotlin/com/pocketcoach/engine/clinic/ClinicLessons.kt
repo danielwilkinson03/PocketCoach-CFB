@@ -164,7 +164,7 @@ object ClinicLessons {
                 listOf(
                     "Both clocks run in real time. The play clock ticks while you choose, and the game clock keeps running when college rules say it would.",
                     "If the play clock hits zero it's a delay of game. Your phone pulses like a heartbeat in the last 5 seconds.",
-                    "Pick fast to save clock when you're behind. Use Milk clock tempo to burn it when you're ahead.",
+                    "Pick fast to save clock when you're behind. Use Snap at :03 to burn it when you're ahead.",
                 ),
             ),
             ClinicPage(
@@ -186,29 +186,59 @@ object ClinicLessons {
         quiz = listOf(
             ClinicQuestion(
                 "You're up 4 with three minutes left. Which tempo helps most?",
-                listOf("Hurry-up", "Normal", "Milk clock"),
-                2, "Milk clock lets the play clock run down before the snap, so the game clock burns while you hold the lead.",
+                listOf("No-huddle", "Huddle", "Snap at :03"),
+                2, "Snap at :03 lets the play clock run down to 3 seconds before the snap, so the game clock burns while you hold the lead.",
             ),
         ),
     )
 
     private val clockManagement = ClinicLesson(
         id = "clock_management", chapter = ClinicChapter.GAME_DAY, title = "Managing the clock",
-        summary = "Kneel, spike, run it down, hurry-up and the college clock rules.",
+        summary = "The clock menu: spikes, timeouts, snap at :03, sideline plans, delays and the college clock rules.",
         pages = listOf(
             ClinicPage(
-                "The clock tools",
+                "The clock menu",
                 listOf(
-                    "Above the play picker you'll see the clock tools that make sense right now.",
+                    "Above the play picker is the CLOCK row. Swipe it sideways: only the tools that are legal right now show up, so it stays short.",
                     "Kneel: the quarterback takes a knee and loses a yard. With the clock running, the play clock runs all the way down first, and the clock keeps running after it.",
                     "Spike: a quick snap thrown into the ground. It stops the clock but costs you a down, so it's never offered on 4th down.",
                 ),
                 Table(listOf(
-                    "Kneel" to "About 40 seconds off a running clock, clock keeps running",
                     "Spike" to "A few seconds, clock stops, lose a down",
-                    "Run to :03 + TO" to "Head coach: burn the clock to 0:03, then timeout",
+                    "Fake spike" to "Look like a spike, then throw. Works best the first time",
+                    "Timeout" to "Head coach: stop the clock now (also saves a delay of game)",
+                    "Play clock :03 + TO" to "Head coach: burn the play clock, then timeout",
+                    "Run to :03 + TO" to "Head coach: burn the game clock to 0:03, then timeout",
+                    "Kneel" to "About 40 seconds off a running clock, clock keeps running",
+                    "Take delay (−5)" to "Burn the whole play clock on purpose for 5 yards",
                     "Kick field goal" to "Head coach: any down, last 40 seconds of a half or overtime",
                 )),
+            ),
+            ClinicPage(
+                "When to snap",
+                listOf(
+                    "The SNAP row in the play picker sets your tempo, and it sticks from play to play until you change it.",
+                    "No-huddle: hurry to the line and snap, so little clock runs. Huddle: the normal pace. Snap at :03: huddle, then let the play clock run down to 3 seconds before the snap. That burns about 37 seconds of a running clock.",
+                    "Snapping at :03 instead of :00 leaves room for a late substitution or a quick timeout without risking a delay of game.",
+                ),
+            ),
+            ClinicPage(
+                "Get out or stay in bounds",
+                listOf(
+                    "The BALL CARRIER row tells runners and receivers what to do at the sideline. Auto does what a smart player would: get out when you're behind late, stay in when you're ahead late.",
+                    "Get out: step out of bounds whenever it's close. In the last two minutes of a half that stops the clock until the snap. Earlier, the clock starts again when the ball is ready, so it saves only a few seconds.",
+                    "Stay in: cut back inside so the clock keeps running. It usually costs a yard.",
+                    "Your choice lasts for the drive and goes back to Auto when your offense next takes the field. Computer coaches make the same choices.",
+                ),
+            ),
+            ClinicPage(
+                "Delay of game on purpose",
+                listOf(
+                    "Ahead late, a coach sometimes lets the play clock run out on purpose. The whole play clock comes off the game clock and you back up 5 yards.",
+                    "Before the two-minute timeout the clock starts again when the ball is ready. On 4th down in punt formation it starts on the snap, so there it's mostly about giving your punter room so the ball doesn't bounce into the end zone.",
+                    "After the two-minute timeout it rarely helps: the defense can take a 10-second runoff, or have the clock start on the snap instead.",
+                    "As head coach, you'll find Take a delay first on the 4th-down card. You can take one delay a down.",
+                ),
             ),
             ClinicPage(
                 "One last play",
@@ -226,10 +256,10 @@ object ClinicLessons {
                 ),
             ),
             ClinicPage(
-                "Hurry-up stays on",
+                "No-huddle stays on",
                 listOf(
-                    "The tempo you pick sticks from snap to snap, even after a change of possession, until you change it. Turn on Hurry-up for a two-minute drill and it stays on.",
-                    "Hurry-up gets you to the line fast, so less clock runs before the snap. Milk clock lets the play clock run down to burn time.",
+                    "The tempo you pick sticks from snap to snap, even after a change of possession, until you change it. Turn on No-huddle for a two-minute drill and it stays on.",
+                    "No-huddle gets you to the line fast, so less clock runs before the snap. Snap at :03 lets the play clock run down to burn time.",
                 ),
             ),
             ClinicPage(
@@ -238,7 +268,7 @@ object ClinicLessons {
                     "The clock stops at 2:00 of each half for the two-minute timeout.",
                     "Before that, a first down doesn't stop the clock. In the last two minutes, the clock stops to move the chains and starts again when the ball is ready, with a 25-second play clock. That's why teams spike after a first down.",
                     "Incompletions stop the clock until the next snap. Running out of bounds does too in the last two minutes; earlier, the clock starts again when the ball is ready.",
-                    "10-second runoff: if the offense jumps early or runs out the play clock with the clock running in the last minute of a half, 10 seconds come off the clock (unless the defense is behind late). A computer offense may burn a timeout to save the time.",
+                    "10-second runoff: if the offense jumps early or runs out the play clock with the clock running after the two-minute timeout, 10 seconds come off the clock (unless the defense is behind late, when it has the clock start on the snap instead). A computer offense may burn a timeout to save the time.",
                 ),
             ),
         ),
@@ -250,8 +280,13 @@ object ClinicLessons {
             ),
             ClinicQuestion(
                 "You just got a first down with 45 seconds left and no timeouts. How do you stop the clock?",
-                listOf("Kneel", "Spike it", "Call Milk clock"), 1,
+                listOf("Kneel", "Spike it", "Call Snap at :03"), 1,
                 "A spike stops the clock for the cost of a down. In the last two minutes the clock restarts on the ready signal after a first down, so you have to stop it yourself.",
+            ),
+            ClinicQuestion(
+                "Up 6 with 4 minutes left, you call a quick out. What should the ball carrier do at the sideline?",
+                listOf("Get out of bounds", "Stay in bounds", "It doesn't matter"), 1,
+                "Ahead late, you want the clock running. Staying in bounds costs about a yard but keeps the clock moving.",
             ),
         ),
     )

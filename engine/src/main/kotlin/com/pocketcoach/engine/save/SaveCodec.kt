@@ -73,7 +73,10 @@ object SaveCodec {
         // 17 -> 18: recruiting calendar, official visits picked by game, in-home visits, summer camps, state and
         // high-school pipelines ("trail", built from the data pack on first use; new prospect fields default to none).
         { it },
-        // 18 -> 19: injury types, concussions, knocks (Player.injuryType/concussions/knock) and this week's
+        // 18 -> 19: retirement (farewell season, the career yearbook) and each season's final rank in the history.
+        // All new fields default to "not retiring"; older seasons show no rank.
+        { it },
+        // 19 -> 20: injury types, concussions, knocks (Player.injuryType/concussions/knock) and this week's
         // play-or-sit calls (WeekPrep.injuryCalls). All default to empty; an old injury shows as "Undisclosed".
         { it },
     )

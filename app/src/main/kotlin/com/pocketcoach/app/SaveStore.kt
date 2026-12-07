@@ -3,6 +3,8 @@ package com.pocketcoach.app
 import android.content.Context
 import com.pocketcoach.engine.save.SaveCodec
 import com.pocketcoach.engine.season.Career
+import com.pocketcoach.engine.season.HomeWidget
+import com.pocketcoach.engine.season.WidgetCareer
 import java.io.File
 
 /** What the save-slot list shows without loading a whole career. */
@@ -14,9 +16,12 @@ data class SlotInfo(val slot: Int, val title: String, val detail: String, val up
  * The single save from version 0.1 (career.json) is moved into slot 1 the first time this runs.
  */
 class SaveStore(context: Context) {
+    private val app = context.applicationContext
     private val dir = context.filesDir
     private fun file(slot: Int) = File(dir, "career_slot$slot.json")
     private fun meta(slot: Int) = File(dir, "career_slot$slot.meta")
+    /** What the home screen widget shows for this slot (see [com.pocketcoach.app.widget.HomeWidgetProvider]). */
+    private fun widget(slot: Int) = File(dir, widgetFileName(slot))
     private val lastFile = File(dir, "last_slot")
 
     /**
@@ -24,7 +29,8 @@ class SaveStore(context: Context) {
      * main thread (the career is only ever changed there), then written by one background thread; a later save
      * for the same slot replaces one that hasn't been written yet. [flush] writes whatever is waiting right away.
      */
-    private val pending = java.util.concurrent.ConcurrentHashMap<Int, Pair<String, String>>()
+    private val pending = java.util.concurrent.ConcurrentHashMap<Int, Pending>()
+    private class Pending(val text: String, val meta: String, val widget: String?)
     private val lock = Any()
     private val writer = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "save-writer").apply { isDaemon = true } }
 
@@ -32,7 +38,7 @@ class SaveStore(context: Context) {
         val legacy = File(dir, "career.json")
         if (legacy.exists() && !file(1).exists()) {
             legacy.renameTo(file(1))
-            load(1)?.let { writeMeta(1, it) }
+            load(1)?.let { writeMeta(1, it); writeWidget(1, it) }
         }
     }
 
@@ -42,7 +48,7 @@ class SaveStore(context: Context) {
         val waiting = pending[slot]
         if (waiting == null && !file(slot).exists()) null
         else {
-            val lines = waiting?.second?.lines() ?: runCatching { meta(slot).readLines() }.getOrDefault(emptyList())
+            val lines = waiting?.meta?.lines() ?: runCatching { meta(slot).readLines() }.getOrDefault(emptyList())
             SlotInfo(slot, lines.getOrNull(0) ?: "Saved career", lines.getOrNull(1) ?: "", if (waiting != null) System.currentTimeMillis() else file(slot).lastModified())
         }
     }
@@ -71,7 +77,8 @@ class SaveStore(context: Context) {
     /** Queue the career to be written (see [pending]). Encoding happens here, on the caller's thread. */
     fun save(slot: Int, c: Career) {
         val text = runCatching { SaveCodec.encode(c) }.getOrNull() ?: return
-        pending[slot] = text to metaText(c)
+        val widgetText = runCatching { HomeWidget.encode(HomeWidget.career(c)) }.getOrNull()
+        pending[slot] = Pending(text, metaText(c), widgetText)
         writer.execute { writeWaiting(slot) }
     }
 
@@ -83,8 +90,12 @@ class SaveStore(context: Context) {
     private fun writeWaiting(slot: Int) {
         synchronized(lock) {
             val job = pending.remove(slot)
-            if (job != null) writeNow(slot, job.first, job.second)
+            if (job != null) {
+                writeNow(slot, job.text, job.meta)
+                if (job.widget != null) runCatching { widget(slot).writeText(job.widget) }
+            }
         }
+        com.pocketcoach.app.widget.HomeWidgetProvider.refreshAll(app)
     }
 
     /** Temp file first, then rename over the old save, so a crash or a full phone never leaves half a save. */
@@ -106,6 +117,26 @@ class SaveStore(context: Context) {
 
     private fun writeMeta(slot: Int, c: Career) {
         runCatching { meta(slot).writeText(metaText(c)) }
+    }
+
+    private fun writeWidget(slot: Int, c: Career) {
+        runCatching { widget(slot).writeText(HomeWidget.encode(HomeWidget.career(c))) }
+    }
+
+    /**
+     * The widget's summary of a slot. Saves from before the widget existed have none yet: it is made once from the
+     * full save (slow, so only from a background thread) and kept.
+     */
+    fun widgetCareer(slot: Int): WidgetCareer? {
+        val f = widget(slot)
+        if (!file(slot).exists()) return null
+        if (f.exists() && f.lastModified() >= file(slot).lastModified() - 5_000) {
+            HomeWidget.decode(runCatching { f.readText() }.getOrDefault(""))?.let { return it }
+        }
+        val c = runCatching { SaveCodec.decode(file(slot).readText()) }.getOrNull() ?: return null
+        val w = HomeWidget.career(c)
+        runCatching { f.writeText(HomeWidget.encode(w)) }
+        return w
     }
 
     private fun metaText(c: Career): String {
@@ -141,7 +172,9 @@ class SaveStore(context: Context) {
             pending.remove(slot)
             file(slot).delete()
             meta(slot).delete()
+            widget(slot).delete()
         }
+        com.pocketcoach.app.widget.HomeWidgetProvider.refreshAll(app)
     }
 
     /** Why [text] doesn't load as a save: made by a newer app, damaged, or not a save at all. */
@@ -156,7 +189,10 @@ class SaveStore(context: Context) {
         }
     }
 
-    companion object { const val SLOTS = 5 }
+    companion object {
+        const val SLOTS = 5
+        fun widgetFileName(slot: Int) = "career_slot$slot.widget"
+    }
 }
 
 /**
@@ -164,6 +200,7 @@ class SaveStore(context: Context) {
  * slots: a game in progress and the scenario record. A broken file just starts fresh.
  */
 class ExhibitionStore(context: Context) {
+    private val app = context.applicationContext
     private val file = File(context.filesDir, "exhibition.json")
 
     fun load(): com.pocketcoach.engine.exhibition.ExhibitionSave =
@@ -176,6 +213,8 @@ class ExhibitionStore(context: Context) {
             tmp.writeText(com.pocketcoach.engine.exhibition.Exhibition.encode(s))
             if (!tmp.renameTo(file)) { file.delete(); tmp.renameTo(file) }
         }
+        // The Daily Moment streak and Historic Moment counts may have changed.
+        com.pocketcoach.app.widget.HomeWidgetProvider.refreshAll(app)
     }
 }
 

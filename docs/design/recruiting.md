@@ -81,3 +81,9 @@ The AI head coach accepts more often when your unit performs well, which ties re
 
 ## Save format
 - Recruiting state (board, interest values, commits, NIL budget, signed deals by year, boosters) is part of the season save and follows the save migration rule in CLAUDE.md.
+
+## Early enrollees (added December 2026)
+- About half of a power program's high school signees enroll in January (5-stars and QBs most, small schools least). Only December signees can.
+- Whether a recruit plans to is fixed per recruit and school (a hash, not the world's dice), shown on his page once he commits to you, and marked EE on the board.
+- You can ask a commit who plans a summer arrival to enroll early: 1 hour, one ask per recruit, before he signs. Playing time and coach-relationship motives make a yes likelier; close-to-home makes it less likely.
+- Early enrollees grow about 2 overall in winter and spring plus the spring practice focus; winter portal transfers get the spring focus; summer arrivals get no head start. Only early enrollees appear in the spring game news.

@@ -96,14 +96,15 @@ object GameGrades {
     /** Most key calls graded per game (each takes a few hundred quick what-if games). */
     const val MAX_KEY_CALLS = 8
 
-    /** Your team's moments worth grading, most important first (at most [MAX_KEY_CALLS]), in game order. */
+    /** Your team's moments that could be key calls, most important first. */
     fun keyMoments(sim: GameSim, side: TeamSide = sim.userSide): List<CallMoment> =
         sim.moments.filter { it.side == side }
             .mapNotNull { m -> leverage(m)?.let { m to it } }
             .sortedByDescending { it.second }
-            .take(MAX_KEY_CALLS)
             .map { it.first }
-            .sortedBy { sim.moments.indexOf(it) }
+
+    /** Most candidate moments looked at per game (decided ones are skipped after a quick look). */
+    const val MAX_CANDIDATES = 16
 
     /** How much a moment matters, or null if it isn't a key call (garbage time, a routine early down). */
     internal fun leverage(m: CallMoment): Int? {
@@ -133,16 +134,22 @@ object GameGrades {
      * Pure: the finished game is only read.
      */
     fun gradeKeyCalls(sim: GameSim, sims: Int = 20, onProgress: (Int, Int) -> Unit = { _, _ -> }): List<KeyCallGrade> {
-        val ms = keyMoments(sim)
-        val out = mutableListOf<KeyCallGrade>()
-        ms.forEachIndexed { i, m ->
-            onProgress(i, ms.size)
-            val r = runCatching { CallGrader.gradeMoment(sim, m, sims) }.getOrNull()
-            // A game already decided either way: no call could have changed it, so it isn't a key call.
-            if (r != null && r.best.winPct > 3 && r.options.minOf { it.winPct } < 97) out += keyCall(sim, m, r)
+        val candidates = keyMoments(sim).take(MAX_CANDIDATES)
+        val graded = mutableListOf<Pair<CallMoment, KeyCallGrade>>()
+        val total = minOf(MAX_KEY_CALLS, candidates.size)
+        onProgress(0, total)
+        for (m in candidates) {
+            if (graded.size >= MAX_KEY_CALLS) break
+            // A game already all but decided either way: not a key call.
+            val quick = runCatching { CallGrader.quickChance(sim, m) }.getOrDefault(-1)
+            if (quick < 0 || quick >= 95 || quick <= 3) continue
+            val r = runCatching { CallGrader.gradeMoment(sim, m, sims) }.getOrNull() ?: continue
+            if (r.chosen.winPct >= 97 && r.best.winPct >= 97) continue
+            graded += m to keyCall(sim, m, r)
+            onProgress(graded.size, total)
         }
-        onProgress(ms.size, ms.size)
-        return out
+        onProgress(total, total)
+        return graded.sortedBy { sim.moments.indexOf(it.first) }.map { it.second }
     }
 
     private fun keyCall(sim: GameSim, m: CallMoment, r: CallGrader.Result): KeyCallGrade {
@@ -238,7 +245,7 @@ object GameGrades {
         val thirdRate get() = if (thirdAtt == 0) 0.40 else thirdConv.toDouble() / thirdAtt
 
         /** Offensive production on the film-grade scale (about 68 = what was expected). */
-        val score: Double get() = 68.0 + 100.0 * (rate - expectedRate) + 0.55 * (points - expectedPoints) -
+        val score: Double get() = 68.0 + 100.0 * (rate - expectedRate) + 0.5 * (points - expectedPoints).coerceIn(-20.0, 20.0) -
             3.5 * (turnovers - 1.3) + 10.0 * (thirdRate - 0.40) * (thirdAtt.coerceAtMost(10) / 10.0)
 
         private fun pct(x: Double) = (x * 100).roundToInt()

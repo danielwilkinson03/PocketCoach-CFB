@@ -78,7 +78,6 @@ class GameGradesTest {
             val sim = GameSim(SeasonEngine.gameSetup(c, PlayMode.QUICK_SIM, true, true).copy(seed = 500L + i))
             sim.simToEnd()
             val moments = GameGrades.keyMoments(sim)
-            assertTrue(moments.size <= GameGrades.MAX_KEY_CALLS)
             assertTrue(moments.all { it.side == sim.userSide })
             val t0 = System.nanoTime()
             val calls = GameGrades.gradeKeyCalls(sim)
@@ -86,7 +85,7 @@ class GameGradesTest {
             worstMs = maxOf(worstMs, ms)
             println("Game ${i + 1}: ${sim.awayScore}-${sim.homeScore}, ${moments.size} key moments, ${calls.size} graded in $ms ms")
             calls.forEach { println("  ${it.situation} [${it.role}] ${it.call}: ${it.verdict} ${it.grade} (${it.winPct}% vs ${it.best} ${it.bestPct}%)") }
-            assertTrue(calls.size <= moments.size)
+            assertTrue(calls.size <= GameGrades.MAX_KEY_CALLS)
             calls.forEach { assertTrue(it.grade in 30..97 && it.bestPct >= it.winPct) }
             kinds += moments.map { it.kind }
             graded += calls.size

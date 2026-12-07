@@ -146,6 +146,27 @@ object CallGrader {
         }
     }
 
+    /**
+     * A quick look at [m]'s team's win chance (percent) with the call it made, from a few what-if games: to skip
+     * moments when the game was already decided before spending a full grade on them.
+     */
+    fun quickChance(sim: GameSim, m: CallMoment, sims: Int = 10): Int {
+        val won = momentWins(sim, m, sims) { g ->
+            when (m.kind) {
+                MomentKind.SNAP -> if (m.offense) g.submitOffense(m.call, m.flipped, Tempo.NORMAL, 0) else g.submitDefense(m.call, 0)
+                MomentKind.FOURTH -> FourthDownChoice.entries.firstOrNull { it.name == m.call }?.let { ch ->
+                    g.decideFourth(ch)
+                    if (ch == FourthDownChoice.GO && !g.isOver) { g.pending(); g.simNext(false) }
+                }
+                MomentKind.TRY -> PatChoice.entries.firstOrNull { it.name == m.call }?.let { ch ->
+                    g.decidePat(ch)
+                    if (ch == PatChoice.TWO && !g.isOver) { g.pending(); g.simNext(false) }
+                }
+            }
+        }
+        return won.count { it } * 100 / won.size.coerceAtLeast(1)
+    }
+
     /** A what-if game from [m]: that team makes every call that comes up, so the moment waits for its choice. */
     private fun whatIf(sim: GameSim, m: CallMoment, seed: Long): GameSim {
         val live = sim.setup

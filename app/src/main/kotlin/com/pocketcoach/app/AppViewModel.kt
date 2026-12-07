@@ -61,6 +61,8 @@ sealed interface Screen {
     data object Facilities : Screen
     /** Future non-conference schedules. */
     data object FutureSchedule : Screen
+    /** The rules committee's proposal and veto, and the rules your career's games use. */
+    data object Rulebook : Screen
     data class News(val back: Screen = Hub()) : Screen
     data class PreviewShow(val back: Screen = Hub()) : Screen
     data object Press : Screen

@@ -3,6 +3,17 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Early enrollees (December 2026)
+- About half of a big program's high school signees (5-stars and QBs most, small schools least) sign in December and enroll in January. They grow about 2 overall in winter and spring plus the spring practice focus, and star in the spring game news. Summer arrivals get no head start; winter transfers get the spring focus.
+- A commit's page shows January or Summer under Enrollment, and the board marks early enrollees "EE". You can ask a summer commit to enroll early (1 hour, one ask, before he signs). The Signing Day and spring practice screens list your early enrollees.
+- Save format version 15 (older saves load; a save made between December and February signing days keeps its early enrollees).
+- Simplified: computer teams' early enrollees aren't tracked (their rosters don't use the recruiting class yet).
+
+## Rule changes over time (December 2026)
+- The NCAA rules committee changes a real rule every few seasons (kickoff touchbacks, extra-point distance, two-point spot, overtime shootout, late first-down clock), with a veto on the offseason screen and a Rulebook in the Career tab. Games follow the career's rulebook through `GameSetup.rules`.
+- Fixed to the real rule: after a touchdown in the 2nd overtime a team must go for two (it could kick before). Rules version 13 (half-finished games restart).
+- Not yet: rules the game doesn't simulate (targeting, replay challenges, fair-catch kicks) aren't proposed; computer-simulated games elsewhere in the country use final scores only, so rule changes only show in games you play.
+
 ## Big-game atmosphere (December 2026)
 - **Saturday Countdown goes on the road**: every week the show broadcasts live from the biggest game's campus, announced in the news. The preview show opens with a "Live from ..." segment with fan signs and a guest picker (a real Heisman winner from that school).
 - **Prime time**: the show's game is moved to a night kickoff when both teams are ranked or it's a rivalry.
@@ -23,7 +34,7 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Real signed games are locked**: about 1,260 real future non-conference games (2027-2040) from every school's Wikipedia future-schedule table (as of December 2026) are on the calendar and can't be changed. Most come from both schools' tables; a few odd table layouts are missed.
 - **Sign your own games** as head coach: home-and-home series, buy games (FBS or FCS), guarantee games at a bigger school, and neutral-site classics at the real neutral-site stadiums. Schools say yes or no for realistic reasons (prestige gap, open dates). Home games bring gate money into the facilities fund when the season starts; buy games cost a guarantee. Backing out of a game two or more seasons away costs a buyout.
 - Open dates left when a season starts are filled by the athletic director. Each school keeps its real number of non-conference games and its conference weeks.
-- Save format version 15 (older saves get the real signed games the first time they're opened). New clinic lesson "Scheduling non-conference games".
+- Save format version 16 (older saves get the real signed games the first time they're opened). New clinic lesson "Scheduling non-conference games".
 - Simplified: real games without a date go in the first week both schools are free; computer schools don't sign new games of their own (their open dates are filled each season).
 
 ## Realism tuning (December 2026)

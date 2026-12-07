@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, nilPortal, facilities, nonConference, media, career, contracts, nflDraft, honors,
+            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, earlyEnrollees, nilPortal, facilities, nonConference, media, career, contracts, rulesCommittee, nflDraft, honors,
         )
     }
 
@@ -826,7 +826,7 @@ object ClinicLessons {
             ClinicPage(
                 "Overtime",
                 listOf(
-                    "College overtime: each team gets the ball at the 25, with one timeout per period. From the third overtime, teams alternate two-point tries, and whoever calls that side calls the play.",
+                    "College overtime: each team gets the ball at the 25, with one timeout per period. From the second overtime a touchdown must be followed by a two-point try (no kick). From the third overtime, teams alternate two-point tries, and whoever calls that side calls the play. (These are the 2026 rules: the rules committee can change them in a long career.)",
                     "A turnover returned for a touchdown in overtime ends the game. A safety gives the defense 2 points and ends the possession.",
                     "Going for two in regulation works the same way: you call the snap from the 3. A defensive foul on the try moves the ball half the distance and the try is run again. An offensive foul is walked off the other way (5 yards for a false start, 10 for holding) and the try is run again from there.",
                 ),
@@ -1081,6 +1081,54 @@ object ClinicLessons {
                 "When is an official visit worth the most?",
                 listOf("During a bye week", "On a home-game week", "After Signing Day"), 1,
                 "Game-day visits on a home weekend give the biggest boost.",
+            ),
+        ),
+    )
+
+    private val earlyEnrollees = ClinicLesson(
+        id = "early_enrollees", chapter = ClinicChapter.PROGRAM, title = "Early enrollees",
+        summary = "Some signees skip the last semester of high school to start in January.",
+        pages = listOf(
+            ClinicPage(
+                "January or summer",
+                listOf(
+                    "In real college football about half of a big program's high school signees finish high school in December and enroll in January. They lift with the team all winter, learn the playbook and practice in the spring. The rest of the class reports in the summer.",
+                    "Only recruits who sign in the December early signing period can enroll early. A recruit who waits until National Signing Day in February arrives in the summer.",
+                    "Five-stars and quarterbacks enroll early most often. Signees of small programs do it less.",
+                ),
+            ),
+            ClinicPage(
+                "Why it matters",
+                listOf(
+                    "Early enrollees grow about 2 overall points from winter workouts and spring practice before their first season, plus your spring practice focus if it covers their position group. Summer arrivals start at their recruit rating.",
+                    "Only early enrollees are on campus for the spring game, so a freshman who turns heads there is one of them.",
+                    "Transfers from the January portal window also practice in the spring and get the spring focus growth.",
+                ),
+                Table(listOf(
+                    "Early enrollee" to "Winter + spring: about +2, plus the spring focus",
+                    "Winter transfer" to "Spring focus only",
+                    "Summer arrival" to "No head start",
+                )),
+            ),
+            ClinicPage(
+                "Asking a commit to come early",
+                listOf(
+                    "A recruit's page shows when he plans to enroll once he's committed to you, and the board marks early enrollees with EE.",
+                    "If a commit plans to arrive in the summer, you can ask him to enroll early for 1 recruiting hour. You get one ask per recruit. Players who want early playing time or a close bond with the coach say yes most; homebodies want to finish their senior year at home.",
+                    "Ask before he signs: once he signs, his plans are set.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A recruit signs on National Signing Day in February. When does he join the team?",
+                listOf("January, for spring practice", "The summer", "Right away"), 1,
+                "Only December signees can enroll early; February signees arrive in the summer.",
+            ),
+            ClinicQuestion(
+                "Your QB commit plans to arrive in the summer. What can you do?",
+                listOf("Nothing", "Ask him to enroll early before he signs", "Ask him after Signing Day"), 1,
+                "You get one ask per commit, and only before he signs.",
             ),
         ),
     )
@@ -1480,6 +1528,51 @@ object ClinicLessons {
                 "When does asking for everything carry the most risk?",
                 listOf("With several other offers in hand", "When you have little leverage", "Never"), 1,
                 "With little leverage the school may decide you're asking too much and pull the offer.",
+            ),
+        ),
+    )
+
+    private val rulesCommittee = ClinicLesson(
+        id = "rules_committee", chapter = ClinicChapter.PROGRAM, title = "The rules committee",
+        summary = "How the rulebook changes over a long career, and your veto.",
+        pages = listOf(
+            ClinicPage(
+                "Rules change over time",
+                listOf(
+                    "Your career starts with the real 2026 college rules. Like the real NCAA, a rules committee meets every February and can change them.",
+                    "It works on a two-year cycle: big changes only pass in rules-book years (even-numbered seasons, like 2028). In between, only player-safety changes can pass. So expect a new rule every few seasons, not every year.",
+                ),
+            ),
+            ClinicPage(
+                "What can change",
+                listOf("Every proposal is a change the sport is really talking about, often one the NFL already made."),
+                Table(listOf(
+                    "Kickoffs" to "Touchbacks move from the 25 to the 30, then the 35",
+                    "Extra point" to "Snapped from the 15: a 32-yard kick, more misses",
+                    "Two-point try" to "From the 2 instead of the 3",
+                    "Overtime" to "The two-point shootout starts a period sooner",
+                    "Clock" to "No brief stop for first downs, even late in a half",
+                )),
+            ),
+            ClinicPage(
+                "Your veto",
+                listOf(
+                    "When the committee proposes something, it shows up in the news and on the offseason screen. Tap Rules committee to read what changes and why.",
+                    "Don't like it? Veto it before the season starts and the old rule stays. Otherwise it becomes the rule for every game from the next season on. The Rulebook (Career tab) shows the rules you play by and every past proposal.",
+                    "Computer coaches know the rules too: a touchback at the 35 changes their 4th-down math, and a longer extra point makes the kick less sure.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "In which offseason can a big, non-safety rule change pass?",
+                listOf("Every offseason", "Before an even-numbered season, like 2028", "Never"), 1,
+                "Like the real NCAA, big changes wait for a rules-book year (even-numbered seasons). Safety changes can pass any year.",
+            ),
+            ClinicQuestion(
+                "The committee proposes a rule you don't like. What can you do?",
+                listOf("Nothing", "Veto it before the season starts", "Only change it in exhibition games"), 1,
+                "Your veto keeps the old rule for your career.",
             ),
         ),
     )

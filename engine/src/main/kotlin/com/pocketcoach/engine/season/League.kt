@@ -208,8 +208,10 @@ object League {
             val exp = expected[t.id] ?: 60
             val wellShort = f > exp + maxOf(15, (exp * 0.8).roundToInt())
             prog.hotSeat = when { wellShort -> prog.hotSeat + 1; f <= exp -> 0; else -> (prog.hotSeat - 1).coerceAtLeast(0) }
-            val fired = prog.coachYears >= 3 && (prog.hotSeat >= 2 || (prog.hotSeat >= 1 && t.prestige >= 80 && f > 30))
-            val retireChance = 0.015 + (if (prog.coachYears >= 10) 0.03 + (prog.coachYears - 10) * 0.02 else 0.0)
+            // About 15-25 FBS head coaching changes a year, like the real carousel: firings for missing the school's
+            // bar (faster at big programs), retirements that grow with tenure, and a few who simply move on.
+            val fired = prog.coachYears >= 2 && (prog.hotSeat >= 2 || (prog.hotSeat >= 1 && (t.prestige >= 70 || prog.coachYears >= 4)))
+            val retireChance = 0.04 + (if (prog.coachYears >= 8) 0.03 + (prog.coachYears - 8) * 0.02 else 0.0)
             when {
                 fired -> { openings += t.id; if (notable(t.id)) news += "${c.info(t.id).school} fired head coach ${prog.coachName} after ${plural(prog.coachYears, "season")}." }
                 rng.nextDouble() < retireChance -> { openings += t.id; if (notable(t.id)) news += "${c.info(t.id).school} head coach ${prog.coachName} retired after ${plural(prog.coachYears, "season")}." }

@@ -100,6 +100,7 @@ fun PostGameScreen(vm: AppViewModel) {
                     }
                     if (!vm.noHighlights) Text("Your best plays can make the national Top 5 of the week.", style = FoType.small.copy(color = Fo.Muted))
                 }
+                if (vm.exhibition == null) vm.career?.let { c -> PostGameFilmCard(sim, c) }
                 SectionLabel("Conditions")
                 PcCard(Modifier.fillMaxWidth()) {
                     val kickoffWx = sim.setup.conditions.summary()

@@ -1,5 +1,6 @@
 package com.pocketcoach.engine.clinic
 
+import com.pocketcoach.engine.season.AdStyle
 import com.pocketcoach.engine.season.FacilityArea
 import com.pocketcoach.engine.season.RecruitAction
 import com.pocketcoach.engine.season.RecruitPeriod

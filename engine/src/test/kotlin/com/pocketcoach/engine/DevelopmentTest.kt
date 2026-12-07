@@ -54,7 +54,7 @@ class DevelopmentTest {
         val cpuIds = c.teams.map { it.id }.filter { it != c.userTeamId }.take(25)
         // Fresh rosters (no weeks yet) for the same teams, to compare against end of season.
         val cpuStart = cpuIds.associateWith { id ->
-            com.pocketcoach.engine.sim.TeamFactory.aiTeam(c.info(id), c.worldSeed, c.season, c.ts(id)!!.prestige, ratingNow = c.ts(id)!!.rating).players
+            com.pocketcoach.engine.season.League.roster(c, id).players
         }
         playSeason(c, null)
         val user = avgGain(userBefore, c.roster)

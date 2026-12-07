@@ -21,10 +21,10 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
 object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
+            welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, nilPortal, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
+            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, earlyEnrollees, nilPortal, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
         )
     }
 
@@ -538,6 +538,48 @@ object ClinicLessons {
                 "You bench your starting QB in the 2nd quarter. Who starts next week?",
                 listOf("The backup", "Whoever your weekly depth chart lists"), 1,
                 "In-game changes last for that game only. Change the weekly depth chart if you want the switch to stick.",
+            ),
+        ),
+    )
+
+    private val weather = ClinicLesson(
+        id = "weather_changes", chapter = ClinicChapter.GAME_DAY, title = "Weather and how it changes",
+        summary = "Rain, wind, cold and heat change how plays go, and the weather can turn during the game.",
+        pages = listOf(
+            ClinicPage(
+                "What the weather does",
+                listOf(
+                    "Every outdoor game gets weather from that stadium's real local climate for the month, and the kickoff time sets how warm it is.",
+                    "Rain and snow make the ball slick (more fumbles and drops) and the footing bad (fewer long runs). Wind knocks down deep balls and pushes kicks: it helps whoever has it at their back, and teams switch ends each quarter. Cold shortens kicks. Heat and altitude tire players faster.",
+                    "Domes have no weather at all.",
+                ),
+            ),
+            ClinicPage(
+                "It can change mid-game",
+                listOf(
+                    "Like a real Saturday, the sky doesn't stay put for three and a half hours. Rain can move in, a shower can pass, a downpour can ease, rain can turn to snow, the wind can pick up, die down or switch directions, and it cools off as the sun goes down.",
+                    "The odds follow the local climate: a wet November in the Northwest turns far more often than October in the desert. The pre-game card gives a forecast, such as \"about 30% chance of rain moving in\", but never says what will happen.",
+                    "When it changes, a WEATHER note shows at the bottom of the field and in the play-by-play, and the strip under the score always shows the weather right now. The new weather counts from the next snap.",
+                ),
+            ),
+            ClinicPage(
+                "Adjust your plan",
+                listOf(
+                    "When the rain starts, lean on the run and short, safe throws, and protect the ball. When the wind picks up, take your deep shots and long kicks with it at your back.",
+                    "The computer coaches see the same weather and adjust too.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A dry game turns rainy in the 3rd quarter. What changes?",
+                listOf("Nothing until next week", "From the next snap: a slicker ball and worse footing", "Only the kickers notice"), 1,
+                "The new weather counts from the next snap: more fumbles and drops, shorter runs after contact and catch.",
+            ),
+            ClinicQuestion(
+                "The forecast says about 30% chance of rain moving in. What does that mean?",
+                listOf("It will rain in the 2nd half", "It might rain, about 3 games in 10 like this", "It won't rain"), 1,
+                "The forecast is odds, not a promise. Watch the field and adjust when it turns.",
             ),
         ),
     )
@@ -1099,6 +1141,54 @@ object ClinicLessons {
                 "When is an official visit worth the most?",
                 listOf("During a bye week", "On a home-game week", "After Signing Day"), 1,
                 "Game-day visits on a home weekend give the biggest boost.",
+            ),
+        ),
+    )
+
+    private val earlyEnrollees = ClinicLesson(
+        id = "early_enrollees", chapter = ClinicChapter.PROGRAM, title = "Early enrollees",
+        summary = "Some signees skip the last semester of high school to start in January.",
+        pages = listOf(
+            ClinicPage(
+                "January or summer",
+                listOf(
+                    "In real college football about half of a big program's high school signees finish high school in December and enroll in January. They lift with the team all winter, learn the playbook and practice in the spring. The rest of the class reports in the summer.",
+                    "Only recruits who sign in the December early signing period can enroll early. A recruit who waits until National Signing Day in February arrives in the summer.",
+                    "Five-stars and quarterbacks enroll early most often. Signees of small programs do it less.",
+                ),
+            ),
+            ClinicPage(
+                "Why it matters",
+                listOf(
+                    "Early enrollees grow about 2 overall points from winter workouts and spring practice before their first season, plus your spring practice focus if it covers their position group. Summer arrivals start at their recruit rating.",
+                    "Only early enrollees are on campus for the spring game, so a freshman who turns heads there is one of them.",
+                    "Transfers from the January portal window also practice in the spring and get the spring focus growth.",
+                ),
+                Table(listOf(
+                    "Early enrollee" to "Winter + spring: about +2, plus the spring focus",
+                    "Winter transfer" to "Spring focus only",
+                    "Summer arrival" to "No head start",
+                )),
+            ),
+            ClinicPage(
+                "Asking a commit to come early",
+                listOf(
+                    "A recruit's page shows when he plans to enroll once he's committed to you, and the board marks early enrollees with EE.",
+                    "If a commit plans to arrive in the summer, you can ask him to enroll early for 1 recruiting hour. You get one ask per recruit. Players who want early playing time or a close bond with the coach say yes most; homebodies want to finish their senior year at home.",
+                    "Ask before he signs: once he signs, his plans are set.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A recruit signs on National Signing Day in February. When does he join the team?",
+                listOf("January, for spring practice", "The summer", "Right away"), 1,
+                "Only December signees can enroll early; February signees arrive in the summer.",
+            ),
+            ClinicQuestion(
+                "Your QB commit plans to arrive in the summer. What can you do?",
+                listOf("Nothing", "Ask him to enroll early before he signs", "Ask him after Signing Day"), 1,
+                "You get one ask per commit, and only before he signs.",
             ),
         ),
     )

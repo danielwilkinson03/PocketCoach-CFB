@@ -22,11 +22,11 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
 object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
+            welcome, savesSettings, gameDay, callingPlays, atTheLine, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -377,7 +377,7 @@ object ClinicLessons {
                 "Flip, tempo, call",
                 listOf(
                     "Flip mirrors the plays to the other side (every card on the screen at once), for example to attack a corner who cheats inside.",
-                    "Pick a tempo, then tap the gold CALL button, which names the play you selected. The dots you watch are the real result, player by player.",
+                    "Pick a tempo, then tap the gold CALL button, which names the play you selected. Both teams line up, and you snap the ball from the line (see At the line). The dots you watch are the real result, player by player.",
                     "Watch them to learn: how close the cover man is when the ball arrives shows how open your receiver really was, and the defender who makes the tackle took his angle from wherever he really was on the field.",
                 ),
                 OffArt("smash", flipped = true),
@@ -394,6 +394,67 @@ object ClinicLessons {
                 listOf("The red one", "The gold one", "The dashed one"),
                 1, "Gold is the first read. Red is a run path; dashed lines on defense are man coverage.",
                 OffArt("stick"),
+            ),
+        ),
+    )
+
+    private val atTheLine = ClinicLesson(
+        id = "at_the_line", chapter = ClinicChapter.GAME_DAY, title = "At the line: audibles and hot routes",
+        summary = "Change the play before the snap, on offense and defense.", forRole = "Everyone",
+        pages = listOf(
+            ClinicPage(
+                "Line up, then snap",
+                listOf(
+                    "When you call a play, both teams line up in formation on the field and your routes are drawn on the grass. Nothing has happened yet: the play clock keeps running until you tap SNAP.",
+                    "Read the defense one more time. Defenses shift after they see your formation, especially once they've learned what you like to run from it.",
+                ),
+            ),
+            ClinicPage(
+                "Audibles and flips",
+                listOf(
+                    "Audible changes the play but keeps the formation, because everyone is already lined up. Check to a pass when they load the box, or to a run when they show two deep safeties.",
+                    "Flip sends the play to the other side, for example away from a blitzing linebacker or toward a corner who cheats inside.",
+                ),
+                Table(listOf(
+                    "8 in the box" to "Audible to a quick pass or play action",
+                    "Two deep safeties" to "Audible to a run",
+                    "Blitz look" to "Hot route, screen or quick pass",
+                )),
+            ),
+            ClinicPage(
+                "Hot routes",
+                listOf(
+                    "Tap a receiver, then a new route. A quick hot route (slant, hitch, quick out, drag, flat) becomes your quarterback's first read and is thrown on time, before a blitz gets home.",
+                    "Stay in and block keeps a back or tight end in to protect. Fade / go attacks a corner pressing with no safety help.",
+                ),
+                OffArt("four_verts"),
+            ),
+            ClinicPage(
+                "Checks on defense",
+                listOf(
+                    "On defense you line up too, and the offense sees your look. A smart quarterback may check out of his play when he sees it. Then you can check to another coverage, send a linebacker or the safety, back out of a blitz, or flip the pressure. Tap SET and they snap.",
+                    "Showing one thing and checking to another is a disguise, but a quarterback can spot a late shift.",
+                ),
+                DefArt("fire_zone"),
+            ),
+            ClinicPage(
+                "Not everyone hears it",
+                listOf(
+                    "Every change at the line can be missed by a player or two, and the play suffers. It happens more in a loud road stadium and with a young quarterback. Two or three changes are riskier than one.",
+                    "The play clock keeps running while you change things, so don't wait too long.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "They show Cover 0: everyone blitzing, no safety. What helps most at the line?",
+                listOf("A deep drop-back pass as called", "A quick hot route like a slant", "Calling a timeout every time"),
+                1, "A quick hot route is thrown before the extra rushers get home, and with no safety the receiver has room to run.",
+            ),
+            ClinicQuestion(
+                "When is an audible most likely to be missed?",
+                listOf("At home with a veteran QB", "On the road in a deafening stadium", "In the first quarter"),
+                1, "Crowd noise makes calls at the line hard to hear, so audibles and hot routes get missed more on the road.",
             ),
         ),
     )
@@ -1279,6 +1340,47 @@ object ClinicLessons {
                 "Which game is best for an official visit?",
                 listOf("A home game against a ranked rival", "A road game", "A home game against an FCS team"), 0,
                 "A big home game sells the program, and a win there is the biggest boost of all.",
+            ),
+        ),
+    )
+
+    private val jucoInternational = ClinicLesson(
+        id = "juco_international", chapter = ClinicChapter.PROGRAM, title = "JUCO and international recruits",
+        summary = "Ready-now junior college players, Australian punters and raw talent from abroad.",
+        pages = listOf(
+            ClinicPage(
+                "Junior college players",
+                listOf(
+                    "Every class has about 30 junior college (JUCO) prospects. Use the JUCO filter in Find prospects.",
+                    "They are older and more polished than high schoolers with the same stars, so they can fill a hole right away. The catch: less room to grow, and his JUCO seasons count toward the five, so most arrive as juniors with three seasons at most.",
+                    "Every JUCO player wants playing time, and his college film means scouting starts one step in. His NIL deal runs only as long as he can play. If he signs in December, he usually enrolls in January for spring practice.",
+                ),
+            ),
+            ClinicPage(
+                "Australian punters",
+                listOf(
+                    "Many real college punters come from Australia. Each year a punting academy sends about 8 punters and kickers.",
+                    "They are 21 to 26 years old and polished from Australian rules football, but they still arrive as freshmen with all five seasons to play. A cheap way to win the field position battle.",
+                ),
+            ),
+            ClinicPage(
+                "International prospects",
+                listOf(
+                    "About 10 more come from abroad: Canada most often, then NFL academies in Europe, Africa camps and rugby converts. Most are big linemen and tight ends.",
+                    "They are raw today with big upside. With little film against good competition, their rating range is wider until you scout them. Distance from home doesn't matter to them.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "What's the trade-off with a JUCO recruit?",
+                listOf("He can't play his first year", "Ready now, but less growth and fewer seasons", "He never wants NIL money"), 1,
+                "JUCO players help right away, but their JUCO years count toward the five and they have less room to grow.",
+            ),
+            ClinicQuestion(
+                "Why scout an international prospect more?",
+                listOf("His rating range is wider", "He commits faster", "Scouting is free for him"), 0,
+                "Little film means a wider guess until you scout him.",
             ),
         ),
     )

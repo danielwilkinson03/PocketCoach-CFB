@@ -8,6 +8,8 @@ import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.Role
 import com.pocketcoach.engine.model.Side
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlin.math.abs
 import kotlin.math.max
@@ -45,6 +47,7 @@ enum class RecruitAction(val label: String, val hours: Int) {
 }
 
 /** A high school prospect or transfer. True ratings are in [player]; the user sees ranges until scouted. */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 class Prospect(
     val id: Int,
@@ -76,16 +79,16 @@ class Prospect(
     var signedEarly: Boolean = false,
     /** You asked him to enroll early: 0 not asked, 1 he said yes, 2 he said no. Save v15. */
     var earlyAsk: Int = 0,
-    /** Save v18: junior college or international recruits. */
-    val origin: RecruitOrigin = RecruitOrigin.HIGH_SCHOOL,
+    /** Save v18: junior college or international recruits. Left out of the save when default (a high schooler) to keep saves small. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val origin: RecruitOrigin = RecruitOrigin.HIGH_SCHOOL,
     /** The junior college ("Hutchinson CC (KS)") or the pathway or academy ("ProKick Australia"). */
-    val fromSchool: String = "",
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val fromSchool: String = "",
     /** Country for international recruits ("Australia"), else empty. */
-    val country: String = "",
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val country: String = "",
     /** Age when he would enroll, shown for older recruits (0 = a normal high school senior). */
-    val age: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val age: Int = 0,
     /** Rank among junior college prospects (JUCO only). */
-    var originRank: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var originRank: Int = 0,
 ) {
     val position get() = player.position
     val name get() = player.name

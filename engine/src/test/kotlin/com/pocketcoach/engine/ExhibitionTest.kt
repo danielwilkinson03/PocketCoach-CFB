@@ -83,7 +83,7 @@ class ExhibitionTest {
             println("Scenario ${sc.id}: autopilot won $wins / $n")
             // A last-play touchdown can fail every time on autopilot; protecting a lead can succeed every time.
             if (sc.id != "hail_mary") assertTrue(wins >= 1, "${sc.id} won $wins of $n")
-            if (sc.id !in setOf("ice_it", "defend_lead")) assertTrue(wins < n, "${sc.id} won $wins of $n")
+            if (sc.id != "ice_it") assertTrue(wins < n, "${sc.id} won $wins of $n")
         }
     }
 

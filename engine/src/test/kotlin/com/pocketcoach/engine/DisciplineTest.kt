@@ -139,7 +139,7 @@ class DisciplineTest {
         val text = javaClass.classLoader!!.getResource("saves/v12-before-roster-ageing.json")!!.readText()
         assertTrue(text.contains("\"saveVersion\":12"))
         val c = SaveCodec.decode(text)
-        assertEquals(13, c.saveVersion)
+        assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
         assertTrue(c.roster.none { it.suspended || it.academicHold })
         assertNull(c.discipline.case)
         Discipline.ensure(c)

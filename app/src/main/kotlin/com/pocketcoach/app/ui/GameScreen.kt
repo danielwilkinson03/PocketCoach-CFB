@@ -108,6 +108,8 @@ fun GameScreen(vm: AppViewModel) {
     }
     val log = remember { mutableStateListOf<String>() }
     var paused by remember { mutableStateOf(false) }
+    /** The in-game depth chart, opened from the pause menu (the game stays paused under it). */
+    var depthOpen by remember { mutableStateOf(false) }
     var playClock by remember { mutableIntStateOf(40) }
     /** Tempo sticks between snaps (hurry-up stays on until you turn it off). */
     var tempo by remember { mutableStateOf(Tempo.NORMAL) }
@@ -141,7 +143,7 @@ fun GameScreen(vm: AppViewModel) {
     var replayRec by remember { mutableStateOf<com.pocketcoach.engine.sim.PlayRecord?>(null) }
     val frozen = paused || replayRec != null
 
-    BackHandler { if (replayRec != null) replayRec = null else paused = true }
+    BackHandler { if (replayRec != null) replayRec = null else if (depthOpen) depthOpen = false else paused = true }
 
     // Leaving the app (home button, phone locked, a call) pauses the game, so clocks and computer snaps stop.
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -385,6 +387,12 @@ fun GameScreen(vm: AppViewModel) {
                 if (a != null) Text("…", style = PcType.body) else when (val p = pending) {
                     is Pending.OffenseCall -> {
                         p.advice?.let { AdviceLine(if (isHc) "OC" else "HC", it) }
+                        BackupsChip(sim) {
+                            sim.toggleBackups()
+                            vm.recordGame()
+                            vm.haptics.tick()
+                            refresh++
+                        }
                         if (sim.userSide == TeamSide.AWAY && !sim.setup.neutralSite) {
                             SilentCountChip(sim.silentCount, p.noise) {
                                 sim.setSilentCount(!sim.silentCount)
@@ -452,6 +460,12 @@ fun GameScreen(vm: AppViewModel) {
                     }
                     is Pending.DefenseCall -> {
                         p.advice?.let { AdviceLine(if (isHc) "DC" else "HC", it) }
+                        BackupsChip(sim) {
+                            sim.toggleBackups()
+                            vm.recordGame()
+                            vm.haptics.tick()
+                            refresh++
+                        }
                         ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""}") {}
                         val sit = CallSheets.situation(sim)
                         val elapsedNow = { sim.playClockSeconds - playClock }
@@ -568,7 +582,11 @@ fun GameScreen(vm: AppViewModel) {
                 onFullGame = { sim.changeMode(PlayMode.FULL); vm.recordGame(); paused = false; refreshPending() },
                 onSimRest = { paused = false; vm.simRestOfGame() },
                 onQuit = if (vm.exhibition != null) ({ paused = false; vm.quitExhibition() }) else null,
+                onDepth = { depthOpen = true },
             )
+            if (depthOpen) {
+                GameDepthOverlay(sim, onChanged = { vm.recordGame() }, onClose = { depthOpen = false; refresh++ })
+            }
         }
         replayRec?.let { r ->
             val id = vm.clipIdOf(r)
@@ -816,7 +834,7 @@ internal fun CallGrid(labels: List<String>, extra: String?, onPick: (Int) -> Uni
 }
 
 @Composable
-private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.PlayRecord) -> Unit, onResume: () -> Unit, onFullGame: () -> Unit, onSimRest: () -> Unit, onQuit: (() -> Unit)? = null) {
+private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.PlayRecord) -> Unit, onResume: () -> Unit, onFullGame: () -> Unit, onSimRest: () -> Unit, onQuit: (() -> Unit)? = null, onDepth: () -> Unit = {}) {
     // Pausing hides the field and play menus so it can't be used to study the defense.
     var tab by remember { mutableStateOf<StatsTab?>(null) }
     Column(Modifier.fillMaxSize().background(Pc.NavyDark).clickable(enabled = false) {}.padding(horizontal = 16.dp, vertical = 12.dp)) {
@@ -835,6 +853,11 @@ private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.Pla
                 Gap()
                 if (sim.mode == PlayMode.KEY_MOMENTS) {
                     BigButton("Switch to full game", Modifier.fillMaxWidth(), onClick = onFullGame)
+                    Gap()
+                }
+                if (sim.userDepthSides.isNotEmpty() && !sim.isOver) {
+                    val resting = sim.userRestingSides().isNotEmpty()
+                    BigButton("Depth chart & subs", Modifier.fillMaxWidth(), sub = if (resting) "Your backups are in" else "Change who plays, for this game", onClick = onDepth)
                     Gap()
                 }
                 BigButton("Sim the rest of the game", Modifier.fillMaxWidth(), onClick = onSimRest)

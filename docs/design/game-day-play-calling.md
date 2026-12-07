@@ -200,6 +200,14 @@ show. Nothing on screen is invented after the fact.
   in the 4th), coaches send in the backups and send the starters back if it gets
   close again. A team protecting a big lead runs the ball and milks the clock; a
   team trailing late goes to a sideline-throwing two-minute drill.
+- **In-game depth chart and subs:** pause, then "Depth chart & subs" (every game:
+  career, exhibitions, scenarios, Historic Moments). Tap two players to swap them;
+  it lasts this game only (the weekly depth chart is untouched). Who plays, per side:
+  Backups in / Starters in / Coaches decide (the blowout rule above). Your choice beats
+  the staff's rule; kickers always stay in. Up or down 21+ in the second half, a
+  one-tap "Sub in backups" / "Starters back in" chip shows above the play picker.
+  HC runs the whole lineup, OC only offense, DC only defense (as during the week).
+  Changes are recorded inputs (`GameAction.DEPTH`, `SUBS`), so saved games replay them.
 - **Realism targets:** results are tuned to real college numbers and checked by
   tests over hundreds of simulated games (`SimRealismTest`): about 26-28 points,
   62% completions and 2-3 sacks per team in an even game; an elite team beats a

@@ -9,3 +9,4 @@ captures/
 *.keystore
 *.jks
 __pycache__/
+tools/audio/raw/

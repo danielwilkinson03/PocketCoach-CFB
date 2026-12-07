@@ -44,6 +44,8 @@ sealed interface Screen {
     data class Prospect(val id: Int, val back: Screen) : Screen
     data object Staff : Screen
     data object Carousel : Screen
+    /** A job interview in the coaching carousel. */
+    data class Interview(val teamId: String) : Screen
     data object Legacy : Screen
     data object Nil : Screen
     /** Standalone game setup; with [scenarioId], a scenario challenge. */

@@ -180,8 +180,10 @@ object RivalCoaches {
         val first = st.coaches.isEmpty()
         val rngBase = c.worldSeed xor 0x5EED_C0AC
         val offseason = c.phase == SeasonPhase.OFFSEASON || c.phase == SeasonPhase.REVIEW
+        // A head coach from your coaching tree is the coach at his school (the tree moves its own coaches).
         fun programName(teamId: String): String =
-            if (teamId == c.userTeamId && c.role == Role.HC) "" else lg.programs[teamId]?.coachName.orEmpty()
+            if (teamId == c.userTeamId && c.role == Role.HC) ""
+            else CoachingTree.coachAt(c, teamId, Role.HC)?.name ?: lg.programs[teamId]?.coachName.orEmpty()
         val start = nextSeason(c, offseason)
         // 1. Coaches whose school has someone else now: hired away (his name is now another school's coach), or out.
         for (h in st.coaches.filter { it.active && programName(it.teamId) != it.name }) {

@@ -291,6 +291,7 @@ object Honors {
             if (c.role == role) return "You" to true
             Staff.coach(c, role)?.let { return it.name to false }
         }
+        CoachingTree.coachAt(c, teamId, role)?.let { return it.name to false }
         if (role == Role.HC) RivalCoaches.coachAt(c, teamId)?.let { return it.name to false }
         val rng = Random(c.worldSeed xor (teamId.hashCode().toLong() * 31 + role.ordinal))
         return "${Names.first[rng.nextInt(Names.first.size)]} ${Names.last[rng.nextInt(Names.last.size)]}" to false

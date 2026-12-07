@@ -35,6 +35,7 @@ sealed interface Screen {
     data object GamePlan : Screen
     data object DepthChart : Screen
     data object LockerRoom : Screen
+    data object InjuryReport : Screen
     data object PreGame : Screen
     data object Game : Screen
     data object PostGame : Screen
@@ -43,6 +44,7 @@ sealed interface Screen {
     data class PlayerDetail(val id: Int, val back: Screen) : Screen
     data class Prospect(val id: Int, val back: Screen) : Screen
     data object Staff : Screen
+    data class CoachingTree(val back: Screen) : Screen
     data object Carousel : Screen
     data object Legacy : Screen
     /** Every computer head coach: your feuds, your conference, the carousel. */

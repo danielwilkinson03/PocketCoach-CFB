@@ -447,12 +447,13 @@ class GameSim(val setup: GameSetup) {
             score(possession) - score(possession.other()), quarter, overtime, (drive ?: drives.lastOrNull())?.index ?: -1)
     }
 
-    private fun record(b: Before, kind: PlayKind, text: String, events: Set<GameEvent>, type: PlayType? = null, yards: Int = 0, anim: PlayAnim? = null, user: Boolean = false, driveIdx: Int = b.drive) {
+    private fun record(b: Before, kind: PlayKind, text: String, events: Set<GameEvent>, type: PlayType? = null, yards: Int = 0, anim: PlayAnim? = null, user: Boolean = false, driveIdx: Int = b.drive, who: PlayResult? = null) {
         plays += PlayRecord(
             index = plays.size, period = b.period, clock = b.clock, offense = b.offense, down = b.down, distance = b.distance,
             ballOn = b.ballOn, situation = b.situation, text = text, kind = kind, type = type, yards = yards, events = events,
             drive = driveIdx, anim = anim, userInvolved = user, marginBefore = b.margin,
             quarterNumber = b.quarter, overtime = b.overtime,
+            carrierId = who?.ballCarrierId, passerId = who?.passerId, defenderId = who?.defenderId,
         )
         updateWeather()
     }
@@ -1691,7 +1692,7 @@ class GameSim(val setup: GameSetup) {
         }
         if (pulse.react(events, beforePoss, beforeDown, crowdFlag, quarter, homeScore, awayScore)) events += GameEvent.CROWD_SURGE
         log += text
-        record(b, if (r.type == PlayType.PENALTY) PlayKind.PENALTY else PlayKind.SCRIMMAGE, text, events, r.type, r.yards, r.anim, user)
+        record(b, if (r.type == PlayType.PENALTY) PlayKind.PENALTY else PlayKind.SCRIMMAGE, text, events, r.type, r.yards, r.anim, user, who = r)
         val end = endOfPeriodIfNeeded(null)
         val allEvents = events + (end?.events ?: emptySet())
         val fullText = if (end != null) "$text ${end.text}" else text

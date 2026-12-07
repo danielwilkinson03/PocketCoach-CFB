@@ -104,6 +104,7 @@ object SeasonEngine {
         News.seasonStart(c)
         Atmosphere.announce(c)
         Media.mediaDays(c)
+        RivalryWeek.weekStart(c)
         c.news.add(0, "${c.season} season begins. ${c.userTeam.school} is ${rankText(c, c.userTeamId)} in the preseason poll.")
     }
 
@@ -183,6 +184,8 @@ object SeasonEngine {
         val opp = opponentGameTeam(c, game.opponentOf(c.userTeamId))
         // Bulletin-board material from your press conference fires them up.
         if (Media.opponentFiredUp(c)) opp.chemistry = (opp.chemistry + 1).coerceAtMost(1)
+        // Hate week: "Embrace the hate" sends your team out with extra fire (it can go one past the usual best).
+        me.chemistry += RivalryWeek.gameFire(c)
         val callsOff = when (c.role) { Role.OC -> true; Role.DC -> false; Role.HC -> hcOffense }
         val callsDef = when (c.role) { Role.OC -> false; Role.DC -> true; Role.HC -> hcDefense }
         val wx = GameDay.conditions(c, game)
@@ -281,8 +284,10 @@ object SeasonEngine {
         Media.afterGame(c, media)
         // Rivalry games matter more to fans, boosters and the locker room.
         if (game.rivalry.isNotEmpty() || Rivalries.series(c, game.homeId, game.awayId)?.trophy?.isNotEmpty() == true) {
-            c.hotSeat = (c.hotSeat + if (won) -2 else 4).coerceIn(0, 100)
-            c.chemistry = (c.chemistry + if (won) 3 else -2).coerceIn(0, 100)
+            // Your hate-week approach makes the swing bigger (embrace the hate) or softer (business as usual).
+            val (heat, chem) = RivalryWeek.resultSwing(c, won)
+            c.hotSeat = (c.hotSeat + (if (won) -2 else 4) + heat).coerceIn(0, 100)
+            c.chemistry = (c.chemistry + (if (won) 3 else -2) + chem).coerceIn(0, 100)
         }
         Atmosphere.afterUserGame(c, game, won).forEach { c.news.add(0, it) }
         val line = TopPlays.gameLine(c, game)
@@ -356,6 +361,7 @@ object SeasonEngine {
         c.prep = WeekPrep(practice = c.prep.practice, focus = c.prep.focus)
         WeekPlanner.maybeEvent(c, rng)
         Media.weekStart(c)
+        RivalryWeek.weekStart(c)
         when {
             c.phase == SeasonPhase.REGULAR && c.week > c.regularWeeks -> {
                 c.phase = SeasonPhase.CONF_CHAMP
@@ -527,6 +533,8 @@ object SeasonEngine {
         val inherited = accept?.let { offer -> League.roster(c, offer.teamId, c.schedule.count { it.involves(offer.teamId) }).players }
         // Prestige drifts toward where each school finished and its long-term brand; next year's strength
         // drifts toward what the program can sustain.
+        // Your coaching tree's careers move on, using this season's records (before any of your staff leaves).
+        val treeNews = CoachingTree.endOfSeason(c)
         Reputation.updatePrestige(c, rng)
         // Computer head coaches retire, get fired or get hired away (their teams' strength comes from their rosters).
         c.news.addAll(0, League.carousel(c))
@@ -540,6 +548,8 @@ object SeasonEngine {
         if (accept != null) Contracts.takeJob(c, accept) else Contracts.stay(c, signExtension)
         if (accept != null) {
             val oldTeam = c.userTeamId
+            // Your coordinators stay behind at the old school and join your coaching tree.
+            CoachingTree.leavingSchool(c)
             c.userTeamId = accept.teamId
             c.role = accept.role
             val info = c.info(accept.teamId)
@@ -554,6 +564,7 @@ object SeasonEngine {
             c.missedGoalSeasons = 0
             c.chemistry = 55
             c.staff.clear()
+            CoachingTree.arrived(c)
             Staff.ensureStaff(c)
             // Your old school's NIL deals stay there; the new school's commits become yours.
             c.recruiting?.let { st ->
@@ -566,6 +577,7 @@ object SeasonEngine {
             c.news.add(0, "You are the new ${c.role.longLabel} at ${info.school} (leaving ${c.info(oldTeam).school}).")
         }
         c.fired = false
+        c.news.addAll(0, treeNews)
         c.news.addAll(0, Staff.carousel(c))
         c.phase = SeasonPhase.OFFSEASON
         c.offseasonStep = OffseasonStep.PORTAL_KEEP

@@ -279,6 +279,10 @@ class Career(
     var farewellNotes: MutableList<String> = mutableListOf(),
     /** Set when you retire: the career is over and this save lives in the Retired section. */
     var retired: Yearbook? = null,
+    /** Your hate-week approach for this week's rivalry game (save version 20+). */
+    var rivalryWeek: RivalryWeekState = RivalryWeekState(),
+    /** Your coaching tree: assistants who worked under you, their branches and your mentors (save version 21+). */
+    var tree: CoachingTreeState = CoachingTreeState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -292,7 +296,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 19
+        const val CURRENT_SAVE_VERSION = 21
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

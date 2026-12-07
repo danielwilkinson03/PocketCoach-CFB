@@ -1,5 +1,7 @@
 package com.pocketcoach.engine.model
 
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
 /** Position on the depth chart. */
@@ -76,6 +78,8 @@ data class Ratings(
     val kickAccuracy: Int = 30,
 )
 
+/** Position-change fields are left out of the save when unused, to keep saves small. */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class Player(
     val id: Int,
@@ -103,10 +107,13 @@ data class Player(
     val weight: Int = 0,
     val jersey: Int = 0,
     /** Technique points still to learn after an offseason position change (0 = knows his position). Save v20+. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
     val learning: Int = 0,
     /** The position he played before his latest position change, if any. Save v20+. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
     val movedFrom: Position? = null,
     /** A rare two-way player also plays this position on the other side of the ball. Save v20+. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
     val twoWay: Position? = null,
     /** A senior playing his fifth and last season (NCAA five-in-five rule, see [Eligibility]). */
     val fifthYear: Boolean = false,

@@ -128,7 +128,7 @@ object NationalStats {
         val k = "${c.worldSeed}|${c.season}|$teamId|${ts.prestige}|${ts.rating}"
         return sheetCache.getOrPut(k) {
             if (sheetCache.size > 400) sheetCache.clear()
-            TeamFactory.aiTeam(c.info(teamId), c.worldSeed, c.season, ts.prestige, ratingNow = ts.rating)
+            League.gameTeam(c, teamId)
         }
     }
 

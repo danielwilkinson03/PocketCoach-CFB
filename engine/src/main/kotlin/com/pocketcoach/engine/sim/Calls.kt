@@ -33,7 +33,18 @@ enum class DefCall(val label: String, val rushers: Int) {
 enum class Aim(val label: String, val sign: Int) { LEFT("Left", -1), MIDDLE("Middle", 0), RIGHT("Right", 1) }
 
 @Serializable
-enum class Tempo(val label: String) { HURRY("Hurry-up"), NORMAL("Normal"), MILK("Milk clock") }
+/**
+ * How fast the offense gets the snap off. [HURRY]: no huddle, hurry to the line and snap. [NORMAL]: huddle up.
+ * [MILK]: huddle, then let the play clock run down and snap with 3 seconds left on it.
+ */
+enum class Tempo(val label: String) { HURRY("No-huddle"), NORMAL("Huddle"), MILK("Snap at :03") }
+
+/**
+ * What the ball carrier does near the sideline. [AUTO]: what a smart player does (get out when behind late,
+ * stay in when ahead late). [GET_OUT]: step out of bounds to stop the clock. [STAY_IN]: cut back inside so the
+ * clock keeps running, giving up a yard or so.
+ */
+enum class Sideline(val label: String) { AUTO("Auto"), GET_OUT("Get out"), STAY_IN("Stay in") }
 
 /** Offensive personnel groupings / formations the defense can read pre-snap. */
 @Serializable

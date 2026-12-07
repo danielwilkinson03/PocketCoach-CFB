@@ -40,7 +40,7 @@ class Program(
     var classPoints: Double = 0.0,
 )
 
-/** Every computer team's roster and program (save version 13+). Built from the data pack the first time it is needed. */
+/** Every computer team's roster and program (save version 15+). Built from the data pack the first time it is needed. */
 @Serializable
 class LeagueState(
     /** The season the rosters are for (0 = not built yet). */

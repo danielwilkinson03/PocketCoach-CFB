@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -73,7 +73,7 @@ object ClinicLessons {
                     "Head coaches are also judged on the rivalry game. Coordinators are judged on wins and their own unit's points.",
                     "Results move the hot seat meter on the Week screen. Losing as a big favorite hurts most, an upset win helps most, and big jobs react harder.",
                     "Miss your goals two years running and you can be fired (three at a rebuilding job on Normal). Your first season at a new job is a honeymoon unless firing is set to Ruthless.",
-                    "If you're fired you must move on: at least three smaller programs make offers, and if you don't pick one you take the first.",
+                    "If you're fired you must move on: at least three smaller programs call. One offers outright, the rest want an interview first, and if you don't pick a job you take the first offer.",
                 ),
             ),
         ),
@@ -1987,6 +1987,54 @@ object ClinicLessons {
                 "When does asking for everything carry the most risk?",
                 listOf("With several other offers in hand", "When you have little leverage", "Never"), 1,
                 "With little leverage the school may decide you're asking too much and pull the offer.",
+            ),
+        ),
+    )
+
+    private val interviews = ClinicLesson(
+        id = "job_interviews", chapter = ClinicChapter.PROGRAM, title = "Job interviews",
+        summary = "Read the boss, sell your plan and beat the other finalist.",
+        pages = listOf(
+            ClinicPage(
+                "Interview first, offer second",
+                listOf(
+                    "When a school wants you, it brings you in for an interview before it offers. The athletic director runs head coaching interviews; for a coordinator job you sit down with the head coach.",
+                    "Each school has one other finalist. Beat that candidate and the school offers you the job, and contract talks open. Lose and the school hires someone else. There is one interview per school and no retakes.",
+                    "Sometimes a school above your usual range brings you in as a long shot. Only a great interview wins one of those.",
+                    "If you're fired, the smallest school that calls offers outright, so you always have a job to go to.",
+                ),
+            ),
+            ClinicPage(
+                "Your resume and your answers",
+                listOf(
+                    "Before you say a word, your resume counts: your reputation against the job, how your last season went, a firing, and (for a coordinator going for a head job) whether you've ever run a program. The carousel shows where that leaves you, from Front-runner to Long shot.",
+                    "Then you answer four questions: your first year, your staff, recruiting and one more. Each answer sells something: winning now, building for the long run, recruiting, money and donors, or discipline and character.",
+                ),
+                Table(listOf(
+                    "Win-now boss" to "Wants results this year. Hates rebuilding talk.",
+                    "Long-term builder" to "Wants a lasting plan. Hates big promises.",
+                    "Talent first" to "Wants recruiting. Hates talk of money.",
+                    "Business-minded" to "Wants donors and budgets. Hates big NIL spending.",
+                    "Old school" to "Wants discipline and character. Hates talk of money.",
+                )),
+            ),
+            ClinicPage(
+                "Promises follow you",
+                listOf(
+                    "What you promise comes with you. Promise quick wins and you start the new job on a warmer seat. Ask for patience and the boss gives you a little more of it.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "The athletic director is a long-term builder. Which answer helps most?",
+                listOf("\"We win the conference this year.\"", "\"Give me three years and we'll be built to last.\"", "\"Your money goes straight to NIL.\""), 1,
+                "A builder wants a lasting plan and dislikes promises of instant wins.",
+            ),
+            ClinicQuestion(
+                "What happens if you lose an interview?",
+                listOf("You can retake it", "The school hires the other finalist", "You get the job anyway"), 1,
+                "One interview per school: lose it and the school goes with the other finalist.",
             ),
         ),
     )

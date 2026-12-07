@@ -119,6 +119,8 @@ internal fun GameDepthOverlay(sim: GameSim, startSide: Side? = null, onChanged: 
     var v by remember { mutableIntStateOf(0) }
     @Suppress("UNUSED_VARIABLE") val redraw = v
     val us = sim.team(sim.userSide)
+    // Hurt in this game and not back yet: what the sideline says about him.
+    val hurtToday = sim.injuries.filter { it.side == sim.userSide && it.playerId in us.sidelined }.associate { it.playerId to it.statusText.lowercase() }
     Column(Modifier.fillMaxSize().background(Pc.NavyDark).clickable(enabled = false) {}.padding(horizontal = 16.dp, vertical = 12.dp)) {
         Text("DEPTH CHART & ROTATION", style = PcType.headline.copy(color = Pc.Gold))
         Text("Order changes are for this game only. Rotation settings carry into your next game.", style = PcType.small.copy(color = Pc.Muted))
@@ -194,10 +196,11 @@ internal fun GameDepthOverlay(sim: GameSim, startSide: Side? = null, onChanged: 
                                 listOfNotNull(
                                     p.classLabel,
                                     if (p.injured) "injured" else null,
+                                    hurtToday[p.id],
                                     if (p.id in onField) "on the field" else if (us.onBreather(p.id)) "catching his breath" else null,
                                     "${us.snaps(p.id)} snaps",
                                 ).joinToString(" · "),
-                                style = PcType.small.copy(color = if (p.injured) Pc.Bad else if (p.id in onField) Pc.Good else Pc.Muted),
+                                style = PcType.small.copy(color = if (p.injured || p.id in hurtToday) Pc.Bad else if (p.id in onField) Pc.Good else Pc.Muted),
                                 maxLines = 2,
                             )
                             if (pos in Rotation.groups) PlayerEnergy(us, p)

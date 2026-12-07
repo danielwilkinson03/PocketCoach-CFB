@@ -50,7 +50,8 @@ class RotationTest {
     @Test
     fun playersTireAndTheDefensiveLineRotates() {
         val c = career()
-        val setup = SeasonEngine.gameSetup(c, PlayMode.FULL, true, true)
+        // No in-game injuries here, so only rotation decides who plays.
+        val setup = SeasonEngine.gameSetup(c, PlayMode.FULL, true, true).copy(injuries = false)
         val sim = GameSim(setup)
         val us = sim.team(setup.userSide)
         val dl = us.depthOrder(Position.DL).filter { !it.injured }
@@ -65,7 +66,7 @@ class RotationTest {
         val backupSnaps = dl.drop(4).sumOf { us.snaps(it.id) }
         assertTrue(backupSnaps > starterSnaps / 5, "backup linemen get real snaps (starters $starterSnaps, backups $backupSnaps)")
         assertTrue(starterSnaps > backupSnaps, "starters still play most of the snaps")
-        assertEquals(0, qbs.drop(1).sumOf { us.snaps(it.id) }, "the quarterback plays every snap in a normal game")
+        assertEquals(0, qbs.drop(1).sumOf { us.snaps(it.id) }, "the quarterback plays every snap")
     }
 
     @Test

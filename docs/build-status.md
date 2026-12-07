@@ -6,7 +6,7 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Summer conditioning (December 2026)
 - **New offseason step after the NFL Draft**: Summer conditioning. Pick a focus for each position group (Balanced, Speed and agility, Strength and size, Endurance, Recovery and mobility) and a load (Standard or Push it). Head coaches set every group, OC the offense, DC the defense; the strength staff pick the rest (speed for RB/WR/DB, strength for OL/DL/TE, balanced elsewhere).
 - Real rating changes with tradeoffs: speed work costs a little strength and a few pounds, strength work adds pounds and costs a step, endurance raises stamina (less late-game fatigue), recovery raises durability (fewer injuries all season). Freshmen change most, seniors least, a better weight room a bit more. A fitting focus is worth about +1 overall; gains never pass a player's potential.
-- Push it makes changes about 50% bigger with a chance of summer injuries that carry into the season. The screen previews each group's average change; last summer's results are shown the next year. New clinic lesson "Summer conditioning". Save version 21.
+- Push it makes changes about 50% bigger with a chance of summer injuries that carry into the season. The screen previews each group's average change; last summer's results are shown the next year. New clinic lesson "Summer conditioning". Save version 23.
 - Computer teams run their strength staff's usual plan every summer (the same default your team gets), so a smarter plan is your only edge.
 
 ## Five seasons to play five (December 2026)
@@ -203,6 +203,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Transfer portal**: one January window (keep phase for raise requests, then 3 portal days), your unhappy or buried players may enter, 70 national transfers with visible ratings.
 - **Offseason calendar**: coaching carousel, keep your players, transfer portal, Signing Day, spring practice (pick a development focus, see position battles, spring game), then the new season. Signees and transfers join the roster; preferred walk-ons fill thin spots; 105-man limit.
 - **Coaching staff**: OC, DC (and HC when you're a coordinator) with play calling, recruiting and development ratings, schemes and salaries. As head coach you hire coordinators from a pool within a budget; good coordinators get hired away after big seasons. Staff ratings drive computer play calling, advice quality, extra recruiting hours and player growth.
+- **Coaching tree**: coordinators who coached for you join your tree when they leave; their careers keep going (head coaching jobs, records, titles, firings, retirements) and branch into new head coaches from their staffs. Career tab > Coaching tree shows the whole tree with resumes; as head coach you can hire tree coaches back after the season at about 10% under market.
 - **Mid-game saves**: closing the app in the middle of a game loses nothing; it resumes on the same snap.
 - **Halftime**: head coach can change who calls offense/defense for the second half; everyone can adjust the game plan.
 - **OC 4th-down suggestion**: as OC you suggest go/punt/kick; the head coach agrees or overrules (listens more as your reputation grows).

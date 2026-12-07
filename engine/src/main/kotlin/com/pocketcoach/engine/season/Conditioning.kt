@@ -1,6 +1,7 @@
 package com.pocketcoach.engine.season
 
 import com.pocketcoach.engine.model.ClassYear
+import com.pocketcoach.engine.model.InjuryType
 import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.PositionGroup
 import com.pocketcoach.engine.model.Ratings
@@ -52,6 +53,12 @@ class SummerState(
 object Conditioning {
     /** Chance per player of a summer injury when pushing (before the durability rating scales it). */
     const val PUSH_INJURY = 0.022
+
+    /** Soft-tissue and joint injuries that happen in summer workouts (a torn Achilles is the rare bad one). */
+    private val SUMMER_INJURIES = listOf(
+        InjuryType.HAMSTRING, InjuryType.HAMSTRING, InjuryType.HAMSTRING, InjuryType.GROIN, InjuryType.GROIN,
+        InjuryType.ANKLE_SPRAIN, InjuryType.ANKLE_SPRAIN, InjuryType.SHOULDER, InjuryType.SHOULDER, InjuryType.KNEE_MCL,
+    )
 
     val groupsInOrder: List<PositionGroup> = PositionGroup.entries
 
@@ -161,9 +168,11 @@ object Conditioning {
             for (p in players) {
                 var n = condition(p, choice, scale, rng)
                 if (rng.nextDouble() < injuryChance(p, choice)) {
-                    val weeks = listOf(1, 1, 2, 2, 3, 4, 6)[rng.nextInt(7)]
-                    n = n.copy(injuryWeeks = maxOf(n.injuryWeeks, weeks))
-                    hurt += "${p.position.label} ${p.name} (${p.overall}) was hurt in summer workouts: out ${plural(weeks, "week")} of the season."
+                    val type = if (rng.nextDouble() < 0.03) InjuryType.ACHILLES else SUMMER_INJURIES[rng.nextInt(SUMMER_INJURIES.size)]
+                    val weeks = if (type.minWeeks >= 40) type.minWeeks else rng.nextInt(maxOf(1, type.minWeeks), type.maxWeeks + 1)
+                    n = n.copy(injuryWeeks = maxOf(n.injuryWeeks, weeks), injuryType = type)
+                    hurt += "${p.position.label} ${p.name} (${p.overall}): ${type.label.lowercase()} in summer workouts, " +
+                        (if (weeks >= 40) "out for the season." else "out ${plural(weeks, "week")} of the season.")
                 }
                 out[p.id] = n
                 ovr += n.overall - p.overall; spd += n.ratings.speed - p.ratings.speed; str += n.ratings.strength - p.ratings.strength

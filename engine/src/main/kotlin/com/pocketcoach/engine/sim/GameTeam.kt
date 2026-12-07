@@ -2,6 +2,7 @@ package com.pocketcoach.engine.sim
 
 import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.Position
+import com.pocketcoach.engine.model.Side
 import com.pocketcoach.engine.model.TeamInfo
 
 /** Game-plan points the player can prepare during the week (see weekly design). */
@@ -14,6 +15,16 @@ enum class GamePlanPoint(val label: String) {
     SIT_ON_SHOTGUN_PASSES("Sit on shotgun passes"),
     BRACKET_DEEP_SHOTS("Keep a lid on deep shots"),
     SNIFF_OUT_SCREENS("Sniff out screens"),
+}
+
+/** Who plays in a blowout when the user takes over from the automatic rule (see [GameTeam.subs]). */
+enum class SubMode(val label: String) {
+    /** The staff decides: starters rest in a blowout and come back if it tightens up. */
+    AUTO("Coaches decide"),
+    /** The backups play now, whatever the score. */
+    BACKUPS("Backups in"),
+    /** The starters stay in, whatever the score. */
+    STARTERS("Starters in"),
 }
 
 /** One team as it takes the field for a single game. */
@@ -33,21 +44,73 @@ class GameTeam(
 ) {
     private val byId = players.associateBy { it.id }
 
-    /** Starters are resting (a blowout): the next men up on the depth chart play instead. Kickers stay. */
+    /** Starters are resting (a blowout, the automatic rule): the next men up on the depth chart play instead. Kickers stay. */
     var resting: Boolean = false
+
+    /** The depth chart for this game only: in-game changes go here, never into the weekly depth chart. */
+    private val gameDepth: MutableMap<Position, List<Int>> = depth.toMutableMap()
+
+    /** The user's own call on who plays, per side of the ball (offense, defense). Missing means [SubMode.AUTO]. */
+    private val subModes: MutableMap<Side, SubMode> = mutableMapOf()
+
+    fun subs(side: Side): SubMode = subModes[side] ?: SubMode.AUTO
+
+    fun setSubs(side: Side, mode: SubMode) {
+        if (mode == SubMode.AUTO) subModes.remove(side) else subModes[side] = mode
+    }
+
+    /** Are this side's starters out right now (the user's call, or else the automatic blowout rule)? */
+    fun restingNow(side: Side): Boolean = when (subs(side)) {
+        SubMode.BACKUPS -> side != Side.SPECIAL
+        SubMode.STARTERS -> false
+        SubMode.AUTO -> resting && side != Side.SPECIAL
+    }
+
+    /** Move [playerId] to spot [to] (0 = starter) at [pos] for the rest of this game. */
+    fun moveInDepth(pos: Position, playerId: Int, to: Int) {
+        val ids = depthOrder(pos).map { it.id }.toMutableList()
+        if (!ids.remove(playerId)) return
+        ids.add(to.coerceIn(0, ids.size), playerId)
+        gameDepth[pos] = ids
+    }
+
+    /** Replace this game's order at [pos] (unknown ids are ignored; anyone left out follows in roster order). */
+    fun setDepth(pos: Position, ids: List<Int>) {
+        gameDepth[pos] = ids.filter { it in byId }
+    }
+
+    /** Start the game over from the weekly depth chart with no subs (a replay builds the game again from the same teams). */
+    fun resetForNewGame() {
+        resting = false
+        gameDepth.clear(); gameDepth.putAll(depth)
+        subModes.clear()
+    }
 
     /**
      * The same team as a separate object, for a what-if game (the call grader): a game changes its teams'
-     * [resting], [gamePlan] and [chemistry], so a what-if must never share them with the live game.
+     * [resting], depth, subs, [gamePlan] and [chemistry], so a what-if must never share them with the live game.
      */
     fun copyForSim(): GameTeam =
-        GameTeam(info, players, depth, offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry).also { it.resting = resting }
+        GameTeam(info, players, gameDepth.toMap(), offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry).also {
+            it.resting = resting
+            it.subModes.putAll(subModes)
+        }
 
-    fun starters(pos: Position, n: Int): List<Player> {
-        val ordered = (depth[pos] ?: emptyList()).mapNotNull { byId[it] } +
-            players.filter { it.position == pos && it.id !in (depth[pos] ?: emptyList()) }
+    /** Everyone at [pos] in this game's order: the depth chart first, then anyone it leaves out. */
+    fun depthOrder(pos: Position): List<Player> {
+        val listed = gameDepth[pos] ?: emptyList()
+        return listed.mapNotNull { byId[it] } + players.filter { it.position == pos && it.id !in listed }
+    }
+
+    /** The starters on this game's depth chart, as listed: healthy players in order, ignoring any resting. */
+    fun listedStarters(pos: Position, n: Int): List<Player> = pick(pos, n, false)
+
+    fun starters(pos: Position, n: Int): List<Player> = pick(pos, n, restingNow(pos.side))
+
+    private fun pick(pos: Position, n: Int, rest: Boolean): List<Player> {
+        val ordered = depthOrder(pos)
         val healthy = ordered.filter { !it.injured }
-        val pick = if (resting && pos != Position.K && pos != Position.P && healthy.size > n) {
+        val pick = if (rest && pos != Position.K && pos != Position.P && healthy.size > n) {
             (healthy.drop(n) + healthy.take(n).reversed()).take(n)
         } else healthy.take(n)
         // Pad with anyone (injured or out of position) so a lineup is always full.

@@ -21,7 +21,7 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
 object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, createPlay, replayAndStats,
+            welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
             week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
@@ -444,6 +444,47 @@ object ClinicLessons {
                 "It's 3rd and 2 at midfield in the 1st quarter. Which box of the sheet does the game show?",
                 listOf("1st and 2nd down", "3rd and short", "Two-minute drill"), 1,
                 "3rd (or 4th) down with 1 to 3 yards to go is 3rd and short. The two-minute box only shows in the last two minutes of each half.",
+            ),
+        ),
+    )
+
+    private val gameSubs = ClinicLesson(
+        id = "game_subs", chapter = ClinicChapter.GAME_DAY, title = "Subs and the depth chart in a game",
+        summary = "Bench a struggling starter or rest everyone in a blowout, without touching your weekly depth chart.",
+        pages = listOf(
+            ClinicPage(
+                "Change the lineup mid-game",
+                listOf(
+                    "Pause the game and tap \"Depth chart & subs\". Pick a position, tap a player, then tap the one he swaps with. The change starts with the next snap.",
+                    "It lasts for this game only. Your weekly depth chart stays as you set it, so next week starts from there again.",
+                    "This works in career games, exhibitions, scenarios and Historic Moments.",
+                ),
+            ),
+            ClinicPage(
+                "Who runs which lineup",
+                listOf(
+                    "Same as during the week: the head coach runs the whole lineup, kickers included. The OC runs only the offense and the DC only the defense. The computer staff handles the rest.",
+                ),
+            ),
+            ClinicPage(
+                "Blowouts: sub in the backups",
+                listOf(
+                    "By default your staff rests the starters once a game is out of reach (35+ in the 3rd quarter, 24+ in the 4th) and sends them back if it gets close.",
+                    "Once you're up or down by 21 or more in the second half, a \"Sub in backups\" button shows above the play picker. One tap rests your starters now; tap \"Starters back in\" to undo it.",
+                    "In the pause menu you can pick for offense and defense on their own: Backups in, Starters in (they stay in, whatever the score), or Coaches decide. Kickers always stay in. Resting starters keeps them away from late hits and gives your young players snaps.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You're the OC. Which part of the lineup can you change during a game?",
+                listOf("Everything, kickers included", "Only the offense", "Nothing, only the head coach can"), 1,
+                "Coordinators run their own side, the same as on the weekly depth chart. The head coach runs all of it.",
+            ),
+            ClinicQuestion(
+                "You bench your starting QB in the 2nd quarter. Who starts next week?",
+                listOf("The backup", "Whoever your weekly depth chart lists"), 1,
+                "In-game changes last for that game only. Change the weekly depth chart if you want the switch to stick.",
             ),
         ),
     )

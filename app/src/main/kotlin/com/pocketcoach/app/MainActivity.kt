@@ -176,6 +176,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         Screen.GamePlan -> GamePlanScreen(vm)
         Screen.DepthChart -> DepthChartScreen(vm)
         Screen.LockerRoom -> LockerRoomScreen(vm)
+        Screen.InjuryReport -> com.pocketcoach.app.ui.InjuryReportScreen(vm)
         Screen.PreGame -> PreGameScreen(vm)
         Screen.Game -> GameScreen(vm)
         Screen.PostGame -> PostGameScreen(vm)

@@ -24,7 +24,7 @@ enum class InjuryType(
     STINGER("Stinger", 0, 0, true, 10.0, 1.0),
     CRAMPS("Cramps", 0, 0, true, 10.0, 0.0),
     BRUISE("Bruise", 0, 1, true, 18.0, 3.0),
-    CONCUSSION("Concussion", 1, 3, false, 13.0, 1.5),
+    CONCUSSION("Concussion", 1, 3, false, 22.0, 1.5),
     ANKLE_SPRAIN("Ankle sprain", 1, 3, true, 12.0, 5.0),
     HIGH_ANKLE_SPRAIN("High ankle sprain", 3, 6, true, 5.0, 1.0),
     HAMSTRING("Hamstring strain", 1, 4, true, 7.0, 7.0),

@@ -65,7 +65,16 @@ object Injuries {
     fun setCall(c: Career, playerId: Int, call: InjuryCall) {
         val p = c.roster.firstOrNull { it.id == playerId } ?: return
         if (!canPlayHurt(p) || !WeekPlanner.controlsPosition(c.role, p.position)) return
-        if (call == InjuryCall.TRAINERS) c.prep.injuryCalls.remove(playerId) else c.prep.injuryCalls[playerId] = call
+        c.prep.injuryCalls[playerId] = call
+    }
+
+    /** Questionable or doubtful starters you control and haven't made a call on yet. */
+    fun undecided(c: Career): List<Player> = WeekTodo.injuredStarters(c)
+        .filter { canPlayHurt(it) && WeekPlanner.controlsPosition(c.role, it.position) && it.id !in c.prep.injuryCalls }
+
+    /** Leave every open call to the trainers (the staff finishing your week). */
+    fun leaveToTrainers(c: Career) {
+        undecided(c).forEach { c.prep.injuryCalls[it.id] = InjuryCall.TRAINERS }
     }
 
     /** The trainers' game-time decision (fixed for the week, so asking twice gives the same answer). */

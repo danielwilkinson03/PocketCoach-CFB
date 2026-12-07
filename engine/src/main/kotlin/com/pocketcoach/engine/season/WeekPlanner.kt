@@ -198,8 +198,8 @@ object WeekPlanner {
         for (pos in Position.entries) {
             val n = RosterGen.startersAt(pos).let { if (pos == Position.CB) 2 else it }
             ordered(c, pos).take(n).forEach { p ->
-                if (Injuries.canPlayHurt(p)) w += "Starter ${p.shortName} (${pos.label}) is ${p.injuryStatus.label.lowercase()}: play or sit him in the injury report."
-                else if (p.injured) w += "Starter ${p.shortName} (${pos.label}) is injured."
+                // A questionable starter is a call for the injury report, not a depth chart problem.
+                if (p.injured && !Injuries.canPlayHurt(p)) w += "Starter ${p.shortName} (${pos.label}) is injured."
                 else if (projectedEnergy(c, p) < 65) w += "Starter ${p.shortName} (${pos.label}) is very tired."
             }
         }

@@ -3,6 +3,16 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Big-game atmosphere (December 2026)
+- **Saturday Countdown goes on the road**: every week the show broadcasts live from the biggest game's campus, announced in the news. The preview show opens with a "Live from ..." segment with fan signs and a guest picker (a real Heisman winner from that school).
+- **Prime time**: the show's game is moved to a night kickoff when both teams are ranked or it's a rivalry.
+- **Blackouts, whiteouts and color-outs**: one home game a season per school, named from its colors. The head coach can move it once a season from the week card.
+- **Homecoming**: one mid-season home game per school.
+- All of them make the home crowd louder (shown under Stadium pulse and on the week card and schedule), lift official visits that week, and a few results carry small rewards (homecoming donation, a win on national TV).
+- Stadium upgrades were already feeding crowd noise and still do.
+- Save format version 14 (older saves load). A game left half-finished in an older build restarts from kickoff.
+- Simplified: computer-vs-computer games don't simulate crowd noise (only their scores), so atmosphere only changes your own games.
+
 ## Coach contracts and buyouts (December 2026)
 - **Contracts** for every job: salary at real 2025 market rates, years, guaranteed money if fired, a buyout to leave. Career tab shows the deal and career earnings.
 - **Coaching carousel**: each offer shows its terms and who pays your buyout; negotiate once per offer (more money, more security, or both). Your school can offer an extension after a good season, before a deal runs out, or to counter a bigger school.
@@ -93,7 +103,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Other teams opt out too**: every computer postseason team's opt-outs are rolled and taken out of its lineup; your opponent's are listed on Bowl prep.
 - **Bowl practices**: every postseason team gets 2 extra weeks of growth. You pick Develop the young players (freshmen and sophomores grow about twice as much, 2 game-plan keys), Balanced, or Game-plan the opponent (fresh legs, 4 keys, little growth).
 - **Bowl trip**: neutral-site bowls and playoff games bring two trip events in the locker room (curfew, team outing, media-day trash talk, the Rose Bowl steak night). A loose curfew can lead to a missed curfew; sending a player home keeps him out of the game.
-- Save version 14 (`Career.bowl`).
+- Save version 15 (`Career.bowl`).
 
 ## NFL draft and pro careers (December 2026)
 - **Juniors weighing the NFL** on the first offseason screen: projected round and board rank, "Ask him to stay" or "His decision" (deadline January 15). The NFL season's Super Bowl and your alumni's honors are shown there too.

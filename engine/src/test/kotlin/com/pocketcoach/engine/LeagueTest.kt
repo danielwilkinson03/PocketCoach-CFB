@@ -64,7 +64,8 @@ class LeagueTest {
         assertTrue(moved.size >= 20, "transfers moved between computer schools (${moved.size})")
         assertTrue(League.topClasses(c, 10).size == 10, "national class rankings")
         val seniors = c.teams.filter { it.id != c.userTeamId }.associate { t -> t.id to League.roster(c, t.id).players.filter { it.year == ClassYear.SR }.map { it.name }.toSet() }
-        SeasonEngine.advanceOffseason(c) // after the draft: next season
+        SeasonEngine.advanceOffseason(c) // after the draft: summer conditioning
+        SeasonEngine.advanceOffseason(c) // next season
         fun names(id: String) = League.roster(c, id).players.map { it.name + "|" + it.position }.toSet()
         for (p in signed.take(80)) {
             val r = League.roster(c, p.committedTo!!).players.firstOrNull { it.name == p.name && it.position == p.position }

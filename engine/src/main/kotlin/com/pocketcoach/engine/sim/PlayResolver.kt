@@ -556,7 +556,7 @@ class PlayResolver(
             val ride = if (play.run?.scheme == RunScheme.OPTION) listOf(mesh) else emptyList()
             val press = Pt(holeX * 0.7f, -0.6f)
             val cut = Pt(clampX(holeX + (endX - holeX) * 0.3f), min(endY, 4f).coerceAtLeast(endY.coerceAtMost(0f)))
-            carrierWps = ride + listOf(press, holePt) + (if (endY > 4f) listOf(cut) else emptyList()) + endPt
+            carrierWps = ride + listOf(press, holePt) + (if (oob) toSideline(holePt, endY, endX.sign) else (if (endY > 4f) listOf(cut) else emptyList()) + endPt)
             fixed[Slots.QB] = Motion.follow(qb.start, carrierWps, qb.player, delay = 0.25f)
             handoffT = 0.25f
             // Back runs his fake / pitch relationship.
@@ -569,7 +569,8 @@ class PlayResolver(
             fixed[Slots.QB] = qbPath
             handoffT = 1.0f
             val trail = Pt(holeX * 0.8f, rb.start.y + 1f)
-            carrierWps = listOf(trail, Pt(holeX * 1.2f, 0.5f)) + (if (endY > 4f) listOf(Pt(clampX(holeX * 1.3f), 4f)) else emptyList()) + endPt
+            val edge = Pt(holeX * 1.2f, 0.5f)
+            carrierWps = listOf(trail, edge) + (if (oob) toSideline(edge, endY, endX.sign) else (if (endY > 4f) listOf(Pt(clampX(holeX * 1.3f), 4f)) else emptyList()) + endPt)
             fixed[Slots.RB] = Motion.follow(rb.start, carrierWps, rb.player, delay = 0.1f)
         } else {
             val toss = play.id == "toss"
@@ -578,13 +579,15 @@ class PlayResolver(
             if (play.run?.scheme == RunScheme.ZONE) wps += Pt(holeX * 0.8f, -1.2f)
             if (play.run?.scheme == RunScheme.DRAW) wps += Pt(carrier.start.x * 0.5f, carrier.start.y + 0.6f)
             wps += holePt
-            if (endY > 4f) {
+            if (oob) {
+                wps += toSideline(holePt, endY, endX.sign)
+            } else if (endY > 4f) {
                 // Second-level cut: zone runs sometimes cut back.
                 val cutback = play.run?.scheme == RunScheme.ZONE && animRng.nextFloat() < 0.35f
                 val cx = if (cutback) holeX - side * 3f else holeX + side * 1.5f
                 wps += Pt(clampX(cx), min(endY, 5f))
             }
-            wps += endPt
+            if (!oob) wps += endPt
             carrierWps = wps
             val delay = if (play.run?.scheme == RunScheme.DRAW) 0.9f else 0.12f
             val path = Motion.follow(carrier.start, carrierWps, carrier.player, delay = delay)
@@ -622,12 +625,35 @@ class PlayResolver(
             off = off, def = def, defPlay = ctx.defPlay, fixed = fixed.mapValues { (k, p) -> limit(p, fixedUntil[k]) },
             ball = ball, tWhistle = tWhistle, endPt = endPt, isRun = true, holeX = holeX,
             rushers = ctx.defPlay.rushers.toSet(), man = manFor(ctx, def, receiversOf(off)), zones = zonesFor(ctx, off),
-            carrierKey = carrier.key, tCarry = handoffT, noTackle = td || oob,
+            carrierKey = carrier.key, tCarry = handoffT, noTackle = td || oob, pushOut = oob,
             runReadDelay = if (play.run?.scheme == RunScheme.DRAW) 1.0f else 0.4f,
-            highlightKey = carrier.key,
+            highlightKey = carrier.key, deepZones = deepZoneKeys(ctx),
         )
         return choreo.render(scene, ctx.distance.toFloat())
     }
+
+    /**
+     * How a ball carrier gets to the sideline at [endY]: if he can angle out from [from] he runs upfield and bends
+     * toward the sideline; if it's too far for that (a strung-out sweep), he bounces wide near the line first. Either
+     * way the last leg is never flatter than about 50 degrees, so nobody turns 90 degrees and jogs out of bounds.
+     */
+    private fun toSideline(from: Pt, endY: Float, side: Float): List<Pt> {
+        val sl = 26.6f * side
+        val down = endY - from.y
+        val ratio = 1.2f
+        val lateral = abs(sl - from.x)
+        if (down < 1f) return listOf(Pt(sl - side * 2f, (from.y + endY) / 2f), Pt(sl, endY))
+        if (lateral <= down * ratio) {
+            val bendY = from.y + (down - lateral / ratio) * 0.8f
+            return listOf(Pt(from.x + (sl - from.x) * 0.15f, bendY), Pt(sl, endY))
+        }
+        val turnY = from.y + min(down * 0.25f, 1.5f)
+        val xT = sl - side * (endY - turnY) * ratio
+        return listOf(Pt(lerp(from, Pt(xT, turnY), 0.5f).x, turnY + 0.2f), Pt(xT, turnY), Pt(sl, endY))
+    }
+
+    /** Defenders playing a deep zone (they carry vertical routes). */
+    private fun deepZoneKeys(ctx: PlayContext) = ctx.defPlay.zones.filterValues { it.deep }.keys
 
     /** A fixed path that only applies until [until]; afterwards the player moves freely. */
     private fun limit(p: SampledPath, until: Float?): SampledPath {
@@ -937,9 +963,11 @@ class PlayResolver(
             total = clampYards(ctx, total)
             val fumble = chance(0.006 * ctx.conditions.fumbleMult(ctx.offenseIsAway)) || ladderLost
             val td = ctx.ballOn + total >= 100
+            // Out of bounds only when he can actually get there: a catch in the middle with a short gain can't end at the sideline.
+            val sidelineReach = (26.6f - abs(catchPt.x)) <= (total - depth).coerceAtLeast(0) * 1.3f + 4f
             val nearSideline = !fumble && !td && !ladderLoose && chance(
                 if (ctx.hurryUp) (if (abs(catchPt.x) > 12) 0.65 else 0.2) else if (abs(catchPt.x) > 15) 0.35 else 0.08,
-            )
+            ) && sidelineReach
             val oob = nearSideline && !ctx.stayInBounds
             if (nearSideline && ctx.stayInBounds && total > 1) total -= 1
             val ladderName = ladder?.slot?.player?.shortName
@@ -959,7 +987,10 @@ class PlayResolver(
                 durationSeconds = (6 + total / 8).coerceAtMost(12),
                 anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, pick.route, cover, tThrow, catchPt,
                     if (td) PassResult.TOUCHDOWN else if (oob) PassResult.COMPLETE_OOB else PassResult.COMPLETE, total, 0, man, zones, air,
-                    passerKey = qbSlot.key, extra = extra, preBall = preBall, tReady = tReady, ladder = ladder) else null,
+                    passerKey = qbSlot.key, extra = extra, preBall = preBall, tReady = tReady, ladder = ladder,
+                    // How open he was decides how close the cover man is at the catch: about a yard on a contested
+                    // ball, two or three when he won, more only on a blown coverage.
+                    coverSep = if (screen) null else (1.3f + 0.9f * pick.open.toFloat() + (animRng.nextFloat() - 0.5f) * 0.8f).coerceIn(0.7f, 5.5f)) else null,
                 bigHit = chance(0.15), ballCarrierId = recv.id, passerId = qb.id, outOfBounds = oob,
                 fumbledPlay = if (fumble) PlayType.PASS_COMPLETE else null,
             )
@@ -972,7 +1003,9 @@ class PlayResolver(
         return PlayResult(
             PlayType.INCOMPLETE, 0, "${play.name}: ${qb.shortName} looking for ${recv.shortName}, incomplete, $why.", clockStops = true, durationSeconds = 5,
             anim = if (ctx.withAnimation) animatePass(ctx, off, def, routes, qbPath, pick.route, cover, tThrow, catchPt, PassResult.INCOMPLETE, 0, 0, man, zones, air,
-                passerKey = qbSlot.key, extra = extra, preBall = preBall, tReady = tReady) else null,
+                passerKey = qbSlot.key, extra = extra, preBall = preBall, tReady = tReady,
+                // Broken up: he's on the ball. Dropped or off target: he's close but the ball beat him.
+                coverSep = if (screen) null else if (why.startsWith("broken")) 0.5f else 0.9f + animRng.nextFloat() * 1.6f) else null,
             passerId = qb.id,
         )
     }
@@ -1030,7 +1063,9 @@ class PlayResolver(
         val n = ((untilT / a.dt).toInt() + 1).coerceAtLeast(1)
         // If the first path already ended (receiver finished his route), he waits at its end until [untilT].
         val head = if (n <= a.pts.size) a.pts.take(n) else a.pts + List(n - a.pts.size) { a.pts.last() }
-        return SampledPath(a.dt, head + b.pts.drop(1))
+        // Resample the second path on the same clock, so the hand-over frame is no faster than any other.
+        val tail = List(((b.duration - (n * a.dt - untilT)) / a.dt).toInt().coerceAtLeast(0) + 2) { i -> b.at(n * a.dt - untilT + i * a.dt) }
+        return SampledPath(a.dt, head + tail)
     }
 
     private fun animatePass(
@@ -1038,7 +1073,7 @@ class PlayResolver(
         tThrow: Float, catchPt: Pt, result: PassResult, totalYards: Int, intReturn: Int,
         man: Map<String, String>, zones: Map<String, Pt>, airTime: Float? = null,
         passerKey: String = Slots.QB, extra: Map<String, SampledPath> = emptyMap(), preBall: ((Float) -> Pt)? = null, tReady: Float = 0f,
-        ladder: Route? = null,
+        ladder: Route? = null, coverSep: Float? = null,
     ): PlayAnim {
         val air = airTime ?: (0.35f + catchPt.dist(qbPath.at(tThrow)) / 22f)
         val tCatch = tThrow + air
@@ -1074,7 +1109,12 @@ class PlayResolver(
                     tWhistle = (full.timeNear(endPt, 0.1f) ?: full.duration).coerceAtLeast(tCarry + 0.3f)
                     continue
                 }
-                val yac = Motion.follow(catchPt, if (endPt.dist(catchPt) > 6f) listOf(mid, endPt) else listOf(endPt), r.slot.player, startSpeed = speedAtCatch * 0.7f)
+                val yacWps = when {
+                    result == PassResult.COMPLETE_OOB -> toSideline(catchPt, endPt.y, endX.sign)
+                    endPt.dist(catchPt) > 6f -> listOf(mid, endPt)
+                    else -> listOf(endPt)
+                }
+                val yac = Motion.follow(catchPt, yacWps, r.slot.player, startSpeed = speedAtCatch * 0.7f)
                 val full = concat(r.path, tCatch, yac)
                 fixed[r.slot.key] = full
                 tWhistle = (full.timeNear(endPt, 0.1f) ?: full.duration).coerceAtLeast(tCatch + 0.3f)
@@ -1119,7 +1159,8 @@ class PlayResolver(
             carrierKey = if (completed) carrierKey else null, tCarry = tCarry,
             interceptorKey = if (result == PassResult.INTERCEPTED) cover.key else null, interceptReturn = interceptReturn,
             coverKey = if (result == PassResult.THROWN_AWAY) null else cover.key,
-            noTackle = !completed || result != PassResult.COMPLETE,
+            noTackle = !completed || result != PassResult.COMPLETE, pushOut = result == PassResult.COMPLETE_OOB,
+            coverSep = coverSep, deepZones = deepZoneKeys(ctx),
             runReadDelay = if (ctx.call.concept == OffConcept.PLAY_ACTION || ctx.call.concept == OffConcept.TRICK) 0.9f else 0.45f,
             highlightKey = if (completed) carrierKey else target.slot.key,
             passerKey = passerKey,
@@ -1146,7 +1187,7 @@ class PlayResolver(
                 else if (t < 0.2f) lerp(Pt(0f, -0.7f), off.first { it.key == Slots.QB }.start, t / 0.2f) else qbFinal.at(t)
             },
             tWhistle = tSack + 0.15f, endPt = sackPt, isRun = false, rushers = ctx.defPlay.rushers.toSet(), man = man, zones = zones,
-            forcedTackler = rusher.key, highlightKey = passerKey, passerKey = passerKey,
+            forcedTackler = rusher.key, highlightKey = passerKey, passerKey = passerKey, deepZones = deepZoneKeys(ctx),
         )
         return choreo.render(scene, ctx.distance.toFloat())
     }
@@ -1164,7 +1205,7 @@ class PlayResolver(
         if (oob) endX = 26.6f * side
         val endPt = Pt(endX, endY)
         val qb = off.first { it.key == passerKey }
-        val run = Motion.follow(at, listOf(escape, endPt), qb.player, startSpeed = 1f)
+        val run = Motion.follow(at, listOf(escape) + (if (oob) toSideline(escape, endY, side) else listOf(endPt)), qb.player, startSpeed = 1f)
         val qbFull = concat(qbPath, tFlush, run)
         val fixed = mutableMapOf<String, SampledPath>()
         for ((k, p) in extra) fixed[k] = limit(p, tFlush + 0.8f)
@@ -1179,7 +1220,8 @@ class PlayResolver(
                 else if (t < 0.2f) lerp(Pt(0f, -0.7f), snapTo, t / 0.2f) else qbFull.at(t)
             },
             tWhistle = tWhistle, endPt = endPt, isRun = false, rushers = ctx.defPlay.rushers.toSet(), man = man, zones = zones,
-            carrierKey = passerKey, tCarry = tFlush, noTackle = td || oob, highlightKey = passerKey, passerKey = passerKey,
+            carrierKey = passerKey, tCarry = tFlush, noTackle = td || oob, pushOut = oob, highlightKey = passerKey, passerKey = passerKey,
+            deepZones = deepZoneKeys(ctx),
         )
         return choreo.render(scene, ctx.distance.toFloat())
     }
@@ -1377,7 +1419,7 @@ class PlayResolver(
         if (oob) endX = 26.6f * side
         val endPt = Pt(endX, endY)
         val holePt = Pt(holeX, 0.5f)
-        val tail = (if (endY > 4f) listOf(Pt(clampX(holeX * 1.1f), min(endY, 4f))) else emptyList()) + endPt
+        val tail = if (oob) toSideline(holePt, endY, side) else (if (endY > 4f) listOf(Pt(clampX(holeX * 1.1f), min(endY, 4f))) else emptyList()) + endPt
         val fixed = mutableMapOf<String, SampledPath>()
         val until = mutableMapOf<String, Float>()
         val mesh = Pt((qb.start.x + rb.start.x) / 2f - side * 0.6f, if (under) qb.start.y - 1.6f else qb.start.y + 0.3f)
@@ -1454,7 +1496,8 @@ class PlayResolver(
             off = off, def = def, defPlay = ctx.defPlay, fixed = fixed.mapValues { (k, p) -> limit(p, until[k]) },
             ball = ball, tWhistle = tWhistle, endPt = endPt, isRun = true, holeX = -holeX * 0.5f,
             rushers = ctx.defPlay.rushers.toSet(), man = manFor(ctx, def, receiversOf(off)), zones = zonesFor(ctx, off),
-            carrierKey = carrier.key, tCarry = tCarry, noTackle = td || oob, runReadDelay = 0.3f, highlightKey = carrier.key,
+            carrierKey = carrier.key, tCarry = tCarry, noTackle = td || oob, pushOut = oob, runReadDelay = 0.3f, highlightKey = carrier.key,
+            deepZones = deepZoneKeys(ctx),
         )
         return choreo.render(scene, ctx.distance.toFloat())
     }

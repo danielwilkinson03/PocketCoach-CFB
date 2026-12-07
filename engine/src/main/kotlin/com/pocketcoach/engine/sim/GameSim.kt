@@ -2274,7 +2274,7 @@ class GameSim(val setup: GameSetup) {
          * 13: the rulebook is a setting of the game ([GameRules]); the real rule that a touchdown in the 2nd
          *    overtime must be followed by a two-point try (it used to allow a kick).
          */
-        const val RULES_VERSION = 13
+        const val RULES_VERSION = 14
         /** Longest field goal the user can try (the 4th-down card's limit). */
         const val MAX_FIELD_GOAL = 65
         /** The early field goal button shows with this many seconds or fewer left in a half. */

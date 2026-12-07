@@ -70,13 +70,13 @@ fun ScrapbookScreen(vm: AppViewModel, back: Screen) {
             }
             val firsts = remember(c, vm.version) { Yearbook.milestones(c) }
             if (firsts.isNotEmpty()) {
-                SectionLabel("Career firsts")
-                Panel("Milestones", trailing = "${firsts.size}") {
+                Gap(12.dp)
+                Panel("Career firsts", trailing = "${firsts.size}") {
                     firsts.forEachIndexed { i, m -> PanelRow(m.title, m.detail, status = "${m.season}", first = i == 0) }
                 }
             }
-            SectionLabel("Yearbook pages")
-            Panel("Every season", trailing = "Newest first") {
+            Gap(12.dp)
+            Panel("Yearbook pages", trailing = "Newest first") {
                 pages.forEachIndexed { i, p ->
                     PanelRow(
                         "${p.season} · ${p.headline}",
@@ -158,21 +158,27 @@ fun YearbookPageBody(c: Career, p: YearbookPage, onWatch: (Clip) -> Unit) {
             style = FoType.small.copy(color = Fo.Muted))
     }
     p.signature?.let { clip ->
-        SectionLabel("Signature play")
-        Panel("Watch it again") {
+        Gap(12.dp)
+        Panel("Signature play", trailing = "Watch", onTrailing = { onWatch(clip) }) {
             PanelRow("▶ ${clip.title}", "${clip.game} · week ${clip.week}", first = true) { onWatch(clip) }
             Text(clip.text, style = FoType.small, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
         }
     }
     if (p.bestWins.isNotEmpty()) {
-        SectionLabel("Best wins")
-        Panel("Biggest wins") {
-            p.bestWins.forEachIndexed { i, w -> PanelRow(w, first = i == 0, leading = { Text("${i + 1}", style = FoType.title.copy(color = Fo.Gold)) }) }
+        Gap(12.dp)
+        Panel("Best wins") {
+            p.bestWins.forEachIndexed { i, w ->
+                if (i > 0) Hairline(Fo.LineSoft)
+                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("${i + 1}", style = FoType.title.copy(color = Fo.Gold), modifier = Modifier.width(24.dp))
+                    Text(w, style = FoType.bodyStrong, modifier = Modifier.weight(1f))
+                }
+            }
         }
     }
     if (p.stars.isNotEmpty()) {
-        SectionLabel("Team stars")
-        Panel("Standouts") {
+        Gap(12.dp)
+        Panel("Team stars") {
             p.stars.forEachIndexed { i, s ->
                 if (i > 0) Hairline(Fo.LineSoft)
                 Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
@@ -193,8 +199,8 @@ fun YearbookPageBody(c: Career, p: YearbookPage, onWatch: (Clip) -> Unit) {
         }
     }
     if (p.games.isNotEmpty()) {
-        SectionLabel("Results")
-        Panel("Every game", trailing = p.record) {
+        Gap(12.dp)
+        Panel("Results", trailing = p.record) {
             p.games.forEachIndexed { i, g ->
                 if (i > 0) Hairline(Fo.LineSoft)
                 Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {

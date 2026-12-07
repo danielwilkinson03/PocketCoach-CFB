@@ -7,8 +7,14 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Yearbook page every season**, written at the season review: headline and one-line story, record, conference record, final ranking, season grade, points per game, every result (ranked opponents, bowls, playoff rounds, rivalries), the 3 best wins, up to 5 team stars with stat lines and honors (award winners and All-Americans first, so linemen and kickers show up), team awards and coaching awards, rivalry trophies won or kept, and school or national records set.
 - **Signature play**: the biggest play your team made in a game played snap by snap (bowls, playoffs, rivalries and wins count extra), kept with its dots so it can be watched again with slow motion, and starred into your highlights.
 - **Career scrapbook** (Career tab > Yearbook & scrapbook): a cover with career record, national and conference titles, playoff trips, bowl record, trophies, award winners coached and every school's logo; career firsts (first win, ranked and top-5 wins, bowl win, 10-win season, trophy, conference title, playoff trip, national title, Heisman winner); and every page, newest first. The review screen links to the new page.
-- New coach's clinic lesson "Your yearbook and scrapbook". Save format version 15 (older saves load; seasons already played get a shorter page from the season history, awards and trophy case).
+- New coach's clinic lesson "Your yearbook and scrapbook". Save format version 16 (older saves load; seasons already played get a shorter page from the season history, awards and trophy case).
 - Simplified: quick-simmed games keep no dots, so a fully simmed season has no signature play.
+
+## Early enrollees (December 2026)
+- About half of a big program's high school signees (5-stars and QBs most, small schools least) sign in December and enroll in January. They grow about 2 overall in winter and spring plus the spring practice focus, and star in the spring game news. Summer arrivals get no head start; winter transfers get the spring focus.
+- A commit's page shows January or Summer under Enrollment, and the board marks early enrollees "EE". You can ask a summer commit to enroll early (1 hour, one ask, before he signs). The Signing Day and spring practice screens list your early enrollees.
+- Save format version 15 (older saves load; a save made between December and February signing days keeps its early enrollees).
+- Simplified: computer teams' early enrollees aren't tracked (their rosters don't use the recruiting class yet).
 
 ## Rule changes over time (December 2026)
 - The NCAA rules committee changes a real rule every few seasons (kickoff touchbacks, extra-point distance, two-point spot, overtime shootout, late first-down clock), with a veto on the offseason screen and a Rulebook in the Career tab. Games follow the career's rulebook through `GameSetup.rules`.

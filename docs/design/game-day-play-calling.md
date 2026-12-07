@@ -93,7 +93,7 @@ tools stay above the picker.
   offense picker says which package the defense will likely answer with; the defense sees the offense's personnel.
 - **Play editor:** offense plays pick their personnel from what the formation allows (Gun sets 11/10/12,
   Singleback 12/11/13, I-form 21, Goal line 22/13). Drawn defenses can be tied to a package or "Match the offense".
-- Rules version 14 (games in progress from older builds restart). No save format change: drawn plays gained an
+- Rules version 16 (games in progress from older builds restart). No save format change: drawn plays gained an
   optional field that old saves don't have.
 
 ## Create-a-play (decided, December 2026)

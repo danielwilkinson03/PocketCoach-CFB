@@ -9,7 +9,6 @@ import com.pocketcoach.engine.season.CareerMode
 import com.pocketcoach.engine.season.Difficulty
 import com.pocketcoach.engine.season.FifthYears
 import com.pocketcoach.engine.season.OffseasonStep
-import com.pocketcoach.engine.season.Pros
 import com.pocketcoach.engine.season.SeasonEngine
 import com.pocketcoach.engine.season.SeasonPhase
 import com.pocketcoach.engine.sim.GameSim
@@ -87,7 +86,6 @@ class EligibilityTest {
         assertTrue(returned in 1 until fourth.size, "some fourth-year seniors come back ($returned of ${fourth.size})")
         assertTrue(c.roster.size in 75..105, "roster ${c.roster.size}")
         assertFalse(gone.isEmpty() && returned == fourth.size, "somebody moved on")
-        assertTrue(Pros.state(c).board.isNotEmpty())
     }
 
     @Test

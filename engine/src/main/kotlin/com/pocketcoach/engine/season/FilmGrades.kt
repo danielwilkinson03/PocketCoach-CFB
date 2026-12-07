@@ -19,7 +19,7 @@ class FilmGame(
     val snaps: Map<Int, Int> = emptyMap(),
 )
 
-/** Film grades for your team this season (save version 15+). Last season's stay readable until the first game of the next. */
+/** Film grades for your team this season (save version 16+). Last season's stay readable until the first game of the next. */
 @Serializable
 class FilmRoom(
     var season: Int = 0,

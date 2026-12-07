@@ -226,11 +226,10 @@ object SeasonEngine {
     /**
      * Version of the rules that build the two teams for your game (computer rosters that age year to year,
      * opponents' game-day energy, big-game crowds and prime-time kickoffs, computer rosters from real classes and their
-     * head coach's game-day rating, 5: opponents' injury report, 6: player personalities change how fast computer
-     * players grow in season). A game in progress from older rules would
+     * head coach's game-day rating, 5: opponents' injury report). A game in progress from older rules would
      * replay differently, so it restarts.
      */
-    const val TEAM_RULES = 6
+    const val TEAM_RULES = 5
 
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
     fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {

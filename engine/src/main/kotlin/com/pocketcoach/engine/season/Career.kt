@@ -225,7 +225,7 @@ class Career(
     var regularWeeks: Int = 12,
     /** Recruiting, portal and NIL for the current cycle (save version 2+). */
     var recruiting: RecruitingState? = null,
-    /** Recruiting pipelines, feeder high schools and the summer camp plan (save version 14+). Built on first use. */
+    /** Recruiting pipelines, feeder high schools and the summer camp plan (save version 15+). Built on first use. */
     var trail: TrailState = TrailState(),
     var offseasonStep: OffseasonStep = OffseasonStep.NONE,
     /** Your coaching staff (save version 2+); empty in older saves until the next season starts. */
@@ -259,8 +259,12 @@ class Career(
     var topPlaysLabel: String = "",
     /** Awards, record books, Rings of Honor and the Hall of Fame (save version 12+). */
     var honors: HonorsState = HonorsState(),
+    /** The rulebook games are played under, the rules committee's proposal and past changes. Older saves: the real 2026 rules. */
+    var rulebook: Rulebook = Rulebook(),
     /** Your contract, career earnings and any extension on the table (save version 13+; built on first use). */
     var contracts: ContractState = ContractState(),
+    /** Homecoming, color-out and pregame-show picks for this season (save version 15+). */
+    var atmosphere: AtmosphereState = AtmosphereState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -274,7 +278,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 14
+        const val CURRENT_SAVE_VERSION = 15
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
@@ -307,4 +311,6 @@ class LiveGameLog(
      * ([com.pocketcoach.engine.season.SeasonEngine.TEAM_RULES]). Older games are set aside like a rules change. Old saves read as 1.
      */
     val teams: Int = 1,
+    /** The rulebook at kickoff, so a rule change can never alter a saved game's replay. Null in older saves: the real 2026 rules. */
+    val gameRules: com.pocketcoach.engine.sim.GameRules? = null,
 )

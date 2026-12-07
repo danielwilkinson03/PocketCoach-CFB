@@ -42,7 +42,7 @@ enum class CampGroup(val label: String, val positions: Set<Position>) {
 @Serializable
 class CampPlan(val kind: CampKind = CampKind.MEGA, val state: String = "", val group: CampGroup = CampGroup.QB)
 
-/** Your program's recruiting ground, kept across seasons (save version 14). */
+/** Your program's recruiting ground, kept across seasons (save version 15). */
 @Serializable
 class TrailState(
     /** The school these pipelines belong to; they are rebuilt from the data pack after a job change. */
@@ -132,7 +132,7 @@ object RecruitingTrail {
             if (p.visited || p.signed || p.visitWeek <= 0 || p.visitWeek > c.week) continue
             val g = game?.takeIf { p.visitWeek == c.week }
             val f = visitFactor(c, g)
-            val base = 230 * Facilities.visitFactor(c, true) * f
+            val base = 230 * Facilities.visitFactor(c, true) * f * (g?.let { atmosphereLift(c, it) } ?: 1.0)
             val gain = (base * (0.45 + Recruiting.fit(c, c.userTeamId, p)) * pipelineFactor(c, p)).roundToInt()
             p.visited = true
             p.interest[c.userTeamId] = ((p.interest[c.userTeamId] ?: 0) + gain).coerceAtMost(1000)
@@ -147,6 +147,18 @@ object RecruitingTrail {
                 log += "Official visit: ${p.stars}★ ${p.position.label} ${p.name} $how (interest ${if (gain >= 0) "+" else ""}${gain / 10})."
             }
         }
+    }
+
+    /** A packed, loud stadium sells the school: the pregame show on campus, a color-out, prime time, homecoming. */
+    private fun atmosphereLift(c: Career, g: ScheduledGame): Double {
+        if (g.homeId != c.userTeamId || g.neutral) return 1.0
+        val b = Atmosphere.forGame(c, g)
+        var m = 1.0
+        if (b.showOnCampus) m += 0.1
+        if (b.colorOut.isNotBlank()) m += 0.06
+        if (b.primeTime) m += 0.04
+        if (b.homecoming) m += 0.02
+        return m
     }
 
     // ---------- in-home visits ----------

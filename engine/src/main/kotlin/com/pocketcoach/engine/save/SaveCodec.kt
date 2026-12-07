@@ -56,6 +56,9 @@ object SaveCodec {
         // 12 -> 13: coach contracts (salary, years, buyouts, extensions). "contracts" starts empty and the current
         // job's contract is built from the school and your reputation the first time it's used.
         { it },
+        // 13 -> 14: retirement (farewell season, the career yearbook) and each season's final rank in the history.
+        // All new fields default to "not retiring"; older seasons show no rank.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

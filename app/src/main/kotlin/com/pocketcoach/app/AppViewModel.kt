@@ -97,6 +97,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val guide = GuideProgress(app)
     val retiredStore = RetiredStore(app)
 
+    /** Turn the daily Historic Moment reminder on or off, or move its time, and set the phone's alarm to match. */
+    fun setReminder(on: Boolean = prefs.reminderOn, minute: Int = prefs.reminderMinute) {
+        prefs.saveReminderOn(on)
+        prefs.saveReminderMinute(minute)
+        com.pocketcoach.app.reminder.DailyReminder.sync(getApplication())
+    }
+
+    /** The reminder notification was tapped: open today's moment, unless a game or a simulation is under way. */
+    fun openDailyFromReminder() {
+        if (busyLabel != null || screen != Screen.Title) return
+        val g = com.pocketcoach.engine.exhibition.Historic.daily(java.time.LocalDate.now().toEpochDay()) ?: return
+        go(Screen.HistoricBrief(g.id, daily = true))
+    }
+
     /** Switching the launcher icon takes hundreds of system calls: done on one background thread, in tap order. */
     private val iconWorker = java.util.concurrent.Executors.newSingleThreadExecutor()
 
@@ -272,6 +286,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 if (!continues) exSave.dailyStreak = 0
                 exSave.dailyLastDay = cfg.daily
                 exSave.dailyLastWon = false
+                // Today's reminder, if it's still showing, has done its job.
+                com.pocketcoach.app.reminder.DailyReminder.dismiss(getApplication())
             }
         }
         exhibition = cfg

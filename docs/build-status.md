@@ -3,6 +3,12 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Five seasons to play five (December 2026)
+- **Real 2026 eligibility**: the NCAA's June 2026 rule. Every player gets five seasons; there are no redshirts or hardship waivers. Seniors in their fourth season can turn pro, come back for a fifth season ("5th" on the roster) or move on; starters usually come back. Computer teams follow the same rule, so fifth-year seniors appear nationwide.
+- Draft-graded fourth-year seniors join juniors on the January "weighing the NFL Draft" list (ask them back). The rest decide when the portal's keep phase opens, and the news lists who's moving on. The player card has an Eligibility line. New clinic lesson "Five seasons to play five".
+- Save format unchanged (new fields default). In older saves every senior counts as a fourth-year senior, so some get an extra season.
+- Simplified: the free data doesn't say which seniors are already fifth-years, so 40% of the data pack's seniors are (picked by name).
+
 ## Retirement and retired saves (December 2026)
 - Career tab, season review, carousel and offseason: announce a farewell season or retire between seasons (save version 19, `season/Retirement.kt`).
 - Retiring writes a career yearbook and moves the save into the Retired section on the title screen (`RetiredStore`, `retired/` folder). Yearbook tabs: Story, Seasons, Honors, Players, Rivals, Plays; save as a web page or back up the retired career.
@@ -78,6 +84,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - Pause menu in a standalone game has Quit to menu.
 - **Historic Moments** (inspired by the 2 Minute Drill web game): 40 famous college finishes from 2005 to the January 2025 title game (among them the 2006 Rose Bowl, Statue of Liberty, App State at Michigan, Kick Six, 2nd and 26, Under the Lights, the Camback, the Game of the Century, The Spot, Dicker the Kicker, Rocky Block and the 2025 Orange Bowl), listed oldest first. Some are on offense, some on defense (stop the real drive), and some ask you to run out the clock with a lead. Each starts at the real snap (score, clock, ball, down and distance, timeouts) from ESPN's play-by-play, with the players who appear in the box score (stars hand-rated). After the final: what really happened, play by play.
 - **Call grades** in the last 6 minutes of Historic Moments and scenarios: the rest of the game is simulated 40 times for your call and for one play of every other concept; the grade (Great, Good, Risky, Costly) is the win chance you gave up versus the best option.
+- **Daily reminder** (optional, off by default): one phone notification a day at a time the player picks (15-minute steps or Morning/Noon/Evening/Night), only if today's Historic Moment hasn't been played. Names the live streak ("Keep your 4-day streak alive"). Tapping it opens today's moment. Android 13+ asks for notification permission when it's turned on; the alarm comes back after a restart, app update or time zone change. Settings on the title screen and the Career tab.
 - **Today's moment** on the title screen with a daily win streak (first try of the day counts).
 - Simplified: older box scores have no defensive stats, so most defenders and all offensive linemen are generated names around the real players. Positions are worked out from stats (a few fixed by hand). Team colors and logos are today's.
 - Known: Hold the lead is still the easiest scenario (on autopilot the computer comes back about 1 time in 12).

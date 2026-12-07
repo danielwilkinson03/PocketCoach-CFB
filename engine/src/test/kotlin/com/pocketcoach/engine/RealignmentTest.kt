@@ -151,7 +151,7 @@ class RealignmentTest {
 
     @Test
     fun versionTwelveFourteenAndFifteenSavesLoadWithRealignmentReady() {
-        for (file in listOf("v12-before-roster-ageing.json", "v14.json", "v15.json")) oldSave(file)
+        for (file in listOf("v12-before-roster-ageing.json", "v14.json", "v15.json", "v16.json")) oldSave(file)
     }
 
     private fun oldSave(file: String) {

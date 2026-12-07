@@ -64,7 +64,11 @@ object SaveCodec {
         // 14 -> 15: early enrollees. A save made between the early signing period and national signing day marks its
         // signed high school recruits as December signees, so the ones who planned to enroll early join spring practice.
         ::markDecemberSignees,
-        // 15 -> 16: conference realignment ("realignment" starts empty, the setting defaults to Realistic). Real
+        // 15 -> 16: computer teams keep real rosters that their signing classes and transfers join (Career.league).
+        // Empty in old saves: it is built the first time it is needed from the same rosters the old rules made,
+        // so every computer team looks exactly as it did before the update.
+        { it },
+        // 16 -> 17: conference realignment ("realignment" starts empty, the setting defaults to Realistic). Real
         // announced moves are added the first time the save is used; nothing changes until the next season starts.
         { it },
     )

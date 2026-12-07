@@ -562,7 +562,7 @@ object Pros {
             if (t.id == c.userTeamId) continue
             // The same players you saw on the field all season, grown by the same rules as yours (see Development),
             // so scouts grade everyone on one yardstick and your good development shows on the board.
-            val roster = TeamFactory.aiRoster(c.info(t.id), c.worldSeed, c.season, t.prestige, ratingNow = t.rating, growthWeeks = c.schedule.count { it.involves(t.id) })
+            val roster = League.roster(c, t.id, c.schedule.count { it.involves(t.id) })
             roster.players.forEach { add(it, t.id, false) }
             roster.earlyEntrants.forEach { earlyEntrants += t.id to it }
         }
@@ -737,8 +737,9 @@ object Pros {
                 if (pool.isEmpty()) return@forEachIndexed
                 overall++
                 val mine = taken.getOrPut(teamId) { mutableListOf() }
-                // Quarterback-needy teams reach for one early (one per team).
-                val qbReach = if (round <= 2) 2.5 else 0.0
+                // Quarterback-needy teams reach for one early (one per team), hardest in round 1: even a thin
+                // quarterback class almost always has a first-rounder.
+                val qbReach = when (round) { 1 -> 4.0; 2 -> 2.5; else -> 0.0 }
                 val pickIt = pool.sortedByDescending { it.value + if (it.position == Position.QB) qbReach else 0.0 }.take(12).maxBy { d ->
                     val repeats = mine.count { it == d.position }
                     d.value + (if (d.position == Position.QB && repeats == 0) qbReach else 0.0) + gauss(rng) * 1.0 - repeats * 1.5 - (if (d.position == Position.QB && repeats > 0) 5.0 else 0.0) - (if (d.position == Position.K || d.position == Position.P) (if (repeats > 0) 9.0 else 0.0) else 0.0)

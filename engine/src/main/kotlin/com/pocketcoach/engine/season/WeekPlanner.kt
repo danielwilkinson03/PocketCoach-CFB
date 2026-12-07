@@ -66,7 +66,7 @@ object WeekPlanner {
             val rested = p.id in c.prep.rested
             var injuryWeeks = 0
             val practice = Development.practiceFactor(days, Development.focusCovers(c.prep.focus, p.position.group), rested)
-            val r = Development.growWeek(p, practice, growth, rng).ratings
+            val r = Development.growWeek(p, practice, growth * PositionCoaches.developmentFactor(c, p.position.group), rng).ratings
             if (!rested) {
                 val injuryRisk = days.sumOf { it.injury } * (110 - p.ratings.injury) / 60.0 * injuryFactor
                 if (rng.nextDouble() < injuryRisk) {

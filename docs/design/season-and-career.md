@@ -37,7 +37,7 @@ Offseason depth (decided): **full calendar from the start**. Every phase above i
 | Calls plays | Offense | Defense | Offense, defense, both, or neither (choice per game) |
 | Depth chart | Offense | Defense | Both |
 | Recruiting | Helps on offensive positions | Helps on defensive positions | Runs the whole board |
-| Hires staff | No | No | Hires OC and DC |
+| Hires staff | Offensive position coaches | Defensive position coaches | OC, DC and all position coaches |
 | Judged on | Offense ranking, points, QB growth | Defense ranking, points allowed, turnovers | Wins, rivals, playoff/bowl, recruiting |
 | Boss | Head coach | Head coach | Athletic director |
 
@@ -60,6 +60,11 @@ The side you don't control is run by an AI coordinator with its own ratings and 
 - After the season, schools with openings send offers based on reputation vs. school prestige. Head coaches reach jobs up to 12 prestige points above their reputation; coordinators up to 20.
 - Coordinators who perform well get HC offers. HCs can be offered bigger jobs.
 - As HC, your coordinators may leave for HC jobs elsewhere; you hire replacements from a pool of AI coaches (ratings, scheme, salary vs. staff budget).
+- **Position coaches** (`season/PositionCoaches.kt`, December 2026): one per practice group (QB, RB, WR, TE, OL, DL, LB, DB, special teams), each with recruiting and development ratings and a salary from a separate position coach budget. Effects are measured against the usual level for the school (40 + prestige / 2), so a typical staff is even and computer teams need no change:
+  - in-season growth for the group x (1 + 0.006 per point above or below), 0.85 to 1.15;
+  - +1 offseason growth for the group when development is 10+ above the usual level;
+  - recruiting interest from your actions toward prospects at those positions x (1 + 0.008 per point), 0.85 to 1.2.
+  - The HC hires and fires all of them; the OC the offensive five, the DC the defensive three; special teams answers to the HC. Hiring is open all year from a pool rebuilt each offseason; a cheaper hire is always allowed. A fired coach's group gets a graduate assistant (rated 40) until a hire or the next season. After the season good ones may leave to be coordinators (more often after 9+ wins) and coaches 62+ may retire.
 
 ## Facilities
 

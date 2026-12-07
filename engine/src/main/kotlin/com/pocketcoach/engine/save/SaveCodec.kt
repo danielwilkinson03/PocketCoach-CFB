@@ -1,6 +1,7 @@
 package com.pocketcoach.engine.save
 
 import com.pocketcoach.engine.season.Career
+import com.pocketcoach.engine.season.PositionCoaches
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -53,6 +54,9 @@ object SaveCodec {
         // 11 -> 12: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
+        // 12 -> 13: position coaches (Career.positionCoaches, positionPool). Empty in old saves; [decode] hires a
+        // staff that fits the budget, so the game keeps going with a typical staff.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)
@@ -66,6 +70,8 @@ object SaveCodec {
             version++
             obj = JsonObject(obj + ("saveVersion" to JsonPrimitive(version)))
         }
-        return json.decodeFromJsonElement(Career.serializer(), obj)
+        return json.decodeFromJsonElement(Career.serializer(), obj).also {
+            if (it.positionCoaches.isEmpty()) PositionCoaches.ensure(it)
+        }
     }
 }

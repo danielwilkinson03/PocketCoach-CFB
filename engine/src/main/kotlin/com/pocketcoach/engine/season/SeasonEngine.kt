@@ -529,6 +529,8 @@ object SeasonEngine {
             c.missedGoalSeasons = 0
             c.chemistry = 55
             c.staff.clear()
+            c.positionCoaches.clear()
+            c.positionPool.clear()
             Staff.ensureStaff(c)
             // Your old school's NIL deals stay there; the new school's commits become yours.
             c.recruiting?.let { st ->
@@ -651,7 +653,12 @@ object SeasonEngine {
             }
         }
         val dev = Staff.developmentBonus(c) + Facilities.offseasonGrowthBonus(c)
-        val grown = staying.map { val g = grow(it, rng); if (it.position.group in springFocus.groups || dev > 0) boostGrowth(g, it, (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev) else g }.toMutableList()
+        val grown = staying.map {
+            val g = grow(it, rng)
+            // Position coaches well above the usual level add a point for their players.
+            val extra = (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev + PositionCoaches.offseasonBonus(c, it.position.group)
+            if (extra > 0) boostGrowth(g, it, extra) else g
+        }.toMutableList()
         // Signed recruits and incoming transfers.
         val newcomers = Recruiting.incoming(c)
         for (p in newcomers) {

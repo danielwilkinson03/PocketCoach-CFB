@@ -73,6 +73,11 @@ fun ClinicHomeScreen(vm: AppViewModel, back: Screen) {
                     }
                 }
             }
+            Gap(6.dp)
+            SmallButton(if (vm.guide.active) "First-week tour is on" else "Replay the first-week tour", Modifier.fillMaxWidth(), selected = vm.guide.active) {
+                vm.guide.restart()
+            }
+            Text("Short tips on the week screen, practice, depth chart and your first drive. They show as you reach each screen.", style = FoType.small, modifier = Modifier.padding(top = 4.dp))
             SectionLabel("Film room")
             DrillKind.entries.forEach { k ->
                 PcCard(Modifier.fillMaxWidth().padding(bottom = 6.dp), onClick = { vm.go(Screen.ClinicDrill(k, Screen.Clinic(back))) }) {

@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.widthIn
+import com.pocketcoach.app.AppPrefs
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -109,6 +111,21 @@ fun GameScreen(vm: AppViewModel) {
         )
     }
     val log = remember { mutableStateListOf<String>() }
+    /** The stadium PA and radio lines for the last snap, and the first play-by-play record they haven't covered yet. */
+    var booth by remember { mutableStateOf<com.pocketcoach.engine.sim.BoothCall?>(null) }
+    var boothFrom by remember { mutableIntStateOf(sim.plays.size) }
+    fun showBooth() {
+        val prefs = vm.prefs
+        if (!prefs.paAnnouncer && !prefs.radioCall && prefs.boothVoice == AppPrefs.VOICE_OFF) { boothFrom = sim.plays.size; booth = null; return }
+        val c = com.pocketcoach.engine.sim.Broadcast.callFor(sim, boothFrom)
+        boothFrom = sim.plays.size
+        if (c.pa == null && c.radio == null) return
+        booth = c
+        when (prefs.boothVoice) {
+            AppPrefs.VOICE_PA -> c.pa?.let { vm.announcer.say(it, pa = true) }
+            AppPrefs.VOICE_RADIO -> c.radio?.let { vm.announcer.say(it, pa = false) }
+        }
+    }
     var paused by remember { mutableStateOf(false) }
     /** The in-game depth chart, opened from the pause menu (the game stays paused under it). */
     var depthOpen by remember { mutableStateOf(false) }
@@ -143,7 +160,21 @@ fun GameScreen(vm: AppViewModel) {
     }
     /** A play being watched again (instant replay). Clocks stop while it's open. */
     var replayRec by remember { mutableStateOf<com.pocketcoach.engine.sim.PlayRecord?>(null) }
-    val frozen = paused || replayRec != null
+    /** Plays the user has called since this screen opened (the first-week tour's "read the result" tip waits for one). */
+    var userSnaps by remember { mutableIntStateOf(0) }
+    // The first-week tour's tip for the call waiting, if any. Clocks stop while it is open.
+    val guideSpot: com.pocketcoach.engine.clinic.GuideSpot? = if (paused || replayRec != null || halftime || anim != null) null else {
+        val call = when (pending) {
+            is Pending.OffenseCall -> com.pocketcoach.engine.clinic.GuideSpot.OFFENSE_CALL
+            is Pending.DefenseCall -> com.pocketcoach.engine.clinic.GuideSpot.DEFENSE_CALL
+            else -> null
+        }
+        if (call == null) null
+        else listOfNotNull(com.pocketcoach.engine.clinic.GuideSpot.AFTER_FIRST_SNAP.takeIf { userSnaps > 0 }, call)
+            .firstOrNull { guideTipAt(vm, it) != null }
+    }
+    val guideOpen = guideSpot != null && guideTipAt(vm, guideSpot) != null
+    val frozen = paused || replayRec != null || guideOpen
 
     BackHandler { if (replayRec != null) replayRec = null else if (depthOpen) depthOpen = false else paused = true }
 
@@ -160,7 +191,7 @@ fun GameScreen(vm: AppViewModel) {
     val view = LocalView.current
     DisposableEffect(view) {
         view.keepScreenOn = true
-        onDispose { view.keepScreenOn = false }
+        onDispose { view.keepScreenOn = false; vm.announcer.stop() }
     }
 
     fun userGood(o: SnapOutcome, beforeUser: Int, beforeOpp: Int): Boolean {
@@ -228,6 +259,7 @@ fun GameScreen(vm: AppViewModel) {
             lastText = o.text
             log.add(0, o.text)
             showWeatherNews()
+            showBooth()
             vm.haptics.react(o.events, good)
             vm.sound.react(o.events, good)
             refreshPending()
@@ -245,11 +277,13 @@ fun GameScreen(vm: AppViewModel) {
     fun doSnap(user: Boolean = true, block: () -> SnapOutcome) {
         if (busy || (user && tapBlocked())) return
         busy = true
+        val wasCall = pending is Pending.OffenseCall || pending is Pending.DefenseCall
         try {
             val bu = sim.score(sim.userSide); val bo = sim.score(sim.userSide.other())
             val o = block()
             // The game wasn't waiting for this input (a stray or repeated tap): nothing happened, just re-read what it wants.
             if (o.ignored) { refreshPending(); return }
+            if (user && wasCall) userSnaps++
             vm.recordGame()
             if (sim.atHalftime) halftime = true
             handle(o, bu, bo)
@@ -301,6 +335,7 @@ fun GameScreen(vm: AppViewModel) {
             lastText = o.text
             log.add(0, o.text)
             showWeatherNews()
+            showBooth()
             vm.haptics.react(o.events, pendingGood)
             vm.sound.react(o.events, pendingGood)
         }
@@ -373,12 +408,20 @@ fun GameScreen(vm: AppViewModel) {
                 FieldView(dots, ball, ballOn, firstDown, teamColor(offInfo.primaryColor), teamColor(defInfo.primaryColor), sim.setup.home.info, offSide == TeamSide.HOME)
                 WeatherOverlay(sim.conditions)
                 weatherBanner?.let { WeatherBanner(it, Modifier.align(Alignment.BottomCenter)) }
-                Text(
-                    lastText,
-                    style = PcType.bodyStrong.copy(fontSize = 14.sp),
-                    modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().background(Pc.NavyDark.copy(alpha = 0.82f)).padding(8.dp),
-                    maxLines = 3,
-                )
+                Column(Modifier.align(Alignment.TopCenter).fillMaxWidth()) {
+                    Text(
+                        lastText,
+                        style = PcType.bodyStrong.copy(fontSize = 14.sp),
+                        modifier = Modifier.fillMaxWidth().background(Pc.NavyDark.copy(alpha = 0.82f)).padding(8.dp),
+                        maxLines = 3,
+                    )
+                    // The booth: hidden while a play runs, so it never gives the result away.
+                    val b = booth
+                    if (b != null && a == null) {
+                        if (vm.prefs.paAnnouncer) b.pa?.let { BoothLine("PA", it) }
+                        if (vm.prefs.radioCall) b.radio?.let { BoothLine("RADIO", it) }
+                    }
+                }
                 grade?.let { gr ->
                     Text(
                         gr.text,
@@ -632,6 +675,7 @@ fun GameScreen(vm: AppViewModel) {
                 GameDepthOverlay(sim, onChanged = { vm.recordGame() }, onClose = { depthOpen = false; refresh++ })
             }
         }
+        GuideOverlay(vm, guideSpot)
         replayRec?.let { r ->
             val id = vm.clipIdOf(r)
             @Suppress("UNUSED_VARIABLE") val v = vm.version
@@ -967,5 +1011,14 @@ private fun HalftimeOverlay(sim: GameSim, isHc: Boolean, onDone: (Boolean, Boole
         }
         Gap(14.dp)
         BigButton("Start the second half", Modifier.fillMaxWidth(), gold = true) { onDone(off, def, plan.toSet()) }
+    }
+}
+
+/** One line from the booth under the result banner: a small gold tag, then the call. */
+@Composable
+private fun BoothLine(tag: String, text: String) {
+    Row(Modifier.fillMaxWidth().background(Pc.NavyDark.copy(alpha = 0.7f)).padding(horizontal = 8.dp, vertical = 4.dp)) {
+        Text(tag, style = PcType.label.copy(color = Pc.Gold, fontSize = 10.sp), modifier = Modifier.widthIn(min = 44.dp).padding(top = 2.dp, end = 6.dp))
+        Text(text, style = PcType.small.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), maxLines = 3, overflow = TextOverflow.Ellipsis)
     }
 }

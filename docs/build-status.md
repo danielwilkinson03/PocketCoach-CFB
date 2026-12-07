@@ -4,7 +4,7 @@ What the current test build includes, what is simplified or stubbed, and what co
 Update this file whenever a feature lands or a stub is replaced.
 
 ## Retirement and retired saves (December 2026)
-- Career tab, season review, carousel and offseason: announce a farewell season or retire between seasons (save version 16, `season/Retirement.kt`).
+- Career tab, season review, carousel and offseason: announce a farewell season or retire between seasons (save version 17, `season/Retirement.kt`).
 - Retiring writes a career yearbook and moves the save into the Retired section on the title screen (`RetiredStore`, `retired/` folder). Yearbook tabs: Story, Seasons, Honors, Players, Rivals, Plays; save as a web page or back up the retired career.
 - Not built: per-season yearbooks inside the career yearbook (a separate thread), a coach name or photo, farewell-tour effects on the game itself (crowd, gifts are news only).
 

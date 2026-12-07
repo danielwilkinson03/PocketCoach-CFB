@@ -42,6 +42,13 @@ Status: agreed with the owner (Daniel), December 2026.
 - There's a small chance of hidden gems (low stars, high potential) and busts.
 - Scouting reveals the ratings and potential described in `world-data.md`. The hidden development trait stays hidden even after full scouting and is revealed only after he joins your team.
 
+## Junior college and international recruits
+Daniel approved this in December 2026 (second feature list, item 12). Numbers aim for real life; counts and places are in `datapack/recruit_origins.json`.
+- **Junior college (JUCO)**: about 30 a cycle from real JUCO powers (Kansas, Mississippi, California, Iowa and so on). Two to four stars (a five-star is rare). More polished than high schoolers with the same stars but with less growth left. Most arrive as juniors with two seasons to play, some as sophomores with three. Every one wants playing time. College film means scouting starts one step in. They have their own JUCO ranking, not the national high school ranking. NIL deals run only as long as their eligibility.
+- **Australian punters**: about 8 a cycle (mostly punters, some kickers) from the punting academy. Aged 21 to 26, polished right away, still freshmen with four seasons. Scouting starts two steps in.
+- **Other international prospects**: about 10 a cycle, Canada most often, then European NFL academies, Africa camps and rugby converts; mostly linemen, tight ends and linebackers. Raw today with big upside; with little film their rating range is wider until scouted. Distance from home isn't one of their motives.
+- They use the same board, offers, visits, signing days and NIL as everyone else, and rival schools chase them too. The Find prospects list has JUCO and International filters.
+
 ## Transfer portal
 - After the season, each player has a chance to enter, which goes up with low playing time, low morale, a coaching change, or a better NIL offer elsewhere.
 - You can spend hours and an NIL raise to **keep** a player before he enters. Rival schools may bid on your stars once they enter.

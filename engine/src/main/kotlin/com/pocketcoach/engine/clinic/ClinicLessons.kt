@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
+            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, jucoInternational, nilPortal, facilities, media, career, nflDraft, honors,
         )
     }
 
@@ -1044,6 +1044,47 @@ object ClinicLessons {
                 "When is an official visit worth the most?",
                 listOf("During a bye week", "On a home-game week", "After Signing Day"), 1,
                 "Game-day visits on a home weekend give the biggest boost.",
+            ),
+        ),
+    )
+
+    private val jucoInternational = ClinicLesson(
+        id = "juco_international", chapter = ClinicChapter.PROGRAM, title = "JUCO and international recruits",
+        summary = "Ready-now junior college players, Australian punters and raw talent from abroad.",
+        pages = listOf(
+            ClinicPage(
+                "Junior college players",
+                listOf(
+                    "Every class has about 30 junior college (JUCO) prospects. Use the JUCO filter in Find prospects.",
+                    "They are older and more polished than high schoolers with the same stars, so they can fill a hole right away. The catch: less room to grow, and most arrive as juniors with only two seasons to play.",
+                    "Every JUCO player wants playing time, and his college film means scouting starts one step in. His NIL deal runs only as long as he can play.",
+                ),
+            ),
+            ClinicPage(
+                "Australian punters",
+                listOf(
+                    "Many real college punters come from Australia. Each year a punting academy sends about 8 punters and kickers.",
+                    "They are 21 to 26 years old and polished from Australian rules football, but they still arrive as freshmen with four seasons to play. A cheap way to win the field position battle.",
+                ),
+            ),
+            ClinicPage(
+                "International prospects",
+                listOf(
+                    "About 10 more come from abroad: Canada most often, then NFL academies in Europe, Africa camps and rugby converts. Most are big linemen and tight ends.",
+                    "They are raw today with big upside. With little film against good competition, their rating range is wider until you scout them. Distance from home doesn't matter to them.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "What's the trade-off with a JUCO recruit?",
+                listOf("He can't play his first year", "Ready now, but less growth and fewer seasons", "He never wants NIL money"), 1,
+                "JUCO players help right away but usually have two seasons left and less room to grow.",
+            ),
+            ClinicQuestion(
+                "Why scout an international prospect more?",
+                listOf("His rating range is wider", "He commits faster", "Scouting is free for him"), 0,
+                "Little film means a wider guess until you scout him.",
             ),
         ),
     )

@@ -507,7 +507,7 @@ object Recruiting {
                 p.userNil = newNil!!.coerceAtLeast(0)
                 90
             }
-            RecruitAction.VISIT -> { p.visited = true; ((if (home) 230 else 160) * Facilities.visitFactor(c, home)).roundToInt() }
+            RecruitAction.VISIT -> { p.visited = true; ((if (home) 230 else 160) * Facilities.visitFactor(c, home) * Atmosphere.visitLift(c)).roundToInt() }
             RecruitAction.RAISE_NIL -> { p.userNil = newNil!!.coerceAtLeast(0); 25 }
         }
         // The position coach for his spot does the legwork: a good one sells the school better.

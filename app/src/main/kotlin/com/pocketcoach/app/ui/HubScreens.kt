@@ -685,6 +685,8 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Text(com.pocketcoach.app.ui.rulebookLine(c), style = FoType.bodyStrong)
             Text("The rules your games use, the rules committee's proposals and your veto.", style = FoType.small.copy(color = Fo.Muted))
         }
+        SectionLabel("Retirement")
+        RetirementCard(vm, c)
         SectionLabel("Settings")
         PcCard(Modifier.fillMaxWidth()) {
             ToggleRow("Staff advice during games", c.settings.advice) { on -> vm.update { it.settings.advice = on } }

@@ -179,7 +179,7 @@ object SeasonEngine {
     fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays, separateAnimRng: Boolean = true, rules: com.pocketcoach.engine.sim.GameRules = c.rulebook.rules): GameSetup {
         val game = c.userGameThisWeek() ?: error("No game this week")
         val userHome = game.homeId == c.userTeamId
-        val me = userGameTeam(c, c.prep.gamePlan, FilmRoom.reads(c))
+        val me = userGameTeam(c, c.prep.gamePlan, OpponentFilm.reads(c))
         val opp = opponentGameTeam(c, game.opponentOf(c.userTeamId))
         // Bulletin-board material from your press conference fires them up.
         if (Media.opponentFiredUp(c)) opp.chemistry = (opp.chemistry + 1).coerceAtMost(1)
@@ -267,6 +267,7 @@ object SeasonEngine {
         game.awayScore = sim.awayScore
         applyResult(c, game)
         NationalStats.recordUserGame(c, sim, game)
+        FilmGrades.record(c, sim, game)
         c.news.addAll(0, Honors.recordWatch(c, game.week))
         val won = game.winnerId() == c.userTeamId
         val hurtToday = WeekPlanner.afterGame(c, sim, won)

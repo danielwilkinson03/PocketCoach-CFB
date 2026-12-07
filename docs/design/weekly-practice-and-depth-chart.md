@@ -36,12 +36,19 @@ Each tile shows a one-line status (for example "Plan set: Normal / Hard / Normal
 - Head coach: 3 clips of their offense and 3 of their defense. OC: 6 of their defense. DC: 6 of their offense.
 - One easy question per clip: name the formation (3 choices, never two look-alikes), the kind of play from its route art (4 choices, one per family: run, short pass, shot, screen), the coverage (4 choices), or count the deep safeties. After answering: what they ran, the tell, what beats it, and how often they call it in that situation.
 - Answers are final and the room closes at kickoff. Each right answer is a call your players recognize: +0.2 edge on snaps where the opponent uses it (game plan points are 0.3 to 0.6). Perfect film on every call is worth about 4 points of margin; a normal session about 1 to 2.
-- Saved as the week's answers (`WeekPrep.film`, save version 17). Staff never watch film for you.
+- Saved as the week's answers (`WeekPrep.filmQuiz`, save version 18). Staff never watch film for you.
 ## Depth chart
 - A vertical list per position group, large rows dragged with the thumb.
 - Each row: name, class year, overall rating, energy, injury tag, morale face.
 - **Best lineup** button auto-sorts by rating, skipping injured players.
 - Warnings when a starter is injured or very tired.
+
+## Film grades (December 2026)
+- After every game the staff grade the film: every player on your team gets a 0-100 grade (60s average, 70s good, 80s very good, 90+ elite, under 50 a rough day). Graded snap by snap from what happened on each play (blocks held or beaten, routes won, throws on target, tackles, pass breakups, penalties), with better players winning more reps. Grading uses its own dice, so it never changes a game.
+- Players need 6 snaps to be graded; kickers and punters are graded on every kick.
+- Season grade = the games averaged by snaps; trend = last two games against the rest of the season.
+- Where it shows: Film grades screen (Team tab, the depth chart's Film button), a Film column on the depth chart, a Film grade row in the starter-versus-backup comparison, the player page (game by game), and the top and bottom grades on the final score screen.
+- The staff flag a backup who outgrades a starter by 8+ (both graded in 2+ games) and a starter in a slump. They only advise; grades don't move the depth chart by themselves.
 
 ## Player morale and chemistry
 Goal: adds story and stakes without pulling focus from football. At most **one event per week** to respond to, and every event can be answered in one tap.

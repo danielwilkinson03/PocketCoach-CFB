@@ -53,7 +53,7 @@ data class FilmClip(
 )
 
 /** How the week's film session went. */
-data class FilmGrade(val right: Int, val answered: Int, val total: Int, val reads: FilmReads) {
+data class FilmQuizGrade(val right: Int, val answered: Int, val total: Int, val reads: FilmReads) {
     val done get() = answered >= total
     val letter get() = when {
         total == 0 -> "-"
@@ -71,9 +71,9 @@ data class FilmGrade(val right: Int, val answered: Int, val total: Int, val read
  * coverage, safeties). Every right answer means your players recognize that call on Saturday: a small
  * edge ([FilmReads.EDGE]) on snaps where the opponent uses it.
  *
- * Clips are rebuilt from the career's seeds (only the answers are saved, in [WeekPrep.film]).
+ * Clips are rebuilt from the career's seeds (only the answers are saved, in [WeekPrep.filmQuiz]).
  */
-object FilmRoom {
+object OpponentFilm {
     const val CLIPS = 6
 
     private data class Sit(val down: Int, val dist: Int) {
@@ -281,16 +281,16 @@ object FilmRoom {
         val clips = clips(c)
         val clip = clips.getOrNull(index) ?: return false
         if (!available(c) || choice !in clip.options.indices) return false
-        val a = c.prep.film
+        val a = c.prep.filmQuiz
         while (a.size < clips.size) a += -1
         if (a[index] < 0) a[index] = choice
         return a[index] == clip.correct
     }
 
     /** The chosen option for clip [index], or -1. */
-    fun answerOf(c: Career, index: Int): Int = c.prep.film.getOrNull(index) ?: -1
+    fun answerOf(c: Career, index: Int): Int = c.prep.filmQuiz.getOrNull(index) ?: -1
 
-    fun grade(c: Career): FilmGrade {
+    fun grade(c: Career): FilmQuizGrade {
         val clips = clips(c)
         var right = 0
         var answered = 0
@@ -306,11 +306,11 @@ object FilmRoom {
                 clip.call?.let { calls += it }
             }
         }
-        return FilmGrade(right, answered, clips.size, FilmReads(concepts, calls))
+        return FilmQuizGrade(right, answered, clips.size, FilmReads(concepts, calls))
     }
 
     /** What your players learned from film this week (empty if no film was studied). */
-    fun reads(c: Career): FilmReads = if (c.prep.film.none { it >= 0 }) FilmReads.NONE else grade(c).reads
+    fun reads(c: Career): FilmReads = if (c.prep.filmQuiz.none { it >= 0 }) FilmReads.NONE else grade(c).reads
 
     /** One-line summary for the week hub. */
     fun summary(c: Career): String {

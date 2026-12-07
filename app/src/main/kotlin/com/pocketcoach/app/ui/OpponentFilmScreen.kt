@@ -34,20 +34,20 @@ import androidx.compose.ui.unit.sp
 import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.Screen
 import com.pocketcoach.engine.season.FilmClip
-import com.pocketcoach.engine.season.FilmRoom
+import com.pocketcoach.engine.season.OpponentFilm
 import com.pocketcoach.engine.sim.PlayArt
 import com.pocketcoach.engine.sim.Playbook
 import com.pocketcoach.engine.sim.Pt
 
 /**
  * The opponent film room: six clips of this week's opponent, one easy question each. Right answers give the
- * team a small edge on game day against those calls (see FilmRoom in the engine).
+ * team a small edge on game day against those calls (see OpponentFilm in the engine).
  */
 @Composable
-fun FilmRoomScreen(vm: AppViewModel) {
+fun OpponentFilmScreen(vm: AppViewModel) {
     val c = vm.career ?: return
     @Suppress("UNUSED_VARIABLE") val v = vm.version
-    val clips = remember(c.season, c.week, c.userTeamId) { FilmRoom.clips(c) }
+    val clips = remember(c.season, c.week, c.userTeamId) { OpponentFilm.clips(c) }
     val game = c.userGameThisWeek()
     val opp = game?.let { c.info(it.opponentOf(c.userTeamId)) }
     if (clips.isEmpty() || opp == null) {
@@ -57,12 +57,12 @@ fun FilmRoomScreen(vm: AppViewModel) {
         }
         return
     }
-    val open = FilmRoom.available(c)
+    val open = OpponentFilm.available(c)
     var index by rememberSaveable(c.season, c.week) {
-        mutableIntStateOf(if (!open) clips.size else clips.indices.firstOrNull { FilmRoom.answerOf(c, it) < 0 } ?: clips.size)
+        mutableIntStateOf(if (!open) clips.size else clips.indices.firstOrNull { OpponentFilm.answerOf(c, it) < 0 } ?: clips.size)
     }
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader("Film room", onBack = { vm.go(Screen.Hub()) }, subtitle = "${opp.school} · ${FilmRoom.summary(c)}")
+        ScreenHeader("Film room", onBack = { vm.go(Screen.Hub()) }, subtitle = "${opp.school} · ${OpponentFilm.summary(c)}")
         if (index >= clips.size) {
             FilmResults(vm, clips, open) { index = it }
         } else {
@@ -75,7 +75,7 @@ fun FilmRoomScreen(vm: AppViewModel) {
 private fun FilmClipView(vm: AppViewModel, clips: List<FilmClip>, index: Int, open: Boolean, onNext: () -> Unit) {
     val c = vm.career ?: return
     val clip = clips[index]
-    val picked = FilmRoom.answerOf(c, index)
+    val picked = OpponentFilm.answerOf(c, index)
     val answered = picked >= 0
     var showPlay by remember(index) { mutableStateOf(clip.showRoutes) }
     Column(Modifier.fillMaxSize()) {
@@ -83,7 +83,7 @@ private fun FilmClipView(vm: AppViewModel, clips: List<FilmClip>, index: Int, op
         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("CLIP ${index + 1} OF ${clips.size} · ${clip.situation.uppercase()}", style = FoType.label.copy(color = Fo.Gold), modifier = Modifier.weight(1f))
             clips.indices.forEach { i ->
-                val a = FilmRoom.answerOf(c, i)
+                val a = OpponentFilm.answerOf(c, i)
                 val col = when { a < 0 -> Fo.CardHi; a == clips[i].correct -> Fo.Good; else -> Fo.Bad }
                 Box(Modifier.padding(start = 4.dp).size(if (i == index) 12.dp else 9.dp).clip(CircleShape).background(col))
             }
@@ -112,7 +112,7 @@ private fun FilmClipView(vm: AppViewModel, clips: List<FilmClip>, index: Int, op
                             Box(
                                 Modifier.weight(1f).heightIn(min = 52.dp).clip(PanelShape).background(Fo.CardHi).clickable {
                                     var right = false
-                                    vm.update { cc -> right = FilmRoom.answer(cc, index, i) }
+                                    vm.update { cc -> right = OpponentFilm.answer(cc, index, i) }
                                     if (right) vm.haptics.tick() else vm.haptics.hit(0.4f)
                                     // After answering, show what they really ran.
                                     showPlay = true
@@ -175,7 +175,7 @@ private fun FilmArt(clip: FilmClip) {
 @Composable
 private fun FilmResults(vm: AppViewModel, clips: List<FilmClip>, open: Boolean, onOpen: (Int) -> Unit) {
     val c = vm.career ?: return
-    val g = FilmRoom.grade(c)
+    val g = OpponentFilm.grade(c)
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
             PcCard(Modifier.fillMaxWidth()) {
@@ -187,7 +187,7 @@ private fun FilmResults(vm: AppViewModel, clips: List<FilmClip>, open: Boolean, 
                     Text(g.letter, style = FoType.title.copy(fontSize = 36.sp, color = Fo.Gold, fontWeight = FontWeight.Bold))
                 }
                 Gap(6.dp)
-                val lines = FilmRoom.readsText(g.reads)
+                val lines = OpponentFilm.readsText(g.reads)
                 if (lines.isEmpty()) Text("No calls recognized yet, so no edge on game day.", style = FoType.small)
                 lines.forEach { Text("• $it", style = FoType.body.copy(fontSize = 14.sp), modifier = Modifier.padding(vertical = 2.dp)) }
                 Gap(4.dp)
@@ -195,7 +195,7 @@ private fun FilmResults(vm: AppViewModel, clips: List<FilmClip>, open: Boolean, 
             }
             SectionLabel("Clips")
             clips.forEachIndexed { i, clip ->
-                val a = FilmRoom.answerOf(c, i)
+                val a = OpponentFilm.answerOf(c, i)
                 PanelRow(
                     "${clip.situation}: ${if (clip.theirOffense) "their offense" else "their defense"}",
                     if (a < 0) "Not watched yet" else clip.options[clip.correct],

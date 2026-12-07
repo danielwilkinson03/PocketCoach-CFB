@@ -131,7 +131,7 @@ fun App(vm: AppViewModel) {
         Screen.Title -> null
         Screen.NewCareer -> Screen.Title
         is Screen.Hub -> if (s.tab != HubTab.WEEK) Screen.Hub() else null
-        Screen.Practice, Screen.GamePlan, Screen.FilmRoom, Screen.LockerRoom, Screen.PreGame -> Screen.Hub()
+        Screen.Practice, Screen.GamePlan, Screen.OpponentFilm, Screen.LockerRoom, Screen.PreGame -> Screen.Hub()
         Screen.DepthChart -> vm.depthChartBack
         is Screen.PlayerDetail -> s.back
         is Screen.Prospect -> s.back
@@ -158,6 +158,7 @@ fun App(vm: AppViewModel) {
         Screen.Playbook -> Screen.Hub(HubTab.TEAM)
         is Screen.Honors -> Screen.Hub(HubTab.CAREER)
         is Screen.AppIcon -> s.back
+        is Screen.FilmRoom -> s.back
         else -> null
     }
     if (parent != null) BackHandler { vm.go(parent) }
@@ -175,7 +176,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.Hub -> HubScreen(vm, s.tab)
         Screen.Practice -> PracticeScreen(vm)
         Screen.GamePlan -> GamePlanScreen(vm)
-        Screen.FilmRoom -> com.pocketcoach.app.ui.FilmRoomScreen(vm)
+        Screen.OpponentFilm -> com.pocketcoach.app.ui.OpponentFilmScreen(vm)
         Screen.DepthChart -> DepthChartScreen(vm)
         Screen.LockerRoom -> LockerRoomScreen(vm)
         Screen.PreGame -> PreGameScreen(vm)
@@ -210,5 +211,6 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.PlayEditor -> com.pocketcoach.app.ui.PlayEditorScreen(vm, s.offense)
         is Screen.Honors -> com.pocketcoach.app.ui.HonorsScreen(vm, s.tab)
         is Screen.AppIcon -> com.pocketcoach.app.ui.AppIconScreen(vm, s.back)
+        is Screen.FilmRoom -> com.pocketcoach.app.ui.FilmRoomScreen(vm, s.back)
     }
 }

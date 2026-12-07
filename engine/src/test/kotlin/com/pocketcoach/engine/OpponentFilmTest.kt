@@ -7,7 +7,7 @@ import com.pocketcoach.engine.season.Career
 import com.pocketcoach.engine.season.CareerMode
 import com.pocketcoach.engine.season.Difficulty
 import com.pocketcoach.engine.season.FilmQuestion
-import com.pocketcoach.engine.season.FilmRoom
+import com.pocketcoach.engine.season.OpponentFilm
 import com.pocketcoach.engine.season.SeasonEngine
 import com.pocketcoach.engine.season.TodoTarget
 import com.pocketcoach.engine.season.WeekTodo
@@ -21,7 +21,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /** The opponent film room: clips from real habits, easy questions, and a small, real edge on game day. */
-class FilmRoomTest {
+class OpponentFilmTest {
     private val pack = DataPackLoader.load()
     private fun career(role: Role = Role.HC, team: String = "tulane", seed: Long = 7) =
         SeasonEngine.newCareer(pack, CareerMode.PICK_ANY, team, role, Difficulty.NORMAL, seed)
@@ -36,8 +36,8 @@ class FilmRoomTest {
     fun clipsFollowTheRoleAndAreWellFormed() {
         for ((role, off, def) in listOf(Triple(Role.HC, 3, 3), Triple(Role.OC, 0, 6), Triple(Role.DC, 6, 0))) {
             val c = gameWeek(career(role))
-            val clips = FilmRoom.clips(c)
-            assertEquals(FilmRoom.CLIPS, clips.size, "$role")
+            val clips = OpponentFilm.clips(c)
+            assertEquals(OpponentFilm.CLIPS, clips.size, "$role")
             assertEquals(off, clips.count { it.theirOffense }, "$role offense clips")
             assertEquals(def, clips.count { !it.theirOffense }, "$role defense clips")
             for (clip in clips) {
@@ -54,31 +54,31 @@ class FilmRoomTest {
                 }
             }
             // Same week, same film.
-            assertEquals(clips.map { it.prompt to it.correct }, FilmRoom.clips(SaveCodec.decode(SaveCodec.encode(c))).map { it.prompt to it.correct })
+            assertEquals(clips.map { it.prompt to it.correct }, OpponentFilm.clips(SaveCodec.decode(SaveCodec.encode(c))).map { it.prompt to it.correct })
         }
     }
 
     @Test
     fun answersAreFinalAndRightAnswersBecomeReads() {
         val c = gameWeek(career())
-        val clips = FilmRoom.clips(c)
-        assertTrue(FilmRoom.reads(c).isEmpty)
-        assertTrue(WeekTodo.items(c).any { it.target == TodoTarget.FILM_ROOM && !it.done })
+        val clips = OpponentFilm.clips(c)
+        assertTrue(OpponentFilm.reads(c).isEmpty)
+        assertTrue(WeekTodo.items(c).any { it.target == TodoTarget.OPPONENT_FILM && !it.done })
         // Miss the first, get the rest right.
-        FilmRoom.answer(c, 0, (clips[0].correct + 1) % clips[0].options.size)
-        assertFalse(FilmRoom.answer(c, 0, clips[0].correct), "answers can't be changed")
-        for (i in 1 until clips.size) assertTrue(FilmRoom.answer(c, i, clips[i].correct))
-        val g = FilmRoom.grade(c)
+        OpponentFilm.answer(c, 0, (clips[0].correct + 1) % clips[0].options.size)
+        assertFalse(OpponentFilm.answer(c, 0, clips[0].correct), "answers can't be changed")
+        for (i in 1 until clips.size) assertTrue(OpponentFilm.answer(c, i, clips[i].correct))
+        val g = OpponentFilm.grade(c)
         assertTrue(g.done)
         assertEquals(clips.size - 1, g.right)
         val expected = clips.drop(1)
         assertTrue(expected.mapNotNull { it.concept }.all { it in g.reads.theirConcepts })
         assertTrue(expected.mapNotNull { it.call }.all { it in g.reads.theirCalls })
-        assertTrue(WeekTodo.items(c).first { it.target == TodoTarget.FILM_ROOM }.done)
+        assertTrue(WeekTodo.items(c).first { it.target == TodoTarget.OPPONENT_FILM }.done)
 
         // The answers survive a save and reach the game.
         val loaded = SaveCodec.decode(SaveCodec.encode(c))
-        assertEquals(g.reads, FilmRoom.reads(loaded))
+        assertEquals(g.reads, OpponentFilm.reads(loaded))
         val setup = SeasonEngine.gameSetup(loaded, PlayMode.QUICK_SIM, hcOffense = true, hcDefense = true)
         val me = if (setup.userSide == TeamSide.HOME) setup.home else setup.away
         assertEquals(g.reads, me.film)
@@ -88,9 +88,9 @@ class FilmRoomTest {
     fun noFilmOnceTheGameHasStarted() {
         val c = gameWeek(career())
         SeasonEngine.startLiveGame(c, PlayMode.FULL, hcOffense = true, hcDefense = true)
-        assertFalse(FilmRoom.available(c))
-        assertFalse(FilmRoom.answer(c, 0, 0))
-        assertTrue(WeekTodo.items(c).none { it.target == TodoTarget.FILM_ROOM })
+        assertFalse(OpponentFilm.available(c))
+        assertFalse(OpponentFilm.answer(c, 0, 0))
+        assertTrue(WeekTodo.items(c).none { it.target == TodoTarget.OPPONENT_FILM })
     }
 
     /** Perfect film is worth a little, not a lot: a few points of margin over many games. */
@@ -128,14 +128,14 @@ class FilmRoomTest {
         assertTrue(gain < 7.0, "film must not be drastic (gain $gain)")
     }
 
-    /** A version 16 save (before the film room) loads with no film studied. */
+    /** A version 17 save (before the film room) loads with no film studied. */
     @Test
     fun oldSaveLoadsWithNoFilm() {
-        val text = javaClass.classLoader!!.getResource("saves/v16-before-film.json")!!.readText()
-        assertTrue(text.contains("\"saveVersion\":16"))
+        val text = javaClass.classLoader!!.getResource("saves/v17-before-film.json")!!.readText()
+        assertTrue(text.contains("\"saveVersion\":17"))
         val c = SaveCodec.decode(text)
         assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
-        assertTrue(c.prep.film.isEmpty())
-        assertTrue(FilmRoom.reads(c).isEmpty)
+        assertTrue(c.prep.filmQuiz.isEmpty())
+        assertTrue(OpponentFilm.reads(c).isEmpty)
     }
 }

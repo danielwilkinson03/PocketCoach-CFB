@@ -162,11 +162,11 @@ fun GamePlanScreen(vm: AppViewModel) {
                 Gap(4.dp)
                 Text("Other habits only show up during the game. Watch the field.", style = FoType.small.copy(color = Fo.Muted))
             }
-            if (com.pocketcoach.engine.season.FilmRoom.available(c)) {
+            if (com.pocketcoach.engine.season.OpponentFilm.available(c)) {
                 Gap(6.dp)
-                PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.FilmRoom) }) {
+                PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.OpponentFilm) }) {
                     Text("FILM ROOM", style = FoType.label.copy(color = Fo.Gold))
-                    Text(com.pocketcoach.engine.season.FilmRoom.summary(c), style = FoType.bodyStrong)
+                    Text(com.pocketcoach.engine.season.OpponentFilm.summary(c), style = FoType.bodyStrong)
                     Text("Watch their favorite calls and name what you see. Every call you spot is a small edge on game day.", style = FoType.small)
                 }
             }
@@ -213,7 +213,10 @@ fun DepthChartContent(c: Career, act: HubActions, initial: Position? = null) {
     var dragId by remember { mutableStateOf<Int?>(null) }
     Column(Modifier.fillMaxSize()) {
         ScreenHeader("Depth chart", onBack = { act.go(act.vm?.depthChartBack ?: Screen.Hub()) }, subtitle = when (c.role) { Role.OC -> "Offense"; Role.DC -> "Defense"; else -> "Offense, defense and kickers" }) {
-            SmallButton("Auto-fill") { act.update { WeekPlanner.bestLineup(it) } }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                SmallButton("Film") { act.go(Screen.FilmRoom(Screen.DepthChart)) }
+                SmallButton("Auto-fill") { act.update { WeekPlanner.bestLineup(it) } }
+            }
         }
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             positions.forEach { p -> MiniChip(p.label, pos == p, Modifier) { pos = p } }
@@ -225,6 +228,18 @@ fun DepthChartContent(c: Career, act: HubActions, initial: Position? = null) {
                         Row(Modifier.padding(vertical = 2.dp)) {
                             Text("ISSUE", style = FoType.label.copy(color = Fo.Gold), modifier = Modifier.width(48.dp).padding(top = 2.dp))
                             Text(w, style = FoType.small.copy(color = Fo.Text))
+                        }
+                    }
+                }
+                Gap(12.dp)
+            }
+            val filmNotes = com.pocketcoach.engine.season.FilmGrades.depthNotes(c).filter { it.startsWith("${pos.label}:") }
+            if (filmNotes.isNotEmpty()) {
+                Column(Modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(PanelShape).background(Fo.Card).border(1.dp, Fo.Line, PanelShape).clickable { act.go(Screen.FilmRoom(Screen.DepthChart)) }.padding(horizontal = 12.dp, vertical = 8.dp)) {
+                    filmNotes.forEach { n ->
+                        Row(Modifier.padding(vertical = 2.dp)) {
+                            Text("FILM", style = FoType.label.copy(color = LocalAccent.current), modifier = Modifier.width(48.dp).padding(top = 2.dp))
+                            Text(n.substringAfter(": "), style = FoType.small.copy(color = Fo.Text))
                         }
                     }
                 }
@@ -243,7 +258,10 @@ fun DepthChartContent(c: Career, act: HubActions, initial: Position? = null) {
                     CompareGrid(
                         columns = cands.map { p -> Triple(shortName(p.name), "${p.year.label} · ${if (p.injured) "inj ${p.injuryWeeks}w" else "en ${WeekPlanner.projectedEnergy(c, p)}"}", p.overall) },
                         rows = skills.map { k -> k to cands.map { p -> positionSkills(p).firstOrNull { it.first == k }?.second } } +
-                            listOf("Energy" to cands.map { p -> if (p.injured) 0 else WeekPlanner.projectedEnergy(c, p) }),
+                            listOf("Energy" to cands.map { p -> if (p.injured) 0 else WeekPlanner.projectedEnergy(c, p) }) +
+                            // Season film grade, when the staff have graded him.
+                            (if (cands.any { com.pocketcoach.engine.season.FilmGrades.summary(c, it.id) != null })
+                                listOf("Film grade" to cands.map { p -> com.pocketcoach.engine.season.FilmGrades.summary(c, p.id)?.season }) else emptyList()),
                         picked = 0,
                     )
                     val best = cands.drop(1).filter { !it.injured }.maxByOrNull { it.overall }
@@ -261,7 +279,7 @@ fun DepthChartContent(c: Career, act: HubActions, initial: Position? = null) {
                 }
                 Gap(14.dp)
             }
-            TableHeader("" to 0.45f, "Pos" to 0.5f, "Player" to 3f, "Morale" to 1f, "Ovr" to 0.6f, end = setOf(3, 4))
+            TableHeader("" to 0.45f, "Pos" to 0.5f, "Player" to 3f, "Morale" to 1f, "Ovr" to 0.6f, "Film" to 0.6f, end = setOf(3, 4, 5))
             DragList(c, act, pos, list, starters, dragId) { dragId = it }
             Text(
                 "Hold the handle and drag to reorder. Starting the same players week after week builds position-group chemistry.",
@@ -327,7 +345,9 @@ private fun DragList(c: Career, act: HubActions, pos: Position, list: List<com.p
                 }
             }
             Box(Modifier.weight(1f)) {
-                PlayerRow(p, c) { act.go(Screen.PlayerDetail(p.id, Screen.DepthChart)) }
+                PlayerRow(p, c, trailing = { GradeText(com.pocketcoach.engine.season.FilmGrades.summary(c, p.id)?.season, Modifier.weight(0.6f)) }) {
+                    act.go(Screen.PlayerDetail(p.id, Screen.DepthChart))
+                }
             }
         }
     }

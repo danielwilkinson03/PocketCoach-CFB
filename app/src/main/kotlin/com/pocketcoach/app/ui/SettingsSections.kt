@@ -66,6 +66,36 @@ fun SoundCard(vm: AppViewModel) {
             colors = SliderDefaults.colors(thumbColor = Fo.Gold, activeTrackColor = Fo.Gold))
         Text("These apply on this phone to every career and to quick games.", style = FoType.small.copy(color = Fo.Muted))
     }
+    Gap(8.dp)
+    BoothCard(vm)
+}
+
+/** The stadium PA announcer and the radio play-by-play: show either one under the field, and pick one to hear out loud. */
+@Composable
+fun BoothCard(vm: AppViewModel) {
+    val prefs = vm.prefs
+    PcCard(Modifier.fillMaxWidth()) {
+        ToggleRow("Stadium PA announcer", prefs.paAnnouncer) { on -> prefs.saveBooth(pa = on) }
+        Text("The home team's PA: first-down calls, touchdown calls and each school's real chants and traditions.", style = FoType.small.copy(color = Fo.Muted))
+        ToggleRow("Radio play-by-play", prefs.radioCall) { on -> prefs.saveBooth(radio = on) }
+        Text("Your school's radio call of every snap. Yes, he's a homer.", style = FoType.small.copy(color = Fo.Muted))
+        Gap(6.dp)
+        Text("Read aloud", style = FoType.small)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(vertical = 4.dp)) {
+            listOf(AppPrefs.VOICE_OFF to "Off", AppPrefs.VOICE_PA to "PA", AppPrefs.VOICE_RADIO to "Radio").forEach { (v, label) ->
+                MiniChip(label, prefs.boothVoice == v, Modifier.weight(1f)) {
+                    vm.haptics.tick()
+                    prefs.saveBooth(voice = v)
+                    when (v) {
+                        AppPrefs.VOICE_PA -> vm.announcer.say("Welcome to the ballgame!", pa = true)
+                        AppPrefs.VOICE_RADIO -> vm.announcer.say("Here we go, it's a beautiful day for football.", pa = false)
+                        else -> vm.announcer.stop()
+                    }
+                }
+            }
+        }
+        Text("Uses your phone's built-in voice. It works offline.", style = FoType.small.copy(color = Fo.Muted))
+    }
 }
 
 /** Career tab: save a copy of this career to a file the player chooses (Drive, Downloads, etc.). */

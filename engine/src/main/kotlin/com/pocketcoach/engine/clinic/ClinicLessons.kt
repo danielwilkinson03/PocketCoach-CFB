@@ -120,6 +120,9 @@ object ClinicLessons {
                 listOf(
                     "Under \"Sound and vibration\" on the title screen or the Career tab, turn vibration and the crowd and band on or off, and set the crowd and band volume.",
                     "These belong to your phone, not to one career, so they apply to every career, exhibition, scenario and Historic Moment. Volume is saved when you lift your finger off the slider.",
+                    "The crowd is a real stadium recording that follows the game: it swells on third downs and late in close games, roars for the home team's big plays, boos the visitors and groans when things go wrong. Road games sound different from home games because the crowd is always the home crowd.",
+                    "After a score, the home band plays the school's real fight song when the game has a recording of it, and the visiting band answers with theirs, farther away. A drumline plays between plays when it's calm.",
+                    "Under \"School songs and chants\" you can add your own recordings for any school: its fight song, up to six chants that the home crowd starts when its defense needs a stop, and a crowd recording. They stay on your phone.",
                 ),
             ),
             ClinicPage(

@@ -88,6 +88,8 @@ fun TitleScreen(vm: AppViewModel) {
         Text("SOUND AND VIBRATION", style = FoType.label)
         Gap(6.dp)
         SoundCard(vm)
+        Gap(8.dp)
+        SoundLinks(vm, Screen.Title)
         Gap(18.dp)
         Text("DAILY REMINDER", style = FoType.label)
         Gap(6.dp)

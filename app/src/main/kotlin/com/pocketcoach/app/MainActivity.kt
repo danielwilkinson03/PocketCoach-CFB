@@ -109,6 +109,7 @@ fun themeFor(vm: AppViewModel, s: Screen): ThemeColors {
         Screen.Game, Screen.PostGame -> vm.exhibition != null
         is Screen.AppIcon -> s.back == Screen.Title
         is Screen.HomeWidget -> s.back == Screen.Title
+        is Screen.MySounds -> s.back == Screen.Title
         is Screen.Clinic -> s.back == Screen.Title
         is Screen.ClinicLesson -> s.back == Screen.Title || s.back == Screen.Clinic(Screen.Title)
         is Screen.ClinicDrill -> s.back == Screen.Title || s.back == Screen.Clinic(Screen.Title)
@@ -180,6 +181,7 @@ fun App(vm: AppViewModel) {
         is Screen.Honors -> Screen.Hub(HubTab.CAREER)
         is Screen.AppIcon -> s.back
         is Screen.HomeWidget -> s.back
+        is Screen.MySounds -> s.back
         is Screen.FilmRoom -> s.back
         is Screen.Yearbook -> Screen.Title
         else -> null
@@ -242,6 +244,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.Honors -> com.pocketcoach.app.ui.HonorsScreen(vm, s.tab)
         is Screen.AppIcon -> com.pocketcoach.app.ui.AppIconScreen(vm, s.back)
         is Screen.HomeWidget -> com.pocketcoach.app.ui.HomeWidgetScreen(vm, s.back)
+        is Screen.MySounds -> com.pocketcoach.app.ui.MySoundsScreen(vm, s.back)
         is Screen.FilmRoom -> com.pocketcoach.app.ui.FilmRoomScreen(vm, s.back)
         is Screen.Yearbook -> com.pocketcoach.app.ui.YearbookScreen(vm, s.id, s.fresh)
     }

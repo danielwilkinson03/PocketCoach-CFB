@@ -180,10 +180,7 @@ object Media {
         val ids = c.roster.map { it.id }.toSet()
         val team = if (home) sim.setup.home else sim.setup.away
         // Starters as the depth chart sent them out, not the backups who finish a blowout.
-        val resting = team.resting
-        team.resting = false
-        val starters = Position.entries.flatMap { pos -> team.starters(pos, RosterGen.startersAt(pos)).map { it.id } }.toSet()
-        team.resting = resting
+        val starters = Position.entries.flatMap { pos -> team.listedStarters(pos, RosterGen.startersAt(pos)).map { it.id } }.toSet()
         return GameContext(us > them, us, them, oppId, c.ts(oppId)?.rank ?: 0, game.rivalry, sim.playerStats.filterKeys { it in ids }, starters)
     }
 

@@ -76,6 +76,8 @@ sealed interface Screen {
     data class MySounds(val back: Screen) : Screen
     /** Weekly film grades for your players. */
     data class FilmRoom(val back: Screen = Hub(HubTab.TEAM)) : Screen
+    /** A retired coach's yearbook; [fresh] = just retired (the send-off). */
+    data class Yearbook(val id: String, val fresh: Boolean = false) : Screen
     data class Honors(val tab: com.pocketcoach.app.ui.HonorsTab = com.pocketcoach.app.ui.HonorsTab.AWARDS) : Screen
 }
 
@@ -94,6 +96,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val clinic = ClinicProgress(app)
     /** The guided first week (skippable tips for a new player). */
     val guide = GuideProgress(app)
+    val retiredStore = RetiredStore(app)
 
     /** Switching the launcher icon takes hundreds of system calls: done on one background thread, in tap order. */
     private val iconWorker = java.util.concurrent.Executors.newSingleThreadExecutor()
@@ -112,6 +115,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var slots by mutableStateOf(store.slots())
         private set
     val pack: DataPack by lazy { DataPackLoader.load() }
+
+    /** Retired coaches for the title screen's Retired section. */
+    var retired by mutableStateOf(retiredStore.list())
+        private set
+
+    /** The yearbook open on the yearbook screen. */
+    var openYearbook by mutableStateOf<com.pocketcoach.engine.season.Yearbook?>(null)
+        private set
 
     var career by mutableStateOf<Career?>(null)
         private set
@@ -435,6 +446,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         loadError = null
+        if (c.retired != null) {
+            // Retired but never moved (the app closed mid-move): move it now.
+            retiredStore.add(c)?.let { id -> store.delete(s); slots = store.slots(); retired = retiredStore.list(); showYearbook(id) }
+            return
+        }
         slot = s
         store.lastSlot = s
         career = c
@@ -497,10 +513,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
      * Restore a backup file into [s] (an empty slot, or one the player agreed to replace).
      * Null on success, otherwise what went wrong in plain words.
      */
-    fun importFrom(uri: android.net.Uri, s: Int): String? {
+    fun importFrom(uri: android.net.Uri, s: Int?): String? {
         val text = runCatching {
             getApplication<Application>().contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() }
         }.getOrNull() ?: return "Couldn't read that file."
+        // A retired coach's backup goes back to the Retired section, not a slot.
+        val decoded = runCatching { com.pocketcoach.engine.save.SaveCodec.decode(text) }.getOrNull()
+        if (decoded?.retired != null) {
+            retiredStore.add(decoded) ?: return "Couldn't store that retired career. Is the phone full?"
+            retired = retiredStore.list()
+            return null
+        }
+        if (s == null) return "All ${SaveStore.SLOTS} slots are full. Delete one first."
         store.importText(s, text)?.let { return it }
         if (s == slot) { career = null; game = null }
         slots = store.slots()
@@ -688,5 +712,61 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             savedAfterSlow()
             screen = if (c.phase == SeasonPhase.REGULAR) Screen.Hub() else Screen.Offseason
         })
+    }
+
+    // ---------- retirement ----------
+
+    fun announceFarewell() = update { com.pocketcoach.engine.season.Retirement.announceFarewell(it) }
+
+    /** Retire: write the yearbook, move the save out of its slot into the Retired section, show the send-off. */
+    fun retireNow() = guarded {
+        val c = career ?: return@guarded
+        if (com.pocketcoach.engine.season.Retirement.retireProblem(c) != null) return@guarded
+        runSlow("Writing your yearbook", work = { com.pocketcoach.engine.season.Retirement.retire(c, System.currentTimeMillis()) }, then = {
+            val id = retiredStore.add(c)
+            if (id == null) {
+                // Couldn't write it (phone full?): undo, the career stays in its slot.
+                c.retired = null
+                busyError = "Couldn't save your yearbook. Free up some space on the phone and try again."
+                return@runSlow
+            }
+            store.delete(slot)
+            slots = store.slots()
+            retired = retiredStore.list()
+            career = null
+            game = null
+            version++
+            showYearbook(id, fresh = true)
+        })
+    }
+
+    fun showYearbook(id: String, fresh: Boolean = false) {
+        val yb = retiredStore.yearbook(id)
+        if (yb == null) { loadError = "That yearbook couldn't be opened."; screen = Screen.Title; return }
+        openYearbook = yb
+        go(Screen.Yearbook(id, fresh))
+    }
+
+    /** Save the open yearbook as a web page the player picked. */
+    fun exportYearbook(uri: android.net.Uri): Boolean {
+        val yb = openYearbook ?: return false
+        return writeTo(uri, com.pocketcoach.engine.season.Retirement.html(yb))
+    }
+
+    /** Back up a retired career's full save to a file (restore puts it back in the Retired section). */
+    fun exportRetired(id: String, uri: android.net.Uri): Boolean {
+        val text = retiredStore.careerText(id) ?: return false
+        return writeTo(uri, text)
+    }
+
+    private fun writeTo(uri: android.net.Uri, text: String): Boolean = runCatching {
+        getApplication<Application>().contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }
+    }.isSuccess
+
+    fun deleteRetired(id: String) {
+        retiredStore.delete(id)
+        retired = retiredStore.list()
+        openYearbook = null
+        screen = Screen.Title
     }
 }

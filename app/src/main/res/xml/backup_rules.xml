@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Android Auto Backup for Android 8 to 11 (API 26-30). Saves (career_slot1-5.json and their .meta
-    summaries, last_slot) and app settings (shared_prefs/app_prefs.xml) are backed up to the player's
+    summaries, last_slot), retired careers (the retired/ folder: final saves and yearbooks) and app settings (shared_prefs/app_prefs.xml) are backed up to the player's
     Google account and restored when the app is reinstalled or moved to a new phone.
     Half-written temp files are left out. Android 12+ uses data_extraction_rules.xml instead.
 -->
@@ -14,6 +14,7 @@
     <exclude domain="file" path="career_slot4.json.tmp" />
     <exclude domain="file" path="career_slot5.json.tmp" />
     <exclude domain="file" path="exhibition.json.tmp" />
+    <exclude domain="file" path="retired_write.tmp" />
     <!-- School songs and chants the player added: big audio files, kept out of the size-limited cloud backup. -->
     <exclude domain="file" path="my_sounds/" />
 </full-backup-content>

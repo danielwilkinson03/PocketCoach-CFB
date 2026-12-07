@@ -81,6 +81,7 @@ fun TitleScreen(vm: AppViewModel) {
                 Text("Tap to dismiss", style = FoType.small.copy(color = Fo.Muted))
             }
         }
+        RetiredSection(vm)
         Gap(6.dp)
         RestoreFromFileButton(vm)
         Gap(18.dp)

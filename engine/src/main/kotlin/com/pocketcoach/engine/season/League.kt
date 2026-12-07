@@ -64,6 +64,11 @@ object League {
     const val VIEW_ID_BASE = 900_000
     /** Most high schoolers a computer program signs in one class. */
     const val MAX_CLASS = 25
+    /**
+     * Every class signs at least this many, even after a year with few departures, so senior classes stay steady
+     * (real programs sign about 20-25 a year). Without it a small class echoes into a thin senior class 3 years later.
+     */
+    const val MIN_CLASS = 19
     /** A computer roster stays between these sizes. */
     const val MIN_ROSTER = 80
     const val MAX_ROSTER = 100
@@ -311,6 +316,12 @@ object League {
                 val pos = counts.keys.filter { counts[it]!! > 0 }.maxByOrNull { (have[it] ?: 0) + (poolAt[it] ?: 0) + counts[it]!! - RosterGen.rosterTarget[it]!! * 0.8 } ?: break
                 counts[pos] = counts[pos]!! - 1
             }
+            // Keep the class from shrinking below a normal size: add players where the roster is thinnest.
+            while (counts.values.sum() + pool.size < MIN_CLASS) {
+                val pos = RosterGen.rosterTarget.keys.filter { it != Position.K && it != Position.P }
+                    .maxByOrNull { RosterGen.rosterTarget[it]!! * 1.1 - (have[it] ?: 0) - (poolAt[it] ?: 0) - counts[it]!! } ?: break
+                counts[pos] = counts[pos]!! + 1
+            }
             val pull = recruitPull(c, t.id)
             val taken = (view.players.map { it.name } + pool.map { it.name }).toMutableSet()
             val fill = mutableListOf<Player>()
@@ -429,9 +440,11 @@ object League {
                 val pos = RosterGen.rosterTarget.keys.maxByOrNull { RosterGen.rosterTarget[it]!! * 1.05 - next.count { p -> p.position == it } } ?: break
                 next += RosterGen.recruit(0, pos, walkOn + rng.nextInt(-5, 6), c.info(t.id).state, rng)
             }
+            // Over the limit: release the players with the least future (a raw freshman's upside counts), not simply
+            // the lowest-rated, which would always be the newest class.
             while (next.size > MAX_ROSTER) {
-                val cut = next.filter { p -> next.count { it.position == p.position } > (RosterGen.rosterTarget[p.position] ?: 0) }.minByOrNull { it.overall }
-                    ?: next.filter { p -> next.count { it.position == p.position } > (RosterGen.rosterShape[p.position] ?: 0) }.minByOrNull { it.overall } ?: break
+                val cut = next.filter { p -> next.count { it.position == p.position } > (RosterGen.rosterTarget[p.position] ?: 0) }.minByOrNull { grade(it) }
+                    ?: next.filter { p -> next.count { it.position == p.position } > (RosterGen.rosterShape[p.position] ?: 0) }.minByOrNull { grade(it) } ?: break
                 next.remove(cut)
             }
             prog.players = next.map { it.copy(id = lg.nextId++, energy = 100, injuryWeeks = 0, startStreak = 0, morale = com.pocketcoach.engine.model.Morale.NEUTRAL) }

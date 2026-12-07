@@ -267,6 +267,7 @@ object SeasonEngine {
         applyResult(c, game)
         NationalStats.recordUserGame(c, sim, game)
         FilmGrades.record(c, sim, game)
+        Retirement.afterGame(c, game)
         c.news.addAll(0, Honors.recordWatch(c, game.week))
         val won = game.winnerId() == c.userTeamId
         val hurtToday = WeekPlanner.afterGame(c, sim, won)
@@ -491,9 +492,9 @@ object SeasonEngine {
         // Reputation follows your resume (graded seasons), not a running total.
         val grade = Reputation.seasonGrade(c, met, total)
         val before = c.reputation
-        c.history += SeasonRecord(c.season, c.userTeamId, c.role, us.wins, us.losses, finish, met, total, grade, before)
+        c.history += SeasonRecord(c.season, c.userTeamId, c.role, us.wins, us.losses, finish, met, total, grade, before, rank = us.rank, confChampion = us.confChampion)
         Reputation.closeSeason(c)
-        c.history[c.history.lastIndex] = SeasonRecord(c.season, c.userTeamId, c.role, us.wins, us.losses, finish, met, total, grade, before, c.reputation)
+        c.history[c.history.lastIndex] = SeasonRecord(c.season, c.userTeamId, c.role, us.wins, us.losses, finish, met, total, grade, before, c.reputation, us.rank, us.confChampion)
         Honors.coachRing(c)
         // Paid for the season; a deal that ran out is renewed or not (which can put you on the market).
         Contracts.closeSeason(c, grade)
@@ -502,6 +503,8 @@ object SeasonEngine {
         Contracts.offerExtension(c, grade)
         // Players reveal their development traits at season end.
         c.roster = c.roster.map { it.copy(devTraitRevealed = true) }.toMutableList()
+        // Your farewell season: nobody fires a coach on his way out, and nobody offers him a job.
+        Retirement.closeFarewellSeason(c)
     }
 
     /** Accept a job (or stay), then run the whole offseason with staff decisions and start the next season. */

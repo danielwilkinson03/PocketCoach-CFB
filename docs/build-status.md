@@ -3,6 +3,10 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Guided first week (December 2026)
+- **First-week tour**: opening New career for the first time starts short tips that walk a new player through picking a job, the week screen, practice, game plan, depth chart, locker room, game day (pick Full game), the first offensive or defensive call and the first result, ending after the first game. One tip per screen, shown as a card over the bottom of the screen; "Got it" or "Skip tour". On game day the clocks stop while a tip is open. Never shown in exhibitions, scenarios or Historic Moments.
+- Replay it from the top of the Coach's clinic. Tips are plain data in `FirstWeekGuide`; progress is phone-wide (`GuideProgress`), so no save-format change. The clinic's Welcome lesson mentions it.
+
 ## Realism tuning (December 2026)
 - Simulated games now match real FBS 2024 averages per team: points, plays, run/pass mix, yards per play, 3rd and 4th downs, punts, field goals, extra points, penalties (more kinds, NCAA yardage), sacks, turnovers and red zone. Sacks count as rushes in box scores. Score-only box scores for other games match too. Checked by `SimRealismTest`. Rules version 9 (half-finished games restart).
 

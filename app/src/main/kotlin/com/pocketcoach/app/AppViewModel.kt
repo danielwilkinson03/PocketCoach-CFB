@@ -82,6 +82,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val sound = Sound(app)
     val prefs = AppPrefs(app).also { it.load() }
     val clinic = ClinicProgress(app)
+    /** The guided first week (skippable tips for a new player). */
+    val guide = GuideProgress(app)
 
     /** Switching the launcher icon takes hundreds of system calls: done on one background thread, in tap order. */
     private val iconWorker = java.util.concurrent.Executors.newSingleThreadExecutor()
@@ -442,6 +444,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun newCareerIn(s: Int) {
         newCareerSlot = s
+        guide.startIfNew()
         go(Screen.NewCareer)
     }
 

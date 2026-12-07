@@ -162,7 +162,11 @@ fun App(vm: AppViewModel) {
     if (parent != null) BackHandler { vm.go(parent) }
     // Every screen but the game itself uses the Front Office look, in the coached school's colors (see themeFor).
     CompositionLocalProvider(LocalStudio provides (s != Screen.Game), LocalAccent provides Fo.Accent) {
-        Screens(vm, s)
+        androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()) {
+            Screens(vm, s)
+            // The guided first week's tip for this screen (the game screen shows its own, so it can stop the clocks).
+            if (s != Screen.Game) com.pocketcoach.app.ui.GuideOverlay(vm, com.pocketcoach.app.ui.guideSpotOf(s))
+        }
     }
 }
 

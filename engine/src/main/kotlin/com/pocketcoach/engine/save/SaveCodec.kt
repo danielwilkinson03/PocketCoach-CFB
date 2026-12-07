@@ -56,6 +56,9 @@ object SaveCodec {
         // 12 -> 13: coach contracts (salary, years, buyouts, extensions). "contracts" starts empty and the current
         // job's contract is built from the school and your reputation the first time it's used.
         { it },
+        // 13 -> 14: post-game report cards for coaches and key calls ("grades"). Starts empty; games played from
+        // here on are graded.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

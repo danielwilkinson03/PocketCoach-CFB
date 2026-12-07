@@ -92,6 +92,37 @@ data class GameStart(
     val otSecond: Boolean = false,
     /** The game clock is running at the start (no timeout or incompletion just stopped it). */
     val clockRunning: Boolean = false,
+    /** Start at the try after a touchdown by [possession] (kick or go for two), instead of a scrimmage down. */
+    val pat: Boolean = false,
+    /** Who gets the second-half kickoff (null: the team without the ball, as in a first-half scenario). */
+    val secondHalfReceiver: TeamSide? = null,
+)
+
+/** What a [CallMoment] decided. */
+enum class MomentKind { SNAP, FOURTH, TRY }
+
+/**
+ * One call a team made at a moment that can swing the game: a 3rd or 4th down snap, a two-minute snap, a 4th-down
+ * decision or a two-point decision. Kept (reading the game, never rolling dice) so the post-game report card can
+ * replay the moment with every other choice ([com.pocketcoach.engine.exhibition.CallGrader.gradeMoment]).
+ */
+class CallMoment(
+    val kind: MomentKind,
+    /** The team that made the call. */
+    val side: TeamSide,
+    /** A [MomentKind.SNAP] play call: offense (true) or defense (false). Decisions are always the offense's. */
+    val offense: Boolean,
+    /** The situation, to start what-if games from (the clock already run down to the snap). */
+    val start: GameStart,
+    /** Play id ([MomentKind.SNAP]), [FourthDownChoice] name or [PatChoice] name. */
+    val call: String,
+    val flipped: Boolean,
+    /** The user made this call (false: a computer coach did, for either team). */
+    val byUser: Boolean,
+    /** "Q4 1:12 · 3rd & 6 at ORE 35" */
+    val situation: String,
+    /** Play-by-play index of the snap that followed. */
+    val playIndex: Int,
 )
 
 /** One input to a game, recorded so a game in progress can be saved and rebuilt. */
@@ -302,6 +333,31 @@ class GameSim(val setup: GameSetup) {
     val plays = mutableListOf<PlayRecord>()
     /** Every possession, oldest first (for the drive chart). */
     val drives = mutableListOf<DriveRecord>()
+    /** Calls at moments that can swing the game, both teams, oldest first (for the report card). */
+    val moments = mutableListOf<CallMoment>()
+
+    /** The situation right now as a what-if start, with the clock stopped (any pre-snap runoff already happened). */
+    private fun momentStart(pat: Boolean = false) = GameStart(
+        quarter = quarter, clock = clock.coerceAtLeast(1), homeScore = homeScore, awayScore = awayScore, possession = possession,
+        ballOn = ballOn, down = down, distance = distance, homeTimeouts = homeTimeouts, awayTimeouts = awayTimeouts,
+        clockRunning = false, pat = pat, secondHalfReceiver = openingReceiver.other(),
+    )
+
+    private fun moment(kind: MomentKind, side: TeamSide, offense: Boolean, call: String, byUser: Boolean, flipped: Boolean = false) {
+        if (overtime > 0 || clock <= 0) return
+        val pat = phase == Phase.PAT
+        val sit = if (pat) "try after a touchdown" else snapshot().situation
+        moments += CallMoment(kind, side, offense, momentStart(pat), call, flipped, byUser, "${periodText()} ${fmtClock(clock)} · $sit", plays.size)
+    }
+
+    /** The user (as head coach) answered the 4th-down card for the coming snap; cleared once it's recorded. */
+    private var fourthByUser = false
+
+    /** A 4th-down decision about to be carried out. */
+    private fun fourthMoment(choice: FourthDownChoice) {
+        if (down == 4 && phase == Phase.SCRIMMAGE) moment(MomentKind.FOURTH, possession, true, choice.name, fourthByUser)
+        fourthByUser = false
+    }
     private var drive: DriveRecord? = null
     /** Points per quarter: index 0..3 = Q1..Q4, 4 = all overtimes. */
     private val periodPoints = Array(5) { IntArray(2) }
@@ -401,6 +457,14 @@ class GameSim(val setup: GameSetup) {
         driveStartQuarterFirst = false
         clockRunning = st.clockRunning
         phase = Phase.SCRIMMAGE
+        st.secondHalfReceiver?.let { openingReceiver = it.other() }
+        if (st.pat) {
+            phase = Phase.PAT
+            ballOn = 97; down = 1; distance = 3
+            clockRunning = false
+            log += "${team(possession).info.abbr} lines up for the try."
+            return
+        }
         log += "${team(possession).info.abbr} ball, ${situationText()}."
     }
 
@@ -1039,6 +1103,7 @@ class GameSim(val setup: GameSetup) {
         if (awaiting !is Pending.FourthDown) return null
         awaiting = null
         actions += GameAction(GameAction.FOURTH, n = choice.ordinal)
+        fourthByUser = setup.userBigDecisions
         return decideFourthInner(choice)
     }
 
@@ -1118,6 +1183,7 @@ class GameSim(val setup: GameSetup) {
         if (awaiting !is Pending.Pat) return ignoredInput()
         awaiting = null
         actions += GameAction(GameAction.PAT, n = choice.ordinal)
+        if (overtime == 0) moment(MomentKind.TRY, possession, true, choice.name, byUser = true)
         if (choice == PatChoice.KICK) return pat()
         setUpTry()
         val t = "${offenseTeam.info.abbr} goes for two."
@@ -1307,6 +1373,7 @@ class GameSim(val setup: GameSetup) {
             Phase.PAT -> {
                 if (!twoPointTry) {
                     val two = overtime >= 3 || AiCoach.goForTwo(this)
+                    moment(MomentKind.TRY, possession, true, (if (two) PatChoice.TWO else PatChoice.KICK).name, byUser = false)
                     if (!two) return pat()
                     setUpTry()
                     // The user calls this side of the try: hand it to the play-call screen.
@@ -1446,6 +1513,11 @@ class GameSim(val setup: GameSetup) {
         val beforePoss = possession
         if (drive == null) openDrive()
         val b = snapshot()
+        if (down == 4) fourthMoment(FourthDownChoice.GO)
+        if (down >= 3 || inTwoMinute()) {
+            moment(MomentKind.SNAP, possession, true, off.play.id, user && possession == setup.userSide, off.flipped)
+            moment(MomentKind.SNAP, possession.other(), false, def.id, user && possession != setup.userSide)
+        }
         val makeAnim = withAnimation || (setup.recordAnims && setup.separateAnimRng && !fastForward && (setup.animateOnly < 0 || setup.animateOnly == plays.size))
         if (setup.separateAnimRng) animRng.inner = Random(setup.seed * 31 + plays.size * 7919L + 17)
         val beforeDown = down
@@ -1924,6 +1996,7 @@ class GameSim(val setup: GameSetup) {
      * an alert one blows it up. The more often a team fakes, the more alert everyone is.
      */
     private fun fakeKick(punt: Boolean): SnapOutcome {
+        fourthMoment(if (punt) FourthDownChoice.FAKE_PUNT else FourthDownChoice.FAKE_FIELD_GOAL)
         fourthSuggested = false
         val b = snapshot()
         drive?.let { it.plays++ }
@@ -2015,6 +2088,7 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun punt(): SnapOutcome {
+        fourthMoment(FourthDownChoice.PUNT)
         fourthSuggested = false
         val p = offenseTeam.punter.ratings
         val events = mutableSetOf(GameEvent.PUNT)
@@ -2045,6 +2119,7 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun fieldGoal(): SnapOutcome {
+        fourthMoment(FourthDownChoice.FIELD_GOAL)
         fourthSuggested = false
         val dist = fgDistance()
         val p = fgProbability(dist)

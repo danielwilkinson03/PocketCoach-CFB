@@ -8,7 +8,7 @@ Update this file whenever a feature lands or a stub is replaced.
 - Fans judge each result against the pregame win chance (upset wins thrill, losses as a big favorite sting; rivalry games count 1.5x; bigger jobs have harsher fans; bowl and playoff losses count half). The poll (ranked, top 10, No. 1, dropping out), podium quotes, coordinator hires and firings, and recruiting commitments and flips move it too. The mood cools 6% of the way back to normal each week, and is harder to push further near the top or bottom.
 - **Hot seat**: below 35 adds +1 a week, below 25 adds +2, 80 and up takes 1 off; at season end the fans' verdict moves it up to 3 more. Small on purpose: it never decides a job on its own.
 - **Fan feed**: posts from each school's eight fictional regulars (the die-hard, the student, the alum, the doomer, the optimist, the stats nerd, the booster, the old-timer), rival fans after rivalry games and upsets, an insider account for hires, and recruits announcing commitments and transfers. Filters: All, Fans, Recruits, Rivals.
-- A new job starts a new fan base. New coach's clinic lesson "Fan pulse". Save format version 16 (older saves start with neutral fans and an empty feed).
+- A new job starts a new fan base. New coach's clinic lesson "Fan pulse". Save format version 17 (older saves start with neutral fans and an empty feed).
 - Not built: fan mood doesn't change crowd size or noise yet (a natural fit for ticket sales and attendance).
 
 ## Early enrollees (December 2026)

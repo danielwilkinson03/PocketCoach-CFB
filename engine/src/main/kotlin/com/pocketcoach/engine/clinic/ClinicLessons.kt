@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, contracts, nflDraft, honors,
+            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, revenueSharing, facilities, media, career, contracts, nflDraft, honors,
         )
     }
 
@@ -1092,7 +1092,7 @@ object ClinicLessons {
             ClinicPage(
                 "NIL",
                 listOf(
-                    "Your school has a yearly NIL pool. Deals last several years, so overspending on one class leaves less for the next.",
+                    "Booster NIL is money from your collective, on top of the school's own pay (see Revenue sharing). Deals last several years, so overspending on one class leaves less for the next.",
                     "\"NIL left\" is what you can still promise: open offers count against it until the player commits or goes elsewhere. You can't offer or raise past it, and a recruit who flips away takes his deal with him.",
                     "Scholarships work the same way: open offers count against your 105 roster spots, so a class can't overfill.",
                     "Rival schools bid too. You see their offers as a range, not exact numbers. Boosters can add money if you pitch them.",
@@ -1111,6 +1111,54 @@ object ClinicLessons {
                 "Why be careful with huge NIL deals?",
                 listOf("They only last one season", "They take money from future years too", "Recruits don't care about NIL"), 1,
                 "Deals are multi-year, so they eat into next year's budget.",
+            ),
+        ),
+    )
+
+    private val revenueSharing = ClinicLesson(
+        id = "revenue_sharing", chapter = ClinicChapter.PROGRAM, title = "Revenue sharing",
+        summary = "Paying your players from the school's own budget.",
+        pages = listOf(
+            ClinicPage(
+                "The school pays players now",
+                listOf(
+                    "Since July 2025 schools can pay their athletes directly. Each school's yearly pool is capped (about \$20.5 million in 2025-26, up 4% a year), and most give about 75% of it to football.",
+                    "Big power-conference programs spend close to the cap. Smaller schools spend what they can afford, sometimes a fifth of it. Service academies don't pay their players at all.",
+                    "Open Recruiting, then Pay, to see your budget and how it's split across your roster.",
+                ),
+                Table(listOf(
+                    "Budget" to "Football's share of the pool this season.",
+                    "Fair share" to "What a player would earn here if the money were split by value.",
+                    "Underpaid" to "Paid well under his fair share. Unhappy, and more likely to transfer.",
+                )),
+            ),
+            ClinicPage(
+                "Splitting the money",
+                listOf(
+                    "Use the + and - buttons to pay a player more or less, or tap Staff split to divide it fairly. You can't spend past the budget.",
+                    "Cutting a player's pay hurts his morale. Paying a star a lot leaves less for depth and for next year's recruits.",
+                    "Pay carries over: what returning players earn next season, plus what you promise recruits and transfers, must fit under next season's budget.",
+                ),
+            ),
+            ClinicPage(
+                "Offers: school pay plus NIL",
+                listOf(
+                    "Every offer now has two parts: school pay (revenue share) and booster NIL. Recruits and transfers compare the total with what rivals offer.",
+                    "Booster deals go through the NIL Go clearinghouse, which only clears pay inside a fair range for the player. If your NIL is too high, put the rest in school pay.",
+                    "Rich schools bid more. When you can't match the money, win with playing time, winning and relationships.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your star cornerback is paid far below his fair share. What happens?",
+                listOf("Nothing, pay doesn't matter", "He's more likely to enter the transfer portal", "He gets better faster"), 1,
+                "Underpaid stars are unhappy and more likely to leave in the portal window.",
+            ),
+            ClinicQuestion(
+                "NIL Go won't clear your booster offer. What can you do?",
+                listOf("Move the extra money into school pay", "Nothing, the recruit is gone", "Offer him more booster NIL"), 0,
+                "School pay isn't checked by NIL Go, as long as it fits under your budget.",
             ),
         ),
     )

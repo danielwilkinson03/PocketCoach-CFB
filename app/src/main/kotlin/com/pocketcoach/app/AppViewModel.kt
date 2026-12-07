@@ -46,6 +46,8 @@ sealed interface Screen {
     data object Carousel : Screen
     data object Legacy : Screen
     data object Nil : Screen
+    /** Revenue sharing: how the school's player budget is split across the roster. */
+    data object Payroll : Screen
     /** Standalone game setup; with [scenarioId], a scenario challenge. */
     data class Exhibition(val scenarioId: String? = null) : Screen
     data object Scenarios : Screen

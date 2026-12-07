@@ -57,6 +57,17 @@ Status: agreed with the owner (Daniel), December 2026.
 - **Role limits:** as OC or DC you can propose NIL amounts for your side, but the AI head coach approves the money (same as offers).
 - **Speed option:** a "let staff handle NIL" button auto-bids within a limit you set, so the money game never has to slow you down.
 
+## Revenue sharing (added December 2026)
+Real rule since July 2025 (House v. NCAA settlement): schools pay players directly from a yearly pool. Numbers live in `datapack/revenue_sharing.json`.
+- **Cap:** $20.5M per school in 2025-26, up 4% a year ($21.3M in 2026-27). Football gets about 75% of it.
+- **Your budget:** power-conference schools (and big-brand independents) spend 80-100% of the cap, the rest 12-55% depending on their money (NIL budget in the data pack). Service academies don't share revenue.
+- **Roster pay:** every player has a yearly school pay. Each player's "fair share" is his market value (steeply higher for better players and quarterbacks) scaled to what the school can spend. The Pay screen lets the head coach raise, cut or reset pay, or let staff split it. You can't spend past the budget. Cutting pay hurts morale.
+- **Underpaid stars:** a player paid well under his fair share is more likely to enter the portal (up to +40% for a star, plus a little for stars far below market value).
+- **Offers:** every recruit and transfer offer is school pay plus booster NIL. Recruits compare the total with rival offers. Rival bids scale with their school's spending, so rich programs bid more.
+- **NIL Go:** booster NIL must clear the clearinghouse's fair range: up to 30-76% of the player's ask, higher at big-brand schools. The rest has to be school pay.
+- **Next season:** returning players' pay, raises, and the school pay promised to recruits and transfers must fit under next season's budget. Raises are paid from school pay first, then booster NIL. Money left unspent at the start of a season goes to underpaid players if "staff give out leftover money" is on.
+- Claude's tuning (not yet reviewed by Daniel): market value 12 x e^((overall-60)/7) $K, QB x1.9, kickers x0.25; fair share capped at 2.5x market value; underpaid below 70% of fair share.
+
 ## Role differences
 | | Head coach | OC / DC |
 |-|-----------|---------|

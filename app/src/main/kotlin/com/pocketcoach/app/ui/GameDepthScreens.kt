@@ -61,7 +61,7 @@ internal fun BackupsChip(sim: GameSim, onToggle: () -> Unit) {
 }
 
 /** Green when fresh, gold when tiring, red when gassed. */
-internal fun energyColor(e: Int): Color = when {
+internal fun gameEnergyColor(e: Int): Color = when {
     e >= 75 -> Pc.Good
     e >= 55 -> Pc.Gold
     else -> Pc.Bad
@@ -71,7 +71,7 @@ internal fun energyColor(e: Int): Color = when {
 @Composable
 internal fun EnergyBar(energy: Int, modifier: Modifier = Modifier) {
     Box(modifier.height(6.dp).clip(RoundedCornerShape(3.dp)).background(Pc.NavyDark)) {
-        Box(Modifier.fillMaxHeight().fillMaxWidth(energy.coerceIn(0, 100) / 100f).clip(RoundedCornerShape(3.dp)).background(energyColor(energy)))
+        Box(Modifier.fillMaxHeight().fillMaxWidth(energy.coerceIn(0, 100) / 100f).clip(RoundedCornerShape(3.dp)).background(gameEnergyColor(energy)))
     }
 }
 
@@ -94,7 +94,7 @@ internal fun EnergyStrip(sim: GameSim, offense: Boolean, onOpen: () -> Unit) {
             mine.forEach { pos ->
                 val e = us.groupEnergy(pos)
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(pos.label, style = PcType.small.copy(color = energyColor(e)), maxLines = 1)
+                    Text(pos.label, style = PcType.small.copy(color = gameEnergyColor(e)), maxLines = 1)
                     EnergyBar(e, Modifier.fillMaxWidth())
                 }
             }
@@ -218,7 +218,7 @@ private fun PlayerEnergy(us: GameTeam, p: Player) {
     val e = us.energy(p.id).toInt()
     Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         EnergyBar(e, Modifier.weight(1f))
-        Text("$e%", style = PcType.small.copy(color = energyColor(e)), modifier = Modifier.padding(start = 6.dp).width(44.dp), textAlign = TextAlign.End)
+        Text("$e%", style = PcType.small.copy(color = gameEnergyColor(e)), modifier = Modifier.padding(start = 6.dp).width(44.dp), textAlign = TextAlign.End)
     }
 }
 

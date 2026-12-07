@@ -87,7 +87,9 @@ object SaveCodec {
         // 22 -> 23: junior college and international recruits (Prospect.origin and friends default to a high
         // schooler). If this cycle's class is still open, its JUCO and international prospects are added on first use.
         { it },
-        // 23 -> 24: coach profile game log ("coachLog"). The log
+        // 23 -> 24: job interviews. Offers already in the save have no "status" and default to firm offers.
+        { it },
+        // 24 -> 25: coach profile game log ("coachLog"). The log
         // starts empty and fills in the season in progress the first time it's used; older seasons keep their totals.
         { it },
     )

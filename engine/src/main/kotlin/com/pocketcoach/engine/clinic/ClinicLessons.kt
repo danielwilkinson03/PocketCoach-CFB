@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, specialTeams, otherSideline, quickPlay, historicMoments,
-            week, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -1925,6 +1925,53 @@ object ClinicLessons {
                 "Who can the College Football Hall of Fame induct as a coach?",
                 listOf("Any coordinator with a title", "Head coaches with 10 seasons, 100 games and a .600 record", "Anyone with 100 wins"), 1,
                 "That's the real rule. Coordinators make it only through their players.",
+            ),
+        ),
+    )
+
+    private val coachingTree = ClinicLesson(
+        id = "coaching_tree", chapter = ClinicChapter.PROGRAM, title = "Your coaching tree",
+        summary = "Assistants who worked for you, the head coaches they become, and hiring them back.",
+        pages = listOf(
+            ClinicPage(
+                "How the tree grows",
+                listOf(
+                    "Real head coaches are judged partly by their coaching tree: the assistants who worked under them and went on to run programs of their own.",
+                    "Any coordinator who coaches at least part of a season on your staff joins your tree when he leaves: hired away as a head coach, fired, or left behind when you take a new job. A coach you hire and let go before he coaches a game doesn't count.",
+                    "As a coordinator, the head coach you work for goes at the top of your tree as a coach you worked under.",
+                ),
+            ),
+            ClinicPage(
+                "Their careers keep going",
+                listOf(
+                    "Every offseason, your former assistants move on like real coaches: good coordinators get head coaching jobs at smaller schools, winning head coaches move up, and losing ones get fired. Older coaches retire.",
+                    "Head coaches in your tree send their own assistants out to run programs, so the tree branches into a second and third generation.",
+                    "Follow it all on the Career tab: each coach's current job, head coaching record, titles and full resume.",
+                ),
+                Table(listOf(
+                    "Gold border" to "A head coach right now",
+                    "Line on the left" to "Came from another tree coach's staff",
+                    "Tap a coach" to "Every stop on his resume",
+                )),
+            ),
+            ClinicPage(
+                "Hiring from your tree",
+                listOf(
+                    "As head coach, after the season your hiring pool includes coaches from your tree who aren't head coaches right now and would take the job, marked \"Your coaching tree\".",
+                    "They know your system, so they ask about 10% less than the market. A coach at a bigger program than yours won't come back for the same job.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your OC is hired away as a head coach after a 10-win season. What happens?",
+                listOf("He's gone for good", "He joins your coaching tree and you can follow his career", "He comes back next year automatically"), 1,
+                "Coordinators who leave join your tree. You can follow his record, and if he's ever not a head coach, hire him back.",
+            ),
+            ClinicQuestion(
+                "Who from your tree can show up in your hiring pool?",
+                listOf("Only current head coaches", "Coaches in your tree who aren't head coaches right now", "Anyone in the country"), 1,
+                "Head coaches won't leave their programs to be your coordinator, but your other former assistants might.",
             ),
         ),
     )

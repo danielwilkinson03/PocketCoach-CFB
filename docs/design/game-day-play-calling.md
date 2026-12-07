@@ -243,6 +243,16 @@ and the game-day screen, with plain-English notes on what it will do.
 - Night games: louder crowds. The field is drawn under the lights; rain and snow fall on it.
 - Computer coaches run more and throw deep less in bad weather.
 
+**Weather changes during the game** (Daniel approved, December 2026). Before kickoff the game rolls
+how the weather will turn, checked every 5 game minutes (`Weather.evolve`, saved with the game's
+conditions so a mid-game save rebuilds exactly). Rain only starts out of clouds, and moves in
+about as often as the stadium's climate says for that month (roughly 0.42 x the share of rainy
+days, so ~12% in a wet October, almost never in the desert). Showers stop in about 4 of 10 games,
+downpours ease, rain turns to snow at 32 F, wind drifts, sometimes switches ends (~20% of games),
+and it cools after an afternoon kickoff. Changes a coach would notice show as a WEATHER banner on
+the field and a line in the play-by-play; the pre-game card shows the odds as a forecast, never
+the outcome. The new weather counts from the next snap, for both the plays and the computer coaches.
+
 **Stadium pulse** is the home crowd's energy (0 to 100: Calm, Loud, Rocking, Deafening, Stadium
 shaking), shown live under the score bar. It starts from program brand, real crowd size, night
 games, rivalries, ranked matchups and domes, rises with home big plays, sacks, turnovers and

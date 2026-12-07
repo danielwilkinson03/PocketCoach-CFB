@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, specialTeams, otherSideline, quickPlay, historicMoments,
-            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
+            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -1708,6 +1708,41 @@ object ClinicLessons {
         ),
     )
 
+    private val eligibility = ClinicLesson(
+        id = "five_in_five", chapter = ClinicChapter.PROGRAM, title = "Five seasons to play five",
+        summary = "How long players stay: the NCAA's 2026 eligibility rule and fifth-year seniors.",
+        pages = listOf(
+            ClinicPage(
+                "The real rule",
+                listOf(
+                    "In June 2026 the NCAA replaced redshirts with an age-based rule: every player gets five seasons to play five. The clock starts the year after high school.",
+                    "There is no four-game redshirt limit and no medical hardship waiver any more. Every season on the roster counts, whether he plays every snap or none, so play your freshmen whenever they help.",
+                ),
+            ),
+            ClinicPage(
+                "Classes on the roster",
+                listOf(
+                    "Players go FR, SO, JR, SR, then a fifth season shown as 5th. The player card's Eligibility line says how many seasons he has left.",
+                    "After his fourth season a senior chooses: the NFL Draft, a fifth season, or moving on. A draft prospect decides with your juniors by January 15 (you can ask him back). The rest decide when the portal's keep phase opens: starters usually return, deep backups often move on. The news says who.",
+                ),
+            ),
+            ClinicPage(
+                "Planning",
+                listOf(
+                    "A fifth-year senior leaves after the season, no matter what. Plan recruiting around those spots and around fourth-year seniors who may not return.",
+                    "Every other school follows the same rule, so experienced fifth-year starters show up all over the country.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A freshman plays in all 12 games. How many seasons can he still play after this one?",
+                listOf("3", "4", "It depends on a redshirt"), 1,
+                "Five seasons to play five: every season counts, so after his first he has four left. Redshirts no longer exist.",
+            ),
+        ),
+    )
+
     private val contracts = ClinicLesson(
         id = "contracts", chapter = ClinicChapter.PROGRAM, title = "Contracts and buyouts",
         summary = "Salary, years, extensions, negotiating and buyouts.",
@@ -1800,6 +1835,53 @@ object ClinicLessons {
         ),
     )
 
+    private val retirement = ClinicLesson(
+        id = "retirement", chapter = ClinicChapter.PROGRAM, title = "Retirement and your yearbook",
+        summary = "A farewell season, retiring on the spot, and the career yearbook.",
+        pages = listOf(
+            ClinicPage(
+                "Going out on your terms",
+                listOf(
+                    "You decide when your career ends. On the Career tab (also at the season review and in the offseason) you can announce a farewell season or retire on the spot.",
+                    "Retiring is for good: there is no second career. The save leaves your five slots and moves to the Retired section on the title screen.",
+                ),
+                Table(listOf(
+                    "Farewell season" to "Announce during the season (this one is your last) or between seasons (next one is).",
+                    "Retire now" to "Only between seasons: at the season review or in the offseason.",
+                    "Fired" to "Take a new job, or retire instead.",
+                )),
+            ),
+            ClinicPage(
+                "The farewell tour",
+                listOf(
+                    "Your players rally around you: team chemistry goes up when you announce it.",
+                    "Recruits shy away from a coach on his way out. The interest you build counts 30% less as head coach, 15% less as a coordinator.",
+                    "Nobody fires you and nobody offers you a job. Road crowds salute you and your last home game gets a send-off. After the season review, you retire.",
+                ),
+            ),
+            ClinicPage(
+                "Your yearbook",
+                listOf(
+                    "Retiring writes a yearbook: every season and stop, titles, your coaching awards, the players you sent to the NFL, records set on your watch, trophies, rivals and your starred plays.",
+                    "It also gives the College Football Hall of Fame verdict using the real coaching rule: 10 seasons and 100 games as head coach with a .600 winning percentage.",
+                    "Save it as a web page to keep or print, or back up the retired career to a file. Restoring that file puts it back in the Retired section.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "What happens to recruiting during your farewell season?",
+                listOf("Nothing changes", "Recruits shy away from you", "Recruits flock to you"), 1,
+                "Recruits want a coach who'll be there. The interest you build counts less in your farewell season.",
+            ),
+            ClinicQuestion(
+                "Who can the College Football Hall of Fame induct as a coach?",
+                listOf("Any coordinator with a title", "Head coaches with 10 seasons, 100 games and a .600 record", "Anyone with 100 wins"), 1,
+                "That's the real rule. Coordinators make it only through their players.",
+            ),
+        ),
+    )
+
     private val nflDraft = ClinicLesson(
         id = "nfl_draft", chapter = ClinicChapter.PROGRAM, title = "The NFL Draft and your pros",
         summary = "Juniors turning pro, draft night, NFL careers and alumni coming home.",
@@ -1807,8 +1889,8 @@ object ClinicLessons {
             ClinicPage(
                 "Juniors deciding",
                 listOf(
-                    "In January, NFL scouts grade every senior and junior. Your juniors with a draft grade show where they're projected.",
-                    "Before the January 15 deadline, ask a junior to come back or let him decide. First-round talents almost always go; mid-round players often stay if your team is close and he's happy.",
+                    "In January, NFL scouts grade every senior and junior. Your juniors and fourth-year seniors with a draft grade show where they're projected.",
+                    "Before the January 15 deadline, ask one to come back (for his senior year, or a fifth season) or let him decide. First-round talents almost always go; mid-round players often stay if your team is close and he's happy.",
                     "Every other school's roster works the same way: its freshmen grow into seniors, a new class arrives each year, and juniors who turn pro are gone the next season.",
                 ),
             ),

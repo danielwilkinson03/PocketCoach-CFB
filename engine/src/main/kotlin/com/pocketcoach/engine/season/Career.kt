@@ -190,6 +190,8 @@ class Settings(
     var simStopRecruit: Boolean = true,
     var simStopBigGame: Boolean = true,
     var simStopLocker: Boolean = true,
+    /** Sim ahead stops for a discipline or academic decision (save version 20+). */
+    var simStopDiscipline: Boolean = true,
 )
 
 /** The whole saved game. Mutable; the app bumps a version counter after changes. */
@@ -290,7 +292,9 @@ class Career(
     var rivalryWeek: RivalryWeekState = RivalryWeekState(),
     /** Your coaching tree: assistants who worked under you, their branches and your mentors (save version 21+). */
     var tree: CoachingTreeState = CoachingTreeState(),
-    /** Summer strength and conditioning plan per position group and last summer's results (save version 25+). */
+    /** Discipline cases, suspensions and academics (save version 25+). */
+    var discipline: DisciplineState = DisciplineState(),
+    /** Summer strength and conditioning plan per position group and last summer's results (save version 26+). */
     var summer: SummerState = SummerState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -305,7 +309,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 25
+        const val CURRENT_SAVE_VERSION = 26
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

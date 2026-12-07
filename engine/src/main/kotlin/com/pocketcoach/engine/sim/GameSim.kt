@@ -24,7 +24,7 @@ enum class FourthDownChoice(val label: String) {
 }
 enum class PatChoice(val label: String) { KICK("Kick extra point"), TWO("Go for two") }
 
-enum class GameEvent { FALSE_START, CROWD_SURGE, TOUCHDOWN, FIELD_GOAL, FIELD_GOAL_MISSED, TURNOVER, FIRST_DOWN, SACK, BIG_PLAY, BIG_HIT, SAFETY, PUNT, KICKOFF, END_QUARTER, HALFTIME, GAME_OVER, PENALTY, INCOMPLETE, TIMEOUT, TWO_POINT_GOOD, PAT_GOOD, PAT_MISSED }
+enum class GameEvent { FALSE_START, CROWD_SURGE, TOUCHDOWN, FIELD_GOAL, FIELD_GOAL_MISSED, TURNOVER, FIRST_DOWN, SACK, BIG_PLAY, BIG_HIT, SAFETY, PUNT, KICKOFF, END_QUARTER, HALFTIME, GAME_OVER, PENALTY, INCOMPLETE, TIMEOUT, TWO_POINT_GOOD, PAT_GOOD, PAT_MISSED, WEATHER }
 
 /** Who has the ball. */
 enum class TeamSide { HOME, AWAY; fun other() = if (this == HOME) AWAY else HOME }
@@ -208,6 +208,7 @@ class GameSim(val setup: GameSetup) {
                     GameAction.FAKE_SPIKE -> g.submitFakeSpike(a.elapsed)
                 }
             }
+            g.clearWeatherNews()
             return g
         }
     }
@@ -321,7 +322,15 @@ class GameSim(val setup: GameSetup) {
     fun possessionSeconds(side: TeamSide) = drives.filter { it.team == side }.sumOf { it.seconds }
     /** Home crowd energy (stadium pulse). */
     val pulse = StadiumPulse(setup.crowd, setup.neutralSite)
-    val conditions get() = setup.conditions
+    /** The weather right now: kickoff weather plus every change so far ([GameConditions.shifts]). */
+    var conditions: GameConditions = setup.conditions; private set
+    private var weatherShiftsSeen = 0
+    private val weatherNews = ArrayDeque<String>()
+    private var recordingWeather = false
+    /** The newest weather change the screen hasn't shown yet ("Rain starting to fall."), or null. */
+    fun takeWeatherNews(): String? = weatherNews.removeFirstOrNull()
+    /** Forget weather news from before a saved game was resumed. */
+    fun clearWeatherNews() = weatherNews.clear()
     /** The user's offense snaps on a silent count (matters on the road). */
     var silentCount = false; private set
     /** Penalties the crowd caused, by team (false starts and delays). */
@@ -438,6 +447,28 @@ class GameSim(val setup: GameSetup) {
             drive = driveIdx, anim = anim, userInvolved = user, marginBefore = b.margin,
             quarterNumber = b.quarter, overtime = b.overtime,
         )
+        updateWeather()
+    }
+
+    /** Apply the weather changes whose time has come, and log the ones a coach would notice. */
+    private fun updateWeather() {
+        if (recordingWeather) return
+        val shifts = setup.conditions.shifts
+        if (weatherShiftsSeen >= shifts.size) return
+        val now = gameSeconds()
+        val notes = mutableListOf<String>()
+        while (weatherShiftsSeen < shifts.size && shifts[weatherShiftsSeen].atSecond <= now) {
+            shifts[weatherShiftsSeen].note.takeIf { it.isNotBlank() }?.let { notes += it }
+            weatherShiftsSeen++
+        }
+        conditions = setup.conditions.at(now)
+        if (notes.isEmpty()) return
+        val text = "Weather: ${notes.joinToString(" ")}"
+        log += text
+        weatherNews.addLast(text)
+        recordingWeather = true
+        record(snapshot(false), PlayKind.PERIOD, text, setOf(GameEvent.WEATHER))
+        recordingWeather = false
     }
 
     private fun gameSeconds() = if (overtime > 0) 3600 else (quarter - 1) * 900 + (900 - clock)

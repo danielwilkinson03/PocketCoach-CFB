@@ -23,8 +23,10 @@ enum class SigningKind {
     WAIT,
 }
 
-/** One moment of the Signing Day show, with the class rankings as they stood right after it. */
-@Serializable
+/**
+ * One moment of the Signing Day show, with the class rankings as they stood right after it. Saved packed into one
+ * short line ([pack]) so a show costs a few KB in the save.
+ */
 class SigningEvent(
     /** Minutes after midnight, Eastern time. */
     val minute: Int,
@@ -47,7 +49,25 @@ class SigningEvent(
     /** Your class rank and the national top 5 classes right after this moment. */
     val yourRank: Int = 0,
     val top: List<String> = emptyList(),
-)
+) {
+    fun pack(): String = listOf(
+        minute, prospectId, name, position.name, stars, rank, homeState, kind.name, school ?: "", from ?: "",
+        hats.joinToString(","), if (surprise) 1 else 0, if (involvesYou) 1 else 0, yourRank, top.joinToString(","),
+    ).joinToString("|")
+
+    companion object {
+        fun unpack(line: String): SigningEvent {
+            val f = line.split("|")
+            fun list(s: String) = if (s.isEmpty()) emptyList() else s.split(",")
+            return SigningEvent(
+                minute = f[0].toInt(), prospectId = f[1].toInt(), name = f[2], position = Position.valueOf(f[3]),
+                stars = f[4].toInt(), rank = f[5].toInt(), homeState = f[6], kind = SigningKind.valueOf(f[7]),
+                school = f[8].ifEmpty { null }, from = f[9].ifEmpty { null }, hats = list(f[10]),
+                surprise = f[11] == "1", involvesYou = f[12] == "1", yourRank = f[13].toInt(), top = list(f[14]),
+            )
+        }
+    }
+}
 
 /** A whole Signing Day, built when the day happens and revealed one moment at a time like draft night. */
 @Serializable
@@ -57,7 +77,8 @@ class SigningShow(
     val national: Boolean,
     /** "Wednesday, December 2, 2026". */
     val dateLabel: String,
-    val events: List<SigningEvent>,
+    /** The moments, each packed into one line ([SigningEvent.pack]). */
+    val moments: List<String>,
     /** Your class rank and the top 5 before the show starts. */
     val startRank: Int,
     val startTop: List<String>,
@@ -66,7 +87,10 @@ class SigningShow(
     var watched: Boolean = false,
     /** Every flip on the day, shown or not. */
     val flips: Int = 0,
-)
+) {
+    /** The moments in time order (unpacked once). */
+    val events: List<SigningEvent> by lazy { moments.map(SigningEvent::unpack) }
+}
 
 /**
  * Signing Day as a TV show: committed recruits sign in the morning, top uncommitted recruits announce live by
@@ -214,7 +238,7 @@ object SigningDay {
         }
         val date = if (national) nationalDate(c.season) else earlyDate(c.season)
         val result = SigningShow(
-            season = c.season, national = national, dateLabel = dateLabel(date), events = kept,
+            season = c.season, national = national, dateLabel = dateLabel(date), moments = kept.map { it.pack() },
             startRank = startRank, startTop = startTop,
             yourSignees = outcomes.count { it.school == you },
             flips = outcomes.count { it.kind == SigningKind.FLIP },

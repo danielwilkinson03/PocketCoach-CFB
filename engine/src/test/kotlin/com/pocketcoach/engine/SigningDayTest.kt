@@ -73,6 +73,8 @@ class SigningDayTest {
         val waiting = st.prospects.count { !it.signed && !it.transfer && it.committedTo == null }
         assertTrue(waiting > 0, "uncommitted recruits left for February")
         early.events.forEach { assertTrue(SigningDay.headline(c, it).isNotBlank() && SigningDay.take(c, it).isNotBlank()) }
+        // Moments are saved packed into one line each and come back the same.
+        early.events.forEach { assertEquals(it.pack(), com.pocketcoach.engine.season.SigningEvent.unpack(it.pack()).pack()) }
 
         SeasonEngine.beginOffseason(c, null)
         SeasonEngine.advanceOffseason(c)

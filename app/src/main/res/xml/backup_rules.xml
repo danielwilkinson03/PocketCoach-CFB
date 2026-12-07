@@ -15,4 +15,6 @@
     <exclude domain="file" path="career_slot5.json.tmp" />
     <exclude domain="file" path="exhibition.json.tmp" />
     <exclude domain="file" path="retired_write.tmp" />
+    <!-- School songs and chants the player added: big audio files, kept out of the size-limited cloud backup. -->
+    <exclude domain="file" path="my_sounds/" />
 </full-backup-content>

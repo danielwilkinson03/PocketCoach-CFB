@@ -15,12 +15,14 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Game-day crowd and band, synthesized on the phone (no audio files, nothing to license).
- * The crowd is the HOME crowd: it roars for the home team's big plays and groans or goes quiet for the visitors'.
- * Noise rises on third downs and late in close games. The band plays short original riffs after scores,
- * plus a drum cadence between plays.
+ * Game-day crowd and band. Real recordings ([SoundBank]: bundled free recordings plus any the player added
+ * on the phone) are mixed into one live stream with the synthesized crowd, which still follows the game:
+ * the crowd is the HOME crowd, it roars for the home team's big plays and groans or boos the visitors',
+ * and it gets louder on third downs, late in close games and with the stadium pulse. The home band plays
+ * the school's real fight song after scores when a recording exists (the visiting band plays theirs, quieter);
+ * otherwise short original riffs. Anything without a recording falls back to the synthesized sound.
  */
-class Sound(@Suppress("UNUSED_PARAMETER") context: Context) {
+class Sound(context: Context) {
     var crowdVolume = 0.8f
     var bandVolume = 0.7f
     var enabled = true
@@ -36,15 +38,88 @@ class Sound(@Suppress("UNUSED_PARAMETER") context: Context) {
     private val events = ConcurrentLinkedQueue<Voice>()
 
     /** A sound in progress: returns one sample, or null when finished. */
-    private abstract class Voice { abstract fun next(): Float? }
+    private abstract class Voice {
+        @Volatile var done = false
+        abstract fun next(): Float?
+    }
 
-    fun gameStart(userHome: Boolean) {
+    val bank = SoundBank(context)
+    /** Recordings for the current game; null until loaded (the synthesized sound covers the first second or two). */
+    @Volatile private var clips: SoundBank.GameClips? = null
+    @Volatile private var clipsFor: Pair<String?, String?>? = null
+    /** The band voice playing now, so a new song replaces it instead of playing on top. */
+    @Volatile private var bandVoice: Voice? = null
+    private var lastChantAt = 0L
+
+    /** [homeId]/[awayId] pick each band's fight song and any sounds the player added for those schools. */
+    fun gameStart(userHome: Boolean, homeId: String? = null, awayId: String? = null) {
         this.userHome = userHome
         baseLevel = 0.28f
         tension = 0f
         start()
         events += Roar(1.0f, 2.5f)
-        events += Band(Riffs.entrance, bandVolume)
+        if (clipsFor != homeId to awayId) {
+            clips = null
+            clipsFor = homeId to awayId
+            Thread({
+                val c = bank.load(homeId, awayId, rate)
+                if (clipsFor == homeId to awayId) {
+                    clips = c
+                    if (running && c.homeFight != null) playBand(Clip(c.homeFight, bandVolume, maxSeconds = 30f, band = true))
+                    else events += Band(Riffs.entrance, bandVolume)
+                }
+            }, "pc-sound-load").apply { isDaemon = true; start() }
+        } else {
+            val c = clips
+            if (c?.homeFight != null) playBand(Clip(c.homeFight, bandVolume, maxSeconds = 30f, band = true)) else events += Band(Riffs.entrance, bandVolume)
+        }
+    }
+
+    /** Drop the decoded recordings (several MB) once no game needs them. */
+    fun unload() { clips = null; clipsFor = null }
+
+    private fun playBand(v: Voice) {
+        (bandVoice as? Clip)?.fadeOut()
+        bandVoice = v
+        events += v
+    }
+
+    /** The home band's fight song, or the visitors' (smaller and farther away) when they score. */
+    private fun fightSong(homeScored: Boolean, seconds: Float, riff: List<Note>) {
+        val c = clips
+        val song = if (homeScored) c?.homeFight else c?.awayFight
+        when {
+            song != null -> playBand(Clip(song, if (homeScored) bandVolume else bandVolume * 0.4f, maxSeconds = seconds, band = true))
+            homeScored -> playBand(Band(riff, bandVolume))
+        }
+    }
+
+    private fun cheer(strength: Float, seconds: Float) {
+        val c = clips
+        val pool = if (strength >= 0.8f) c?.roars?.ifEmpty { c.cheers } else c?.cheers?.ifEmpty { c.roars }
+        if (pool.isNullOrEmpty()) events += Roar(strength, seconds)
+        else events += Clip(pool.random(), strength * 0.9f, maxSeconds = seconds + 1.5f, crowd = true)
+    }
+
+    private fun groan(strength: Float) {
+        val g = clips?.groans
+        if (g.isNullOrEmpty()) events += Groan(strength) else events += Clip(g.random(), strength, crowd = true)
+    }
+
+    private fun boo(strength: Float) {
+        val b = clips?.boos
+        if (b.isNullOrEmpty()) events += Boo(strength) else events += Clip(b.random(), strength, crowd = true)
+    }
+
+    /** A chant from the home stands: the player's own chants for this school first, then generic ones. */
+    private fun chant(strength: Float) {
+        val c = clips ?: return
+        val now = System.currentTimeMillis()
+        if (now - lastChantAt < 25_000) return
+        val pool = c.homeChants.ifEmpty { c.genericChants }
+        if (pool.isEmpty()) return
+        lastChantAt = now
+        events += Clip(pool.random(), strength, crowd = true)
     }
 
     private var userHome = true
@@ -59,6 +134,8 @@ class Sound(@Suppress("UNUSED_PARAMETER") context: Context) {
     fun crowdPulse(level: Float, homeOffense: Boolean) {
         pulse = level.coerceIn(0f, 1f)
         hushed = homeOffense
+        // The home crowd chants when its defense needs a stop.
+        if (enabled && running && !homeOffense && tension >= 0.45f && Random.nextInt(3) == 0) chant(0.55f + pulse * 0.4f)
     }
 
     /** Weather bed: [rainLevel] 0..1 (drizzle to downpour), [windMph]. Indoors pass 0, 0. */
@@ -74,26 +151,29 @@ class Sound(@Suppress("UNUSED_PARAMETER") context: Context) {
     fun react(ev: Set<GameEvent>, userGood: Boolean) {
         if (!enabled || !running) return
         val homeGood = if (userHome) userGood else !userGood
-        if (GameEvent.CROWD_SURGE in ev) events += Roar(1.0f, 3.5f)
+        if (GameEvent.CROWD_SURGE in ev) cheer(1.0f, 3.5f)
         when {
-            GameEvent.FALSE_START in ev -> if (homeGood) events += Roar(0.7f, 2f) else events += Boo(0.4f)
-            GameEvent.TOUCHDOWN in ev -> if (homeGood) { events += Roar(1.0f, 4f); events += Band(Riffs.touchdown, bandVolume) } else events += Groan(0.6f)
-            GameEvent.TURNOVER in ev -> if (homeGood) events += Roar(1.0f, 3.5f) else events += Groan(0.8f)
-            GameEvent.FIELD_GOAL in ev -> if (homeGood) { events += Roar(0.7f, 2f); events += Band(Riffs.fieldGoal, bandVolume) } else events += Groan(0.35f)
-            GameEvent.SACK in ev || GameEvent.BIG_HIT in ev -> if (homeGood) events += Roar(0.85f, 2.2f) else events += Groan(0.4f)
-            GameEvent.BIG_PLAY in ev -> if (homeGood) events += Roar(0.8f, 2.5f) else events += Groan(0.5f)
-            GameEvent.FIRST_DOWN in ev -> if (homeGood) events += Roar(0.45f, 1.4f)
-            GameEvent.PENALTY in ev -> if (!homeGood) events += Boo(0.6f)
-            GameEvent.INCOMPLETE in ev -> if (homeGood) events += Roar(0.3f, 1f)
-            GameEvent.HALFTIME in ev -> events += Band(Riffs.fightSong, bandVolume)
-            GameEvent.GAME_OVER in ev -> if (homeGood) { events += Roar(1f, 5f); events += Band(Riffs.fightSong, bandVolume) }
+            GameEvent.FALSE_START in ev -> if (homeGood) cheer(0.7f, 2f) else boo(0.4f)
+            GameEvent.TOUCHDOWN in ev -> if (homeGood) { cheer(1.0f, 4f); fightSong(true, 25f, Riffs.touchdown) } else { groan(0.6f); fightSong(false, 18f, Riffs.touchdown) }
+            GameEvent.TURNOVER in ev -> if (homeGood) cheer(1.0f, 3.5f) else groan(0.8f)
+            GameEvent.FIELD_GOAL in ev -> if (homeGood) { cheer(0.7f, 2f); if (clips?.homeFight != null) fightSong(true, 10f, Riffs.fieldGoal) else playBand(Band(Riffs.fieldGoal, bandVolume)) } else groan(0.35f)
+            GameEvent.SACK in ev || GameEvent.BIG_HIT in ev -> if (homeGood) cheer(0.85f, 2.2f) else groan(0.4f)
+            GameEvent.BIG_PLAY in ev -> if (homeGood) cheer(0.8f, 2.5f) else groan(0.5f)
+            GameEvent.FIRST_DOWN in ev -> if (homeGood) cheer(0.45f, 1.4f)
+            GameEvent.PENALTY in ev -> if (!homeGood) boo(0.6f)
+            GameEvent.INCOMPLETE in ev -> if (homeGood) cheer(0.3f, 1f)
+            GameEvent.HALFTIME in ev -> fightSong(true, 60f, Riffs.fightSong)
+            GameEvent.GAME_OVER in ev -> if (homeGood) { cheer(1f, 5f); fightSong(true, 60f, Riffs.fightSong) } else fightSong(false, 40f, Riffs.fightSong)
         }
     }
 
     /** A drum cadence while the offense huddles (home games only, when it's calm). */
     fun betweenPlays() {
         if (!enabled || !running || tension > 0.5f) return
-        if (Random.nextInt(5) == 0) events += Band(Riffs.cadence, bandVolume * 0.7f)
+        if (Random.nextInt(5) != 0 || bandVoice?.done == false) return
+        val cad = clips?.cadences
+        if (cad.isNullOrEmpty()) playBand(Band(Riffs.cadence, bandVolume * 0.7f))
+        else playBand(Clip(cad.random(), bandVolume * 0.6f, maxSeconds = 9f, randomStart = true, band = true))
     }
 
     /** Bring the crowd back after the app returns to the foreground. */
@@ -106,6 +186,7 @@ class Sound(@Suppress("UNUSED_PARAMETER") context: Context) {
         runCatching { track?.stop(); track?.release() }
         track = null
         events.clear()
+        bandVoice = null
     }
 
     private fun start() {
@@ -135,7 +216,10 @@ class Sound(@Suppress("UNUSED_PARAMETER") context: Context) {
         var gustPhase = 0.0
         var rumblePhase = 0.0
         val rng = Random(7)
+        var bedPos = 0
+        var bedIdx = 0
         while (running) {
+            val beds = clips?.beds.orEmpty()
             while (true) { active += events.poll() ?: break }
             for (i in buf.indices) {
                 // Crowd bed: brown-ish noise with a slow murmur swell; louder with tension.
@@ -148,7 +232,26 @@ class Sound(@Suppress("UNUSED_PARAMETER") context: Context) {
                 lp2 += (lp1 - lp2) * 0.25f
                 murmurPhase += 2 * PI * 0.23 / rate
                 val murmur = 0.8f + 0.2f * sin(murmurPhase).toFloat()
-                var s = lp2 * level * murmur * 1.6f * crowdVolume
+                var s: Float
+                if (beds.isNotEmpty()) {
+                    // Real crowd recording, looped with a one-second crossfade, its loudness following the game.
+                    val bed = beds[bedIdx % beds.size]
+                    if (bedPos >= bed.size) bedPos = 0
+                    val fade = rate
+                    var v = bed[bedPos] / 32768f
+                    val tail = bed.size - fade
+                    if (bedPos >= tail && tail > 0) {
+                        val k = (bedPos - tail).toFloat() / fade
+                        val next = beds[(bedIdx + 1) % beds.size]
+                        v = v * (1f - k) + (next[(bedPos - tail).coerceAtMost(next.size - 1)] / 32768f) * k
+                    }
+                    bedPos++
+                    if (bedPos >= bed.size) { bedIdx++; bedPos = fade.coerceAtMost(beds[bedIdx % beds.size].size - 1) }
+                    // A little synthesized swell on top keeps big moments rising above the recording.
+                    s = v * (0.35f + level * 1.1f) * crowdVolume + lp2 * level * level * murmur * 0.7f * crowdVolume
+                } else {
+                    s = lp2 * level * murmur * 1.6f * crowdVolume
+                }
                 // A deep rumble when the stands are shaking.
                 if (pulse > 0.75f && !hushed) {
                     rumblePhase += 2 * PI * 42 / rate
@@ -171,8 +274,9 @@ class Sound(@Suppress("UNUSED_PARAMETER") context: Context) {
                 }
                 val it = active.iterator()
                 while (it.hasNext()) {
-                    val v = it.next().next()
-                    if (v == null) it.remove() else s += v
+                    val voice = it.next()
+                    val v = voice.next()
+                    if (v == null) { voice.done = true; it.remove() } else s += v
                 }
                 buf[i] = (s.coerceIn(-1f, 1f) * 30000).toInt().toShort()
             }
@@ -233,6 +337,45 @@ class Sound(@Suppress("UNUSED_PARAMETER") context: Context) {
             a += ((rng.nextFloat() * 2f - 1f) - a) * 0.1f
             n++
             return (sin(ph).toFloat() * 0.12f + sin(ph * 2).toFloat() * 0.05f + a * 0.5f) * env * strength * crowdVolume
+        }
+    }
+
+    /**
+     * A recording. [crowd] clips follow the crowd volume, [band] clips the band volume (already in [vol]).
+     * Plays up to [maxSeconds] and fades out over the last two seconds, or when replaced ([fadeOut]).
+     */
+    private inner class Clip(
+        val data: ShortArray,
+        val vol: Float,
+        maxSeconds: Float = 0f,
+        randomStart: Boolean = false,
+        val crowd: Boolean = false,
+        @Suppress("unused") val band: Boolean = false,
+    ) : Voice() {
+        private var pos = if (randomStart && maxSeconds > 0f && data.size > maxSeconds * rate * 1.5f)
+            Random.nextInt((data.size - maxSeconds * rate).toInt()) else 0
+        private val end = if (maxSeconds > 0f) min(data.size, pos + (maxSeconds * rate).toInt()) else data.size
+        private val fadeLen = (if (maxSeconds > 0f && end < data.size) 2f else 0.05f) * rate
+        @Volatile private var fadeFrom = -1
+        private val attack = if (pos > 0) (0.3f * rate).toInt() else 1
+        private val start = pos
+
+        fun fadeOut() { if (fadeFrom < 0) fadeFrom = pos }
+
+        override fun next(): Float? {
+            if (pos >= end) return null
+            var g = 1f
+            val fromEnd = end - pos
+            if (fromEnd < fadeLen) g = fromEnd / fadeLen
+            if (pos - start < attack) g *= (pos - start).toFloat() / attack
+            val ff = fadeFrom
+            if (ff >= 0) {
+                val k = 1f - (pos - ff) / (1.2f * rate)
+                if (k <= 0f) return null
+                g *= k
+            }
+            val v = data[pos++] / 32768f
+            return v * g * vol * (if (crowd) crowdVolume else 1f)
         }
     }
 

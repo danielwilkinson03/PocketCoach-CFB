@@ -20,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.pocketcoach.app.AppPrefs
 import com.pocketcoach.app.AppViewModel
+import com.pocketcoach.app.reminder.DailyReminder
+import com.pocketcoach.engine.exhibition.StreakReminder
 
 /** Text size and colorblind-safe colors. Phone-wide (not per save), so it's on the title screen and the Career tab. */
 @Composable
@@ -124,4 +126,60 @@ fun RestoreFromFileButton(vm: AppViewModel) {
         launcher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
     }
     note?.let { Text(it, style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp)) }
+}
+
+/**
+ * The optional daily phone reminder for the Historic Moment streak: on/off and the time. Phone-wide, so it sits
+ * with the other phone settings on the title screen and in the Career tab. On Android 13+ turning it on asks
+ * for permission to post notifications; if that's refused the reminder stays off and a button opens the
+ * phone's notification settings for the app.
+ */
+@Composable
+fun ReminderCard(vm: AppViewModel) {
+    val prefs = vm.prefs
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var blocked by rememberSaveable { mutableStateOf(false) }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        blocked = !granted
+        vm.setReminder(on = granted)
+    }
+    PcCard(Modifier.fillMaxWidth()) {
+        ToggleRow("Daily Historic Moment reminder", prefs.reminderOn) { on ->
+            when {
+                !on -> { blocked = false; vm.setReminder(on = false) }
+                DailyReminder.canNotify(context) -> { blocked = false; vm.setReminder(on = true) }
+                android.os.Build.VERSION.SDK_INT >= 33 -> ask.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                else -> blocked = true
+            }
+        }
+        if (prefs.reminderOn) {
+            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.padding(vertical = 4.dp)) {
+                SmallButton("− 15 min") { vm.haptics.tick(); vm.setReminder(minute = StreakReminder.shift(prefs.reminderMinute, -1)) }
+                Text(StreakReminder.label(prefs.reminderMinute), style = FoType.bodyStrong, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    modifier = Modifier.weight(1f))
+                SmallButton("+ 15 min") { vm.haptics.tick(); vm.setReminder(minute = StreakReminder.shift(prefs.reminderMinute, 1)) }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(bottom = 4.dp)) {
+                listOf(8 * 60 to "Morning", 12 * 60 to "Noon", 19 * 60 to "Evening", 21 * 60 to "Night").forEach { (m, label) ->
+                    MiniChip(label, prefs.reminderMinute == m, Modifier.weight(1f)) { vm.haptics.tick(); vm.setReminder(minute = m) }
+                }
+            }
+        }
+        Text(
+            if (prefs.reminderOn) "One notification a day at this time, only if you haven't played today's moment yet. Tap it to jump straight in."
+            else "Get one notification a day if you haven't played today's moment yet, so your streak doesn't slip.",
+            style = FoType.small.copy(color = Fo.Muted),
+        )
+        if (blocked || (prefs.reminderOn && !DailyReminder.canNotify(context))) {
+            Gap(6.dp)
+            Text("Notifications are turned off for this app on your phone, so the reminder can't show.",
+                style = FoType.small.copy(color = Fo.Bad))
+            SmallButton("Open notification settings", Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                val i = android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
+                runCatching { context.startActivity(i) }
+            }
+        }
+    }
 }

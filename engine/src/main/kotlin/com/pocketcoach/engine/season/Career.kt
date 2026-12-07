@@ -154,9 +154,9 @@ class SeasonRecord(
     /** Reputation before and after this season (-1 in older saves). */
     val reputationBefore: Int = -1,
     val reputationAfter: Int = -1,
-    /** Final AP-style rank (0 = unranked, or a save from before save version 14). */
+    /** Final AP-style rank (0 = unranked, or a save from before save version 15). */
     val rank: Int = 0,
-    /** Won the conference title (false in saves before version 14; [finish] still says so when it was the best result). */
+    /** Won the conference title (false in saves before version 15; [finish] still says so when it was the best result). */
     val confChampion: Boolean = false,
 )
 
@@ -263,7 +263,9 @@ class Career(
     var honors: HonorsState = HonorsState(),
     /** Your contract, career earnings and any extension on the table (save version 13+; built on first use). */
     var contracts: ContractState = ContractState(),
-    /** The season you announced as your last (0 = none). Save version 14+. */
+    /** Homecoming, color-out and pregame-show picks for this season (save version 14+). */
+    var atmosphere: AtmosphereState = AtmosphereState(),
+    /** The season you announced as your last (0 = none). Save version 15+. */
     var farewellSeason: Int = 0,
     /** Moments from the farewell tour, for the yearbook. */
     var farewellNotes: MutableList<String> = mutableListOf(),
@@ -282,7 +284,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 14
+        const val CURRENT_SAVE_VERSION = 15
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

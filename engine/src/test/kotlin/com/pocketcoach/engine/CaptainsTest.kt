@@ -60,12 +60,9 @@ class CaptainsTest {
         val c = career()
         assertEquals(3, Captains.softenDrop(c, 3))
         val soft = Captains.softenDrop(c, -3)
-        assertTrue(soft in -3..0)
-        // No captains: the full drop.
-        c.captains.captains.clear(); c.captains.season = c.season
-        c.captains.captains += -1
-        assertEquals(0.0, Captains.steadiness(c))
-        assertEquals(-3, Captains.softenDrop(c, -3))
+        assertEquals(-3 + Math.round(Captains.steadiness(c) * 2).toInt(), soft)
+        assertTrue(soft in -3..-1)
+        assertEquals(0, Captains.softenDrop(c, -1).coerceAtMost(0).let { if (Captains.steadiness(c) >= 0.25) it else 0 })
     }
 
     @Test

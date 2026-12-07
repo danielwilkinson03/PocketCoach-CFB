@@ -88,7 +88,7 @@ object Captains {
                 .sortedByDescending { it.percent }.toMutableList(),
         )
         val names = captains(c).joinToString(", ") { "${it.position.label} ${it.name}" }
-        if (names.isNotEmpty()) c.news.add(0, "Team vote: your ${c.season} captains are $names.")
+        if (names.isNotEmpty()) c.news.add(0, "Team vote: $names will be your ${c.season} captains.")
     }
 
     /** Players the coach may name captain in place of [outId]: same side of the ball, not already captains. */
@@ -109,7 +109,7 @@ object Captains {
         s.captains[s.captains.indexOf(outId)] = inId
         s.coachPickUsed = true
         c.chemistry = (c.chemistry - COACH_PICK_COST).coerceIn(0, 100)
-        c.news.add(0, "You named ${newGuy.name} a captain${oldGuy?.let { " in place of ${it.name}" } ?: ""}. Some players wanted their vote to stand.")
+        c.news.add(0, "You named ${newGuy.name} a captain${oldGuy?.let { " in place of ${it.name}" } ?: ""}, and some players wanted their vote to stand.")
         return true
     }
 

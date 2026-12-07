@@ -146,7 +146,7 @@ object Contracts {
     /** How much the school needs you: your reputation against the job, plus other offers in hand. 0..1. */
     fun leverage(c: Career, offer: JobOffer): Double {
         val prestige = c.ts(offer.teamId)?.prestige ?: 50
-        val others = c.offers.count { it.teamId != offer.teamId }
+        val others = c.offers.count { it.teamId != offer.teamId && it.status == OfferStatus.OFFERED }
         val lastGrade = c.history.lastOrNull()?.grade?.takeIf { it >= 0 } ?: 50
         val raw = 0.35 + (c.reputation - prestige) / 80.0 + others * 0.08 + (lastGrade - 50) / 200.0 - (if (c.fired) 0.25 else 0.0)
         return raw.coerceIn(0.05, 0.9)
@@ -158,6 +158,7 @@ object Contracts {
      */
     fun negotiate(c: Career, offer: JobOffer, ask: Ask): String {
         if (offer.talks.isNotEmpty()) return offer.talks
+        if (offer.status != OfferStatus.OFFERED) return "Win the interview first."
         val t = terms(c, offer)
         val lev = leverage(c, offer)
         val rng = Random(c.worldSeed + c.season * 71L + offer.teamId.hashCode() + ask.ordinal)

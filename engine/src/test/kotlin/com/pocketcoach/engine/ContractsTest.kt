@@ -161,7 +161,8 @@ class ContractsTest {
     fun fullOffseasonMovesTheContractToTheNewJob() {
         val c = career("kansas", Role.HC)
         playSeason(c)
-        val offer = c.offers.firstOrNull() ?: JobOffer("georgia", Role.HC, "test").also { c.offers.add(it) }
+        // Only a real offer (not an interview you haven't won) can be taken.
+        val offer = c.offers.firstOrNull { it.status == com.pocketcoach.engine.season.OfferStatus.OFFERED } ?: JobOffer("georgia", Role.HC, "test").also { c.offers.add(it) }
         val terms = Contracts.terms(c, offer)
         SeasonEngine.runOffseason(c, offer)
         val k = Contracts.contract(c)

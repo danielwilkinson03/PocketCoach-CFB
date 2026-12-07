@@ -91,6 +91,14 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - Only the head coach spends. As OC or DC the athletic director does it each summer (fix the most worn area, then upgrade what recruits care about most). The head coach can also hand it to the AD.
 - Facilities belong to the school: taking a new job means that school's facilities and fund.
 
+## Big-game atmosphere
+- **Saturday Countdown on campus**: each week the preview show goes live from the biggest game (ranked teams, rivalries, brand names, postseason). The pick is made when the week starts, announced in the news, and never changes. The show opens with a "Live from ..." segment (crowd, signs, guest picker: a real Heisman winner from the home school since 1985, else the student body president).
+- **Prime time**: if the show's game has two ranked teams or is a rivalry, TV moves a regular-season kickoff to night (7:30 PM local).
+- **Color-outs**: every school has one home game a season where fans wear one color. The name comes from the school's colors (Blackout, Whiteout, Orange-out...). The school picks its biggest home game at the start of the season; a head coach can move his to another home game once a season (week card).
+- **Homecoming**: one mid-season home game per school, usually a conference game against the weakest visitor.
+- **Effects**: home crowd starting energy +6 (show), +6 (color-out), +4 (homecoming), plus night and stadium upgrades as before (cap 95). Official visits in a home week: +10% show, +6% color-out, +4% prime time, +2% homecoming. Win on the show's stage: hot seat -2, chemistry +2. Homecoming win: alumni give 3% of yearly income (at least $25K) to the facilities fund; loss: hot seat +1. Color-out win: chemistry +1.
+- Saved in `Career.atmosphere` (save version 14). Changing these rules alters a game's crowd, so `SeasonEngine.TEAM_RULES` went to 3 (an unfinished game from older builds restarts from kickoff).
+
 ## Conferences, rankings, postseason
 - Conferences and schedules come from the data folder (real 2026 alignments now, swappable for fictional data if licensing requires).
 - **Top 25 poll** each week that behaves like the real AP poll (preseason hype, big drops after losses).

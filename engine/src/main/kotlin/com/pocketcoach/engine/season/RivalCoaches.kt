@@ -6,6 +6,9 @@ import com.pocketcoach.engine.sim.GameEvent
 import com.pocketcoach.engine.sim.GameSim
 import com.pocketcoach.engine.sim.PlayKind
 import com.pocketcoach.engine.sim.TeamSide
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -25,26 +28,27 @@ enum class CoachPersonality(
     /** Keeps his starters in and keeps scoring when he's way ahead of someone he's feuding with. */
     val noMercy: Boolean,
 ) {
-    FIERY("Fiery", "Wears his heart on his sleeve. Takes losses personally and remembers every one.", 0.10, 1.0, 85, true),
-    SHOWMAN("Showman", "Loves the spotlight, a good quote and a trick play on a big stage.", 0.12, 2.0, 60, true),
-    OLD_SCHOOL("Old school", "Runs the ball, plays field position and punts on 4th down.", -0.18, 0.5, 50, false),
-    PROFESSOR("Professor", "Calm and analytical. Trusts the numbers and goes for it on 4th down.", 0.18, 0.8, 20, false),
-    CEO("CEO", "A polished program builder. Guarded with the media and rarely rattled.", 0.0, 0.8, 35, false),
-    GRINDER("Grinder", "Blue-collar with a chip on his shoulder. Never forgets a slight.", -0.05, 0.7, 75, false),
-    PLAYERS_COACH("Players' coach", "Upbeat and loyal to his guys. Hard to make an enemy of.", 0.05, 1.2, 15, false),
+    @SerialName("FI") FIERY("Fiery", "Wears his heart on his sleeve. Takes losses personally and remembers every one.", 0.10, 1.0, 85, true),
+    @SerialName("SH") SHOWMAN("Showman", "Loves the spotlight, a good quote and a trick play on a big stage.", 0.12, 2.0, 60, true),
+    @SerialName("OS") OLD_SCHOOL("Old school", "Runs the ball, plays field position and punts on 4th down.", -0.18, 0.5, 50, false),
+    @SerialName("PR") PROFESSOR("Professor", "Calm and analytical. Trusts the numbers and goes for it on 4th down.", 0.18, 0.8, 20, false),
+    @SerialName("CE") CEO("CEO", "A polished program builder. Guarded with the media and rarely rattled.", 0.0, 0.8, 35, false),
+    @SerialName("GR") GRINDER("Grinder", "Blue-collar with a chip on his shoulder. Never forgets a slight.", -0.05, 0.7, 75, false),
+    @SerialName("PC") PLAYERS_COACH("Players' coach", "Upbeat and loyal to his guys. Hard to make an enemy of.", 0.05, 1.2, 15, false),
 }
 
 /** One head coaching job on a computer coach's resume. */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 class CoachStop(
-    val teamId: String,
-    val from: Int,
+    @SerialName("t") val teamId: String,
+    @SerialName("f") val from: Int,
     /** Last season of the job (0 = still there). */
-    var to: Int = 0,
-    var wins: Int = 0,
-    var losses: Int = 0,
+    @SerialName("o") @EncodeDefault(EncodeDefault.Mode.NEVER) var to: Int = 0,
+    @SerialName("w") @EncodeDefault(EncodeDefault.Mode.NEVER) var wins: Int = 0,
+    @SerialName("l") @EncodeDefault(EncodeDefault.Mode.NEVER) var losses: Int = 0,
     /** How it ended: "Fired", "Left for Texas", "Retired" (empty while he's there). */
-    var exit: String = "",
+    @SerialName("x") @EncodeDefault(EncodeDefault.Mode.NEVER) var exit: String = "",
 )
 
 /**
@@ -52,37 +56,38 @@ class CoachStop(
  * His personality sets how he calls a game (4th downs, trick plays, mercy), his career moves through the real-life
  * carousel every offseason (wins, firings, moving up, retiring), and he keeps a feud meter with you.
  */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 class HeadCoach(
-    val id: Int,
-    val name: String,
-    var age: Int,
+    @SerialName("i") val id: Int,
+    @SerialName("n") val name: String,
+    @SerialName("a") var age: Int,
     /** Current school ("" = out of coaching). */
-    var teamId: String,
-    val personality: CoachPersonality,
+    @SerialName("t") var teamId: String,
+    @SerialName("p") val personality: CoachPersonality,
     /** His own 4th-down style, -0.3..0.3 (personality and his habits). */
-    val boldness: Double,
-    var stops: MutableList<CoachStop> = mutableListOf(),
-    var confTitles: Int = 0,
-    var playoffTrips: Int = 0,
-    var natTitles: Int = 0,
+    @SerialName("b") val boldness: Double,
+    @SerialName("s") var stops: MutableList<CoachStop> = mutableListOf(),
+    @SerialName("ct") @EncodeDefault(EncodeDefault.Mode.NEVER) var confTitles: Int = 0,
+    @SerialName("pt") @EncodeDefault(EncodeDefault.Mode.NEVER) var playoffTrips: Int = 0,
+    @SerialName("nt") @EncodeDefault(EncodeDefault.Mode.NEVER) var natTitles: Int = 0,
     /** Job security pressure, 0..100: 70+ and he's likely fired at season end. */
-    var seat: Int = 15,
-    var retired: Boolean = false,
+    @SerialName("h") var seat: Int = 15,
+    @SerialName("r") @EncodeDefault(EncodeDefault.Mode.NEVER) var retired: Boolean = false,
     /** Seasons out of coaching in a row. */
-    var idleYears: Int = 0,
+    @SerialName("iy") @EncodeDefault(EncodeDefault.Mode.NEVER) var idleYears: Int = 0,
     /** The feud meter with you, 0..100. */
-    var heat: Int = 0,
+    @SerialName("e") @EncodeDefault(EncodeDefault.Mode.NEVER) var heat: Int = 0,
     /** Your record against him (any school, any role). */
-    var vsWins: Int = 0,
-    var vsLosses: Int = 0,
+    @SerialName("vw") @EncodeDefault(EncodeDefault.Mode.NEVER) var vsWins: Int = 0,
+    @SerialName("vl") @EncodeDefault(EncodeDefault.Mode.NEVER) var vsLosses: Int = 0,
     /** Season*100+week of your last game against him, and whether he won it. */
-    var lastMeeting: Int = 0,
-    var wonLastMeeting: Boolean = false,
+    @SerialName("lm") @EncodeDefault(EncodeDefault.Mode.NEVER) var lastMeeting: Int = 0,
+    @SerialName("wl") @EncodeDefault(EncodeDefault.Mode.NEVER) var wonLastMeeting: Boolean = false,
     /** What fed the feud, newest first ("2027: you went for it on 4th down up 31"). */
-    var notes: MutableList<String> = mutableListOf(),
+    @SerialName("no") @EncodeDefault(EncodeDefault.Mode.NEVER) var notes: MutableList<String> = mutableListOf(),
     /** Seasons already added to his record (so a season counts once). */
-    var countedSeason: Int = 0,
+    @SerialName("c") var countedSeason: Int = 0,
 ) {
     val wins get() = stops.sumOf { it.wins }
     val losses get() = stops.sumOf { it.losses }
@@ -115,7 +120,7 @@ object RivalCoaches {
     const val HEATED = 40
     const val BITTER = 65
     /** Most out-of-work and retired coaches kept (the oldest drop off). */
-    private const val MAX_IDLE = 80
+    private const val MAX_IDLE = 25
 
     fun state(c: Career): CoachLeagueState {
         ensure(c)

@@ -249,6 +249,8 @@ class Career(
     var topPlaysLabel: String = "",
     /** Awards, record books, Rings of Honor and the Hall of Fame (save version 12+). */
     var honors: HonorsState = HonorsState(),
+    /** Ticket office: season tickets, price and each home game's crowd (save version 13+). */
+    var tickets: TicketState = TicketState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -262,7 +264,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 12
+        const val CURRENT_SAVE_VERSION = 13
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
@@ -295,4 +297,6 @@ class LiveGameLog(
      * ([com.pocketcoach.engine.season.SeasonEngine.TEAM_RULES]). Older games are set aside like a rules change. Old saves read as 1.
      */
     val teams: Int = 1,
+    /** Games started in save version 13+ size the crowd from ticket sales; older games replay with the old crowd. */
+    val gate: Boolean = false,
 )

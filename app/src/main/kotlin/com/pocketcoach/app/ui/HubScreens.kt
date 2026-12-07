@@ -187,8 +187,9 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                 }
                 val wx = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.conditions(c, game) }
                 val crowd = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.crowd(c, game, wx) }
+                val gate = remember(c.season, c.week) { com.pocketcoach.engine.season.Tickets.forecast(c, game, wx) }
                 Gap(4.dp)
-                ForecastLine(wx, crowd, userHome = home, neutral = game.neutral)
+                ForecastLine(wx, crowd, userHome = home, neutral = game.neutral, gate = gate)
             }
             PrepPanel(c, act)
             act.vm?.let { SimAheadButtons(it, c) }

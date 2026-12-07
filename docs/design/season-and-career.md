@@ -79,6 +79,15 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - Only the head coach spends. As OC or DC the athletic director does it each summer (fix the most worn area, then upgrade what recruits care about most). The head coach can also hand it to the AD.
 - Facilities belong to the school: taking a new job means that school's facilities and fund.
 
+## Ticket sales and attendance
+
+Approved December 2026 (`season/Tickets.kt`). Every stadium is its real size (the data pack's biggest crowd at that venue).
+- Season tickets are sold when the season starts: program brand, last season's record, your reputation, stadium facility level and the ticket price. They are the floor for every home crowd.
+- Each home game sells walk-up tickets: brand, how the team is doing (after two games), home and visitor rankings, rivalry games, the visitor's brand, night kickoffs, late-season games and weather (rain, downpour, snow, bitter cold, extreme heat). Weak or FCS opponents draw fewer fans. Neutral sites and bowls draw on both fan bases.
+- The crowd changes stadium pulse: a sellout adds a little noise, a stadium under 85% full gets quieter (about 4 points of pulse per 10% empty). Games in progress from before this feature keep their old crowd (`LiveGameLog.gate`).
+- Money: attendance x the average ticket price (about $22 + 0.7 x brand, 60% of that outside the Power 4). The athletic department puts 15% of each home gate into the facilities fund, with a news line after the game.
+- Price: Fan friendly (0.8x price, fuller stadium), Standard, Premium (1.25x price, emptier). Only the head coach sets it (Ticket office on the Facilities screen); coordinators get the AD's standard price. Changing it before the first home game also changes season-ticket sales. Locked during a game in progress.
+
 ## Conferences, rankings, postseason
 - Conferences and schedules come from the data folder (real 2026 alignments now, swappable for fictional data if licensing requires).
 - **Top 25 poll** each week that behaves like the real AP poll (preseason hype, big drops after losses).

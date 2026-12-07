@@ -25,6 +25,22 @@ Status: agreed with the owner (Daniel), December 2026.
 | Late period + signing day | First Wednesday of February | Everyone left decides. Signing Day show |
 | Roster turnover | Before spring | Seniors leave, early NFL entries, walk-ons fill gaps |
 
+## Recruiting trail (calendar, visits, camps, pipelines)
+Added December 2026 (owner's pick from the feature list). Code: `engine/.../season/RecruitingTrail.kt`.
+
+| Period | When in the game | Rules |
+|--------|------------------|-------|
+| Quiet | Spring and summer | Campus visits only. Summer camp runs in June |
+| Evaluation | Weeks 1 to two before the end of the regular season | Scouting costs 2 hours (coaches watch games). Official visits on home weekends. No in-home visits |
+| Contact | Rivalry week through title week, and January (portal) | In-home visits allowed |
+| Dead | Bowls and National Signing Day | No visits: calls, offers, film scouting |
+
+- **Official visits:** in season you pick the home game a prospect visits for (one per prospect). The boost lands after that game: ranked opponent, rivalry and your own top-25 rank raise it; a win adds more, a loss (worse, a blowout) cuts it. Outside the season, or with no game picked, it's a smaller campus visit right away. Staff book visits for the biggest home game left.
+- **In-home visits (6 hours):** contact periods only, one per prospect, not for transfers. Big boost, +50% if he cares about the coach relationship, +15% when the head coach goes.
+- **Summer camp:** picked during spring practice, held when the next class is generated. Mega camp (about 40 from your region and pipelines, +1 scouting), elite position camp (about 18 top prospects at one group, +2 scouting), satellite camp (about 25 from one state, grows that pipeline). Campers warm up and are much more likely to commit over the summer. Staff run a mega camp if you don't pick.
+- **Pipelines:** each state gets a strength 0 to 100, starting from where the school's real roster comes from (data pack `rosters.json`, home state at least 40). Effort on a prospect from a pipeline state counts up to 40% more, and he starts warmer. Every signee adds 6 to 12 to his state; pipelines drift back toward the base by about 3 a year. Computer schools get the same pull from their own real rosters.
+- **High schools and feeders:** every prospect has a made-up high school (12 per state, bigger programs more often). Two signees from one school make it a feeder (+15% on effort). Each program starts with two home-state feeders.
+
 ## Recruiting board (core loop)
 - Each week you get **recruiting hours** (for example 50 as head coach). Actions cost hours:
   - Phone call: small interest boost, cheap.

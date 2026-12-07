@@ -70,7 +70,10 @@ object SaveCodec {
         { it },
         // 16 -> 17: weekly film grades for your players ("film" starts empty and fills in from the next game).
         { it },
-        // 17 -> 18: Signing Day shows (RecruitingState.shows). Starts empty; a save past this year's early signing
+        // 17 -> 18: recruiting calendar, official visits picked by game, in-home visits, summer camps, state and
+        // high-school pipelines ("trail", built from the data pack on first use; new prospect fields default to none).
+        { it },
+        // 18 -> 19: Signing Day shows (RecruitingState.shows). Starts empty; a save past this year's early signing
         // period simply has no December show to watch, and February's show is built when Signing Day comes.
         { it },
     )

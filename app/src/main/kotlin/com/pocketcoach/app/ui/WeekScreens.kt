@@ -44,9 +44,11 @@ import androidx.compose.ui.unit.dp
 import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.Screen
 import com.pocketcoach.engine.model.Position
+import com.pocketcoach.engine.model.injuryStatus
 import com.pocketcoach.engine.model.PositionGroup
 import com.pocketcoach.engine.model.Role
 import com.pocketcoach.engine.season.Focus
+import com.pocketcoach.engine.season.SeasonEngine
 import com.pocketcoach.engine.season.Intensity
 import com.pocketcoach.engine.season.WeekPlanner
 import com.pocketcoach.engine.sim.PlayMode
@@ -240,7 +242,7 @@ fun DepthChartContent(c: Career, act: HubActions, initial: Position? = null) {
             val starters = com.pocketcoach.engine.data.RosterGen.startersAt(pos)
             val list = WeekPlanner.ordered(c, pos)
             // The decision that matters: a hurt starter, or else the last starting spot, against the next men up.
-            val hurt = list.take(starters).firstOrNull { it.injured }
+            val hurt = list.take(starters).firstOrNull { it.injuryStatus == com.pocketcoach.engine.model.InjuryStatus.OUT }
             val cands = if (hurt != null) listOf(hurt) + list.drop(starters).filter { !it.injured }.take(2)
             else list.drop((starters - 1).coerceAtLeast(0)).take(3)
             val slot = if (hurt != null) list.indexOf(hurt) else starters - 1
@@ -248,7 +250,7 @@ fun DepthChartContent(c: Career, act: HubActions, initial: Position? = null) {
                 Panel(if (hurt != null) "Replace ${shortName(hurt.name)} (injured)" else if (starters == 1) "Starter vs backups" else "Last starting spot vs backups", Modifier.padding(horizontal = 16.dp)) {
                     val skills = positionSkills(cands.first()).map { it.first }
                     CompareGrid(
-                        columns = cands.map { p -> Triple(shortName(p.name), "${p.classLabel} · ${if (p.injured) "inj ${p.injuryWeeks}w" else "en ${WeekPlanner.projectedEnergy(c, p)}"}", p.overall) },
+                        columns = cands.map { p -> Triple(shortName(p.name), "${p.classLabel} · ${if (p.injured) com.pocketcoach.engine.season.Injuries.tag(c, p) else "en ${WeekPlanner.projectedEnergy(c, p)}"}", p.overall) },
                         rows = skills.map { k -> k to cands.map { p -> positionSkills(p).firstOrNull { it.first == k }?.second } } +
                             listOf("Energy" to cands.map { p -> if (p.injured) 0 else WeekPlanner.projectedEnergy(c, p) }) +
                             // Season film grade, when the staff have graded him.
@@ -412,6 +414,7 @@ fun PreGameScreen(vm: AppViewModel) {
             ConditionsCard(wx, crowd, userHome = game.homeId == c.userTeamId, neutral = game.neutral, gate = gate)
             BigGameBanner(c, game, vm.version, null)
             RivalryBanner(c, c.userTeamId, opp.id, game.rivalry)
+            InjuryLine(vm, c, opp.id)
             SectionLabel("How much do you want to play?")
             PlayMode.entries.forEach { m ->
                 PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = mode == m, onClick = { mode = m; vm.haptics.tick() }) {
@@ -448,5 +451,26 @@ fun PreGameScreen(vm: AppViewModel) {
         Box(Modifier.padding(14.dp)) {
             BigButton("Kick off", Modifier.fillMaxWidth(), gold = true) { vm.startGame(mode, callOff, callDef) }
         }
+    }
+}
+
+/** Pregame: who is out on both sides, and any game-time decision still open. Opens the full injury report. */
+@Composable
+private fun InjuryLine(vm: AppViewModel, c: Career, oppId: String) {
+    val open = com.pocketcoach.engine.season.Injuries.undecided(c)
+    val starters = com.pocketcoach.engine.season.WeekTodo.injuredStarters(c)
+    val oppOut = remember(c.season, c.week, oppId) { SeasonEngine.opponentReport(c, oppId).count { !it.plays && it.player.overall >= 70 } }
+    Gap(8.dp)
+    PcCard(Modifier.fillMaxWidth(), highlight = open.isNotEmpty(), onClick = { vm.go(Screen.InjuryReport) }) {
+        Text("INJURY REPORT", style = FoType.label)
+        Text(
+            when {
+                open.isNotEmpty() -> "Game-time decision: ${open.joinToString { "${it.position.label} ${it.shortName}" }}. Tap to play or sit."
+                starters.isEmpty() -> "Your starters are all available."
+                else -> "${starters.size} of your starters ${if (starters.size == 1) "is" else "are"} hurt."
+            },
+            style = FoType.body,
+        )
+        if (oppOut > 0) Text("${c.info(oppId).school} is missing ${oppOut} key player${if (oppOut == 1) "" else "s"}.", style = FoType.small)
     }
 }

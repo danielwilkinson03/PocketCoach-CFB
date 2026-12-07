@@ -100,6 +100,8 @@ class WeekPrep(
     var lockerSet: Boolean = false,
     /** This week's practice has been run (growth and injury rolls happen once a week). New in save v12, defaults off. */
     var practiceApplied: Boolean = false,
+    /** Play or sit questionable and doubtful players this week (missing = the trainers decide). New in save v22. */
+    var injuryCalls: MutableMap<Int, com.pocketcoach.engine.model.InjuryCall> = mutableMapOf(),
 ) {
     companion object {
         fun defaultPractice(): MutableMap<PositionGroup, MutableList<Intensity>> =
@@ -283,7 +285,7 @@ class Career(
     var rivalryWeek: RivalryWeekState = RivalryWeekState(),
     /** Your coaching tree: assistants who worked under you, their branches and your mentors (save version 21+). */
     var tree: CoachingTreeState = CoachingTreeState(),
-    /** Ticket office: season tickets, price and each home game's crowd (save version 22+). */
+    /** Ticket office: season tickets, price and each home game's crowd (save version 23+). */
     var tickets: TicketState = TicketState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -298,7 +300,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 22
+        const val CURRENT_SAVE_VERSION = 23
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
@@ -333,6 +335,6 @@ class LiveGameLog(
     val teams: Int = 1,
     /** The rulebook at kickoff, so a rule change can never alter a saved game's replay. Null in older saves: the real 2026 rules. */
     val gameRules: com.pocketcoach.engine.sim.GameRules? = null,
-    /** Games started in save version 22+ size the crowd from ticket sales; older games replay with the old crowd. */
+    /** Games started in save version 23+ size the crowd from ticket sales; older games replay with the old crowd. */
     val gate: Boolean = false,
 )

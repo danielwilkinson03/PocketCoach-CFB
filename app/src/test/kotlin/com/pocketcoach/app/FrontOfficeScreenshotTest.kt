@@ -125,8 +125,6 @@ class FrontOfficeScreenshotTest {
         }
     }
 
-    /** The coach-headset launcher icon in a spread of school colors. */
-    @OptIn(ExperimentalLayoutApi::class)
     /** The home screen widget's picture in both looks, from a real career, plus the real widget layout file. */
     @Test
     fun homeWidget() {
@@ -153,6 +151,8 @@ class FrontOfficeScreenshotTest {
         paparazzi.snapshot(view, "layout")
     }
 
+    /** The coach-headset launcher icon in a spread of school colors. */
+    @OptIn(ExperimentalLayoutApi::class)
     @Test
     fun appIcons() {
         val teams = DataPackLoader.load().teams.sortedByDescending { it.overall }.take(30)

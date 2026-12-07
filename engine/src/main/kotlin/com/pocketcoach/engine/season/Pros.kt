@@ -483,7 +483,8 @@ object Pros {
                 val att = n(part * 560 + 4)
                 val pct = (0.60 + 0.06 * q + gauss(rng) * 0.015).coerceIn(0.5, 0.74)
                 val ypa = 6.5 + 1.3 * q + gauss(rng) * 0.35
-                listOf(n(att * ypa), n(att * (0.034 + 0.02 * q)), n(att * (0.028 - 0.01 * q).coerceAtLeast(0.012)), if (att > 0) (pct * 1000).roundToInt() else 0)
+                // Two random swings (attempts and yards) can stack; no NFL passer has topped 5,477 yards.
+                listOf(n(att * ypa).coerceAtMost(5_500), n(att * (0.034 + 0.02 * q)), n(att * (0.028 - 0.01 * q).coerceAtLeast(0.012)), if (att > 0) (pct * 1000).roundToInt() else 0)
             }
             Position.RB -> {
                 val car = part * 270 + 6

@@ -21,7 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pocketcoach.app.AppViewModel
@@ -34,13 +33,7 @@ import com.pocketcoach.engine.season.GameGrades
 import com.pocketcoach.engine.season.GameReport
 import com.pocketcoach.engine.season.KeyCallGrade
 
-/** Color for a 0-100 grade: green very good, white ordinary, amber below average, red poor. */
-fun gradeColor(g: Int): Color = when {
-    g >= 80 -> Fo.Good
-    g >= 65 -> Fo.Text
-    g >= 55 -> Fo.Gold
-    else -> Fo.Bad
-}
+// Grade colors and words are the player film grades' own (gradeColor in FilmScreens.kt, FilmGrader.label).
 
 private fun roleName(r: Role) = when (r) {
     Role.HC -> "Head coach"
@@ -108,7 +101,7 @@ private fun CoachGradeRow(g: CoachGrade) {
         }
         Column(horizontalAlignment = Alignment.End) {
             Text("${g.grade}", style = FoType.score.copy(color = gradeColor(g.grade)))
-            Text("${GameGrades.letter(g.grade)} · ${GameGrades.word(g.grade)}", style = FoType.small)
+            Text(GameGrades.word(g.grade), style = FoType.small)
         }
     }
     g.notes.forEach { Text("• $it", style = FoType.small) }
@@ -194,7 +187,7 @@ private fun SeasonAverages(c: Career) {
                     Text(roleName(role), style = FoType.bodyStrong)
                     if (name.isNotEmpty()) Text(name, style = FoType.small)
                 }
-                Text("$avg ${GameGrades.letter(avg)}", style = FoType.title.copy(color = gradeColor(avg)))
+                Text("$avg ${GameGrades.word(avg)}", style = FoType.title.copy(color = gradeColor(avg)))
             }
         }
         val calls = games.flatMap { it.keyCalls }
@@ -216,7 +209,7 @@ fun GradesEntry(vm: AppViewModel, c: Career) {
             Text("Report cards after every game", style = FoType.bodyStrong)
         } else {
             val mine = last.grade(last.teamId, c.role)
-            Text("Last game: ${c.role.label} ${mine?.grade ?: "-"}${mine?.let { " (" + GameGrades.letter(it.grade) + ")" } ?: ""}", style = FoType.bodyStrong)
+            Text("Last game: ${c.role.label} ${mine?.grade ?: "-"}${mine?.let { " (" + GameGrades.word(it.grade) + ")" } ?: ""}", style = FoType.bodyStrong)
             c.grades.average(last.season, c.userTeamId, c.role)?.let { KeyValue("${last.season} average", "$it") }
         }
         Text("Grades for you, your head coach and coordinators, plus your key calls.", style = FoType.small.copy(color = Fo.Muted))

@@ -299,18 +299,8 @@ object GameGrades {
 
     fun chanceFromMargin(margin: Double): Double = 1.0 / (1.0 + exp(-margin / 8.5))
 
-    /** Letter for a 0-100 grade. */
-    fun letter(g: Int): String = when {
-        g >= 93 -> "A+"; g >= 87 -> "A"; g >= 83 -> "A-"
-        g >= 79 -> "B+"; g >= 75 -> "B"; g >= 71 -> "B-"
-        g >= 67 -> "C+"; g >= 63 -> "C"; g >= 59 -> "C-"
-        g >= 55 -> "D+"; g >= 50 -> "D"; else -> "F"
-    }
-
-    /** One word for a 0-100 grade. */
-    fun word(g: Int): String = when {
-        g >= 90 -> "Elite"; g >= 80 -> "Very good"; g >= 70 -> "Above average"; g >= 60 -> "Average"; g >= 50 -> "Below average"; else -> "Poor"
-    }
+    /** One word for a 0-100 grade, the same words as player film grades. */
+    fun word(g: Int): String = com.pocketcoach.engine.sim.FilmGrader.label(g)
 
     // ---------- career ----------
 

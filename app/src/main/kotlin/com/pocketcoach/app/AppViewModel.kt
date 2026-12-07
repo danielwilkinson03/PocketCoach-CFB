@@ -35,6 +35,7 @@ sealed interface Screen {
     data object GamePlan : Screen
     data object DepthChart : Screen
     data object LockerRoom : Screen
+    data object InjuryReport : Screen
     data object PreGame : Screen
     data object Game : Screen
     data object PostGame : Screen
@@ -43,6 +44,7 @@ sealed interface Screen {
     data class PlayerDetail(val id: Int, val back: Screen) : Screen
     data class Prospect(val id: Int, val back: Screen) : Screen
     data object Staff : Screen
+    data class CoachingTree(val back: Screen) : Screen
     data object Carousel : Screen
     data object Legacy : Screen
     data object Nil : Screen
@@ -69,6 +71,7 @@ sealed interface Screen {
     data class PreviewShow(val back: Screen = Hub()) : Screen
     data object Press : Screen
     data object Storylines : Screen
+    data class RivalryWeek(val back: Screen = Hub()) : Screen
     /** Your own drawn plays. */
     data object Playbook : Screen
     data class PlayEditor(val offense: Boolean) : Screen
@@ -97,6 +100,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** The guided first week (skippable tips for a new player). */
     val guide = GuideProgress(app)
     val retiredStore = RetiredStore(app)
+
+    /** Turn the daily Historic Moment reminder on or off, or move its time, and set the phone's alarm to match. */
+    fun setReminder(on: Boolean = prefs.reminderOn, minute: Int = prefs.reminderMinute) {
+        prefs.saveReminderOn(on)
+        prefs.saveReminderMinute(minute)
+        com.pocketcoach.app.reminder.DailyReminder.sync(getApplication())
+    }
+
+    /** The reminder notification was tapped: open today's moment, unless a game or a simulation is under way. */
+    fun openDailyFromReminder() {
+        if (busyLabel != null || screen != Screen.Title) return
+        val g = com.pocketcoach.engine.exhibition.Historic.daily(java.time.LocalDate.now().toEpochDay()) ?: return
+        go(Screen.HistoricBrief(g.id, daily = true))
+    }
 
     /** Switching the launcher icon takes hundreds of system calls: done on one background thread, in tap order. */
     private val iconWorker = java.util.concurrent.Executors.newSingleThreadExecutor()
@@ -273,6 +290,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 if (!continues) exSave.dailyStreak = 0
                 exSave.dailyLastDay = cfg.daily
                 exSave.dailyLastWon = false
+                // Today's reminder, if it's still showing, has done its job.
+                com.pocketcoach.app.reminder.DailyReminder.dismiss(getApplication())
             }
         }
         exhibition = cfg

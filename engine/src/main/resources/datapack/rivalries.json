@@ -24,7 +24,69 @@
    "longestYears": "1901-1909",
    "bigWinTeam": "michigan",
    "bigWinMargin": 86,
-   "bigWinText": "Michigan, 86-0"
+   "bigWinText": "Michigan, 86-0",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 13,
+     "scoreB": 42,
+     "home": "michigan"
+    },
+    {
+     "season": 2016,
+     "scoreA": 27,
+     "scoreB": 30,
+     "home": "ohio-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 20,
+     "scoreB": 31,
+     "home": "michigan"
+    },
+    {
+     "season": 2018,
+     "scoreA": 39,
+     "scoreB": 62,
+     "home": "ohio-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 27,
+     "scoreB": 56,
+     "home": "michigan"
+    },
+    {
+     "season": 2021,
+     "scoreA": 42,
+     "scoreB": 27,
+     "home": "michigan"
+    },
+    {
+     "season": 2022,
+     "scoreA": 45,
+     "scoreB": 23,
+     "home": "ohio-state"
+    },
+    {
+     "season": 2023,
+     "scoreA": 30,
+     "scoreB": 24,
+     "home": "michigan"
+    },
+    {
+     "season": 2024,
+     "scoreA": 13,
+     "scoreB": 10,
+     "home": "ohio-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 9,
+     "scoreB": 27,
+     "home": "michigan"
+    }
+   ]
   },
   {
    "teams": [
@@ -49,7 +111,69 @@
    "longestYears": "1973-1981",
    "bigWinTeam": "alabama",
    "bigWinMargin": 55,
-   "bigWinText": "Alabama, 55-0 (1948)"
+   "bigWinText": "Alabama, 55-0 (1948)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 30,
+     "scoreB": 12,
+     "home": "alabama"
+    },
+    {
+     "season": 2017,
+     "scoreA": 14,
+     "scoreB": 26,
+     "home": "auburn"
+    },
+    {
+     "season": 2018,
+     "scoreA": 52,
+     "scoreB": 21,
+     "home": "alabama"
+    },
+    {
+     "season": 2019,
+     "scoreA": 45,
+     "scoreB": 48,
+     "home": "auburn"
+    },
+    {
+     "season": 2020,
+     "scoreA": 42,
+     "scoreB": 13,
+     "home": "alabama"
+    },
+    {
+     "season": 2021,
+     "scoreA": 24,
+     "scoreB": 22,
+     "home": "auburn"
+    },
+    {
+     "season": 2022,
+     "scoreA": 49,
+     "scoreB": 27,
+     "home": "alabama"
+    },
+    {
+     "season": 2023,
+     "scoreA": 27,
+     "scoreB": 24,
+     "home": "auburn"
+    },
+    {
+     "season": 2024,
+     "scoreA": 28,
+     "scoreB": 14,
+     "home": "alabama"
+    },
+    {
+     "season": 2025,
+     "scoreA": 27,
+     "scoreB": 20,
+     "home": "auburn"
+    }
+   ]
   },
   {
    "teams": [
@@ -74,7 +198,69 @@
    "longestYears": "1990-1996",
    "bigWinTeam": "georgia",
    "bigWinMargin": 75,
-   "bigWinText": "Georgia, 75-0 (1942)"
+   "bigWinText": "Georgia, 75-0 (1942)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 24,
+     "scoreB": 10,
+     "home": ""
+    },
+    {
+     "season": 2017,
+     "scoreA": 7,
+     "scoreB": 42,
+     "home": ""
+    },
+    {
+     "season": 2018,
+     "scoreA": 17,
+     "scoreB": 36,
+     "home": ""
+    },
+    {
+     "season": 2019,
+     "scoreA": 17,
+     "scoreB": 24,
+     "home": ""
+    },
+    {
+     "season": 2020,
+     "scoreA": 44,
+     "scoreB": 28,
+     "home": ""
+    },
+    {
+     "season": 2021,
+     "scoreA": 7,
+     "scoreB": 34,
+     "home": ""
+    },
+    {
+     "season": 2022,
+     "scoreA": 20,
+     "scoreB": 42,
+     "home": ""
+    },
+    {
+     "season": 2023,
+     "scoreA": 20,
+     "scoreB": 43,
+     "home": ""
+    },
+    {
+     "season": 2024,
+     "scoreA": 20,
+     "scoreB": 34,
+     "home": ""
+    },
+    {
+     "season": 2025,
+     "scoreA": 20,
+     "scoreB": 24,
+     "home": ""
+    }
+   ]
   },
   {
    "teams": [
@@ -99,7 +285,69 @@
    "longestYears": "1940-1947",
    "bigWinTeam": "oklahoma",
    "bigWinMargin": 52,
-   "bigWinText": "Oklahoma, 65-13 (2003)"
+   "bigWinText": "Oklahoma, 65-13 (2003)",
+   "recent": [
+    {
+     "season": 2017,
+     "scoreA": 29,
+     "scoreB": 24,
+     "home": ""
+    },
+    {
+     "season": 2018,
+     "scoreA": 45,
+     "scoreB": 48,
+     "home": ""
+    },
+    {
+     "season": 2018,
+     "scoreA": 39,
+     "scoreB": 27,
+     "home": ""
+    },
+    {
+     "season": 2019,
+     "scoreA": 34,
+     "scoreB": 27,
+     "home": ""
+    },
+    {
+     "season": 2020,
+     "scoreA": 53,
+     "scoreB": 45,
+     "home": ""
+    },
+    {
+     "season": 2021,
+     "scoreA": 55,
+     "scoreB": 48,
+     "home": ""
+    },
+    {
+     "season": 2022,
+     "scoreA": 0,
+     "scoreB": 49,
+     "home": ""
+    },
+    {
+     "season": 2023,
+     "scoreA": 34,
+     "scoreB": 30,
+     "home": ""
+    },
+    {
+     "season": 2024,
+     "scoreA": 3,
+     "scoreB": 34,
+     "home": ""
+    },
+    {
+     "season": 2025,
+     "scoreA": 6,
+     "scoreB": 23,
+     "home": ""
+    }
+   ]
   },
   {
    "teams": [
@@ -124,7 +372,69 @@
    "longestYears": "2002-2015",
    "bigWinTeam": "navy",
    "bigWinMargin": 51,
-   "bigWinText": "Navy, 51-0 (1973)"
+   "bigWinText": "Navy, 51-0 (1973)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 21,
+     "scoreB": 17,
+     "home": ""
+    },
+    {
+     "season": 2017,
+     "scoreA": 14,
+     "scoreB": 13,
+     "home": ""
+    },
+    {
+     "season": 2018,
+     "scoreA": 17,
+     "scoreB": 10,
+     "home": ""
+    },
+    {
+     "season": 2019,
+     "scoreA": 7,
+     "scoreB": 31,
+     "home": ""
+    },
+    {
+     "season": 2020,
+     "scoreA": 15,
+     "scoreB": 0,
+     "home": "army"
+    },
+    {
+     "season": 2021,
+     "scoreA": 13,
+     "scoreB": 17,
+     "home": ""
+    },
+    {
+     "season": 2022,
+     "scoreA": 20,
+     "scoreB": 17,
+     "home": ""
+    },
+    {
+     "season": 2023,
+     "scoreA": 17,
+     "scoreB": 11,
+     "home": ""
+    },
+    {
+     "season": 2024,
+     "scoreA": 13,
+     "scoreB": 31,
+     "home": ""
+    },
+    {
+     "season": 2025,
+     "scoreA": 16,
+     "scoreB": 17,
+     "home": ""
+    }
+   ]
   },
   {
    "teams": [
@@ -149,7 +459,69 @@
    "longestYears": "1983-1993",
    "bigWinTeam": "notre-dame",
    "bigWinMargin": 51,
-   "bigWinText": "Notre Dame, 51-0 (1966)"
+   "bigWinText": "Notre Dame, 51-0 (1966)",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 41,
+     "scoreB": 31,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2016,
+     "scoreA": 27,
+     "scoreB": 45,
+     "home": "usc"
+    },
+    {
+     "season": 2017,
+     "scoreA": 49,
+     "scoreB": 14,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2018,
+     "scoreA": 24,
+     "scoreB": 17,
+     "home": "usc"
+    },
+    {
+     "season": 2019,
+     "scoreA": 30,
+     "scoreB": 27,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2021,
+     "scoreA": 31,
+     "scoreB": 16,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2022,
+     "scoreA": 27,
+     "scoreB": 38,
+     "home": "usc"
+    },
+    {
+     "season": 2023,
+     "scoreA": 48,
+     "scoreB": 20,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2024,
+     "scoreA": 49,
+     "scoreB": 35,
+     "home": "usc"
+    },
+    {
+     "season": 2025,
+     "scoreA": 34,
+     "scoreB": 24,
+     "home": "notre-dame"
+    }
+   ]
   },
   {
    "teams": [
@@ -174,7 +546,69 @@
    "longestYears": "1968-1976",
    "bigWinTeam": "florida",
    "bigWinMargin": 49,
-   "bigWinText": "Florida, 49-0 (1973)"
+   "bigWinText": "Florida, 49-0 (1973)",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 2,
+     "scoreB": 27,
+     "home": "florida"
+    },
+    {
+     "season": 2016,
+     "scoreA": 13,
+     "scoreB": 31,
+     "home": "florida-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 22,
+     "scoreB": 38,
+     "home": "florida"
+    },
+    {
+     "season": 2018,
+     "scoreA": 41,
+     "scoreB": 14,
+     "home": "florida-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 40,
+     "scoreB": 17,
+     "home": "florida"
+    },
+    {
+     "season": 2021,
+     "scoreA": 24,
+     "scoreB": 21,
+     "home": "florida"
+    },
+    {
+     "season": 2022,
+     "scoreA": 38,
+     "scoreB": 45,
+     "home": "florida-state"
+    },
+    {
+     "season": 2023,
+     "scoreA": 15,
+     "scoreB": 24,
+     "home": "florida"
+    },
+    {
+     "season": 2024,
+     "scoreA": 31,
+     "scoreB": 11,
+     "home": "florida-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 40,
+     "scoreB": 21,
+     "home": "florida"
+    }
+   ]
   },
   {
    "teams": [
@@ -199,7 +633,69 @@
    "longestYears": "2014-2019",
    "bigWinTeam": "clemson",
    "bigWinMargin": 51,
-   "bigWinText": "Clemson, 51-0 (1900)"
+   "bigWinText": "Clemson, 51-0 (1900)",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 37,
+     "scoreB": 32,
+     "home": "south-carolina"
+    },
+    {
+     "season": 2016,
+     "scoreA": 56,
+     "scoreB": 7,
+     "home": "clemson"
+    },
+    {
+     "season": 2017,
+     "scoreA": 34,
+     "scoreB": 10,
+     "home": "south-carolina"
+    },
+    {
+     "season": 2018,
+     "scoreA": 56,
+     "scoreB": 35,
+     "home": "clemson"
+    },
+    {
+     "season": 2019,
+     "scoreA": 38,
+     "scoreB": 3,
+     "home": "south-carolina"
+    },
+    {
+     "season": 2021,
+     "scoreA": 30,
+     "scoreB": 0,
+     "home": "south-carolina"
+    },
+    {
+     "season": 2022,
+     "scoreA": 30,
+     "scoreB": 31,
+     "home": "clemson"
+    },
+    {
+     "season": 2023,
+     "scoreA": 16,
+     "scoreB": 7,
+     "home": "south-carolina"
+    },
+    {
+     "season": 2024,
+     "scoreA": 14,
+     "scoreB": 17,
+     "home": "clemson"
+    },
+    {
+     "season": 2025,
+     "scoreA": 28,
+     "scoreB": 14,
+     "home": "south-carolina"
+    }
+   ]
   },
   {
    "teams": [
@@ -224,7 +720,69 @@
    "longestYears": "1949-1956",
    "bigWinTeam": "georgia-tech",
    "bigWinMargin": 48,
-   "bigWinText": "Georgia Tech, 48-0 (1943)"
+   "bigWinText": "Georgia Tech, 48-0 (1943)",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 13,
+     "scoreB": 7,
+     "home": "georgia-tech"
+    },
+    {
+     "season": 2016,
+     "scoreA": 27,
+     "scoreB": 28,
+     "home": "georgia"
+    },
+    {
+     "season": 2017,
+     "scoreA": 38,
+     "scoreB": 7,
+     "home": "georgia-tech"
+    },
+    {
+     "season": 2018,
+     "scoreA": 45,
+     "scoreB": 21,
+     "home": "georgia"
+    },
+    {
+     "season": 2019,
+     "scoreA": 52,
+     "scoreB": 7,
+     "home": "georgia-tech"
+    },
+    {
+     "season": 2021,
+     "scoreA": 45,
+     "scoreB": 0,
+     "home": "georgia-tech"
+    },
+    {
+     "season": 2022,
+     "scoreA": 37,
+     "scoreB": 14,
+     "home": "georgia"
+    },
+    {
+     "season": 2023,
+     "scoreA": 31,
+     "scoreB": 23,
+     "home": "georgia-tech"
+    },
+    {
+     "season": 2024,
+     "scoreA": 44,
+     "scoreB": 42,
+     "home": "georgia"
+    },
+    {
+     "season": 2025,
+     "scoreA": 16,
+     "scoreB": 9,
+     "home": ""
+    }
+   ]
   },
   {
    "teams": [
@@ -249,7 +807,69 @@
    "longestYears": "1975-1982",
    "bigWinTeam": "oregon",
    "bigWinMargin": 59,
-   "bigWinText": "Oregon, 69-10 (2017)"
+   "bigWinText": "Oregon, 69-10 (2017)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 24,
+     "scoreB": 34,
+     "home": "oregon-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 69,
+     "scoreB": 10,
+     "home": "oregon"
+    },
+    {
+     "season": 2018,
+     "scoreA": 55,
+     "scoreB": 15,
+     "home": "oregon-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 24,
+     "scoreB": 10,
+     "home": "oregon"
+    },
+    {
+     "season": 2020,
+     "scoreA": 38,
+     "scoreB": 41,
+     "home": "oregon-state"
+    },
+    {
+     "season": 2021,
+     "scoreA": 38,
+     "scoreB": 29,
+     "home": "oregon"
+    },
+    {
+     "season": 2022,
+     "scoreA": 34,
+     "scoreB": 38,
+     "home": "oregon-state"
+    },
+    {
+     "season": 2023,
+     "scoreA": 31,
+     "scoreB": 7,
+     "home": "oregon"
+    },
+    {
+     "season": 2024,
+     "scoreA": 49,
+     "scoreB": 14,
+     "home": "oregon-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 41,
+     "scoreB": 7,
+     "home": "oregon"
+    }
+   ]
   },
   {
    "teams": [
@@ -274,7 +894,69 @@
    "longestYears": "1959-1966",
    "bigWinTeam": "washington",
    "bigWinMargin": 48,
-   "bigWinText": "Washington, 51-3 (2000)"
+   "bigWinText": "Washington, 51-3 (2000)",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 45,
+     "scoreB": 10,
+     "home": "washington"
+    },
+    {
+     "season": 2016,
+     "scoreA": 45,
+     "scoreB": 17,
+     "home": "washington-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 41,
+     "scoreB": 14,
+     "home": "washington"
+    },
+    {
+     "season": 2018,
+     "scoreA": 28,
+     "scoreB": 15,
+     "home": "washington-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 31,
+     "scoreB": 13,
+     "home": "washington"
+    },
+    {
+     "season": 2021,
+     "scoreA": 13,
+     "scoreB": 40,
+     "home": "washington"
+    },
+    {
+     "season": 2022,
+     "scoreA": 51,
+     "scoreB": 33,
+     "home": "washington-state"
+    },
+    {
+     "season": 2023,
+     "scoreA": 24,
+     "scoreB": 21,
+     "home": "washington"
+    },
+    {
+     "season": 2024,
+     "scoreA": 19,
+     "scoreB": 24,
+     "home": ""
+    },
+    {
+     "season": 2025,
+     "scoreA": 59,
+     "scoreB": 24,
+     "home": "washington-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -299,7 +981,69 @@
    "longestYears": "1960-1965",
    "bigWinTeam": "texas-a-m",
    "bigWinMargin": 54,
-   "bigWinText": "Texas A&M, 63-9 (1914)"
+   "bigWinText": "Texas A&M, 63-9 (1914)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 54,
+     "scoreB": 39,
+     "home": "texas-a-m"
+    },
+    {
+     "season": 2017,
+     "scoreA": 45,
+     "scoreB": 21,
+     "home": "lsu"
+    },
+    {
+     "season": 2018,
+     "scoreA": 72,
+     "scoreB": 74,
+     "home": "texas-a-m"
+    },
+    {
+     "season": 2019,
+     "scoreA": 50,
+     "scoreB": 7,
+     "home": "lsu"
+    },
+    {
+     "season": 2020,
+     "scoreA": 7,
+     "scoreB": 20,
+     "home": "texas-a-m"
+    },
+    {
+     "season": 2021,
+     "scoreA": 27,
+     "scoreB": 24,
+     "home": "lsu"
+    },
+    {
+     "season": 2022,
+     "scoreA": 23,
+     "scoreB": 38,
+     "home": "texas-a-m"
+    },
+    {
+     "season": 2023,
+     "scoreA": 42,
+     "scoreB": 30,
+     "home": "lsu"
+    },
+    {
+     "season": 2024,
+     "scoreA": 23,
+     "scoreB": 38,
+     "home": "texas-a-m"
+    },
+    {
+     "season": 2025,
+     "scoreA": 25,
+     "scoreB": 49,
+     "home": "lsu"
+    }
+   ]
   },
   {
    "teams": [
@@ -324,7 +1068,69 @@
    "longestYears": "1911-1925",
    "bigWinTeam": "mississippi-state",
    "bigWinMargin": 65,
-   "bigWinText": "Mississippi State, 65-0 (1915)"
+   "bigWinText": "Mississippi State, 65-0 (1915)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 55,
+     "scoreB": 20,
+     "home": "ole-miss"
+    },
+    {
+     "season": 2017,
+     "scoreA": 28,
+     "scoreB": 31,
+     "home": "mississippi-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 35,
+     "scoreB": 3,
+     "home": "ole-miss"
+    },
+    {
+     "season": 2019,
+     "scoreA": 21,
+     "scoreB": 20,
+     "home": "mississippi-state"
+    },
+    {
+     "season": 2020,
+     "scoreA": 24,
+     "scoreB": 31,
+     "home": "ole-miss"
+    },
+    {
+     "season": 2021,
+     "scoreA": 21,
+     "scoreB": 31,
+     "home": "mississippi-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 24,
+     "scoreB": 22,
+     "home": "ole-miss"
+    },
+    {
+     "season": 2023,
+     "scoreA": 7,
+     "scoreB": 17,
+     "home": "mississippi-state"
+    },
+    {
+     "season": 2024,
+     "scoreA": 14,
+     "scoreB": 26,
+     "home": "ole-miss"
+    },
+    {
+     "season": 2025,
+     "scoreA": 19,
+     "scoreB": 38,
+     "home": "mississippi-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -349,7 +1155,69 @@
    "longestYears": "2007-2022",
    "bigWinTeam": "alabama",
    "bigWinMargin": 51,
-   "bigWinText": "Alabama, 51-0 (1906)"
+   "bigWinText": "Alabama, 51-0 (1906)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 49,
+     "scoreB": 10,
+     "home": "tennessee"
+    },
+    {
+     "season": 2017,
+     "scoreA": 45,
+     "scoreB": 7,
+     "home": "alabama"
+    },
+    {
+     "season": 2018,
+     "scoreA": 58,
+     "scoreB": 21,
+     "home": "tennessee"
+    },
+    {
+     "season": 2019,
+     "scoreA": 35,
+     "scoreB": 13,
+     "home": "alabama"
+    },
+    {
+     "season": 2020,
+     "scoreA": 48,
+     "scoreB": 17,
+     "home": "tennessee"
+    },
+    {
+     "season": 2021,
+     "scoreA": 52,
+     "scoreB": 24,
+     "home": "alabama"
+    },
+    {
+     "season": 2022,
+     "scoreA": 49,
+     "scoreB": 52,
+     "home": "tennessee"
+    },
+    {
+     "season": 2023,
+     "scoreA": 34,
+     "scoreB": 20,
+     "home": "alabama"
+    },
+    {
+     "season": 2024,
+     "scoreA": 17,
+     "scoreB": 24,
+     "home": "tennessee"
+    },
+    {
+     "season": 2025,
+     "scoreA": 37,
+     "scoreB": 20,
+     "home": "alabama"
+    }
+   ]
   },
   {
    "teams": [
@@ -374,7 +1242,69 @@
    "longestYears": "2004-2017",
    "bigWinTeam": "minnesota",
    "bigWinMargin": 63,
-   "bigWinText": "Minnesota, 63-0 (1890)"
+   "bigWinText": "Minnesota, 63-0 (1890)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 17,
+     "scoreB": 31,
+     "home": "wisconsin"
+    },
+    {
+     "season": 2017,
+     "scoreA": 0,
+     "scoreB": 31,
+     "home": "minnesota"
+    },
+    {
+     "season": 2018,
+     "scoreA": 37,
+     "scoreB": 15,
+     "home": "wisconsin"
+    },
+    {
+     "season": 2019,
+     "scoreA": 17,
+     "scoreB": 38,
+     "home": "minnesota"
+    },
+    {
+     "season": 2020,
+     "scoreA": 17,
+     "scoreB": 20,
+     "home": "wisconsin"
+    },
+    {
+     "season": 2021,
+     "scoreA": 23,
+     "scoreB": 13,
+     "home": "minnesota"
+    },
+    {
+     "season": 2022,
+     "scoreA": 23,
+     "scoreB": 16,
+     "home": "wisconsin"
+    },
+    {
+     "season": 2023,
+     "scoreA": 14,
+     "scoreB": 28,
+     "home": "minnesota"
+    },
+    {
+     "season": 2024,
+     "scoreA": 24,
+     "scoreB": 7,
+     "home": "wisconsin"
+    },
+    {
+     "season": 2025,
+     "scoreA": 17,
+     "scoreB": 7,
+     "home": "minnesota"
+    }
+   ]
   },
   {
    "teams": [
@@ -399,7 +1329,69 @@
    "longestYears": "1983-1997",
    "bigWinTeam": "iowa",
    "bigWinMargin": 54,
-   "bigWinText": "Iowa, 57-3 (1985)"
+   "bigWinText": "Iowa, 57-3 (1985)",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 31,
+     "scoreB": 17,
+     "home": "iowa-state"
+    },
+    {
+     "season": 2016,
+     "scoreA": 42,
+     "scoreB": 3,
+     "home": "iowa"
+    },
+    {
+     "season": 2017,
+     "scoreA": 44,
+     "scoreB": 41,
+     "home": "iowa-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 13,
+     "scoreB": 3,
+     "home": "iowa"
+    },
+    {
+     "season": 2019,
+     "scoreA": 18,
+     "scoreB": 17,
+     "home": "iowa-state"
+    },
+    {
+     "season": 2021,
+     "scoreA": 27,
+     "scoreB": 17,
+     "home": "iowa-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 7,
+     "scoreB": 10,
+     "home": "iowa"
+    },
+    {
+     "season": 2023,
+     "scoreA": 20,
+     "scoreB": 13,
+     "home": "iowa-state"
+    },
+    {
+     "season": 2024,
+     "scoreA": 19,
+     "scoreB": 20,
+     "home": "iowa"
+    },
+    {
+     "season": 2025,
+     "scoreA": 13,
+     "scoreB": 16,
+     "home": "iowa-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -424,7 +1416,69 @@
    "longestYears": "1916-1929",
    "bigWinTeam": "michigan",
    "bigWinMargin": 119,
-   "bigWinText": "Michigan, 119-0 (1902)"
+   "bigWinText": "Michigan, 119-0 (1902)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 32,
+     "scoreB": 23,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 10,
+     "scoreB": 14,
+     "home": "michigan"
+    },
+    {
+     "season": 2018,
+     "scoreA": 21,
+     "scoreB": 7,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 44,
+     "scoreB": 10,
+     "home": "michigan"
+    },
+    {
+     "season": 2020,
+     "scoreA": 24,
+     "scoreB": 27,
+     "home": "michigan"
+    },
+    {
+     "season": 2021,
+     "scoreA": 33,
+     "scoreB": 37,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 29,
+     "scoreB": 7,
+     "home": "michigan"
+    },
+    {
+     "season": 2023,
+     "scoreA": 49,
+     "scoreB": 0,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2024,
+     "scoreA": 24,
+     "scoreB": 17,
+     "home": "michigan"
+    },
+    {
+     "season": 2025,
+     "scoreA": 31,
+     "scoreB": 20,
+     "home": "michigan-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -449,7 +1503,69 @@
    "longestYears": "1948-1957",
    "bigWinTeam": "purdue",
    "bigWinMargin": 68,
-   "bigWinText": "Purdue, 68-0 (1892)"
+   "bigWinText": "Purdue, 68-0 (1892)",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 54,
+     "scoreB": 36,
+     "home": "purdue"
+    },
+    {
+     "season": 2016,
+     "scoreA": 26,
+     "scoreB": 24,
+     "home": "indiana"
+    },
+    {
+     "season": 2017,
+     "scoreA": 24,
+     "scoreB": 31,
+     "home": "purdue"
+    },
+    {
+     "season": 2018,
+     "scoreA": 21,
+     "scoreB": 28,
+     "home": "indiana"
+    },
+    {
+     "season": 2019,
+     "scoreA": 44,
+     "scoreB": 41,
+     "home": "purdue"
+    },
+    {
+     "season": 2021,
+     "scoreA": 7,
+     "scoreB": 44,
+     "home": "purdue"
+    },
+    {
+     "season": 2022,
+     "scoreA": 16,
+     "scoreB": 30,
+     "home": "indiana"
+    },
+    {
+     "season": 2023,
+     "scoreA": 31,
+     "scoreB": 35,
+     "home": "purdue"
+    },
+    {
+     "season": 2024,
+     "scoreA": 66,
+     "scoreB": 0,
+     "home": "indiana"
+    },
+    {
+     "season": 2025,
+     "scoreA": 56,
+     "scoreB": 3,
+     "home": "purdue"
+    }
+   ]
   },
   {
    "teams": [
@@ -463,7 +1579,69 @@
    "firstYear": 1898,
    "lastYear": 2025,
    "lastWinner": "kansas-state",
-   "lastScore": "Kansas State 42, Kansas 17"
+   "lastScore": "Kansas State 42, Kansas 17",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 19,
+     "scoreB": 34,
+     "home": "kansas-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 20,
+     "scoreB": 30,
+     "home": "kansas"
+    },
+    {
+     "season": 2018,
+     "scoreA": 17,
+     "scoreB": 21,
+     "home": "kansas-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 10,
+     "scoreB": 38,
+     "home": "kansas"
+    },
+    {
+     "season": 2020,
+     "scoreA": 14,
+     "scoreB": 55,
+     "home": "kansas-state"
+    },
+    {
+     "season": 2021,
+     "scoreA": 10,
+     "scoreB": 35,
+     "home": "kansas"
+    },
+    {
+     "season": 2022,
+     "scoreA": 27,
+     "scoreB": 47,
+     "home": "kansas-state"
+    },
+    {
+     "season": 2023,
+     "scoreA": 27,
+     "scoreB": 31,
+     "home": "kansas"
+    },
+    {
+     "season": 2024,
+     "scoreA": 27,
+     "scoreB": 29,
+     "home": "kansas-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 17,
+     "scoreB": 42,
+     "home": "kansas"
+    }
+   ]
   },
   {
    "teams": [
@@ -488,7 +1666,57 @@
    "longestYears": "1957-1966",
    "bigWinTeam": "texas",
    "bigWinMargin": 48,
-   "bigWinText": "Texas, 48-0 (1898)"
+   "bigWinText": "Texas, 48-0 (1898)",
+   "recent": [
+    {
+     "season": 2006,
+     "scoreA": 7,
+     "scoreB": 12,
+     "home": "texas"
+    },
+    {
+     "season": 2007,
+     "scoreA": 30,
+     "scoreB": 38,
+     "home": "texas-a-m"
+    },
+    {
+     "season": 2008,
+     "scoreA": 49,
+     "scoreB": 9,
+     "home": "texas"
+    },
+    {
+     "season": 2009,
+     "scoreA": 49,
+     "scoreB": 39,
+     "home": "texas-a-m"
+    },
+    {
+     "season": 2010,
+     "scoreA": 17,
+     "scoreB": 24,
+     "home": "texas"
+    },
+    {
+     "season": 2011,
+     "scoreA": 27,
+     "scoreB": 25,
+     "home": "texas-a-m"
+    },
+    {
+     "season": 2024,
+     "scoreA": 17,
+     "scoreB": 7,
+     "home": "texas-a-m"
+    },
+    {
+     "season": 2025,
+     "scoreA": 27,
+     "scoreB": 17,
+     "home": "texas"
+    }
+   ]
   },
   {
    "teams": [
@@ -513,7 +1741,69 @@
    "longestYears": "2010-2019",
    "bigWinTeam": "byu",
    "bigWinMargin": 50,
-   "bigWinText": "BYU, 56-6 (1980)"
+   "bigWinText": "BYU, 56-6 (1980)",
+   "recent": [
+    {
+     "season": 2012,
+     "scoreA": 21,
+     "scoreB": 24,
+     "home": "utah"
+    },
+    {
+     "season": 2013,
+     "scoreA": 13,
+     "scoreB": 20,
+     "home": "byu"
+    },
+    {
+     "season": 2015,
+     "scoreA": 28,
+     "scoreB": 35,
+     "home": ""
+    },
+    {
+     "season": 2016,
+     "scoreA": 19,
+     "scoreB": 20,
+     "home": "utah"
+    },
+    {
+     "season": 2017,
+     "scoreA": 13,
+     "scoreB": 19,
+     "home": "byu"
+    },
+    {
+     "season": 2018,
+     "scoreA": 27,
+     "scoreB": 35,
+     "home": "utah"
+    },
+    {
+     "season": 2019,
+     "scoreA": 12,
+     "scoreB": 30,
+     "home": "byu"
+    },
+    {
+     "season": 2021,
+     "scoreA": 26,
+     "scoreB": 17,
+     "home": "byu"
+    },
+    {
+     "season": 2024,
+     "scoreA": 22,
+     "scoreB": 21,
+     "home": "utah"
+    },
+    {
+     "season": 2025,
+     "scoreA": 24,
+     "scoreB": 21,
+     "home": "byu"
+    }
+   ]
   },
   {
    "teams": [
@@ -538,7 +1828,69 @@
    "longestYears": "1932-1948",
    "bigWinTeam": "arizona",
    "bigWinMargin": 67,
-   "bigWinText": "Arizona, 67-0 (1946)"
+   "bigWinText": "Arizona, 67-0 (1946)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 56,
+     "scoreB": 35,
+     "home": "arizona"
+    },
+    {
+     "season": 2017,
+     "scoreA": 30,
+     "scoreB": 42,
+     "home": "arizona-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 40,
+     "scoreB": 41,
+     "home": "arizona"
+    },
+    {
+     "season": 2019,
+     "scoreA": 14,
+     "scoreB": 24,
+     "home": "arizona-state"
+    },
+    {
+     "season": 2020,
+     "scoreA": 7,
+     "scoreB": 70,
+     "home": "arizona"
+    },
+    {
+     "season": 2021,
+     "scoreA": 15,
+     "scoreB": 38,
+     "home": "arizona-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 38,
+     "scoreB": 35,
+     "home": "arizona"
+    },
+    {
+     "season": 2023,
+     "scoreA": 59,
+     "scoreB": 23,
+     "home": "arizona-state"
+    },
+    {
+     "season": 2024,
+     "scoreA": 7,
+     "scoreB": 49,
+     "home": "arizona"
+    },
+    {
+     "season": 2025,
+     "scoreA": 23,
+     "scoreB": 7,
+     "home": "arizona-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -563,7 +1915,69 @@
    "longestYears": "1991-1998",
    "bigWinTeam": "usc",
    "bigWinMargin": 76,
-   "bigWinText": "USC, 76-0 (1929)"
+   "bigWinText": "USC, 76-0 (1929)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 14,
+     "scoreB": 36,
+     "home": "ucla"
+    },
+    {
+     "season": 2017,
+     "scoreA": 23,
+     "scoreB": 28,
+     "home": "usc"
+    },
+    {
+     "season": 2018,
+     "scoreA": 34,
+     "scoreB": 27,
+     "home": "ucla"
+    },
+    {
+     "season": 2019,
+     "scoreA": 35,
+     "scoreB": 52,
+     "home": "usc"
+    },
+    {
+     "season": 2020,
+     "scoreA": 38,
+     "scoreB": 43,
+     "home": "ucla"
+    },
+    {
+     "season": 2021,
+     "scoreA": 62,
+     "scoreB": 33,
+     "home": "usc"
+    },
+    {
+     "season": 2022,
+     "scoreA": 45,
+     "scoreB": 48,
+     "home": "ucla"
+    },
+    {
+     "season": 2023,
+     "scoreA": 38,
+     "scoreB": 20,
+     "home": "usc"
+    },
+    {
+     "season": 2024,
+     "scoreA": 13,
+     "scoreB": 19,
+     "home": "ucla"
+    },
+    {
+     "season": 2025,
+     "scoreA": 10,
+     "scoreB": 29,
+     "home": "usc"
+    }
+   ]
   },
   {
    "teams": [
@@ -588,7 +2002,69 @@
    "longestYears": "2010-2018",
    "bigWinTeam": "stanford",
    "bigWinMargin": 50,
-   "bigWinText": "Stanford, 63-13 (2013)"
+   "bigWinText": "Stanford, 63-13 (2013)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 31,
+     "scoreB": 45,
+     "home": "california"
+    },
+    {
+     "season": 2017,
+     "scoreA": 14,
+     "scoreB": 17,
+     "home": "stanford"
+    },
+    {
+     "season": 2018,
+     "scoreA": 13,
+     "scoreB": 23,
+     "home": "california"
+    },
+    {
+     "season": 2019,
+     "scoreA": 24,
+     "scoreB": 20,
+     "home": "stanford"
+    },
+    {
+     "season": 2020,
+     "scoreA": 23,
+     "scoreB": 24,
+     "home": "california"
+    },
+    {
+     "season": 2021,
+     "scoreA": 41,
+     "scoreB": 11,
+     "home": "stanford"
+    },
+    {
+     "season": 2022,
+     "scoreA": 27,
+     "scoreB": 20,
+     "home": "california"
+    },
+    {
+     "season": 2023,
+     "scoreA": 27,
+     "scoreB": 15,
+     "home": "stanford"
+    },
+    {
+     "season": 2024,
+     "scoreA": 24,
+     "scoreB": 21,
+     "home": "california"
+    },
+    {
+     "season": 2025,
+     "scoreA": 10,
+     "scoreB": 31,
+     "home": "stanford"
+    }
+   ]
   },
   {
    "teams": [
@@ -602,7 +2078,69 @@
    "firstYear": 1895,
    "lastYear": 2025,
    "lastWinner": "west-virginia",
-   "lastScore": "West Virginia 31, Pittsburgh 24"
+   "lastScore": "West Virginia 31, Pittsburgh 24",
+   "recent": [
+    {
+     "season": 2006,
+     "scoreA": 27,
+     "scoreB": 45,
+     "home": "pittsburgh"
+    },
+    {
+     "season": 2007,
+     "scoreA": 13,
+     "scoreB": 9,
+     "home": "west-virginia"
+    },
+    {
+     "season": 2008,
+     "scoreA": 19,
+     "scoreB": 15,
+     "home": "pittsburgh"
+    },
+    {
+     "season": 2009,
+     "scoreA": 16,
+     "scoreB": 19,
+     "home": "west-virginia"
+    },
+    {
+     "season": 2010,
+     "scoreA": 10,
+     "scoreB": 35,
+     "home": "pittsburgh"
+    },
+    {
+     "season": 2011,
+     "scoreA": 20,
+     "scoreB": 21,
+     "home": "west-virginia"
+    },
+    {
+     "season": 2022,
+     "scoreA": 38,
+     "scoreB": 31,
+     "home": "pittsburgh"
+    },
+    {
+     "season": 2023,
+     "scoreA": 6,
+     "scoreB": 17,
+     "home": "west-virginia"
+    },
+    {
+     "season": 2024,
+     "scoreA": 38,
+     "scoreB": 34,
+     "home": "pittsburgh"
+    },
+    {
+     "season": 2025,
+     "scoreA": 24,
+     "scoreB": 31,
+     "home": "west-virginia"
+    }
+   ]
   },
   {
    "teams": [
@@ -627,7 +2165,69 @@
    "longestYears": "1943-1955",
    "bigWinTeam": "nc-state",
    "bigWinMargin": 45,
-   "bigWinText": "NC State, 48-3 (1988)"
+   "bigWinText": "NC State, 48-3 (1988)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 28,
+     "scoreB": 21,
+     "home": "north-carolina"
+    },
+    {
+     "season": 2017,
+     "scoreA": 33,
+     "scoreB": 21,
+     "home": "nc-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 34,
+     "scoreB": 28,
+     "home": "north-carolina"
+    },
+    {
+     "season": 2019,
+     "scoreA": 10,
+     "scoreB": 41,
+     "home": "nc-state"
+    },
+    {
+     "season": 2020,
+     "scoreA": 21,
+     "scoreB": 48,
+     "home": "north-carolina"
+    },
+    {
+     "season": 2021,
+     "scoreA": 34,
+     "scoreB": 30,
+     "home": "nc-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 30,
+     "scoreB": 27,
+     "home": "north-carolina"
+    },
+    {
+     "season": 2023,
+     "scoreA": 39,
+     "scoreB": 20,
+     "home": "nc-state"
+    },
+    {
+     "season": 2024,
+     "scoreA": 35,
+     "scoreB": 30,
+     "home": "north-carolina"
+    },
+    {
+     "season": 2025,
+     "scoreA": 42,
+     "scoreB": 19,
+     "home": "nc-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -652,7 +2252,69 @@
    "longestYears": "2004-2018",
    "bigWinTeam": "virginia-tech",
    "bigWinMargin": 48,
-   "bigWinText": "Virginia Tech, 48-0 (1983)"
+   "bigWinText": "Virginia Tech, 48-0 (1983)",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 20,
+     "scoreB": 23,
+     "home": "virginia"
+    },
+    {
+     "season": 2016,
+     "scoreA": 10,
+     "scoreB": 52,
+     "home": "virginia-tech"
+    },
+    {
+     "season": 2017,
+     "scoreA": 0,
+     "scoreB": 10,
+     "home": "virginia"
+    },
+    {
+     "season": 2018,
+     "scoreA": 31,
+     "scoreB": 34,
+     "home": "virginia-tech"
+    },
+    {
+     "season": 2019,
+     "scoreA": 39,
+     "scoreB": 30,
+     "home": "virginia"
+    },
+    {
+     "season": 2020,
+     "scoreA": 15,
+     "scoreB": 33,
+     "home": "virginia-tech"
+    },
+    {
+     "season": 2021,
+     "scoreA": 24,
+     "scoreB": 29,
+     "home": "virginia"
+    },
+    {
+     "season": 2023,
+     "scoreA": 17,
+     "scoreB": 55,
+     "home": "virginia"
+    },
+    {
+     "season": 2024,
+     "scoreA": 17,
+     "scoreB": 37,
+     "home": "virginia-tech"
+    },
+    {
+     "season": 2025,
+     "scoreA": 27,
+     "scoreB": 7,
+     "home": "virginia"
+    }
+   ]
   },
   {
    "teams": [
@@ -665,7 +2327,69 @@
    "known": false,
    "lastYear": 2025,
    "lastWinner": "louisville",
-   "lastScore": "Louisville 41, Kentucky 0"
+   "lastScore": "Louisville 41, Kentucky 0",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 24,
+     "scoreB": 38,
+     "home": "kentucky"
+    },
+    {
+     "season": 2016,
+     "scoreA": 41,
+     "scoreB": 38,
+     "home": "louisville"
+    },
+    {
+     "season": 2017,
+     "scoreA": 17,
+     "scoreB": 44,
+     "home": "kentucky"
+    },
+    {
+     "season": 2018,
+     "scoreA": 56,
+     "scoreB": 10,
+     "home": "louisville"
+    },
+    {
+     "season": 2019,
+     "scoreA": 45,
+     "scoreB": 13,
+     "home": "kentucky"
+    },
+    {
+     "season": 2021,
+     "scoreA": 52,
+     "scoreB": 21,
+     "home": "louisville"
+    },
+    {
+     "season": 2022,
+     "scoreA": 26,
+     "scoreB": 13,
+     "home": "kentucky"
+    },
+    {
+     "season": 2023,
+     "scoreA": 38,
+     "scoreB": 31,
+     "home": "louisville"
+    },
+    {
+     "season": 2024,
+     "scoreA": 14,
+     "scoreB": 41,
+     "home": "kentucky"
+    },
+    {
+     "season": 2025,
+     "scoreA": 0,
+     "scoreB": 41,
+     "home": "louisville"
+    }
+   ]
   },
   {
    "teams": [
@@ -690,7 +2414,69 @@
    "longestYears": "1963-1972",
    "bigWinTeam": "miami",
    "bigWinMargin": 47,
-   "bigWinText": "Miami, 47-0 (1976)"
+   "bigWinText": "Miami, 47-0 (1976)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 20,
+     "scoreB": 19,
+     "home": "miami"
+    },
+    {
+     "season": 2017,
+     "scoreA": 20,
+     "scoreB": 24,
+     "home": "florida-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 27,
+     "scoreB": 28,
+     "home": "miami"
+    },
+    {
+     "season": 2019,
+     "scoreA": 10,
+     "scoreB": 27,
+     "home": "florida-state"
+    },
+    {
+     "season": 2020,
+     "scoreA": 10,
+     "scoreB": 52,
+     "home": "miami"
+    },
+    {
+     "season": 2021,
+     "scoreA": 31,
+     "scoreB": 28,
+     "home": "florida-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 45,
+     "scoreB": 3,
+     "home": "miami"
+    },
+    {
+     "season": 2023,
+     "scoreA": 27,
+     "scoreB": 20,
+     "home": "florida-state"
+    },
+    {
+     "season": 2024,
+     "scoreA": 14,
+     "scoreB": 36,
+     "home": "miami"
+    },
+    {
+     "season": 2025,
+     "scoreA": 22,
+     "scoreB": 28,
+     "home": "florida-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -704,7 +2490,69 @@
    "firstYear": 1900,
    "lastYear": 2023,
    "lastWinner": "oklahoma-state",
-   "lastScore": "Oklahoma State 27, Oklahoma 24"
+   "lastScore": "Oklahoma State 27, Oklahoma 24",
+   "recent": [
+    {
+     "season": 2014,
+     "scoreA": 35,
+     "scoreB": 38,
+     "home": "oklahoma"
+    },
+    {
+     "season": 2015,
+     "scoreA": 58,
+     "scoreB": 23,
+     "home": "oklahoma-state"
+    },
+    {
+     "season": 2016,
+     "scoreA": 38,
+     "scoreB": 20,
+     "home": "oklahoma"
+    },
+    {
+     "season": 2017,
+     "scoreA": 62,
+     "scoreB": 52,
+     "home": "oklahoma-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 48,
+     "scoreB": 47,
+     "home": "oklahoma"
+    },
+    {
+     "season": 2019,
+     "scoreA": 34,
+     "scoreB": 16,
+     "home": "oklahoma-state"
+    },
+    {
+     "season": 2020,
+     "scoreA": 41,
+     "scoreB": 13,
+     "home": "oklahoma"
+    },
+    {
+     "season": 2021,
+     "scoreA": 33,
+     "scoreB": 37,
+     "home": "oklahoma-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 28,
+     "scoreB": 13,
+     "home": "oklahoma"
+    },
+    {
+     "season": 2023,
+     "scoreA": 24,
+     "scoreB": 27,
+     "home": "oklahoma-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -729,7 +2577,69 @@
    "longestYears": "1923-1931",
    "bigWinTeam": "auburn",
    "bigWinMargin": 44,
-   "bigWinText": "Auburn, 44-0 (1900)"
+   "bigWinText": "Auburn, 44-0 (1900)",
+   "recent": [
+    {
+     "season": 2017,
+     "scoreA": 40,
+     "scoreB": 17,
+     "home": "auburn"
+    },
+    {
+     "season": 2017,
+     "scoreA": 7,
+     "scoreB": 28,
+     "home": ""
+    },
+    {
+     "season": 2018,
+     "scoreA": 10,
+     "scoreB": 27,
+     "home": "georgia"
+    },
+    {
+     "season": 2019,
+     "scoreA": 14,
+     "scoreB": 21,
+     "home": "auburn"
+    },
+    {
+     "season": 2020,
+     "scoreA": 6,
+     "scoreB": 27,
+     "home": "georgia"
+    },
+    {
+     "season": 2021,
+     "scoreA": 10,
+     "scoreB": 34,
+     "home": "auburn"
+    },
+    {
+     "season": 2022,
+     "scoreA": 10,
+     "scoreB": 42,
+     "home": "georgia"
+    },
+    {
+     "season": 2023,
+     "scoreA": 20,
+     "scoreB": 27,
+     "home": "auburn"
+    },
+    {
+     "season": 2024,
+     "scoreA": 13,
+     "scoreB": 31,
+     "home": "georgia"
+    },
+    {
+     "season": 2025,
+     "scoreA": 10,
+     "scoreB": 20,
+     "home": "auburn"
+    }
+   ]
   },
   {
    "teams": [
@@ -754,7 +2664,69 @@
    "longestYears": "2017-2025",
    "bigWinTeam": "ohio-state",
    "bigWinMargin": 49,
-   "bigWinText": "Ohio State, 63-14"
+   "bigWinText": "Ohio State, 63-14",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 21,
+     "scoreB": 24,
+     "home": "penn-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 39,
+     "scoreB": 38,
+     "home": "ohio-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 27,
+     "scoreB": 26,
+     "home": "penn-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 28,
+     "scoreB": 17,
+     "home": "ohio-state"
+    },
+    {
+     "season": 2020,
+     "scoreA": 38,
+     "scoreB": 25,
+     "home": "penn-state"
+    },
+    {
+     "season": 2021,
+     "scoreA": 33,
+     "scoreB": 24,
+     "home": "ohio-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 44,
+     "scoreB": 31,
+     "home": "penn-state"
+    },
+    {
+     "season": 2023,
+     "scoreA": 20,
+     "scoreB": 12,
+     "home": "ohio-state"
+    },
+    {
+     "season": 2024,
+     "scoreA": 20,
+     "scoreB": 13,
+     "home": "penn-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 38,
+     "scoreB": 14,
+     "home": "ohio-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -768,7 +2740,51 @@
    "firstYear": 1891,
    "lastYear": 2025,
    "lastWinner": "missouri",
-   "lastScore": "Missouri 42, Kansas 31"
+   "lastScore": "Missouri 42, Kansas 31",
+   "recent": [
+    {
+     "season": 2006,
+     "scoreA": 17,
+     "scoreB": 42,
+     "home": "missouri"
+    },
+    {
+     "season": 2007,
+     "scoreA": 28,
+     "scoreB": 36,
+     "home": "kansas"
+    },
+    {
+     "season": 2008,
+     "scoreA": 40,
+     "scoreB": 37,
+     "home": ""
+    },
+    {
+     "season": 2009,
+     "scoreA": 39,
+     "scoreB": 41,
+     "home": ""
+    },
+    {
+     "season": 2010,
+     "scoreA": 7,
+     "scoreB": 35,
+     "home": ""
+    },
+    {
+     "season": 2011,
+     "scoreA": 10,
+     "scoreB": 24,
+     "home": ""
+    },
+    {
+     "season": 2025,
+     "scoreA": 31,
+     "scoreB": 42,
+     "home": "missouri"
+    }
+   ]
   },
   {
    "teams": [
@@ -793,7 +2809,69 @@
    "longestYears": "1931-1941",
    "bigWinTeam": "nebraska",
    "bigWinMargin": 57,
-   "bigWinText": "Nebraska, 57-0 (1980)"
+   "bigWinText": "Nebraska, 57-0 (1980)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 40,
+     "scoreB": 10,
+     "home": "iowa"
+    },
+    {
+     "season": 2017,
+     "scoreA": 56,
+     "scoreB": 14,
+     "home": "nebraska"
+    },
+    {
+     "season": 2018,
+     "scoreA": 31,
+     "scoreB": 28,
+     "home": "iowa"
+    },
+    {
+     "season": 2019,
+     "scoreA": 27,
+     "scoreB": 24,
+     "home": "nebraska"
+    },
+    {
+     "season": 2020,
+     "scoreA": 26,
+     "scoreB": 20,
+     "home": "iowa"
+    },
+    {
+     "season": 2021,
+     "scoreA": 28,
+     "scoreB": 21,
+     "home": "nebraska"
+    },
+    {
+     "season": 2022,
+     "scoreA": 17,
+     "scoreB": 24,
+     "home": "iowa"
+    },
+    {
+     "season": 2023,
+     "scoreA": 13,
+     "scoreB": 10,
+     "home": "nebraska"
+    },
+    {
+     "season": 2024,
+     "scoreA": 13,
+     "scoreB": 10,
+     "home": "iowa"
+    },
+    {
+     "season": 2025,
+     "scoreA": 40,
+     "scoreB": 16,
+     "home": "nebraska"
+    }
+   ]
   },
   {
    "teams": [
@@ -818,7 +2896,69 @@
    "longestYears": "2006-2012",
    "bigWinTeam": "boise-state",
    "bigWinMargin": 51,
-   "bigWinText": "Boise State, 61-10 (2008)"
+   "bigWinText": "Boise State, 61-10 (2008)",
+   "recent": [
+    {
+     "season": 2014,
+     "scoreA": 28,
+     "scoreB": 14,
+     "home": "boise-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 17,
+     "scoreB": 28,
+     "home": "fresno-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 17,
+     "scoreB": 14,
+     "home": "boise-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 24,
+     "scoreB": 17,
+     "home": "boise-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 16,
+     "scoreB": 19,
+     "home": "boise-state"
+    },
+    {
+     "season": 2021,
+     "scoreA": 40,
+     "scoreB": 14,
+     "home": "fresno-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 40,
+     "scoreB": 20,
+     "home": "boise-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 16,
+     "scoreB": 28,
+     "home": "boise-state"
+    },
+    {
+     "season": 2023,
+     "scoreA": 30,
+     "scoreB": 37,
+     "home": "fresno-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 7,
+     "scoreB": 30,
+     "home": "boise-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -843,7 +2983,69 @@
    "longestYears": "1891-1916",
    "bigWinTeam": "minnesota",
    "bigWinMargin": 75,
-   "bigWinText": "Minnesota, 75-0 (1903)"
+   "bigWinText": "Minnesota, 75-0 (1903)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 14,
+     "scoreB": 7,
+     "home": "minnesota"
+    },
+    {
+     "season": 2017,
+     "scoreA": 17,
+     "scoreB": 10,
+     "home": "iowa"
+    },
+    {
+     "season": 2018,
+     "scoreA": 48,
+     "scoreB": 31,
+     "home": "minnesota"
+    },
+    {
+     "season": 2019,
+     "scoreA": 23,
+     "scoreB": 19,
+     "home": "iowa"
+    },
+    {
+     "season": 2020,
+     "scoreA": 35,
+     "scoreB": 7,
+     "home": "minnesota"
+    },
+    {
+     "season": 2021,
+     "scoreA": 27,
+     "scoreB": 22,
+     "home": "iowa"
+    },
+    {
+     "season": 2022,
+     "scoreA": 13,
+     "scoreB": 10,
+     "home": "minnesota"
+    },
+    {
+     "season": 2023,
+     "scoreA": 10,
+     "scoreB": 12,
+     "home": "iowa"
+    },
+    {
+     "season": 2024,
+     "scoreA": 31,
+     "scoreB": 14,
+     "home": "minnesota"
+    },
+    {
+     "season": 2025,
+     "scoreA": 41,
+     "scoreB": 3,
+     "home": "iowa"
+    }
+   ]
   },
   {
    "teams": [
@@ -868,7 +3070,69 @@
    "longestYears": "1987-2004",
    "bigWinTeam": "michigan",
    "bigWinMargin": 58,
-   "bigWinText": "Michigan, 58-0 (2011)"
+   "bigWinText": "Michigan, 58-0 (2011)",
+   "recent": [
+    {
+     "season": 2008,
+     "scoreA": 29,
+     "scoreB": 6,
+     "home": "minnesota"
+    },
+    {
+     "season": 2011,
+     "scoreA": 58,
+     "scoreB": 0,
+     "home": "michigan"
+    },
+    {
+     "season": 2012,
+     "scoreA": 35,
+     "scoreB": 13,
+     "home": "minnesota"
+    },
+    {
+     "season": 2013,
+     "scoreA": 42,
+     "scoreB": 13,
+     "home": "michigan"
+    },
+    {
+     "season": 2014,
+     "scoreA": 14,
+     "scoreB": 30,
+     "home": "michigan"
+    },
+    {
+     "season": 2015,
+     "scoreA": 29,
+     "scoreB": 26,
+     "home": "minnesota"
+    },
+    {
+     "season": 2017,
+     "scoreA": 33,
+     "scoreB": 10,
+     "home": "michigan"
+    },
+    {
+     "season": 2020,
+     "scoreA": 49,
+     "scoreB": 24,
+     "home": "minnesota"
+    },
+    {
+     "season": 2023,
+     "scoreA": 52,
+     "scoreB": 10,
+     "home": "minnesota"
+    },
+    {
+     "season": 2024,
+     "scoreA": 27,
+     "scoreB": 24,
+     "home": "michigan"
+    }
+   ]
   },
   {
    "teams": [
@@ -893,7 +3157,69 @@
    "longestYears": "1913-1928",
    "bigWinTeam": "illinois",
    "bigWinMargin": 66,
-   "bigWinText": "Illinois, 66-0 (1894)"
+   "bigWinText": "Illinois, 66-0 (1894)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 21,
+     "scoreB": 42,
+     "home": "northwestern"
+    },
+    {
+     "season": 2017,
+     "scoreA": 7,
+     "scoreB": 42,
+     "home": "illinois"
+    },
+    {
+     "season": 2018,
+     "scoreA": 16,
+     "scoreB": 24,
+     "home": "northwestern"
+    },
+    {
+     "season": 2019,
+     "scoreA": 10,
+     "scoreB": 29,
+     "home": "illinois"
+    },
+    {
+     "season": 2020,
+     "scoreA": 10,
+     "scoreB": 28,
+     "home": "northwestern"
+    },
+    {
+     "season": 2021,
+     "scoreA": 47,
+     "scoreB": 14,
+     "home": "illinois"
+    },
+    {
+     "season": 2022,
+     "scoreA": 41,
+     "scoreB": 3,
+     "home": "northwestern"
+    },
+    {
+     "season": 2023,
+     "scoreA": 43,
+     "scoreB": 45,
+     "home": "illinois"
+    },
+    {
+     "season": 2024,
+     "scoreA": 38,
+     "scoreB": 28,
+     "home": ""
+    },
+    {
+     "season": 2025,
+     "scoreA": 20,
+     "scoreB": 13,
+     "home": "illinois"
+    }
+   ]
   },
   {
    "teams": [
@@ -909,7 +3235,6 @@
    "ties": 2,
    "firstYear": 1894,
    "lastYear": 2025,
-   "lastWinner": "iowa",
    "streakTeam": "iowa",
    "streak": 4,
    "longestTeam": "iowa",
@@ -917,7 +3242,71 @@
    "longestYears": "1985-1996",
    "bigWinTeam": "wisconsin",
    "bigWinMargin": 44,
-   "bigWinText": "Wisconsin, 44-0 (1894)"
+   "bigWinText": "Wisconsin, 44-0 (1894)",
+   "lastWinner": "iowa",
+   "lastScore": "Iowa 37, Wisconsin 0",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 9,
+     "scoreB": 17,
+     "home": "iowa"
+    },
+    {
+     "season": 2017,
+     "scoreA": 14,
+     "scoreB": 38,
+     "home": "wisconsin"
+    },
+    {
+     "season": 2018,
+     "scoreA": 17,
+     "scoreB": 28,
+     "home": "iowa"
+    },
+    {
+     "season": 2019,
+     "scoreA": 22,
+     "scoreB": 24,
+     "home": "wisconsin"
+    },
+    {
+     "season": 2020,
+     "scoreA": 28,
+     "scoreB": 7,
+     "home": "iowa"
+    },
+    {
+     "season": 2021,
+     "scoreA": 7,
+     "scoreB": 27,
+     "home": "wisconsin"
+    },
+    {
+     "season": 2022,
+     "scoreA": 24,
+     "scoreB": 10,
+     "home": "iowa"
+    },
+    {
+     "season": 2023,
+     "scoreA": 15,
+     "scoreB": 6,
+     "home": "wisconsin"
+    },
+    {
+     "season": 2024,
+     "scoreA": 42,
+     "scoreB": 10,
+     "home": "iowa"
+    },
+    {
+     "season": 2025,
+     "scoreA": 37,
+     "scoreB": 0,
+     "home": "wisconsin"
+    }
+   ]
   },
   {
    "teams": [
@@ -942,7 +3331,69 @@
    "longestYears": "1963-2012",
    "bigWinTeam": "nebraska",
    "bigWinMargin": 71,
-   "bigWinText": "Nebraska, 84-13 (1983)"
+   "bigWinText": "Nebraska, 84-13 (1983)",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 25,
+     "scoreB": 48,
+     "home": "minnesota"
+    },
+    {
+     "season": 2016,
+     "scoreA": 17,
+     "scoreB": 24,
+     "home": "nebraska"
+    },
+    {
+     "season": 2017,
+     "scoreA": 54,
+     "scoreB": 21,
+     "home": "minnesota"
+    },
+    {
+     "season": 2018,
+     "scoreA": 28,
+     "scoreB": 53,
+     "home": "nebraska"
+    },
+    {
+     "season": 2019,
+     "scoreA": 34,
+     "scoreB": 7,
+     "home": "minnesota"
+    },
+    {
+     "season": 2020,
+     "scoreA": 24,
+     "scoreB": 17,
+     "home": "nebraska"
+    },
+    {
+     "season": 2021,
+     "scoreA": 30,
+     "scoreB": 23,
+     "home": "minnesota"
+    },
+    {
+     "season": 2022,
+     "scoreA": 20,
+     "scoreB": 13,
+     "home": "nebraska"
+    },
+    {
+     "season": 2023,
+     "scoreA": 13,
+     "scoreB": 10,
+     "home": "minnesota"
+    },
+    {
+     "season": 2025,
+     "scoreA": 24,
+     "scoreB": 6,
+     "home": "minnesota"
+    }
+   ]
   },
   {
    "teams": [
@@ -967,7 +3418,57 @@
    "longestYears": "1993-1998",
    "bigWinTeam": "penn-state",
    "bigWinMargin": 53,
-   "bigWinText": "Penn State, 56-3 (1994)"
+   "bigWinText": "Penn State, 56-3 (1994)",
+   "recent": [
+    {
+     "season": 2006,
+     "scoreA": 27,
+     "scoreB": 28,
+     "home": "minnesota"
+    },
+    {
+     "season": 2009,
+     "scoreA": 0,
+     "scoreB": 20,
+     "home": "penn-state"
+    },
+    {
+     "season": 2010,
+     "scoreA": 21,
+     "scoreB": 33,
+     "home": "minnesota"
+    },
+    {
+     "season": 2013,
+     "scoreA": 24,
+     "scoreB": 10,
+     "home": "minnesota"
+    },
+    {
+     "season": 2016,
+     "scoreA": 26,
+     "scoreB": 29,
+     "home": "penn-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 31,
+     "scoreB": 26,
+     "home": "minnesota"
+    },
+    {
+     "season": 2022,
+     "scoreA": 17,
+     "scoreB": 45,
+     "home": "penn-state"
+    },
+    {
+     "season": 2024,
+     "scoreA": 25,
+     "scoreB": 26,
+     "home": "minnesota"
+    }
+   ]
   },
   {
    "teams": [
@@ -992,7 +3493,69 @@
    "longestYears": "1968-1982",
    "bigWinTeam": "ohio-state",
    "bigWinMargin": 48,
-   "bigWinText": "Ohio State, 48-0 (1996)"
+   "bigWinText": "Ohio State, 48-0 (1996)",
+   "recent": [
+    {
+     "season": 2008,
+     "scoreA": 20,
+     "scoreB": 30,
+     "home": "illinois"
+    },
+    {
+     "season": 2009,
+     "scoreA": 0,
+     "scoreB": 30,
+     "home": "ohio-state"
+    },
+    {
+     "season": 2010,
+     "scoreA": 13,
+     "scoreB": 24,
+     "home": "illinois"
+    },
+    {
+     "season": 2011,
+     "scoreA": 7,
+     "scoreB": 17,
+     "home": "illinois"
+    },
+    {
+     "season": 2012,
+     "scoreA": 22,
+     "scoreB": 52,
+     "home": "ohio-state"
+    },
+    {
+     "season": 2013,
+     "scoreA": 35,
+     "scoreB": 60,
+     "home": "illinois"
+    },
+    {
+     "season": 2014,
+     "scoreA": 14,
+     "scoreB": 55,
+     "home": "ohio-state"
+    },
+    {
+     "season": 2015,
+     "scoreA": 3,
+     "scoreB": 28,
+     "home": "illinois"
+    },
+    {
+     "season": 2017,
+     "scoreA": 14,
+     "scoreB": 52,
+     "home": "ohio-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 16,
+     "scoreB": 34,
+     "home": "illinois"
+    }
+   ]
   },
   {
    "teams": [
@@ -1017,7 +3580,69 @@
    "longestYears": "1906-1911",
    "bigWinTeam": "purdue",
    "bigWinMargin": 62,
-   "bigWinText": "Purdue, 62-0 (1890)"
+   "bigWinText": "Purdue, 62-0 (1890)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 31,
+     "scoreB": 34,
+     "home": "illinois"
+    },
+    {
+     "season": 2017,
+     "scoreA": 10,
+     "scoreB": 29,
+     "home": "purdue"
+    },
+    {
+     "season": 2018,
+     "scoreA": 7,
+     "scoreB": 46,
+     "home": "illinois"
+    },
+    {
+     "season": 2019,
+     "scoreA": 24,
+     "scoreB": 6,
+     "home": "purdue"
+    },
+    {
+     "season": 2020,
+     "scoreA": 24,
+     "scoreB": 31,
+     "home": "illinois"
+    },
+    {
+     "season": 2021,
+     "scoreA": 9,
+     "scoreB": 13,
+     "home": "purdue"
+    },
+    {
+     "season": 2022,
+     "scoreA": 24,
+     "scoreB": 31,
+     "home": "illinois"
+    },
+    {
+     "season": 2023,
+     "scoreA": 19,
+     "scoreB": 44,
+     "home": "purdue"
+    },
+    {
+     "season": 2024,
+     "scoreA": 50,
+     "scoreB": 49,
+     "home": "illinois"
+    },
+    {
+     "season": 2025,
+     "scoreA": 43,
+     "scoreB": 27,
+     "home": "purdue"
+    }
+   ]
   },
   {
    "teams": [
@@ -1042,7 +3667,69 @@
    "longestYears": "1949-1966",
    "bigWinTeam": "penn-state",
    "bigWinMargin": 54,
-   "bigWinText": "Penn State, 61-7 (2002)"
+   "bigWinText": "Penn State, 61-7 (2002)",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 55,
+     "scoreB": 16,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2016,
+     "scoreA": 12,
+     "scoreB": 45,
+     "home": "penn-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 27,
+     "scoreB": 24,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 21,
+     "scoreB": 17,
+     "home": "penn-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 7,
+     "scoreB": 28,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2020,
+     "scoreA": 24,
+     "scoreB": 39,
+     "home": "penn-state"
+    },
+    {
+     "season": 2021,
+     "scoreA": 30,
+     "scoreB": 27,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 16,
+     "scoreB": 35,
+     "home": "penn-state"
+    },
+    {
+     "season": 2023,
+     "scoreA": 0,
+     "scoreB": 42,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 10,
+     "scoreB": 28,
+     "home": "michigan-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -1067,7 +3754,69 @@
    "longestYears": "1950-1957",
    "bigWinTeam": "michigan-state",
    "bigWinMargin": 54,
-   "bigWinText": "Michigan State, 54-0 (1957)"
+   "bigWinText": "Michigan State, 54-0 (1957)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 24,
+     "scoreB": 21,
+     "home": "indiana"
+    },
+    {
+     "season": 2017,
+     "scoreA": 9,
+     "scoreB": 17,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 21,
+     "scoreB": 35,
+     "home": "indiana"
+    },
+    {
+     "season": 2019,
+     "scoreA": 31,
+     "scoreB": 40,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2020,
+     "scoreA": 24,
+     "scoreB": 0,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2021,
+     "scoreA": 15,
+     "scoreB": 20,
+     "home": "indiana"
+    },
+    {
+     "season": 2022,
+     "scoreA": 39,
+     "scoreB": 31,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2023,
+     "scoreA": 21,
+     "scoreB": 24,
+     "home": "indiana"
+    },
+    {
+     "season": 2024,
+     "scoreA": 47,
+     "scoreB": 10,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 38,
+     "scoreB": 13,
+     "home": "indiana"
+    }
+   ]
   },
   {
    "teams": [
@@ -1092,7 +3841,69 @@
    "longestYears": "1897-1909",
    "bigWinTeam": "notre-dame",
    "bigWinMargin": 53,
-   "bigWinText": "Notre Dame, 53-0 (1898)"
+   "bigWinText": "Notre Dame, 53-0 (1898)",
+   "recent": [
+    {
+     "season": 2006,
+     "scoreA": 37,
+     "scoreB": 40,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2007,
+     "scoreA": 31,
+     "scoreB": 14,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2008,
+     "scoreA": 23,
+     "scoreB": 7,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2009,
+     "scoreA": 30,
+     "scoreB": 33,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2010,
+     "scoreA": 34,
+     "scoreB": 31,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2011,
+     "scoreA": 13,
+     "scoreB": 31,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2012,
+     "scoreA": 3,
+     "scoreB": 20,
+     "home": "michigan-state"
+    },
+    {
+     "season": 2013,
+     "scoreA": 13,
+     "scoreB": 17,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2016,
+     "scoreA": 36,
+     "scoreB": 28,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2017,
+     "scoreA": 18,
+     "scoreB": 38,
+     "home": "michigan-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -1117,7 +3928,69 @@
    "longestYears": "1986-1996",
    "bigWinTeam": "notre-dame",
    "bigWinMargin": 59,
-   "bigWinText": "Notre Dame, 66-7 (2024)"
+   "bigWinText": "Notre Dame, 66-7 (2024)",
+   "recent": [
+    {
+     "season": 2008,
+     "scoreA": 38,
+     "scoreB": 21,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2009,
+     "scoreA": 24,
+     "scoreB": 21,
+     "home": "purdue"
+    },
+    {
+     "season": 2010,
+     "scoreA": 23,
+     "scoreB": 12,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2011,
+     "scoreA": 38,
+     "scoreB": 10,
+     "home": "purdue"
+    },
+    {
+     "season": 2012,
+     "scoreA": 20,
+     "scoreB": 17,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2013,
+     "scoreA": 31,
+     "scoreB": 24,
+     "home": "purdue"
+    },
+    {
+     "season": 2014,
+     "scoreA": 30,
+     "scoreB": 14,
+     "home": ""
+    },
+    {
+     "season": 2021,
+     "scoreA": 27,
+     "scoreB": 13,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2024,
+     "scoreA": 66,
+     "scoreB": 7,
+     "home": "purdue"
+    },
+    {
+     "season": 2025,
+     "scoreA": 56,
+     "scoreB": 30,
+     "home": "notre-dame"
+    }
+   ]
   },
   {
    "teams": [
@@ -1142,7 +4015,69 @@
    "longestYears": "1964-2007",
    "bigWinTeam": "notre-dame",
    "bigWinMargin": 49,
-   "bigWinText": "Notre Dame, 56-7 (1970)"
+   "bigWinText": "Notre Dame, 56-7 (1970)",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 24,
+     "scoreB": 41,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2016,
+     "scoreA": 28,
+     "scoreB": 27,
+     "home": ""
+    },
+    {
+     "season": 2017,
+     "scoreA": 17,
+     "scoreB": 24,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2018,
+     "scoreA": 22,
+     "scoreB": 44,
+     "home": ""
+    },
+    {
+     "season": 2019,
+     "scoreA": 20,
+     "scoreB": 52,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2021,
+     "scoreA": 6,
+     "scoreB": 34,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2022,
+     "scoreA": 32,
+     "scoreB": 35,
+     "home": ""
+    },
+    {
+     "season": 2023,
+     "scoreA": 3,
+     "scoreB": 42,
+     "home": ""
+    },
+    {
+     "season": 2024,
+     "scoreA": 14,
+     "scoreB": 51,
+     "home": ""
+    },
+    {
+     "season": 2025,
+     "scoreA": 10,
+     "scoreB": 49,
+     "home": "notre-dame"
+    }
+   ]
   },
   {
    "teams": [
@@ -1167,7 +4102,69 @@
    "longestYears": "2002-2008",
    "bigWinTeam": "notre-dame",
    "bigWinMargin": 50,
-   "bigWinText": "Notre Dame, 57-7 (2003)"
+   "bigWinText": "Notre Dame, 57-7 (2003)",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 36,
+     "scoreB": 38,
+     "home": "stanford"
+    },
+    {
+     "season": 2016,
+     "scoreA": 10,
+     "scoreB": 17,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2017,
+     "scoreA": 20,
+     "scoreB": 38,
+     "home": "stanford"
+    },
+    {
+     "season": 2018,
+     "scoreA": 38,
+     "scoreB": 17,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2019,
+     "scoreA": 45,
+     "scoreB": 24,
+     "home": "stanford"
+    },
+    {
+     "season": 2021,
+     "scoreA": 45,
+     "scoreB": 14,
+     "home": "stanford"
+    },
+    {
+     "season": 2022,
+     "scoreA": 14,
+     "scoreB": 16,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2023,
+     "scoreA": 56,
+     "scoreB": 23,
+     "home": "stanford"
+    },
+    {
+     "season": 2024,
+     "scoreA": 49,
+     "scoreB": 7,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2025,
+     "scoreA": 49,
+     "scoreB": 20,
+     "home": "stanford"
+    }
+   ]
   },
   {
    "teams": [
@@ -1192,7 +4189,69 @@
    "longestYears": "1983-1992",
    "bigWinTeam": "byu",
    "bigWinMargin": 59,
-   "bigWinText": "BYU, 65-6 (1977)"
+   "bigWinText": "BYU, 65-6 (1977)",
+   "recent": [
+    {
+     "season": 2012,
+     "scoreA": 6,
+     "scoreB": 3,
+     "home": "byu"
+    },
+    {
+     "season": 2013,
+     "scoreA": 31,
+     "scoreB": 14,
+     "home": "utah-state"
+    },
+    {
+     "season": 2014,
+     "scoreA": 20,
+     "scoreB": 35,
+     "home": "byu"
+    },
+    {
+     "season": 2015,
+     "scoreA": 51,
+     "scoreB": 28,
+     "home": "utah-state"
+    },
+    {
+     "season": 2016,
+     "scoreA": 28,
+     "scoreB": 10,
+     "home": "byu"
+    },
+    {
+     "season": 2017,
+     "scoreA": 24,
+     "scoreB": 40,
+     "home": "utah-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 20,
+     "scoreB": 45,
+     "home": "byu"
+    },
+    {
+     "season": 2019,
+     "scoreA": 42,
+     "scoreB": 14,
+     "home": "utah-state"
+    },
+    {
+     "season": 2021,
+     "scoreA": 34,
+     "scoreB": 20,
+     "home": "utah-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 38,
+     "scoreB": 26,
+     "home": "byu"
+    }
+   ]
   },
   {
    "teams": [
@@ -1217,7 +4276,57 @@
    "longestYears": "1998-2009",
    "bigWinTeam": "utah",
    "bigWinMargin": 48,
-   "bigWinText": "Utah, 48-0 (2006)"
+   "bigWinText": "Utah, 48-0 (2006)",
+   "recent": [
+    {
+     "season": 2006,
+     "scoreA": 48,
+     "scoreB": 0,
+     "home": "utah-state"
+    },
+    {
+     "season": 2007,
+     "scoreA": 34,
+     "scoreB": 18,
+     "home": "utah"
+    },
+    {
+     "season": 2008,
+     "scoreA": 58,
+     "scoreB": 10,
+     "home": "utah-state"
+    },
+    {
+     "season": 2009,
+     "scoreA": 35,
+     "scoreB": 17,
+     "home": "utah"
+    },
+    {
+     "season": 2012,
+     "scoreA": 20,
+     "scoreB": 27,
+     "home": "utah-state"
+    },
+    {
+     "season": 2013,
+     "scoreA": 30,
+     "scoreB": 26,
+     "home": "utah"
+    },
+    {
+     "season": 2015,
+     "scoreA": 24,
+     "scoreB": 14,
+     "home": "utah"
+    },
+    {
+     "season": 2024,
+     "scoreA": 38,
+     "scoreB": 21,
+     "home": "utah-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -1242,7 +4351,69 @@
    "longestYears": "1934-1947",
    "bigWinTeam": "colorado",
    "bigWinMargin": 67,
-   "bigWinText": "Colorado, 67-0 (1894)"
+   "bigWinText": "Colorado, 67-0 (1894)",
+   "recent": [
+    {
+     "season": 2012,
+     "scoreA": 17,
+     "scoreB": 22,
+     "home": ""
+    },
+    {
+     "season": 2013,
+     "scoreA": 41,
+     "scoreB": 27,
+     "home": ""
+    },
+    {
+     "season": 2014,
+     "scoreA": 17,
+     "scoreB": 31,
+     "home": ""
+    },
+    {
+     "season": 2015,
+     "scoreA": 27,
+     "scoreB": 24,
+     "home": ""
+    },
+    {
+     "season": 2016,
+     "scoreA": 44,
+     "scoreB": 7,
+     "home": ""
+    },
+    {
+     "season": 2017,
+     "scoreA": 17,
+     "scoreB": 3,
+     "home": ""
+    },
+    {
+     "season": 2018,
+     "scoreA": 45,
+     "scoreB": 13,
+     "home": ""
+    },
+    {
+     "season": 2019,
+     "scoreA": 52,
+     "scoreB": 31,
+     "home": ""
+    },
+    {
+     "season": 2023,
+     "scoreA": 43,
+     "scoreB": 35,
+     "home": "colorado"
+    },
+    {
+     "season": 2024,
+     "scoreA": 28,
+     "scoreB": 9,
+     "home": "colorado-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -1267,7 +4438,69 @@
    "longestYears": "1938-1958",
    "bigWinTeam": "new-mexico",
    "bigWinMargin": 107,
-   "bigWinText": "New Mexico, 110-3 (1917)"
+   "bigWinText": "New Mexico, 110-3 (1917)",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 38,
+     "scoreB": 29,
+     "home": "new-mexico"
+    },
+    {
+     "season": 2016,
+     "scoreA": 31,
+     "scoreB": 32,
+     "home": "new-mexico-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 28,
+     "scoreB": 30,
+     "home": "new-mexico"
+    },
+    {
+     "season": 2018,
+     "scoreA": 42,
+     "scoreB": 25,
+     "home": "new-mexico-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 55,
+     "scoreB": 52,
+     "home": "new-mexico"
+    },
+    {
+     "season": 2021,
+     "scoreA": 34,
+     "scoreB": 25,
+     "home": "new-mexico"
+    },
+    {
+     "season": 2022,
+     "scoreA": 9,
+     "scoreB": 21,
+     "home": "new-mexico-state"
+    },
+    {
+     "season": 2023,
+     "scoreA": 17,
+     "scoreB": 27,
+     "home": "new-mexico"
+    },
+    {
+     "season": 2024,
+     "scoreA": 50,
+     "scoreB": 40,
+     "home": "new-mexico-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 38,
+     "scoreB": 20,
+     "home": "new-mexico"
+    }
+   ]
   },
   {
    "teams": [
@@ -1292,7 +4525,69 @@
    "longestYears": "2005-2012",
    "bigWinTeam": "nevada",
    "bigWinMargin": 42,
-   "bigWinText": "Nevada, 50-8 (1991)"
+   "bigWinText": "Nevada, 50-8 (1991)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 45,
+     "scoreB": 10,
+     "home": "unlv"
+    },
+    {
+     "season": 2017,
+     "scoreA": 23,
+     "scoreB": 16,
+     "home": "nevada"
+    },
+    {
+     "season": 2018,
+     "scoreA": 29,
+     "scoreB": 34,
+     "home": "unlv"
+    },
+    {
+     "season": 2019,
+     "scoreA": 30,
+     "scoreB": 33,
+     "home": "nevada"
+    },
+    {
+     "season": 2020,
+     "scoreA": 37,
+     "scoreB": 19,
+     "home": "unlv"
+    },
+    {
+     "season": 2021,
+     "scoreA": 51,
+     "scoreB": 20,
+     "home": "nevada"
+    },
+    {
+     "season": 2022,
+     "scoreA": 22,
+     "scoreB": 27,
+     "home": "unlv"
+    },
+    {
+     "season": 2023,
+     "scoreA": 27,
+     "scoreB": 45,
+     "home": "nevada"
+    },
+    {
+     "season": 2024,
+     "scoreA": 14,
+     "scoreB": 38,
+     "home": "unlv"
+    },
+    {
+     "season": 2025,
+     "scoreA": 17,
+     "scoreB": 42,
+     "home": "nevada"
+    }
+   ]
   },
   {
    "teams": [
@@ -1314,7 +4609,69 @@
    "streak": 1,
    "longestTeam": "wyoming",
    "longest": 10,
-   "longestYears": "1956-1965"
+   "longestYears": "1956-1965",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 17,
+     "scoreB": 38,
+     "home": "colorado-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 13,
+     "scoreB": 16,
+     "home": "wyoming"
+    },
+    {
+     "season": 2018,
+     "scoreA": 21,
+     "scoreB": 34,
+     "home": "colorado-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 7,
+     "scoreB": 17,
+     "home": "wyoming"
+    },
+    {
+     "season": 2020,
+     "scoreA": 34,
+     "scoreB": 24,
+     "home": "colorado-state"
+    },
+    {
+     "season": 2021,
+     "scoreA": 17,
+     "scoreB": 31,
+     "home": "wyoming"
+    },
+    {
+     "season": 2022,
+     "scoreA": 13,
+     "scoreB": 14,
+     "home": "colorado-state"
+    },
+    {
+     "season": 2023,
+     "scoreA": 15,
+     "scoreB": 24,
+     "home": "wyoming"
+    },
+    {
+     "season": 2024,
+     "scoreA": 24,
+     "scoreB": 10,
+     "home": "colorado-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 0,
+     "scoreB": 28,
+     "home": "wyoming"
+    }
+   ]
   },
   {
    "teams": [
@@ -1339,7 +4696,69 @@
    "longestYears": "1972-1986",
    "bigWinTeam": "tcu",
    "bigWinMargin": 56,
-   "bigWinText": "TCU, 56-0 (2014)"
+   "bigWinText": "TCU, 56-0 (2014)",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 37,
+     "scoreB": 56,
+     "home": "tcu"
+    },
+    {
+     "season": 2016,
+     "scoreA": 3,
+     "scoreB": 33,
+     "home": "smu"
+    },
+    {
+     "season": 2017,
+     "scoreA": 36,
+     "scoreB": 56,
+     "home": "tcu"
+    },
+    {
+     "season": 2018,
+     "scoreA": 12,
+     "scoreB": 42,
+     "home": "smu"
+    },
+    {
+     "season": 2019,
+     "scoreA": 41,
+     "scoreB": 38,
+     "home": "tcu"
+    },
+    {
+     "season": 2021,
+     "scoreA": 42,
+     "scoreB": 34,
+     "home": "tcu"
+    },
+    {
+     "season": 2022,
+     "scoreA": 34,
+     "scoreB": 42,
+     "home": "smu"
+    },
+    {
+     "season": 2023,
+     "scoreA": 17,
+     "scoreB": 34,
+     "home": "tcu"
+    },
+    {
+     "season": 2024,
+     "scoreA": 66,
+     "scoreB": 42,
+     "home": "smu"
+    },
+    {
+     "season": 2025,
+     "scoreA": 24,
+     "scoreB": 35,
+     "home": "tcu"
+    }
+   ]
   },
   {
    "teams": [
@@ -1361,7 +4780,69 @@
    "streak": 1,
    "longestTeam": "tcu",
    "longest": 8,
-   "longestYears": "1964-1971"
+   "longestYears": "1964-1971",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 22,
+     "scoreB": 62,
+     "home": "baylor"
+    },
+    {
+     "season": 2017,
+     "scoreA": 22,
+     "scoreB": 45,
+     "home": "tcu"
+    },
+    {
+     "season": 2018,
+     "scoreA": 9,
+     "scoreB": 16,
+     "home": "baylor"
+    },
+    {
+     "season": 2019,
+     "scoreA": 29,
+     "scoreB": 23,
+     "home": "tcu"
+    },
+    {
+     "season": 2020,
+     "scoreA": 23,
+     "scoreB": 33,
+     "home": "baylor"
+    },
+    {
+     "season": 2021,
+     "scoreA": 28,
+     "scoreB": 30,
+     "home": "tcu"
+    },
+    {
+     "season": 2022,
+     "scoreA": 28,
+     "scoreB": 29,
+     "home": "baylor"
+    },
+    {
+     "season": 2023,
+     "scoreA": 17,
+     "scoreB": 42,
+     "home": "tcu"
+    },
+    {
+     "season": 2024,
+     "scoreA": 37,
+     "scoreB": 34,
+     "home": "baylor"
+    },
+    {
+     "season": 2025,
+     "scoreA": 36,
+     "scoreB": 42,
+     "home": "tcu"
+    }
+   ]
   },
   {
    "teams": [
@@ -1374,7 +4855,69 @@
    "known": false,
    "lastYear": 2025,
    "lastWinner": "houston",
-   "lastScore": "Houston 35, Rice 9"
+   "lastScore": "Houston 35, Rice 9",
+   "recent": [
+    {
+     "season": 2011,
+     "scoreA": 73,
+     "scoreB": 34,
+     "home": "houston"
+    },
+    {
+     "season": 2012,
+     "scoreA": 35,
+     "scoreB": 14,
+     "home": ""
+    },
+    {
+     "season": 2013,
+     "scoreA": 31,
+     "scoreB": 26,
+     "home": ""
+    },
+    {
+     "season": 2017,
+     "scoreA": 38,
+     "scoreB": 3,
+     "home": "houston"
+    },
+    {
+     "season": 2018,
+     "scoreA": 45,
+     "scoreB": 27,
+     "home": "rice"
+    },
+    {
+     "season": 2021,
+     "scoreA": 44,
+     "scoreB": 7,
+     "home": "rice"
+    },
+    {
+     "season": 2022,
+     "scoreA": 34,
+     "scoreB": 27,
+     "home": "houston"
+    },
+    {
+     "season": 2023,
+     "scoreA": 41,
+     "scoreB": 43,
+     "home": "rice"
+    },
+    {
+     "season": 2024,
+     "scoreA": 33,
+     "scoreB": 7,
+     "home": "houston"
+    },
+    {
+     "season": 2025,
+     "scoreA": 35,
+     "scoreB": 9,
+     "home": "rice"
+    }
+   ]
   },
   {
    "teams": [
@@ -1396,7 +4939,51 @@
    "streak": 1,
    "longestTeam": "southern-miss",
    "longest": 6,
-   "longestYears": "1987-1992"
+   "longestYears": "1987-1992",
+   "recent": [
+    {
+     "season": 2006,
+     "scoreA": 31,
+     "scoreB": 3,
+     "home": "tulane"
+    },
+    {
+     "season": 2009,
+     "scoreA": 43,
+     "scoreB": 6,
+     "home": "southern-miss"
+    },
+    {
+     "season": 2010,
+     "scoreA": 46,
+     "scoreB": 30,
+     "home": "tulane"
+    },
+    {
+     "season": 2019,
+     "scoreA": 13,
+     "scoreB": 30,
+     "home": ""
+    },
+    {
+     "season": 2020,
+     "scoreA": 24,
+     "scoreB": 66,
+     "home": "southern-miss"
+    },
+    {
+     "season": 2022,
+     "scoreA": 27,
+     "scoreB": 24,
+     "home": "tulane"
+    },
+    {
+     "season": 2023,
+     "scoreA": 3,
+     "scoreB": 21,
+     "home": "southern-miss"
+    }
+   ]
   },
   {
    "teams": [
@@ -1421,7 +5008,69 @@
    "longestYears": "1928-1937",
    "bigWinTeam": "lsu",
    "bigWinMargin": 49,
-   "bigWinText": "LSU, 52-3 (2011)"
+   "bigWinText": "LSU, 52-3 (2011)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 38,
+     "scoreB": 21,
+     "home": "lsu"
+    },
+    {
+     "season": 2017,
+     "scoreA": 40,
+     "scoreB": 24,
+     "home": "ole-miss"
+    },
+    {
+     "season": 2018,
+     "scoreA": 45,
+     "scoreB": 16,
+     "home": "lsu"
+    },
+    {
+     "season": 2019,
+     "scoreA": 58,
+     "scoreB": 37,
+     "home": "ole-miss"
+    },
+    {
+     "season": 2020,
+     "scoreA": 53,
+     "scoreB": 48,
+     "home": "lsu"
+    },
+    {
+     "season": 2021,
+     "scoreA": 17,
+     "scoreB": 31,
+     "home": "ole-miss"
+    },
+    {
+     "season": 2022,
+     "scoreA": 45,
+     "scoreB": 20,
+     "home": "lsu"
+    },
+    {
+     "season": 2023,
+     "scoreA": 49,
+     "scoreB": 55,
+     "home": "ole-miss"
+    },
+    {
+     "season": 2024,
+     "scoreA": 29,
+     "scoreB": 26,
+     "home": "lsu"
+    },
+    {
+     "season": 2025,
+     "scoreA": 19,
+     "scoreB": 24,
+     "home": "ole-miss"
+    }
+   ]
   },
   {
    "teams": [
@@ -1446,7 +5095,69 @@
    "longestYears": "1971-1981",
    "bigWinTeam": "alabama",
    "bigWinMargin": 44,
-   "bigWinText": "Alabama, 47-3 (1922)"
+   "bigWinText": "Alabama, 47-3 (1922)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 10,
+     "scoreB": 0,
+     "home": "lsu"
+    },
+    {
+     "season": 2017,
+     "scoreA": 24,
+     "scoreB": 10,
+     "home": "alabama"
+    },
+    {
+     "season": 2018,
+     "scoreA": 29,
+     "scoreB": 0,
+     "home": "lsu"
+    },
+    {
+     "season": 2019,
+     "scoreA": 41,
+     "scoreB": 46,
+     "home": "alabama"
+    },
+    {
+     "season": 2020,
+     "scoreA": 55,
+     "scoreB": 17,
+     "home": "lsu"
+    },
+    {
+     "season": 2021,
+     "scoreA": 20,
+     "scoreB": 14,
+     "home": "alabama"
+    },
+    {
+     "season": 2022,
+     "scoreA": 31,
+     "scoreB": 32,
+     "home": "lsu"
+    },
+    {
+     "season": 2023,
+     "scoreA": 42,
+     "scoreB": 28,
+     "home": "alabama"
+    },
+    {
+     "season": 2024,
+     "scoreA": 42,
+     "scoreB": 13,
+     "home": "lsu"
+    },
+    {
+     "season": 2025,
+     "scoreA": 20,
+     "scoreB": 9,
+     "home": "alabama"
+    }
+   ]
   },
   {
    "teams": [
@@ -1471,7 +5182,69 @@
    "longestYears": "1930-1936",
    "bigWinTeam": "arkansas",
    "bigWinMargin": 51,
-   "bigWinText": "Arkansas, 51-0 (1910)"
+   "bigWinText": "Arkansas, 51-0 (1910)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 10,
+     "scoreB": 38,
+     "home": "arkansas"
+    },
+    {
+     "season": 2017,
+     "scoreA": 10,
+     "scoreB": 33,
+     "home": "lsu"
+    },
+    {
+     "season": 2018,
+     "scoreA": 17,
+     "scoreB": 24,
+     "home": "arkansas"
+    },
+    {
+     "season": 2019,
+     "scoreA": 20,
+     "scoreB": 56,
+     "home": "lsu"
+    },
+    {
+     "season": 2020,
+     "scoreA": 24,
+     "scoreB": 27,
+     "home": "arkansas"
+    },
+    {
+     "season": 2021,
+     "scoreA": 16,
+     "scoreB": 13,
+     "home": "lsu"
+    },
+    {
+     "season": 2022,
+     "scoreA": 10,
+     "scoreB": 13,
+     "home": "arkansas"
+    },
+    {
+     "season": 2023,
+     "scoreA": 31,
+     "scoreB": 34,
+     "home": "lsu"
+    },
+    {
+     "season": 2024,
+     "scoreA": 10,
+     "scoreB": 34,
+     "home": "arkansas"
+    },
+    {
+     "season": 2025,
+     "scoreA": 22,
+     "scoreB": 23,
+     "home": "lsu"
+    }
+   ]
   },
   {
    "teams": [
@@ -1496,7 +5269,69 @@
    "longestYears": "1958-1966",
    "bigWinTeam": "texas-a-m",
    "bigWinMargin": 48,
-   "bigWinText": "Texas A&M, 58-10 (2012)"
+   "bigWinText": "Texas A&M, 58-10 (2012)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 24,
+     "scoreB": 45,
+     "home": ""
+    },
+    {
+     "season": 2017,
+     "scoreA": 43,
+     "scoreB": 50,
+     "home": ""
+    },
+    {
+     "season": 2018,
+     "scoreA": 17,
+     "scoreB": 24,
+     "home": ""
+    },
+    {
+     "season": 2019,
+     "scoreA": 27,
+     "scoreB": 31,
+     "home": ""
+    },
+    {
+     "season": 2020,
+     "scoreA": 31,
+     "scoreB": 42,
+     "home": "texas-a-m"
+    },
+    {
+     "season": 2021,
+     "scoreA": 20,
+     "scoreB": 10,
+     "home": ""
+    },
+    {
+     "season": 2022,
+     "scoreA": 21,
+     "scoreB": 23,
+     "home": ""
+    },
+    {
+     "season": 2023,
+     "scoreA": 22,
+     "scoreB": 34,
+     "home": ""
+    },
+    {
+     "season": 2024,
+     "scoreA": 17,
+     "scoreB": 21,
+     "home": ""
+    },
+    {
+     "season": 2025,
+     "scoreA": 42,
+     "scoreB": 45,
+     "home": "arkansas"
+    }
+   ]
   },
   {
    "teams": [
@@ -1521,7 +5356,69 @@
    "longestYears": "2016-2020",
    "bigWinTeam": "missouri",
    "bigWinMargin": 38,
-   "bigWinText": "Missouri, 38-0 (2018)"
+   "bigWinText": "Missouri, 38-0 (2018)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 24,
+     "scoreB": 28,
+     "home": "missouri"
+    },
+    {
+     "season": 2017,
+     "scoreA": 45,
+     "scoreB": 48,
+     "home": "arkansas"
+    },
+    {
+     "season": 2018,
+     "scoreA": 0,
+     "scoreB": 38,
+     "home": "missouri"
+    },
+    {
+     "season": 2019,
+     "scoreA": 14,
+     "scoreB": 24,
+     "home": "arkansas"
+    },
+    {
+     "season": 2020,
+     "scoreA": 48,
+     "scoreB": 50,
+     "home": "missouri"
+    },
+    {
+     "season": 2021,
+     "scoreA": 34,
+     "scoreB": 17,
+     "home": "arkansas"
+    },
+    {
+     "season": 2022,
+     "scoreA": 27,
+     "scoreB": 29,
+     "home": "missouri"
+    },
+    {
+     "season": 2023,
+     "scoreA": 14,
+     "scoreB": 48,
+     "home": "arkansas"
+    },
+    {
+     "season": 2024,
+     "scoreA": 21,
+     "scoreB": 28,
+     "home": "missouri"
+    },
+    {
+     "season": 2025,
+     "scoreA": 17,
+     "scoreB": 31,
+     "home": "arkansas"
+    }
+   ]
   },
   {
    "teams": [
@@ -1546,7 +5443,69 @@
    "longestYears": "1985-2010",
    "bigWinTeam": "kentucky",
    "bigWinMargin": 56,
-   "bigWinText": "Kentucky, 56-0 (1893)"
+   "bigWinText": "Kentucky, 56-0 (1893)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 36,
+     "scoreB": 49,
+     "home": "tennessee"
+    },
+    {
+     "season": 2017,
+     "scoreA": 29,
+     "scoreB": 26,
+     "home": "kentucky"
+    },
+    {
+     "season": 2018,
+     "scoreA": 7,
+     "scoreB": 24,
+     "home": "tennessee"
+    },
+    {
+     "season": 2019,
+     "scoreA": 13,
+     "scoreB": 17,
+     "home": "kentucky"
+    },
+    {
+     "season": 2020,
+     "scoreA": 34,
+     "scoreB": 7,
+     "home": "tennessee"
+    },
+    {
+     "season": 2021,
+     "scoreA": 42,
+     "scoreB": 45,
+     "home": "kentucky"
+    },
+    {
+     "season": 2022,
+     "scoreA": 6,
+     "scoreB": 44,
+     "home": "tennessee"
+    },
+    {
+     "season": 2023,
+     "scoreA": 27,
+     "scoreB": 33,
+     "home": "kentucky"
+    },
+    {
+     "season": 2024,
+     "scoreA": 18,
+     "scoreB": 28,
+     "home": "tennessee"
+    },
+    {
+     "season": 2025,
+     "scoreA": 34,
+     "scoreB": 56,
+     "home": "kentucky"
+    }
+   ]
   },
   {
    "teams": [
@@ -1571,7 +5530,69 @@
    "longestYears": "1983-2004",
    "bigWinTeam": "vanderbilt",
    "bigWinMargin": 76,
-   "bigWinText": "Vanderbilt, 76-0 (1918)"
+   "bigWinText": "Vanderbilt, 76-0 (1918)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 34,
+     "scoreB": 45,
+     "home": "vanderbilt"
+    },
+    {
+     "season": 2017,
+     "scoreA": 24,
+     "scoreB": 42,
+     "home": "tennessee"
+    },
+    {
+     "season": 2018,
+     "scoreA": 13,
+     "scoreB": 38,
+     "home": "vanderbilt"
+    },
+    {
+     "season": 2019,
+     "scoreA": 28,
+     "scoreB": 10,
+     "home": "tennessee"
+    },
+    {
+     "season": 2020,
+     "scoreA": 42,
+     "scoreB": 17,
+     "home": "vanderbilt"
+    },
+    {
+     "season": 2021,
+     "scoreA": 45,
+     "scoreB": 21,
+     "home": "tennessee"
+    },
+    {
+     "season": 2022,
+     "scoreA": 56,
+     "scoreB": 0,
+     "home": "vanderbilt"
+    },
+    {
+     "season": 2023,
+     "scoreA": 48,
+     "scoreB": 24,
+     "home": "tennessee"
+    },
+    {
+     "season": 2024,
+     "scoreA": 36,
+     "scoreB": 23,
+     "home": "vanderbilt"
+    },
+    {
+     "season": 2025,
+     "scoreA": 24,
+     "scoreB": 45,
+     "home": "tennessee"
+    }
+   ]
   },
   {
    "teams": [
@@ -1596,7 +5617,69 @@
    "longestYears": "2005-2015",
    "bigWinTeam": "tennessee",
    "bigWinMargin": 42,
-   "bigWinText": "Tennessee, 45-3 (1990)"
+   "bigWinText": "Tennessee, 45-3 (1990)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 28,
+     "scoreB": 38,
+     "home": "tennessee"
+    },
+    {
+     "season": 2017,
+     "scoreA": 26,
+     "scoreB": 20,
+     "home": "florida"
+    },
+    {
+     "season": 2018,
+     "scoreA": 47,
+     "scoreB": 21,
+     "home": "tennessee"
+    },
+    {
+     "season": 2019,
+     "scoreA": 34,
+     "scoreB": 3,
+     "home": "florida"
+    },
+    {
+     "season": 2020,
+     "scoreA": 31,
+     "scoreB": 19,
+     "home": "tennessee"
+    },
+    {
+     "season": 2021,
+     "scoreA": 38,
+     "scoreB": 14,
+     "home": "florida"
+    },
+    {
+     "season": 2022,
+     "scoreA": 33,
+     "scoreB": 38,
+     "home": "tennessee"
+    },
+    {
+     "season": 2023,
+     "scoreA": 29,
+     "scoreB": 16,
+     "home": "florida"
+    },
+    {
+     "season": 2024,
+     "scoreA": 17,
+     "scoreB": 23,
+     "home": "tennessee"
+    },
+    {
+     "season": 2025,
+     "scoreA": 11,
+     "scoreB": 31,
+     "home": "florida"
+    }
+   ]
   },
   {
    "teams": [
@@ -1621,7 +5704,69 @@
    "longestYears": "1990-2002",
    "bigWinTeam": "north-carolina",
    "bigWinMargin": 50,
-   "bigWinText": "North Carolina, 50-0 (1959)"
+   "bigWinText": "North Carolina, 50-0 (1959)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 28,
+     "scoreB": 27,
+     "home": "duke"
+    },
+    {
+     "season": 2017,
+     "scoreA": 27,
+     "scoreB": 17,
+     "home": "north-carolina"
+    },
+    {
+     "season": 2018,
+     "scoreA": 42,
+     "scoreB": 35,
+     "home": "duke"
+    },
+    {
+     "season": 2019,
+     "scoreA": 17,
+     "scoreB": 20,
+     "home": "north-carolina"
+    },
+    {
+     "season": 2020,
+     "scoreA": 24,
+     "scoreB": 56,
+     "home": "duke"
+    },
+    {
+     "season": 2021,
+     "scoreA": 7,
+     "scoreB": 38,
+     "home": "north-carolina"
+    },
+    {
+     "season": 2022,
+     "scoreA": 35,
+     "scoreB": 38,
+     "home": "duke"
+    },
+    {
+     "season": 2023,
+     "scoreA": 45,
+     "scoreB": 47,
+     "home": "north-carolina"
+    },
+    {
+     "season": 2024,
+     "scoreA": 21,
+     "scoreB": 20,
+     "home": "duke"
+    },
+    {
+     "season": 2025,
+     "scoreA": 32,
+     "scoreB": 25,
+     "home": "north-carolina"
+    }
+   ]
   },
   {
    "teams": [
@@ -1646,7 +5791,69 @@
    "longestYears": "2009-2025",
    "bigWinTeam": "notre-dame",
    "bigWinMargin": 47,
-   "bigWinText": "Notre Dame, 54-7 (1992)"
+   "bigWinText": "Notre Dame, 54-7 (1992)",
+   "recent": [
+    {
+     "season": 2009,
+     "scoreA": 16,
+     "scoreB": 20,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2010,
+     "scoreA": 13,
+     "scoreB": 31,
+     "home": "boston-college"
+    },
+    {
+     "season": 2011,
+     "scoreA": 14,
+     "scoreB": 16,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2012,
+     "scoreA": 6,
+     "scoreB": 21,
+     "home": "boston-college"
+    },
+    {
+     "season": 2015,
+     "scoreA": 16,
+     "scoreB": 19,
+     "home": ""
+    },
+    {
+     "season": 2017,
+     "scoreA": 20,
+     "scoreB": 49,
+     "home": "boston-college"
+    },
+    {
+     "season": 2019,
+     "scoreA": 7,
+     "scoreB": 40,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2020,
+     "scoreA": 31,
+     "scoreB": 45,
+     "home": "boston-college"
+    },
+    {
+     "season": 2022,
+     "scoreA": 0,
+     "scoreB": 44,
+     "home": "notre-dame"
+    },
+    {
+     "season": 2025,
+     "scoreA": 10,
+     "scoreB": 25,
+     "home": "boston-college"
+    }
+   ]
   },
   {
    "teams": [
@@ -1671,7 +5878,69 @@
    "longestYears": "2017-2025",
    "bigWinTeam": "south-florida",
    "bigWinMargin": 52,
-   "bigWinText": "South Florida, 64-12 (2007)"
+   "bigWinText": "South Florida, 64-12 (2007)",
+   "recent": [
+    {
+     "season": 2013,
+     "scoreA": 20,
+     "scoreB": 23,
+     "home": "ucf"
+    },
+    {
+     "season": 2014,
+     "scoreA": 0,
+     "scoreB": 16,
+     "home": "south-florida"
+    },
+    {
+     "season": 2015,
+     "scoreA": 44,
+     "scoreB": 3,
+     "home": "ucf"
+    },
+    {
+     "season": 2016,
+     "scoreA": 48,
+     "scoreB": 31,
+     "home": "south-florida"
+    },
+    {
+     "season": 2017,
+     "scoreA": 42,
+     "scoreB": 49,
+     "home": "ucf"
+    },
+    {
+     "season": 2018,
+     "scoreA": 10,
+     "scoreB": 38,
+     "home": "south-florida"
+    },
+    {
+     "season": 2019,
+     "scoreA": 7,
+     "scoreB": 34,
+     "home": "ucf"
+    },
+    {
+     "season": 2020,
+     "scoreA": 46,
+     "scoreB": 58,
+     "home": "south-florida"
+    },
+    {
+     "season": 2021,
+     "scoreA": 13,
+     "scoreB": 17,
+     "home": "ucf"
+    },
+    {
+     "season": 2022,
+     "scoreA": 39,
+     "scoreB": 46,
+     "home": "south-florida"
+    }
+   ]
   },
   {
    "teams": [
@@ -1696,7 +5965,69 @@
    "longestYears": "1955-1966",
    "bigWinTeam": "toledo",
    "bigWinMargin": 63,
-   "bigWinText": "Toledo, 63-0 (1935)"
+   "bigWinText": "Toledo, 63-0 (1935)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 35,
+     "scoreB": 42,
+     "home": "toledo"
+    },
+    {
+     "season": 2017,
+     "scoreA": 37,
+     "scoreB": 66,
+     "home": "bowling-green"
+    },
+    {
+     "season": 2018,
+     "scoreA": 36,
+     "scoreB": 52,
+     "home": "toledo"
+    },
+    {
+     "season": 2019,
+     "scoreA": 20,
+     "scoreB": 7,
+     "home": "bowling-green"
+    },
+    {
+     "season": 2020,
+     "scoreA": 3,
+     "scoreB": 38,
+     "home": "toledo"
+    },
+    {
+     "season": 2021,
+     "scoreA": 17,
+     "scoreB": 49,
+     "home": "bowling-green"
+    },
+    {
+     "season": 2022,
+     "scoreA": 42,
+     "scoreB": 35,
+     "home": "toledo"
+    },
+    {
+     "season": 2023,
+     "scoreA": 31,
+     "scoreB": 32,
+     "home": "bowling-green"
+    },
+    {
+     "season": 2024,
+     "scoreA": 41,
+     "scoreB": 26,
+     "home": "toledo"
+    },
+    {
+     "season": 2025,
+     "scoreA": 28,
+     "scoreB": 23,
+     "home": "bowling-green"
+    }
+   ]
   },
   {
    "teams": [
@@ -1721,7 +6052,69 @@
    "longestYears": "2006-2022",
    "bigWinTeam": "cincinnati",
    "bigWinMargin": 46,
-   "bigWinText": "Cincinnati, 46-0 (1904)"
+   "bigWinText": "Cincinnati, 46-0 (1904)",
+   "recent": [
+    {
+     "season": 2014,
+     "scoreA": 31,
+     "scoreB": 24,
+     "home": "cincinnati"
+    },
+    {
+     "season": 2015,
+     "scoreA": 37,
+     "scoreB": 33,
+     "home": "miami-oh"
+    },
+    {
+     "season": 2016,
+     "scoreA": 27,
+     "scoreB": 20,
+     "home": "cincinnati"
+    },
+    {
+     "season": 2017,
+     "scoreA": 21,
+     "scoreB": 17,
+     "home": "miami-oh"
+    },
+    {
+     "season": 2018,
+     "scoreA": 21,
+     "scoreB": 0,
+     "home": "miami-oh"
+    },
+    {
+     "season": 2019,
+     "scoreA": 35,
+     "scoreB": 13,
+     "home": "cincinnati"
+    },
+    {
+     "season": 2021,
+     "scoreA": 49,
+     "scoreB": 14,
+     "home": "cincinnati"
+    },
+    {
+     "season": 2022,
+     "scoreA": 38,
+     "scoreB": 17,
+     "home": ""
+    },
+    {
+     "season": 2023,
+     "scoreA": 24,
+     "scoreB": 31,
+     "home": "cincinnati"
+    },
+    {
+     "season": 2024,
+     "scoreA": 27,
+     "scoreB": 16,
+     "home": "miami-oh"
+    }
+   ]
   },
   {
    "teams": [
@@ -1738,7 +6131,69 @@
    "firstYear": 1907,
    "lastYear": 2025,
    "lastWinner": "western-michigan",
-   "lastScore": "Western Michigan 24, Central Michigan 21"
+   "lastScore": "Western Michigan 24, Central Michigan 21",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 10,
+     "scoreB": 49,
+     "home": "central-michigan"
+    },
+    {
+     "season": 2017,
+     "scoreA": 35,
+     "scoreB": 28,
+     "home": "western-michigan"
+    },
+    {
+     "season": 2018,
+     "scoreA": 10,
+     "scoreB": 35,
+     "home": "central-michigan"
+    },
+    {
+     "season": 2019,
+     "scoreA": 15,
+     "scoreB": 31,
+     "home": "western-michigan"
+    },
+    {
+     "season": 2020,
+     "scoreA": 44,
+     "scoreB": 52,
+     "home": "central-michigan"
+    },
+    {
+     "season": 2021,
+     "scoreA": 42,
+     "scoreB": 30,
+     "home": "western-michigan"
+    },
+    {
+     "season": 2022,
+     "scoreA": 10,
+     "scoreB": 12,
+     "home": "central-michigan"
+    },
+    {
+     "season": 2023,
+     "scoreA": 28,
+     "scoreB": 38,
+     "home": "western-michigan"
+    },
+    {
+     "season": 2024,
+     "scoreA": 16,
+     "scoreB": 14,
+     "home": "central-michigan"
+    },
+    {
+     "season": 2025,
+     "scoreA": 21,
+     "scoreB": 24,
+     "home": "western-michigan"
+    }
+   ]
   },
   {
    "teams": [
@@ -1763,7 +6218,69 @@
    "longestYears": "1942-1954",
    "bigWinTeam": "kent-state",
    "bigWinMargin": 47,
-   "bigWinText": "Kent State, 47-0 (1949)"
+   "bigWinText": "Kent State, 47-0 (1949)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 31,
+     "scoreB": 27,
+     "home": "kent-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 24,
+     "scoreB": 14,
+     "home": "akron"
+    },
+    {
+     "season": 2018,
+     "scoreA": 24,
+     "scoreB": 23,
+     "home": "kent-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 3,
+     "scoreB": 26,
+     "home": "akron"
+    },
+    {
+     "season": 2020,
+     "scoreA": 35,
+     "scoreB": 69,
+     "home": "kent-state"
+    },
+    {
+     "season": 2021,
+     "scoreA": 0,
+     "scoreB": 38,
+     "home": "akron"
+    },
+    {
+     "season": 2022,
+     "scoreA": 27,
+     "scoreB": 33,
+     "home": "kent-state"
+    },
+    {
+     "season": 2023,
+     "scoreA": 31,
+     "scoreB": 27,
+     "home": "akron"
+    },
+    {
+     "season": 2024,
+     "scoreA": 38,
+     "scoreB": 17,
+     "home": "kent-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 35,
+     "scoreB": 42,
+     "home": "akron"
+    }
+   ]
   },
   {
    "teams": [
@@ -1788,7 +6305,69 @@
    "longestYears": "2004-2015",
    "bigWinTeam": "washington",
    "bigWinMargin": 66,
-   "bigWinText": "Washington, 66-0 (1974)"
+   "bigWinText": "Washington, 66-0 (1974)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 21,
+     "scoreB": 70,
+     "home": "oregon"
+    },
+    {
+     "season": 2017,
+     "scoreA": 3,
+     "scoreB": 38,
+     "home": "washington"
+    },
+    {
+     "season": 2018,
+     "scoreA": 30,
+     "scoreB": 27,
+     "home": "oregon"
+    },
+    {
+     "season": 2019,
+     "scoreA": 35,
+     "scoreB": 31,
+     "home": "washington"
+    },
+    {
+     "season": 2021,
+     "scoreA": 26,
+     "scoreB": 16,
+     "home": "washington"
+    },
+    {
+     "season": 2022,
+     "scoreA": 34,
+     "scoreB": 37,
+     "home": "oregon"
+    },
+    {
+     "season": 2023,
+     "scoreA": 33,
+     "scoreB": 36,
+     "home": "washington"
+    },
+    {
+     "season": 2023,
+     "scoreA": 31,
+     "scoreB": 34,
+     "home": ""
+    },
+    {
+     "season": 2024,
+     "scoreA": 49,
+     "scoreB": 21,
+     "home": "oregon"
+    },
+    {
+     "season": 2025,
+     "scoreA": 26,
+     "scoreB": 14,
+     "home": "washington"
+    }
+   ]
   },
   {
    "teams": [
@@ -1813,7 +6392,69 @@
    "longestYears": "1943-1952",
    "bigWinTeam": "kansas-state",
    "bigWinMargin": 51,
-   "bigWinText": "Kansas State, 58-7 (2002)"
+   "bigWinText": "Kansas State, 58-7 (2002)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 26,
+     "scoreB": 31,
+     "home": "iowa-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 19,
+     "scoreB": 20,
+     "home": "kansas-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 42,
+     "scoreB": 38,
+     "home": "iowa-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 17,
+     "scoreB": 27,
+     "home": "kansas-state"
+    },
+    {
+     "season": 2020,
+     "scoreA": 45,
+     "scoreB": 0,
+     "home": "iowa-state"
+    },
+    {
+     "season": 2021,
+     "scoreA": 33,
+     "scoreB": 20,
+     "home": "kansas-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 9,
+     "scoreB": 10,
+     "home": "iowa-state"
+    },
+    {
+     "season": 2023,
+     "scoreA": 42,
+     "scoreB": 35,
+     "home": "kansas-state"
+    },
+    {
+     "season": 2024,
+     "scoreA": 29,
+     "scoreB": 21,
+     "home": "iowa-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 24,
+     "scoreB": 21,
+     "home": ""
+    }
+   ]
   },
   {
    "teams": [
@@ -1838,7 +6479,69 @@
    "longestYears": "2018-2023",
    "bigWinTeam": "troy",
    "bigWinMargin": 29,
-   "bigWinText": "Troy, 29-0 (2020)"
+   "bigWinText": "Troy, 29-0 (2020)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 21,
+     "scoreB": 28,
+     "home": "south-alabama"
+    },
+    {
+     "season": 2017,
+     "scoreA": 19,
+     "scoreB": 8,
+     "home": "troy"
+    },
+    {
+     "season": 2018,
+     "scoreA": 17,
+     "scoreB": 38,
+     "home": "south-alabama"
+    },
+    {
+     "season": 2019,
+     "scoreA": 13,
+     "scoreB": 37,
+     "home": "troy"
+    },
+    {
+     "season": 2020,
+     "scoreA": 0,
+     "scoreB": 29,
+     "home": "south-alabama"
+    },
+    {
+     "season": 2021,
+     "scoreA": 24,
+     "scoreB": 31,
+     "home": "troy"
+    },
+    {
+     "season": 2022,
+     "scoreA": 6,
+     "scoreB": 10,
+     "home": "south-alabama"
+    },
+    {
+     "season": 2023,
+     "scoreA": 10,
+     "scoreB": 28,
+     "home": "troy"
+    },
+    {
+     "season": 2024,
+     "scoreA": 25,
+     "scoreB": 9,
+     "home": "south-alabama"
+    },
+    {
+     "season": 2025,
+     "scoreA": 24,
+     "scoreB": 31,
+     "home": "troy"
+    }
+   ]
   },
   {
    "teams": [
@@ -1863,7 +6566,69 @@
    "longestYears": "1928-1934",
    "bigWinTeam": "western-kentucky",
    "bigWinMargin": 54,
-   "bigWinText": "Western Kentucky, 54-0 (1978)"
+   "bigWinText": "Western Kentucky, 54-0 (1978)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 43,
+     "scoreB": 44,
+     "home": "middle-tennessee"
+    },
+    {
+     "season": 2017,
+     "scoreA": 38,
+     "scoreB": 41,
+     "home": "western-kentucky"
+    },
+    {
+     "season": 2018,
+     "scoreA": 29,
+     "scoreB": 10,
+     "home": "middle-tennessee"
+    },
+    {
+     "season": 2019,
+     "scoreA": 26,
+     "scoreB": 31,
+     "home": "western-kentucky"
+    },
+    {
+     "season": 2020,
+     "scoreA": 17,
+     "scoreB": 20,
+     "home": "middle-tennessee"
+    },
+    {
+     "season": 2021,
+     "scoreA": 21,
+     "scoreB": 48,
+     "home": "western-kentucky"
+    },
+    {
+     "season": 2022,
+     "scoreA": 17,
+     "scoreB": 35,
+     "home": "middle-tennessee"
+    },
+    {
+     "season": 2023,
+     "scoreA": 10,
+     "scoreB": 31,
+     "home": "western-kentucky"
+    },
+    {
+     "season": 2024,
+     "scoreA": 21,
+     "scoreB": 49,
+     "home": "middle-tennessee"
+    },
+    {
+     "season": 2025,
+     "scoreA": 26,
+     "scoreB": 42,
+     "home": "western-kentucky"
+    }
+   ]
   },
   {
    "teams": [
@@ -1885,7 +6650,69 @@
    "streak": 1,
    "longestTeam": "utep",
    "longest": 8,
-   "longestYears": "2009-2016"
+   "longestYears": "2009-2016",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 47,
+     "scoreB": 50,
+     "home": "new-mexico-state"
+    },
+    {
+     "season": 2016,
+     "scoreA": 22,
+     "scoreB": 38,
+     "home": "utep"
+    },
+    {
+     "season": 2017,
+     "scoreA": 41,
+     "scoreB": 14,
+     "home": "new-mexico-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 27,
+     "scoreB": 20,
+     "home": "utep"
+    },
+    {
+     "season": 2019,
+     "scoreA": 44,
+     "scoreB": 35,
+     "home": "new-mexico-state"
+    },
+    {
+     "season": 2021,
+     "scoreA": 3,
+     "scoreB": 30,
+     "home": "new-mexico-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 13,
+     "scoreB": 20,
+     "home": "utep"
+    },
+    {
+     "season": 2023,
+     "scoreA": 28,
+     "scoreB": 7,
+     "home": "utep"
+    },
+    {
+     "season": 2024,
+     "scoreA": 35,
+     "scoreB": 42,
+     "home": "new-mexico-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 34,
+     "scoreB": 31,
+     "home": "utep"
+    }
+   ]
   },
   {
    "teams": [
@@ -1898,7 +6725,69 @@
    "known": false,
    "lastYear": 2025,
    "lastWinner": "army",
-   "lastScore": "Army 20, Air Force 17"
+   "lastScore": "Army 20, Air Force 17",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 31,
+     "scoreB": 12,
+     "home": "army"
+    },
+    {
+     "season": 2017,
+     "scoreA": 0,
+     "scoreB": 21,
+     "home": "air-force"
+    },
+    {
+     "season": 2018,
+     "scoreA": 14,
+     "scoreB": 17,
+     "home": "army"
+    },
+    {
+     "season": 2019,
+     "scoreA": 17,
+     "scoreB": 13,
+     "home": "air-force"
+    },
+    {
+     "season": 2020,
+     "scoreA": 7,
+     "scoreB": 10,
+     "home": "army"
+    },
+    {
+     "season": 2021,
+     "scoreA": 14,
+     "scoreB": 21,
+     "home": ""
+    },
+    {
+     "season": 2022,
+     "scoreA": 13,
+     "scoreB": 7,
+     "home": ""
+    },
+    {
+     "season": 2023,
+     "scoreA": 3,
+     "scoreB": 23,
+     "home": ""
+    },
+    {
+     "season": 2024,
+     "scoreA": 3,
+     "scoreB": 20,
+     "home": "army"
+    },
+    {
+     "season": 2025,
+     "scoreA": 17,
+     "scoreB": 20,
+     "home": "air-force"
+    }
+   ]
   },
   {
    "teams": [
@@ -1911,7 +6800,69 @@
    "known": false,
    "lastYear": 2025,
    "lastWinner": "navy",
-   "lastScore": "Navy 34, Air Force 31"
+   "lastScore": "Navy 34, Air Force 31",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 28,
+     "scoreB": 14,
+     "home": "air-force"
+    },
+    {
+     "season": 2017,
+     "scoreA": 45,
+     "scoreB": 48,
+     "home": "navy"
+    },
+    {
+     "season": 2018,
+     "scoreA": 35,
+     "scoreB": 7,
+     "home": "air-force"
+    },
+    {
+     "season": 2019,
+     "scoreA": 25,
+     "scoreB": 34,
+     "home": "navy"
+    },
+    {
+     "season": 2020,
+     "scoreA": 40,
+     "scoreB": 7,
+     "home": "air-force"
+    },
+    {
+     "season": 2021,
+     "scoreA": 23,
+     "scoreB": 3,
+     "home": "navy"
+    },
+    {
+     "season": 2022,
+     "scoreA": 13,
+     "scoreB": 10,
+     "home": "air-force"
+    },
+    {
+     "season": 2023,
+     "scoreA": 17,
+     "scoreB": 6,
+     "home": "navy"
+    },
+    {
+     "season": 2024,
+     "scoreA": 7,
+     "scoreB": 34,
+     "home": "air-force"
+    },
+    {
+     "season": 2025,
+     "scoreA": 31,
+     "scoreB": 34,
+     "home": "navy"
+    }
+   ]
   },
   {
    "teams": [
@@ -1936,7 +6887,69 @@
    "longestYears": "1969-1979",
    "bigWinTeam": "louisiana",
    "bigWinMargin": 50,
-   "bigWinText": "Louisiana, 70-20 (2020)"
+   "bigWinText": "Louisiana, 70-20 (2020)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 30,
+     "scoreB": 3,
+     "home": "ul-monroe"
+    },
+    {
+     "season": 2017,
+     "scoreA": 50,
+     "scoreB": 56,
+     "home": "louisiana"
+    },
+    {
+     "season": 2018,
+     "scoreA": 31,
+     "scoreB": 28,
+     "home": "ul-monroe"
+    },
+    {
+     "season": 2019,
+     "scoreA": 31,
+     "scoreB": 30,
+     "home": "louisiana"
+    },
+    {
+     "season": 2020,
+     "scoreA": 70,
+     "scoreB": 20,
+     "home": "ul-monroe"
+    },
+    {
+     "season": 2021,
+     "scoreA": 21,
+     "scoreB": 16,
+     "home": "louisiana"
+    },
+    {
+     "season": 2022,
+     "scoreA": 17,
+     "scoreB": 21,
+     "home": "ul-monroe"
+    },
+    {
+     "season": 2023,
+     "scoreA": 52,
+     "scoreB": 21,
+     "home": "louisiana"
+    },
+    {
+     "season": 2024,
+     "scoreA": 37,
+     "scoreB": 23,
+     "home": "ul-monroe"
+    },
+    {
+     "season": 2025,
+     "scoreA": 30,
+     "scoreB": 27,
+     "home": "louisiana"
+    }
+   ]
   },
   {
    "teams": [
@@ -1961,7 +6974,69 @@
    "longestYears": "2000-2002",
    "bigWinTeam": "appalachian-state",
    "bigWinMargin": 59,
-   "bigWinText": "App State, 59-0 (1939)"
+   "bigWinText": "App State, 59-0 (1939)",
+   "recent": [
+    {
+     "season": 2017,
+     "scoreA": 27,
+     "scoreB": 6,
+     "home": "appalachian-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 14,
+     "scoreB": 34,
+     "home": "georgia-southern"
+    },
+    {
+     "season": 2019,
+     "scoreA": 21,
+     "scoreB": 24,
+     "home": "appalachian-state"
+    },
+    {
+     "season": 2020,
+     "scoreA": 34,
+     "scoreB": 26,
+     "home": "georgia-southern"
+    },
+    {
+     "season": 2021,
+     "scoreA": 27,
+     "scoreB": 3,
+     "home": "appalachian-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 48,
+     "scoreB": 51,
+     "home": "georgia-southern"
+    },
+    {
+     "season": 2023,
+     "scoreA": 55,
+     "scoreB": 27,
+     "home": "appalachian-state"
+    },
+    {
+     "season": 2024,
+     "scoreA": 20,
+     "scoreB": 29,
+     "home": "georgia-southern"
+    },
+    {
+     "season": 2025,
+     "scoreA": 23,
+     "scoreB": 25,
+     "home": "appalachian-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 10,
+     "scoreB": 29,
+     "home": ""
+    }
+   ]
   },
   {
    "teams": [
@@ -1981,7 +7056,69 @@
    "lastScore": "Marshall 31, East Carolina 13",
    "bigWinTeam": "east-carolina",
    "bigWinMargin": 45,
-   "bigWinText": "East Carolina, 45-0 (1978)"
+   "bigWinText": "East Carolina, 45-0 (1978)",
+   "recent": [
+    {
+     "season": 2006,
+     "scoreA": 33,
+     "scoreB": 20,
+     "home": "east-carolina"
+    },
+    {
+     "season": 2007,
+     "scoreA": 7,
+     "scoreB": 26,
+     "home": "marshall"
+    },
+    {
+     "season": 2008,
+     "scoreA": 19,
+     "scoreB": 16,
+     "home": "east-carolina"
+    },
+    {
+     "season": 2009,
+     "scoreA": 21,
+     "scoreB": 17,
+     "home": "marshall"
+    },
+    {
+     "season": 2010,
+     "scoreA": 37,
+     "scoreB": 10,
+     "home": "east-carolina"
+    },
+    {
+     "season": 2011,
+     "scoreA": 27,
+     "scoreB": 34,
+     "home": "marshall"
+    },
+    {
+     "season": 2012,
+     "scoreA": 65,
+     "scoreB": 59,
+     "home": "east-carolina"
+    },
+    {
+     "season": 2013,
+     "scoreA": 28,
+     "scoreB": 59,
+     "home": "marshall"
+    },
+    {
+     "season": 2021,
+     "scoreA": 42,
+     "scoreB": 38,
+     "home": "marshall"
+    },
+    {
+     "season": 2023,
+     "scoreA": 13,
+     "scoreB": 31,
+     "home": "east-carolina"
+    }
+   ]
   },
   {
    "teams": [
@@ -2006,7 +7143,57 @@
    "longestYears": "1921-1962",
    "bigWinTeam": "ole-miss",
    "bigWinMargin": 92,
-   "bigWinText": "Ole Miss, 92-0 (1935)"
+   "bigWinText": "Ole Miss, 92-0 (1935)",
+   "recent": [
+    {
+     "season": 2006,
+     "scoreA": 25,
+     "scoreB": 28,
+     "home": "ole-miss"
+    },
+    {
+     "season": 2007,
+     "scoreA": 21,
+     "scoreB": 23,
+     "home": "memphis"
+    },
+    {
+     "season": 2008,
+     "scoreA": 24,
+     "scoreB": 41,
+     "home": "ole-miss"
+    },
+    {
+     "season": 2009,
+     "scoreA": 14,
+     "scoreB": 45,
+     "home": "memphis"
+    },
+    {
+     "season": 2014,
+     "scoreA": 3,
+     "scoreB": 24,
+     "home": "ole-miss"
+    },
+    {
+     "season": 2015,
+     "scoreA": 37,
+     "scoreB": 24,
+     "home": "memphis"
+    },
+    {
+     "season": 2016,
+     "scoreA": 28,
+     "scoreB": 48,
+     "home": "ole-miss"
+    },
+    {
+     "season": 2019,
+     "scoreA": 15,
+     "scoreB": 10,
+     "home": "memphis"
+    }
+   ]
   },
   {
    "teams": [
@@ -2016,7 +7203,39 @@
    "name": "Hawaiʻi–BYU",
    "trophy": "",
    "group": "",
-   "known": false
+   "known": false,
+   "recent": [
+    {
+     "season": 2011,
+     "scoreA": 20,
+     "scoreB": 41,
+     "home": "hawaii"
+    },
+    {
+     "season": 2012,
+     "scoreA": 0,
+     "scoreB": 47,
+     "home": "byu"
+    },
+    {
+     "season": 2017,
+     "scoreA": 20,
+     "scoreB": 30,
+     "home": "hawaii"
+    },
+    {
+     "season": 2018,
+     "scoreA": 23,
+     "scoreB": 49,
+     "home": "byu"
+    },
+    {
+     "season": 2019,
+     "scoreA": 38,
+     "scoreB": 34,
+     "home": "hawaii"
+    }
+   ]
   },
   {
    "teams": [
@@ -2041,7 +7260,69 @@
    "longestYears": "1962-1970",
    "bigWinTeam": "fresno-state",
    "bigWinMargin": 66,
-   "bigWinText": "Fresno State, 66-0 (1942)"
+   "bigWinText": "Fresno State, 66-0 (1942)",
+   "recent": [
+    {
+     "season": 2014,
+     "scoreA": 24,
+     "scoreB": 13,
+     "home": "fresno-state"
+    },
+    {
+     "season": 2015,
+     "scoreA": 7,
+     "scoreB": 21,
+     "home": "san-diego-state"
+    },
+    {
+     "season": 2016,
+     "scoreA": 3,
+     "scoreB": 17,
+     "home": "fresno-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 27,
+     "scoreB": 3,
+     "home": "san-diego-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 23,
+     "scoreB": 14,
+     "home": "fresno-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 7,
+     "scoreB": 17,
+     "home": "san-diego-state"
+    },
+    {
+     "season": 2021,
+     "scoreA": 30,
+     "scoreB": 20,
+     "home": "san-diego-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 32,
+     "scoreB": 28,
+     "home": "fresno-state"
+    },
+    {
+     "season": 2023,
+     "scoreA": 18,
+     "scoreB": 33,
+     "home": "san-diego-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 0,
+     "scoreB": 23,
+     "home": "fresno-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -2066,7 +7347,69 @@
    "longestYears": "1991-2005",
    "bigWinTeam": "fresno-state",
    "bigWinMargin": 51,
-   "bigWinText": "Fresno State, 63-12 (1999)"
+   "bigWinText": "Fresno State, 63-12 (1999)",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 49,
+     "scoreB": 23,
+     "home": "san-jose-state"
+    },
+    {
+     "season": 2016,
+     "scoreA": 16,
+     "scoreB": 14,
+     "home": "fresno-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 10,
+     "scoreB": 27,
+     "home": "san-jose-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 13,
+     "scoreB": 31,
+     "home": "fresno-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 17,
+     "scoreB": 16,
+     "home": "san-jose-state"
+    },
+    {
+     "season": 2021,
+     "scoreA": 9,
+     "scoreB": 40,
+     "home": "san-jose-state"
+    },
+    {
+     "season": 2022,
+     "scoreA": 10,
+     "scoreB": 17,
+     "home": "fresno-state"
+    },
+    {
+     "season": 2023,
+     "scoreA": 42,
+     "scoreB": 18,
+     "home": "san-jose-state"
+    },
+    {
+     "season": 2024,
+     "scoreA": 10,
+     "scoreB": 33,
+     "home": "fresno-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 14,
+     "scoreB": 41,
+     "home": "san-jose-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -2091,7 +7434,69 @@
    "longestYears": "1958-1966",
    "bigWinTeam": "texas",
    "bigWinMargin": 51,
-   "bigWinText": "Texas, 58-7 (1999)"
+   "bigWinText": "Texas, 58-7 (1999)",
+   "recent": [
+    {
+     "season": 2014,
+     "scoreA": 34,
+     "scoreB": 13,
+     "home": "texas-tech"
+    },
+    {
+     "season": 2015,
+     "scoreA": 45,
+     "scoreB": 48,
+     "home": "texas"
+    },
+    {
+     "season": 2016,
+     "scoreA": 45,
+     "scoreB": 37,
+     "home": "texas-tech"
+    },
+    {
+     "season": 2017,
+     "scoreA": 23,
+     "scoreB": 27,
+     "home": "texas"
+    },
+    {
+     "season": 2018,
+     "scoreA": 41,
+     "scoreB": 34,
+     "home": "texas-tech"
+    },
+    {
+     "season": 2019,
+     "scoreA": 49,
+     "scoreB": 24,
+     "home": "texas"
+    },
+    {
+     "season": 2020,
+     "scoreA": 63,
+     "scoreB": 56,
+     "home": "texas-tech"
+    },
+    {
+     "season": 2021,
+     "scoreA": 70,
+     "scoreB": 35,
+     "home": "texas"
+    },
+    {
+     "season": 2022,
+     "scoreA": 34,
+     "scoreB": 37,
+     "home": "texas-tech"
+    },
+    {
+     "season": 2023,
+     "scoreA": 57,
+     "scoreB": 7,
+     "home": "texas"
+    }
+   ]
   },
   {
    "teams": [
@@ -2104,7 +7509,69 @@
    "known": false,
    "lastYear": 2025,
    "lastWinner": "texas-tech",
-   "lastScore": "Texas Tech 42, Oklahoma State 0"
+   "lastScore": "Texas Tech 42, Oklahoma State 0",
+   "recent": [
+    {
+     "season": 2015,
+     "scoreA": 70,
+     "scoreB": 53,
+     "home": "texas-tech"
+    },
+    {
+     "season": 2016,
+     "scoreA": 45,
+     "scoreB": 44,
+     "home": "oklahoma-state"
+    },
+    {
+     "season": 2017,
+     "scoreA": 41,
+     "scoreB": 34,
+     "home": "texas-tech"
+    },
+    {
+     "season": 2018,
+     "scoreA": 17,
+     "scoreB": 41,
+     "home": "oklahoma-state"
+    },
+    {
+     "season": 2019,
+     "scoreA": 35,
+     "scoreB": 45,
+     "home": "texas-tech"
+    },
+    {
+     "season": 2020,
+     "scoreA": 50,
+     "scoreB": 44,
+     "home": "oklahoma-state"
+    },
+    {
+     "season": 2021,
+     "scoreA": 23,
+     "scoreB": 0,
+     "home": "texas-tech"
+    },
+    {
+     "season": 2022,
+     "scoreA": 41,
+     "scoreB": 31,
+     "home": "oklahoma-state"
+    },
+    {
+     "season": 2024,
+     "scoreA": 48,
+     "scoreB": 56,
+     "home": "oklahoma-state"
+    },
+    {
+     "season": 2025,
+     "scoreA": 0,
+     "scoreB": 42,
+     "home": "texas-tech"
+    }
+   ]
   },
   {
    "teams": [
@@ -2129,7 +7596,69 @@
    "longestYears": "1908-1941",
    "bigWinTeam": "georgia",
    "bigWinMargin": 41,
-   "bigWinText": "Georgia, 48-7 (2022)"
+   "bigWinText": "Georgia, 48-7 (2022)",
+   "recent": [
+    {
+     "season": 2014,
+     "scoreA": 35,
+     "scoreB": 38,
+     "home": "south-carolina"
+    },
+    {
+     "season": 2015,
+     "scoreA": 52,
+     "scoreB": 20,
+     "home": "georgia"
+    },
+    {
+     "season": 2016,
+     "scoreA": 28,
+     "scoreB": 14,
+     "home": "south-carolina"
+    },
+    {
+     "season": 2017,
+     "scoreA": 24,
+     "scoreB": 10,
+     "home": "georgia"
+    },
+    {
+     "season": 2018,
+     "scoreA": 41,
+     "scoreB": 17,
+     "home": "south-carolina"
+    },
+    {
+     "season": 2019,
+     "scoreA": 17,
+     "scoreB": 20,
+     "home": "georgia"
+    },
+    {
+     "season": 2020,
+     "scoreA": 45,
+     "scoreB": 16,
+     "home": "south-carolina"
+    },
+    {
+     "season": 2021,
+     "scoreA": 40,
+     "scoreB": 13,
+     "home": "georgia"
+    },
+    {
+     "season": 2022,
+     "scoreA": 48,
+     "scoreB": 7,
+     "home": "south-carolina"
+    },
+    {
+     "season": 2023,
+     "scoreA": 24,
+     "scoreB": 14,
+     "home": "georgia"
+    }
+   ]
   },
   {
    "teams": [
@@ -2154,7 +7683,33 @@
    "longestYears": "1920-1954",
    "bigWinTeam": "georgia",
    "bigWinMargin": 55,
-   "bigWinText": "Georgia, 55-0 (1920)"
+   "bigWinText": "Georgia, 55-0 (1920)",
+   "recent": [
+    {
+     "season": 2013,
+     "scoreA": 38,
+     "scoreB": 35,
+     "home": "clemson"
+    },
+    {
+     "season": 2014,
+     "scoreA": 21,
+     "scoreB": 45,
+     "home": "georgia"
+    },
+    {
+     "season": 2021,
+     "scoreA": 3,
+     "scoreB": 10,
+     "home": ""
+    },
+    {
+     "season": 2024,
+     "scoreA": 3,
+     "scoreB": 34,
+     "home": ""
+    }
+   ]
   },
   {
    "teams": [
@@ -2179,7 +7734,39 @@
    "longestYears": "1971-1977",
    "bigWinTeam": "florida",
    "bigWinMargin": 40,
-   "bigWinText": "Florida, 46-6 (1940)"
+   "bigWinText": "Florida, 46-6 (1940)",
+   "recent": [
+    {
+     "season": 2008,
+     "scoreA": 3,
+     "scoreB": 26,
+     "home": "florida"
+    },
+    {
+     "season": 2013,
+     "scoreA": 21,
+     "scoreB": 16,
+     "home": "miami"
+    },
+    {
+     "season": 2019,
+     "scoreA": 20,
+     "scoreB": 24,
+     "home": ""
+    },
+    {
+     "season": 2024,
+     "scoreA": 41,
+     "scoreB": 17,
+     "home": "florida"
+    },
+    {
+     "season": 2025,
+     "scoreA": 26,
+     "scoreB": 7,
+     "home": "miami"
+    }
+   ]
   },
   {
    "teams": [
@@ -2204,7 +7791,69 @@
    "longestYears": "1972-1987",
    "bigWinTeam": "virginia",
    "bigWinMargin": 45,
-   "bigWinText": "Virginia, 45-0 (1997)"
+   "bigWinText": "Virginia, 45-0 (1997)",
+   "recent": [
+    {
+     "season": 2006,
+     "scoreA": 28,
+     "scoreB": 26,
+     "home": "virginia"
+    },
+    {
+     "season": 2007,
+     "scoreA": 17,
+     "scoreB": 18,
+     "home": "maryland"
+    },
+    {
+     "season": 2008,
+     "scoreA": 0,
+     "scoreB": 31,
+     "home": "virginia"
+    },
+    {
+     "season": 2009,
+     "scoreA": 9,
+     "scoreB": 20,
+     "home": "maryland"
+    },
+    {
+     "season": 2010,
+     "scoreA": 42,
+     "scoreB": 23,
+     "home": "virginia"
+    },
+    {
+     "season": 2011,
+     "scoreA": 13,
+     "scoreB": 31,
+     "home": "maryland"
+    },
+    {
+     "season": 2012,
+     "scoreA": 27,
+     "scoreB": 20,
+     "home": "virginia"
+    },
+    {
+     "season": 2013,
+     "scoreA": 27,
+     "scoreB": 26,
+     "home": "maryland"
+    },
+    {
+     "season": 2023,
+     "scoreA": 42,
+     "scoreB": 14,
+     "home": "maryland"
+    },
+    {
+     "season": 2024,
+     "scoreA": 27,
+     "scoreB": 13,
+     "home": "virginia"
+    }
+   ]
   },
   {
    "teams": [
@@ -2229,7 +7878,33 @@
    "longestYears": "1922-1938",
    "bigWinTeam": "penn-state",
    "bigWinMargin": 59,
-   "bigWinText": "Penn State, 59-0 (1903)"
+   "bigWinText": "Penn State, 59-0 (1903)",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 39,
+     "scoreB": 42,
+     "home": "pittsburgh"
+    },
+    {
+     "season": 2017,
+     "scoreA": 33,
+     "scoreB": 14,
+     "home": "penn-state"
+    },
+    {
+     "season": 2018,
+     "scoreA": 51,
+     "scoreB": 6,
+     "home": "pittsburgh"
+    },
+    {
+     "season": 2019,
+     "scoreA": 17,
+     "scoreB": 10,
+     "home": "penn-state"
+    }
+   ]
   },
   {
    "teams": [
@@ -2242,7 +7917,69 @@
    "known": false,
    "lastYear": 2025,
    "lastWinner": "boston-college",
-   "lastScore": "Boston College 34, Syracuse 12"
+   "lastScore": "Boston College 34, Syracuse 12",
+   "recent": [
+    {
+     "season": 2016,
+     "scoreA": 20,
+     "scoreB": 28,
+     "home": "boston-college"
+    },
+    {
+     "season": 2017,
+     "scoreA": 42,
+     "scoreB": 14,
+     "home": "syracuse"
+    },
+    {
+     "season": 2018,
+     "scoreA": 21,
+     "scoreB": 42,
+     "home": "boston-college"
+    },
+    {
+     "season": 2019,
+     "scoreA": 58,
+     "scoreB": 27,
+     "home": "syracuse"
+    },
+    {
+     "season": 2020,
+     "scoreA": 16,
+     "scoreB": 13,
+     "home": "syracuse"
+    },
+    {
+     "season": 2021,
+     "scoreA": 6,
+     "scoreB": 21,
+     "home": "syracuse"
+    },
+    {
+     "season": 2022,
+     "scoreA": 23,
+     "scoreB": 32,
+     "home": "boston-college"
+    },
+    {
+     "season": 2023,
+     "scoreA": 17,
+     "scoreB": 10,
+     "home": "syracuse"
+    },
+    {
+     "season": 2024,
+     "scoreA": 37,
+     "scoreB": 31,
+     "home": "boston-college"
+    },
+    {
+     "season": 2025,
+     "scoreA": 34,
+     "scoreB": 12,
+     "home": "syracuse"
+    }
+   ]
   },
   {
    "teams": [
@@ -2267,7 +8004,45 @@
    "longestYears": "1943-1958",
    "bigWinTeam": "nebraska",
    "bigWinMargin": 62,
-   "bigWinText": "Nebraska, 69-7 (1997)"
+   "bigWinText": "Nebraska, 69-7 (1997)",
+   "recent": [
+    {
+     "season": 2006,
+     "scoreA": 7,
+     "scoreB": 21,
+     "home": "oklahoma"
+    },
+    {
+     "season": 2008,
+     "scoreA": 28,
+     "scoreB": 62,
+     "home": "oklahoma"
+    },
+    {
+     "season": 2009,
+     "scoreA": 10,
+     "scoreB": 3,
+     "home": "nebraska"
+    },
+    {
+     "season": 2010,
+     "scoreA": 20,
+     "scoreB": 23,
+     "home": ""
+    },
+    {
+     "season": 2021,
+     "scoreA": 16,
+     "scoreB": 23,
+     "home": "oklahoma"
+    },
+    {
+     "season": 2022,
+     "scoreA": 14,
+     "scoreB": 49,
+     "home": "nebraska"
+    }
+   ]
   },
   {
    "teams": [
@@ -2292,7 +8067,63 @@
    "longestYears": "1968-1985",
    "bigWinTeam": "nebraska",
    "bigWinMargin": 59,
-   "bigWinText": "Nebraska, 59-0 (1981)"
+   "bigWinText": "Nebraska, 59-0 (1981)",
+   "recent": [
+    {
+     "season": 2006,
+     "scoreA": 14,
+     "scoreB": 37,
+     "home": "nebraska"
+    },
+    {
+     "season": 2007,
+     "scoreA": 65,
+     "scoreB": 51,
+     "home": "colorado"
+    },
+    {
+     "season": 2008,
+     "scoreA": 31,
+     "scoreB": 40,
+     "home": "nebraska"
+    },
+    {
+     "season": 2009,
+     "scoreA": 20,
+     "scoreB": 28,
+     "home": "colorado"
+    },
+    {
+     "season": 2010,
+     "scoreA": 17,
+     "scoreB": 45,
+     "home": "nebraska"
+    },
+    {
+     "season": 2018,
+     "scoreA": 33,
+     "scoreB": 28,
+     "home": "nebraska"
+    },
+    {
+     "season": 2019,
+     "scoreA": 34,
+     "scoreB": 31,
+     "home": "colorado"
+    },
+    {
+     "season": 2023,
+     "scoreA": 36,
+     "scoreB": 14,
+     "home": "colorado"
+    },
+    {
+     "season": 2024,
+     "scoreA": 10,
+     "scoreB": 28,
+     "home": "nebraska"
+    }
+   ]
   },
   {
    "teams": [
@@ -2317,7 +8148,33 @@
    "longestYears": "1983-2025",
    "bigWinTeam": "lsu",
    "bigWinMargin": 62,
-   "bigWinText": "LSU, 62-0 (1958)"
+   "bigWinText": "LSU, 62-0 (1958)",
+   "recent": [
+    {
+     "season": 2006,
+     "scoreA": 7,
+     "scoreB": 49,
+     "home": "lsu"
+    },
+    {
+     "season": 2007,
+     "scoreA": 9,
+     "scoreB": 34,
+     "home": "tulane"
+    },
+    {
+     "season": 2008,
+     "scoreA": 10,
+     "scoreB": 35,
+     "home": "lsu"
+    },
+    {
+     "season": 2009,
+     "scoreA": 0,
+     "scoreB": 42,
+     "home": "lsu"
+    }
+   ]
   }
  ],
  "groups": [

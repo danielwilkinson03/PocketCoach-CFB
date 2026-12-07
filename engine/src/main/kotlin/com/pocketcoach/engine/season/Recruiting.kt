@@ -55,7 +55,7 @@ class Prospect(
     var userNil: Int = 0,
     /** Best rival total offer (school pay plus NIL) per year, in $K. */
     var topRivalNil: Int = 0,
-    /** The user's yearly revenue-share (school pay) offer in $K, on top of [userNil] (save version 20+). */
+    /** The user's yearly revenue-share (school pay) offer in $K, on top of [userNil] (save version 23+). */
     var userRev: Int = 0,
     val transfer: Boolean = false,
     val fromTeam: String = "",

@@ -364,6 +364,7 @@ object Media {
             (c.schedule.filter { it.involves(c.userTeamId) && !it.played && it.week >= c.week }.minOfOrNull { it.week } ?: c.week)
         if (a.quote.isNotBlank()) {
             c.news.add(0, "${c.userTeam.school} ${c.role.label}: \"${a.quote}\"")
+            Fans.onQuote(c, a)
             News.yourTeam(c, "\"${a.quote}\"", "${c.userTeam.school}'s ${c.role.longLabel.lowercase()} at the podium, asked: ${q.text}")
         }
         if (press.done) c.media.press = null

@@ -1,8 +1,12 @@
 package com.pocketcoach.engine.season
 
 import com.pocketcoach.engine.model.Role
-import kotlinx.serialization.SerialName
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
 
 /** What kind of game a logged game was. */
 @Serializable
@@ -11,34 +15,57 @@ enum class CoachGameKind(val label: String) {
 }
 
 /**
- * One game you coached, kept for your coach profile (save version 14+). Short names keep saves small:
- * a 30-year career is about 400 of these.
+ * One game you coached, kept for your coach profile. Saved as one short delimited string ([CoachGamePacked]) to keep
+ * saves small: a 30-year career is about 400 of these.
  */
-@Serializable
+@Serializable(with = CoachGamePacked::class)
 class CoachGame(
-    @SerialName("s") val season: Int,
-    @SerialName("w") val week: Int,
+    val season: Int,
+    val week: Int,
     /** Your school that day. */
-    @SerialName("t") val teamId: String,
-    @SerialName("r") val role: Role,
-    @SerialName("o") val oppId: String,
+    val teamId: String,
+    val role: Role,
+    val oppId: String,
     /** Real name of an FCS opponent (the game plays them as a generic FCS team). */
-    @SerialName("on") val oppName: String = "",
-    @SerialName("pf") val pf: Int,
-    @SerialName("pa") val pa: Int,
+    val oppName: String = "",
+    val pf: Int,
+    val pa: Int,
     /** 0 = home, 1 = away, 2 = neutral site. */
-    @SerialName("at") val site: Int,
+    val site: Int,
     /** AP-style ranks going into the game (0 = unranked). */
-    @SerialName("ur") val ourRank: Int = 0,
-    @SerialName("or") val oppRank: Int = 0,
-    @SerialName("k") val kind: CoachGameKind = CoachGameKind.REGULAR,
-    @SerialName("l") val label: String = "",
-    @SerialName("c") val conference: Boolean = false,
-    @SerialName("rv") val rivalry: Boolean = false,
+    val ourRank: Int = 0,
+    val oppRank: Int = 0,
+    val kind: CoachGameKind = CoachGameKind.REGULAR,
+    val label: String = "",
+    val conference: Boolean = false,
+    val rivalry: Boolean = false,
 ) {
     val won get() = pf > pa
     val score get() = "$pf-$pa"
     val siteWord get() = when (site) { 0 -> "vs"; 1 -> "at"; else -> "vs" }
+}
+
+/** Packs a [CoachGame] as "season|week|team|role|opp|pf|pa|site|ourRank|oppRank|kind|conf|rivalry|label|fcsName". */
+object CoachGamePacked : KSerializer<CoachGame> {
+    override val descriptor = PrimitiveSerialDescriptor("CoachGame", PrimitiveKind.STRING)
+    private fun clean(s: String) = s.replace('|', '/')
+    override fun serialize(encoder: Encoder, value: CoachGame) = encoder.encodeString(
+        listOf(
+            value.season, value.week, value.teamId, value.role.name, value.oppId, value.pf, value.pa, value.site,
+            value.ourRank, value.oppRank, value.kind.ordinal, if (value.conference) 1 else 0, if (value.rivalry) 1 else 0,
+            clean(value.label), clean(value.oppName),
+        ).joinToString("|").trimEnd('|'),
+    )
+    override fun deserialize(decoder: Decoder): CoachGame {
+        val f = decoder.decodeString().split('|')
+        fun at(i: Int) = f.getOrElse(i) { "" }
+        return CoachGame(
+            season = at(0).toInt(), week = at(1).toInt(), teamId = at(2), role = Role.valueOf(at(3)), oppId = at(4),
+            pf = at(5).toInt(), pa = at(6).toInt(), site = at(7).toInt(), ourRank = at(8).toInt(), oppRank = at(9).toInt(),
+            kind = CoachGameKind.entries[at(10).toInt()], conference = at(11) == "1", rivalry = at(12) == "1",
+            label = at(13), oppName = at(14),
+        )
+    }
 }
 
 @Serializable

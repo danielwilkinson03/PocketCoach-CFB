@@ -43,6 +43,7 @@ import com.pocketcoach.engine.season.Boosters
 import com.pocketcoach.engine.season.Career
 import com.pocketcoach.engine.season.Prospect
 import com.pocketcoach.engine.season.RecruitAction
+import com.pocketcoach.engine.season.RecruitOrigin
 import com.pocketcoach.engine.season.Recruiting
 import com.pocketcoach.engine.season.RecruitingTrail
 
@@ -65,7 +66,12 @@ fun ProspectRow(c: Career, p: Prospect, onClick: () -> Unit) {
                 StarDots(p.stars)
                 HGap(8.dp)
                 Text(
-                    if (p.transfer) "Transfer from ${c.info(p.fromTeam).abbr}" else "${p.state} · No. ${p.nationalRank} · ovr ${Recruiting.rangeText(p)}",
+                    when {
+                        p.transfer -> "Transfer from ${c.info(p.fromTeam).abbr}"
+                        p.juco -> "JUCO · ${p.state} · No. ${p.originRank} JUCO · ovr ${Recruiting.rangeText(p)}"
+                        p.international -> "${p.originTag()} · age ${p.age} · ovr ${Recruiting.rangeText(p)}"
+                        else -> "${p.state} · No. ${p.nationalRank} · ovr ${Recruiting.rangeText(p)}"
+                    },
                     style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -101,11 +107,12 @@ fun RecruitTab(vm: AppViewModel, c: Career) {
     var showBoard by rememberSaveable { mutableStateOf(true) }
     var pos by rememberSaveable { mutableStateOf<String?>(null) }
     var minStars by rememberSaveable { mutableIntStateOf(0) }
-    val list = remember(v, showBoard, pos, minStars) {
+    var origin by rememberSaveable { mutableStateOf<String?>(null) }
+    val list = remember(v, showBoard, pos, minStars, origin) {
         val base = if (showBoard) st.board.mapNotNull { id -> st.prospects.firstOrNull { it.id == id } }
         else st.prospects.filter { !it.transfer && it.committedTo == null }
-        base.filter { (pos == null || it.position.name == pos) && it.stars >= minStars && (showBoard || Recruiting.ownsPosition(c.role, it.position)) }
-            .sortedWith(compareByDescending<Prospect> { it.committedTo == c.userTeamId }.thenBy { it.nationalRank })
+        base.filter { (pos == null || it.position.name == pos) && it.stars >= minStars && (origin == null || it.origin.name == origin) && (showBoard || Recruiting.ownsPosition(c.role, it.position)) }
+            .sortedWith(compareByDescending<Prospect> { it.committedTo == c.userTeamId }.thenBy { it.listRank() })
             .take(150)
     }
     val commits = st.prospects.filter { it.committedTo == c.userTeamId && !it.transfer }
@@ -138,6 +145,8 @@ fun RecruitTab(vm: AppViewModel, c: Career) {
             MiniChip("All", pos == null, Modifier) { pos = null }
             Position.entries.forEach { p -> MiniChip(p.label, pos == p.name, Modifier) { pos = if (pos == p.name) null else p.name } }
             MiniChip("4-star and up", minStars == 4, Modifier) { minStars = if (minStars == 4) 0 else 4 }
+            MiniChip("JUCO", origin == RecruitOrigin.JUCO.name, Modifier) { origin = if (origin == RecruitOrigin.JUCO.name) null else RecruitOrigin.JUCO.name }
+            MiniChip("International", origin == RecruitOrigin.INTERNATIONAL.name, Modifier) { origin = if (origin == RecruitOrigin.INTERNATIONAL.name) null else RecruitOrigin.INTERNATIONAL.name }
         }
         LazyColumn(Modifier.weight(1f)) {
             if (st.weekLog.isNotEmpty() || c.role != Role.HC) item {
@@ -175,7 +184,11 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
     var nilK by remember(p.id) { mutableIntStateOf(if (p.userNil > 0) p.userNil else Recruiting.suggestedNil(p)) }
     val accent = LocalAccent.current
     val sub = if (p.transfer) "${p.position.label} · transfer from ${c.info(p.fromTeam).school} · ${p.player.classLabel}"
-    else "${p.position.label} · ${p.player.height / 12}'${p.player.height % 12}\" ${p.player.weight} · ${p.state} · No. ${p.nationalRank} nationally"
+    else "${p.position.label} · ${p.player.height / 12}'${p.player.height % 12}\" ${p.player.weight} · " + when {
+        p.juco -> "JUCO ${p.player.year.label} · No. ${p.originRank} JUCO"
+        p.international -> "${p.country} · age ${p.age}"
+        else -> "${p.state} · No. ${p.nationalRank} nationally"
+    }
     Column(Modifier.fillMaxSize()) {
         ScreenHeader(p.name, onBack = { vm.go(back) }, subtitle = sub)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -190,11 +203,12 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
                     }
                 }
             }
+            p.background()?.let { Text(it, style = FoType.small.copy(color = Fo.Text2)) }
             if (!p.transfer) {
                 val hs = RecruitingTrail.highSchool(c, p)
                 val pipe = RecruitingTrail.pipeline(c, p.state)
                 val tags = listOfNotNull(
-                    "$hs, ${p.state}",
+                    if (p.origin == RecruitOrigin.HIGH_SCHOOL) "$hs, ${p.state}" else null,
                     if (RecruitingTrail.isFeeder(c, p)) "feeder school" else null,
                     if (pipe >= 15) "${RecruitingTrail.pipelineLabel(pipe).lowercase()} ${p.state} pipeline" else null,
                     if (p.campAttended) "came to your camp" else null,
@@ -337,7 +351,7 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
                         SmallButton("+", Modifier.width(52.dp)) { nilK += step(nilK) }
                     }
                     if (p.topRivalNil > 0) Text("Best rival offer about ${Recruiting.money(p.topRivalNil)} / yr.", style = FoType.small, modifier = Modifier.padding(top = 6.dp))
-                    Text("High school deals run 3 years, transfers 1 year. They count against your NIL pool.", style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp))
+                    Text("High school deals run 3 years, JUCO deals until his eligibility ends, transfers 1 year. They count against your NIL pool.", style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp))
                     if (inBoard) { Gap(10.dp); SmallButton("Remove from board", Modifier.fillMaxWidth()) { vm.update { Recruiting.removeFromBoard(it, p) } } }
                 }
             }

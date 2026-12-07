@@ -84,7 +84,12 @@ object SaveCodec {
         // 21 -> 22: injury types, concussions, knocks (Player.injuryType/concussions/knock) and this week's
         // play-or-sit calls (WeekPrep.injuryCalls). All default to empty; an old injury shows as "Undisclosed".
         { it },
-        // 22 -> 23: booster wishes count (Booster.mood, wishResult, target, walkedAway, yearsGiving and
+        // 22 -> 23: junior college and international recruits (Prospect.origin and friends default to a high
+        // schooler). If this cycle's class is still open, its JUCO and international prospects are added on first use.
+        { it },
+        // 23 -> 24: job interviews. Offers already in the save have no "status" and default to firm offers.
+        { it },
+        // 24 -> 25: booster wishes count (Booster.mood, wishResult, target, walkedAway, yearsGiving and
         // RecruitingState.bonusNextK). All default to a neutral booster with this season's wish still open.
         { it },
     )

@@ -394,6 +394,7 @@ fun PreGameScreen(vm: AppViewModel) {
             val crowd = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.crowd(c, game, wx) }
             Gap(6.dp)
             ConditionsCard(wx, crowd, userHome = game.homeId == c.userTeamId, neutral = game.neutral)
+            BigGameBanner(c, game, vm.version, null)
             RivalryBanner(c, c.userTeamId, opp.id, game.rivalry)
             InjuryLine(vm, c, opp.id)
             SectionLabel("How much do you want to play?")

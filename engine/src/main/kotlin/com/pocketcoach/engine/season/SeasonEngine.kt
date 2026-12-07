@@ -99,6 +99,7 @@ object SeasonEngine {
         Recruiting.state(c).let { st -> st.hoursPerWeek = (if (c.role == Role.HC) 50 else 25) + Staff.recruitingHours(c); st.hoursLeft = st.hoursPerWeek }
         updateRankings(c)
         News.seasonStart(c)
+        Atmosphere.announce(c)
         Media.mediaDays(c)
         c.news.add(0, "${c.season} season begins. ${c.userTeam.school} is ${rankText(c, c.userTeamId)} in the preseason poll.")
     }
@@ -214,9 +215,10 @@ object SeasonEngine {
 
     /**
      * Version of the rules that build the two teams for your game (computer rosters that age year to year,
-     * opponents' game-day energy, 3: opponents' injury report). A game in progress from older rules would replay differently, so it restarts.
+     * opponents' game-day energy, 3: big-game crowds and prime-time kickoffs, 4: opponents' injury report). A game in
+     * progress from older rules would replay differently, so it restarts.
      */
-    const val TEAM_RULES = 3
+    const val TEAM_RULES = 4
 
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
     fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {
@@ -284,6 +286,7 @@ object SeasonEngine {
             c.hotSeat = (c.hotSeat + if (won) -2 else 4).coerceIn(0, 100)
             c.chemistry = (c.chemistry + if (won) 3 else -2).coerceIn(0, 100)
         }
+        Atmosphere.afterUserGame(c, game, won).forEach { c.news.add(0, it) }
         val line = TopPlays.gameLine(c, game)
         val userClips = sim.highlights(3).mapNotNull { r -> Clip.of(r, sim, c.season, c.week, line, userGame = true, id = clipId(c, r.index)) }
         endWeek(c, userClips, hurtToday)
@@ -368,6 +371,7 @@ object SeasonEngine {
                 if (c.phase == SeasonPhase.POSTSEASON && c.userGameThisWeek() == null) Postseason.simRestOfPostseason(c)
             }
         }
+        Atmosphere.announce(c)
         return true
     }
 

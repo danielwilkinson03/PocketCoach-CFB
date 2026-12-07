@@ -219,6 +219,8 @@ def main(raw_dir):
               f"{drive['start']['clock']}, {by_id[poss]['abbr']} ball on {start['ballOn']}, {start['down']}&{start['distance']}, "
               f"TO h{tos[home_id]} a{tos[away_id]}{' OT2' if ot_second else ''}; players {[len(v) for v in rosters.values()]}; "
               f"real {len(real)} plays")
+    # The list in the app runs oldest to newest.
+    out.sort(key=lambda x: x["date"])
     with open(os.path.join(PACK, "historic.json"), "w") as f:
         json.dump({"note": "Historic Moments: famous games from ESPN play-by-play (see tools/datapack/build_historic.py).", "games": out}, f, indent=1)
     print(f"wrote {len(out)} games")

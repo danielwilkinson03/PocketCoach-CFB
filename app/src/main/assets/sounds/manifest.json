@@ -142,7 +142,7 @@
    "title": "Drum Cadence (6-8 time) - Concert Band - United States Air Force Heritage of America Band"
   },
   {
-   "author": "Unknown authorUnknown author",
+   "author": "Unknown",
    "file": "band/cadence_a.ogg",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:Drum_-_Cadence_A.ogg",
@@ -156,7 +156,7 @@
    "title": "Drum Cadence - Ceremonial Brass - United States Air Force Band"
   },
   {
-   "author": "Composition: Forest Ray[3]; Performance: United States Air Force Band of the Rockies, Concert Band; Recording: United St",
+   "author": "Composition: Forest Ray; Performance: United States Air Force Band of the Rockies, Concert Band; Recording: United St",
    "file": "fight/air-force.ogg",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:Falcon_Fight_-_Concert_Band_-_United_States_Air_Force_Band_of_the_Rockies.mp3",
@@ -205,7 +205,7 @@
    "title": "Ramblin' Wreck from Georgia Tech"
   },
   {
-   "author": "Elliot Shaw &amp; Quartette",
+   "author": "Elliot Shaw & Quartette",
    "file": "fight/purdue.ogg",
    "license": "Public domain",
    "source": "https://commons.wikimedia.org/wiki/File:Hail_Purdue_(1921_sound_recording).flac",
@@ -274,7 +274,7 @@
  "fight": {
   "air-force": {
    "file": "fight/air-force.ogg",
-   "performer": "Composition: Forest Ray[3]; Performance: United States Air Force Band of the Rockies, Concert Band; Recording: United St",
+   "performer": "Composition: Forest Ray; Performance: United States Air Force Band of the Rockies, Concert Band; Recording: United St",
    "title": "Falcon Fight"
   },
   "army": {
@@ -324,7 +324,7 @@
   },
   "purdue": {
    "file": "fight/purdue.ogg",
-   "performer": "Elliot Shaw &amp; Quartette",
+   "performer": "Elliot Shaw & Quartette",
    "title": "Hail Purdue!"
   },
   "washington": {

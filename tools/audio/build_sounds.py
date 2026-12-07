@@ -6,6 +6,7 @@ Runs on GitHub's build servers (audio-refresh/* branches): the cloud sandbox can
 Internet Archive. Needs ffmpeg. Only free files are accepted: public domain, CC0, CC BY or CC BY-SA.
 Raw downloads go to a temp folder and are never committed.
 """
+import html
 import json
 import os
 import re
@@ -67,7 +68,7 @@ def commons_info(title):
     if not ii:
         return None
     meta = ii.get("extmetadata") or {}
-    clean = lambda k: re.sub(r"<[^>]+>", "", (meta.get(k) or {}).get("value") or "").strip()  # noqa: E731
+    clean = lambda k: re.sub(r"\[\d+\]", "", html.unescape(re.sub(r"<[^>]+>", "", (meta.get(k) or {}).get("value") or ""))).strip()  # noqa: E731
     return {"url": ii["url"], "license": clean("LicenseShortName"), "author": clean("Artist")[:120] or "Unknown",
             "source": ii.get("descriptionurl") or ""}
 

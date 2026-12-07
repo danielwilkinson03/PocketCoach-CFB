@@ -57,7 +57,7 @@ class DisciplineEntry(val season: Int, val week: Int, val text: String, val play
 @Serializable
 class LegalCase(val playerId: Int, var weeksLeft: Int, val serious: Boolean)
 
-/** Discipline and academics for your team (save version 16+). */
+/** Discipline and academics for your team (save version 17+). */
 @Serializable
 class DisciplineState(
     var case: DisciplineCase? = null,

@@ -1,0 +1,5186 @@
+{
+ "id": "boise_nevada_2010",
+ "event": "303302440",
+ "date": "2010-11-27T03:15Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "2440",
+   "homeAway": "home",
+   "score": "34",
+   "team": "Nevada Wolf Pack"
+  },
+  {
+   "id": "68",
+   "homeAway": "away",
+   "score": "31",
+   "team": "Boise State Broncos"
+  }
+ ],
+ "venue": "Mackay Stadium",
+ "attendance": 0,
+ "boxscore": [
+  {
+   "team": {
+    "id": "68",
+    "uid": "s:20~l:23~t:68",
+    "slug": "boise-state-broncos",
+    "location": "Boise State",
+    "name": "Broncos",
+    "abbreviation": "BSU",
+    "displayName": "Boise State Broncos",
+    "shortDisplayName": "Boise St",
+    "color": "0033a0",
+    "alternateColor": "d64309",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/68.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Boise State Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "232560",
+        "uid": "s:20~l:23~a:232560",
+        "guid": "250dcf37-c94c-a9d5-8d0c-b2acb8dfe800",
+        "firstName": "Kellen",
+        "lastName": "Moore",
+        "displayName": "Kellen Moore",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232560/kellen-moore",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "20/31",
+        "348",
+        "11.2",
+        "2",
+        "0",
+        "86.5"
+       ]
+      }
+     ],
+     "totals": [
+      "20/31",
+      "348",
+      "11.2",
+      "2",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Boise State Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "232567",
+        "uid": "s:20~l:23~a:232567",
+        "guid": "b0123ddf-c88b-6316-b619-b0f22ff610e3",
+        "firstName": "Doug",
+        "lastName": "Martin",
+        "displayName": "Doug Martin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232567/doug-martin",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "24",
+        "152",
+        "6.3",
+        "2",
+        "51"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "197223",
+        "uid": "s:20~l:23~a:197223",
+        "guid": "5189c37c-7ee6-45d3-c90d-440fdf4e1b95",
+        "firstName": "Jeremy",
+        "lastName": "Avery",
+        "displayName": "Jeremy Avery",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/197223/jeremy-avery",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "4",
+        "1.0",
+        "0",
+        "3"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "232560",
+        "uid": "s:20~l:23~a:232560",
+        "guid": "250dcf37-c94c-a9d5-8d0c-b2acb8dfe800",
+        "firstName": "Kellen",
+        "lastName": "Moore",
+        "displayName": "Kellen Moore",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232560/kellen-moore",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "-11",
+        "-5.5",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "30",
+      "145",
+      "4.8",
+      "2",
+      "51"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Boise State Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "232582",
+        "uid": "s:20~l:23~a:232582",
+        "guid": "8dc1f1c8-487c-13f7-bf2b-ee7743970621",
+        "firstName": "Titus",
+        "lastName": "Young",
+        "displayName": "Titus Young",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232582/titus-young",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "129",
+        "21.5",
+        "1",
+        "53"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "232567",
+        "uid": "s:20~l:23~a:232567",
+        "guid": "b0123ddf-c88b-6316-b619-b0f22ff610e3",
+        "firstName": "Doug",
+        "lastName": "Martin",
+        "displayName": "Doug Martin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232567/doug-martin",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "78",
+        "26.0",
+        "1",
+        "79"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "232571",
+        "uid": "s:20~l:23~a:232571",
+        "guid": "4583195e-c079-b62b-6656-4d0762b30cb3",
+        "firstName": "Austin",
+        "lastName": "Pettis",
+        "displayName": "Austin Pettis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232571/austin-pettis",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "65",
+        "13.0",
+        "0",
+        "25"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "197223",
+        "uid": "s:20~l:23~a:197223",
+        "guid": "5189c37c-7ee6-45d3-c90d-440fdf4e1b95",
+        "firstName": "Jeremy",
+        "lastName": "Avery",
+        "displayName": "Jeremy Avery",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/197223/jeremy-avery",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "32",
+        "16.0",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "232563",
+        "uid": "s:20~l:23~a:232563",
+        "guid": "e4ceeed3-8339-81a9-c0ad-3591d4d29af9",
+        "firstName": "Mitch",
+        "lastName": "Burroughs",
+        "displayName": "Mitch Burroughs",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232563/mitch-burroughs",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "26",
+        "13.0",
+        "0",
+        "17"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "232558",
+        "uid": "s:20~l:23~a:232558",
+        "guid": "593169e0-08e2-6d13-ff60-87c4fefd34bb",
+        "firstName": "Dan",
+        "lastName": "Paul",
+        "displayName": "Dan Paul",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232558/dan-paul",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "13",
+        "13.0",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "483477",
+        "uid": "s:20~l:23~a:483477",
+        "guid": "c8e959bf-487a-cee3-7811-b0a4de31628b",
+        "firstName": "Gabe",
+        "lastName": "Linehan",
+        "displayName": "Gabe Linehan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483477/gabe-linehan",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "0",
+        "5"
+       ]
+      }
+     ],
+     "totals": [
+      "20",
+      "348",
+      "17.4",
+      "2",
+      "79"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Boise State Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "378312",
+        "uid": "s:20~l:23~a:378312",
+        "guid": "8a340122-c0a6-7559-ec25-58c15089a531",
+        "firstName": "George",
+        "lastName": "Iloka",
+        "displayName": "George Iloka",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/378312/george-iloka",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Boise State Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "232582",
+        "uid": "s:20~l:23~a:232582",
+        "guid": "8dc1f1c8-487c-13f7-bf2b-ee7743970621",
+        "firstName": "Titus",
+        "lastName": "Young",
+        "displayName": "Titus Young",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232582/titus-young",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "132",
+        "26.4",
+        "45",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "132",
+      "26.4",
+      "45",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Boise State Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "378358",
+        "uid": "s:20~l:23~a:378358",
+        "guid": "1ab6f519-e1a9-b2e2-4dfa-e693532289a6",
+        "firstName": "Chris",
+        "lastName": "Potter",
+        "displayName": "Chris Potter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/378358/chris-potter",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "28",
+        "28.0",
+        "28",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "232563",
+        "uid": "s:20~l:23~a:232563",
+        "guid": "e4ceeed3-8339-81a9-c0ad-3591d4d29af9",
+        "firstName": "Mitch",
+        "lastName": "Burroughs",
+        "displayName": "Mitch Burroughs",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232563/mitch-burroughs",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "28",
+      "28.0",
+      "28",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Boise State Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "184038",
+        "uid": "s:20~l:23~a:184038",
+        "guid": "9dbf6c8d-b58d-5c35-4aca-cab0a7378352",
+        "firstName": "Kyle",
+        "lastName": "Brotzman",
+        "displayName": "Kyle Brotzman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/184038/kyle-brotzman",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/3",
+        "33.3",
+        "33",
+        "4/4",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "1/3",
+      "33.3",
+      "33",
+      "4/4",
+      "7"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Boise State Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "184038",
+        "uid": "s:20~l:23~a:184038",
+        "guid": "9dbf6c8d-b58d-5c35-4aca-cab0a7378352",
+        "firstName": "Kyle",
+        "lastName": "Brotzman",
+        "displayName": "Kyle Brotzman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/184038/kyle-brotzman",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "141",
+        "47.0",
+        "0",
+        "0",
+        "50"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "232560",
+        "uid": "s:20~l:23~a:232560",
+        "guid": "250dcf37-c94c-a9d5-8d0c-b2acb8dfe800",
+        "firstName": "Kellen",
+        "lastName": "Moore",
+        "displayName": "Kellen Moore",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232560/kellen-moore",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "36",
+        "36.0",
+        "0",
+        "0",
+        "36"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "177",
+      "44.3",
+      "0",
+      "0",
+      "50"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "2440",
+    "uid": "s:20~l:23~t:2440",
+    "slug": "nevada-wolf-pack",
+    "location": "Nevada",
+    "name": "Wolf Pack",
+    "abbreviation": "NEV",
+    "displayName": "Nevada Wolf Pack",
+    "shortDisplayName": "Nevada",
+    "color": "041e42",
+    "alternateColor": "8a8d8f",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2440.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Nevada Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "183575",
+        "uid": "s:20~l:23~a:183575",
+        "guid": "a6e4b09b-982b-2a71-bcaa-53b48324f314",
+        "firstName": "Colin",
+        "lastName": "Kaepernick",
+        "displayName": "Colin Kaepernick",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/183575/colin-kaepernick",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "19/35",
+        "259",
+        "7.4",
+        "1",
+        "1",
+        "92.6"
+       ]
+      }
+     ],
+     "totals": [
+      "19/35",
+      "259",
+      "7.4",
+      "1",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Nevada Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "188447",
+        "uid": "s:20~l:23~a:188447",
+        "guid": "0dc99a06-42a0-023a-5369-a85318fe2cfe",
+        "firstName": "Vai",
+        "lastName": "Taua",
+        "displayName": "Vai Taua",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/188447/vai-taua",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "32",
+        "131",
+        "4.1",
+        "1",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "183575",
+        "uid": "s:20~l:23~a:183575",
+        "guid": "a6e4b09b-982b-2a71-bcaa-53b48324f314",
+        "firstName": "Colin",
+        "lastName": "Kaepernick",
+        "displayName": "Colin Kaepernick",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/183575/colin-kaepernick",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10",
+        "45",
+        "4.5",
+        "1",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "501257",
+        "uid": "s:20~l:23~a:501257",
+        "guid": "cd27faaf-23ee-ac0f-fff6-efe6aa288d47",
+        "firstName": "Rishard",
+        "lastName": "Matthews",
+        "displayName": "Rishard Matthews",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501257/rishard-matthews",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "44",
+        "44.0",
+        "1",
+        "44"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "183581",
+        "uid": "s:20~l:23~a:183581",
+        "guid": "b5c615a0-8f68-063f-238a-594495a95855",
+        "firstName": "Courtney",
+        "lastName": "Randall",
+        "displayName": "Courtney Randall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/183581/courtney-randall",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "29",
+        "5.8",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "183565",
+        "uid": "s:20~l:23~a:183565",
+        "guid": "6400da46-3466-c1bf-c75d-a2dcc3495973",
+        "firstName": "Virgil",
+        "lastName": "Green",
+        "displayName": "Virgil Green",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/183565/virgil-green",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "15",
+        "7.5",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "383154",
+        "uid": "s:20~l:23~a:383154",
+        "guid": "66c645d4-2cbb-97f0-39b6-fda2b70ad7a9",
+        "firstName": "Mike",
+        "lastName": "Ball",
+        "displayName": "Mike Ball",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/383154/mike-ball",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "3",
+        "3.0",
+        "0",
+        "3"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "383184",
+        "uid": "s:20~l:23~a:383184",
+        "guid": "c427af44-ac2a-8ba4-3627-adbe823de7c8",
+        "firstName": "Malcolm",
+        "lastName": "Shepherd",
+        "displayName": "Malcolm Shepherd",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/383184/malcolm-shepherd",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "0",
+        "2"
+       ]
+      }
+     ],
+     "totals": [
+      "52",
+      "269",
+      "5.2",
+      "3",
+      "44"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Nevada Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "501257",
+        "uid": "s:20~l:23~a:501257",
+        "guid": "cd27faaf-23ee-ac0f-fff6-efe6aa288d47",
+        "firstName": "Rishard",
+        "lastName": "Matthews",
+        "displayName": "Rishard Matthews",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501257/rishard-matthews",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10",
+        "172",
+        "17.2",
+        "1",
+        "47"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "383154",
+        "uid": "s:20~l:23~a:383154",
+        "guid": "66c645d4-2cbb-97f0-39b6-fda2b70ad7a9",
+        "firstName": "Mike",
+        "lastName": "Ball",
+        "displayName": "Mike Ball",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/383154/mike-ball",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "37",
+        "9.3",
+        "0",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "188447",
+        "uid": "s:20~l:23~a:188447",
+        "guid": "0dc99a06-42a0-023a-5369-a85318fe2cfe",
+        "firstName": "Vai",
+        "lastName": "Taua",
+        "displayName": "Vai Taua",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/188447/vai-taua",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "24",
+        "12.0",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "183565",
+        "uid": "s:20~l:23~a:183565",
+        "guid": "6400da46-3466-c1bf-c75d-a2dcc3495973",
+        "firstName": "Virgil",
+        "lastName": "Green",
+        "displayName": "Virgil Green",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/183565/virgil-green",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "14",
+        "14.0",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "236726",
+        "uid": "s:20~l:23~a:236726",
+        "guid": "b13dbf4b-8239-f9b4-a291-16c575ff5196",
+        "firstName": "Brandon",
+        "lastName": "Wimberly",
+        "displayName": "Brandon Wimberly",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/236726/brandon-wimberly",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "7",
+        "7.0",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "383184",
+        "uid": "s:20~l:23~a:383184",
+        "guid": "c427af44-ac2a-8ba4-3627-adbe823de7c8",
+        "firstName": "Malcolm",
+        "lastName": "Shepherd",
+        "displayName": "Malcolm Shepherd",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/383184/malcolm-shepherd",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "0",
+        "5"
+       ]
+      }
+     ],
+     "totals": [
+      "19",
+      "259",
+      "13.6",
+      "1",
+      "47"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Nevada Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Nevada Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "383154",
+        "uid": "s:20~l:23~a:383154",
+        "guid": "66c645d4-2cbb-97f0-39b6-fda2b70ad7a9",
+        "firstName": "Mike",
+        "lastName": "Ball",
+        "displayName": "Mike Ball",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/383154/mike-ball",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "70",
+        "23.3",
+        "30",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "383193",
+        "uid": "s:20~l:23~a:383193",
+        "guid": "86256ff1-1e40-d7a3-6a7c-9b2f652de1e1",
+        "firstName": "Khalid",
+        "lastName": "Wooten",
+        "displayName": "Khalid Wooten",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/383193/khalid-wooten",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "58",
+        "19.3",
+        "25",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "128",
+      "21.3",
+      "30",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Nevada Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "501257",
+        "uid": "s:20~l:23~a:501257",
+        "guid": "cd27faaf-23ee-ac0f-fff6-efe6aa288d47",
+        "firstName": "Rishard",
+        "lastName": "Matthews",
+        "displayName": "Rishard Matthews",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501257/rishard-matthews",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0.0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Nevada Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480578",
+        "uid": "s:20~l:23~a:480578",
+        "guid": "6d9fe9d0-2fab-c966-d6b9-8d15534c723b",
+        "firstName": "Anthony",
+        "lastName": "Martinez",
+        "displayName": "Anthony Martinez",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480578/anthony-martinez",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2/3",
+        "66.7",
+        "34",
+        "4/4",
+        "10"
+       ]
+      }
+     ],
+     "totals": [
+      "2/3",
+      "66.7",
+      "34",
+      "4/4",
+      "10"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Nevada Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "383176",
+        "uid": "s:20~l:23~a:383176",
+        "guid": "425a049f-1a0e-b216-1bab-f96f47523ad0",
+        "firstName": "Brad",
+        "lastName": "Langley",
+        "displayName": "Brad Langley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/383176/brad-langley",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "123",
+        "41.0",
+        "0",
+        "0",
+        "45"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "123",
+      "41.0",
+      "0",
+      "0",
+      "45"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "2440",
+   "description": "nevada drive: 7 plays 38 yards, 03:25 nevada int, 3:25",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "14:55",
+    "yardLine": 43,
+    "text": "NEV 43"
+   },
+   "plays": [
+    {
+     "text": "Vai Taua rush for 8 yards to the Nevad 31.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "2440"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Vai Taua rush for 1 yard to the Nevad 32.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "2440"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Colin Kaepernick rush for 2 yards to the Nevad 34 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "2440"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Vai Taua rush for 2 yards to the Nevad 36.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "2440"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Rishard Matthews for 26 yards to the BoiSt 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "14:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "2440"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Timeout NEVADA, clock 12:17.",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "12:17",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vai Taua rush for a loss of 1 yard to the BoiSt 39.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:08",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "2440"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Colin Kaepernick pass intercepted by George Iloka at the BoiSt 17, returned for no gain to the BoiSt 17.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "11:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "2440"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boisest drive: 10 plays 67 yards, 05:07 boisest fg, 5:07",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 1,
+    "clock": "11:35",
+    "yardLine": 82,
+    "text": "BOIS 18"
+   },
+   "plays": [
+    {
+     "text": "Doug Martin rush for 4 yards to the BoiSt 21.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "68"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Kellen Moore pass complete to Titus Young for 8 yards to the BoiSt 29 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "11:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "68"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Kellen Moore pass complete to Titus Young for 20 yards to the BoiSt 49 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "10:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "68"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Kellen Moore pass incomplete to Titus Young.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "10:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kellen Moore pass complete to Mitch Burroughs for 17 yards to the Nevad 34 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "9:57",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "68"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Doug Martin rush for 8 yards to the Nevad 26.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:22",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "68"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Doug Martin rush for 4 yards to the Nevad 22 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "68"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Doug Martin rush for 3 yards to the Nevad 19.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:17",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "68"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Kellen Moore pass complete to Gabe Linehan for 5 yards to the Nevad 14.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "8:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "68"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Kellen Moore pass complete to Doug Martin for a loss of 2 yards to the Nevad 16.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "8:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "68"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Kyle Brotzman 33 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "6:28",
+     "home": 0,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "68"
+     },
+     "yards": 33
+    },
+    {
+     "text": "Trevor Harman kickoff for 63 yards returned by Khalid Wooten for 25 yards to the Nevad 32.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "6:28",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "68"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "2440",
+   "description": "nevada drive: 4 plays 19 yards, 02:11 nevada punt, 2:11",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "6:28",
+    "yardLine": 32,
+    "text": "NEV 32"
+   },
+   "plays": [
+    {
+     "text": "Virgil Green rush for 11 yards to the Nevad 43 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:05",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "2440"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Vai Taua rush for 4 yards to the Nevad 47.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:54",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "2440"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Malcolm Shepherd for 5 yards to the BoiSt 48.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:45",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "2440"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Vai Taua rush for a loss of 1 yard to the BoiSt 49.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:45",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "2440"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Brad Langley punt for 36 yards, downed at the BoiSt 13.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "4:17",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "2440"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boisest drive: 13 plays 87 yards, 06:39 boisest td, 6:39",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "4:17",
+    "yardLine": 86,
+    "text": "BOIS 14"
+   },
+   "plays": [
+    {
+     "text": "Kellen Moore pass complete to Austin Pettis for 8 yards to the BoiSt 21.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "4:00",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 87,
+      "yardsToEndzone": 87,
+      "team": "68"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Doug Martin rush for 12 yards to the BoiSt 33 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:33",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "68"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Doug Martin rush for 4 yards to the BoiSt 37.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:00",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "68"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Kellen Moore sacked by Dontay Moch for a loss of 5 yards to the BoiSt 32.",
+     "type": "Sack",
+     "period": 1,
+     "clock": "1:55",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kellen Moore pass complete to Austin Pettis for 18 yards to the 50 yard line for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "1:42",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "68"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Doug Martin rush for 6 yards to the Nevad 44.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:11",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "68"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Doug Martin rush for 4 yards to the Nevad 40 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:30",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "68"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Kellen Moore pass complete to Dan Paul for 13 yards to the Nevad 27 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "0:00",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "68"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Doug Martin rush for 1 yard to the Nevad 26.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:50",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "68"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Doug Martin rush for no gain to the Nevad 26.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:45",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kellen Moore pass complete to Jeremy Avery for 16 yards to the Nevad 10 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "13:40",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "68"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Doug Martin rush for 6 yards to the Nevad 4.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:00",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "68"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Doug Martin rush for 4 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:38",
+     "home": 0,
+     "away": 9,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "68"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Kyle Brotzman extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "12:38",
+     "home": 0,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Harman kickoff for 68 yards returned by Mike Ball for 16 yards to the Nevad 9, NEVADA penalty 9 yard Holding accepted.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "12:38",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "68"
+     },
+     "yards": 16
+    }
+   ]
+  },
+  {
+   "team": "2440",
+   "description": "nevada drive: 8 plays 22 yards, 04:30 nevada punt, 4:30",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "12:38",
+    "yardLine": 9,
+    "text": "NEV 9"
+   },
+   "plays": [
+    {
+     "text": "Vai Taua rush for 7 yards to the Nevad 16.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:24",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 9,
+      "yardsToEndzone": 91,
+      "team": "2440"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Rishard Matthews for 21 yards to the Nevad 37 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "11:56",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 16,
+      "yardsToEndzone": 84,
+      "team": "2440"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Colin Kaepernick pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:28",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colin Kaepernick rush for 5 yards to the Nevad 42.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:20",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "2440"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Rishard Matthews for 10 yards to the BoiSt 48 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "11:00",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "2440"
+     },
+     "yards": 10
+    },
+    {
+     "text": "NEVADA penalty 5 yard False Start accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "11:00",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colin Kaepernick sacked by Winston Venable for a loss of 10 yards to the Nevad 37.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "9:20",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colin Kaepernick sacked by Ricky Tjong-A-Tjoe for a loss of 6 yards to the Nevad 31.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "8:20",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 25,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colin Kaepernick pass incomplete to Rishard Matthews.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "8:20",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 31,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brad Langley punt for 46 yards, returned by Chris Potter for 29 yards to the Nevad 48.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "8:08",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 31,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "2440"
+     },
+     "yards": 29
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boisest drive: 6 plays 48 yards, 02:21 boisest td, 2:21",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "8:08",
+    "yardLine": 51,
+    "text": "BOIS 49"
+   },
+   "plays": [
+    {
+     "text": "Kellen Moore pass incomplete to Austin Pettis.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "8:02",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kellen Moore pass complete to Austin Pettis for 8 yards to the Nevad 40.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "7:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "68"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Jeremy Avery rush for 2 yards to the Nevad 38 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:20",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "68"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Kellen Moore pass complete to Titus Young for 26 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "5:47",
+     "home": 0,
+     "away": 16,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "68"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Jeremy Avery rush for 3 yards to the Nevad 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:40",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "68"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Doug Martin rush for 9 yards to the Nevad 26 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:14",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "68"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Kyle Brotzman extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "5:47",
+     "home": 0,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Harman kickoff for 64 yards returned by Mike Ball for 24 yards to the Nevad 30.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "5:47",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "68"
+     },
+     "yards": 24
+    }
+   ]
+  },
+  {
+   "team": "2440",
+   "description": "nevada drive: 4 plays 70 yards, 01:27 nevada td, 1:27",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "5:47",
+    "yardLine": 30,
+    "text": "NEV 30"
+   },
+   "plays": [
+    {
+     "text": "Timeout BOISE STATE, clock 04:24.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "4:24",
+     "home": 0,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vai Taua rush for 5 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:20",
+     "home": 6,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "2440"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Rishard Matthews for 17 yards to the BoiSt 5 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "4:24",
+     "home": 0,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "2440"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Anthony Martinez extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "4:20",
+     "home": 7,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 100,
+      "yardsToEndzone": 0,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ricky Drake kickoff for 67 yards returned by Titus Young for 27 yards to the BoiSt 15, BOISE ST penalty 15 yard Illegal Block accepted.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "4:20",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2440"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Rishard Matthews for a loss of 7 yards to the Nevad 23.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "5:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2440"
+     },
+     "yards": -7
+    },
+    {
+     "text": "Vai Taua rush for 55 yards to the BoiSt 22.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "2440"
+     },
+     "yards": 55
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boisest drive: 3 plays 85 yards, 01:21 boisest td, 1:21",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "4:20",
+    "yardLine": 85,
+    "text": "BOIS 15"
+   },
+   "plays": [
+    {
+     "text": "Doug Martin rush for 9 yards to the BoiSt 24.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:10",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "68"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Kellen Moore pass complete to Austin Pettis for 25 yards, fumbled, recovered by BoiSt Austin Pettis at the BoiSt 49 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "3:25",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "68"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Doug Martin rush for 51 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:59",
+     "home": 7,
+     "away": 23,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "68"
+     },
+     "yards": 51
+    },
+    {
+     "text": "Kyle Brotzman extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "2:59",
+     "home": 7,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Harman kickoff for 65 yards returned by Khalid Wooten for 19 yards to the Nevad 24.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "2:59",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "68"
+     },
+     "yards": 19
+    }
+   ]
+  },
+  {
+   "team": "2440",
+   "description": "nevada drive: 5 plays 21 yards, 01:55 nevada punt, 1:55",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "2:59",
+    "yardLine": 24,
+    "text": "NEV 24"
+   },
+   "plays": [
+    {
+     "text": "Colin Kaepernick pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "2:48",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Rishard Matthews for 12 yards to the Nevad 36 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "2:38",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "2440"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Brandon Wimberly for 7 yards to the Nevad 43.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "2:19",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "2440"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Colin Kaepernick pass incomplete to Rishard Matthews.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:50",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Malcolm Shepherd rush for 2 yards to the Nevad 45.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:12",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "2440"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Brad Langley punt for 42 yards, fair catch by Mitch Burroughs at the BoiSt 13.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "1:04",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "2440"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boisest drive: 3 plays 12 yards, 01:04 boisest end half, 1:04",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "1:04",
+    "yardLine": 88,
+    "text": "BOIS 12"
+   },
+   "plays": [
+    {
+     "text": "Doug Martin rush for 4 yards to the BoiSt 17.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:00",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 87,
+      "yardsToEndzone": 87,
+      "team": "68"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Doug Martin rush for 7 yards to the BoiSt 24 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:22",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "68"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Doug Martin rush for 1 yard to the BoiSt 25.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:00",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "68"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Ricky Drake kickoff for 69 yards returned by Titus Young for 22 yards to the BoiSt 23.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "14:55",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2440"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boisest drive: 7 plays 31 yards, 02:51 boisest punt, 2:51",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "14:55",
+    "yardLine": 77,
+    "text": "BOIS 23"
+   },
+   "plays": [
+    {
+     "text": "Doug Martin rush for 2 yards to the BoiSt 25.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:47",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "68"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Kellen Moore pass complete to Titus Young for 13 yards to the BoiSt 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "13:50",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "68"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Doug Martin rush for 6 yards to the BoiSt 44.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:45",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "68"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Kellen Moore pass complete to Mitch Burroughs for 9 yards to the Nevad 47 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "13:00",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "68"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jeremy Avery rush for 1 yard to the Nevad 46.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:50",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "68"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Kellen Moore pass incomplete to Mitch Burroughs.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "12:21",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kellen Moore pass incomplete to Titus Young.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "12:16",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout NEVADA, clock 12:16.",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "12:16",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Brotzman punt for 46 yards for a touchback.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "12:09",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "68"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2440",
+   "description": "nevada drive: 11 plays 59 yards, 03:09 nevada fumb, 3:09",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "12:09",
+    "yardLine": 20,
+    "text": "NEV 20"
+   },
+   "plays": [
+    {
+     "text": "Vai Taua rush for 3 yards to the Nevad 23.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:00",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "2440"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Rishard Matthews for 9 yards to the Nevad 32 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "12:00",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "2440"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Rishard Matthews for 14 yards to the Nevad 46 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "12:00",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "2440"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Vai Taua rush for 6 yards to the BoiSt 48.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:30",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "2440"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Vai Taua rush for 4 yards to the BoiSt 34.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:00",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "2440"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Vai Taua rush for 2 yards to the BoiSt 32 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:50",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "2440"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Colin Kaepernick pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "9:00",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Vai Taua for 11 yards, fumbled, recovered by Nevad Rishard Matthews at the BoiSt 21 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "9:00",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "2440"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Vai Taua rush for 5 yards to the BoiSt 43 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:30",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "2440"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Colin Kaepernick rush for 5 yards to the BoiSt 38.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:30",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "2440"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Colin Kaepernick pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "10:20",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "2440"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2440",
+   "description": "nevada drive: 3 plays 15 yards, 01:53 nevada fga, 1:53",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 3,
+    "clock": "9:00",
+    "yardLine": 79,
+    "text": "BOIS 21"
+   },
+   "plays": [
+    {
+     "text": "Colin Kaepernick pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "9:00",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colin Kaepernick pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:50",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Anthony Martinez 35 yard field goal BLOCKED, BOISE ST penalty 10 yard Illegal Batting accepted for a 1ST down.",
+     "type": "Field Goal Missed",
+     "period": 3,
+     "clock": "7:07",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "2440"
+     },
+     "yards": 35
+    },
+    {
+     "text": "Virgil Green rush for 4 yards to the BoiSt 17.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:00",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "2440"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boisest drive: 5 plays 12 yards, 02:04 boisest punt, 2:04",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "7:07",
+    "yardLine": 84,
+    "text": "BOIS 16"
+   },
+   "plays": [
+    {
+     "text": "Doug Martin rush for 7 yards to the BoiSt 23.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:55",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "68"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Doug Martin rush for 5 yards to the BoiSt 28 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:30",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "68"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Kellen Moore pass complete to Austin Pettis for 6 yards to the BoiSt 34.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "5:52",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "68"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout BOISE STATE, clock 5:47.",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "5:47",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kellen Moore sacked by Doyle Miller for a loss of 6 yards to the BoiSt 28.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "5:20",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kellen Moore pass incomplete to Austin Pettis.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "5:12",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Brotzman punt for 45 yards, returned by Rishard Matthews for no gain to the Nevad 42, BOISE ST penalty 15 yard Kick Catching Interference accepted for a 1ST down.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "5:03",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "68"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2440",
+   "description": "nevada drive: 9 plays 58 yards, 03:40 nevada td, 3:40",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "5:12",
+    "yardLine": 42,
+    "text": "NEV 42"
+   },
+   "plays": [
+    {
+     "text": "Colin Kaepernick rush for 4 yards to the Nevad 46.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:22",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "2440"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Vai Taua rush for 5 yards to the BoiSt 49.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:15",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "2440"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Vai Taua rush for 5 yards to the BoiSt 44 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:38",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "2440"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Colin Kaepernick pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "3:30",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Mike Ball for 9 yards to the BoiSt 35 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "3:05",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "2440"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Vai Taua rush for a loss of 1 yard to the BoiSt 36.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:05",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "2440"
+     },
+     "yards": -1
+    },
+    {
+     "text": "BOISE ST penalty 15 yard Pass Interference on Jamar Taylor accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "2:06",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colin Kaepernick pass incomplete to Rishard Matthews.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "2:06",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mike Ball rush for 3 yards to the BoiSt 18.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:57",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "2440"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Colin Kaepernick rush for 18 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:23",
+     "home": 14,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "2440"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Anthony Martinez extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "1:23",
+     "home": 14,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 100,
+      "yardsToEndzone": 0,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "BOISE ST penalty 15 yard Personal Foul accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "1:23",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ricky Drake kickoff for 55 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "1:23",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "2440"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boisest drive: 3 plays -2 yards, 00:57 boisest punt, 0:57",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "1:23",
+    "yardLine": 80,
+    "text": "BOIS 20"
+   },
+   "plays": [
+    {
+     "text": "Jeremy Avery rush for a loss of 2 yards to the BoiSt 18.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:50",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "68"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Kellen Moore pass incomplete to Austin Pettis.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "0:39",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kellen Moore pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "0:33",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Brotzman punt for 50 yards, fair catch by Rishard Matthews at the Nevad 32.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "0:26",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 12,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "68"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2440",
+   "description": "nevada drive: 5 plays 68 yards, 02:25 nevada td, 2:25",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "0:26",
+    "yardLine": 32,
+    "text": "NEV 32"
+   },
+   "plays": [
+    {
+     "text": "Vai Taua rush for 3 yards to the Nevad 35.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:00",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "2440"
+     },
+     "yards": 3
+    },
+    {
+     "text": "NEVADA penalty 5 yard False Start on Jeff Meads accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "14:34",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout BOISE STATE, clock 14:15.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "14:15",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Mike Ball for 5 yards, fumbled, recovered by Nevad Mike Ball at the Nevad 40.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "14:55",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2440"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Vai Taua for 13 yards to the Nevad 48 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "14:08",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2440"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Vai Taua rush for 8 yards to the BoiSt 44.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:38",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "2440"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Rishard Matthews rush for 44 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:01",
+     "home": 20,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "2440"
+     },
+     "yards": 44
+    },
+    {
+     "text": "Anthony Martinez extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "13:01",
+     "home": 21,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ricky Drake kickoff for 66 yards returned by Titus Young for 45 yards to the BoiSt 49.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "13:01",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2440"
+     },
+     "yards": 45
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boisest drive: 3 plays 8 yards, 01:40 boisest punt, 1:40",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "13:01",
+    "yardLine": 54,
+    "text": "BOIS 46"
+   },
+   "plays": [
+    {
+     "text": "Kellen Moore pass complete to Titus Young for 9 yards to the Nevad 42.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "13:01",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "68"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Kellen Moore pass incomplete to Austin Pettis.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "12:11",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Doug Martin rush for a loss of 1 yard to the Nevad 43.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:53",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "68"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Kellen Moore punt for 36 yards, downed at the Nevad 7.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "11:21",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "68"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2440",
+   "description": "nevada drive: 15 plays 87 yards, 06:07 nevada fg, 6:07",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 4,
+    "clock": "11:21",
+    "yardLine": 7,
+    "text": "NEV 7"
+   },
+   "plays": [
+    {
+     "text": "Vai Taua rush for 26 yards to the Nevad 33 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:15",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 7,
+      "yardsToEndzone": 93,
+      "team": "2440"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Courtney Randall rush for 3 yards to the Nevad 41.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:45",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "2440"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Vai Taua rush for 4 yards to the Nevad 45 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:30",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "2440"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Colin Kaepernick rush for 4 yards to the Nevad 49.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:16",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "2440"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Courtney Randall rush for 5 yards to the Nevad 38.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:00",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "2440"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Vai Taua rush for 3 yards to the BoiSt 16.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:43",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "2440"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Courtney Randall rush for 8 yards to the BoiSt 43 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:00",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "2440"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Courtney Randall rush for 7 yards, fumbled, recovered by Nevad Virgil Green at the BoiSt 36.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:00",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "2440"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Colin Kaepernick rush for 17 yards to the BoiSt 19 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:59",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "2440"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Colin Kaepernick rush for 6 yards to the BoiSt 10.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:09",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "2440"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Vai Taua rush for 2 yards to the BoiSt 8 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:30",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "2440"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Mike Ball for 1 yard to the BoiSt 7.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "6:18",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "2440"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Vai Taua rush for 1 yard to the BoiSt 6.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:45",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "2440"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Colin Kaepernick pass incomplete to Mike Ball.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "5:17",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Anthony Martinez 23 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "5:14",
+     "home": 24,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "2440"
+     },
+     "yards": 23
+    },
+    {
+     "text": "Ricky Drake kickoff for 70 yards returned by Titus Young for 21 yards to the BoiSt 21.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "5:14",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2440"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boisest drive: 1 play 79 yards, 00:21 boisest td, 0:21",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "5:14",
+    "yardLine": 80,
+    "text": "BOIS 20"
+   },
+   "plays": [
+    {
+     "text": "Kellen Moore pass complete to Doug Martin for 79 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "4:53",
+     "home": 24,
+     "away": 30,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "68"
+     },
+     "yards": 79
+    },
+    {
+     "text": "Kyle Brotzman extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "4:53",
+     "home": 24,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Harman kickoff for 62 yards returned by Khalid Wooten for 13 yards to the Nevad 21.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "4:53",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "68"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "2440",
+   "description": "nevada drive: 14 plays 79 yards, 04:40 nevada td, 4:40",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "4:53",
+    "yardLine": 21,
+    "text": "NEV 21"
+   },
+   "plays": [
+    {
+     "text": "Vai Taua rush for 3 yards to the Nevad 24.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:30",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "2440"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Colin Kaepernick pass incomplete to Rishard Matthews.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "4:08",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout BOISE STATE, clock 4:08.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "4:08",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Virgil Green for 14 yards to the Nevad 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "3:50",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "2440"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Vai Taua rush for 9 yards to the Nevad 47.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:42",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "2440"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Vai Taua rush for no gain to the Nevad 47.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:45",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vai Taua rush for 2 yards to the Nevad 49 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:44",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "2440"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Colin Kaepernick pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "2:17",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Mike Ball for 22 yards to the BoiSt 29 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:09",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "2440"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Vai Taua rush for 2 yards to the BoiSt 27.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:38",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "2440"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Rishard Matthews for 9 yards to the BoiSt 18 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:16",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "2440"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Vai Taua rush for 5 yards to the BoiSt 13.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:45",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "2440"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Courtney Randall rush for 6 yards to the BoiSt 7 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:42",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "2440"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Colin Kaepernick pass incomplete to Rishard Matthews.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:17",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colin Kaepernick pass complete to Rishard Matthews for 7 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:13",
+     "home": 30,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "2440"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Anthony Martinez extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "0:13",
+     "home": 31,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ricky Drake kickoff for 55 yards returned by Titus Young for 22 yards to the BoiSt 37.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:13",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2440"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "68",
+   "description": "boisest drive: 1 play 54 yards, 00:13 boisest fga, 0:13",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 4,
+    "clock": "0:13",
+    "yardLine": 63,
+    "text": "BOIS 37"
+   },
+   "plays": [
+    {
+     "text": "Kellen Moore pass complete to Titus Young for 54 yards to the Nevad 9 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:01",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "68"
+     },
+     "yards": 54
+    },
+    {
+     "text": "Kyle Brotzman 26 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 4,
+     "clock": "0:00",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "68"
+     },
+     "yards": 26
+    }
+   ]
+  },
+  {
+   "team": "2440",
+   "description": "nevada drive: 6 plays 13 yards, 00:00 nevada fga, 0:00",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 4,
+    "clock": null,
+    "yardLine": 20,
+    "text": "NEV 20"
+   },
+   "plays": [
+    {
+     "text": "Kellen Moore pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kellen Moore pass complete to Doug Martin for 1 yard to the Nevad 24.",
+     "type": "Pass Completion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "68"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Kellen Moore pass complete to Jeremy Avery for 16 yards to the Nevad 8 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "68"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Kellen Moore pass incomplete to Titus Young.",
+     "type": "Pass Incompletion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Doug Martin rush for a loss of 4 yards to the Nevad 12.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "68"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Kellen Moore pass incomplete to Titus Young.",
+     "type": "Pass Incompletion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "68"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Brotzman 29 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 5,
+     "clock": "15:00",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "68"
+     },
+     "yards": 29
+    }
+   ]
+  },
+  {
+   "team": "2440",
+   "description": "nevada drive: 4 plays 8 yards, 00:00 nevada fg",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 5,
+    "clock": "15:00",
+    "yardLine": 25,
+    "text": "NEV 25"
+   },
+   "plays": [
+    {
+     "text": "Vai Taua rush for 4 yards to the BoiSt 21.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2440"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Colin Kaepernick pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "2440"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vai Taua rush for 4 yards to the BoiSt 17.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "2440"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Anthony Martinez 34 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 5,
+     "clock": "15:00",
+     "home": 34,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "2440"
+     },
+     "yards": 34
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "68": [],
+  "2440": []
+ }
+}

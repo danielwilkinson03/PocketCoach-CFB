@@ -1,0 +1,4876 @@
+{
+ "id": "under_lights_2011",
+ "event": "312530130",
+ "date": "2011-09-11T00:00Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "130",
+   "homeAway": "home",
+   "score": "35",
+   "team": "Michigan Wolverines"
+  },
+  {
+   "id": "87",
+   "homeAway": "away",
+   "score": "31",
+   "team": "Notre Dame Fighting Irish"
+  }
+ ],
+ "venue": "Michigan Stadium",
+ "attendance": 0,
+ "boxscore": [
+  {
+   "team": {
+    "id": "87",
+    "uid": "s:20~l:23~t:87",
+    "slug": "notre-dame-fighting-irish",
+    "location": "Notre Dame",
+    "name": "Fighting Irish",
+    "abbreviation": "ND",
+    "displayName": "Notre Dame Fighting Irish",
+    "shortDisplayName": "Notre Dame",
+    "color": "062340",
+    "alternateColor": "c99700",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/87.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Notre Dame Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "500923",
+        "uid": "s:20~l:23~a:500923",
+        "guid": "4a0f0415-9c6b-fe5f-9b6a-1c378848ac64",
+        "firstName": "Thomas",
+        "lastName": "Rees",
+        "displayName": "Thomas Rees",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/500923/thomas-rees",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "27/39",
+        "315",
+        "8.1",
+        "3",
+        "2",
+        "75.2"
+       ]
+      }
+     ],
+     "totals": [
+      "27/39",
+      "315",
+      "8.1",
+      "3",
+      "2",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Notre Dame Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480250",
+        "uid": "s:20~l:23~a:480250",
+        "guid": "5b815863-f169-62a6-c768-e881441b4c6e",
+        "firstName": "Cierre",
+        "lastName": "Wood",
+        "displayName": "Cierre Wood",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480250/cierre-wood",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "25",
+        "134",
+        "5.4",
+        "1",
+        "24"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "385332",
+        "uid": "s:20~l:23~a:385332",
+        "guid": "424078e4-2d12-6dff-79c9-6a76c1017190",
+        "firstName": "Jonas",
+        "lastName": "Gray",
+        "displayName": "Jonas Gray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/385332/jonas-gray",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "66",
+        "11.0",
+        "0",
+        "38"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "500923",
+        "uid": "s:20~l:23~a:500923",
+        "guid": "4a0f0415-9c6b-fe5f-9b6a-1c378848ac64",
+        "firstName": "Thomas",
+        "lastName": "Rees",
+        "displayName": "Thomas Rees",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/500923/thomas-rees",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "-2",
+        "-1.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "33",
+      "198",
+      "6.0",
+      "1",
+      "38"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Notre Dame Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "379067",
+        "uid": "s:20~l:23~a:379067",
+        "guid": "8b14caa3-25ca-0ac8-893b-312a4d0dd463",
+        "firstName": "Michael",
+        "lastName": "Floyd",
+        "displayName": "Michael Floyd",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379067/michael-floyd",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "13",
+        "159",
+        "12.2",
+        "0",
+        "25"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "483393",
+        "uid": "s:20~l:23~a:483393",
+        "guid": "f64bfa73-e79e-e0c7-a888-93abfa1c4e9f",
+        "firstName": "Theo",
+        "lastName": "Riddick",
+        "displayName": "Theo Riddick",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483393/theo-riddick",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "62",
+        "10.3",
+        "2",
+        "29"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "483387",
+        "uid": "s:20~l:23~a:483387",
+        "guid": "8c0bd272-15fe-85ac-3ee8-1a4dece7d3da",
+        "firstName": "Tyler",
+        "lastName": "Eifert",
+        "displayName": "Tyler Eifert",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483387/tyler-eifert",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "51",
+        "12.8",
+        "0",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "500915",
+        "uid": "s:20~l:23~a:500915",
+        "guid": "260b811b-5b74-0715-f368-769a96e3fdd6",
+        "firstName": "TJ",
+        "lastName": "Jones",
+        "displayName": "TJ Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/500915/tj-jones",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "28",
+        "9.3",
+        "1",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "385332",
+        "uid": "s:20~l:23~a:385332",
+        "guid": "424078e4-2d12-6dff-79c9-6a76c1017190",
+        "firstName": "Jonas",
+        "lastName": "Gray",
+        "displayName": "Jonas Gray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/385332/jonas-gray",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "15",
+        "15.0",
+        "0",
+        "15"
+       ]
+      }
+     ],
+     "totals": [
+      "27",
+      "315",
+      "11.7",
+      "3",
+      "29"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Notre Dame Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "231811",
+        "uid": "s:20~l:23~a:231811",
+        "guid": "3bddf5e5-c4f3-e9cc-3da0-fc99421ef6fa",
+        "firstName": "Gary",
+        "lastName": "Gray",
+        "displayName": "Gary Gray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/231811/gary-gray",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "385320",
+        "uid": "s:20~l:23~a:385320",
+        "guid": "1ab1b938-5f53-c9ab-3c6e-9c29cde2f888",
+        "firstName": "Robert",
+        "lastName": "Blanton",
+        "displayName": "Robert Blanton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/385320/robert-blanton",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "483392",
+        "uid": "s:20~l:23~a:483392",
+        "guid": "47ec1538-2cf5-187d-d301-eba9f1f1e7b3",
+        "firstName": "Zeke",
+        "lastName": "Motta",
+        "displayName": "Zeke Motta",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483392/zeke-motta",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Notre Dame Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "483393",
+        "uid": "s:20~l:23~a:483393",
+        "guid": "f64bfa73-e79e-e0c7-a888-93abfa1c4e9f",
+        "firstName": "Theo",
+        "lastName": "Riddick",
+        "displayName": "Theo Riddick",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483393/theo-riddick",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "99",
+        "19.8",
+        "34",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "500910",
+        "uid": "s:20~l:23~a:500910",
+        "guid": "5fd9c5e4-d1c2-4149-0425-b21a02df57cd",
+        "firstName": "Austin",
+        "lastName": "Collinsworth",
+        "displayName": "Austin Collinsworth",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/500910/austin-collinsworth",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "-10",
+        "-10.0",
+        "-10",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "89",
+      "14.8",
+      "34",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Notre Dame Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "385331",
+        "uid": "s:20~l:23~a:385331",
+        "guid": "57b9fdde-8fb5-0772-93cc-725a21d0d346",
+        "firstName": "John",
+        "lastName": "Goodman",
+        "displayName": "John Goodman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/385331/john-goodman",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "10",
+        "2.0",
+        "13",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "10",
+      "3.3",
+      "13",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Notre Dame Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "476000",
+        "uid": "s:20~l:23~a:476000",
+        "guid": "f65793c8-8360-fa82-b059-e1ff1cd7e572",
+        "firstName": "David",
+        "lastName": "Ruffer",
+        "displayName": "David Ruffer",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/476000/david-ruffer",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/1",
+        "100.0",
+        "38",
+        "4/4",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "1/1",
+      "100.0",
+      "38",
+      "4/4",
+      "7"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Notre Dame Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "483401",
+        "uid": "s:20~l:23~a:483401",
+        "guid": "4a7634a3-ca80-1494-aff5-2bf8af09b88f",
+        "firstName": "Ben",
+        "lastName": "Turk",
+        "displayName": "Ben Turk",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483401/ben-turk",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "134",
+        "33.5",
+        "0",
+        "0",
+        "52"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "134",
+      "33.5",
+      "0",
+      "0",
+      "52"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "130",
+    "uid": "s:20~l:23~t:130",
+    "slug": "michigan-wolverines",
+    "location": "Michigan",
+    "name": "Wolverines",
+    "abbreviation": "MICH",
+    "displayName": "Michigan Wolverines",
+    "shortDisplayName": "Michigan",
+    "color": "00274c",
+    "alternateColor": "ffcb05",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Michigan Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480237",
+        "uid": "s:20~l:23~a:480237",
+        "guid": "e9f017a5-0dd1-e26c-ca1b-5fde6909c9f2",
+        "firstName": "Denard",
+        "lastName": "Robinson",
+        "displayName": "Denard Robinson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480237/denard-robinson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "11/24",
+        "338",
+        "14.1",
+        "4",
+        "3",
+        "82.7"
+       ]
+      }
+     ],
+     "totals": [
+      "11/24",
+      "338",
+      "14.1",
+      "4",
+      "3",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Michigan Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480237",
+        "uid": "s:20~l:23~a:480237",
+        "guid": "e9f017a5-0dd1-e26c-ca1b-5fde6909c9f2",
+        "firstName": "Denard",
+        "lastName": "Robinson",
+        "displayName": "Denard Robinson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480237/denard-robinson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "16",
+        "108",
+        "6.8",
+        "1",
+        "39"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "503897",
+        "uid": "s:20~l:23~a:503897",
+        "guid": "a7189d34-72e0-0aad-62c0-5aa4191f9aab",
+        "firstName": "Stephen",
+        "lastName": "Hopkins",
+        "displayName": "Stephen Hopkins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/503897/stephen-hopkins",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "10",
+        "2.0",
+        "0",
+        "3"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "481441",
+        "uid": "s:20~l:23~a:481441",
+        "guid": "c8bce484-dda9-569e-32b3-a7e46e27b4b5",
+        "firstName": "Vincent",
+        "lastName": "Smith",
+        "displayName": "Vincent Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481441/vincent-smith",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "3",
+        "3.0",
+        "0",
+        "3"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "381793",
+        "uid": "s:20~l:23~a:381793",
+        "guid": "c2b53597-a282-9c6e-9e59-0d1ec95ecf57",
+        "firstName": "Michael",
+        "lastName": "Shaw",
+        "displayName": "Michael Shaw",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/381793/michael-shaw",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "-3",
+        "-1.5",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "26",
+      "114",
+      "4.4",
+      "1",
+      "39"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Michigan Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "240981",
+        "uid": "s:20~l:23~a:240981",
+        "guid": "e4d3b42e-c998-367c-fdeb-6f2056224b0e",
+        "firstName": "Junior",
+        "lastName": "Hemingway",
+        "displayName": "Junior Hemingway",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/240981/junior-hemingway",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "165",
+        "55.0",
+        "1",
+        "77"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480899",
+        "uid": "s:20~l:23~a:480899",
+        "guid": "cfd39cf5-414e-8440-ede0-7fff46decd38",
+        "firstName": "Jeremy",
+        "lastName": "Gallon",
+        "displayName": "Jeremy Gallon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480899/jeremy-gallon",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "78",
+        "39.0",
+        "1",
+        "64"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "481425",
+        "uid": "s:20~l:23~a:481425",
+        "guid": "6a185783-fc2b-2dbb-2f00-2959603c7ad7",
+        "firstName": "Kelvin",
+        "lastName": "Grady",
+        "displayName": "Kelvin Grady",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481425/kelvin-grady",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "27",
+        "27.0",
+        "0",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "481441",
+        "uid": "s:20~l:23~a:481441",
+        "guid": "c8bce484-dda9-569e-32b3-a7e46e27b4b5",
+        "firstName": "Vincent",
+        "lastName": "Smith",
+        "displayName": "Vincent Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481441/vincent-smith",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "26",
+        "13.0",
+        "1",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "381789",
+        "uid": "s:20~l:23~a:381789",
+        "guid": "c0b383af-8522-6d76-41c7-6017ce12531f",
+        "firstName": "Roy",
+        "lastName": "Roundtree",
+        "displayName": "Roy Roundtree",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/381789/roy-roundtree",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "16",
+        "16.0",
+        "1",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "377996",
+        "uid": "s:20~l:23~a:377996",
+        "guid": "975d4605-0ba3-28e6-1548-05bd3d4ffc3e",
+        "firstName": "John",
+        "lastName": "McColgan",
+        "displayName": "John McColgan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/377996/john-mccolgan",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "15",
+        "15.0",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "382012",
+        "uid": "s:20~l:23~a:382012",
+        "guid": "6b4335f2-aff0-c92c-9744-f21c94999e62",
+        "firstName": "Kevin",
+        "lastName": "Koger",
+        "displayName": "Kevin Koger",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382012/kevin-koger",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "11",
+        "11.0",
+        "0",
+        "11"
+       ]
+      }
+     ],
+     "totals": [
+      "11",
+      "338",
+      "30.7",
+      "4",
+      "77"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Michigan Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "381786",
+        "uid": "s:20~l:23~a:381786",
+        "guid": "99939357-1e1e-0bf5-02d2-2a1619f9e66e",
+        "firstName": "J.T.",
+        "lastName": "Floyd",
+        "displayName": "J.T. Floyd",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/381786/jt-floyd",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "16",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "384589",
+        "uid": "s:20~l:23~a:384589",
+        "guid": "8ef59bdf-e72f-4a48-8731-7ce72a918d26",
+        "firstName": "Jordan",
+        "lastName": "Kovacs",
+        "displayName": "Jordan Kovacs",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/384589/jordan-kovacs",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "2",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "18",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Michigan Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "481441",
+        "uid": "s:20~l:23~a:481441",
+        "guid": "c8bce484-dda9-569e-32b3-a7e46e27b4b5",
+        "firstName": "Vincent",
+        "lastName": "Smith",
+        "displayName": "Vincent Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481441/vincent-smith",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "98",
+        "19.6",
+        "24",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "98",
+      "19.6",
+      "24",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Michigan Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480899",
+        "uid": "s:20~l:23~a:480899",
+        "guid": "cfd39cf5-414e-8440-ede0-7fff46decd38",
+        "firstName": "Jeremy",
+        "lastName": "Gallon",
+        "displayName": "Jeremy Gallon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480899/jeremy-gallon",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "21",
+        "10.5",
+        "21",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "21",
+      "21.0",
+      "21",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Michigan Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480900",
+        "uid": "s:20~l:23~a:480900",
+        "guid": "e6a04cc6-0227-24d1-8131-587ea56330f9",
+        "firstName": "Brendan",
+        "lastName": "Gibbons",
+        "displayName": "Brendan Gibbons",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480900/brendan-gibbons",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "0/0",
+        "0.0",
+        "0",
+        "5/5",
+        "5"
+       ]
+      }
+     ],
+     "totals": [
+      "0/0",
+      "0.0",
+      "0",
+      "5/5",
+      "5"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Michigan Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "511702",
+        "uid": "s:20~l:23~a:511702",
+        "guid": "56e99e65-5f8f-568f-7794-bde1de73715c",
+        "firstName": "Matt",
+        "lastName": "Wile",
+        "displayName": "Matt Wile",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/511702/matt-wile",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "193",
+        "38.6",
+        "0",
+        "0",
+        "47"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "193",
+      "38.6",
+      "0",
+      "0",
+      "47"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "130",
+   "description": "michigan drive: 3 plays -1 yard, 02:09 michigan punt, 2:09",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 23,
+    "text": "MICH 23"
+   },
+   "plays": [
+    {
+     "text": "Denard Robinson rush for 7 yards to the Mich 30.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "130"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Denard Robinson rush for a loss of 3 yards to the Mich 27.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:01",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": -3
+    },
+    {
+     "text": "MICHIGAN penalty 5 yard False Start accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "13:28",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Denard Robinson pass incomplete to Kelvin Grady.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "13:02",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Wile punt for 37 yards, returned by John Goodman for 2 yards to the NDame 43.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "12:51",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "130"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 7 plays 57 yards, 03:46 notredame td, 3:46",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "12:51",
+    "yardLine": 57,
+    "text": "ND 43"
+   },
+   "plays": [
+    {
+     "text": "Cierre Wood rush for 11 yards to the Mich 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "87"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Cierre Wood rush for 5 yards to the Mich 41.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:01",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Tommy Rees pass complete to Michael Floyd for 21 yards to the Mich 20 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "11:33",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "87"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Cierre Wood rush for 11 yards to the Mich 9 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:08",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "87"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Tommy Rees rush for no gain to the Mich 9.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:27",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass complete to Theo Riddick for 7 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "9:05",
+     "home": 0,
+     "away": 6,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "87"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Cierre Wood rush for 2 yards to the Mich 7.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "David Ruffer extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "9:05",
+     "home": 0,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Brindza kickoff for 69 yards returned by Vincent Smith for 22 yards to the Mich 23.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "9:05",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "87"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "michigan drive: 3 plays 8 yards, 01:34 michigan punt, 1:34",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "9:05",
+    "yardLine": 23,
+    "text": "MICH 23"
+   },
+   "plays": [
+    {
+     "text": "Denard Robinson pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "8:53",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stephen Hopkins rush for 3 yards to the Mich 26.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:41",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "130"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Denard Robinson pass complete to Vincent Smith for 5 yards to the Mich 31.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "7:52",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Matt Wile punt for 42 yards, fair catch by John Goodman at the NDame 17, NOTRE DAME penalty 10 yard Holding accepted.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "7:31",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 10 plays 83 yards, 05:35 notredame td, 5:35",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "7:31",
+    "yardLine": 73,
+    "text": "ND 27"
+   },
+   "plays": [
+    {
+     "text": "Tommy Rees pass complete to Jonas Gray for 15 yards to the NDame 32 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "7:08",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "87"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Jonas Gray rush for a loss of 2 yards to the NDame 30.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:59",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "87"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Jonas Gray rush for 16 yards to the NDame 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:06",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "87"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Tommy Rees pass complete to Theo Riddick for 6 yards to the Mich 48.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:48",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "NOTRE DAME penalty 5 yard False Start accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "5:25",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass complete to Theo Riddick for 10 yards to the Mich 43 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "4:31",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "87"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Tommy Rees pass complete to Michael Floyd for 9 yards to the Mich 34.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "4:14",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "87"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Tommy Rees pass complete to Tyler Eifert for 12 yards to the Mich 22 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "3:45",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "87"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 3:09.",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "3:09",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass complete to Michael Floyd for 14 yards to the Mich 8 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "3:00",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "87"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Cierre Wood rush for 4 yards to the Mich 4.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:39",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Cierre Wood rush for 4 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:56",
+     "home": 0,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "David Ruffer extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "1:56",
+     "home": 0,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Brindza kickoff for 70 yards returned by Vincent Smith for 20 yards to the Mich 20.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "1:56",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "87"
+     },
+     "yards": 20
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "michigan drive: 4 plays 15 yards, 01:56 michigan int, 1:56",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "1:56",
+    "yardLine": 20,
+    "text": "MICH 20"
+   },
+   "plays": [
+    {
+     "text": "Denard Robinson rush for no gain to the Mich 20.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:20",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Denard Robinson rush for 13 yards to the Mich 33 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:59",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "130"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Stephen Hopkins rush for 2 yards to the Mich 35.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:24",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Denard Robinson pass intercepted by Gary Gray at the Mich 39, returned for no gain to the Mich 39.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "0:00",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 3 plays 2 yards, 00:56 notredame punt, 0:56",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "0:01",
+    "yardLine": 61,
+    "text": "ND 39"
+   },
+   "plays": [
+    {
+     "text": "Cierre Wood rush for 2 yards to the Mich 37.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:34",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Tommy Rees pass incomplete to TJ Jones.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "14:16",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass incomplete to Robby Toma.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "14:12",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 14:12.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "14:12",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ben Turk punt for 24 yards, punt out-of-bounds at the Mich 13.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "14:04",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "michigan drive: 4 plays 21 yards, 01:39 michigan punt, 1:39",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "14:04",
+    "yardLine": 13,
+    "text": "MICH 13"
+   },
+   "plays": [
+    {
+     "text": "Denard Robinson rush for 18 yards to the Mich 31 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:56",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "130"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Denard Robinson pass incomplete to Junior Hemingway.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "13:24",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout MICHIGAN, clock 13:16.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "13:16",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Denard Robinson pass incomplete to Roy Roundtree.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "13:19",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Denard Robinson rush for 3 yards to the Mich 34.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:55",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "130"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Matt Wile punt for 47 yards, returned by John Goodman for a loss of 5 yards to the NDame 14.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "12:25",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "130"
+     },
+     "yards": -5
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 4 plays 22 yards, 01:19 notredame int, 1:19",
+   "result": "Interception",
+   "start": {
+    "period": 2,
+    "clock": "12:25",
+    "yardLine": 86,
+    "text": "ND 14"
+   },
+   "plays": [
+    {
+     "text": "Tommy Rees pass complete to Michael Floyd for 21 yards to the NDame 35 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:17",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "87"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Jonas Gray rush for 1 yard to the NDame 36.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:50",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Tommy Rees pass incomplete to Michael Floyd.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:12",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 11:12.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "11:12",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass intercepted by Jordan Kovacs at the NDame 47, returned for 2 yards to the NDame 45.",
+     "type": "Pass Interception",
+     "period": 2,
+     "clock": "11:06",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "87"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "michigan drive: 2 plays 45 yards, 00:48 michigan td, 0:48",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "11:06",
+    "yardLine": 45,
+    "text": "MICH 45"
+   },
+   "plays": [
+    {
+     "text": "Stephen Hopkins rush for 2 yards to the NDame 43.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:45",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Denard Robinson pass complete to Junior Hemingway for 43 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "10:18",
+     "home": 6,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "130"
+     },
+     "yards": 43
+    },
+    {
+     "text": "Brendan Gibbons extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "10:18",
+     "home": 7,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Wile kickoff for 68 yards returned by Theo Riddick for 22 yards to the NDame 24.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "10:18",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 9 plays 58 yards, 04:48 notredame int, 4:48",
+   "result": "Interception",
+   "start": {
+    "period": 2,
+    "clock": "10:18",
+    "yardLine": 76,
+    "text": "ND 24"
+   },
+   "plays": [
+    {
+     "text": "Tommy Rees pass incomplete to Cierre Wood.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "10:07",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cierre Wood rush for 22 yards to the NDame 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:59",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "87"
+     },
+     "yards": 22
+    },
+    {
+     "text": "MICHIGAN penalty 13 yard Pass Interference accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "9:39",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "NOTRE DAME penalty 5 yard False Start accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "9:39",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass complete to Theo Riddick for 4 yards to the Mich 42.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:18",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "NOTRE DAME penalty 15 yard Unnecessary Roughness accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "9:18",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass complete to Michael Floyd for 25 yards to the Mich 32.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:00",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 26,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "87"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Cierre Wood rush for 1 yard to the Mich 31 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:17",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Cierre Wood rush for 5 yards to the Mich 26.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:53",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Cierre Wood rush for 3 yards to the Mich 23.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:14",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "NOTRE DAME penalty 5 yard Delay of Game accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "6:30",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass complete to Michael Floyd for 10 yards to the Mich 18 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "6:01",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "87"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Tommy Rees pass intercepted by J.T. Floyd at the Mich 2, returned for 16 yards to the Mich 18.",
+     "type": "Pass Interception",
+     "period": 2,
+     "clock": "5:30",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "87"
+     },
+     "yards": 16
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "michigan drive: 3 plays -1 yard, 00:57 michigan punt, 0:57",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "5:30",
+    "yardLine": 18,
+    "text": "MICH 18"
+   },
+   "plays": [
+    {
+     "text": "Michael Shaw rush for a loss of 1 yard to the Mich 17.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:52",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "130"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Denard Robinson pass incomplete to Roy Roundtree.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "4:45",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Denard Robinson pass incomplete to Junior Hemingway.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "4:39",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Wile punt for 33 yards, fair catch by John Goodman at the 50 yard line.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "4:33",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 8 plays 29 yards, 02:53 notredame fg, 2:53",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 2,
+    "clock": "4:33",
+    "yardLine": 51,
+    "text": "ND 49"
+   },
+   "plays": [
+    {
+     "text": "Tommy Rees pass complete to Michael Floyd for 12 yards to the Mich 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "4:26",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "87"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Cierre Wood rush for 3 yards to the Mich 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:52",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Cierre Wood rush for 2 yards to the Mich 33.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:08",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jonas Gray rush for 12 yards to the Mich 21 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:58",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "87"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Tommy Rees pass incomplete to Tyler Eifert.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:55",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 21,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass incomplete to Tyler Eifert.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:48",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 21,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass incomplete to Michael Floyd.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:45",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 21,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "David Ruffer 38 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "1:40",
+     "home": 7,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 21,
+      "team": "87"
+     },
+     "yards": 38
+    },
+    {
+     "text": "Kyle Brindza kickoff for 70 yards returned by Vincent Smith for 11 yards to the Mich 6, MICHIGAN penalty 5 yard Illegal Block accepted.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "1:40",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "87"
+     },
+     "yards": 11
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "michigan drive: 3 plays -2 yards, 01:40 michigan end half, 1:40",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "1:40",
+    "yardLine": 5,
+    "text": "MICH 5"
+   },
+   "plays": [
+    {
+     "text": "Denard Robinson rush for 2 yards to the Mich 8.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:22",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Team rush for a loss of 3 yards to the Mich 5.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:30",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 8,
+      "yardsToEndzone": 92,
+      "team": "130"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Team rush for a loss of 1 yard to the Mich 4.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:00",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "130"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Matt Wile kickoff for 70 yards returned by Theo Riddick for 20 yards to the NDame 20.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 20
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 6 plays 37 yards, 04:03 notredame punt, 4:03",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 80,
+    "text": "ND 20"
+   },
+   "plays": [
+    {
+     "text": "Cierre Wood rush for 4 yards to the NDame 24.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:50",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Tommy Rees pass complete to Michael Floyd for 7 yards to the NDame 31 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "14:16",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "87"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Cierre Wood rush for 19 yards to the 50 yard line for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:44",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "87"
+     },
+     "yards": 19
+    },
+    {
+     "text": "NOTRE DAME penalty 5 yard False Start accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "13:18",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass complete to Michael Floyd for 8 yards to the Mich 47.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "12:52",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "87"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Tommy Rees pass complete to Michael Floyd for 6 yards to the Mich 41.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "12:20",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Cierre Wood rush for a loss of 2 yards to the Mich 43.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:34",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "87"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Ben Turk punt for 33 yards, fair catch by Jeremy Gallon at the Mich 10.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "10:57",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "michigan drive: 4 plays 42 yards, 02:35 michigan punt, 2:35",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "10:57",
+    "yardLine": 10,
+    "text": "MICH 10"
+   },
+   "plays": [
+    {
+     "text": "Denard Robinson rush for 39 yards to the Mich 49 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:45",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 10,
+      "yardsToEndzone": 90,
+      "team": "130"
+     },
+     "yards": 39
+    },
+    {
+     "text": "Denard Robinson rush for 4 yards to the NDame 47.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:11",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Denard Robinson rush for a loss of 6 yards to the Mich 47.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:30",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "130"
+     },
+     "yards": -6
+    },
+    {
+     "text": "NOTRE DAME penalty 5 yard Substitution Infraction accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "9:01",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Denard Robinson pass incomplete to Junior Hemingway.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:34",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Wile punt for 34 yards, returned by John Goodman for 13 yards to the NDame 32, MICHIGAN penalty 5 yard Illegal Formation accepted.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "8:22",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "130"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 2 plays 39 yards, 00:46 notredame fumb, 0:46",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "8:22",
+    "yardLine": 67,
+    "text": "ND 33"
+   },
+   "plays": [
+    {
+     "text": "Jonas Gray rush for 38 yards to the Mich 30 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:12",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "87"
+     },
+     "yards": 38
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 7:43.",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "7:43",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cierre Wood rush for 1 yard, fumbled, recovered by Mich at the Mich 29.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:36",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "87"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "michigan drive: 4 plays 14 yards, 01:28 michigan int, 1:28",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "7:36",
+    "yardLine": 29,
+    "text": "MICH 29"
+   },
+   "plays": [
+    {
+     "text": "Denard Robinson pass incomplete to Junior Hemingway.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "7:29",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stephen Hopkins rush for 3 yards to the Mich 32.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:19",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "130"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Denard Robinson pass complete to Kevin Koger for 11 yards to the Mich 43 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "6:17",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "130"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Denard Robinson pass intercepted by Zeke Motta at the NDame 29, returned for no gain to the NDame 29.",
+     "type": "Pass Interception",
+     "period": 3,
+     "clock": "6:08",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 7 plays 71 yards, 03:55 notredame td, 3:55",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "6:08",
+    "yardLine": 69,
+    "text": "ND 31"
+   },
+   "plays": [
+    {
+     "text": "Cierre Wood rush for 24 yards to the Mich 47 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:49",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "87"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Cierre Wood rush for no gain to the Mich 47.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:34",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cierre Wood rush for 5 yards to the Mich 42.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:27",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Tommy Rees pass complete to Michael Floyd for 16 yards to the Mich 26 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "4:05",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "87"
+     },
+     "yards": 16
+    },
+    {
+     "text": "MICHIGAN penalty 10 yard Holding accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "3:12",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass incomplete to Michael Floyd.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "3:04",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonas Gray rush for 1 yard to the Mich 15.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:55",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Tommy Rees pass complete to TJ Jones for 15 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "2:13",
+     "home": 7,
+     "away": 23,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "87"
+     },
+     "yards": 15
+    },
+    {
+     "text": "David Ruffer extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "2:13",
+     "home": 7,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Brindza kickoff for 67 yards returned by Vincent Smith for 24 yards to the Mich 17, MICHIGAN penalty 10 yard Holding accepted.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "2:13",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "87"
+     },
+     "yards": 24
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "michigan drive: 4 plays 83 yards, 02:19 michigan td, 2:19",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "2:13",
+    "yardLine": 17,
+    "text": "MICH 17"
+   },
+   "plays": [
+    {
+     "text": "Denard Robinson pass complete to Junior Hemingway for 77 yards to the NDame 6 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "1:45",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "130"
+     },
+     "yards": 77
+    },
+    {
+     "text": "Michael Shaw rush for a loss of 2 yards to the NDame 8.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:14",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "130"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Denard Robinson rush for 7 yards to the NDame 1.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:00",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "130"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Denard Robinson rush for 1 yard, fumbled, forced by Team, recovered by Mich Denard Robinson at the NDame 1 for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:54",
+     "home": 13,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Brendan Gibbons extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "14:54",
+     "home": 14,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Wile kickoff for 60 yards returned by Theo Riddick for 1 yard to the NDame 11.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "14:54",
+     "home": 7,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 3 plays 4 yards, 01:32 notredame punt, 1:32",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "14:54",
+    "yardLine": 90,
+    "text": "ND 10"
+   },
+   "plays": [
+    {
+     "text": "Tommy Rees pass incomplete to Tyler Eifert.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "14:44",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 89,
+      "yardsToEndzone": 89,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cierre Wood rush for 7 yards to the NDame 18.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:35",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 89,
+      "yardsToEndzone": 89,
+      "team": "87"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Cierre Wood rush for a loss of 3 yards to the NDame 15.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:35",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "87"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Ben Turk punt for 25 yards, punt out-of-bounds at the NDame 40.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "13:22",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "michigan drive: 5 plays 40 yards, 02:35 michigan td, 2:35",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "13:22",
+    "yardLine": 41,
+    "text": "MICH 41"
+   },
+   "plays": [
+    {
+     "text": "Denard Robinson sacked by Dan Fox for a loss of 5 yards to the NDame 45.",
+     "type": "Sack",
+     "period": 4,
+     "clock": "13:14",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Denard Robinson pass complete to John McColgan for 15 yards to the NDame 30 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "12:18",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "130"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Denard Robinson rush for 13 yards to the NDame 17 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:39",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "130"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Vincent Smith rush for 3 yards to the NDame 14.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:25",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "130"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout MICHIGAN, clock 10:53.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "10:53",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Denard Robinson pass complete to Jeremy Gallon for 14 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "10:47",
+     "home": 20,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "130"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Brendan Gibbons extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "10:47",
+     "home": 21,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Wile kickoff for 52 yards returned by Theo Riddick for 22 yards to the NDame 40.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "10:47",
+     "home": 14,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 7 plays 51 yards, 04:39 notredame fumb, 4:39",
+   "result": "Fumble",
+   "start": {
+    "period": 4,
+    "clock": "10:47",
+    "yardLine": 61,
+    "text": "ND 39"
+   },
+   "plays": [
+    {
+     "text": "Tommy Rees pass complete to Tyler Eifert for 5 yards to the NDame 45.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "10:24",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "NOTRE DAME penalty 10 yard Holding accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "9:49",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass complete to Michael Floyd for no gain to the NDame 35.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "9:22",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 8:45.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "8:45",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass complete to Tyler Eifert for 22 yards to the Mich 43 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "8:35",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Tommy Rees pass complete to TJ Jones for 8 yards to the Mich 22.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "6:46",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "87"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Cierre Wood rush for 3 yards to the Mich 40.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:07",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Tommy Rees pass complete to Michael Floyd for 10 yards to the Mich 30 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "7:28",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "87"
+     },
+     "yards": 10
+    },
+    {
+     "text": "MICHIGAN penalty 15 yard Pass Interference accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "6:14",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees rush for a loss of 2 yards, fumbled, forced by Team, recovered by Mich at the Mich 9.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:08",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "87"
+     },
+     "yards": -2
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "michigan drive: 3 plays 61 yards, 01:45 michigan int, 1:45",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "6:08",
+    "yardLine": 9,
+    "text": "MICH 9"
+   },
+   "plays": [
+    {
+     "text": "MICHIGAN penalty 4 yard Holding accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "5:44",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 9,
+      "yardsToEndzone": 91,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Denard Robinson rush for 5 yards to the Mich 10.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:00",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 14,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Denard Robinson pass complete to Junior Hemingway for 45 yards to the NDame 30, NOTRE DAME penalty 15 yard Roughing Passer accepted for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "4:40",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 10,
+      "yardsToEndzone": 90,
+      "team": "130"
+     },
+     "yards": 45
+    },
+    {
+     "text": "Denard Robinson pass intercepted by Robert Blanton at the NDame 0, returned for no gain for a touchback.",
+     "type": "Pass Interception",
+     "period": 4,
+     "clock": "4:23",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 3 plays 7 yards, 02:07 notredame punt, 2:07",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "4:23",
+    "yardLine": 80,
+    "text": "ND 20"
+   },
+   "plays": [
+    {
+     "text": "Cierre Wood rush for 3 yards to the NDame 23.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:07",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Tommy Rees pass complete to Theo Riddick for 6 yards to the NDame 29.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "3:44",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Cierre Wood rush for a loss of 2 yards to the NDame 27.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:06",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "87"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Ben Turk punt for 52 yards, returned by Jeremy Gallon for 21 yards to the Mich 42.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "2:16",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "87"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "michigan drive: 5 plays 58 yards, 01:04 michigan td, 1:04",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "2:16",
+    "yardLine": 42,
+    "text": "MICH 42"
+   },
+   "plays": [
+    {
+     "text": "Denard Robinson rush for 8 yards to the 50 yard line.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:05",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "130"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Denard Robinson pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:41",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Denard Robinson rush for 2 yards to the NDame 48 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:34",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Denard Robinson pass complete to Kelvin Grady for 27 yards to the NDame 21 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:22",
+     "home": 21,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "130"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Denard Robinson pass complete to Vincent Smith for 21 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:12",
+     "home": 27,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "130"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Brendan Gibbons extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "1:12",
+     "home": 28,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Wile kickoff for 65 yards returned by Theo Riddick for 34 yards to the NDame 39.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "1:12",
+     "home": 28,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 34
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 4 plays 61 yards, 00:42 notredame td, 0:42",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "1:12",
+    "yardLine": 61,
+    "text": "ND 39"
+   },
+   "plays": [
+    {
+     "text": "MICHIGAN penalty 15 yard Pass Interference accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "1:00",
+     "home": 28,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass complete to Tyler Eifert for 12 yards to the Mich 34 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:52",
+     "home": 28,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "87"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Tommy Rees pass complete to TJ Jones for 5 yards to the Mich 29.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:41",
+     "home": 28,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Tommy Rees pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:36",
+     "home": 28,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass complete to Theo Riddick for 29 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:30",
+     "home": 28,
+     "away": 30,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "87"
+     },
+     "yards": 29
+    },
+    {
+     "text": "David Ruffer extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "0:30",
+     "home": 28,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Brindza kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:30",
+     "home": 28,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "michigan drive: 3 plays 80 yards, 00:28 michigan td, 0:28",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "0:30",
+    "yardLine": 20,
+    "text": "MICH 20"
+   },
+   "plays": [
+    {
+     "text": "Denard Robinson pass incomplete to Jeremy Gallon.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:23",
+     "home": 28,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Denard Robinson pass complete to Jeremy Gallon for 64 yards to the NDame 16 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:08",
+     "home": 28,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "130"
+     },
+     "yards": 64
+    },
+    {
+     "text": "Denard Robinson pass complete to Roy Roundtree for 16 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:02",
+     "home": 34,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "130"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Brendan Gibbons extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "0:02",
+     "home": 35,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout MICHIGAN, clock 0:02.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:02",
+     "home": 28,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Wile kickoff for 46 yards returned by Austin Collinsworth for a loss of 10 yards, fumbled, recovered by Mich Terrence Robinson at the NDame 14.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:00",
+     "home": 28,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": -10
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "130": [],
+  "87": []
+ }
+}

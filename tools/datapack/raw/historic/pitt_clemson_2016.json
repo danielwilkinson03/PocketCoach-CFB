@@ -1,0 +1,5837 @@
+{
+ "id": "pitt_clemson_2016",
+ "event": "400869485",
+ "date": "2016-11-12T20:30Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "228",
+   "homeAway": "home",
+   "score": "42",
+   "team": "Clemson Tigers"
+  },
+  {
+   "id": "221",
+   "homeAway": "away",
+   "score": "43",
+   "team": "Pittsburgh Panthers"
+  }
+ ],
+ "venue": "Memorial Stadium (Clemson, SC)",
+ "attendance": 0,
+ "boxscore": [
+  {
+   "team": {
+    "id": "221",
+    "uid": "s:20~l:23~t:221",
+    "slug": "pittsburgh-panthers",
+    "location": "Pittsburgh",
+    "name": "Panthers",
+    "abbreviation": "PITT",
+    "displayName": "Pittsburgh Panthers",
+    "shortDisplayName": "Pitt",
+    "color": "003263",
+    "alternateColor": "ffb81c",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/221.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Pittsburgh Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "532065",
+        "uid": "s:20~l:23~a:532065",
+        "guid": "074ee98c-babc-2a77-e9b9-6688a89761d8",
+        "firstName": "Nathan",
+        "lastName": "Peterman",
+        "displayName": "Nathan Peterman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/532065/nathan-peterman",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "22/37",
+        "308",
+        "8.3",
+        "5",
+        "0",
+        "94.2"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-7111",
+        "uid": "s:20~l:23~a:-7111",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "0/1",
+        "0",
+        "0.0",
+        "0",
+        "0",
+        "--"
+       ]
+      }
+     ],
+     "totals": [
+      "22/38",
+      "308",
+      "8.1",
+      "5",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Pittsburgh Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546653",
+        "uid": "s:20~l:23~a:546653",
+        "guid": "19743ecc-58ac-c2a3-2a66-c99701051510",
+        "firstName": "James",
+        "lastName": "Conner",
+        "displayName": "James Conner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546653/james-conner",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "24"
+       },
+       "stats": [
+        "20",
+        "132",
+        "6.6",
+        "1",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "532065",
+        "uid": "s:20~l:23~a:532065",
+        "guid": "074ee98c-babc-2a77-e9b9-6688a89761d8",
+        "firstName": "Nathan",
+        "lastName": "Peterman",
+        "displayName": "Nathan Peterman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/532065/nathan-peterman",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "6",
+        "18",
+        "3.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3895788",
+        "uid": "s:20~l:23~a:3895788",
+        "guid": "d2e7f451-7c79-d2b3-af72-d00d7b5f3030",
+        "firstName": "Darrin",
+        "lastName": "Hall",
+        "displayName": "Darrin Hall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3895788/darrin-hall",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3895788.png",
+         "alt": "Darrin Hall"
+        },
+        "jersey": "22"
+       },
+       "stats": [
+        "3",
+        "9",
+        "3.0",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "530649",
+        "uid": "s:20~l:23~a:530649",
+        "guid": "42784970-763d-12d3-93cd-c0ab4dd0a7a6",
+        "firstName": "Dontez",
+        "lastName": "Ford",
+        "displayName": "Dontez Ford",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/530649/dontez-ford",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "19"
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4036055",
+        "uid": "s:20~l:23~a:4036055",
+        "guid": "9d82e3d0-f774-a927-6c2f-c43a6895024d",
+        "firstName": "Maurice",
+        "lastName": "Ffrench",
+        "displayName": "Maurice Ffrench",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4036055/maurice-ffrench",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4036055.png",
+         "alt": "Maurice Ffrench"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3895789",
+        "uid": "s:20~l:23~a:3895789",
+        "guid": "5d23d998-997d-b3f7-422e-0ad3cba27e92",
+        "firstName": "Quadree",
+        "lastName": "Henderson",
+        "displayName": "Quadree Henderson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3895789/quadree-henderson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "10"
+       },
+       "stats": [
+        "2",
+        "-4",
+        "-2.0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "33",
+      "156",
+      "4.7",
+      "1",
+      "27"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Pittsburgh Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546669",
+        "uid": "s:20~l:23~a:546669",
+        "guid": "c87982bf-e87b-2b80-f17f-5ed4f51a83c5",
+        "firstName": "Scott",
+        "lastName": "Orndoff",
+        "displayName": "Scott Orndoff",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546669/scott-orndoff",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "83"
+       },
+       "stats": [
+        "9",
+        "128",
+        "14.2",
+        "2",
+        "55"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546653",
+        "uid": "s:20~l:23~a:546653",
+        "guid": "19743ecc-58ac-c2a3-2a66-c99701051510",
+        "firstName": "James",
+        "lastName": "Conner",
+        "displayName": "James Conner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546653/james-conner",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "24"
+       },
+       "stats": [
+        "3",
+        "57",
+        "19.0",
+        "1",
+        "46"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546652",
+        "uid": "s:20~l:23~a:546652",
+        "guid": "011453fb-5a59-898a-3178-1f4b13e36343",
+        "firstName": "Jaymar",
+        "lastName": "Parrish",
+        "displayName": "Jaymar Parrish",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546652/jaymar-parrish",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "31"
+       },
+       "stats": [
+        "1",
+        "44",
+        "44.0",
+        "0",
+        "44"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546670",
+        "uid": "s:20~l:23~a:546670",
+        "guid": "b0103178-137a-a3bc-3c40-2b7320d18094",
+        "firstName": "Jester",
+        "lastName": "Weah",
+        "displayName": "Jester Weah",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546670/jester-weah",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "85"
+       },
+       "stats": [
+        "2",
+        "38",
+        "19.0",
+        "0",
+        "25"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3136308",
+        "uid": "s:20~l:23~a:3136308",
+        "guid": "34c2434f-52a3-d277-d0f6-517a43efa843",
+        "firstName": "George",
+        "lastName": "Aston",
+        "displayName": "George Aston",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3136308/george-aston",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3136308.png",
+         "alt": "George Aston"
+        },
+        "jersey": "35"
+       },
+       "stats": [
+        "4",
+        "29",
+        "7.3",
+        "2",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "530649",
+        "uid": "s:20~l:23~a:530649",
+        "guid": "42784970-763d-12d3-93cd-c0ab4dd0a7a6",
+        "firstName": "Dontez",
+        "lastName": "Ford",
+        "displayName": "Dontez Ford",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/530649/dontez-ford",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "19"
+       },
+       "stats": [
+        "2",
+        "14",
+        "7.0",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4036066",
+        "uid": "s:20~l:23~a:4036066",
+        "guid": "daa1d9e4-5178-f2f9-0ae7-2c28169c1aca",
+        "firstName": "Aaron",
+        "lastName": "Mathews",
+        "displayName": "Aaron Mathews",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4036066/aaron-mathews",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4036066.png",
+         "alt": "Aaron Mathews"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "1",
+        "-2",
+        "-2.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "22",
+      "308",
+      "14.0",
+      "5",
+      "55"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Pittsburgh Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "532065",
+        "uid": "s:20~l:23~a:532065",
+        "guid": "074ee98c-babc-2a77-e9b9-6688a89761d8",
+        "firstName": "Nathan",
+        "lastName": "Peterman",
+        "displayName": "Nathan Peterman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/532065/nathan-peterman",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Pittsburgh Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3895784",
+        "uid": "s:20~l:23~a:3895784",
+        "guid": "5db2c492-ee31-5153-630f-c33c1fd9a96f",
+        "firstName": "Saleem",
+        "lastName": "Brightwell",
+        "displayName": "Saleem Brightwell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3895784/saleem-brightwell",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3895784.png",
+         "alt": "Saleem Brightwell"
+        },
+        "jersey": "39"
+       },
+       "stats": [
+        "1",
+        "70",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "530443",
+        "uid": "s:20~l:23~a:530443",
+        "guid": "a2e26c65-4196-97cc-fc43-345c5144c29e",
+        "firstName": "Ryan",
+        "lastName": "Lewis",
+        "displayName": "Ryan Lewis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/530443/ryan-lewis",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "38"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3123938",
+        "uid": "s:20~l:23~a:3123938",
+        "guid": "c5fd8166-b894-0c2d-88c8-c82680c4f29b",
+        "firstName": "Avonte",
+        "lastName": "Maddox",
+        "displayName": "Avonte Maddox",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3123938/avonte-maddox",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "14"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "70",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Pittsburgh Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3895789",
+        "uid": "s:20~l:23~a:3895789",
+        "guid": "5d23d998-997d-b3f7-422e-0ad3cba27e92",
+        "firstName": "Quadree",
+        "lastName": "Henderson",
+        "displayName": "Quadree Henderson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3895789/quadree-henderson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "10"
+       },
+       "stats": [
+        "1",
+        "16",
+        "16.0",
+        "16",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "16",
+      "16.0",
+      "16",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Pittsburgh Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Pittsburgh Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546647",
+        "uid": "s:20~l:23~a:546647",
+        "guid": "449db053-3370-e403-500d-9c920de78f90",
+        "firstName": "Chris",
+        "lastName": "Blewitt",
+        "displayName": "Chris Blewitt",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546647/chris-blewitt",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "12"
+       },
+       "stats": [
+        "1/2",
+        "50.0",
+        "48",
+        "4/5",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "1/2",
+      "50.0",
+      "48",
+      "4/5",
+      "7"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Pittsburgh Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546672",
+        "uid": "s:20~l:23~a:546672",
+        "guid": "f406d5d9-988e-5471-2cc0-8c1f7c2d17db",
+        "firstName": "Ryan",
+        "lastName": "Winslow",
+        "displayName": "Ryan Winslow",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546672/ryan-winslow",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "18"
+       },
+       "stats": [
+        "5",
+        "217",
+        "43.4",
+        "0",
+        "0",
+        "52"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "217",
+      "43.4",
+      "0",
+      "0",
+      "52"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "228",
+    "uid": "s:20~l:23~t:228",
+    "slug": "clemson-tigers",
+    "location": "Clemson",
+    "name": "Tigers",
+    "abbreviation": "CLEM",
+    "displayName": "Clemson Tigers",
+    "shortDisplayName": "Clemson",
+    "color": "F66733",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Clemson Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3122840",
+        "uid": "s:20~l:23~a:3122840",
+        "guid": "b6ec8e9e-3d85-a1de-9d0a-5a51621a9c20",
+        "firstName": "Deshaun",
+        "lastName": "Watson",
+        "displayName": "Deshaun Watson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122840/deshaun-watson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "52/70",
+        "580",
+        "8.3",
+        "3",
+        "3",
+        "82.1"
+       ]
+      }
+     ],
+     "totals": [
+      "52/70",
+      "580",
+      "8.3",
+      "3",
+      "3",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Clemson Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546633",
+        "uid": "s:20~l:23~a:546633",
+        "guid": "172b3787-9d59-6364-2630-87eab01f6608",
+        "firstName": "Wayne",
+        "lastName": "Gallman",
+        "displayName": "Wayne Gallman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546633/wayne-gallman",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "9"
+       },
+       "stats": [
+        "18",
+        "36",
+        "2.0",
+        "3",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3122840",
+        "uid": "s:20~l:23~a:3122840",
+        "guid": "b6ec8e9e-3d85-a1de-9d0a-5a51621a9c20",
+        "firstName": "Deshaun",
+        "lastName": "Watson",
+        "displayName": "Deshaun Watson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122840/deshaun-watson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "5",
+        "8",
+        "1.6",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3122856",
+        "uid": "s:20~l:23~a:3122856",
+        "guid": "66f73bf0-0108-5920-8a04-1ef4111051c7",
+        "firstName": "C.J.",
+        "lastName": "Fuller",
+        "displayName": "C.J. Fuller",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122856/cj-fuller",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "27"
+       },
+       "stats": [
+        "2",
+        "6",
+        "3.0",
+        "0",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "25",
+      "50",
+      "2.0",
+      "3",
+      "8"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Clemson Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546644",
+        "uid": "s:20~l:23~a:546644",
+        "guid": "915d218e-ce3f-2f83-c976-23132144d788",
+        "firstName": "Mike",
+        "lastName": "Williams",
+        "displayName": "Mike Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546644/mike-williams",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "7"
+       },
+       "stats": [
+        "15",
+        "202",
+        "13.5",
+        "1",
+        "31"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3122839",
+        "uid": "s:20~l:23~a:3122839",
+        "guid": "6fe0272a-d541-d1d4-3839-62bdb20c416b",
+        "firstName": "Artavis",
+        "lastName": "Scott",
+        "displayName": "Artavis Scott",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122839/artavis-scott",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "3"
+       },
+       "stats": [
+        "13",
+        "125",
+        "9.6",
+        "1",
+        "28"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546740",
+        "uid": "s:20~l:23~a:546740",
+        "guid": "e3af79cd-e499-b7ba-93d8-b37a6ebf949a",
+        "firstName": "Jordan",
+        "lastName": "Leggett",
+        "displayName": "Jordan Leggett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546740/jordan-leggett",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "16"
+       },
+       "stats": [
+        "6",
+        "95",
+        "15.8",
+        "0",
+        "29"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3135321",
+        "uid": "s:20~l:23~a:3135321",
+        "guid": "589ccf52-9075-5464-6ea2-2c5adc2748b7",
+        "firstName": "Hunter",
+        "lastName": "Renfrow",
+        "displayName": "Hunter Renfrow",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3135321/hunter-renfrow",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3135321.png",
+         "alt": "Hunter Renfrow"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "7",
+        "77",
+        "11.0",
+        "0",
+        "25"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3728254",
+        "uid": "s:20~l:23~a:3728254",
+        "guid": "4a7a0e46-a71b-d1a5-5943-5d78cacc8d74",
+        "firstName": "Deon",
+        "lastName": "Cain",
+        "displayName": "Deon Cain",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3728254/deon-cain",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "8"
+       },
+       "stats": [
+        "3",
+        "45",
+        "15.0",
+        "1",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3728262",
+        "uid": "s:20~l:23~a:3728262",
+        "guid": "03843667-8060-0924-b23f-b765d636f5c0",
+        "firstName": "Ray-Ray",
+        "lastName": "McCloud III",
+        "displayName": "Ray-Ray McCloud III",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3728262/ray-ray-mccloud-iii",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "34"
+       },
+       "stats": [
+        "4",
+        "26",
+        "6.5",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546633",
+        "uid": "s:20~l:23~a:546633",
+        "guid": "172b3787-9d59-6364-2630-87eab01f6608",
+        "firstName": "Wayne",
+        "lastName": "Gallman",
+        "displayName": "Wayne Gallman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546633/wayne-gallman",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "9"
+       },
+       "stats": [
+        "4",
+        "10",
+        "2.5",
+        "0",
+        "10"
+       ]
+      }
+     ],
+     "totals": [
+      "52",
+      "580",
+      "11.2",
+      "3",
+      "31"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Clemson Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3122839",
+        "uid": "s:20~l:23~a:3122839",
+        "guid": "6fe0272a-d541-d1d4-3839-62bdb20c416b",
+        "firstName": "Artavis",
+        "lastName": "Scott",
+        "displayName": "Artavis Scott",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122839/artavis-scott",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "3"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035483",
+        "uid": "s:20~l:23~a:4035483",
+        "guid": "ac126158-4522-b807-e3bc-bc4256320611",
+        "firstName": "Dexter",
+        "lastName": "Lawrence II",
+        "displayName": "Dexter Lawrence II",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035483/dexter-lawrence-ii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035483.png",
+         "alt": "Dexter Lawrence II"
+        },
+        "jersey": "90"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "1"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Clemson Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Clemson Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3122839",
+        "uid": "s:20~l:23~a:3122839",
+        "guid": "6fe0272a-d541-d1d4-3839-62bdb20c416b",
+        "firstName": "Artavis",
+        "lastName": "Scott",
+        "displayName": "Artavis Scott",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3122839/artavis-scott",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "3"
+       },
+       "stats": [
+        "6",
+        "123",
+        "20.5",
+        "26",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "551654",
+        "uid": "s:20~l:23~a:551654",
+        "guid": "89e0f2a4-8062-d83a-d6d5-06e6642a8dc8",
+        "firstName": "Grant",
+        "lastName": "Radakovich",
+        "displayName": "Grant Radakovich",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/551654/grant-radakovich",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "41"
+       },
+       "stats": [
+        "1",
+        "-3",
+        "-3.0",
+        "-3",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3728262",
+        "uid": "s:20~l:23~a:3728262",
+        "guid": "03843667-8060-0924-b23f-b765d636f5c0",
+        "firstName": "Ray-Ray",
+        "lastName": "McCloud III",
+        "displayName": "Ray-Ray McCloud III",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3728262/ray-ray-mccloud-iii",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "34"
+       },
+       "stats": [
+        "1",
+        "-3",
+        "-3.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "7",
+      "117",
+      "16.7",
+      "26",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Clemson Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3728262",
+        "uid": "s:20~l:23~a:3728262",
+        "guid": "03843667-8060-0924-b23f-b765d636f5c0",
+        "firstName": "Ray-Ray",
+        "lastName": "McCloud III",
+        "displayName": "Ray-Ray McCloud III",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3728262/ray-ray-mccloud-iii",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "34"
+       },
+       "stats": [
+        "3",
+        "1",
+        "0.3",
+        "3",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "1",
+      "0.3",
+      "3",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Clemson Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3931390",
+        "uid": "s:20~l:23~a:3931390",
+        "guid": "e062dee4-0fc0-8460-94e4-877fb9acd404",
+        "firstName": "Greg",
+        "lastName": "Huegel",
+        "displayName": "Greg Huegel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3931390/greg-huegel",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3931390.png",
+         "alt": "Greg Huegel"
+        },
+        "jersey": "92"
+       },
+       "stats": [
+        "0/0",
+        "0.0",
+        "0",
+        "6/6",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "0/0",
+      "0.0",
+      "0",
+      "6/6",
+      "6"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Clemson Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546645",
+        "uid": "s:20~l:23~a:546645",
+        "guid": "5ad099a5-f808-1b91-7186-f0c6d95f09c9",
+        "firstName": "Andy",
+        "lastName": "Teasdall",
+        "displayName": "Andy Teasdall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546645/andy-teasdall",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "32"
+       },
+       "stats": [
+        "3",
+        "113",
+        "37.7",
+        "0",
+        "0",
+        "40"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "113",
+      "37.7",
+      "0",
+      "0",
+      "40"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "221",
+   "description": "5 plays, 75 yards, 1:52",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "PITT 25"
+   },
+   "plays": [
+    {
+     "text": "Greg Huegel kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nathan Peterman pass incomplete to Aaron Mathews",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "14:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nathan Peterman pass complete to Jaymar Parrish for 44 yds to the Clem 31 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:28",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "221"
+     },
+     "yards": 44
+    },
+    {
+     "text": "Nathan Peterman pass complete to Scott Orndoff for 8 yds to the Clem 23",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "221"
+     },
+     "yards": 8
+    },
+    {
+     "text": "James Conner run for 8 yds to the Clem 15 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:39",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "221"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Nathan Peterman pass complete to George Aston for 15 yds for a TD, (Chris Blewitt KICK)",
+     "type": "Passing Touchdown",
+     "period": 1,
+     "clock": "13:08",
+     "home": 0,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "221"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "8 plays, 65 yards, 2:12",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "13:08",
+    "yardLine": 22,
+    "text": "CLEM 22"
+   },
+   "plays": [
+    {
+     "text": "Chris Blewitt kickoff for 60 yds , Artavis Scott return for 17 yds to the Clem 22",
+     "type": "Kickoff Return (Offense)",
+     "period": 1,
+     "clock": "13:08",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "221"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Deshaun Watson pass complete to Hunter Renfrow for 9 yds to the Clem 31",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "12:58",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "228"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for 9 yds to the Clem 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "12:30",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "228"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Deon Cain",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "12:17",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wayne Gallman run for 5 yds to the Clem 45",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:10",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Deshaun Watson pass complete to Jordan Leggett for 7 yds to the Pitt 48 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "12:01",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "228"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 31 yds to the Pitt 17 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "11:39",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "228"
+     },
+     "yards": 31
+    },
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for 4 yds to the Pitt 13",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "11:22",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "228"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Deshaun Watson pass intercepted, touchback. Ryan Lewis return for no gain",
+     "type": "Pass Interception Return",
+     "period": 1,
+     "clock": "10:56",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "4 plays, -5 yards, 1:44",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "10:56",
+    "yardLine": 80,
+    "text": "PITT 20"
+   },
+   "plays": [
+    {
+     "text": "James Conner run for no gain to the Pitt 20",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:49",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nathan Peterman pass incomplete to Quadree Henderson",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "10:18",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nathan Peterman run for 4 yds to the Pitt 24 PITTSBURGH Penalty, Offensive Holding (Alex Officer) to the Pitt 14",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:09",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "221"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Dontez Ford run for 1 yd to the Pitt 15",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:39",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 16,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "221"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Ryan Winslow punt for 39 yds , Ray-Ray McCloud returns for 3 yds to the Clem 49",
+     "type": "Punt",
+     "period": 1,
+     "clock": "9:12",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "221"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "6 plays, 51 yards, 1:53",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "9:12",
+    "yardLine": 49,
+    "text": "CLEM 49"
+   },
+   "plays": [
+    {
+     "text": "Wayne Gallman run for 2 yds to the Pitt 49",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:00",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "228"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Artavis Scott",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "8:40",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 30 yds to the Pitt 19 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "8:28",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "228"
+     },
+     "yards": 30
+    },
+    {
+     "text": "Wayne Gallman run for no gain to the Pitt 19",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:13",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for 18 yds to the Pitt 1 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "7:41",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "228"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Wayne Gallman run for 1 yd for a TD, (Greg Huegel KICK)",
+     "type": "Rushing Touchdown",
+     "period": 1,
+     "clock": "7:19",
+     "home": 7,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "228"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "5 plays, 75 yards, 1:51",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "7:19",
+    "yardLine": 75,
+    "text": "PITT 25"
+   },
+   "plays": [
+    {
+     "text": "Greg Huegel kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "7:19",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Maurice Ffrench run for no gain to the Pitt 25",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:41",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nathan Peterman pass complete to Scott Orndoff for 17 yds to the Pitt 42 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "6:34",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "221"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Nathan Peterman pass complete to George Aston for 14 yds to the Clem 44 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "5:57",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "221"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Nathan Peterman pass complete to James Conner for a loss of 2 yards to the Clem 46",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "5:53",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "221"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Nathan Peterman pass complete to James Conner for 46 yds for a TD, (Chris Blewitt KICK)",
+     "type": "Passing Touchdown",
+     "period": 1,
+     "clock": "5:28",
+     "home": 7,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "221"
+     },
+     "yards": 46
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "12 plays, 70 yards, 4:48",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "5:28",
+    "yardLine": 30,
+    "text": "CLEM 30"
+   },
+   "plays": [
+    {
+     "text": "Chris Blewitt kickoff for 61 yds , Artavis Scott return for 26 yds to the Clem 30",
+     "type": "Kickoff Return (Offense)",
+     "period": 1,
+     "clock": "5:28",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "221"
+     },
+     "yards": 26
+    },
+    {
+     "text": "C.J. Fuller run for no gain to the Clem 30",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:12",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Deon Cain for 15 yds to the Clem 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "4:45",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "228"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Deshaun Watson run for 2 yds to the Clem 47",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:10",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "228"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Ray-Ray McCloud",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "4:02",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 18 yds to the CLEMSON 35 for a 1ST down PITTSBURGH Penalty, Roughing Passer (Ejuan Price) to the Pitt 20 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "3:55",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "228"
+     },
+     "yards": 33
+    },
+    {
+     "text": "C.J. Fuller run for 6 yds to the Pitt 14",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:33",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "228"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Watson, Deshaun pass complete to Scott, Artavis for 14 yards to the PITTSBURGH0, PENALTY CLEMSON personal foul (Morris, Maverick) 15 yards to the PITTSBURGH29, NO PLAY.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "3:11",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "228"
+     },
+     "yards": -15
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 7 yds to the Pitt 22",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "2:47",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 19,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "228"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 16 yds to the Pitt 6 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "2:17",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "228"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Timeout PITTSBURGH, clock 01:55",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "1:55",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Hunter Renfrow",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "1:50",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wayne Gallman run for 5 yds to the Pitt 1",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:20",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Wayne Gallman run for no gain to the Pitt 1",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:00",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wayne Gallman run for 1 yd for a TD, (Greg Huegel KICK)",
+     "type": "Rushing Touchdown",
+     "period": 1,
+     "clock": "0:40",
+     "home": 14,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "228"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "5 plays, 23 yards, 1:52",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "0:40",
+    "yardLine": 75,
+    "text": "PITT 25"
+   },
+   "plays": [
+    {
+     "text": "Greg Huegel kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "0:40",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Conner run for 5 yds to the Pitt 30",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:30",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "221"
+     },
+     "yards": 5
+    },
+    {
+     "text": "James Conner run for 16 yds to the Pitt 46 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:10",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "221"
+     },
+     "yards": 16
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 70,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quadree Henderson run for 1 yd to the Pitt 47",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:44",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "221"
+     },
+     "yards": 1
+    },
+    {
+     "text": "James Conner run for 1 yd to the Pitt 48",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:26",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "221"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Nathan Peterman pass incomplete to Scott Orndoff",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "13:56",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Winslow punt for 52 yds for a touchback",
+     "type": "Punt",
+     "period": 2,
+     "clock": "13:48",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "221"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "11 plays, 80 yards, 3:42",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "13:48",
+    "yardLine": 20,
+    "text": "CLEM 20"
+   },
+   "plays": [
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for 6 yds to the Clem 26",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "13:41",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "228"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Hunter Renfrow",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "13:16",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Jordan Leggett for 29 yds to the Pitt 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "13:09",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "228"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Watson, Deshaun pass complete to Scott, Artavis for loss of 4 yards to the PITTSBURGH49, PENALTY CLEMSON holding (Anchrum, Tremayne) 10 yards to the CLEMSON45, NO PLAY.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "12:55",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "228"
+     },
+     "yards": -10
+    },
+    {
+     "text": "Deshaun Watson pass complete to Wayne Gallman for a loss of 6 yards to the Clem 39",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "12:22",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 20,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "228"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Deon Cain",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "12:07",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 26,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Watson, Deshaun pass incomplete to Cain, Deon, PENALTY PITTSBURGH pass interference (Lewis, Ryan) 15 yards to the PITTSBURGH46, NO PLAY, 1ST DOWN CLEMSON.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "12:02",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 26,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "228"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Wayne Gallman run for 1 yd to the Pitt 45",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:55",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Deshaun Watson pass complete to Wayne Gallman for 10 yds to the Pitt 35 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "11:30",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "228"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Artavis Scott",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:07",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson run for 6 yds to the Pitt 29",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:00",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "228"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Deshaun Watson pass complete to Ray-Ray McCloud for 14 yds to the Pitt 15 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:24",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "228"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 15 yds for a TD, (Greg Huegel KICK)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "10:06",
+     "home": 21,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "228"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "3 plays, 65 yards, 0:33",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "10:06",
+    "yardLine": 65,
+    "text": "PITT 35"
+   },
+   "plays": [
+    {
+     "text": "Greg Huegel kickoff for 51 yds",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "10:06",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nathan Peterman pass incomplete to George Aston",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:58",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nathan Peterman pass incomplete to Jester Weah",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:51",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Peterman, Nathan pass incomplete to Weah, Jester, PENALTY CLEMSON holding (Fields, Mark) 10 yards to the PITTSBURGH45, NO PLAY, 1ST DOWN PITTSBURGH.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "9:44",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "221"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Nathan Peterman pass complete to Scott Orndoff for 55 yds for a TD, (Chris Blewitt PAT MISSED)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "9:33",
+     "home": 21,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "221"
+     },
+     "yards": 55
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "6 plays, 30 yards, 2:53",
+   "result": "Interception",
+   "start": {
+    "period": 2,
+    "clock": "9:33",
+    "yardLine": 26,
+    "text": "CLEM 26"
+   },
+   "plays": [
+    {
+     "text": "Chris Blewitt kickoff for 60 yds , Artavis Scott return for 21 yds to the Clem 26",
+     "type": "Kickoff Return (Offense)",
+     "period": 2,
+     "clock": "9:33",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "221"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Wayne Gallman run for 8 yds to the Clem 34",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:18",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "228"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Deshaun Watson sacked by Jeremiah Taleni for a loss of 2 yards to the Clem 32",
+     "type": "Sack",
+     "period": 2,
+     "clock": "8:33",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "228"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Deshaun Watson pass complete to Jordan Leggett for 21 yds to the Pitt 47 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "8:11",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "228"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Wayne Gallman run for 2 yds to the Pitt 45",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:43",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "228"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Deshaun Watson pass complete to Ray-Ray McCloud for 1 yd to the Pitt 44",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "7:12",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Deshaun Watson pass intercepted Avonte Maddox return for no gain to the Pitt 14",
+     "type": "Pass Interception Return",
+     "period": 2,
+     "clock": "6:40",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "10 plays, 86 yards, 4:17",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "6:40",
+    "yardLine": 86,
+    "text": "PITT 14"
+   },
+   "plays": [
+    {
+     "text": "James Conner run for 26 yds to the Pitt 40 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:32",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "221"
+     },
+     "yards": 26
+    },
+    {
+     "text": "James Conner run for 5 yds to the Pitt 45",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:19",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "221"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Nathan Peterman pass complete to Scott Orndoff for 6 yds to the Clem 49 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "6:01",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "221"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Darrin Hall run for 3 yds to the Clem 46",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:34",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "221"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Nathan Peterman pass incomplete to Jester Weah",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "4:55",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Peterman, Nathan pass incomplete to Orndoff, Scott, PENALTY CLEMSON pass interference (Smith, Van) 12 yards to the CLEMSON34, NO PLAY, 1ST DOWN PITTSBURGH.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "4:49",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "221"
+     },
+     "yards": 12
+    },
+    {
+     "text": "James Conner run for 27 yds to the Clem 7 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:44",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "221"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Timeout CLEMSON, clock 04:43",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "4:43",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darrin Hall run for a loss of 2 yards to the Clem 9",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:36",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "221"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Nathan Peterman run for 8 yds to the Clem 1",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:42",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "221"
+     },
+     "yards": 8
+    },
+    {
+     "text": "James Conner run for no gain to the Clem 1",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:06",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nathan Peterman pass complete to George Aston for 1 yd for a TD, (Chris Blewitt KICK)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "2:23",
+     "home": 21,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "221"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "6 plays, 75 yards, 1:14",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "2:23",
+    "yardLine": 25,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "Chris Blewitt kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "2:23",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 17 yds to the Clem 42 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:17",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Deshaun Watson run for 8 yds to the 50 yard line",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:56",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "228"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for 10 yds to the Pitt 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:45",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "228"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Deshaun Watson pass complete to Jordan Leggett for 19 yds to the Pitt 21 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:40",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "228"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 8 yds to the Pitt 13",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:25",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "228"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for 13 yds for a TD, (Greg Huegel KICK)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "1:09",
+     "home": 28,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "228"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "8 plays, 49 yards, 1:09",
+   "result": "Downs",
+   "start": {
+    "period": 2,
+    "clock": "1:09",
+    "yardLine": 84,
+    "text": "PITT 16"
+   },
+   "plays": [
+    {
+     "text": "Greg Huegel kickoff for 65 yds , Quadree Henderson return for 16 yds to the Pitt 16",
+     "type": "Kickoff Return (Offense)",
+     "period": 2,
+     "clock": "1:09",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Nathan Peterman pass complete to Jester Weah for 25 yds to the Pitt 41 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:56",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "221"
+     },
+     "yards": 25
+    },
+    {
+     "text": "James Conner run for 7 yds to the Pitt 48",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:40",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "221"
+     },
+     "yards": 7
+    },
+    {
+     "text": "James Conner run for 1 yd to the Pitt 49",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:32",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "221"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout PITTSBURGH, clock 00:32",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:32",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darrin Hall run for 8 yds to the Clem 43 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:25",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "221"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Nathan Peterman sacked by Carlos Watkins for a loss of 5 yards to the Clem 48",
+     "type": "Sack",
+     "period": 2,
+     "clock": "0:17",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "221"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Timeout PITTSBURGH, clock 00:17",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:17",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nathan Peterman pass complete to Jester Weah for 13 yds to the Clem 35",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:06",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "221"
+     },
+     "yards": 13
+    },
+    {
+     "text": "TEAM pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:05",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chris Blewitt 53 yd FG BLOCKED blocked by Dexter Lawrence  George Aston return for a loss of 4 yards to the Clem 44",
+     "type": "Blocked Field Goal",
+     "period": 2,
+     "clock": "0:00",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "221"
+     },
+     "yards": 53
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 35,
+      "team": "221"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "6 plays, 12 yards, 2:06",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 19,
+    "text": "CLEM 19"
+   },
+   "plays": [
+    {
+     "text": "Chris Blewitt kickoff for 65 yds , Artavis Scott return for 19 yds to the Clem 19",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "15:00",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "221"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Wayne Gallman run for no gain to the Clem 19",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:33",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Ray-Ray McCloud for 2 yds to the Clem 21",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "14:08",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "228"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Deshaun Watson pass complete to Ray-Ray McCloud for 9 yds to the Clem 30 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "13:40",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "228"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Wayne Gallman run for 1 yd to the Clem 31",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:15",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Deshaun Watson pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "13:07",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Ray-Ray McCloud",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "13:03",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Andy Teasdall punt for 38 yds, downed at the Pitt 31",
+     "type": "Punt",
+     "period": 3,
+     "clock": "12:54",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "4 plays, 16 yards, 2:06",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "12:54",
+    "yardLine": 69,
+    "text": "PITT 31"
+   },
+   "plays": [
+    {
+     "text": "Nathan Peterman pass complete to Scott Orndoff for 8 yds to the Pitt 39",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "12:44",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "221"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Nathan Peterman pass complete to Aaron Mathews for a loss of 2 yards to the Pitt 37",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "11:53",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "221"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Nathan Peterman pass complete to Dontez Ford for 12 yds to the Pitt 49 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "11:17",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "221"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Nathan Peterman sacked by Dorian O'Daniel for a loss of 2 yards to the Pitt 47 Nathan Peterman fumbled, forced by Dorian O'Daniel, recovered by Clem Dexter Lawrence , return for 0 yards",
+     "type": "Sack",
+     "period": 3,
+     "clock": "10:48",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "221"
+     },
+     "yards": -2
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "3 plays, 47 yards, 0:55",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "10:48",
+    "yardLine": 53,
+    "text": "PITT 47"
+   },
+   "plays": [
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for 5 yds to the Clem 42 CLEMSON Penalty, Offensive Holding (-10 Yards) to the Clem 48",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "10:40",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "228"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Deshaun Watson pass complete to Hunter Renfrow for 25 yds to the Pitt 27 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "10:14",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "228"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Deshaun Watson pass complete to Deon Cain for 27 yds for a TD, (Greg Huegel KICK)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "9:53",
+     "home": 35,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "228"
+     },
+     "yards": 27
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "11 plays, 75 yards, 5:18",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "9:53",
+    "yardLine": 75,
+    "text": "PITT 25"
+   },
+   "plays": [
+    {
+     "text": "Greg Huegel kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "9:53",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Conner run for 2 yds to the Pitt 27",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:26",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "221"
+     },
+     "yards": 2
+    },
+    {
+     "text": "James Conner run for no gain to the Pitt 27",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:00",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Peterman, Nathan pass incomplete to Weah, Jester, PENALTY CLEMSON pass interference (Tankersley, Cordrea) 14 yards to the PITTSBURGH41, NO PLAY, 1ST DOWN PITTSBURGH.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "8:45",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "221"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Nathan Peterman pass complete to James Conner for 13 yds to the Clem 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "8:22",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "221"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Nathan Peterman pass complete to Scott Orndoff for 2 yds to the Clem 44",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "7:54",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "221"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Nathan Peterman pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "7:27",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Peterman, Nathan rush for 3 yards to the CLEMSON41, PENALTY CLEMSON offside (Ferrell, Clelin) 5 yards to the CLEMSON39, NO PLAY.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "7:02",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "221"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Nathan Peterman pass complete to Dontez Ford for 2 yds to the Clem 37 for a 1ST down CLEMSON Penalty, Personal Foul (Ben Boulware) to the Clem 22 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "6:57",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "221"
+     },
+     "yards": 17
+    },
+    {
+     "text": "James Conner run for 5 yds to the Clem 17",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:30",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "221"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Nathan Peterman run for 4 yds to the Clem 13",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:55",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "221"
+     },
+     "yards": 4
+    },
+    {
+     "text": "James Conner run for 4 yds to the Clem 9 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:23",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "221"
+     },
+     "yards": 4
+    },
+    {
+     "text": "James Conner run for 2 yds to the Clem 7",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:05",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "221"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Nathan Peterman pass complete to Scott Orndoff for 7 yds for a TD, (Chris Blewitt KICK)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "4:35",
+     "home": 35,
+     "away": 34,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "221"
+     },
+     "yards": 7
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "8 plays, 81 yards, 2:58",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "4:35",
+    "yardLine": 19,
+    "text": "CLEM 19"
+   },
+   "plays": [
+    {
+     "text": "Chris Blewitt kickoff for 65 yds , Artavis Scott return for 19 yds to the Clem 19",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "4:35",
+     "home": 35,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "221"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 9 yds to the Clem 28",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "4:30",
+     "home": 35,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "228"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for 9 yds to the Clem 37 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "4:00",
+     "home": 35,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "228"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 15 yds to the Pitt 48 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "3:43",
+     "home": 35,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "228"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Wayne Gallman run for 6 yds to the Pitt 42",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:21",
+     "home": 35,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "228"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for 28 yds to the Pitt 14 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "2:49",
+     "home": 35,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "228"
+     },
+     "yards": 28
+    },
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for 3 yds to the Pitt 11",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "2:20",
+     "home": 35,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Deshaun Watson pass complete to Hunter Renfrow for 10 yds to the Pitt 1 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "1:58",
+     "home": 35,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "228"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Wayne Gallman run for 1 yd for a TD, (Greg Huegel KICK)",
+     "type": "Rushing Touchdown",
+     "period": 3,
+     "clock": "1:37",
+     "home": 42,
+     "away": 34,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "228"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "3 plays, -1 yard, 1:02",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "1:37",
+    "yardLine": 75,
+    "text": "PITT 25"
+   },
+   "plays": [
+    {
+     "text": "Greg Huegel kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "1:37",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nathan Peterman pass incomplete to Jester Weah",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "1:31",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nathan Peterman pass complete to George Aston for a loss of 1 yard to the Pitt 24",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "1:06",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "221"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Nathan Peterman pass incomplete to Dontez Ford",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "0:44",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Winslow punt for 44 yds , Ray-Ray McCloud returns for a loss of 1 yard to the Clem 31",
+     "type": "Punt",
+     "period": 3,
+     "clock": "0:35",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "221"
+     },
+     "yards": 44
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "4 plays, 18 yards, 0:47",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "0:35",
+    "yardLine": 31,
+    "text": "CLEM 31"
+   },
+   "plays": [
+    {
+     "text": "Deshaun Watson pass complete to Jordan Leggett for 11 yds to the Clem 42 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:15",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "228"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Deon Cain",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "0:10",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Wayne Gallman for 7 yds to the Clem 49",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:02",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "228"
+     },
+     "yards": 7
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 58,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Wayne Gallman",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "14:55",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Andy Teasdall punt for 40 yds, fair catch by Quadree Henderson at the Pitt 11",
+     "type": "Punt",
+     "period": 4,
+     "clock": "14:48",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "3 plays, -7 yards, 1:40",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "14:48",
+    "yardLine": 89,
+    "text": "PITT 11"
+   },
+   "plays": [
+    {
+     "text": "James Conner run for a loss of 2 yards to the Pitt 9",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:41",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 89,
+      "yardsToEndzone": 89,
+      "team": "221"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Quadree Henderson run for a loss of 5 yards to the Pitt 4",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:55",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "221"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Nathan Peterman pass incomplete to Quadree Henderson",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "13:16",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 17,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Winslow punt for 39 yds , Ray-Ray McCloud returns for a loss of 1 yard to the Pitt 44",
+     "type": "Punt",
+     "period": 4,
+     "clock": "13:08",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "221"
+     },
+     "yards": 39
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "3 plays, -1 yard, 1:18",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "13:08",
+    "yardLine": 56,
+    "text": "PITT 44"
+   },
+   "plays": [
+    {
+     "text": "Deshaun Watson pass complete to Hunter Renfrow for 5 yds to the Pitt 39",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "13:00",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to C.J. Fuller",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "12:39",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson sacked by Matt Galambos and Jeremiah Taleni for a loss of 6 yards to the Pitt 45",
+     "type": "Sack",
+     "period": 4,
+     "clock": "12:07",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "228"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Andy Teasdall punt for 35 yds, fair catch by Quadree Henderson at the Pitt 10",
+     "type": "Punt",
+     "period": 4,
+     "clock": "11:50",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "3 plays, 5 yards, 1:17",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "11:50",
+    "yardLine": 90,
+    "text": "PITT 10"
+   },
+   "plays": [
+    {
+     "text": "James Conner run for 5 yds to the Pitt 15",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:40",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 90,
+      "yardsToEndzone": 90,
+      "team": "221"
+     },
+     "yards": 5
+    },
+    {
+     "text": "James Conner run for no gain to the Pitt 15",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:21",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nathan Peterman pass incomplete to Darrin Hall",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "10:44",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Winslow punt for 43 yds, downed at the Clem 42",
+     "type": "Punt",
+     "period": 4,
+     "clock": "10:33",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "221"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "13 plays, 55 yards, 4:51",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "10:33",
+    "yardLine": 42,
+    "text": "CLEM 42"
+   },
+   "plays": [
+    {
+     "text": "Deshaun Watson pass complete to Jordan Leggett for 8 yds to the 50 yard line",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "10:15",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "228"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Deshaun Watson pass complete to Hunter Renfrow for 4 yds to the Pitt 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "9:59",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "228"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Mike Williams",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "9:37",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Artavis Scott",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "9:33",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for 12 yds to the Pitt 34 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "9:21",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "228"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for 1 yd to the Pitt 33",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "9:03",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 6 yds to the Pitt 27",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "8:30",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "228"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 8 yds to the Pitt 19 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "8:03",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "228"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Deshaun Watson pass incomplete to Artavis Scott",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "7:42",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Wayne Gallman for a loss of 1 yard to the Pitt 20",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "7:33",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "228"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Deshaun Watson pass complete to Hunter Renfrow for 13 yds to the Pitt 7 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "7:02",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "228"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Wayne Gallman run for 4 yds to the Pitt 3",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:25",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "228"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Deshaun Watson pass intercepted Saleem Brightwell return for 70 yds to the Clem 30",
+     "type": "Pass Interception Return",
+     "period": 4,
+     "clock": "5:42",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "228"
+     },
+     "yards": 70
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "3 plays, 30 yards, 0:25",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "5:42",
+    "yardLine": 30,
+    "text": "CLEM 30"
+   },
+   "plays": [
+    {
+     "text": "Nathan Peterman pass incomplete to Aaron Mathews",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "5:37",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nathan Peterman pass incomplete to Scott Orndoff",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "5:31",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Peterman, Nathan pass incomplete to Weah, Jester, PENALTY CLEMSON holding 10 yards to the CLEMSON20, NO PLAY, 1ST DOWN PITTSBURGH.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "5:26",
+     "home": 42,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "221"
+     },
+     "yards": 10
+    },
+    {
+     "text": "James Conner run for 20 yds for a TD, (Two-Point Conversion failed )",
+     "type": "Rushing Touchdown",
+     "period": 4,
+     "clock": "5:17",
+     "home": 42,
+     "away": 40,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "221"
+     },
+     "yards": 20
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "9 plays, 42 yards, 4:19",
+   "result": "Downs",
+   "start": {
+    "period": 4,
+    "clock": "5:17",
+    "yardLine": 23,
+    "text": "CLEM 23"
+   },
+   "plays": [
+    {
+     "text": "Chris Blewitt kickoff for 63 yds , Artavis Scott return for 21 yds to the Clem 23",
+     "type": "Kickoff Return (Offense)",
+     "period": 4,
+     "clock": "5:17",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "221"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Deshaun Watson pass complete to Artavis Scott for 7 yds to the Clem 30",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "5:07",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "228"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Deshaun Watson pass complete to Hunter Renfrow for 11 yds to the Clem 41 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "4:45",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "228"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Deshaun Watson pass complete to Deon Cain for 3 yds to the Clem 44",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "4:16",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 5 yds to the Clem 49",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "3:42",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Timeout PITTSBURGH, clock 03:17",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "3:17",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 7 yds to the Pitt 44 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "3:10",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "228"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Wayne Gallman run for a loss of 1 yard to the Pitt 45",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:25",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "228"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Deshaun Watson pass complete to Mike Williams for 10 yds to the Pitt 35",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:50",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "228"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Timeout CLEMSON, clock 01:11",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:11",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wayne Gallman run for no gain to the Pitt 35",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:03",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout PITTSBURGH, clock 01:02",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:02",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout CLEMSON, clock 01:02",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:02",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wayne Gallman run for no gain to the Pitt 35",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:58",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "6 plays, 34 yards, 0:52",
+   "result": "Downs",
+   "start": {
+    "period": 4,
+    "clock": "0:58",
+    "yardLine": 65,
+    "text": "PITT 35"
+   },
+   "plays": [
+    {
+     "text": "Nathan Peterman run for 9 yds to the Pitt 45",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:52",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "221"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Timeout PITTSBURGH, clock 00:51",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:51",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nathan Peterman pass complete to Scott Orndoff for 21 yds to the Clem 34 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:41",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "221"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Nathan Peterman pass complete to Scott Orndoff for 4 yds to the Clem 30",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:28",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "221"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Nathan Peterman pass incomplete to Jester Weah",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:17",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nathan Peterman pass incomplete to Dontez Ford",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:12",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout CLEMSON, clock 00:12",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:12",
+     "home": 42,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chris Blewitt 48 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "0:06",
+     "home": 42,
+     "away": 43,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "221"
+     },
+     "yards": 48
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Game",
+     "period": 4,
+     "clock": "0:00",
+     "home": 42,
+     "away": 43,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 6,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "221"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "0 plays, 0 yards, 0:00",
+   "result": null,
+   "start": {
+    "period": 4,
+    "clock": "0:06",
+    "yardLine": 19,
+    "text": "CLEM 19"
+   },
+   "plays": [
+    {
+     "text": "Chris Blewitt kickoff for 40 yds , Grant Radakovich return for a loss of 3 yards to the Clem 19 , Kendall Joseph return for no gain to the Clem 19 , Artavis Scott return for a loss of 3 yards to the Clem 19 Artavis Scott fumbled, recovered by Clem Artavis Scott",
+     "type": "Fumble Recovery (Own)",
+     "period": 4,
+     "clock": "0:06",
+     "home": 42,
+     "away": 43,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "221"
+     },
+     "yards": 40
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "221": [],
+  "228": []
+ }
+}

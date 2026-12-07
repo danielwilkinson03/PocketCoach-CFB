@@ -1,0 +1,5389 @@
+{
+ "id": "sugar_2015",
+ "event": "400610178",
+ "date": "2015-01-02T02:00Z",
+ "neutral": true,
+ "competitors": [
+  {
+   "id": "194",
+   "homeAway": "home",
+   "score": "42",
+   "team": "Ohio State Buckeyes"
+  },
+  {
+   "id": "333",
+   "homeAway": "away",
+   "score": "35",
+   "team": "Alabama Crimson Tide"
+  }
+ ],
+ "venue": "Caesars Superdome",
+ "attendance": 74682,
+ "boxscore": [
+  {
+   "team": {
+    "id": "333",
+    "uid": "s:20~l:23~t:333",
+    "slug": "alabama-crimson-tide",
+    "location": "Alabama",
+    "name": "Crimson Tide",
+    "abbreviation": "ALA",
+    "displayName": "Alabama Crimson Tide",
+    "shortDisplayName": "Alabama",
+    "color": "690014",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Alabama Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "504052",
+        "uid": "s:20~l:23~a:504052",
+        "guid": "2c42ed67-da5d-70ed-eb1e-21b3c666faba",
+        "firstName": "Blake",
+        "lastName": "Sims",
+        "displayName": "Blake Sims",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504052/blake-sims",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "6"
+       },
+       "stats": [
+        "22/36",
+        "237",
+        "6.6",
+        "2",
+        "3",
+        "47.8"
+       ]
+      }
+     ],
+     "totals": [
+      "22/36",
+      "237",
+      "6.6",
+      "2",
+      "3",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Alabama Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546368",
+        "uid": "s:20~l:23~a:546368",
+        "guid": "81c182a5-8981-2272-a00f-f8daf9533e07",
+        "firstName": "Derrick",
+        "lastName": "Henry",
+        "displayName": "Derrick Henry",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546368/derrick-henry",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "27"
+       },
+       "stats": [
+        "13",
+        "95",
+        "7.3",
+        "1",
+        "25"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "534409",
+        "uid": "s:20~l:23~a:534409",
+        "guid": "d55cbde2-2ea6-cee8-6efd-7d1d13909c50",
+        "firstName": "T.J.",
+        "lastName": "Yeldon",
+        "displayName": "T.J. Yeldon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534409/tj-yeldon",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "10",
+        "47",
+        "4.7",
+        "1",
+        "10"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "504052",
+        "uid": "s:20~l:23~a:504052",
+        "guid": "2c42ed67-da5d-70ed-eb1e-21b3c666faba",
+        "firstName": "Blake",
+        "lastName": "Sims",
+        "displayName": "Blake Sims",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504052/blake-sims",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "6"
+       },
+       "stats": [
+        "10",
+        "29",
+        "2.9",
+        "1",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-5154",
+        "uid": "s:20~l:23~a:-5154",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "1",
+        "-1",
+        "-1.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "34",
+      "170",
+      "5.0",
+      "3",
+      "25"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Alabama Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "534458",
+        "uid": "s:20~l:23~a:534458",
+        "guid": "0ef6cea0-ddbf-4e83-4495-e1b0bef18107",
+        "firstName": "Amari",
+        "lastName": "Cooper",
+        "displayName": "Amari Cooper",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534458/amari-cooper",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "9"
+       },
+       "stats": [
+        "9",
+        "71",
+        "7.9",
+        "2",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "504057",
+        "uid": "s:20~l:23~a:504057",
+        "guid": "f6444747-35d8-1c9b-e645-144011cede3f",
+        "firstName": "DeAndrew",
+        "lastName": "White",
+        "displayName": "DeAndrew White",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504057/deandrew-white",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "2"
+       },
+       "stats": [
+        "3",
+        "65",
+        "21.7",
+        "0",
+        "51"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546368",
+        "uid": "s:20~l:23~a:546368",
+        "guid": "81c182a5-8981-2272-a00f-f8daf9533e07",
+        "firstName": "Derrick",
+        "lastName": "Henry",
+        "displayName": "Derrick Henry",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546368/derrick-henry",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "27"
+       },
+       "stats": [
+        "2",
+        "54",
+        "27.0",
+        "0",
+        "52"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "504027",
+        "uid": "s:20~l:23~a:504027",
+        "guid": "ce31bd63-26f1-0094-48a0-75e14d3e0df3",
+        "firstName": "Jalston",
+        "lastName": "Fowler",
+        "displayName": "Jalston Fowler",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504027/jalston-fowler",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "45"
+       },
+       "stats": [
+        "2",
+        "14",
+        "7.0",
+        "0",
+        "10"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546370",
+        "uid": "s:20~l:23~a:546370",
+        "guid": "657e367c-3188-2ab4-aa2b-43a50408c46d",
+        "firstName": "O.J.",
+        "lastName": "Howard",
+        "displayName": "O.J. Howard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546370/oj-howard",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "88"
+       },
+       "stats": [
+        "2",
+        "14",
+        "7.0",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "534457",
+        "uid": "s:20~l:23~a:534457",
+        "guid": "344706b7-7b62-fc25-3623-93f16ca001ea",
+        "firstName": "Chris",
+        "lastName": "Black",
+        "displayName": "Chris Black",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534457/chris-black",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "1"
+       },
+       "stats": [
+        "2",
+        "10",
+        "5.0",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "501545",
+        "uid": "s:20~l:23~a:501545",
+        "guid": "47303a51-4a92-937c-8783-3219b7a80611",
+        "firstName": "Brian",
+        "lastName": "Vogler",
+        "displayName": "Brian Vogler",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501545/brian-vogler",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "84"
+       },
+       "stats": [
+        "2",
+        "9",
+        "4.5",
+        "0",
+        "5"
+       ]
+      }
+     ],
+     "totals": [
+      "22",
+      "237",
+      "10.8",
+      "2",
+      "52"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Alabama Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "535750",
+        "uid": "s:20~l:23~a:535750",
+        "guid": "e1d2ec37-d32e-cede-c58d-14325f2304de",
+        "firstName": "Cyrus",
+        "lastName": "Jones",
+        "displayName": "Cyrus Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/535750/cyrus-jones",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "5"
+       },
+       "stats": [
+        "1",
+        "32",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "32",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Alabama Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "513131",
+        "uid": "s:20~l:23~a:513131",
+        "guid": "03949ee6-3afa-3e58-d0e4-04976b722688",
+        "firstName": "Christion",
+        "lastName": "Jones",
+        "displayName": "Christion Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/513131/christion-jones",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "22"
+       },
+       "stats": [
+        "7",
+        "102",
+        "14.6",
+        "34",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "7",
+      "102",
+      "14.6",
+      "34",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Alabama Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "513131",
+        "uid": "s:20~l:23~a:513131",
+        "guid": "03949ee6-3afa-3e58-d0e4-04976b722688",
+        "firstName": "Christion",
+        "lastName": "Jones",
+        "displayName": "Christion Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/513131/christion-jones",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "22"
+       },
+       "stats": [
+        "2",
+        "10",
+        "5.0",
+        "10",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "10",
+      "5.0",
+      "10",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Alabama Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "535747",
+        "uid": "s:20~l:23~a:535747",
+        "guid": "afd8a0ba-31ed-98f3-83f1-9ce13e699605",
+        "firstName": "Adam",
+        "lastName": "Griffith",
+        "displayName": "Adam Griffith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/535747/adam-griffith",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "99"
+       },
+       "stats": [
+        "0/0",
+        "0.0",
+        "0",
+        "5/5",
+        "5"
+       ]
+      }
+     ],
+     "totals": [
+      "0/0",
+      "0.0",
+      "0",
+      "5/5",
+      "5"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Alabama Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3126368",
+        "uid": "s:20~l:23~a:3126368",
+        "guid": "54106839-70c2-e47b-65b5-9755b795f9ba",
+        "firstName": "JK",
+        "lastName": "Scott",
+        "displayName": "JK Scott",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3126368/jk-scott",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "15"
+       },
+       "stats": [
+        "7",
+        "385",
+        "55.0",
+        "0",
+        "5",
+        "73"
+       ]
+      }
+     ],
+     "totals": [
+      "7",
+      "385",
+      "55.0",
+      "0",
+      "5",
+      "73"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "194",
+    "uid": "s:20~l:23~t:194",
+    "slug": "ohio-state-buckeyes",
+    "location": "Ohio State",
+    "name": "Buckeyes",
+    "abbreviation": "OSU",
+    "displayName": "Ohio State Buckeyes",
+    "shortDisplayName": "OSU",
+    "color": "DE3121",
+    "alternateColor": "a8adb4",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Ohio State Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "534294",
+        "uid": "s:20~l:23~a:534294",
+        "guid": "fb6de2db-3a75-6146-77b9-51a4d078ae5d",
+        "firstName": "Cardale",
+        "lastName": "Jones",
+        "displayName": "Cardale Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534294/cardale-jones",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "12"
+       },
+       "stats": [
+        "18/35",
+        "243",
+        "6.9",
+        "1",
+        "1",
+        "71.5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "514182",
+        "uid": "s:20~l:23~a:514182",
+        "guid": "9d8444e4-1e10-aaf8-0a73-8e1b1bb9a4a8",
+        "firstName": "Evan",
+        "lastName": "Spencer",
+        "displayName": "Evan Spencer",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/514182/evan-spencer",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "6"
+       },
+       "stats": [
+        "1/1",
+        "13",
+        "13.0",
+        "1",
+        "0",
+        "100.0"
+       ]
+      }
+     ],
+     "totals": [
+      "19/36",
+      "256",
+      "7.1",
+      "2",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Ohio State Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "549811",
+        "uid": "s:20~l:23~a:549811",
+        "guid": "74394a0b-53f2-5656-5b7b-1c69c62600c6",
+        "firstName": "Ezekiel",
+        "lastName": "Elliott",
+        "displayName": "Ezekiel Elliott",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/549811/ezekiel-elliott",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "15"
+       },
+       "stats": [
+        "20",
+        "230",
+        "11.5",
+        "2",
+        "85"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "534294",
+        "uid": "s:20~l:23~a:534294",
+        "guid": "fb6de2db-3a75-6146-77b9-51a4d078ae5d",
+        "firstName": "Cardale",
+        "lastName": "Jones",
+        "displayName": "Cardale Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534294/cardale-jones",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "12"
+       },
+       "stats": [
+        "17",
+        "43",
+        "2.5",
+        "0",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "549819",
+        "uid": "s:20~l:23~a:549819",
+        "guid": "d52387fa-45f5-1861-07fe-c22b23d12804",
+        "firstName": "Jalin",
+        "lastName": "Marshall",
+        "displayName": "Jalin Marshall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/549819/jalin-marshall",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "17"
+       },
+       "stats": [
+        "3",
+        "11",
+        "3.7",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3121427",
+        "uid": "s:20~l:23~a:3121427",
+        "guid": "9530e5bc-7253-8404-dcc6-f086968f3f93",
+        "firstName": "Curtis",
+        "lastName": "Samuel",
+        "displayName": "Curtis Samuel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121427/curtis-samuel",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3121409",
+        "uid": "s:20~l:23~a:3121409",
+        "guid": "03b90b76-cd10-3450-20c9-38815331d6bb",
+        "firstName": "Noah",
+        "lastName": "Brown",
+        "displayName": "Noah Brown",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121409/noah-brown",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "80"
+       },
+       "stats": [
+        "1",
+        "-4",
+        "-4.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "42",
+      "281",
+      "6.7",
+      "2",
+      "85"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Ohio State Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "514181",
+        "uid": "s:20~l:23~a:514181",
+        "guid": "b2b2e211-5df6-0c68-38d5-1c73dadea945",
+        "firstName": "Devin",
+        "lastName": "Smith",
+        "displayName": "Devin Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/514181/devin-smith",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "9"
+       },
+       "stats": [
+        "2",
+        "87",
+        "43.5",
+        "1",
+        "47"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "534311",
+        "uid": "s:20~l:23~a:534311",
+        "guid": "502f38a3-29d0-b097-d49d-fad6181a3de5",
+        "firstName": "Michael",
+        "lastName": "Thomas",
+        "displayName": "Michael Thomas",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534311/michael-thomas",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "3"
+       },
+       "stats": [
+        "7",
+        "66",
+        "9.4",
+        "1",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "549819",
+        "uid": "s:20~l:23~a:549819",
+        "guid": "d52387fa-45f5-1861-07fe-c22b23d12804",
+        "firstName": "Jalin",
+        "lastName": "Marshall",
+        "displayName": "Jalin Marshall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/549819/jalin-marshall",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "17"
+       },
+       "stats": [
+        "5",
+        "55",
+        "11.0",
+        "0",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "514185",
+        "uid": "s:20~l:23~a:514185",
+        "guid": "c9bea3b9-8ad9-6896-5268-9334bfb01d98",
+        "firstName": "Nick",
+        "lastName": "Vannett",
+        "displayName": "Nick Vannett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/514185/nick-vannett",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "81"
+       },
+       "stats": [
+        "2",
+        "23",
+        "11.5",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "549811",
+        "uid": "s:20~l:23~a:549811",
+        "guid": "74394a0b-53f2-5656-5b7b-1c69c62600c6",
+        "firstName": "Ezekiel",
+        "lastName": "Elliott",
+        "displayName": "Ezekiel Elliott",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/549811/ezekiel-elliott",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "15"
+       },
+       "stats": [
+        "1",
+        "13",
+        "13.0",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "514182",
+        "uid": "s:20~l:23~a:514182",
+        "guid": "9d8444e4-1e10-aaf8-0a73-8e1b1bb9a4a8",
+        "firstName": "Evan",
+        "lastName": "Spencer",
+        "displayName": "Evan Spencer",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/514182/evan-spencer",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "6"
+       },
+       "stats": [
+        "1",
+        "7",
+        "7.0",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "549827",
+        "uid": "s:20~l:23~a:549827",
+        "guid": "6d92a24b-37f1-71b7-f9f8-89dedf941f1b",
+        "firstName": "Corey",
+        "lastName": "Smith",
+        "displayName": "Corey Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/549827/corey-smith",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "84"
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "0",
+        "5"
+       ]
+      }
+     ],
+     "totals": [
+      "19",
+      "256",
+      "13.5",
+      "2",
+      "47"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Ohio State Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "514177",
+        "uid": "s:20~l:23~a:514177",
+        "guid": "4cf51df9-5204-8711-2fdb-1728b7e5bd6c",
+        "firstName": "Steve",
+        "lastName": "Miller",
+        "displayName": "Steve Miller",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/514177/steve-miller",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "88"
+       },
+       "stats": [
+        "1",
+        "41",
+        "1"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "534303",
+        "uid": "s:20~l:23~a:534303",
+        "guid": "2bd05e16-ec2b-de11-dc67-635e26dcff76",
+        "firstName": "Tyvis",
+        "lastName": "Powell",
+        "displayName": "Tyvis Powell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534303/tyvis-powell",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "23"
+       },
+       "stats": [
+        "1",
+        "29",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "549807",
+        "uid": "s:20~l:23~a:549807",
+        "guid": "b02e16ae-5f5a-100f-9930-864a881f52e4",
+        "firstName": "Vonn",
+        "lastName": "Bell",
+        "displayName": "Vonn Bell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/549807/vonn-bell",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "11"
+       },
+       "stats": [
+        "1",
+        "7",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "77",
+      "1"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Ohio State Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3121427",
+        "uid": "s:20~l:23~a:3121427",
+        "guid": "9530e5bc-7253-8404-dcc6-f086968f3f93",
+        "firstName": "Curtis",
+        "lastName": "Samuel",
+        "displayName": "Curtis Samuel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121427/curtis-samuel",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "2",
+        "23",
+        "11.5",
+        "13",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "23",
+      "11.5",
+      "13",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Ohio State Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "549819",
+        "uid": "s:20~l:23~a:549819",
+        "guid": "d52387fa-45f5-1861-07fe-c22b23d12804",
+        "firstName": "Jalin",
+        "lastName": "Marshall",
+        "displayName": "Jalin Marshall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/549819/jalin-marshall",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "17"
+       },
+       "stats": [
+        "2",
+        "10",
+        "5.0",
+        "10",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "10",
+      "5.0",
+      "10",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Ohio State Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3121425",
+        "uid": "s:20~l:23~a:3121425",
+        "guid": "8a880e4d-d4c4-f3e2-77c1-3180689e8544",
+        "firstName": "Sean",
+        "lastName": "Nuernberger",
+        "displayName": "Sean Nuernberger",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121425/sean-nuernberger",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3121425.png",
+         "alt": "Sean Nuernberger"
+        },
+        "jersey": "96"
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "22",
+        "4/4",
+        "10"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "22",
+      "4/4",
+      "10"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Ohio State Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "549816",
+        "uid": "s:20~l:23~a:549816",
+        "guid": "625afb46-2094-7b6a-55ca-a3171dc77a35",
+        "firstName": "Cameron",
+        "lastName": "Johnston",
+        "displayName": "Cameron Johnston",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/549816/cameron-johnston",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "95"
+       },
+       "stats": [
+        "6",
+        "279",
+        "46.5",
+        "0",
+        "2",
+        "60"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "279",
+      "46.5",
+      "0",
+      "2",
+      "60"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "333",
+   "description": "3 plays, 7 yards, 1:02",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Kyle Clinton kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Sims pass complete to Amari Cooper for 5 yds to the Alab 30",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Derrick Henry run for 2 yds to the Alab 32",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Blake Sims pass incomplete to Amari Cooper",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "14:08",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "JK Scott punt for 53 yds , Jalin Marshall returns for no gain to the OhSt 15",
+     "type": "Punt",
+     "period": 1,
+     "clock": "13:58",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "10 plays, 80 yards, 2:26",
+   "result": "Field Goal",
+   "start": {
+    "period": 1,
+    "clock": "13:58",
+    "yardLine": 15,
+    "text": "OSU 15"
+   },
+   "plays": [
+    {
+     "text": "Ezekiel Elliott run for 4 yds to the OhSt 19",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Cardale Jones pass incomplete to Evan Spencer",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "13:23",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones run for 12 yds to the OhSt 31 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:12",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "194"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Jalin Marshall run for 13 yds to the OhSt 44 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:01",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "194"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Jalin Marshall run for a loss of 3 yards to the OhSt 41",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "194"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Ezekiel Elliott run for 54 yds to the Alab 5 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "194"
+     },
+     "yards": 54
+    },
+    {
+     "text": "Cardale Jones run for no gain to the Alab 5",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:17",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 5,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OHIO ST, clock 11:46",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "11:46",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones pass incomplete to Evan Spencer",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "11:41",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "11:36",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sean Nuernberger 22 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "11:32",
+     "home": 3,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "194"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 5 yards, 1:30",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "11:32",
+    "yardLine": 88,
+    "text": "ALA 12"
+   },
+   "plays": [
+    {
+     "text": "Kyle Clinton kickoff for 65 yds , Christion Jones return for 12 yds to the Alab 12",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "11:28",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Blake Sims pass complete to Amari Cooper for 6 yds to the Alab 18",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "11:20",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 88,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Derrick Henry run for a loss of 1 yard to the Alab 17",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:55",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Blake Sims pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "10:16",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "JK Scott punt for 73 yds , Jalin Marshall returns for 10 yds to the OhSt 20",
+     "type": "Punt",
+     "period": 1,
+     "clock": "10:02",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "333"
+     },
+     "yards": 10
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "1 play, 17 yards, 0:09",
+   "result": "Fumble",
+   "start": {
+    "period": 1,
+    "clock": "10:02",
+    "yardLine": 20,
+    "text": "OSU 20"
+   },
+   "plays": [
+    {
+     "text": "Ezekiel Elliott run for 17 yds to the OhSt 37 Ezekiel Elliott fumbled, forced by Eddie Jackson, recovered by Alab Landon Collins  , return for 4 yds to the OhSt 33",
+     "type": "Fumble Recovery (Opponent)",
+     "period": 1,
+     "clock": "9:53",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "194"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "2 plays, 33 yards, 0:28",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "9:53",
+    "yardLine": 33,
+    "text": "OSU 33"
+   },
+   "plays": [
+    {
+     "text": "Blake Sims run for 8 yds to the OhSt 25",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:45",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Derrick Henry 25 Yd Run (Adam Griffith Kick)",
+     "type": "Rushing Touchdown",
+     "period": 1,
+     "clock": "9:25",
+     "home": 3,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "11 plays, 71 yards, 4:08",
+   "result": "Field Goal",
+   "start": {
+    "period": 1,
+    "clock": "9:25",
+    "yardLine": 25,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Adam Griffith kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "9:25",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ezekiel Elliott run for 11 yds to the OhSt 36 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:16",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Cardale Jones pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "8:50",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ezekiel Elliott run for 2 yds to the OhSt 38",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:45",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Cardale Jones run for 20 yds to the Alab 42 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:10",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "194"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Cardale Jones pass incomplete to Jalin Marshall",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "7:43",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones run for 1 yd to the Alab 41",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:35",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Cardale Jones pass complete to Devin Smith for 40 yds to the Alab 1 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "6:55",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "194"
+     },
+     "yards": 40
+    },
+    {
+     "text": "Timeout ALABAMA, clock 06:51",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "6:51",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones run for a loss of 8 yards to the Alab 9 Cardale Jones fumbled, recovered by OhSt Cardale Jones",
+     "type": "Fumble Recovery (Own)",
+     "period": 1,
+     "clock": "6:45",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 1,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "194"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Cardale Jones pass complete to Nick Vannett for 5 yds to the Alab 4",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "6:00",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Cardale Jones pass incomplete to Jalin Marshall",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:21",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sean Nuernberger 21 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "5:17",
+     "home": 6,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "194"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "8 plays, 79 yards, 3:11",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "5:17",
+    "yardLine": 79,
+    "text": "ALA 21"
+   },
+   "plays": [
+    {
+     "text": "Kyle Clinton kickoff for 65 yds , Christion Jones return for 21 yds to the Alab 21",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "5:11",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Derrick Henry run for 11 yds to the Alab 32 for a 1ST down OHIO ST Penalty, Personal Foul (Eli Apple) to the Alab 47 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:49",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "333"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Derrick Henry run for 8 yds to the OhSt 45",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:40",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Blake Sims pass incomplete to DeAndrew White",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "4:18",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout ALABAMA, clock 04:18",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "4:18",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "T.J. Yeldon run for 9 yds to the OhSt 36 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:13",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Derrick Henry run for 7 yds to the OhSt 29",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:45",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Derrick Henry run for 4 yds to the OhSt 25 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:20",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Blake Sims pass complete to Jalston Fowler for 10 yds to the OhSt 15 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "2:39",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Amari Cooper 15 Yd pass from Blake Sims (Adam Griffith Kick)",
+     "type": "Passing Touchdown",
+     "period": 1,
+     "clock": "2:06",
+     "home": 6,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "333"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, 2 yards, 2:20",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "2:06",
+    "yardLine": 12,
+    "text": "OSU 12"
+   },
+   "plays": [
+    {
+     "text": "Adam Griffith kickoff for 63 yds , Curtis Samuel return for 10 yds to the OhSt 12",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "2:02",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Cardale Jones pass complete to Jalin Marshall for 2 yds to the OhSt 14",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "1:55",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 12,
+      "yardsToEndzone": 88,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Cardale Jones sacked by Xzavier Dickson for a loss of 12 yards to the OhSt 2",
+     "type": "Sack",
+     "period": 1,
+     "clock": "1:00",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "194"
+     },
+     "yards": -12
+    },
+    {
+     "text": "Ezekiel Elliott run for 12 yds to the OhSt 14",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:00",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 20,
+      "yardLine": 2,
+      "yardsToEndzone": 98,
+      "team": "194"
+     },
+     "yards": 12
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 20,
+      "yardLine": 0,
+      "yardsToEndzone": 98,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Johnston punt for 57 yds , Christion Jones returns for 10 yds to the Alab 39",
+     "type": "Punt",
+     "period": 2,
+     "clock": "14:46",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "194"
+     },
+     "yards": 10
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 3 yards, 1:55",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "14:46",
+    "yardLine": 61,
+    "text": "ALA 39"
+   },
+   "plays": [
+    {
+     "text": "Blake Sims pass complete to Amari Cooper for 7 yds to the Alab 46",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "14:40",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Blake Sims pass complete to Amari Cooper for no gain to the Alab 46",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "14:15",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "T.J. Yeldon run for 1 yd to the Alab 47",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:45",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "ALABAMA Penalty, Delay of Game (-5 Yards) to the Alab 42",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "12:59",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "JK Scott punt for 53 yds, fair catch by Jalin Marshall at the OhSt 5",
+     "type": "Punt",
+     "period": 2,
+     "clock": "12:51",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "7 plays, 26 yards, 2:42",
+   "result": "Interception",
+   "start": {
+    "period": 2,
+    "clock": "12:51",
+    "yardLine": 5,
+    "text": "OSU 5"
+   },
+   "plays": [
+    {
+     "text": "Ezekiel Elliott run for 9 yds to the OhSt 14",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:45",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jalin Marshall run for 1 yd to the OhSt 15 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:29",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Cardale Jones pass complete to Michael Thomas for no gain to the OhSt 15",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "11:56",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:30",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones pass complete to Michael Thomas for 14 yds to the OhSt 29 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "11:24",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "194"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Ezekiel Elliott run for 2 yds to the OhSt 31",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:45",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Cardale Jones pass intercepted Cyrus Jones return for 32 yds to the OhSt 15",
+     "type": "Pass Interception Return",
+     "period": 2,
+     "clock": "10:09",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "194"
+     },
+     "yards": 32
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "5 plays, 15 yards, 2:02",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "10:09",
+    "yardLine": 15,
+    "text": "OSU 15"
+   },
+   "plays": [
+    {
+     "text": "Blake Sims pass complete to Brian Vogler for 4 yds to the OhSt 11",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:03",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Blake Sims pass complete to Brian Vogler for 5 yds to the OhSt 6",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "9:40",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "T.J. Yeldon run for no gain to the OhSt 6",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:05",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "T.J. Yeldon run for 4 yds to the OhSt 2 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:27",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "T.J. Yeldon 2 Yd Run (Adam Griffith Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "8:07",
+     "home": 6,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "333"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "12 plays, 71 yards, 5:12",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "8:07",
+    "yardLine": 29,
+    "text": "OSU 29"
+   },
+   "plays": [
+    {
+     "text": "Adam Griffith kickoff for 64 yds , Curtis Samuel return for 13 yds to the OhSt 14 ALABAMA Penalty, Unsportsmanlike Conduct (Maurice Smith) to the OhSt 29",
+     "type": "Kickoff Return (Offense)",
+     "period": 2,
+     "clock": "8:02",
+     "home": 6,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Ezekiel Elliott run for 1 yd to the OhSt 30",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:55",
+     "home": 6,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Ezekiel Elliott run for a loss of 1 yard to the OhSt 29",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:20",
+     "home": 6,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "194"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Cardale Jones pass complete to Jalin Marshall for 26 yds to the Alab 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "6:57",
+     "home": 6,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "194"
+     },
+     "yards": 26
+    },
+    {
+     "text": "OHIO ST Penalty, False Start (Ezekiel Elliott) to the 50 yard line",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "6:30",
+     "home": 6,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Cardale Jones pass complete to Michael Thomas for 6 yds to the Alab 44",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "6:00",
+     "home": 6,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Cardale Jones pass incomplete to Corey Smith",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "5:28",
+     "home": 6,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones pass complete to Jalin Marshall for 26 yds to the Alab 18 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "5:20",
+     "home": 6,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "194"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Cardale Jones pass incomplete to Jalin Marshall",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "5:07",
+     "home": 6,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones pass complete to Ezekiel Elliott for 13 yds to the Alab 5 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "4:58",
+     "home": 6,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "194"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Cardale Jones run for a loss of 1 yard to the Alab 6",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:45",
+     "home": 6,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 5,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "194"
+     },
+     "yards": -1
+    },
+    {
+     "text": "ALABAMA Penalty, Defensive Pass Interference (Eddie Jackson) to the Alab 5 for a 1ST down",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "4:15",
+     "home": 6,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Cardale Jones pass complete to Jalin Marshall for a loss of 1 yard to the Alab 6",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "4:10",
+     "home": 6,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 5,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "194"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Ezekiel Elliott run for 3 yds to the Alab 3",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:35",
+     "home": 6,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Ezekiel Elliott 3 Yd Run (Sean Nuernberger Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "2:55",
+     "home": 13,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "194"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 8 yards, 1:23",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "2:55",
+    "yardLine": 90,
+    "text": "ALA 10"
+   },
+   "plays": [
+    {
+     "text": "Kyle Clinton kickoff for 62 yds , Christion Jones return for 7 yds to the Alab 10",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "2:51",
+     "home": 13,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Blake Sims pass complete to Amari Cooper for 6 yds to the Alab 16",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:46",
+     "home": 13,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 90,
+      "yardsToEndzone": 90,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Blake Sims pass complete to DeAndrew White for 2 yds to the Alab 18",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:15",
+     "home": 13,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Blake Sims pass incomplete to DeAndrew White",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:41",
+     "home": 13,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "JK Scott punt for 59 yds, fair catch by Jalin Marshall at the OhSt 23",
+     "type": "Punt",
+     "period": 2,
+     "clock": "1:32",
+     "home": 13,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "6 plays, 77 yards, 1:20",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "1:32",
+    "yardLine": 23,
+    "text": "OSU 23"
+   },
+   "plays": [
+    {
+     "text": "Cardale Jones pass complete to Michael Thomas for 14 yds to the OhSt 37 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:24",
+     "home": 13,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "194"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Cardale Jones pass complete to Corey Smith for 5 yds to the OhSt 42",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:15",
+     "home": 13,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Cardale Jones pass complete to Nick Vannett for 18 yds to the Alab 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:52",
+     "home": 13,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "194"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Cardale Jones run for 27 yds to the Alab 13 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:28",
+     "home": 13,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "194"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Cardale Jones pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:19",
+     "home": 13,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OHIO ST, clock 00:19",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:19",
+     "home": 13,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Thomas 13 Yd pass from Evan Spencer (Sean Nuernberger Kick)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "0:12",
+     "home": 20,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "194"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "1 play, -1 yard, 0:12",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:12",
+    "yardLine": 71,
+    "text": "ALA 29"
+   },
+   "plays": [
+    {
+     "text": "Kyle Clinton kickoff for 46 yds , Christion Jones return for 10 yds to the Alab 29",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "0:06",
+     "home": 20,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 10
+    },
+    {
+     "text": "TEAM run for a loss of 1 yard to the Alab 28",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:00",
+     "home": 20,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 20,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 71,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "6 plays, 75 yards, 2:16",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 25,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Adam Griffith kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 20,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones pass complete to Michael Thomas for 11 yds to the OhSt 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "14:54",
+     "home": 20,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Cardale Jones pass complete to Michael Thomas for 8 yds to the OhSt 44",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "14:30",
+     "home": 20,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "194"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Ezekiel Elliott run for 7 yds to the Alab 49 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:59",
+     "home": 20,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Cardale Jones pass incomplete to Corey Smith",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "13:18",
+     "home": 20,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones pass complete to Jalin Marshall for 2 yds to the Alab 47",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "13:15",
+     "home": 20,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Devin Smith 47 Yd pass from Cardale Jones (Sean Nuernberger Kick)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "12:44",
+     "home": 27,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "194"
+     },
+     "yards": 47
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "4 plays, 11 yards, 2:06",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "12:44",
+    "yardLine": 81,
+    "text": "ALA 19"
+   },
+   "plays": [
+    {
+     "text": "Kyle Clinton kickoff for 38 yds , Christion Jones return for 7 yds to the Alab 19",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "12:40",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": -7,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Blake Sims run for 18 yds to the Alab 37 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:31",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "333"
+     },
+     "yards": 18
+    },
+    {
+     "text": "T.J. Yeldon run for 8 yds to the Alab 45",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:20",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Blake Sims sacked by Darron Lee for a loss of 6 yards to the Alab 39",
+     "type": "Sack",
+     "period": 3,
+     "clock": "12:00",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Blake Sims sacked by Michael Bennett for a loss of 9 yards to the Alab 30",
+     "type": "Sack",
+     "period": 3,
+     "clock": "11:30",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "333"
+     },
+     "yards": -9
+    },
+    {
+     "text": "JK Scott punt for 65 yds, downed at the OhSt 5",
+     "type": "Punt",
+     "period": 3,
+     "clock": "10:38",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "8 plays, 34 yards, 4:07",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "10:38",
+    "yardLine": 5,
+    "text": "OSU 5"
+   },
+   "plays": [
+    {
+     "text": "Ezekiel Elliott run for 4 yds to the OhSt 9",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:30",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Cardale Jones run for 6 yds to the OhSt 15 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:55",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 9,
+      "yardsToEndzone": 91,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Ezekiel Elliott run for 7 yds to the OhSt 22",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:20",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Cardale Jones pass incomplete to Michael Thomas",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:42",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones run for 12 yds to the OhSt 34 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:36",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "194"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Cardale Jones pass complete to Evan Spencer for 7 yds to the OhSt 41",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "8:05",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Ezekiel Elliott run for 2 yds to the OhSt 43",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:35",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Noah Brown run for a loss of 4 yards to the OhSt 39",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:13",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "194"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Cameron Johnston punt for 60 yds, downed at the Alab 1",
+     "type": "Punt",
+     "period": 3,
+     "clock": "6:31",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "6 plays, 35 yards, 3:10",
+   "result": "Interception Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "6:31",
+    "yardLine": 99,
+    "text": "ALA 1"
+   },
+   "plays": [
+    {
+     "text": "T.J. Yeldon run for 1 yd to the Alab 2",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:25",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 99,
+      "yardsToEndzone": 99,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "T.J. Yeldon run for 10 yds to the Alab 12 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:49",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 98,
+      "yardsToEndzone": 98,
+      "team": "333"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Derrick Henry run for 21 yds to the Alab 33 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:13",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 88,
+      "team": "333"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Blake Sims pass complete to Jalston Fowler for 4 yds to the Alab 37",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "4:40",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Derrick Henry run for a loss of 1 yard to the Alab 36",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:15",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Steve Miller 41 Yd Interception Return (Sean Nuernberger Kick)",
+     "type": "Interception Return Touchdown",
+     "period": 3,
+     "clock": "3:21",
+     "home": 34,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "333"
+     },
+     "yards": 41
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "7 plays, 84 yards, 2:20",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "3:21",
+    "yardLine": 84,
+    "text": "ALA 16"
+   },
+   "plays": [
+    {
+     "text": "Kyle Clinton kickoff for 60 yds , Christion Jones return for 11 yds to the Alab 16",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "3:16",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Blake Sims pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "3:11",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Sims pass complete to Amari Cooper for 15 yds to the Alab 31 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "3:04",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "333"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Blake Sims pass complete to Derrick Henry for 52 yds to the OhSt 17 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "2:23",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "333"
+     },
+     "yards": 52
+    },
+    {
+     "text": "T.J. Yeldon run for 7 yds to the OhSt 10",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:47",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "T.J. Yeldon run for 5 yds to the OhSt 5 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:29",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Blake Sims pass incomplete to Brian Vogler",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "1:05",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 5,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Sims 5 Yd Run (Adam Griffith Kick)",
+     "type": "Rushing Touchdown",
+     "period": 3,
+     "clock": "1:01",
+     "home": 34,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "333"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, 2 yards, 1:51",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "1:01",
+    "yardLine": 25,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Adam Griffith kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "1:01",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones run for 5 yds to the OhSt 30",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:55",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Ezekiel Elliott run for 2 yds to the OhSt 32",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:00",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 70,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones run for a loss of 5 yards to the OhSt 27",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:55",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Cameron Johnston punt for 47 yds, fair catch by Christion Jones at the Alab 26",
+     "type": "Punt",
+     "period": 4,
+     "clock": "14:10",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "6 plays, 21 yards, 2:53",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "14:10",
+    "yardLine": 74,
+    "text": "ALA 26"
+   },
+   "plays": [
+    {
+     "text": "Derrick Henry run for 7 yds to the Alab 33",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:05",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Derrick Henry run for 3 yds to the Alab 36 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:44",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Blake Sims pass complete to Amari Cooper for 11 yds to the Alab 47 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "13:29",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Blake Sims sacked by Darron Lee for a loss of 2 yards to the Alab 45",
+     "type": "Sack",
+     "period": 4,
+     "clock": "12:45",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "333"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Blake Sims pass incomplete to Amari Cooper",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "12:12",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Sims pass complete to Derrick Henry for 2 yds to the Alab 47",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "12:05",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "JK Scott punt for 44 yds, fair catch by Jalin Marshall at the OhSt 9",
+     "type": "Punt",
+     "period": 4,
+     "clock": "11:17",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, -7 yards, 1:24",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "11:17",
+    "yardLine": 9,
+    "text": "OSU 9"
+   },
+   "plays": [
+    {
+     "text": "Cardale Jones sacked by D.J. Pettway for a loss of 5 yards to the OhSt 4",
+     "type": "Sack",
+     "period": 4,
+     "clock": "11:10",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 9,
+      "yardsToEndzone": 91,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Ezekiel Elliott run for 2 yds to the OhSt 6",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:35",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 4,
+      "yardsToEndzone": 96,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Cardale Jones pass incomplete to Devin Smith",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "10:03",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "OHIO ST Penalty, Delay of Game (-3 Yards) to the OhSt 3",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "10:03",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "194"
+     },
+     "yards": -3
+    },
+    {
+     "text": "OHIO ST Penalty, False Start (-1 Yards) to the OhSt 2",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "10:03",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 16,
+      "yardLine": 3,
+      "yardsToEndzone": 97,
+      "team": "194"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Cameron Johnston punt for 21 yds, downed at the OhSt 23",
+     "type": "Punt",
+     "period": 4,
+     "clock": "9:53",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 2,
+      "yardsToEndzone": 98,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "1 play, 0 yards, 0:09",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "9:53",
+    "yardLine": 23,
+    "text": "OSU 23"
+   },
+   "plays": [
+    {
+     "text": "Blake Sims pass intercepted Vonn Bell return for 7 yds to the OhSt 8",
+     "type": "Pass Interception Return",
+     "period": 4,
+     "clock": "9:44",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "333"
+     },
+     "yards": 7
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, -4 yards, 0:58",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "9:44",
+    "yardLine": 8,
+    "text": "OSU 8"
+   },
+   "plays": [
+    {
+     "text": "Cardale Jones sacked by Jonathan Allen for a loss of 4 yards to the OhSt 4",
+     "type": "Sack",
+     "period": 4,
+     "clock": "9:35",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 8,
+      "yardsToEndzone": 92,
+      "team": "194"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Cardale Jones pass incomplete to Evan Spencer",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "9:02",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 4,
+      "yardsToEndzone": 96,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones pass incomplete to Michael Thomas",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "8:55",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 4,
+      "yardsToEndzone": 96,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Johnston punt for 51 yds , Christion Jones returns for no gain to the Alab 45",
+     "type": "Punt",
+     "period": 4,
+     "clock": "8:46",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 14,
+      "yardLine": 4,
+      "yardsToEndzone": 96,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "5 plays, 12 yards, 3:22",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "8:46",
+    "yardLine": 55,
+    "text": "ALA 45"
+   },
+   "plays": [
+    {
+     "text": "Blake Sims run for 5 yds to the 50 yard line",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:40",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Timeout ALABAMA, clock 08:08",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "8:08",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Derrick Henry run for 6 yds to the OhSt 44 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:03",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Derrick Henry run for 3 yds to the OhSt 41",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:35",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Blake Sims run for 1 yd to the OhSt 40",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:00",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Blake Sims run for a loss of 3 yards to the OhSt 43",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:20",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": -3
+    },
+    {
+     "text": "JK Scott punt for 38 yds, downed at the OhSt 5",
+     "type": "Punt",
+     "period": 4,
+     "clock": "5:24",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "4 plays, 95 yards, 2:00",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "5:24",
+    "yardLine": 5,
+    "text": "OSU 5"
+   },
+   "plays": [
+    {
+     "text": "Ezekiel Elliott run for 4 yds to the OhSt 9",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:20",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Cardale Jones run for 5 yds to the OhSt 14",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:45",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 9,
+      "yardsToEndzone": 91,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Cardale Jones run for 1 yd to the OhSt 15 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:02",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Ezekiel Elliott 85 Yd Run (Cardale Jones Pass to Michael Thomas for Two-Point Conversion)",
+     "type": "Rushing Touchdown",
+     "period": 4,
+     "clock": "3:24",
+     "home": 42,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "194"
+     },
+     "yards": 85
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "6 plays, 65 yards, 1:25",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "3:24",
+    "yardLine": 65,
+    "text": "ALA 35"
+   },
+   "plays": [
+    {
+     "text": "Kyle Clinton kickoff for 64 yds , Christion Jones return for 34 yds to the Alab 35",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "3:16",
+     "home": 42,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 34
+    },
+    {
+     "text": "Blake Sims pass incomplete to O.J. Howard",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "3:12",
+     "home": 42,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Sims pass complete to DeAndrew White for 51 yds to the OhSt 14 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "3:02",
+     "home": 42,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 51
+    },
+    {
+     "text": "Blake Sims pass incomplete to Derrick Henry",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "2:38",
+     "home": 42,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Sims pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "2:33",
+     "home": 42,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Sims pass complete to Chris Black for 8 yds to the OhSt 6",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:28",
+     "home": 42,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Amari Cooper 6 Yd pass from Blake Sims (Adam Griffith Kick)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "1:59",
+     "home": 42,
+     "away": 35,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "333"
+     },
+     "yards": 6
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, -10 yards, 0:26",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "1:59",
+    "yardLine": 49,
+    "text": "OSU 49"
+   },
+   "plays": [
+    {
+     "text": "Adam Griffith on-side kick recovered by OHIO ST at the OhSt 49",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "1:57",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones pass incomplete to Evan Spencer",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:50",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OHIO ST, clock 01:50",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:50",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Curtis Samuel run for 1 yd to the 50 yard line",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:44",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout ALABAMA, clock 01:44",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:44",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cardale Jones run for a loss of 11 yards to the OhSt 39",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:39",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "194"
+     },
+     "yards": -11
+    },
+    {
+     "text": "Timeout ALABAMA, clock 01:39",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:39",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 20,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Johnston punt for 43 yds, fair catch by Christion Jones at the Alab 18",
+     "type": "Punt",
+     "period": 4,
+     "clock": "1:33",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 20,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "7 plays, 40 yards, 1:33",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "1:33",
+    "yardLine": 82,
+    "text": "ALA 18"
+   },
+   "plays": [
+    {
+     "text": "Blake Sims pass complete to O.J. Howard for 6 yds to the Alab 24",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:25",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Blake Sims pass complete to Chris Black for 2 yds to the Alab 26",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:05",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Blake Sims pass complete to DeAndrew White for 12 yds to the Alab 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:42",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "333"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Blake Sims run for 12 yds to the 50 yard line for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:25",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "333"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Blake Sims pass complete to O.J. Howard for 8 yds to the OhSt 42",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:15",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Blake Sims pass incomplete to DeAndrew White",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:08",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Sims pass intercepted Tyvis Powell return for 29 yds to the OhSt 29",
+     "type": "Pass Interception Return",
+     "period": 4,
+     "clock": "0:00",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "333"
+     },
+     "yards": 30
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Game",
+     "period": 4,
+     "clock": "0:00",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 42,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "194": [],
+  "333": []
+ }
+}

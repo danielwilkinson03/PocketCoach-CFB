@@ -1,0 +1,5811 @@
+{
+ "id": "rose_2017",
+ "event": "400876111",
+ "date": "2017-01-02T22:00Z",
+ "neutral": true,
+ "competitors": [
+  {
+   "id": "213",
+   "homeAway": "home",
+   "score": "49",
+   "team": "Penn State Nittany Lions"
+  },
+  {
+   "id": "30",
+   "homeAway": "away",
+   "score": "52",
+   "team": "USC Trojans"
+  }
+ ],
+ "venue": "Rose Bowl",
+ "attendance": 95128,
+ "boxscore": [
+  {
+   "team": {
+    "id": "30",
+    "uid": "s:20~l:23~t:30",
+    "slug": "usc-trojans",
+    "location": "USC",
+    "name": "Trojans",
+    "abbreviation": "USC",
+    "displayName": "USC Trojans",
+    "shortDisplayName": "USC",
+    "color": "AE2531",
+    "alternateColor": "ffc72c",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "USC Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3912547",
+        "uid": "s:20~l:23~a:3912547",
+        "guid": "938f19a1-ef9b-618c-2365-d55291e0fcc6",
+        "firstName": "Sam",
+        "lastName": "Darnold",
+        "displayName": "Sam Darnold",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3912547/sam-darnold",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "14"
+       },
+       "stats": [
+        "33/53",
+        "453",
+        "8.5",
+        "5",
+        "1",
+        "86.7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-7768",
+        "uid": "s:20~l:23~a:-7768",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "0/1",
+        "0",
+        "0.0",
+        "0",
+        "0",
+        "--"
+       ]
+      }
+     ],
+     "totals": [
+      "33/54",
+      "453",
+      "8.4",
+      "5",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "USC Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3912550",
+        "uid": "s:20~l:23~a:3912550",
+        "guid": "6180e36c-ef59-e934-6e47-5c4241cf3281",
+        "firstName": "Ronald",
+        "lastName": "Jones",
+        "displayName": "Ronald Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3912550/ronald-jones",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "20",
+        "55",
+        "2.8",
+        "1",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546418",
+        "uid": "s:20~l:23~a:546418",
+        "guid": "b0a2fc96-aa85-8ce0-057c-48d4a7d410a0",
+        "firstName": "Justin",
+        "lastName": "Davis",
+        "displayName": "Justin Davis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546418/justin-davis",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "22"
+       },
+       "stats": [
+        "6",
+        "43",
+        "7.2",
+        "0",
+        "24"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3912547",
+        "uid": "s:20~l:23~a:3912547",
+        "guid": "938f19a1-ef9b-618c-2365-d55291e0fcc6",
+        "firstName": "Sam",
+        "lastName": "Darnold",
+        "displayName": "Sam Darnold",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3912547/sam-darnold",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "14"
+       },
+       "stats": [
+        "5",
+        "20",
+        "4.0",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3120348",
+        "uid": "s:20~l:23~a:3120348",
+        "guid": "c388f414-394f-c68a-ba24-be496c43eb28",
+        "firstName": "JuJu",
+        "lastName": "Smith-Schuster",
+        "displayName": "JuJu Smith-Schuster",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3120348/juju-smith-schuster",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "9"
+       },
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3120347",
+        "uid": "s:20~l:23~a:3120347",
+        "guid": "10a528a0-40ad-4fd4-1ef9-d3c7252eb9fa",
+        "firstName": "Adoree'",
+        "lastName": "Jackson",
+        "displayName": "Adoree' Jackson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3120347/adoree-jackson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "2"
+       },
+       "stats": [
+        "2",
+        "2",
+        "1.0",
+        "0",
+        "2"
+       ]
+      }
+     ],
+     "totals": [
+      "34",
+      "122",
+      "3.6",
+      "1",
+      "24"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "USC Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3932935",
+        "uid": "s:20~l:23~a:3932935",
+        "guid": "342c62aa-a396-efef-9b35-77e61e47259a",
+        "firstName": "Deontay",
+        "lastName": "Burnett",
+        "displayName": "Deontay Burnett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3932935/deontay-burnett",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "80"
+       },
+       "stats": [
+        "13",
+        "164",
+        "12.6",
+        "3",
+        "32"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3120348",
+        "uid": "s:20~l:23~a:3120348",
+        "guid": "c388f414-394f-c68a-ba24-be496c43eb28",
+        "firstName": "JuJu",
+        "lastName": "Smith-Schuster",
+        "displayName": "JuJu Smith-Schuster",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3120348/juju-smith-schuster",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "9"
+       },
+       "stats": [
+        "7",
+        "133",
+        "19.0",
+        "1",
+        "36"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "531009",
+        "uid": "s:20~l:23~a:531009",
+        "guid": "673e0996-01b6-11eb-a5d1-2e93cc024f2b",
+        "firstName": "Darreus",
+        "lastName": "Rogers",
+        "displayName": "Darreus Rogers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/531009/darreus-rogers",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "1"
+       },
+       "stats": [
+        "5",
+        "42",
+        "8.4",
+        "1",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3120349",
+        "uid": "s:20~l:23~a:3120349",
+        "guid": "f97e9831-2cbe-d9a5-05a2-f37833a39711",
+        "firstName": "Jalen",
+        "lastName": "Greene",
+        "displayName": "Jalen Greene",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3120349/jalen-greene",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "10"
+       },
+       "stats": [
+        "1",
+        "28",
+        "28.0",
+        "0",
+        "28"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3682406",
+        "uid": "s:20~l:23~a:3682406",
+        "guid": "9540978c-ca49-666d-eca0-9db82a4044ca",
+        "firstName": "Daniel",
+        "lastName": "Imatorbhebhe",
+        "displayName": "Daniel Imatorbhebhe",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3682406/daniel-imatorbhebhe",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3682406.png",
+         "alt": "Daniel Imatorbhebhe"
+        },
+        "jersey": "88"
+       },
+       "stats": [
+        "2",
+        "25",
+        "12.5",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3120347",
+        "uid": "s:20~l:23~a:3120347",
+        "guid": "10a528a0-40ad-4fd4-1ef9-d3c7252eb9fa",
+        "firstName": "Adoree'",
+        "lastName": "Jackson",
+        "displayName": "Adoree' Jackson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3120347/adoree-jackson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "24",
+        "24.0",
+        "0",
+        "24"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3912551",
+        "uid": "s:20~l:23~a:3912551",
+        "guid": "077654f2-b6f3-12aa-04c8-90fe1f87caee",
+        "firstName": "Aca'Cedric",
+        "lastName": "Ware",
+        "displayName": "Aca'Cedric Ware",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3912551/acacedric-ware",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3912551.png",
+         "alt": "Aca'Cedric Ware"
+        },
+        "jersey": "28"
+       },
+       "stats": [
+        "1",
+        "20",
+        "20.0",
+        "0",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546418",
+        "uid": "s:20~l:23~a:546418",
+        "guid": "b0a2fc96-aa85-8ce0-057c-48d4a7d410a0",
+        "firstName": "Justin",
+        "lastName": "Davis",
+        "displayName": "Justin Davis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546418/justin-davis",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "22"
+       },
+       "stats": [
+        "1",
+        "14",
+        "14.0",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3912550",
+        "uid": "s:20~l:23~a:3912550",
+        "guid": "6180e36c-ef59-e934-6e47-5c4241cf3281",
+        "firstName": "Ronald",
+        "lastName": "Jones",
+        "displayName": "Ronald Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3912550/ronald-jones",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "2",
+        "3",
+        "1.5",
+        "0",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "33",
+      "453",
+      "13.7",
+      "5",
+      "36"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "USC Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "USC Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546419",
+        "uid": "s:20~l:23~a:546419",
+        "guid": "712a14f0-b91c-8833-7470-54aee3f6bb56",
+        "firstName": "Leon",
+        "lastName": "McQuay",
+        "displayName": "Leon McQuay",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546419/leon-mcquay",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "22"
+       },
+       "stats": [
+        "1",
+        "32",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3120347",
+        "uid": "s:20~l:23~a:3120347",
+        "guid": "10a528a0-40ad-4fd4-1ef9-d3c7252eb9fa",
+        "firstName": "Adoree'",
+        "lastName": "Jackson",
+        "displayName": "Adoree' Jackson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3120347/adoree-jackson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "21",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3912545",
+        "uid": "s:20~l:23~a:3912545",
+        "guid": "288d892d-84ae-55c5-f066-2b56d826d450",
+        "firstName": "Iman",
+        "lastName": "Marshall",
+        "displayName": "Iman Marshall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3912545/iman-marshall",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3912545.png",
+         "alt": "Iman Marshall"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "53",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "USC Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3120347",
+        "uid": "s:20~l:23~a:3120347",
+        "guid": "10a528a0-40ad-4fd4-1ef9-d3c7252eb9fa",
+        "firstName": "Adoree'",
+        "lastName": "Jackson",
+        "displayName": "Adoree' Jackson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3120347/adoree-jackson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "2"
+       },
+       "stats": [
+        "4",
+        "96",
+        "24.0",
+        "35",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035687",
+        "uid": "s:20~l:23~a:4035687",
+        "guid": "f9ac7a55-5934-2bf7-e70a-9c1d04cac2eb",
+        "firstName": "Michael",
+        "lastName": "Pittman Jr.",
+        "displayName": "Michael Pittman Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035687/michael-pittman-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035687.png",
+         "alt": "Michael Pittman Jr."
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "2",
+        "18",
+        "9.0",
+        "13",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "114",
+      "19.0",
+      "35",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "USC Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3120347",
+        "uid": "s:20~l:23~a:3120347",
+        "guid": "10a528a0-40ad-4fd4-1ef9-d3c7252eb9fa",
+        "firstName": "Adoree'",
+        "lastName": "Jackson",
+        "displayName": "Adoree' Jackson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3120347/adoree-jackson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "13",
+        "13.0",
+        "13",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3932935",
+        "uid": "s:20~l:23~a:3932935",
+        "guid": "342c62aa-a396-efef-9b35-77e61e47259a",
+        "firstName": "Deontay",
+        "lastName": "Burnett",
+        "displayName": "Deontay Burnett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3932935/deontay-burnett",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "80"
+       },
+       "stats": [
+        "2",
+        "6",
+        "3.0",
+        "8",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "19",
+      "6.3",
+      "13",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "USC Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3134324",
+        "uid": "s:20~l:23~a:3134324",
+        "guid": "4f60fdd6-9873-ab3c-d446-030262a75cee",
+        "firstName": "Matt",
+        "lastName": "Boermeester",
+        "displayName": "Matt Boermeester",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3134324/matt-boermeester",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "39"
+       },
+       "stats": [
+        "3/5",
+        "60.0",
+        "46",
+        "5/5",
+        "14"
+       ]
+      }
+     ],
+     "totals": [
+      "3/5",
+      "60.0",
+      "46",
+      "5/5",
+      "14"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "USC Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3932933",
+        "uid": "s:20~l:23~a:3932933",
+        "guid": "a698ac77-7a01-59a6-a983-097e5954f0f9",
+        "firstName": "Chris",
+        "lastName": "Tilbey",
+        "displayName": "Chris Tilbey",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3932933/chris-tilbey",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3932933.png",
+         "alt": "Chris Tilbey"
+        },
+        "jersey": "36"
+       },
+       "stats": [
+        "4",
+        "177",
+        "44.3",
+        "0",
+        "0",
+        "54"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "177",
+      "44.3",
+      "0",
+      "0",
+      "54"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "213",
+    "uid": "s:20~l:23~t:213",
+    "slug": "penn-state-nittany-lions",
+    "location": "Penn State",
+    "name": "Nittany Lions",
+    "abbreviation": "PSU",
+    "displayName": "Penn State Nittany Lions",
+    "shortDisplayName": "Penn State",
+    "color": "00265D",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/213.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Penn State Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3116172",
+        "uid": "s:20~l:23~a:3116172",
+        "guid": "6342b3e8-f130-e038-d39c-532d5a41054e",
+        "firstName": "Trace",
+        "lastName": "McSorley",
+        "displayName": "Trace McSorley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3116172/trace-mcsorley",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3116172.png",
+         "alt": "Trace McSorley"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "18/29",
+        "254",
+        "8.8",
+        "4",
+        "3",
+        "80.4"
+       ]
+      }
+     ],
+     "totals": [
+      "18/29",
+      "254",
+      "8.8",
+      "4",
+      "3",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Penn State Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3929630",
+        "uid": "s:20~l:23~a:3929630",
+        "guid": "94486c18-dd3e-6081-a3fe-4a26b71ddcdc",
+        "firstName": "Saquon",
+        "lastName": "Barkley",
+        "displayName": "Saquon Barkley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3929630/saquon-barkley",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "26"
+       },
+       "stats": [
+        "25",
+        "194",
+        "7.8",
+        "2",
+        "79"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3116172",
+        "uid": "s:20~l:23~a:3116172",
+        "guid": "6342b3e8-f130-e038-d39c-532d5a41054e",
+        "firstName": "Trace",
+        "lastName": "McSorley",
+        "displayName": "Trace McSorley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3116172/trace-mcsorley",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3116172.png",
+         "alt": "Trace McSorley"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "6",
+        "13",
+        "2.2",
+        "1",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3929654",
+        "uid": "s:20~l:23~a:3929654",
+        "guid": "81328ac4-8e01-bff8-c402-91cd2e71d2b1",
+        "firstName": "Andre",
+        "lastName": "Robinson",
+        "displayName": "Andre Robinson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3929654/andre-robinson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "6"
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "0",
+        "4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3116150",
+        "uid": "s:20~l:23~a:3116150",
+        "guid": "d92673b2-92b4-a923-5993-1fd4b3b8de81",
+        "firstName": "Mark",
+        "lastName": "Allen",
+        "displayName": "Mark Allen",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3116150/mark-allen",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3116150.png",
+         "alt": "Mark Allen"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "33",
+      "211",
+      "6.4",
+      "3",
+      "79"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Penn State Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3116165",
+        "uid": "s:20~l:23~a:3116165",
+        "guid": "20e1bec6-fb6a-9ab1-92e0-c13eff7a7d42",
+        "firstName": "Chris",
+        "lastName": "Godwin Jr.",
+        "displayName": "Chris Godwin Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3116165/chris-godwin-jr",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "12"
+       },
+       "stats": [
+        "9",
+        "187",
+        "20.8",
+        "2",
+        "72"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3929630",
+        "uid": "s:20~l:23~a:3929630",
+        "guid": "94486c18-dd3e-6081-a3fe-4a26b71ddcdc",
+        "firstName": "Saquon",
+        "lastName": "Barkley",
+        "displayName": "Saquon Barkley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3929630/saquon-barkley",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "26"
+       },
+       "stats": [
+        "5",
+        "55",
+        "11.0",
+        "1",
+        "17"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3116164",
+        "uid": "s:20~l:23~a:3116164",
+        "guid": "f3cc6528-0247-52b4-23c4-4c54da4e1571",
+        "firstName": "Mike",
+        "lastName": "Gesicki",
+        "displayName": "Mike Gesicki",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3116164/mike-gesicki",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "88"
+       },
+       "stats": [
+        "1",
+        "11",
+        "11.0",
+        "1",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3116182",
+        "uid": "s:20~l:23~a:3116182",
+        "guid": "939a14ba-f62c-5260-c52c-8f15bbeefaa2",
+        "firstName": "DeAndre",
+        "lastName": "Thompkins",
+        "displayName": "DeAndre Thompkins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3116182/deandre-thompkins",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3116182.png",
+         "alt": "DeAndre Thompkins"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "2",
+        "9",
+        "4.5",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3116150",
+        "uid": "s:20~l:23~a:3116150",
+        "guid": "d92673b2-92b4-a923-5993-1fd4b3b8de81",
+        "firstName": "Mark",
+        "lastName": "Allen",
+        "displayName": "Mark Allen",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3116150/mark-allen",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3116150.png",
+         "alt": "Mark Allen"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "1",
+        "-8",
+        "-8.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "18",
+      "254",
+      "14.1",
+      "4",
+      "72"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Penn State Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3116172",
+        "uid": "s:20~l:23~a:3116172",
+        "guid": "6342b3e8-f130-e038-d39c-532d5a41054e",
+        "firstName": "Trace",
+        "lastName": "McSorley",
+        "displayName": "Trace McSorley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3116172/trace-mcsorley",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3116172.png",
+         "alt": "Trace McSorley"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Penn State Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "552315",
+        "uid": "s:20~l:23~a:552315",
+        "guid": "b2d90273-aa77-2ed7-d8eb-dc1f49b12b26",
+        "firstName": "Brandon",
+        "lastName": "Bell",
+        "displayName": "Brandon Bell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/552315/brandon-bell",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "11"
+       },
+       "stats": [
+        "1",
+        "24",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "24",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Penn State Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3929630",
+        "uid": "s:20~l:23~a:3929630",
+        "guid": "94486c18-dd3e-6081-a3fe-4a26b71ddcdc",
+        "firstName": "Saquon",
+        "lastName": "Barkley",
+        "displayName": "Saquon Barkley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3929630/saquon-barkley",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "26"
+       },
+       "stats": [
+        "2",
+        "57",
+        "28.5",
+        "33",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4045163",
+        "uid": "s:20~l:23~a:4045163",
+        "guid": "c9d42ca5-0120-49e1-7889-de762f2a665f",
+        "firstName": "Miles",
+        "lastName": "Sanders",
+        "displayName": "Miles Sanders",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4045163/miles-sanders",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "24"
+       },
+       "stats": [
+        "3",
+        "54",
+        "18.0",
+        "23",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "111",
+      "22.2",
+      "33",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Penn State Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "552325",
+        "uid": "s:20~l:23~a:552325",
+        "guid": "cd713f81-c5be-8be9-9006-a0b06daa4ec8",
+        "firstName": "Gregg",
+        "lastName": "Garrity",
+        "displayName": "Gregg Garrity",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/552325/gregg-garrity",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "19"
+       },
+       "stats": [
+        "1",
+        "18",
+        "18.0",
+        "18",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "18",
+      "18.0",
+      "18",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Penn State Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3791111",
+        "uid": "s:20~l:23~a:3791111",
+        "guid": "255ac51d-3922-4a7b-21fb-54208d98aed8",
+        "firstName": "Tyler",
+        "lastName": "Davis",
+        "displayName": "Tyler Davis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3791111/tyler-davis",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "95"
+       },
+       "stats": [
+        "0/0",
+        "0.0",
+        "0",
+        "7/7",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "0/0",
+      "0.0",
+      "0",
+      "7/7",
+      "7"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Penn State Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4045180",
+        "uid": "s:20~l:23~a:4045180",
+        "guid": "af1d32e3-64ab-5a8b-a1e5-a678d0e44876",
+        "firstName": "Blake",
+        "lastName": "Gillikin",
+        "displayName": "Blake Gillikin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4045180/blake-gillikin",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4045180.png",
+         "alt": "Blake Gillikin"
+        },
+        "jersey": "93"
+       },
+       "stats": [
+        "5",
+        "254",
+        "50.8",
+        "1",
+        "1",
+        "65"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "254",
+      "50.8",
+      "1",
+      "1",
+      "65"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "213",
+   "description": "1 play, 0 yards, 0:13",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 3,
+    "text": "PSU 3"
+   },
+   "plays": [
+    {
+     "text": "Matt Boermeester kickoff for 62 yds",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trace McSorley pass intercepted Iman Marshall return for no gain to the PnSt 35",
+     "type": "Pass Interception Return",
+     "period": 1,
+     "clock": "14:47",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 3,
+      "yardsToEndzone": 97,
+      "team": "213"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "4 plays, 2 yards, 0:58",
+   "result": "Missed FG",
+   "start": {
+    "period": 1,
+    "clock": "14:47",
+    "yardLine": 35,
+    "text": "PSU 35"
+   },
+   "plays": [
+    {
+     "text": "Sam Darnold pass incomplete to Deontay Burnett",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "14:42",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Davis run for 2 yds to the PnSt 33",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "30"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Sam Darnold pass incomplete to JuJu Smith-Schuster",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "13:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Boermeester 51 yd FG MISSED",
+     "type": "Field Goal Missed",
+     "period": 1,
+     "clock": "13:49",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "30"
+     },
+     "yards": 51
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "4 plays, 27 yards, 1:34",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "13:49",
+    "yardLine": 33,
+    "text": "PSU 33"
+   },
+   "plays": [
+    {
+     "text": "Saquon Barkley run for 12 yds to the PnSt 45 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:43",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "213"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Saquon Barkley run for 12 yds to the USC 43 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:21",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "213"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Saquon Barkley run for 3 yds to the USC 40",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "213"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Trace McSorley pass intercepted Adoree' Jackson return for 21 yds to the USC 49",
+     "type": "Pass Interception Return",
+     "period": 1,
+     "clock": "12:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "213"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "5 plays, 51 yards, 1:44",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "12:15",
+    "yardLine": 51,
+    "text": "USC 49"
+   },
+   "plays": [
+    {
+     "text": "Ronald Jones II run for no gain to the USC 49",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:10",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Darnold pass incomplete to JuJu Smith-Schuster",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "11:39",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Darnold pass complete to JuJu Smith-Schuster for 25 yds to the PnSt 26 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "11:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "30"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Sam Darnold pass complete to Deontay Burnett for no gain to the PnSt 26",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "11:03",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Deontay Burnett 26 Yd pass from Sam Darnold (Matt Boermeester Kick)",
+     "type": "Passing Touchdown",
+     "period": 1,
+     "clock": "10:31",
+     "home": 0,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "30"
+     },
+     "yards": 26
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "3 plays, 0 yards, 0:57",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "10:31",
+    "yardLine": 23,
+    "text": "PSU 23"
+   },
+   "plays": [
+    {
+     "text": "Matt Boermeester kickoff for 65 yds , Miles Sanders return for 23 yds to the PnSt 23",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "10:31",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 23
+    },
+    {
+     "text": "Trace McSorley run for no gain to the PnSt 23",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:15",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trace McSorley pass incomplete to Chris Godwin",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "9:46",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trace McSorley pass incomplete to Mike Gesicki",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "9:41",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Gillikin punt for 34 yds, downed at the USC 43",
+     "type": "Punt",
+     "period": 1,
+     "clock": "9:34",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "213"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "12 plays, 53 yards, 4:52",
+   "result": "Field Goal",
+   "start": {
+    "period": 1,
+    "clock": "9:34",
+    "yardLine": 57,
+    "text": "USC 43"
+   },
+   "plays": [
+    {
+     "text": "Sam Darnold pass complete to JuJu Smith-Schuster for 9 yds to the PnSt 48",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "9:29",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "30"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Ronald Jones II run for 3 yds to the PnSt 45 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:05",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "30"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Ronald Jones II run for no gain to the PnSt 45",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:40",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Darnold run for 6 yds to the PnSt 39",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:05",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "30"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Sam Darnold pass complete to Darreus Rogers for 6 yds to the PnSt 33 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "7:25",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "30"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Sam Darnold pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:57",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ronald Jones II run for a loss of 2 yards to the PnSt 35",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:48",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "30"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Sam Darnold pass complete to Justin Davis for 14 yds to the PnSt 21 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "6:05",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "30"
+     },
+     "yards": 14
+    },
+    {
+     "text": "PENN ST Penalty, Defensive Pass Interference (Christian Campbell) to the PnSt 6 for a 1ST down",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "5:36",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 21,
+      "team": "30"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Adoree' Jackson run for 2 yds to the PnSt 4",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:30",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "30"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Sam Darnold pass incomplete to Darreus Rogers",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "4:50",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Darnold pass incomplete to Darreus Rogers",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "4:46",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Boermeester 22 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "4:42",
+     "home": 0,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "30"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "3 plays, 9 yards, 1:21",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "4:42",
+    "yardLine": 25,
+    "text": "PSU 25"
+   },
+   "plays": [
+    {
+     "text": "Matt Boermeester kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "4:42",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Saquon Barkley run for 4 yds to the PnSt 29",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:36",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "213"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Saquon Barkley run for 5 yds to the PnSt 34",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:10",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "213"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Trace McSorley pass incomplete to Mike Gesicki",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "3:35",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Gillikin punt for 49 yds , Adoree' Jackson returns for 13 yds to the USC 30 USC Penalty, Illegal Block (Jack Jones) to the USC 20",
+     "type": "Punt",
+     "period": 1,
+     "clock": "3:21",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "213"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "10 plays, 54 yards, 3:00",
+   "result": "Field Goal",
+   "start": {
+    "period": 1,
+    "clock": "3:21",
+    "yardLine": 80,
+    "text": "USC 20"
+   },
+   "plays": [
+    {
+     "text": "Ronald Jones II run for 7 yds to the USC 27",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:15",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "30"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Ronald Jones II run for 5 yds to the USC 32 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:45",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "30"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Ronald Jones II run for 1 yd to the USC 33",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:15",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "30"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Sam Darnold pass incomplete to Taylor McNamara",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "1:39",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Darnold pass complete to Daniel Imatorbhebhe for 13 yds to the USC 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "1:30",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "30"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Sam Darnold pass complete to Jalen Greene for 28 yds to the PnSt 26 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "0:55",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "30"
+     },
+     "yards": 28
+    },
+    {
+     "text": "Sam Darnold pass incomplete to Adoree' Jackson",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "0:33",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Darnold pass incomplete to Deontay Burnett",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "0:30",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Darnold pass incomplete to JuJu Smith-Schuster",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "0:26",
+     "home": 0,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Boermeester 44 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "0:21",
+     "home": 0,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "30"
+     },
+     "yards": 44
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "9 plays, 70 yards, 3:37",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "0:21",
+    "yardLine": 30,
+    "text": "PSU 30"
+   },
+   "plays": [
+    {
+     "text": "Matt Boermeester kickoff for 65 yds for a touchback USC Penalty, Defensive Offside (-5 Yards)",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "0:21",
+     "home": 0,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 60
+    },
+    {
+     "text": "Trace McSorley pass complete to Chris Godwin for 2 yds to the PnSt 32",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "0:15",
+     "home": 0,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "213"
+     },
+     "yards": 2
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 0,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 70,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trace McSorley pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "14:56",
+     "home": 0,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trace McSorley pass complete to Chris Godwin for 13 yds to the PnSt 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "14:46",
+     "home": 0,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "213"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Saquon Barkley run for a loss of 3 yards to the PnSt 42",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:20",
+     "home": 0,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "213"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Trace McSorley pass complete to Chris Godwin for 14 yds to the USC 44 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "13:40",
+     "home": 0,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "213"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Trace McSorley pass complete to Saquon Barkley for 16 yds to the USC 28 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "13:05",
+     "home": 0,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "213"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Andre Robinson run for 4 yds to the USC 24",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:35",
+     "home": 0,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "213"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Trace McSorley pass incomplete to DeAndre Thompkins",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:50",
+     "home": 0,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Saquon Barkley run for 24 yds for a TD, (Tyler Davis KICK)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "11:44",
+     "home": 7,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "213"
+     },
+     "yards": 24
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "5 plays, 60 yards, 1:29",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "11:44",
+    "yardLine": 60,
+    "text": "USC 40"
+   },
+   "plays": [
+    {
+     "text": "Tyler Davis kickoff for 38 yds , Michael Pittman Jr. return for 13 yds to the USC 40",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "11:44",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Sam Darnold pass complete to Deontay Burnett for 32 yds to the PnSt 28 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "11:33",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "30"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Sam Darnold pass incomplete to Darreus Rogers",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:16",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Davis run for 24 yds to the PnSt 4 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:08",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "30"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Justin Davis run for 1 yd to the PnSt 3",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:50",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "30"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Sam Darnold pass complete to Deontay Burnett for 3 yds for a TD, (Matt Boermeester KICK)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "10:15",
+     "home": 7,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "30"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "4 plays, 71 yards, 1:36",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "10:15",
+    "yardLine": 29,
+    "text": "PSU 29"
+   },
+   "plays": [
+    {
+     "text": "Matt Boermeester kickoff for 56 yds , Miles Sanders return for 20 yds to the PnSt 29",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "10:15",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Trace McSorley pass complete to Chris Godwin for 29 yds to the USC 42 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:00",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "213"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Saquon Barkley run for 11 yds to the USC 31 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:40",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "213"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Saquon Barkley run for 1 yd to the USC 30",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:25",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "213"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Trace McSorley pass complete to Chris Godwin for 30 yds for a TD, (Tyler Davis KICK)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "8:39",
+     "home": 14,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "213"
+     },
+     "yards": 30
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "6 plays, 75 yards, 2:23",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "8:39",
+    "yardLine": 75,
+    "text": "USC 25"
+   },
+   "plays": [
+    {
+     "text": "Tyler Davis kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "8:39",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ronald Jones II run for 2 yds to the USC 27",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:35",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "30"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Sam Darnold pass complete to Darreus Rogers for 11 yds to the USC 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "8:05",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "30"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Sam Darnold pass complete to JuJu Smith-Schuster for 36 yds to the PnSt 26 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "7:35",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "30"
+     },
+     "yards": 36
+    },
+    {
+     "text": "Sam Darnold pass complete to Deontay Burnett for 4 yds to the PnSt 22",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "7:15",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "30"
+     },
+     "yards": 4
+    },
+    {
+     "text": "USC Penalty, False Start (Nico Falah) to the PnSt 27",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "6:54",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "30"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Sam Darnold pass complete to Adoree' Jackson for 24 yds to the PnSt 3 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "6:40",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "30"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Sam Darnold pass complete to Darreus Rogers for 3 yds for a TD, (Matt Boermeester KICK)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "6:16",
+     "home": 14,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "30"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "13 plays, 75 yards, 5:22",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "6:16",
+    "yardLine": 25,
+    "text": "PSU 25"
+   },
+   "plays": [
+    {
+     "text": "Matt Boermeester kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "6:16",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Saquon Barkley run for 2 yds to the PnSt 27",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:10",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "213"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Trace McSorley run for 4 yds to the PnSt 31",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:30",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "213"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Trace McSorley pass complete to Chris Godwin for 7 yds to the PnSt 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "4:52",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "213"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Trace McSorley pass complete to DeAndre Thompkins for 8 yds to the PnSt 46",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "4:10",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "213"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Saquon Barkley run for 4 yds to the 50 yard line for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:50",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "213"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Trace McSorley pass complete to Chris Godwin for 10 yds to the USC 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "3:17",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "213"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Saquon Barkley run for 1 yd to the USC 39",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:55",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "213"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Trace McSorley pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "2:19",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trace McSorley pass complete to Chris Godwin for 10 yds to the USC 29 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:13",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "213"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Timeout USC, clock 01:59",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "1:59",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trace McSorley run for 5 yds to the USC 24",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:54",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "213"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Saquon Barkley run for no gain to the USC 24",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:17",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout PENN ST, clock 01:13",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "1:13",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "USC Penalty, Face Mask (12 yards) (Stevie Tu'ikolovatu) to the USC 12 for a 1ST down",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "1:07",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "213"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Trace McSorley pass complete to Saquon Barkley for 1 yd to the USC 11",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:00",
+     "home": 14,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "213"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Trace McSorley pass complete to Mike Gesicki for 11 yds for a TD, (Tyler Davis KICK)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "0:54",
+     "home": 21,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "213"
+     },
+     "yards": 11
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "7 plays, 43 yards, 0:54",
+   "result": "Downs",
+   "start": {
+    "period": 2,
+    "clock": "0:54",
+    "yardLine": 74,
+    "text": "USC 26"
+   },
+   "plays": [
+    {
+     "text": "Tyler Davis kickoff for 64 yds , Adoree' Jackson return for 25 yds to the USC 26",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "0:54",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Sam Darnold run for 1 yd to the USC 27",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:39",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "30"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Sam Darnold pass complete to Darreus Rogers for 13 yds to the USC 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:33",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "30"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Sam Darnold pass complete to Deontay Burnett for 4 yds to the USC 44",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:20",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "30"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Sam Darnold run for 13 yds to the PnSt 43 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:13",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "30"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Timeout USC, clock 00:13",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:13",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Darnold pass incomplete to Justin Davis",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:07",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Darnold pass complete to Deontay Burnett for 12 yds to the PnSt 31 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:02",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "30"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Timeout PENN ST, clock 00:02",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:02",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Boermeester 49 yd FG MISSED",
+     "type": "Field Goal Missed",
+     "period": 2,
+     "clock": "0:00",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "30"
+     },
+     "yards": 49
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 31,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "3 plays, -1 yard, 1:38",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 65,
+    "text": "USC 35"
+   },
+   "plays": [
+    {
+     "text": "Tyler Davis kickoff for 65 yds , Adoree' Jackson return for 35 yds to the USC 35",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 35
+    },
+    {
+     "text": "Ronald Jones II run for 5 yds to the USC 40",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:45",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Ronald Jones II run for a loss of 1 yard to the USC 39",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:10",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "30"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Sam Darnold pass incomplete to Deontay Burnett",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "13:30",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "USC Penalty, False Start (Michael Pittman Jr.) to the USC 34",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "13:30",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "30"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Chris Tilbey punt for 45 yds, fair catch by John Reid at the PnSt 21",
+     "type": "Punt",
+     "period": 3,
+     "clock": "13:22",
+     "home": 21,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "1 play, 79 yards, 0:17",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "13:22",
+    "yardLine": 21,
+    "text": "PSU 21"
+   },
+   "plays": [
+    {
+     "text": "Saquon Barkley run for 79 yds for a TD, (Tyler Davis KICK)",
+     "type": "Rushing Touchdown",
+     "period": 3,
+     "clock": "13:05",
+     "home": 28,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "213"
+     },
+     "yards": 79
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "4 plays, 10 yards, 1:27",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "13:05",
+    "yardLine": 74,
+    "text": "USC 26"
+   },
+   "plays": [
+    {
+     "text": "Tyler Davis kickoff for 44 yds , Michael Pittman Jr. return for 5 yds to the USC 26",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "13:05",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Sam Darnold pass incomplete to JuJu Smith-Schuster",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "12:57",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "PENN ST Penalty, Defensive Pass Interference (Grant Haley) to the USC 41 for a 1ST down",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "12:53",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "30"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Sam Darnold pass incomplete to De'Quan Hampton",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "12:46",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Adoree' Jackson run for no gain to the USC 41",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:36",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Darnold pass incomplete to Deontay Burnett",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "11:51",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "USC Penalty, False Start (Uchenna Nwosu) to the USC 36",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "11:51",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "30"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Chris Tilbey punt for 54 yds , Gregg Garrity returns for 18 yds to the PnSt 28",
+     "type": "Punt",
+     "period": 3,
+     "clock": "11:38",
+     "home": 28,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "30"
+     },
+     "yards": 18
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "1 play, 72 yards, 0:11",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "11:38",
+    "yardLine": 28,
+    "text": "PSU 28"
+   },
+   "plays": [
+    {
+     "text": "Trace McSorley pass complete to Chris Godwin for 72 yds for a TD, (Tyler Davis KICK)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "11:27",
+     "home": 35,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "213"
+     },
+     "yards": 72
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "2 plays, 2 yards, 0:56",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "11:27",
+    "yardLine": 77,
+    "text": "USC 23"
+   },
+   "plays": [
+    {
+     "text": "Tyler Davis kickoff for 65 yds , Adoree' Jackson return for 23 yds to the USC 23",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "11:27",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 23
+    },
+    {
+     "text": "JuJu Smith-Schuster run for 2 yds to the USC 25",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:15",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "30"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Sam Darnold pass intercepted Brandon Bell return for 24 yds to the USC 3",
+     "type": "Pass Interception Return",
+     "period": 3,
+     "clock": "10:31",
+     "home": 35,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "30"
+     },
+     "yards": 24
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "1 play, 3 yards, 0:05",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "10:31",
+    "yardLine": 97,
+    "text": "USC 3"
+   },
+   "plays": [
+    {
+     "text": "Trace McSorley run for 3 yds for a TD, (Tyler Davis KICK)",
+     "type": "Rushing Touchdown",
+     "period": 3,
+     "clock": "10:26",
+     "home": 42,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "213"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "10 plays, 65 yards, 3:39",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "10:26",
+    "yardLine": 65,
+    "text": "USC 35"
+   },
+   "plays": [
+    {
+     "text": "Tyler Davis kickoff for 59 yds",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "10:26",
+     "home": 42,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ronald Jones II run for 4 yds to the USC 39",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:20",
+     "home": 42,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Sam Darnold pass complete to Darreus Rogers for 9 yds to the USC 48 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "9:50",
+     "home": 42,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "30"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Sam Darnold pass incomplete to JuJu Smith-Schuster",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "9:23",
+     "home": 42,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Darnold pass incomplete to Darreus Rogers",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "9:20",
+     "home": 42,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Darnold pass complete to Aca'Cedric Ware for 20 yds to the PnSt 32 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "9:08",
+     "home": 42,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "30"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Ronald Jones II run for 5 yds to the PnSt 27",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:35",
+     "home": 42,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "30"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Ronald Jones II run for 4 yds to the PnSt 23",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:05",
+     "home": 42,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "30"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Justin Davis run for 1 yd to the PnSt 22 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:45",
+     "home": 42,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "30"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Justin Davis run for 9 yds to the PnSt 13",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:20",
+     "home": 42,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "30"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Sam Darnold pass complete to JuJu Smith-Schuster for 13 yds for a TD, (Sam Darnold pass  to Taylor McNamara for Two-Point Conversion)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "6:47",
+     "home": 42,
+     "away": 35,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "30"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "8 plays, 82 yards, 4:52",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "6:47",
+    "yardLine": 18,
+    "text": "PSU 18"
+   },
+   "plays": [
+    {
+     "text": "Matt Boermeester kickoff for 58 yds , Miles Sanders return for 11 yds to the PnSt 18",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "6:47",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 11
+    },
+    {
+     "text": "PENN ST Penalty, False Start (Connor McGovern) to the PnSt 13",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "6:41",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "213"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Saquon Barkley run for 8 yds to the PnSt 21",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:33",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "213"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Trace McSorley pass complete to Saquon Barkley for 17 yds to the PnSt 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "6:00",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "213"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Mark Allen run for no gain to the PnSt 38",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:15",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trace McSorley run for 2 yds to the USC 40 for a 1ST down USC Penalty, Unnecessary Roughness (15 Yards) to the USC 45 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:30",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "213"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Trace McSorley pass complete to Saquon Barkley for 14 yds to the USC 31 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "3:47",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "213"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Trace McSorley pass complete to Mark Allen for a loss of 8 yards to the USC 39",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "3:20",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "213"
+     },
+     "yards": -8
+    },
+    {
+     "text": "USC Penalty, Personal Foul (Cameron Smith) to the USC 24 for a 1ST down.  Cameron Smith ejected for targeting.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "2:36",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 18,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "213"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Timeout PENN ST, clock 02:36",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "2:36",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Saquon Barkley run for 17 yds to the USC 7 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:29",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "213"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Trace McSorley pass complete to Saquon Barkley for 7 yds for a TD, (Tyler Davis KICK)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "1:55",
+     "home": 49,
+     "away": 35,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "213"
+     },
+     "yards": 7
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "5 plays, 16 yards, 2:01",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "1:55",
+    "yardLine": 91,
+    "text": "USC 9"
+   },
+   "plays": [
+    {
+     "text": "Tyler Davis kickoff for 61 yds , Adoree' Jackson return for 13 yds to the USC 48 USC Penalty, Offensive Holding (Jackson Boyer) to the USC 9",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "1:55",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Sam Darnold pass complete to Deontay Burnett for 8 yds to the USC 17",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "1:40",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "30"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Sam Darnold pass complete to Deontay Burnett for 5 yds to the USC 22 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "1:10",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "30"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Justin Davis run for 6 yds to the USC 28",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:41",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "30"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Sam Darnold pass incomplete to Justin Davis",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "0:09",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Darnold sacked by Garrett Sickels for a loss of 3 yards to the USC 25",
+     "type": "Sack",
+     "period": 3,
+     "clock": "0:00",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "30"
+     },
+     "yards": -3
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 4,
+      "yardLine": 0,
+      "yardsToEndzone": 72,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chris Tilbey punt for 41 yds, fair catch by Gregg Garrity at the PnSt 34",
+     "type": "Punt",
+     "period": 4,
+     "clock": "14:54",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "3 plays, -1 yard, 0:59",
+   "result": "Fumble",
+   "start": {
+    "period": 4,
+    "clock": "14:54",
+    "yardLine": 34,
+    "text": "PSU 34"
+   },
+   "plays": [
+    {
+     "text": "Saquon Barkley run for no gain to the PnSt 34",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:50",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trace McSorley sacked by Rasheem Green for a loss of 1 yard to the PnSt 33 Trace McSorley fumbled, forced by Rasheem Green, recovered by PnSt Connor McGovern , return for 0 yards",
+     "type": "Sack",
+     "period": 4,
+     "clock": "13:55",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "213"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Saquon Barkley run for 2 yds to the PnSt 35",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:30",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "213"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Blake Gillikin punt for 56 yds , Deontay Burnett returns for 8 yds to the USC 17",
+     "type": "Punt",
+     "period": 4,
+     "clock": "12:44",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "10 plays, 83 yards, 4:29",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "12:44",
+    "yardLine": 83,
+    "text": "USC 17"
+   },
+   "plays": [
+    {
+     "text": "Ronald Jones II run for 1 yd to the USC 18",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:36",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "30"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Sam Darnold run for 3 yds to the USC 21",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:05",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "30"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Sam Darnold pass complete to JuJu Smith-Schuster for 12 yds to the USC 33 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "11:25",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "30"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Sam Darnold pass complete to Deontay Burnett for 6 yds to the USC 39",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "10:55",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "30"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Sam Darnold pass complete to Deontay Burnett for 20 yds to the PnSt 41 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "10:25",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "30"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Ronald Jones II run for 7 yds to the PnSt 34",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:00",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "30"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Ronald Jones II run for 2 yds to the PnSt 32",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:20",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "30"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Ronald Jones II run for 2 yds to the PnSt 30 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:55",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "30"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Sam Darnold pass complete to JuJu Smith-Schuster for 27 yds to the PnSt 3 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "8:28",
+     "home": 49,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "30"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Ronald Jones II run for 3 yds for a TD, (Matt Boermeester KICK)",
+     "type": "Rushing Touchdown",
+     "period": 4,
+     "clock": "8:15",
+     "home": 49,
+     "away": 42,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "30"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "3 plays, 2 yards, 1:34",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "8:15",
+    "yardLine": 25,
+    "text": "PSU 25"
+   },
+   "plays": [
+    {
+     "text": "Matt Boermeester kickoff for 64 yds , Saquon Barkley return for 24 yds to the PnSt 25",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "8:15",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Saquon Barkley run for 1 yd to the PnSt 26",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:05",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "213"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Trace McSorley pass complete to DeAndre Thompkins for 1 yd to the PnSt 27",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "7:30",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "213"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Trace McSorley pass incomplete to Chris Godwin",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:52",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Gillikin punt for 50 yds , Deontay Burnett returns for a loss of 2 yards to the USC 21",
+     "type": "Punt",
+     "period": 4,
+     "clock": "6:41",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "213"
+     },
+     "yards": -2
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "4 plays, 17 yards, 2:45",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "6:41",
+    "yardLine": 79,
+    "text": "USC 21"
+   },
+   "plays": [
+    {
+     "text": "Sam Darnold pass complete to Deontay Burnett for 17 yds to the USC 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "6:35",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "30"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Ronald Jones II run for 2 yds to the USC 40",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:00",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "30"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Sam Darnold pass complete to Ronald Jones II for a loss of 3 yards to the USC 37",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "5:30",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "30"
+     },
+     "yards": -3
+    },
+    {
+     "text": "USC Penalty, False Start (Zach Banner) to the USC 32",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "4:51",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "30"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Sam Darnold pass complete to Ronald Jones II for 6 yds to the USC 38",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "4:32",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 16,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "30"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Chris Tilbey punt for 37 yds, fair catch by Gregg Garrity at the PnSt 25",
+     "type": "Punt",
+     "period": 4,
+     "clock": "3:56",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "5 plays, 10 yards, 1:57",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "3:56",
+    "yardLine": 25,
+    "text": "PSU 25"
+   },
+   "plays": [
+    {
+     "text": "Saquon Barkley run for 1 yd to the PnSt 26",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:50",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "213"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Saquon Barkley run for 10 yds to the PnSt 36 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:03",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "213"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Saquon Barkley run for no gain to the PnSt 36",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:22",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout USC, clock 02:22",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "2:22",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Saquon Barkley run for 6 yds to the PnSt 42",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:16",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "213"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout USC, clock 02:16",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "2:16",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Saquon Barkley run for a loss of 7 yards to the PnSt 35",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:08",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "213"
+     },
+     "yards": -7
+    },
+    {
+     "text": "Timeout USC, clock 02:08",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "2:08",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Gillikin punt for 65 yds for a touchback",
+     "type": "Punt",
+     "period": 4,
+     "clock": "1:59",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "3 plays, 80 yards, 0:39",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "1:59",
+    "yardLine": 80,
+    "text": "USC 20"
+   },
+   "plays": [
+    {
+     "text": "Sam Darnold pass complete to JuJu Smith-Schuster for 11 yds to the USC 31 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:50",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "30"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Sam Darnold pass complete to Daniel Imatorbhebhe for 12 yds to the USC 43 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:44",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "30"
+     },
+     "yards": 12
+    },
+    {
+     "text": "PENN ST Penalty, Defensive Pass Interference (Jordan Smith) to the PnSt 42 for a 1ST down",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "1:33",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "30"
+     },
+     "yards": 15
+    },
+    {
+     "text": "PENN ST Penalty, Defensive Pass Interference (Grant Haley) to the PnSt 27 for a 1ST down",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "1:27",
+     "home": 49,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "30"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Sam Darnold pass complete to Deontay Burnett for 27 yds for a TD, (Matt Boermeester KICK)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "1:20",
+     "home": 49,
+     "away": 49,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "30"
+     },
+     "yards": 27
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "3 plays, 1 yard, 0:53",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "1:20",
+    "yardLine": 35,
+    "text": "PSU 35"
+   },
+   "plays": [
+    {
+     "text": "Matt Boermeester kickoff for 63 yds , Saquon Barkley return for 33 yds to the PnSt 35",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "1:20",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 33
+    },
+    {
+     "text": "Saquon Barkley run for 1 yd to the PnSt 36",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:05",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Trace McSorley pass incomplete to Mike Gesicki",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:38",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trace McSorley pass intercepted Leon McQuay III return for 32 yds to the PnSt 33",
+     "type": "Pass Interception Return",
+     "period": 4,
+     "clock": "0:27",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "213"
+     },
+     "yards": 32
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "3 plays, 5 yards, 0:27",
+   "result": "End of Game",
+   "start": {
+    "period": 4,
+    "clock": "0:27",
+    "yardLine": 33,
+    "text": "PSU 33"
+   },
+   "plays": [
+    {
+     "text": "Timeout PENN ST, clock 00:27",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:27",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ronald Jones II run for 5 yds to the PnSt 28",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:20",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "30"
+     },
+     "yards": 5
+    },
+    {
+     "text": "TEAM pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:05",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout PENN ST, clock 00:05",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:05",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Boermeester 46 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "0:00",
+     "home": 49,
+     "away": 52,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "30"
+     },
+     "yards": 46
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Game",
+     "period": 4,
+     "clock": "0:00",
+     "home": 49,
+     "away": 52,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 28,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "30": [],
+  "213": []
+ }
+}

@@ -1,0 +1,5964 @@
+{
+ "id": "bryce_2021",
+ "event": "401282146",
+ "date": "2021-11-27T20:30Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "2",
+   "homeAway": "home",
+   "score": "22",
+   "team": "Auburn Tigers"
+  },
+  {
+   "id": "333",
+   "homeAway": "away",
+   "score": "24",
+   "team": "Alabama Crimson Tide"
+  }
+ ],
+ "venue": "Jordan-Hare Stadium",
+ "attendance": 87451,
+ "boxscore": [
+  {
+   "team": {
+    "id": "333",
+    "uid": "s:20~l:23~t:333",
+    "slug": "alabama-crimson-tide",
+    "location": "Alabama",
+    "name": "Crimson Tide",
+    "abbreviation": "ALA",
+    "displayName": "Alabama Crimson Tide",
+    "shortDisplayName": "Alabama",
+    "color": "690014",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Alabama Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4685720",
+        "uid": "s:20~l:23~a:4685720",
+        "guid": "975cc6da-01e5-3dcc-8a1a-1c9ecdb27d58",
+        "firstName": "Bryce",
+        "lastName": "Young",
+        "displayName": "Bryce Young",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685720/bryce-young",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685720.png",
+         "alt": "Bryce Young"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "25/51",
+        "317",
+        "6.2",
+        "2",
+        "1",
+        "66.4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4567102",
+        "uid": "s:20~l:23~a:4567102",
+        "guid": "efe38a48-6497-f748-e37f-90a26f65e29f",
+        "firstName": "Paul",
+        "lastName": "Tyson",
+        "displayName": "Paul Tyson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567102/paul-tyson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567102.png",
+         "alt": "Paul Tyson"
+        },
+        "jersey": "17"
+       },
+       "stats": [
+        "0/1",
+        "0",
+        "0.0",
+        "0",
+        "0",
+        "0.0"
+       ]
+      }
+     ],
+     "totals": [
+      "25/52",
+      "317",
+      "6.1",
+      "2",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Alabama Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4241474",
+        "uid": "s:20~l:23~a:4241474",
+        "guid": "db9245d5-8563-a0ac-7fa0-73b7da5f9de0",
+        "firstName": "Brian",
+        "lastName": "Robinson Jr.",
+        "displayName": "Brian Robinson Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241474/brian-robinson-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241474.png",
+         "alt": "Brian Robinson Jr."
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "16",
+        "71",
+        "4.4",
+        "0",
+        "37"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "107494",
+        "uid": "s:20~l:23~a:107494",
+        "guid": "be0d8693-3cba-1a5d-421f-486a1d18e21d",
+        "firstName": "Trey",
+        "lastName": "Sanders",
+        "displayName": "Trey Sanders",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/107494/trey-sanders",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/107494.png",
+         "alt": "Trey Sanders"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "10",
+        "23",
+        "2.3",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685720",
+        "uid": "s:20~l:23~a:4685720",
+        "guid": "975cc6da-01e5-3dcc-8a1a-1c9ecdb27d58",
+        "firstName": "Bryce",
+        "lastName": "Young",
+        "displayName": "Bryce Young",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685720/bryce-young",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685720.png",
+         "alt": "Bryce Young"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "11",
+        "-23",
+        "-2.1",
+        "0",
+        "9"
+       ]
+      }
+     ],
+     "totals": [
+      "37",
+      "71",
+      "1.9",
+      "0",
+      "37"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Alabama Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4567096",
+        "uid": "s:20~l:23~a:4567096",
+        "guid": "1a7c9d99-ee13-0a64-d3a0-b460a61f19f9",
+        "firstName": "John",
+        "lastName": "Metchie III",
+        "displayName": "John Metchie III",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567096/john-metchie-iii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567096.png",
+         "alt": "John Metchie III"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "13",
+        "150",
+        "11.5",
+        "0",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431506",
+        "uid": "s:20~l:23~a:4431506",
+        "guid": "b358dae2-8c48-3a91-b456-45e743e433c2",
+        "firstName": "Ja'Corey",
+        "lastName": "Brooks",
+        "displayName": "Ja'Corey Brooks",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431506/jacorey-brooks",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431506.png",
+         "alt": "Ja'Corey Brooks"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "2",
+        "49",
+        "24.5",
+        "1",
+        "28"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426388",
+        "uid": "s:20~l:23~a:4426388",
+        "guid": "a86b2e46-69f6-f60b-3017-063d68c54345",
+        "firstName": "Jameson",
+        "lastName": "Williams",
+        "displayName": "Jameson Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426388/jameson-williams",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426388.png",
+         "alt": "Jameson Williams"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "2",
+        "43",
+        "21.5",
+        "0",
+        "34"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241474",
+        "uid": "s:20~l:23~a:4241474",
+        "guid": "db9245d5-8563-a0ac-7fa0-73b7da5f9de0",
+        "firstName": "Brian",
+        "lastName": "Robinson Jr.",
+        "displayName": "Brian Robinson Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241474/brian-robinson-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241474.png",
+         "alt": "Brian Robinson Jr."
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "3",
+        "29",
+        "9.7",
+        "0",
+        "17"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4372026",
+        "uid": "s:20~l:23~a:4372026",
+        "guid": "dd9918dd-49b6-b271-d4fe-5a188f521f5e",
+        "firstName": "Cameron",
+        "lastName": "Latu",
+        "displayName": "Cameron Latu",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4372026/cameron-latu",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4372026.png",
+         "alt": "Cameron Latu"
+        },
+        "jersey": "81"
+       },
+       "stats": [
+        "1",
+        "14",
+        "14.0",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4567105",
+        "uid": "s:20~l:23~a:4567105",
+        "guid": "317a0d7c-cc65-e0ca-542e-a1dbf7b44b2d",
+        "firstName": "Jahleel",
+        "lastName": "Billingsley",
+        "displayName": "Jahleel Billingsley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567105/jahleel-billingsley",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567105.png",
+         "alt": "Jahleel Billingsley"
+        },
+        "jersey": "19"
+       },
+       "stats": [
+        "1",
+        "14",
+        "14.0",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "107494",
+        "uid": "s:20~l:23~a:107494",
+        "guid": "be0d8693-3cba-1a5d-421f-486a1d18e21d",
+        "firstName": "Trey",
+        "lastName": "Sanders",
+        "displayName": "Trey Sanders",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/107494/trey-sanders",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/107494.png",
+         "alt": "Trey Sanders"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "2",
+        "12",
+        "6.0",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360115",
+        "uid": "s:20~l:23~a:4360115",
+        "guid": "fa43e88e-2032-af62-7d80-c1e8ad9c4de8",
+        "firstName": "Slade",
+        "lastName": "Bolden",
+        "displayName": "Slade Bolden",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360115/slade-bolden",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360115.png",
+         "alt": "Slade Bolden"
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "1",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "25",
+      "317",
+      "12.7",
+      "2",
+      "34"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Alabama Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "-5154",
+        "uid": "s:20~l:23~a:-5154",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "2",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Alabama Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4372020",
+        "uid": "s:20~l:23~a:4372020",
+        "guid": "0a9450eb-eb97-220d-02fc-9c03bf5d2a06",
+        "firstName": "Josh",
+        "lastName": "Jobe",
+        "displayName": "Josh Jobe",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4372020/josh-jobe",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4372020.png",
+         "alt": "Josh Jobe"
+        },
+        "jersey": "28"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Alabama Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4567096",
+        "uid": "s:20~l:23~a:4567096",
+        "guid": "1a7c9d99-ee13-0a64-d3a0-b460a61f19f9",
+        "firstName": "John",
+        "lastName": "Metchie III",
+        "displayName": "John Metchie III",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567096/john-metchie-iii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567096.png",
+         "alt": "John Metchie III"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "1",
+        "13",
+        "13.0",
+        "13",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "13",
+      "13.0",
+      "13",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Alabama Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4360115",
+        "uid": "s:20~l:23~a:4360115",
+        "guid": "fa43e88e-2032-af62-7d80-c1e8ad9c4de8",
+        "firstName": "Slade",
+        "lastName": "Bolden",
+        "displayName": "Slade Bolden",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360115/slade-bolden",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360115.png",
+         "alt": "Slade Bolden"
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "6",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "6",
+      "6.0",
+      "6",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Alabama Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4567104",
+        "uid": "s:20~l:23~a:4567104",
+        "guid": "229138f2-77bf-0282-5028-c54609dd6e49",
+        "firstName": "Will",
+        "lastName": "Reichard",
+        "displayName": "Will Reichard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567104/will-reichard",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567104.png",
+         "alt": "Will Reichard"
+        },
+        "jersey": "16"
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "38",
+        "2/2",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "38",
+      "2/2",
+      "8"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Alabama Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4880048",
+        "uid": "s:20~l:23~a:4880048",
+        "guid": "9226c0c7-1466-392e-99a2-fcc5f9a68391",
+        "firstName": "James",
+        "lastName": "Burnip",
+        "displayName": "James Burnip",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4880048/james-burnip",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4880048.png",
+         "alt": "James Burnip"
+        },
+        "jersey": "86"
+       },
+       "stats": [
+        "7",
+        "263",
+        "37.6",
+        "0",
+        "2",
+        "46"
+       ]
+      }
+     ],
+     "totals": [
+      "7",
+      "263",
+      "37.6",
+      "0",
+      "2",
+      "46"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "2",
+    "uid": "s:20~l:23~t:2",
+    "slug": "auburn-tigers",
+    "location": "Auburn",
+    "name": "Tigers",
+    "abbreviation": "AUB",
+    "displayName": "Auburn Tigers",
+    "shortDisplayName": "Auburn",
+    "color": "03244d",
+    "alternateColor": "f26522",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Auburn Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4431948",
+        "uid": "s:20~l:23~a:4431948",
+        "guid": "0d67a30c-a7e2-32e8-ac39-84fd7440f890",
+        "firstName": "TJ",
+        "lastName": "Finley",
+        "displayName": "TJ Finley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431948/tj-finley",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431948.png",
+         "alt": "TJ Finley"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "17/26",
+        "137",
+        "5.3",
+        "2",
+        "1",
+        "53.8"
+       ]
+      }
+     ],
+     "totals": [
+      "17/26",
+      "137",
+      "5.3",
+      "2",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Auburn Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4429013",
+        "uid": "s:20~l:23~a:4429013",
+        "guid": "09866400-3945-31d3-b7a4-aaec42a264a4",
+        "firstName": "Tank",
+        "lastName": "Bigsby",
+        "displayName": "Tank Bigsby",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429013/tank-bigsby",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429013.png",
+         "alt": "Tank Bigsby"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "29",
+        "63",
+        "2.2",
+        "0",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4710341",
+        "uid": "s:20~l:23~a:4710341",
+        "guid": "fc22acf4-0a87-3264-adf0-a9b5b4ffa02e",
+        "firstName": "Jarquez",
+        "lastName": "Hunter",
+        "displayName": "Jarquez Hunter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4710341/jarquez-hunter",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4710341.png",
+         "alt": "Jarquez Hunter"
+        },
+        "jersey": "27"
+       },
+       "stats": [
+        "3",
+        "2",
+        "0.7",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-5275",
+        "uid": "s:20~l:23~a:-5275",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "1",
+        "-1",
+        "-1.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431948",
+        "uid": "s:20~l:23~a:4431948",
+        "guid": "0d67a30c-a7e2-32e8-ac39-84fd7440f890",
+        "firstName": "TJ",
+        "lastName": "Finley",
+        "displayName": "TJ Finley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431948/tj-finley",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431948.png",
+         "alt": "TJ Finley"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "7",
+        "-42",
+        "-6.0",
+        "0",
+        "4"
+       ]
+      }
+     ],
+     "totals": [
+      "40",
+      "22",
+      "0.6",
+      "0",
+      "22"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Auburn Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4035851",
+        "uid": "s:20~l:23~a:4035851",
+        "guid": "4eb42dfc-ebf8-d6f7-799b-307d91b3a5f3",
+        "firstName": "Demetris",
+        "lastName": "Robertson",
+        "displayName": "Demetris Robertson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035851/demetris-robertson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035851.png",
+         "alt": "Demetris Robertson"
+        },
+        "jersey": "0"
+       },
+       "stats": [
+        "3",
+        "39",
+        "13.0",
+        "0",
+        "29"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429056",
+        "uid": "s:20~l:23~a:4429056",
+        "guid": "b4070c7f-f841-38fd-b2b3-5b8f7c2250ea",
+        "firstName": "Kobe",
+        "lastName": "Hudson",
+        "displayName": "Kobe Hudson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429056/kobe-hudson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429056.png",
+         "alt": "Kobe Hudson"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "3",
+        "33",
+        "11.0",
+        "1",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4242526",
+        "uid": "s:20~l:23~a:4242526",
+        "guid": "0fc752bb-d038-3be2-d9b1-7d5a2c3c6373",
+        "firstName": "John Samuel",
+        "lastName": "Shenker",
+        "displayName": "John Samuel Shenker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4242526/john-samuel-shenker",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4242526.png",
+         "alt": "John Samuel Shenker"
+        },
+        "jersey": "47"
+       },
+       "stats": [
+        "1",
+        "22",
+        "22.0",
+        "0",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361332",
+        "uid": "s:20~l:23~a:4361332",
+        "guid": "59f56c88-58a3-e1d1-7554-3496550e559e",
+        "firstName": "Shedrick",
+        "lastName": "Jackson",
+        "displayName": "Shedrick Jackson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361332/shedrick-jackson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361332.png",
+         "alt": "Shedrick Jackson"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "2",
+        "19",
+        "9.5",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4710341",
+        "uid": "s:20~l:23~a:4710341",
+        "guid": "fc22acf4-0a87-3264-adf0-a9b5b4ffa02e",
+        "firstName": "Jarquez",
+        "lastName": "Hunter",
+        "displayName": "Jarquez Hunter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4710341/jarquez-hunter",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4710341.png",
+         "alt": "Jarquez Hunter"
+        },
+        "jersey": "27"
+       },
+       "stats": [
+        "2",
+        "9",
+        "4.5",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4567217",
+        "uid": "s:20~l:23~a:4567217",
+        "guid": "da70487d-2e3c-fe5a-1cd3-3000c5993c69",
+        "firstName": "Ja'Varrius",
+        "lastName": "Johnson",
+        "displayName": "Ja'Varrius Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567217/javarrius-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567217.png",
+         "alt": "Ja'Varrius Johnson"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "4",
+        "7",
+        "1.8",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4602192",
+        "uid": "s:20~l:23~a:4602192",
+        "guid": "eb3db77e-242e-34db-9aa6-ecff8a3f41d8",
+        "firstName": "Landen",
+        "lastName": "King",
+        "displayName": "Landen King",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4602192/landen-king",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4602192.png",
+         "alt": "Landen King"
+        },
+        "jersey": "40"
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "1",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429013",
+        "uid": "s:20~l:23~a:4429013",
+        "guid": "09866400-3945-31d3-b7a4-aaec42a264a4",
+        "firstName": "Tank",
+        "lastName": "Bigsby",
+        "displayName": "Tank Bigsby",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429013/tank-bigsby",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429013.png",
+         "alt": "Tank Bigsby"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "3",
+        "3.0",
+        "0",
+        "3"
+       ]
+      }
+     ],
+     "totals": [
+      "17",
+      "137",
+      "8.1",
+      "2",
+      "29"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Auburn Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Auburn Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4034552",
+        "uid": "s:20~l:23~a:4034552",
+        "guid": "8244f987-bb12-8eb6-d393-f5cd2cd7116e",
+        "firstName": "Bydarrius",
+        "lastName": "Knighten",
+        "displayName": "Bydarrius Knighten",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4034552/bydarrius-knighten",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4034552.png",
+         "alt": "Bydarrius Knighten"
+        },
+        "jersey": "19"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Auburn Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4710341",
+        "uid": "s:20~l:23~a:4710341",
+        "guid": "fc22acf4-0a87-3264-adf0-a9b5b4ffa02e",
+        "firstName": "Jarquez",
+        "lastName": "Hunter",
+        "displayName": "Jarquez Hunter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4710341/jarquez-hunter",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4710341.png",
+         "alt": "Jarquez Hunter"
+        },
+        "jersey": "27"
+       },
+       "stats": [
+        "1",
+        "23",
+        "23.0",
+        "23",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "23",
+      "23.0",
+      "23",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Auburn Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4567217",
+        "uid": "s:20~l:23~a:4567217",
+        "guid": "da70487d-2e3c-fe5a-1cd3-3000c5993c69",
+        "firstName": "Ja'Varrius",
+        "lastName": "Johnson",
+        "displayName": "Ja'Varrius Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567217/javarrius-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567217.png",
+         "alt": "Ja'Varrius Johnson"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "2",
+        "20",
+        "10.0",
+        "19",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "20",
+      "10.0",
+      "19",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Auburn Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4575106",
+        "uid": "s:20~l:23~a:4575106",
+        "guid": "fcb93733-a077-57ca-f487-bac78cd7d717",
+        "firstName": "Ben",
+        "lastName": "Patton",
+        "displayName": "Ben Patton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4575106/ben-patton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4575106.png",
+         "alt": "Ben Patton"
+        },
+        "jersey": "96"
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "49",
+        "2/2",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "49",
+      "2/2",
+      "8"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Auburn Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4695231",
+        "uid": "s:20~l:23~a:4695231",
+        "guid": "f62ac9d6-d163-32bf-8afd-f51559dd189d",
+        "firstName": "Oscar",
+        "lastName": "Chapman",
+        "displayName": "Oscar Chapman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4695231/oscar-chapman",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4695231.png",
+         "alt": "Oscar Chapman"
+        },
+        "jersey": "91"
+       },
+       "stats": [
+        "10",
+        "427",
+        "42.7",
+        "2",
+        "5",
+        "57"
+       ]
+      }
+     ],
+     "totals": [
+      "10",
+      "427",
+      "42.7",
+      "2",
+      "5",
+      "57"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": null,
+   "description": "1 play, 0 yards",
+   "result": null,
+   "start": {
+    "period": 6,
+    "clock": null,
+    "yardLine": 0,
+    "text": "AUB 0"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard 38 Yd Field Goal",
+     "type": "Field Goal Good",
+     "period": 6,
+     "clock": "0:00",
+     "home": 20,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": "333"
+     },
+     "yards": 38
+    },
+    {
+     "text": "T.J. Finley Pass to John Samuel Shenker for Two-Point Conversion",
+     "type": "Two Point Pass",
+     "period": 7,
+     "clock": "0:00",
+     "home": 22,
+     "away": 22,
+     "scoring": true,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": null
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "3 plays, -10 yards, 2:00",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 13,
+    "text": "AUB 13"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 63 yds , Jarquez Hunter return for 23 yds to the AUBURN 42 AUBURN Penalty, Personal Foul (12 Yards) to the Aub 13",
+     "type": "Kickoff Return (Offense)",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 23
+    },
+    {
+     "text": "Tank Bigsby run for 1 yd to the Aub 14",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Tank Bigsby run for no gain to the Aub 14",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:17",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TJ Finley sacked by Will Anderson Jr. for a loss of 11 yards to the Aub 3",
+     "type": "Sack",
+     "period": 1,
+     "clock": "13:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "2"
+     },
+     "yards": -11
+    },
+    {
+     "text": "Oscar Chapman punt for 45 yds, fair catch by Slade Bolden at the Aub 48",
+     "type": "Punt",
+     "period": 1,
+     "clock": "13:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 20,
+      "yardLine": 3,
+      "yardsToEndzone": 97,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 0 yards, 0:47",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "13:00",
+    "yardLine": 48,
+    "text": "AUB 48"
+   },
+   "plays": [
+    {
+     "text": "Bryce Young pass incomplete to Cameron Latu",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "12:58",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brian Robinson Jr. run for no gain to the Aub 48",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass incomplete to Jameson Williams",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "12:23",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Burnip punt for 46 yds, downed at the Aub 2",
+     "type": "Punt",
+     "period": 1,
+     "clock": "12:13",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "12 plays, 44 yards, 5:56",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "12:13",
+    "yardLine": 2,
+    "text": "AUB 2"
+   },
+   "plays": [
+    {
+     "text": "Tank Bigsby run for 1 yd to the Aub 3",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:05",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 2,
+      "yardsToEndzone": 98,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Tank Bigsby run for 7 yds to the Aub 10",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 3,
+      "yardsToEndzone": 97,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Tank Bigsby run for 1 yd to the Aub 11 for a 1ST down ALABAMA Penalty, Face Mask (15 yards) (15 Yards) to the Aub 26 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:48",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 11,
+      "yardsToEndzone": 90,
+      "team": "2"
+     },
+     "yards": 16
+    },
+    {
+     "text": "TJ Finley pass complete to Demetris Robertson for 5 yds to the Aub 31",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "10:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Tank Bigsby run for a loss of 2 yards to the Aub 29",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "2"
+     },
+     "yards": -2
+    },
+    {
+     "text": "TJ Finley pass complete to Ja'Varrius Johnson for 7 yds to the Aub 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "9:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "TJ Finley pass incomplete to Ja'Varrius Johnson, broken up by DeMarcco Hellams",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "8:29",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jarquez Hunter run for 2 yds to the Aub 38",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:18",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "TJ Finley pass complete to Shedrick Jackson for 8 yds to the Aub 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "7:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "2"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Tank Bigsby run for no gain to the Aub 46",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TJ Finley pass incomplete to Kobe Hudson, broken up by DeMarcco Hellams",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:31",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TJ Finley pass incomplete to Jackson McFadden",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:25",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Oscar Chapman punt for 39 yds, fair catch by Slade Bolden at the Alab 15",
+     "type": "Punt",
+     "period": 1,
+     "clock": "6:17",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "6 plays, 34 yards, 2:42",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "6:17",
+    "yardLine": 85,
+    "text": "ALA 15"
+   },
+   "plays": [
+    {
+     "text": "Bryce Young sacked by T.D. Moultry for a loss of 8 yards to the Alab 7",
+     "type": "Sack",
+     "period": 1,
+     "clock": "6:05",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "333"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Bryce Young pass incomplete to Jameson Williams",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:38",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 18,
+      "yardLine": 93,
+      "yardsToEndzone": 93,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass complete to Jameson Williams for 34 yds to the Alab 41 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "5:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 18,
+      "yardLine": 93,
+      "yardsToEndzone": 93,
+      "team": "333"
+     },
+     "yards": 34
+    },
+    {
+     "text": "Bryce Young pass incomplete to Slade Bolden",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass complete to Jameson Williams for 9 yds to the 50 yard line",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "4:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Brian Robinson Jr. run for a loss of 1 yard to the Alab 49",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "James Burnip punt for 39 yds, fair catch by Ja'Varrius Johnson at the Aub 12",
+     "type": "Punt",
+     "period": 1,
+     "clock": "3:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "5 plays, 23 yards, 2:37",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "3:35",
+    "yardLine": 12,
+    "text": "AUB 12"
+   },
+   "plays": [
+    {
+     "text": "TJ Finley pass complete to Ja'Varrius Johnson for a loss of 4 yards to the Aub 8",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "3:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 12,
+      "yardsToEndzone": 88,
+      "team": "2"
+     },
+     "yards": -4
+    },
+    {
+     "text": "TJ Finley pass complete to John Samuel Shenker for 22 yds to the Aub 30 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "3:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 8,
+      "yardsToEndzone": 92,
+      "team": "2"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Tank Bigsby run for 1 yd to the Aub 31",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "TJ Finley pass incomplete to Kobe Hudson",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "1:42",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TJ Finley run for 4 yds to the Aub 35",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Oscar Chapman punt for 35 yds, punt out-of-bounds at the Alab 30",
+     "type": "Punt",
+     "period": 1,
+     "clock": "0:58",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 9 yards, 1:05",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "0:58",
+    "yardLine": 70,
+    "text": "ALA 30"
+   },
+   "plays": [
+    {
+     "text": "Brian Robinson Jr. run for 3 yds to the Alab 33",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Bryce Young pass complete to John Metchie III for 6 yds to the Alab 39",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "0:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout AUBURN, clock 00:09",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "0:09",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brian Robinson Jr. run for no gain to the Alab 39",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:02",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 61,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Burnip punt for 36 yds, fair catch by Ja'Varrius Johnson at the Aub 25",
+     "type": "Punt",
+     "period": 2,
+     "clock": "14:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "4 plays, 0 yards, 2:35",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "14:53",
+    "yardLine": 25,
+    "text": "AUB 25"
+   },
+   "plays": [
+    {
+     "text": "TJ Finley pass complete to Jarquez Hunter for 1 yd to the Aub 26",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "14:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "TJ Finley pass complete to Ja'Varrius Johnson for 4 yds to the Aub 30 AUBURN Penalty, Offensive Holding (-10 Yards) to the Aub 20",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "14:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 30,
+      "yardsToEndzone": 74,
+      "team": "2"
+     },
+     "yards": -6
+    },
+    {
+     "text": "TJ Finley pass complete to Shedrick Jackson for 11 yds to the Aub 31",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "13:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "2"
+     },
+     "yards": 11
+    },
+    {
+     "text": "TJ Finley sacked by Dallas Turner for a loss of 6 yards to the Aub 25",
+     "type": "Sack",
+     "period": 2,
+     "clock": "13:02",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "2"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Oscar Chapman punt for 46 yds, fair catch by Slade Bolden at the Alab 29",
+     "type": "Punt",
+     "period": 2,
+     "clock": "12:18",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "5 plays, 7 yards, 1:50",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "12:18",
+    "yardLine": 71,
+    "text": "ALA 29"
+   },
+   "plays": [
+    {
+     "text": "Bryce Young pass incomplete to John Metchie III",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "12:14",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass complete to John Metchie III for 11 yds to the Alab 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "12:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Bryce Young pass incomplete to Jameson Williams",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout ALABAMA, clock 11:30",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "11:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young sacked by Colby Wooden for a loss of 2 yards to the Alab 38",
+     "type": "Sack",
+     "period": 2,
+     "clock": "11:28",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Bryce Young sacked by Derick Hall for a loss of 2 yards to the Alab 36",
+     "type": "Sack",
+     "period": 2,
+     "clock": "11:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "333"
+     },
+     "yards": -2
+    },
+    {
+     "text": "James Burnip punt for 38 yds, fair catch by Ja'Varrius Johnson at the Aub 26",
+     "type": "Punt",
+     "period": 2,
+     "clock": "10:28",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 14,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "3 plays, 17 yards, 1:00",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "10:28",
+    "yardLine": 26,
+    "text": "AUB 26"
+   },
+   "plays": [
+    {
+     "text": "Finley, TJ pass incomplete to Jackson, Shedrick, PENALTY ALABAMA pass interference 14 yards to the AUBURN40, NO PLAY, 1ST DOWN AUBURN.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "10:22",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "2"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Timeout AUBURN, clock 10:22",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "10:22",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tank Bigsby run for 3 yds to the Aub 43",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:18",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "TJ Finley pass incomplete to Kobe Hudson",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:43",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TJ Finley pass incomplete to Shedrick Jackson",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:37",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Oscar Chapman punt for 57 yds for a touchback",
+     "type": "Punt",
+     "period": 2,
+     "clock": "9:28",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 0 yards, 0:26",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "9:28",
+    "yardLine": 80,
+    "text": "ALA 20"
+   },
+   "plays": [
+    {
+     "text": "Bryce Young pass incomplete to John Metchie III",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:26",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass incomplete to Jameson Williams",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:16",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass incomplete to John Metchie III",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:10",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Burnip punt for 35 yds for a 1ST down , Ja'Varrius Johnson returns for 1 yd to the Alab 21 for a 1ST down ALABAMA Penalty, Targeting (Jameson Williams) to the Alab 39 for a 1ST down. Williams ejected.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "9:02",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "4 plays, 39 yards, 2:12",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "9:02",
+    "yardLine": 61,
+    "text": "ALA 39"
+   },
+   "plays": [
+    {
+     "text": "AUBURN Penalty, Ineligible Downfield on Pass (-5 Yards) to the Alab 44",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "8:44",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "2"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Tank Bigsby run for 2 yds to the Alab 42",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "TJ Finley sacked by Dallas Turner and Phidarian Mathis for a loss of 2 yards to the Alab 44",
+     "type": "Sack",
+     "period": 2,
+     "clock": "8:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "2"
+     },
+     "yards": -2
+    },
+    {
+     "text": "TJ Finley pass complete to Demetris Robertson for 29 yds to the Alab 15 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "7:25",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "2"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Kobe Hudson 15 Yd pass from TJ Finley (Ben Patton Kick)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "6:50",
+     "home": 7,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "2"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "5 plays, -14 yards, 3:23",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "6:50",
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Evan McGuire kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "6:50",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "ALABAMA Penalty, Delay of Game (-5 Yards) to the Alab 20",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "6:50",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Bryce Young pass complete to John Metchie III for 9 yds to the Alab 29",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "6:45",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Bryce Young run for 7 yds to the Alab 36 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:30",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Bryce Young sacked by Smoke Monday for a loss of 8 yards to the Alab 28",
+     "type": "Sack",
+     "period": 2,
+     "clock": "6:05",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "333"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Young, Bryce rush for 16 yards to the ALABAMA44, PENALTY ALABAMA illegal block 10 yards to the ALABAMA18, NO PLAY.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "5:11",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 18,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "333"
+     },
+     "yards": -10
+    },
+    {
+     "text": "Bryce Young pass complete to John Metchie III for 1 yd to the Alab 19",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "4:46",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 28,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Bryce Young sacked by Derick Hall for a loss of 8 yards to the Alab 11",
+     "type": "Sack",
+     "period": 2,
+     "clock": "4:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 27,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "333"
+     },
+     "yards": -8
+    },
+    {
+     "text": "James Burnip punt for 34 yds, fair catch by Ja'Varrius Johnson at the Alab 45",
+     "type": "Punt",
+     "period": 2,
+     "clock": "3:27",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 35,
+      "yardLine": 89,
+      "yardsToEndzone": 89,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "3 plays, -4 yards, 2:04",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "3:27",
+    "yardLine": 55,
+    "text": "ALA 45"
+   },
+   "plays": [
+    {
+     "text": "Tank Bigsby run for 2 yds to the Alab 43",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Tank Bigsby run for 4 yds to the Alab 39",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:09",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "TJ Finley sacked by Phidarian Mathis for a loss of 10 yards to the Alab 49",
+     "type": "Sack",
+     "period": 2,
+     "clock": "1:50",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "2"
+     },
+     "yards": -10
+    },
+    {
+     "text": "Oscar Chapman punt for 40 yds, fair catch by Slade Bolden at the Alab 9",
+     "type": "Punt",
+     "period": 2,
+     "clock": "1:23",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 14,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "5 plays, 12 yards, 1:23",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "1:23",
+    "yardLine": 91,
+    "text": "ALA 9"
+   },
+   "plays": [
+    {
+     "text": "Brian Robinson Jr. run for 4 yds to the Alab 13",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:20",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Brian Robinson Jr. run for a loss of 4 yards to the Alab 9",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:46",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 87,
+      "yardsToEndzone": 87,
+      "team": "333"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Timeout AUBURN, clock 00:46",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:46",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brian Robinson Jr. run for 12 yds to the Alab 21 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:40",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "333"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Bryce Young pass incomplete to John Metchie III, broken up by Roger McCreary",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:33",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "ALABAMA Penalty, Delay of Game (-5 Yards) to the Alab 16",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "0:33",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Brian Robinson Jr. run for 5 yds to the Alab 21",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:24",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 15,
+      "yardLine": 0,
+      "yardsToEndzone": 84,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, -10 yards, 1:48",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 85,
+    "text": "ALA 15"
+   },
+   "plays": [
+    {
+     "text": "Evan McGuire kickoff for 63 yds , John Metchie III return for 13 yds to the Alab 15",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "15:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Brian Robinson Jr. run for a loss of 6 yards to the Alab 9",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:55",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "333"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Brian Robinson Jr. run for no gain to the Alab 9",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:45",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 16,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young sacked by Marcus Harris for a loss of 4 yards to the Alab 5",
+     "type": "Sack",
+     "period": 3,
+     "clock": "13:34",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 16,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "333"
+     },
+     "yards": -4
+    },
+    {
+     "text": "James Burnip punt for 35 yds , Ja'Varrius Johnson returns for 19 yds to the Alab 21",
+     "type": "Punt",
+     "period": 3,
+     "clock": "13:12",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 20,
+      "yardLine": 95,
+      "yardsToEndzone": 95,
+      "team": "333"
+     },
+     "yards": 19
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "4 plays, 5 yards, 1:29",
+   "result": "Field Goal",
+   "start": {
+    "period": 3,
+    "clock": "13:12",
+    "yardLine": 79,
+    "text": "ALA 21"
+   },
+   "plays": [
+    {
+     "text": "Tank Bigsby run for 5 yds to the Alab 16",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "TJ Finley pass complete to Ja'Varrius Johnson for no gain to the Alab 16",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "12:30",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TJ Finley pass incomplete to Landen King, broken up by DeMarcco Hellams",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "11:48",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ben Patton 33 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "11:43",
+     "home": 10,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "2"
+     },
+     "yards": 33
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "4 plays, -3 yards, 1:15",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "11:43",
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Evan McGuire kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "11:43",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass complete to John Metchie III for 5 yds to the Alab 30",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "11:40",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Brian Robinson Jr. run for 7 yds to the Alab 37 ALABAMA Penalty, Personal Foul (-15 Yards) to the Alab 22",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:00",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 63,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Bryce Young pass incomplete to Slade Bolden",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "10:36",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass intercepted Bydarrius Knighten return for no gain to the Alab 45",
+     "type": "Pass Interception Return",
+     "period": 3,
+     "clock": "10:28",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "5 plays, 7 yards, 2:51",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "10:28",
+    "yardLine": 55,
+    "text": "ALA 45"
+   },
+   "plays": [
+    {
+     "text": "Tank Bigsby run for 5 yds to the Alab 40",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:25",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Tank Bigsby run for no gain to the Alab 40 for a 1ST down ALABAMA Penalty, Face Mask (15 yards) (15 Yards) to the Alab 25 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:48",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "2"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Tank Bigsby run for a loss of 2 yards to the Alab 27",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:45",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Tank Bigsby run for 7 yds to the Alab 20",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:00",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "TJ Finley sacked by Kool-Aid McKinstry for a loss of 13 yards to the Alab 33",
+     "type": "Sack",
+     "period": 3,
+     "clock": "7:59",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "2"
+     },
+     "yards": -13
+    },
+    {
+     "text": "AUBURN Penalty, Delay of Game (-5 Yards) to the Alab 38",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "7:45",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 18,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "2"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Oscar Chapman punt for 38 yds for a touchback",
+     "type": "Punt",
+     "period": 3,
+     "clock": "7:37",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 23,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "12 plays, 61 yards, 5:19",
+   "result": "Downs",
+   "start": {
+    "period": 3,
+    "clock": "7:37",
+    "yardLine": 80,
+    "text": "ALA 20"
+   },
+   "plays": [
+    {
+     "text": "Brian Robinson Jr. run for 5 yds to the Alab 25",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:30",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Bryce Young pass complete to Brian Robinson Jr. for 13 yds to the Alab 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "7:00",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Robinson Jr., Brian rush for 2 yards to the ALABAMA40, PENALTY ALABAMA holding 10 yards to the ALABAMA28, NO PLAY.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "6:40",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "333"
+     },
+     "yards": -10
+    },
+    {
+     "text": "Bryce Young pass complete to Trey Sanders for 11 yds to the Alab 39",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "6:10",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 20,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Trey Sanders run for 1 yd to the Alab 40",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:40",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Bryce Young pass complete to Cameron Latu for 14 yds to the Aub 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "5:00",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Brian Robinson Jr. run for no gain to the Aub 46",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:45",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brian Robinson Jr. run for 2 yds to the Aub 44",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:20",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Bryce Young pass complete to John Metchie III for 26 yds to the Aub 18 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "3:55",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "333"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Bryce Young pass complete to Brian Robinson Jr. for a loss of 1 yard to the Aub 19",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "3:15",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Timeout ALABAMA, clock 02:34",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "2:34",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass incomplete to John Metchie III",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "2:29",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass incomplete to Traeshon Holden, broken up by Roger McCreary",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "2:27",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Paul Tyson pass incomplete to Cameron Latu",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "2:18",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "4 plays, -1 yard, 3:01",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "2:18",
+    "yardLine": 19,
+    "text": "AUB 19"
+   },
+   "plays": [
+    {
+     "text": "Jarquez Hunter run for a loss of 2 yards to the Aub 17",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:15",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "2"
+     },
+     "yards": -2
+    },
+    {
+     "text": "AUBURN Penalty, False Start (-5 Yards) to the Aub 12",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "1:39",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "2"
+     },
+     "yards": -5
+    },
+    {
+     "text": "TJ Finley pass complete to Jarquez Hunter for 8 yds to the Aub 20 AUBURN Penalty, Offensive Holding (-10 Yards) to the Aub 10",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "1:00",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 20,
+      "yardsToEndzone": 88,
+      "team": "2"
+     },
+     "yards": -2
+    },
+    {
+     "text": "AUBURN Penalty, False Start (-5 Yards) to the Aub 5",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "0:30",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 19,
+      "yardLine": 10,
+      "yardsToEndzone": 90,
+      "team": "2"
+     },
+     "yards": -5
+    },
+    {
+     "text": "TJ Finley pass complete to Kobe Hudson for 5 yds to the Aub 10",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:13",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 24,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 24,
+      "yardLine": 0,
+      "yardsToEndzone": 95,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tank Bigsby run for 8 yds to the Aub 18",
+     "type": "Rush",
+     "period": 4,
+     "clock": "15:00",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 19,
+      "yardLine": 10,
+      "yardsToEndzone": 90,
+      "team": "2"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Oscar Chapman punt for 52 yds , Slade Bolden returns for 6 yds to the Alab 24 ALABAMA Penalty, Illegal Block (10 Yards) to the Alab 26",
+     "type": "Punt",
+     "period": 4,
+     "clock": "14:17",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "2"
+     },
+     "yards": 6
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "7 plays, 30 yards, 2:23",
+   "result": "Downs",
+   "start": {
+    "period": 4,
+    "clock": "14:17",
+    "yardLine": 74,
+    "text": "ALA 26"
+   },
+   "plays": [
+    {
+     "text": "Bryce Young pass complete to Brian Robinson Jr. for 17 yds to the Alab 43 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "14:10",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "333"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Bryce Young pass incomplete to Ja'Corey Brooks",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "13:45",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass complete to John Metchie III for 10 yds to the Aub 47 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "13:15",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "333"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Brian Robinson Jr. run for 7 yds to the Aub 40",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:40",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Trey Sanders run for 1 yd to the Aub 39",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:15",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Bryce Young pass incomplete to Brian Robinson Jr.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "11:58",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young run for a loss of 5 yards to the Aub 44",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:54",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "333"
+     },
+     "yards": -5
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "1 play, 0 yards, 0:04",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "11:54",
+    "yardLine": 44,
+    "text": "AUB 44"
+   },
+   "plays": [
+    {
+     "text": "TJ Finley pass intercepted Josh Jobe return for no gain to the Alab 42",
+     "type": "Pass Interception Return",
+     "period": 4,
+     "clock": "11:50",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "7 plays, 46 yards, 3:06",
+   "result": "Field Goal",
+   "start": {
+    "period": 4,
+    "clock": "11:50",
+    "yardLine": 58,
+    "text": "ALA 42"
+   },
+   "plays": [
+    {
+     "text": "Brian Robinson Jr. run for 37 yds to the Aub 21 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:41",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "333"
+     },
+     "yards": 37
+    },
+    {
+     "text": "Trey Sanders run for 7 yds to the Aub 14",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:30",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 21,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Trey Sanders run for 5 yds to the Aub 9 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:50",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Trey Sanders run for 2 yds to the Aub 7",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:05",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Bryce Young pass incomplete to Jahleel Billingsley",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "9:25",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young sacked by Derick Hall for a loss of 5 yards to the Aub 12",
+     "type": "Sack",
+     "period": 4,
+     "clock": "9:10",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Will Reichard 30 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "8:44",
+     "home": 10,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "333"
+     },
+     "yards": 30
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "6 plays, 36 yards, 3:57",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "8:44",
+    "yardLine": 25,
+    "text": "AUB 25"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "8:44",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tank Bigsby run for 22 yds to the Aub 47 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:25",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Tank Bigsby run for 1 yd to the Aub 48",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:55",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jarquez Hunter run for 2 yds to the 50 yard line",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:15",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "ALABAMA Penalty, Roughing Passer (15 Yards) to the Alab 35 for a 1ST down",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "6:32",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Tank Bigsby run for no gain to the Alab 35",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:00",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tank Bigsby run for a loss of 4 yards to the Alab 39",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:35",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "2"
+     },
+     "yards": -4
+    },
+    {
+     "text": "TJ Finley pass incomplete to Ja'Varrius Johnson",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "4:54",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Oscar Chapman punt for 37 yds, downed at the Alab 2",
+     "type": "Punt",
+     "period": 4,
+     "clock": "4:47",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 14,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "7 plays, 44 yards, 2:47",
+   "result": "Downs",
+   "start": {
+    "period": 4,
+    "clock": "4:47",
+    "yardLine": 98,
+    "text": "ALA 2"
+   },
+   "plays": [
+    {
+     "text": "Trey Sanders run for 1 yd to the Alab 3",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:40",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 98,
+      "yardsToEndzone": 98,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Bryce Young pass complete to John Metchie III for 7 yds to the Alab 10",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "4:00",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 97,
+      "yardsToEndzone": 97,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Bryce Young pass complete to John Metchie III for 27 yds to the Alab 37 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "3:45",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 90,
+      "yardsToEndzone": 90,
+      "team": "333"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Bryce Young pass incomplete to John Metchie III, broken up by Roger McCreary",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "3:18",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass complete to John Metchie III for 8 yds to the Alab 45",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "3:09",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Bryce Young pass complete to Trey Sanders for 1 yd to the Alab 46",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:50",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout AUBURN, clock 02:06",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "2:06",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trey Sanders run for no gain to the Alab 46",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:00",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "3 plays, 5 yards, 0:25",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "2:00",
+    "yardLine": 54,
+    "text": "ALA 46"
+   },
+   "plays": [
+    {
+     "text": "Tank Bigsby run for a loss of 1 yard to the Alab 47",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:56",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "2"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Timeout ALABAMA, clock 01:54",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:54",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tank Bigsby run for 10 yds to the Alab 37",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:47",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "2"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Tank Bigsby run for a loss of 4 yards to the Alab 41",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:45",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "2"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Timeout ALABAMA, clock 01:43",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:43",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Oscar Chapman punt for 38 yds, downed at the Alab 3",
+     "type": "Punt",
+     "period": 4,
+     "clock": "1:35",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "12 plays, 97 yards, 1:11",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "1:35",
+    "yardLine": 97,
+    "text": "ALA 3"
+   },
+   "plays": [
+    {
+     "text": "Bryce Young pass incomplete to John Metchie III, broken up by T.D. Moultry",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:32",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 97,
+      "yardsToEndzone": 97,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass incomplete to Slade Bolden",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:27",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 97,
+      "yardsToEndzone": 97,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass complete to John Metchie III for 22 yds to the Alab 25 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:18",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 97,
+      "yardsToEndzone": 97,
+      "team": "333"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Bryce Young run for 9 yds to the Alab 34",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:06",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Bryce Young pass complete to Ja'Corey Brooks for 21 yds to the Aub 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:00",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "333"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Bryce Young run for 3 yds to the Aub 42",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:53",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Bryce Young pass incomplete to Ja'Corey Brooks",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:48",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout AUBURN, clock 00:48",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:48",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:43",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass complete to Jahleel Billingsley for 14 yds to the Aub 28 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:38",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "333"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Bryce Young pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:33",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:29",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ja'Corey Brooks 28 Yd pass from Bryce Young (Will Reichard Kick)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "0:24",
+     "home": 10,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "333"
+     },
+     "yards": 28
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "2 plays, -1 yard, 0:00",
+   "result": "END OF HALF",
+   "start": {
+    "period": 4,
+    "clock": "0:24",
+    "yardLine": 25,
+    "text": "AUB 25"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:24",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TEAM run for a loss of 1 yard to the Aub 24",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:20",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": -1
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Regulation",
+     "period": 4,
+     "clock": "0:00",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "5 plays, 25 yards",
+   "result": "Touchdown",
+   "start": {
+    "period": 5,
+    "clock": null,
+    "yardLine": 25,
+    "text": "AUB 25"
+   },
+   "plays": [
+    {
+     "text": "Trey Sanders run for 5 yds to the Aub 7",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Trey Sanders run for no gain to the Aub 25",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass complete to John Metchie III for 13 yds to the Aub 12 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 5,
+     "clock": "0:00",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Trey Sanders run for 1 yd to the Aub 6",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Slade Bolden 6 Yd pass from Bryce Young (Will Reichard Kick)",
+     "type": "Passing Touchdown",
+     "period": 5,
+     "clock": "0:00",
+     "home": 10,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "333"
+     },
+     "yards": 6
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "6 plays, 25 yards",
+   "result": "Touchdown",
+   "start": {
+    "period": 5,
+    "clock": null,
+    "yardLine": 3,
+    "text": "AUB 3"
+   },
+   "plays": [
+    {
+     "text": "TJ Finley pass complete to Tank Bigsby for 3 yds to the Alab 22",
+     "type": "Pass Reception",
+     "period": 5,
+     "clock": "0:00",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "TJ Finley pass complete to Demetris Robertson for 5 yds to the Alab 17",
+     "type": "Pass Reception",
+     "period": 5,
+     "clock": "0:00",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "TJ Finley pass complete to Kobe Hudson for 13 yds to the Alab 4 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 5,
+     "clock": "0:00",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "2"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Tank Bigsby run for 1 yd to the Alab 3",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Tank Bigsby run for a loss of 2 yards to the Alab 5",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Landen King 5 Yd pass from TJ Finley (Ben Patton Kick)",
+     "type": "Passing Touchdown",
+     "period": 5,
+     "clock": "0:00",
+     "home": 17,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "End of OT",
+     "type": "End of Game",
+     "period": 5,
+     "clock": "0:00",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "4 plays, -7 yards",
+   "result": "Field Goal",
+   "start": {
+    "period": 6,
+    "clock": null,
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Tank Bigsby run for no gain to the Alab 25",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tank Bigsby run for a loss of 3 yards to the Alab 28",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2"
+     },
+     "yards": -3
+    },
+    {
+     "text": "TJ Finley sacked by Daniel Wright for a loss of 4 yards to the Alab 32",
+     "type": "Sack",
+     "period": 5,
+     "clock": "0:00",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "2"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Ben Patton 49 Yd Field Goal",
+     "type": "Field Goal Good",
+     "period": 6,
+     "clock": "0:00",
+     "home": 20,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "2"
+     },
+     "yards": 49
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "5 plays, 5 yards",
+   "result": "FIELD GOAL",
+   "start": {
+    "period": 6,
+    "clock": null,
+    "yardLine": 68,
+    "text": "ALA 32"
+   },
+   "plays": [
+    {
+     "text": "Bryce Young pass incomplete to John Metchie III",
+     "type": "Pass Incompletion",
+     "period": 5,
+     "clock": "0:00",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass complete to John Metchie III for 5 yds to the Aub 20",
+     "type": "Pass Reception",
+     "period": 5,
+     "clock": "0:00",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Bryce Young pass incomplete to John Metchie III",
+     "type": "Pass Incompletion",
+     "period": 5,
+     "clock": "0:00",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout AUBURN, clock 00:00",
+     "type": "Timeout",
+     "period": 5,
+     "clock": "0:00",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": null,
+     "type": null,
+     "period": 5,
+     "clock": "0:00",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 20,
+      "yardsToEndzone": 0,
+      "team": "333"
+     },
+     "yards": 38
+    },
+    {
+     "text": "End of Second Overtime",
+     "type": "End Period",
+     "period": 5,
+     "clock": "0:00",
+     "home": 20,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 20,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "0 plays, 0 yards",
+   "result": "TOUCHDOWN",
+   "start": {
+    "period": 7,
+    "clock": null,
+    "yardLine": 25,
+    "text": "AUB 25"
+   },
+   "plays": [
+    {
+     "text": "Bryce Young Pass to John Metchie III for Two-Point Conversion",
+     "type": "Two Point Pass",
+     "period": 8,
+     "clock": "0:00",
+     "home": 22,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "0 plays, 0 yards",
+   "result": "TOUCHDOWN",
+   "start": {
+    "period": 7,
+    "clock": null,
+    "yardLine": 3,
+    "text": "AUB 3"
+   },
+   "plays": [
+    {
+     "text": null,
+     "type": "End Period",
+     "period": 5,
+     "clock": "0:00",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "0 plays, 0 yards",
+   "result": "DOWNS",
+   "start": {
+    "period": 8,
+    "clock": null,
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "TJ Finley incomplete pass",
+     "type": "End Period",
+     "period": 5,
+     "clock": "0:00",
+     "home": 22,
+     "away": 22,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "0 plays, 0 yards",
+   "result": "TOUCHDOWN",
+   "start": {
+    "period": 8,
+    "clock": null,
+    "yardLine": 97,
+    "text": "ALA 3"
+   },
+   "plays": [
+    {
+     "text": "Bryce Young Pass to John Metchie III for Two-Point Conversion",
+     "type": "Two Point Pass",
+     "period": 7,
+     "clock": "0:00",
+     "home": 20,
+     "away": 22,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "333": [],
+  "2": []
+ }
+}

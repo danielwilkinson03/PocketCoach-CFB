@@ -1,0 +1,5239 @@
+{
+ "id": "fiesta_2012",
+ "event": "320020197",
+ "date": "2012-01-03T01:50Z",
+ "neutral": true,
+ "competitors": [
+  {
+   "id": "197",
+   "homeAway": "home",
+   "score": "41",
+   "team": "Oklahoma State Cowboys"
+  },
+  {
+   "id": "24",
+   "homeAway": "away",
+   "score": "38",
+   "team": "Stanford Cardinal"
+  }
+ ],
+ "venue": null,
+ "attendance": 0,
+ "boxscore": [
+  {
+   "team": {
+    "id": "24",
+    "uid": "s:20~l:23~t:24",
+    "slug": "stanford-cardinal",
+    "location": "Stanford",
+    "name": "Cardinal",
+    "abbreviation": "STAN",
+    "displayName": "Stanford Cardinal",
+    "shortDisplayName": "Stanford",
+    "color": "8c1515",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/24.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Stanford Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "380470",
+        "uid": "s:20~l:23~a:380470",
+        "guid": "0cb04bda-4717-537a-9b8c-a18c96df7ab1",
+        "firstName": "Andrew",
+        "lastName": "Luck",
+        "displayName": "Andrew Luck",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/380470/andrew-luck",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "27/31",
+        "347",
+        "11.2",
+        "2",
+        "1",
+        "94.9"
+       ]
+      }
+     ],
+     "totals": [
+      "27/31",
+      "347",
+      "11.2",
+      "2",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Stanford Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "482574",
+        "uid": "s:20~l:23~a:482574",
+        "guid": "714d4c92-b108-109f-0a72-544d76923b1b",
+        "firstName": "Stepfan",
+        "lastName": "Taylor",
+        "displayName": "Stepfan Taylor",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482574/stepfan-taylor",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "35",
+        "177",
+        "5.1",
+        "2",
+        "38"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "237191",
+        "uid": "s:20~l:23~a:237191",
+        "guid": "f96ea9d4-0827-c44c-1992-ac9204cf475b",
+        "firstName": "Jeremy",
+        "lastName": "Stewart",
+        "displayName": "Jeremy Stewart",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/237191/jeremy-stewart",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "65",
+        "21.7",
+        "1",
+        "34"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "482572",
+        "uid": "s:20~l:23~a:482572",
+        "guid": "762b520b-9167-bb2b-5b2c-4085655fa54f",
+        "firstName": "Tyler",
+        "lastName": "Gaffney",
+        "displayName": "Tyler Gaffney",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482572/tyler-gaffney",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "4",
+        "1.0",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "482564",
+        "uid": "s:20~l:23~a:482564",
+        "guid": "467bcf24-daaa-9684-a3cb-4cffa370058f",
+        "firstName": "Geoff",
+        "lastName": "Meinken",
+        "displayName": "Geoff Meinken",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482564/geoff-meinken",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "2",
+        "1.0",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "501548",
+        "uid": "s:20~l:23~a:501548",
+        "guid": "adbbaa0a-7ca9-f49a-b6d4-430a402bffb1",
+        "firstName": "Anthony",
+        "lastName": "Wilkerson",
+        "displayName": "Anthony Wilkerson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501548/anthony-wilkerson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "-1",
+        "-1.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "380470",
+        "uid": "s:20~l:23~a:380470",
+        "guid": "0cb04bda-4717-537a-9b8c-a18c96df7ab1",
+        "firstName": "Andrew",
+        "lastName": "Luck",
+        "displayName": "Andrew Luck",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/380470/andrew-luck",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "-3",
+        "-0.8",
+        "0",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "50",
+      "243",
+      "4.9",
+      "3",
+      "38"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Stanford Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "516363",
+        "uid": "s:20~l:23~a:516363",
+        "guid": "5825bc32-d820-60af-c308-36c9c580ac1d",
+        "firstName": "Ty",
+        "lastName": "Montgomery II",
+        "displayName": "Ty Montgomery II",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/516363/ty-montgomery-ii",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "7",
+        "120",
+        "17.1",
+        "1",
+        "53"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "380494",
+        "uid": "s:20~l:23~a:380494",
+        "guid": "c46498e1-6bd5-5246-46eb-aa77ec5dbe81",
+        "firstName": "Griff",
+        "lastName": "Whalen",
+        "displayName": "Griff Whalen",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/380494/griff-whalen",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "7",
+        "85",
+        "12.1",
+        "0",
+        "31"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "482590",
+        "uid": "s:20~l:23~a:482590",
+        "guid": "34bf2037-ed92-60b5-3855-20a3971b837c",
+        "firstName": "Zach",
+        "lastName": "Ertz",
+        "displayName": "Zach Ertz",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482590/zach-ertz",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "38",
+        "9.5",
+        "1",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "237191",
+        "uid": "s:20~l:23~a:237191",
+        "guid": "f96ea9d4-0827-c44c-1992-ac9204cf475b",
+        "firstName": "Jeremy",
+        "lastName": "Stewart",
+        "displayName": "Jeremy Stewart",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/237191/jeremy-stewart",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "25",
+        "25.0",
+        "0",
+        "25"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "482574",
+        "uid": "s:20~l:23~a:482574",
+        "guid": "714d4c92-b108-109f-0a72-544d76923b1b",
+        "firstName": "Stepfan",
+        "lastName": "Taylor",
+        "displayName": "Stepfan Taylor",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482574/stepfan-taylor",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "21",
+        "7.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "236965",
+        "uid": "s:20~l:23~a:236965",
+        "guid": "24d9aee2-2e74-af99-07e3-c2980795357f",
+        "firstName": "Coby",
+        "lastName": "Fleener",
+        "displayName": "Coby Fleener",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/236965/coby-fleener",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "19",
+        "9.5",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "482565",
+        "uid": "s:20~l:23~a:482565",
+        "guid": "fba5758a-6c15-84df-f04e-3009fa1bd911",
+        "firstName": "Levine",
+        "lastName": "Toilolo",
+        "displayName": "Levine Toilolo",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482565/levine-toilolo",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "18",
+        "18.0",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "482572",
+        "uid": "s:20~l:23~a:482572",
+        "guid": "762b520b-9167-bb2b-5b2c-4085655fa54f",
+        "firstName": "Tyler",
+        "lastName": "Gaffney",
+        "displayName": "Tyler Gaffney",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482572/tyler-gaffney",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "16",
+        "16.0",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "482589",
+        "uid": "s:20~l:23~a:482589",
+        "guid": "6e16834f-07b7-5108-7e51-7e489bb3df1d",
+        "firstName": "Ryan",
+        "lastName": "Hewitt",
+        "displayName": "Ryan Hewitt",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482589/ryan-hewitt",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "0",
+        "5"
+       ]
+      }
+     ],
+     "totals": [
+      "27",
+      "347",
+      "12.9",
+      "2",
+      "53"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Stanford Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "482562",
+        "uid": "s:20~l:23~a:482562",
+        "guid": "faaa1ab7-3ee7-4aa2-2d09-9a94c7d0f38a",
+        "firstName": "Terrence",
+        "lastName": "Brown",
+        "displayName": "Terrence Brown",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482562/terrence-brown",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Stanford Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "516363",
+        "uid": "s:20~l:23~a:516363",
+        "guid": "5825bc32-d820-60af-c308-36c9c580ac1d",
+        "firstName": "Ty",
+        "lastName": "Montgomery II",
+        "displayName": "Ty Montgomery II",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/516363/ty-montgomery-ii",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "48",
+        "24.0",
+        "31",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "48",
+      "24.0",
+      "31",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Stanford Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "482563",
+        "uid": "s:20~l:23~a:482563",
+        "guid": "0ac8814d-515f-1a78-ab20-b7cf69e3e8e1",
+        "firstName": "Drew",
+        "lastName": "Terrell",
+        "displayName": "Drew Terrell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482563/drew-terrell",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "26",
+        "8.7",
+        "26",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "26",
+      "13.0",
+      "26",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Stanford Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "505326",
+        "uid": "s:20~l:23~a:505326",
+        "guid": "3455b9d9-e30e-0e79-8554-32e6c75472f0",
+        "firstName": "Jordan",
+        "lastName": "Williamson",
+        "displayName": "Jordan Williamson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/505326/jordan-williamson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/4",
+        "25.0",
+        "30",
+        "5/5",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "1/4",
+      "25.0",
+      "30",
+      "5/5",
+      "8"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Stanford Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "237142",
+        "uid": "s:20~l:23~a:237142",
+        "guid": "b2a984e7-f1af-54e9-7fbd-d67e01b42562",
+        "firstName": "David",
+        "lastName": "Green",
+        "displayName": "David Green",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/237142/david-green",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "83",
+        "41.5",
+        "0",
+        "0",
+        "49"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "83",
+      "41.5",
+      "0",
+      "0",
+      "49"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "197",
+    "uid": "s:20~l:23~t:197",
+    "slug": "oklahoma-state-cowboys",
+    "location": "Oklahoma State",
+    "name": "Cowboys",
+    "abbreviation": "OKST",
+    "displayName": "Oklahoma State Cowboys",
+    "shortDisplayName": "Oklahoma State",
+    "color": "fe5c00",
+    "alternateColor": "000000",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/197.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Oklahoma State Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "235677",
+        "uid": "s:20~l:23~a:235677",
+        "guid": "5458e891-981d-8447-3a95-2876734c26b1",
+        "firstName": "Brandon",
+        "lastName": "Weeden",
+        "displayName": "Brandon Weeden",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/235677/brandon-weeden",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "29/42",
+        "399",
+        "9.5",
+        "3",
+        "1",
+        "91.0"
+       ]
+      }
+     ],
+     "totals": [
+      "29/42",
+      "399",
+      "9.5",
+      "3",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Oklahoma State Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "501595",
+        "uid": "s:20~l:23~a:501595",
+        "guid": "9ef2b7a8-782c-07f9-f003-c9dc1e60b31b",
+        "firstName": "Joseph",
+        "lastName": "Randle",
+        "displayName": "Joseph Randle",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501595/joseph-randle",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10",
+        "23",
+        "2.3",
+        "1",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "481752",
+        "uid": "s:20~l:23~a:481752",
+        "guid": "22372c71-1ad3-e55a-5085-d8f64b94e6a6",
+        "firstName": "Jeremy",
+        "lastName": "Smith",
+        "displayName": "Jeremy Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481752/jeremy-smith",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "380077",
+        "uid": "s:20~l:23~a:380077",
+        "guid": "c2d8e4e2-1087-4a4b-417e-b8788896fa4c",
+        "firstName": "Justin",
+        "lastName": "Blackmon",
+        "displayName": "Justin Blackmon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/380077/justin-blackmon",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "235677",
+        "uid": "s:20~l:23~a:235677",
+        "guid": "5458e891-981d-8447-3a95-2876734c26b1",
+        "firstName": "Brandon",
+        "lastName": "Weeden",
+        "displayName": "Brandon Weeden",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/235677/brandon-weeden",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "-7",
+        "-3.5",
+        "1",
+        "2"
+       ]
+      }
+     ],
+     "totals": [
+      "15",
+      "13",
+      "0.9",
+      "2",
+      "6"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Oklahoma State Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "380077",
+        "uid": "s:20~l:23~a:380077",
+        "guid": "c2d8e4e2-1087-4a4b-417e-b8788896fa4c",
+        "firstName": "Justin",
+        "lastName": "Blackmon",
+        "displayName": "Justin Blackmon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/380077/justin-blackmon",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "8",
+        "186",
+        "23.3",
+        "3",
+        "67"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "481726",
+        "uid": "s:20~l:23~a:481726",
+        "guid": "6092135c-a4e5-1fdf-6dea-ae3d7d17e93d",
+        "firstName": "Colton",
+        "lastName": "Chelf",
+        "displayName": "Colton Chelf",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481726/colton-chelf",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "97",
+        "19.4",
+        "0",
+        "29"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "235657",
+        "uid": "s:20~l:23~a:235657",
+        "guid": "72bc0810-8daf-8338-43d8-5af29824a441",
+        "firstName": "Josh",
+        "lastName": "Cooper",
+        "displayName": "Josh Cooper",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/235657/josh-cooper",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "7",
+        "55",
+        "7.9",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "501595",
+        "uid": "s:20~l:23~a:501595",
+        "guid": "9ef2b7a8-782c-07f9-f003-c9dc1e60b31b",
+        "firstName": "Joseph",
+        "lastName": "Randle",
+        "displayName": "Joseph Randle",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501595/joseph-randle",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "28",
+        "5.6",
+        "0",
+        "19"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "481733",
+        "uid": "s:20~l:23~a:481733",
+        "guid": "784689a0-c058-077f-3405-ad91e51f64b3",
+        "firstName": "Michael",
+        "lastName": "Harrison",
+        "displayName": "Michael Harrison",
+        "links": []
+       },
+       "stats": [
+        "1",
+        "16",
+        "16.0",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "380078",
+        "uid": "s:20~l:23~a:380078",
+        "guid": "6e8b87f9-dda6-4f5b-13f9-7d58f02b17d3",
+        "firstName": "Isaiah",
+        "lastName": "Anderson",
+        "displayName": "Isaiah Anderson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/380078/isaiah-anderson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "10",
+        "5.0",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "481752",
+        "uid": "s:20~l:23~a:481752",
+        "guid": "22372c71-1ad3-e55a-5085-d8f64b94e6a6",
+        "firstName": "Jeremy",
+        "lastName": "Smith",
+        "displayName": "Jeremy Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481752/jeremy-smith",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "7",
+        "7.0",
+        "0",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "29",
+      "399",
+      "13.8",
+      "3",
+      "67"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Oklahoma State Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "501598",
+        "uid": "s:20~l:23~a:501598",
+        "guid": "0637706f-0e23-387c-b603-761604bffad5",
+        "firstName": "Justin",
+        "lastName": "Gilbert",
+        "displayName": "Justin Gilbert",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501598/justin-gilbert",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Oklahoma State Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "501598",
+        "uid": "s:20~l:23~a:501598",
+        "guid": "0637706f-0e23-387c-b603-761604bffad5",
+        "firstName": "Justin",
+        "lastName": "Gilbert",
+        "displayName": "Justin Gilbert",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501598/justin-gilbert",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "136",
+        "34.0",
+        "50",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "511258",
+        "uid": "s:20~l:23~a:511258",
+        "guid": "1efcd437-a59c-02f2-41d1-41c945e97aa9",
+        "firstName": "Josh",
+        "lastName": "Stewart",
+        "displayName": "Josh Stewart",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/511258/josh-stewart",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "35",
+        "17.5",
+        "20",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "171",
+      "28.5",
+      "50",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Oklahoma State Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "235657",
+        "uid": "s:20~l:23~a:235657",
+        "guid": "72bc0810-8daf-8338-43d8-5af29824a441",
+        "firstName": "Josh",
+        "lastName": "Cooper",
+        "displayName": "Josh Cooper",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/235657/josh-cooper",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "14",
+        "7.0",
+        "9",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "14",
+      "7.0",
+      "9",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Oklahoma State Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "379935",
+        "uid": "s:20~l:23~a:379935",
+        "guid": "cd93f24a-1d5e-40bd-071e-272f7f00e7b7",
+        "firstName": "Quinn",
+        "lastName": "Sharp",
+        "displayName": "Quinn Sharp",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379935/quinn-sharp",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "22",
+        "5/5",
+        "11"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "22",
+      "5/5",
+      "11"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Oklahoma State Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "379935",
+        "uid": "s:20~l:23~a:379935",
+        "guid": "cd93f24a-1d5e-40bd-071e-272f7f00e7b7",
+        "firstName": "Quinn",
+        "lastName": "Sharp",
+        "displayName": "Quinn Sharp",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379935/quinn-sharp",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "217",
+        "43.4",
+        "0",
+        "0",
+        "50"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "217",
+      "43.4",
+      "0",
+      "0",
+      "50"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "24",
+   "description": "stanford drive: 6 plays 57 yards, 04:01 stanford fga, 4:01",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 80,
+    "text": "STAN 20"
+   },
+   "plays": [
+    {
+     "text": "Stepfan Taylor rush for 4 yards to the Stanf 24.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "24"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Andrew Luck rush for 5 yards to the Stanf 29.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:10",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "24"
+     },
+     "yards": 5
+    },
+    {
+     "text": "OKLAHOMA ST penalty 5 yard Offside on Richetti Jones accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "13:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stepfan Taylor rush for 38 yards to the OKSt 28 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "24"
+     },
+     "yards": 38
+    },
+    {
+     "text": "Andrew Luck pass incomplete to Geoff Meinken.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "12:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tyler Gaffney rush for 3 yards to the OKSt 25.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "24"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Andrew Luck pass complete to Griff Whalen for 2 yards to the OKSt 23.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "11:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "24"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jordan Williamson 41 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 1,
+     "clock": "10:59",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "24"
+     },
+     "yards": 41
+    }
+   ]
+  },
+  {
+   "team": "197",
+   "description": "oklast drive: 1 play 0 yards, 00:08 oklast int, 0:08",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "10:59",
+    "yardLine": 23,
+    "text": "OKST 23"
+   },
+   "plays": [
+    {
+     "text": "Brandon Weeden pass intercepted by Terrence Brown at the OKSt 38, returned for no gain to the OKSt 38.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "10:51",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "197"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 3 plays -5 yards, 02:18 stanford punt, 2:18",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "10:51",
+    "yardLine": 62,
+    "text": "STAN 38"
+   },
+   "plays": [
+    {
+     "text": "Stepfan Taylor rush for 1 yard to the OKSt 37.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:42",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "24"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Andrew Luck pass complete to Ty Montgomery for 2 yards to the OKSt 35.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "9:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "24"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout STANFORD, clock 9:19.",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "9:19",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Andrew Luck sacked by Richetti Jones for a loss of 8 yards to the OKSt 43.",
+     "type": "Sack",
+     "period": 1,
+     "clock": "9:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "David Green punt for 34 yards, returned by Josh Cooper for 5 yards to the OKSt 14.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "8:33",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "24"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "197",
+   "description": "oklast drive: 3 plays 5 yards, 01:38 oklast punt, 1:38",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "8:33",
+    "yardLine": 14,
+    "text": "OKST 14"
+   },
+   "plays": [
+    {
+     "text": "Joseph Randle rush for 1 yard to the OKSt 15.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:25",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "197"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Joseph Randle rush for no gain to the OKSt 15.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Weeden pass complete to Isaiah Anderson for 4 yards to the OKSt 19.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "7:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "197"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Quinn Sharp punt for 50 yards, returned by Drew Terrell for no gain to the Stanf 31.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "6:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "197"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 5 plays 69 yards, 02:39 stanford td, 2:39",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "6:55",
+    "yardLine": 69,
+    "text": "STAN 31"
+   },
+   "plays": [
+    {
+     "text": "Anthony Wilkerson rush for a loss of 1 yard to the Stanf 30.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "24"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Stepfan Taylor rush for 1 yard to the Stanf 31.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "24"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Andrew Luck pass complete to Zach Ertz for 11 yards to the Stanf 42 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:25",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "24"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Stepfan Taylor rush for 5 yards to the Stanf 47.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "24"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Andrew Luck pass complete to Ty Montgomery for 53 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "4:16",
+     "home": 0,
+     "away": 6,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "24"
+     },
+     "yards": 53
+    },
+    {
+     "text": "Jordan Williamson extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "4:16",
+     "home": 0,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan Williamson kickoff for 70 yards returned by Justin Gilbert for 30 yards to the OKSt 30.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "4:16",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "24"
+     },
+     "yards": 30
+    }
+   ]
+  },
+  {
+   "team": "197",
+   "description": "oklast drive: 5 plays 20 yards, 01:16 oklast punt, 1:16",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "4:16",
+    "yardLine": 30,
+    "text": "OKST 30"
+   },
+   "plays": [
+    {
+     "text": "Brandon Weeden pass incomplete to Joseph Randle.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "4:04",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Weeden pass complete to Josh Cooper for 14 yards to the OKSt 44 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "4:00",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "197"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Brandon Weeden pass incomplete to Josh Cooper.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "3:47",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Weeden pass complete to Isaiah Anderson for 6 yards to the 50 yard line.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "3:34",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "197"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Brandon Weeden pass incomplete to Isaiah Anderson.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "3:09",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Sharp punt for 50 yards for a touchback.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "3:00",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "197"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 3 plays 8 yards, 01:57 stanford int, 1:57",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "3:00",
+    "yardLine": 80,
+    "text": "STAN 20"
+   },
+   "plays": [
+    {
+     "text": "Geoff Meinken rush for 1 yard to the Stanf 21.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:45",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "24"
+     },
+     "yards": 1
+    },
+    {
+     "text": "STANFORD penalty 5 yard Illegal Touching on Coby Fleener accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "1:57",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stepfan Taylor rush for 12 yards to the Stanf 28.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:45",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "24"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Andrew Luck pass intercepted by Justin Gilbert at the Stanf 42, returned for no gain to the Stanf 42.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "1:03",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "24"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "197",
+   "description": "oklast drive: 3 plays 2 yards, 01:12 oklast punt, 1:12",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "1:03",
+    "yardLine": 42,
+    "text": "OKST 42"
+   },
+   "plays": [
+    {
+     "text": "Brandon Weeden pass complete to Josh Cooper for 1 yard to the Stanf 41.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "0:55",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "197"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Brandon Weeden pass incomplete to Isaiah Anderson.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "0:32",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Weeden pass complete to Joseph Randle for 1 yard to the Stanf 40.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "0:00",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "197"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Quinn Sharp punt for 27 yards, fair catch by Drew Terrell at the Stanf 13.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "14:51",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "197"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 7 plays 87 yards, 04:30 stanford td, 4:30",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "14:51",
+    "yardLine": 87,
+    "text": "STAN 13"
+   },
+   "plays": [
+    {
+     "text": "Stepfan Taylor rush for 3 yards to the Stanf 16.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:45",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 87,
+      "yardsToEndzone": 87,
+      "team": "24"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Andrew Luck pass complete to Stepfan Taylor for 8 yards to the Stanf 24 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "13:50",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "24"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Stepfan Taylor rush for 2 yards to the Stanf 26.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:15",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "24"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jeremy Stewart rush for 34 yards to the OKSt 40 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:39",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "24"
+     },
+     "yards": 34
+    },
+    {
+     "text": "Tyler Gaffney rush for 5 yards to the OKSt 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:05",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "24"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Andrew Luck pass complete to Tyler Gaffney for 16 yards to the OKSt 19 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "11:20",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "24"
+     },
+     "yards": 16
+    },
+    {
+     "text": "STANFORD penalty 5 yard False Start accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "10:53",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jeremy Stewart rush for 24 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:21",
+     "home": 0,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "24"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Jordan Williamson extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "10:21",
+     "home": 0,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan Williamson kickoff for 69 yards returned by Josh Stewart for 15 yards to the OKSt 16.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "10:21",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "24"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "197",
+   "description": "oklast drive: 4 plays 84 yards, 01:31 oklast td, 1:31",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "10:21",
+    "yardLine": 16,
+    "text": "OKST 16"
+   },
+   "plays": [
+    {
+     "text": "Joseph Randle rush for 6 yards to the OKSt 22.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:05",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 84,
+      "team": "197"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Brandon Weeden pass complete to Colton Chelf for 29 yards to the Stanf 49 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:41",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "197"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Brandon Weeden pass complete to Josh Cooper for 6 yards to the Stanf 43.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:15",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "197"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Brandon Weeden pass complete to Justin Blackmon for 43 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "8:50",
+     "home": 6,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "197"
+     },
+     "yards": 43
+    },
+    {
+     "text": "Quinn Sharp extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "8:50",
+     "home": 7,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Sharp kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "8:50",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "197"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 3 plays 7 yards, 01:53 stanford punt, 1:53",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "8:50",
+    "yardLine": 80,
+    "text": "STAN 20"
+   },
+   "plays": [
+    {
+     "text": "Stepfan Taylor rush for 2 yards to the Stanf 22.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:40",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "24"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Stepfan Taylor rush for 5 yards to the Stanf 27.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:52",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "24"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Andrew Luck pass incomplete to Griff Whalen.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:09",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "David Green punt for 49 yards, returned by Josh Cooper for 9 yards to the OKSt 33.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "6:57",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "24"
+     },
+     "yards": 9
+    }
+   ]
+  },
+  {
+   "team": "197",
+   "description": "oklast drive: 2 plays 67 yards, 00:38 oklast td, 0:38",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "6:57",
+    "yardLine": 33,
+    "text": "OKST 33"
+   },
+   "plays": [
+    {
+     "text": "Joseph Randle rush for no gain to the OKSt 33.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:50",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Weeden pass complete to Justin Blackmon for 67 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "6:19",
+     "home": 13,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "197"
+     },
+     "yards": 67
+    },
+    {
+     "text": "Quinn Sharp extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "6:19",
+     "home": 14,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Sharp kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "6:19",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "197"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 8 plays 80 yards, 03:54 stanford td, 3:54",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "6:19",
+    "yardLine": 80,
+    "text": "STAN 20"
+   },
+   "plays": [
+    {
+     "text": "Andrew Luck pass complete to Ty Montgomery for 25 yards to the Stanf 45 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "6:10",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "24"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Andrew Luck pass complete to Griff Whalen for 4 yards to the Stanf 49.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "5:30",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "24"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Andrew Luck pass complete to Griff Whalen for 31 yards to the OKSt 20 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "4:57",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "24"
+     },
+     "yards": 31
+    },
+    {
+     "text": "Andrew Luck pass complete to Coby Fleener for 6 yards to the OKSt 14.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "4:15",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "24"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Stepfan Taylor rush for 5 yards to the OKSt 9 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:45",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "24"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Andrew Luck pass complete to Ryan Hewitt for 5 yards to the OKSt 4.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "3:26",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "24"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Stepfan Taylor rush for no gain to the OKSt 4.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:00",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stepfan Taylor rush for 4 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:25",
+     "home": 14,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "24"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jordan Williamson extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "2:25",
+     "home": 14,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan Williamson kickoff for 67 yards returned by Josh Stewart for 20 yards to the OKSt 23.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "2:25",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "24"
+     },
+     "yards": 20
+    }
+   ]
+  },
+  {
+   "team": "197",
+   "description": "oklast drive: 9 plays 77 yards, 01:58 oklast td, 1:58",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "2:25",
+    "yardLine": 23,
+    "text": "OKST 23"
+   },
+   "plays": [
+    {
+     "text": "Brandon Weeden pass complete to Colton Chelf for 28 yards to the Stanf 49 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "2:10",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "197"
+     },
+     "yards": 28
+    },
+    {
+     "text": "Brandon Weeden pass complete to Colton Chelf for 11 yards to the Stanf 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:56",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "197"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Timeout STANFORD, clock 01:56.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "1:56",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Weeden pass incomplete to Colton Chelf.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:52",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Weeden pass complete to Justin Blackmon for 6 yards to the Stanf 32.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:40",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "197"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Brandon Weeden pass incomplete to Josh Cooper.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:13",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Weeden pass complete to Justin Blackmon for 23 yards to the Stanf 9 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:05",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "197"
+     },
+     "yards": 23
+    },
+    {
+     "text": "Brandon Weeden pass incomplete to Justin Blackmon.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:33",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "STANFORD penalty 5 yard Substitution Infraction accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "0:56",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Joseph Randle rush for 2 yards to the Stanf 2.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:45",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "197"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout OKLAHOMA STATE, clock 0:38.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:38",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Weeden rush for 2 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:27",
+     "home": 20,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "197"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Quinn Sharp extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "0:27",
+     "home": 21,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Sharp kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "0:27",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "197"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 1 play -1 yard, 00:27 stanford end half, 0:27",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:27",
+    "yardLine": 80,
+    "text": "STAN 20"
+   },
+   "plays": [
+    {
+     "text": "Team rush for a loss of 1 yard to the Stanf 19.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:00",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "24"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jordan Williamson kickoff for 65 yards returned by Justin Gilbert for 25 yards to the OKSt 30.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "24"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "197",
+   "description": "oklast drive: 6 plays 8 yards, 02:35 oklast punt, 2:35",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 30,
+    "text": "OKST 30"
+   },
+   "plays": [
+    {
+     "text": "Brandon Weeden pass complete to Colton Chelf for 5 yards to the OKSt 35.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "14:45",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "197"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Joseph Randle rush for 4 yards to the OKSt 39.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:30",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "197"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Joseph Randle rush for 3 yards to the OKSt 42 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:07",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "197"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Brandon Weeden pass complete to Joseph Randle for 5 yards to the OKSt 47.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "13:30",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "197"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Brandon Weeden pass incomplete to Colton Chelf.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "13:13",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Weeden sacked by Trent Murphy for a loss of 9 yards to the OKSt 38.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "12:45",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Sharp punt for 47 yards, returned by Drew Terrell for 26 yards to the Stanf 41.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "12:25",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 14,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "197"
+     },
+     "yards": 26
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 8 plays 59 yards, 04:03 stanford td, 4:03",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "12:25",
+    "yardLine": 59,
+    "text": "STAN 41"
+   },
+   "plays": [
+    {
+     "text": "Andrew Luck pass complete to Ty Montgomery for 15 yards to the OKSt 44 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "12:16",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "24"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Stepfan Taylor rush for 10 yards to the OKSt 34 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:05",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "24"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Stepfan Taylor rush for 6 yards to the OKSt 28.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:55",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "24"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Stepfan Taylor rush for no gain to the OKSt 28.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:10",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Andrew Luck pass complete to Zach Ertz for 8 yards to the OKSt 20 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "10:30",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "24"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Stepfan Taylor rush for 5 yards to the OKSt 15.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:00",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "24"
+     },
+     "yards": 5
+    },
+    {
+     "text": "STANFORD penalty 5 yard False Start on Cameron Fleming accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "9:30",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stepfan Taylor rush for 4 yards to the OKSt 16.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:55",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "24"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Andrew Luck pass complete to Zach Ertz for 16 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "8:22",
+     "home": 21,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "24"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Jordan Williamson extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "8:22",
+     "home": 21,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan Williamson kickoff for 70 yards returned by Justin Gilbert for 50 yards to the 50 yard line.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "8:22",
+     "home": 21,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "24"
+     },
+     "yards": 50
+    }
+   ]
+  },
+  {
+   "team": "197",
+   "description": "oklast drive: 3 plays 4 yards, 01:41 oklast punt, 1:41",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "8:22",
+    "yardLine": 50,
+    "text": "50"
+   },
+   "plays": [
+    {
+     "text": "Jeremy Smith rush for 1 yard to the Stanf 49.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:55",
+     "home": 21,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "197"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Brandon Weeden pass complete to Joseph Randle for 3 yards to the Stanf 46.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "7:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "197"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Brandon Weeden pass incomplete to Josh Cooper.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "6:51",
+     "home": 21,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Sharp punt for 43 yards, downed at the Stanf 3.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "6:41",
+     "home": 21,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "197"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 1 play 1 yard, 00:06 stanford fumb, 0:06",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "6:41",
+    "yardLine": 97,
+    "text": "STAN 3"
+   },
+   "plays": [
+    {
+     "text": "Geoff Meinken rush for 1 yard, fumbled, recovered by OKSt Markelle Martin at the Stanf 4.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:35",
+     "home": 21,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 97,
+      "yardsToEndzone": 97,
+      "team": "24"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "197",
+   "description": "oklast drive: 4 plays 3 yards, 01:14 oklast fg, 1:14",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "6:35",
+    "yardLine": 4,
+    "text": "OKST 4"
+   },
+   "plays": [
+    {
+     "text": "Joseph Randle rush for 2 yards to the Stanf 2.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:15",
+     "home": 21,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "197"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Joseph Randle rush for 1 yard to the Stanf 1.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:45",
+     "home": 21,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "197"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Brandon Weeden pass incomplete to Kye Staley.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "5:25",
+     "home": 21,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Sharp 19 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "5:21",
+     "home": 24,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "197"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Quinn Sharp kickoff for 70 yards returned by Ty Montgomery for 17 yards to the Stanf 17.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "5:21",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "197"
+     },
+     "yards": 17
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 13 plays 71 yards, 06:05 stanford fg, 6:05",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "5:21",
+    "yardLine": 83,
+    "text": "STAN 17"
+   },
+   "plays": [
+    {
+     "text": "Stepfan Taylor rush for 3 yards to the Stanf 20.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:05",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "24"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Andrew Luck pass complete to Griff Whalen for 13 yards to the Stanf 33 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "4:45",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "24"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Stepfan Taylor rush for 7 yards to the Stanf 40.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:00",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "24"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Tyler Gaffney rush for a loss of 3 yards to the Stanf 37.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:15",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "24"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Jeremy Stewart rush for 7 yards to the OKSt 25.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:45",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "24"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Andrew Luck pass complete to Coby Fleener for 13 yards to the 50 yard line for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "2:42",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "24"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Andrew Luck pass complete to Levine Toilolo for 18 yards to the OKSt 32 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "2:10",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "24"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Stepfan Taylor rush for 5 yards to the OKSt 20 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:15",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "24"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Andrew Luck pass incomplete to Ryan Hewitt.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "0:55",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Andrew Luck sacked by Jamie Blatnick for a loss of 6 yards to the OKSt 26.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "0:45",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Andrew Luck pass complete to Ty Montgomery for 13 yards to the OKSt 23, STANFORD penalty 10 yard Holding on Griff Whalen accepted.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "0:00",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 16,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "24"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Stepfan Taylor rush for 11 yards to the OKSt 12.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:45",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "24"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Jordan Williamson 30 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "14:16",
+     "home": 24,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "24"
+     },
+     "yards": 30
+    },
+    {
+     "text": "Jordan Williamson kickoff for 64 yards out-of-bounds.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "14:16",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "24"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "197",
+   "description": "oklast drive: 8 plays 60 yards, 02:23 oklast td, 2:23",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "14:16",
+    "yardLine": 40,
+    "text": "OKST 40"
+   },
+   "plays": [
+    {
+     "text": "Brandon Weeden pass incomplete to Colton Chelf.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "14:11",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Weeden pass complete to Josh Cooper for 2 yards to the OKSt 42.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "14:00",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "197"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Brandon Weeden pass complete to Josh Cooper for 18 yards to the Stanf 40 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "13:33",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "197"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Brandon Weeden pass complete to Justin Blackmon for 2 yards to the Stanf 38.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "13:20",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "197"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Brandon Weeden pass complete to Jeremy Smith for 7 yards to the Stanf 31.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "12:50",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "197"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Brandon Weeden pass complete to Josh Cooper for 12 yards to the Stanf 19 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "12:35",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "197"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Brandon Weeden pass complete to Josh Cooper for 2 yards to the Stanf 17.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "12:15",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "197"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Brandon Weeden pass complete to Justin Blackmon for 17 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "11:53",
+     "home": 30,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "197"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Quinn Sharp extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "11:53",
+     "home": 31,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Sharp kickoff for 70 yards returned by Ty Montgomery for 31 yards to the Stanf 31.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "11:53",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "197"
+     },
+     "yards": 31
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 13 plays 69 yards, 07:19 stanford td, 7:19",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "11:53",
+    "yardLine": 68,
+    "text": "STAN 32"
+   },
+   "plays": [
+    {
+     "text": "Stepfan Taylor rush for 4 yards to the Stanf 35.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:35",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "24"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Stepfan Taylor rush for 3 yards to the Stanf 38.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:10",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "24"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Andrew Luck rush for 6 yards to the Stanf 44 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:55",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "24"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Stepfan Taylor rush for 10 yards to the OKSt 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:00",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "24"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Stepfan Taylor rush for 5 yards to the OKSt 41.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:28",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "24"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Stepfan Taylor rush for 12 yards to the OKSt 29 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:54",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "24"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Tyler Gaffney rush for a loss of 1 yard to the OKSt 30.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:18",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "24"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Stepfan Taylor rush for a loss of 3 yards to the OKSt 33.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:38",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "24"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Andrew Luck pass complete to Griff Whalen for 20 yards to the OKSt 13 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "7:00",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "24"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Stepfan Taylor rush for a loss of 3 yards to the OKSt 16.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:15",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "24"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Andrew Luck pass complete to Griff Whalen for 6 yards to the OKSt 10.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "5:45",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "24"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout OKLAHOMA STATE, clock 5:12.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "5:12",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Andrew Luck pass complete to Griff Whalen for 9 yards to the OKSt 1 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "5:00",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "24"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Stepfan Taylor rush for 1 yard for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:34",
+     "home": 31,
+     "away": 37,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "24"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jordan Williamson extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "4:34",
+     "home": 31,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan Williamson kickoff for 68 yards returned by Justin Gilbert for 31 yards to the OKSt 33.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "4:34",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "24"
+     },
+     "yards": 31
+    }
+   ]
+  },
+  {
+   "team": "197",
+   "description": "oklast drive: 7 plays 67 yards, 01:59 oklast td, 1:59",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "4:34",
+    "yardLine": 33,
+    "text": "OKST 33"
+   },
+   "plays": [
+    {
+     "text": "Brandon Weeden pass complete to Justin Blackmon for 7 yards to the OKSt 40.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "4:20",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "197"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Brandon Weeden pass incomplete to Justin Blackmon.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "4:05",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Weeden pass complete to Joseph Randle for no gain to the OKSt 40.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "3:54",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Weeden pass complete to Justin Blackmon for 21 yards to the Stanf 39 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "3:25",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "197"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Brandon Weeden pass complete to Joseph Randle for 19 yards to the Stanf 20 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "3:00",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "197"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Brandon Weeden pass complete to Michael Harrison for 16 yards to the Stanf 4 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:43",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "197"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Joseph Randle rush for 4 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:35",
+     "home": 37,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "197"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Quinn Sharp extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "2:35",
+     "home": 38,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Sharp kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "2:35",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "197"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 8 plays 63 yards, 02:35 stanford fga, 2:35",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 4,
+    "clock": "2:35",
+    "yardLine": 80,
+    "text": "STAN 20"
+   },
+   "plays": [
+    {
+     "text": "Andrew Luck pass complete to Zach Ertz for 3 yards to the Stanf 23.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:25",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "24"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Andrew Luck pass complete to Stepfan Taylor for 9 yards to the Stanf 32 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:56",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "24"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Andrew Luck pass complete to Ty Montgomery for 9 yards to the Stanf 41.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:42",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "24"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Andrew Luck pass complete to Stepfan Taylor for 4 yards to the Stanf 45 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:34",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "24"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Stepfan Taylor rush for 5 yards to the 50 yard line.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:22",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "24"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Andrew Luck pass complete to Jeremy Stewart for 25 yards to the OKSt 25 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:52",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "24"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Timeout OKLAHOMA STATE, clock 00:52.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:52",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stepfan Taylor rush for 6 yards to the OKSt 19.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:45",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "24"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Stepfan Taylor rush for 2 yards to the OKSt 17.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:03",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "24"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout STANFORD, clock 00:03.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:03",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OKLAHOMA STATE, clock 00:03.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:03",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan Williamson 35 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 4,
+     "clock": "0:00",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "24"
+     },
+     "yards": 35
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 3 plays 0 yards, 00:00 stanford fga",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 5,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "STAN 25"
+   },
+   "plays": [
+    {
+     "text": "Stepfan Taylor rush for 5 yards to the OKSt 20.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "24"
+     },
+     "yards": 5
+    },
+    {
+     "text": "STANFORD penalty 5 yard False Start on Levine Toilolo accepted.",
+     "type": "Penalty",
+     "period": 5,
+     "clock": "15:00",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stepfan Taylor rush for a loss of 3 yards to the OKSt 28.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "24"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Andrew Luck pass complete to Ty Montgomery for 3 yards to the OKSt 25.",
+     "type": "Pass Completion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "24"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jordan Williamson 43 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 5,
+     "clock": "15:00",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "24"
+     },
+     "yards": 43
+    }
+   ]
+  },
+  {
+   "team": "197",
+   "description": "oklast drive: 4 plays 20 yards, 00:00 oklast fg",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 5,
+    "clock": "15:00",
+    "yardLine": 25,
+    "text": "OKST 25"
+   },
+   "plays": [
+    {
+     "text": "Brandon Weeden pass complete to Colton Chelf for 24 yards to the Stanf 1 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "197"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Justin Blackmon rush for no gain to the Stanf 25.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout STANFORD, clock 15:00.",
+     "type": "Timeout",
+     "period": 5,
+     "clock": "15:00",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "197"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Sharp 22 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 5,
+     "clock": "15:00",
+     "home": 41,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "197"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Team rush for a loss of 4 yards to the Stanf 5.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "197"
+     },
+     "yards": -4
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "24": [],
+  "197": []
+ }
+}

@@ -1,0 +1,5092 @@
+{
+ "id": "big12_2009",
+ "event": "293390158",
+ "date": "2009-12-06T01:00Z",
+ "neutral": true,
+ "competitors": [
+  {
+   "id": "158",
+   "homeAway": "home",
+   "score": "12",
+   "team": "Nebraska Cornhuskers"
+  },
+  {
+   "id": "251",
+   "homeAway": "away",
+   "score": "13",
+   "team": "Texas Longhorns"
+  }
+ ],
+ "venue": null,
+ "attendance": 0,
+ "boxscore": [
+  {
+   "team": {
+    "id": "251",
+    "uid": "s:20~l:23~t:251",
+    "slug": "texas-longhorns",
+    "location": "Texas",
+    "name": "Longhorns",
+    "abbreviation": "TEX",
+    "displayName": "Texas Longhorns",
+    "shortDisplayName": "Texas",
+    "color": "af5c37",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Texas Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "175772",
+        "uid": "s:20~l:23~a:175772",
+        "guid": "2bb91653-9945-6ee0-519c-e02e85530450",
+        "firstName": "Colt",
+        "lastName": "McCoy",
+        "displayName": "Colt McCoy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/175772/colt-mccoy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "20/36",
+        "184",
+        "5.1",
+        "0",
+        "3",
+        "50.5"
+       ]
+      }
+     ],
+     "totals": [
+      "20/36",
+      "184",
+      "5.1",
+      "0",
+      "3",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Texas Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "377936",
+        "uid": "s:20~l:23~a:377936",
+        "guid": "be8c4e54-0662-accd-5985-aba9fc3a5357",
+        "firstName": "Tre'",
+        "lastName": "Newton",
+        "displayName": "Tre' Newton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/377936/tre-newton",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "19",
+        "36",
+        "1.9",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "236712",
+        "uid": "s:20~l:23~a:236712",
+        "guid": "f7f10e18-1302-d0a4-5e07-5898bc77285c",
+        "firstName": "Cody",
+        "lastName": "Johnson",
+        "displayName": "Cody Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/236712/cody-johnson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "232197",
+        "uid": "s:20~l:23~a:232197",
+        "guid": "1f1ca556-9bf7-d6e3-c5b1-f3c0047edbbf",
+        "firstName": "Fozzy",
+        "lastName": "Whittaker",
+        "displayName": "Fozzy Whittaker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232197/fozzy-whittaker",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "175772",
+        "uid": "s:20~l:23~a:175772",
+        "guid": "2bb91653-9945-6ee0-519c-e02e85530450",
+        "firstName": "Colt",
+        "lastName": "McCoy",
+        "displayName": "Colt McCoy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/175772/colt-mccoy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "17",
+        "-20",
+        "-1.2",
+        "1",
+        "14"
+       ]
+      }
+     ],
+     "totals": [
+      "38",
+      "18",
+      "0.5",
+      "1",
+      "14"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Texas Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "162413",
+        "uid": "s:20~l:23~a:162413",
+        "guid": "5d54d631-d159-c8d4-0a3c-437c5e8ec32f",
+        "firstName": "Jordan",
+        "lastName": "Shipley",
+        "displayName": "Jordan Shipley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/162413/jordan-shipley",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "7",
+        "71",
+        "10.1",
+        "0",
+        "19"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "236801",
+        "uid": "s:20~l:23~a:236801",
+        "guid": "7af503f2-23a8-5bab-1aa5-b07f68db88af",
+        "firstName": "Malcolm",
+        "lastName": "Williams",
+        "displayName": "Malcolm Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/236801/malcolm-williams",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "52",
+        "17.3",
+        "0",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "377936",
+        "uid": "s:20~l:23~a:377936",
+        "guid": "be8c4e54-0662-accd-5985-aba9fc3a5357",
+        "firstName": "Tre'",
+        "lastName": "Newton",
+        "displayName": "Tre' Newton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/377936/tre-newton",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "43",
+        "8.6",
+        "0",
+        "25"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "377926",
+        "uid": "s:20~l:23~a:377926",
+        "guid": "020066e4-658a-c1a5-6ee5-9a6fdcc8d7ad",
+        "firstName": "Dan",
+        "lastName": "Buckner",
+        "displayName": "Dan Buckner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/377926/dan-buckner",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "14",
+        "4.7",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "481791",
+        "uid": "s:20~l:23~a:481791",
+        "guid": "788be7f0-783c-ffa5-3791-e9787a8a58cd",
+        "firstName": "Marquise",
+        "lastName": "Goodwin",
+        "displayName": "Marquise Goodwin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481791/marquise-goodwin",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "4",
+        "2.0",
+        "0",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "20",
+      "184",
+      "9.2",
+      "0",
+      "25"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Texas Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "182303",
+        "uid": "s:20~l:23~a:182303",
+        "guid": "48b8cf4e-7090-fea3-edf0-692f708c0952",
+        "firstName": "Roddrick",
+        "lastName": "Muckelroy",
+        "displayName": "Roddrick Muckelroy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/182303/roddrick-muckelroy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "4",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "377932",
+        "uid": "s:20~l:23~a:377932",
+        "guid": "ee8c3a14-da89-b28a-c902-b38a11362872",
+        "firstName": "Blake",
+        "lastName": "Gideon",
+        "displayName": "Blake Gideon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/377932/blake-gideon",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "380121",
+        "uid": "s:20~l:23~a:380121",
+        "guid": "17a799b4-e8d7-26b4-1205-56a74ccfae6f",
+        "firstName": "Aaron",
+        "lastName": "Williams",
+        "displayName": "Aaron Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/380121/aaron-williams",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "4",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Texas Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "481791",
+        "uid": "s:20~l:23~a:481791",
+        "guid": "788be7f0-783c-ffa5-3791-e9787a8a58cd",
+        "firstName": "Marquise",
+        "lastName": "Goodwin",
+        "displayName": "Marquise Goodwin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481791/marquise-goodwin",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "22",
+        "11.0",
+        "22",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "22",
+      "11.0",
+      "22",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Texas Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "162413",
+        "uid": "s:20~l:23~a:162413",
+        "guid": "5d54d631-d159-c8d4-0a3c-437c5e8ec32f",
+        "firstName": "Jordan",
+        "lastName": "Shipley",
+        "displayName": "Jordan Shipley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/162413/jordan-shipley",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "5",
+        "1.0",
+        "5",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "5",
+      "5.0",
+      "5",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Texas Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "183437",
+        "uid": "s:20~l:23~a:183437",
+        "guid": "11126c4c-31c0-95d2-3471-576621b1f1cd",
+        "firstName": "Hunter",
+        "lastName": "Lawrence",
+        "displayName": "Hunter Lawrence",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/183437/hunter-lawrence",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "46",
+        "1/1",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "49",
+      "1/1",
+      "7"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Texas Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "377938",
+        "uid": "s:20~l:23~a:377938",
+        "guid": "74d02bd6-921c-484d-94fa-0bccc61e3212",
+        "firstName": "Justin",
+        "lastName": "Tucker",
+        "displayName": "Justin Tucker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/377938/justin-tucker",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "274",
+        "45.7",
+        "0",
+        "0",
+        "51"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "175772",
+        "uid": "s:20~l:23~a:175772",
+        "guid": "2bb91653-9945-6ee0-519c-e02e85530450",
+        "firstName": "Colt",
+        "lastName": "McCoy",
+        "displayName": "Colt McCoy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/175772/colt-mccoy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "74",
+        "37.0",
+        "0",
+        "0",
+        "38"
+       ]
+      }
+     ],
+     "totals": [
+      "9",
+      "355",
+      "39.4",
+      "0",
+      "0",
+      "51"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "158",
+    "uid": "s:20~l:23~t:158",
+    "slug": "nebraska-cornhuskers",
+    "location": "Nebraska",
+    "name": "Cornhuskers",
+    "abbreviation": "NEB",
+    "displayName": "Nebraska Cornhuskers",
+    "shortDisplayName": "Nebraska",
+    "color": "e31937",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Nebraska Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "232216",
+        "uid": "s:20~l:23~a:232216",
+        "guid": "64e75fcf-5f14-9bd0-8244-f1e985a3476a",
+        "firstName": "Zac",
+        "lastName": "Lee",
+        "displayName": "Zac Lee",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232216/zac-lee",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6/19",
+        "39",
+        "2.1",
+        "0",
+        "3",
+        "4.5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "481555",
+        "uid": "s:20~l:23~a:481555",
+        "guid": "fe9bac87-e144-24a3-837d-52b4663f4079",
+        "firstName": "Cody",
+        "lastName": "Green",
+        "displayName": "Cody Green",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481555/cody-green",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "0/1",
+        "0",
+        "0.0",
+        "0",
+        "0",
+        "14.5"
+       ]
+      }
+     ],
+     "totals": [
+      "6/20",
+      "39",
+      "2.0",
+      "0",
+      "3",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Nebraska Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "388026",
+        "uid": "s:20~l:23~a:388026",
+        "guid": "5c945ac7-5f2e-46c7-691a-260c4035fb6f",
+        "firstName": "Roy",
+        "lastName": "Helu Jr.",
+        "displayName": "Roy Helu Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/388026/roy-helu-jr",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10",
+        "28",
+        "2.8",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "481556",
+        "uid": "s:20~l:23~a:481556",
+        "guid": "b2c1db47-247e-27ee-6276-ff3d303a92cd",
+        "firstName": "Rex",
+        "lastName": "Burkhead",
+        "displayName": "Rex Burkhead",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481556/rex-burkhead",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "17",
+        "22",
+        "1.3",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "232216",
+        "uid": "s:20~l:23~a:232216",
+        "guid": "64e75fcf-5f14-9bd0-8244-f1e985a3476a",
+        "firstName": "Zac",
+        "lastName": "Lee",
+        "displayName": "Zac Lee",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232216/zac-lee",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "12",
+        "2.0",
+        "0",
+        "17"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "481555",
+        "uid": "s:20~l:23~a:481555",
+        "guid": "fe9bac87-e144-24a3-837d-52b4663f4079",
+        "firstName": "Cody",
+        "lastName": "Green",
+        "displayName": "Cody Green",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481555/cody-green",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "5",
+        "2.5",
+        "0",
+        "3"
+       ]
+      }
+     ],
+     "totals": [
+      "35",
+      "67",
+      "1.9",
+      "0",
+      "17"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Nebraska Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "481581",
+        "uid": "s:20~l:23~a:481581",
+        "guid": "bda726f3-9319-2108-bccc-bbf92a9020ca",
+        "firstName": "Brandon",
+        "lastName": "Kinnie",
+        "displayName": "Brandon Kinnie",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481581/brandon-kinnie",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "30",
+        "15.0",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "241677",
+        "uid": "s:20~l:23~a:241677",
+        "guid": "6cc587d5-b93b-ade6-3825-eafcd182f7df",
+        "firstName": "Niles",
+        "lastName": "Paul",
+        "displayName": "Niles Paul",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/241677/niles-paul",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "0",
+        "4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "481557",
+        "uid": "s:20~l:23~a:481557",
+        "guid": "506cdb3a-468e-ef87-1204-ed1fbf8d31ed",
+        "firstName": "Dontrayevous",
+        "lastName": "Robinson",
+        "displayName": "Dontrayevous Robinson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481557/dontrayevous-robinson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "0",
+        "4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "481556",
+        "uid": "s:20~l:23~a:481556",
+        "guid": "b2c1db47-247e-27ee-6276-ff3d303a92cd",
+        "firstName": "Rex",
+        "lastName": "Burkhead",
+        "displayName": "Rex Burkhead",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481556/rex-burkhead",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "1",
+        "0.5",
+        "0",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "39",
+      "6.5",
+      "0",
+      "16"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Nebraska Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "240229",
+        "uid": "s:20~l:23~a:240229",
+        "guid": "6e1912a5-4b89-68b5-12dd-828408ee9089",
+        "firstName": "Prince",
+        "lastName": "Amukamara",
+        "displayName": "Prince Amukamara",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/240229/prince-amukamara",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "240913",
+        "uid": "s:20~l:23~a:240913",
+        "guid": "fccb38e8-d500-a126-ccaf-f7922751b20e",
+        "firstName": "Eric",
+        "lastName": "Hagg",
+        "displayName": "Eric Hagg",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/240913/eric-hagg",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "481549",
+        "uid": "s:20~l:23~a:481549",
+        "guid": "faf580b2-400b-aa86-c426-7b9c29e494fa",
+        "firstName": "DeJon",
+        "lastName": "Gomes",
+        "displayName": "DeJon Gomes",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481549/dejon-gomes",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Nebraska Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "241677",
+        "uid": "s:20~l:23~a:241677",
+        "guid": "6cc587d5-b93b-ade6-3825-eafcd182f7df",
+        "firstName": "Niles",
+        "lastName": "Paul",
+        "displayName": "Niles Paul",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/241677/niles-paul",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "42",
+        "42.0",
+        "42",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "381048",
+        "uid": "s:20~l:23~a:381048",
+        "guid": "9af6f2f4-eebd-1533-ea43-dc4f037fbdc5",
+        "firstName": "Tim",
+        "lastName": "Marlowe",
+        "displayName": "Tim Marlowe",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/381048/tim-marlowe",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "37",
+        "18.5",
+        "20",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "79",
+      "26.3",
+      "42",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Nebraska Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "241677",
+        "uid": "s:20~l:23~a:241677",
+        "guid": "6cc587d5-b93b-ade6-3825-eafcd182f7df",
+        "firstName": "Niles",
+        "lastName": "Paul",
+        "displayName": "Niles Paul",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/241677/niles-paul",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "49",
+        "16.3",
+        "43",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "49",
+      "16.3",
+      "43",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Nebraska Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "192229",
+        "uid": "s:20~l:23~a:192229",
+        "guid": "7af106fd-ce79-818c-ab74-0483725af485",
+        "firstName": "Alex",
+        "lastName": "Henery",
+        "displayName": "Alex Henery",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/192229/alex-henery",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4/4",
+        "100.0",
+        "52",
+        "0/0",
+        "12"
+       ]
+      }
+     ],
+     "totals": [
+      "4/4",
+      "100.0",
+      "52",
+      "0/0",
+      "12"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Nebraska Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "192229",
+        "uid": "s:20~l:23~a:192229",
+        "guid": "7af106fd-ce79-818c-ab74-0483725af485",
+        "firstName": "Alex",
+        "lastName": "Henery",
+        "displayName": "Alex Henery",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/192229/alex-henery",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "8",
+        "297",
+        "37.1",
+        "0",
+        "0",
+        "42"
+       ]
+      }
+     ],
+     "totals": [
+      "8",
+      "297",
+      "37.1",
+      "0",
+      "0",
+      "42"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "251",
+   "description": "texas drive: 2 plays 15 yards, 00:36 texas int, 0:36",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 80,
+    "text": "TEX 20"
+   },
+   "plays": [
+    {
+     "text": "TEXAS penalty 10 yard illegal block accepted, no play.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "14:54",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass complete to Tre' Newton for 25 yards to the Texas 35 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "14:46",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 20,
+      "yardLine": 90,
+      "yardsToEndzone": 90,
+      "team": "251"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Colt McCoy pass intercepted by Eric Hagg at the Texas 41, returned for no gain to the Texas 41.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "14:24",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "158",
+   "description": "neb drive: 8 plays 13 yards, 03:20 neb fg, 3:20",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 1,
+    "clock": "14:24",
+    "yardLine": 59,
+    "text": "TEX 41"
+   },
+   "plays": [
+    {
+     "text": "Roy Helu Jr. rush for 7 yards to the Texas 34.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:01",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "158"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Rex Burkhead rush for 1 yard to the Texas 33.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:32",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "158"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Rex Burkhead rush for 1 yard to the Texas 32.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:52",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "158"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Rex Burkhead rush for 1 yard to the Texas 31 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:22",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "158"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Zac Lee pass incomplete to Ben Cotton.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "11:09",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Roy Helu Jr. rush for 3 yards to the Texas 28.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:09",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "158"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Zac Lee pass incomplete to Brandon Kinnie.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "11:09",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Alex Henery 45 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "11:04",
+     "home": 3,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "158"
+     },
+     "yards": 45
+    },
+    {
+     "text": "Adi Kunalic kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "11:04",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "158"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 3 plays 5 yards, 01:01 texas punt, 1:01",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "11:04",
+    "yardLine": 80,
+    "text": "TEX 20"
+   },
+   "plays": [
+    {
+     "text": "Colt McCoy pass complete to Tre' Newton for 4 yards to the Texas 24.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "10:52",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Tre' Newton rush for 1 yard to the Texas 25.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:31",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "251"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Colt McCoy pass incomplete to James Kirkendoll.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "10:12",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Tucker punt for 45 yards, returned by Niles Paul for 6 yards to the Neb 36.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "10:03",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 6
+    }
+   ]
+  },
+  {
+   "team": "158",
+   "description": "neb drive: 2 plays 1 yard, 00:51 neb int, 0:51",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "10:03",
+    "yardLine": 37,
+    "text": "NEB 37"
+   },
+   "plays": [
+    {
+     "text": "Zac Lee rush for 1 yard to the Neb 37.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:38",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "158"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Zac Lee pass intercepted by Blake Gideon at the Texas 23, returned for no gain to the Texas 23.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "9:12",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "158"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 3 plays 2 yards, 01:05 texas int, 1:05",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "9:12",
+    "yardLine": 77,
+    "text": "TEX 23"
+   },
+   "plays": [
+    {
+     "text": "Colt McCoy pass complete to Dan Buckner for 4 yards to the Texas 25.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "8:20",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Colt McCoy pass intercepted by Prince Amukamara at the Texas 43, returned for no gain to the Texas 43.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "8:07",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy sacked by Ndamukong Suh for a loss of 2 yards to the Texas 21.",
+     "type": "Sack",
+     "period": 1,
+     "clock": "8:07",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "158",
+   "description": "neb drive: 4 plays 9 yards, 01:35 neb fg, 1:35",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 1,
+    "clock": "8:07",
+    "yardLine": 57,
+    "text": "TEX 43"
+   },
+   "plays": [
+    {
+     "text": "Zac Lee pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:37",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Roy Helu Jr. rush for 5 yards to the Texas 38.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:37",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "158"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Roy Helu Jr. rush for 4 yards to the Texas 34.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:37",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "158"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Alex Henery 52 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "6:32",
+     "home": 6,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "158"
+     },
+     "yards": 52
+    },
+    {
+     "text": "Adi Kunalic kickoff for 70 yards returned by Marquise Goodwin for 22 yards to the Texas 22.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "6:32",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "158"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 3 plays -7 yards, 01:05 texas punt, 1:05",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "6:32",
+    "yardLine": 79,
+    "text": "TEX 21"
+   },
+   "plays": [
+    {
+     "text": "TEXAS penalty 5 yard false start accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "6:32",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:19",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass complete to Marquise Goodwin for a loss of 2 yards to the Texas 15.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:56",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "251"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Colt McCoy pass incomplete to Malcolm Williams.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:33",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 17,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Tucker punt for 51 yards out-of-bounds.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "5:27",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "158",
+   "description": "neb drive: 6 plays 15 yards, 03:56 neb punt, 3:56",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "5:27",
+    "yardLine": 34,
+    "text": "NEB 34"
+   },
+   "plays": [
+    {
+     "text": "Zac Lee pass complete to Dontrayevous Robinson for 4 yards to the Neb 38.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:02",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "158"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Rex Burkhead rush for 4 yards to the Neb 42.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:30",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "158"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Zac Lee pass complete to Niles Paul for 4 yards to the Neb 46 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "3:37",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "158"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Zac Lee rush for 2 yards to the Neb 48.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:26",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "158"
+     },
+     "yards": 2
+    },
+    {
+     "text": "TEXAS penalty 5 yard offside accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "3:26",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Roy Helu Jr. rush for a loss of 4 yards to the Neb 49.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:55",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "158"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Zac Lee pass incomplete to Menelik Holt.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "1:38",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Alex Henery punt for 41 yards, fair catch by Jordan Shipley at the Texas 10.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "1:31",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "158"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 5 plays 20 yards, 01:41 texas punt, 1:41",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "1:31",
+    "yardLine": 91,
+    "text": "TEX 9"
+   },
+   "plays": [
+    {
+     "text": "Tre' Newton rush for 4 yards to the Texas 14.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:25",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 90,
+      "yardsToEndzone": 90,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Colt McCoy rush for 14 yards to the Texas 28 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:25",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "251"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Tre' Newton rush for 8 yards to the Texas 36.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:50",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "251"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Tre' Newton rush for a loss of 2 yards to the Texas 34.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:18",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "251"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Colt McCoy pass complete to Tre' Newton for a loss of 4 yards to the Texas 30.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "0:00",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "251"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Team punt for 7 yards, downed at the Texas 37.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "14:50",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "158",
+   "description": "neb drive: 1 play 0 yards, 00:08 neb int, 0:08",
+   "result": "Interception",
+   "start": {
+    "period": 2,
+    "clock": "14:50",
+    "yardLine": 63,
+    "text": "TEX 37"
+   },
+   "plays": [
+    {
+     "text": "Zac Lee pass intercepted by Aaron Williams at the Texas 0, returned for no gain for a touchback.",
+     "type": "Pass Interception",
+     "period": 2,
+     "clock": "14:42",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "158"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 6 plays 15 yards, 02:36 texas punt, 2:36",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "14:42",
+    "yardLine": 80,
+    "text": "TEX 20"
+   },
+   "plays": [
+    {
+     "text": "Tre' Newton rush for 6 yards to the Texas 26.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:32",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Colt McCoy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "14:18",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass complete to Jordan Shipley for 7 yards to the Texas 33 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "13:58",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Colt McCoy pass complete to Dan Buckner for 8 yards to the Texas 41.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "13:32",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "251"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Tre' Newton rush for no gain to the Texas 41.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:01",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout NEBRASKA, clock 12:38.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "12:38",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy sacked by Ndamukong Suh and Cameron Meredith for a loss of 6 yards to the Texas 35.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "12:19",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Tucker punt for 46 yards out-of-bounds.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "12:06",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "158",
+   "description": "neb drive: 3 plays 2 yards, 01:36 neb punt, 1:36",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "12:06",
+    "yardLine": 19,
+    "text": "NEB 19"
+   },
+   "plays": [
+    {
+     "text": "Rex Burkhead rush for 1 yard to the Neb 20.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:35",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "158"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Rex Burkhead rush for 1 yard to the Neb 21.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:22",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "158"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Zac Lee pass incomplete to Niles Paul.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "10:42",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Alex Henery punt for 42 yards, returned by Jordan Shipley for 5 yards to the Texas 42.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "10:30",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "158"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 3 plays 5 yards, 01:23 texas punt, 1:23",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "10:30",
+    "yardLine": 58,
+    "text": "TEX 42"
+   },
+   "plays": [
+    {
+     "text": "Tre' Newton rush for 2 yards to the Texas 44.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:21",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Tre' Newton rush for 3 yards to the Texas 47.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:43",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "251"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Colt McCoy pass incomplete to Marquise Goodwin.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:13",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Tucker punt for 36 yards out-of-bounds.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "9:07",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "158",
+   "description": "neb drive: 3 plays -6 yards, 02:07 neb punt, 2:07",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "9:07",
+    "yardLine": 17,
+    "text": "NEB 17"
+   },
+   "plays": [
+    {
+     "text": "Roy Helu Jr. rush for 2 yards to the Neb 19.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:33",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "158"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Zac Lee sacked by Sam Acho for a loss of 8 yards to the Neb 11.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "7:55",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Zac Lee rush for no gain to the Neb 11.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:11",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 16,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Alex Henery punt for 31 yards, fair catch by Jordan Shipley at the Neb 42.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "7:00",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 16,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "158"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 9 plays 42 yards, 04:41 texas td, 4:41",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "7:00",
+    "yardLine": 42,
+    "text": "NEB 42"
+   },
+   "plays": [
+    {
+     "text": "Colt McCoy rush for a loss of 4 yards to the Neb 46.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:00",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "251"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Colt McCoy pass complete to Jordan Shipley for 13 yards to the Neb 33.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "5:57",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "251"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Cody Johnson rush for 2 yards to the Neb 31 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:37",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Colt McCoy rush for no gain to the Neb 31.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:46",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass complete to Malcolm Williams for 16 yards to the Neb 15 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "4:30",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "251"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Foswhitt Whittaker rush for no gain to the Neb 15.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:48",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy sacked by Barry Turner for a loss of 3 yards to the Neb 18.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "3:48",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "NEBRASKA penalty 14 yard pass interference accepted, no play.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "2:58",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tre' Newton rush for 2 yards to the Neb 2.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:38",
+     "home": 6,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Colt McCoy rush for 2 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:19",
+     "home": 6,
+     "away": 6,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Hunter Lawrence extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "2:19",
+     "home": 6,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Tucker kickoff for 64 yards returned by Tim Marlowe for 20 yards to the Neb 26.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "2:19",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "251"
+     },
+     "yards": 20
+    }
+   ]
+  },
+  {
+   "team": "158",
+   "description": "neb drive: 3 plays 3 yards, 01:36 neb punt, 1:36",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "2:19",
+    "yardLine": 26,
+    "text": "NEB 26"
+   },
+   "plays": [
+    {
+     "text": "Rex Burkhead rush for 2 yards to the Neb 28.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:50",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "158"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Rex Burkhead rush for 1 yard to the Neb 29.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:30",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "158"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Zac Lee pass incomplete to Rex Burkhead.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:50",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Alex Henery punt for 39 yards out-of-bounds.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "0:43",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "158"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 5 plays 23 yards, 00:43 texas end half, 0:43",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:43",
+    "yardLine": 68,
+    "text": "TEX 32"
+   },
+   "plays": [
+    {
+     "text": "Colt McCoy sacked by Ndamukong Suh for a loss of 7 yards to the Texas 25.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "0:33",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout TEXAS, clock 00:33.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:33",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tre' Newton rush for 4 yards to the Texas 29.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:22",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Colt McCoy pass complete to Tre' Newton for 14 yards to the Texas 43 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:22",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "251"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Colt McCoy pass complete to Jordan Shipley for 12 yards to the Neb 45 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:08",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "251"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Colt McCoy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:00",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Tucker kickoff for 64 yards returned by Tim Marlowe for 17 yards to the Neb 23.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "251"
+     },
+     "yards": 17
+    }
+   ]
+  },
+  {
+   "team": "158",
+   "description": "neb drive: 3 plays 9 yards, 01:51 neb punt, 1:51",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 23,
+    "text": "NEB 23"
+   },
+   "plays": [
+    {
+     "text": "Roy Helu Jr. rush for 6 yards to the Neb 29.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "158"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Roy Helu Jr. rush for 3 yards to the Neb 32.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:20",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "158"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout NEBRASKA, clock 13:44.",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "13:44",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Zac Lee rush for no gain to the Neb 32.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:38",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Alex Henery punt for 31 yards out-of-bounds.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "13:09",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "158"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 3 plays -17 yards, 02:17 texas punt, 2:17",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "13:09",
+    "yardLine": 64,
+    "text": "TEX 36"
+   },
+   "plays": [
+    {
+     "text": "TEXAS penalty 15 yard illegal block accepted, no play.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "13:02",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tre' Newton rush for 2 yards to the Texas 24.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:15",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 25,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Colt McCoy sacked by Ndamukong Suh for a loss of 7 yards to the Texas 17.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "12:15",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 23,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tre' Newton rush for 3 yards to the Texas 20.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:27",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 30,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "251"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Justin Tucker punt for 50 yards, returned by Niles Paul for no gain to the Neb 30.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "10:52",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 27,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "158",
+   "description": "neb drive: 3 plays 0 yards, 00:20 neb int, 0:20",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "10:52",
+    "yardLine": 30,
+    "text": "NEB 30"
+   },
+   "plays": [
+    {
+     "text": "Zac Lee pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "10:45",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Zac Lee pass incomplete to Roy Helu Jr..",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "10:40",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Zac Lee pass intercepted by Roddrick Muckelroy at the Neb 36, returned for 4 yards to the Neb 32.",
+     "type": "Pass Interception",
+     "period": 3,
+     "clock": "10:32",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "158"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 3 plays -7 yards, 01:52 texas punt, 1:52",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "10:32",
+    "yardLine": 32,
+    "text": "NEB 32"
+   },
+   "plays": [
+    {
+     "text": "Tre' Newton rush for 5 yards to the Neb 27.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:16",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Tre' Newton rush for a loss of 1 yard to the Neb 28.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:48",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "251"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Colt McCoy sacked by Matt O'Hanlon for a loss of 11 yards to the Neb 39.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "9:03",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy punt for 38 yards, downed at the Neb 1.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "8:40",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "158",
+   "description": "neb drive: 3 plays 5 yards, 01:33 neb punt, 1:33",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "8:40",
+    "yardLine": 1,
+    "text": "NEB 1"
+   },
+   "plays": [
+    {
+     "text": "NEBRASKA penalty 0 yard false start accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "8:40",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 1,
+      "yardsToEndzone": 99,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Green rush for 2 yards to the Neb 3.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:18",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 1,
+      "yardsToEndzone": 99,
+      "team": "158"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Cody Green rush for 3 yards to the Neb 6.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:00",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 3,
+      "yardsToEndzone": 97,
+      "team": "158"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Cody Green pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "7:15",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Green pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "7:15",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Alex Henery punt for 39 yards out-of-bounds.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "7:07",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "158"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 3 plays 2 yards, 01:02 texas punt, 1:02",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "7:07",
+    "yardLine": 45,
+    "text": "NEB 45"
+   },
+   "plays": [
+    {
+     "text": "Colt McCoy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "7:00",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tre' Newton rush for 2 yards to the Neb 43.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:35",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Colt McCoy pass incomplete to Malcolm Williams.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "6:14",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy punt for 36 yards, downed at the Neb 7.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "6:05",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "158",
+   "description": "neb drive: 3 plays 4 yards, 02:09 neb punt, 2:09",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "6:05",
+    "yardLine": 7,
+    "text": "NEB 7"
+   },
+   "plays": [
+    {
+     "text": "NEBRASKA penalty 3 yard false start accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "6:05",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 7,
+      "yardsToEndzone": 93,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "NEBRASKA penalty 2 yard false start accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "6:05",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 13,
+      "yardLine": 4,
+      "yardsToEndzone": 96,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Roy Helu Jr. rush for 2 yards to the Neb 4.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:32",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 2,
+      "yardsToEndzone": 98,
+      "team": "158"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Rex Burkhead rush for 1 yard to the Neb 5.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:57",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 4,
+      "yardsToEndzone": 96,
+      "team": "158"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Zac Lee pass complete to Rex Burkhead for 6 yards to the Neb 11.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "4:15",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "158"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Alex Henery punt for 41 yards, fair catch by Jordan Shipley at the Texas 48.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "3:56",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "158"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 6 plays 30 yards, 02:16 texas fg, 2:16",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "3:56",
+    "yardLine": 39,
+    "text": "NEB 39"
+   },
+   "plays": [
+    {
+     "text": "Colt McCoy rush for 12 yards to the Neb 40 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:56",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "251"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Tre' Newton rush for no gain to the Neb 40.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:56",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "NEBRASKA penalty 15 yard pass interference accepted, no play.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "3:07",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tre' Newton rush for no gain to the Neb 25.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:32",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass complete to Jordan Shipley for 3 yards to the Neb 22.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "1:55",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "251"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Colt McCoy pass incomplete to Malcolm Williams.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "1:45",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hunter Lawrence 39 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "1:40",
+     "home": 6,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "251"
+     },
+     "yards": 39
+    },
+    {
+     "text": "Justin Tucker kickoff for 65 yards returned by Niles Paul for 43 yards to the Neb 48.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "1:40",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "251"
+     },
+     "yards": 43
+    }
+   ]
+  },
+  {
+   "team": "158",
+   "description": "neb drive: 5 plays 9 yards, 02:25 neb punt, 2:25",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "1:40",
+    "yardLine": 48,
+    "text": "NEB 48"
+   },
+   "plays": [
+    {
+     "text": "Roy Helu Jr. rush for no gain to the Neb 48.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:05",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Zac Lee pass complete to Brandon Kinnie for 14 yards to the Texas 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "1:05",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "158"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Rex Burkhead rush for no gain to the Texas 38.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:00",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Zac Lee pass incomplete to Niles Paul.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "14:53",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Zac Lee pass complete to Rex Burkhead for a loss of 5 yards to the Texas 43.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "14:53",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "158"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Alex Henery punt for 33 yards, fair catch by Jordan Shipley at the Texas 10.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "14:15",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "158"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 3 plays -3 yards, 01:20 texas punt, 1:20",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "14:15",
+    "yardLine": 90,
+    "text": "TEX 10"
+   },
+   "plays": [
+    {
+     "text": "NEBRASKA penalty 15 yard pass interference accepted, no play.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "14:09",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 90,
+      "yardsToEndzone": 90,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass incomplete to James Kirkendoll.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "14:03",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass incomplete to Malcolm Williams.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "13:58",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TEXAS penalty 5 yard false start accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "13:58",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy sacked by Jared Crick and Barry Turner for a loss of 8 yards to the Texas 12.",
+     "type": "Sack",
+     "period": 4,
+     "clock": "11:38",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TEXAS penalty 5 yard false start accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "11:38",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 23,
+      "yardLine": 88,
+      "yardsToEndzone": 88,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Tucker punt for 46 yards, returned by Niles Paul for 43 yards to the Texas 10.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "12:55",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 28,
+      "yardLine": 93,
+      "yardsToEndzone": 93,
+      "team": "251"
+     },
+     "yards": 43
+    }
+   ]
+  },
+  {
+   "team": "158",
+   "description": "neb drive: 4 plays -1 yard, 01:21 neb fg, 1:21",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 4,
+    "clock": "12:55",
+    "yardLine": 90,
+    "text": "TEX 10"
+   },
+   "plays": [
+    {
+     "text": "Rex Burkhead rush for 1 yard to the Texas 9.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:35",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "158"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Rex Burkhead rush for a loss of 2 yards to the Texas 11.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:52",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "158"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Timeout NEBRASKA, clock 11:43.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "11:43",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Zac Lee pass incomplete to Brandon Kinnie.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "11:38",
+     "home": 6,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Alex Henery 28 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "11:34",
+     "home": 9,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "158"
+     },
+     "yards": 28
+    },
+    {
+     "text": "Adi Kunalic kickoff for 69 yards returned by Marquise Goodwin for no gain to the Texas 1.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "11:34",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "158"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 14 plays 65 yards, 06:38 texas int, 6:38",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "11:34",
+    "yardLine": 99,
+    "text": "TEX 1"
+   },
+   "plays": [
+    {
+     "text": "TEXAS penalty 0 yard false start accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "11:34",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 99,
+      "yardsToEndzone": 99,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy rush for 1 yard to the Texas 2.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:22",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 99,
+      "yardsToEndzone": 99,
+      "team": "251"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Tre' Newton rush for a loss of 1 yard to the Texas 1.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:27",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 98,
+      "yardsToEndzone": 98,
+      "team": "251"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Colt McCoy pass complete to Jordan Shipley for 15 yards to the Texas 16 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "10:12",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 99,
+      "yardsToEndzone": 99,
+      "team": "251"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Colt McCoy pass complete to Tre' Newton for 4 yards to the Texas 20.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "9:38",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Colt McCoy pass complete to Malcolm Williams for 16 yards to the Texas 36 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "9:04",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Colt McCoy sacked by Barry Turner for a loss of 6 yards to the Texas 30.",
+     "type": "Sack",
+     "period": 4,
+     "clock": "8:21",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass incomplete to James Kirkendoll.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "8:06",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 16,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass complete to Malcolm Williams for 20 yards to the 50 yard line for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "7:45",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 16,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "251"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Colt McCoy rush for 8 yards to the Neb 42.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:15",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "251"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Colt McCoy pass complete to Dan Buckner for 2 yards to the Neb 36.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "5:45",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Tre' Newton rush for a loss of 2 yards to the Neb 44.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:45",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "251"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Colt McCoy pass complete to Marquise Goodwin for 6 yards to the Neb 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "6:19",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "251"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Colt McCoy pass complete to Jordan Shipley for 2 yards to the Neb 34.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "5:05",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Colt McCoy pass intercepted by Dejon Gomes at the Neb 31, returned for no gain to the Neb 31.",
+     "type": "Pass Interception",
+     "period": 4,
+     "clock": "4:56",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "158",
+   "description": "neb drive: 8 plays 43 yards, 03:12 neb fg, 3:12",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 4,
+    "clock": "4:56",
+    "yardLine": 31,
+    "text": "NEB 31"
+   },
+   "plays": [
+    {
+     "text": "Zac Lee rush for 17 yards to the Neb 48 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:34",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "158"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Rex Burkhead rush for 5 yards to the Texas 47.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:20",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "158"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Rex Burkhead rush for 1 yard to the Texas 46.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:46",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "158"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Zac Lee pass complete to Brandon Kinnie for 16 yards to the Texas 30 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:40",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "158"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Rex Burkhead rush for 3 yards to the Texas 27.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:06",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "158"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Rex Burkhead rush for 1 yard to the Texas 26.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:54",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "158"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout TEXAS, clock 01:54.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:54",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Rex Burkhead rush for no gain to the Texas 26.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:49",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout TEXAS, clock 01:49.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:49",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "158"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Alex Henery 42 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "1:44",
+     "home": 12,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "158"
+     },
+     "yards": 42
+    },
+    {
+     "text": "Adi Kunalic kickoff for 61 yards out-of-bounds.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "1:44",
+     "home": 9,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "158"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": null,
+   "result": null,
+   "start": {
+    "period": 4,
+    "clock": "1:44",
+    "yardLine": 60,
+    "text": "TEX 40"
+   },
+   "plays": [
+    {
+     "text": "Colt McCoy pass complete to Jordan Shipley for 19 yards to the Neb 26, NEBRASKA penalty 15 yard personal foul accepted for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:28",
+     "home": 12,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "251"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Colt McCoy rush for a loss of 1 yard to the Neb 29.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:23",
+     "home": 12,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "251"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Colt McCoy sacked by Ndamukong Suh for a loss of 2 yards to the Neb 28.",
+     "type": "Sack",
+     "period": 4,
+     "clock": "0:23",
+     "home": 12,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:01",
+     "home": 12,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout NEBRASKA, clock 00:01.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:01",
+     "home": 12,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hunter Lawrence 46 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "0:00",
+     "home": 12,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "251"
+     },
+     "yards": 46
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "251": [],
+  "158": []
+ }
+}

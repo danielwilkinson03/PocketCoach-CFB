@@ -1,0 +1,6841 @@
+{
+ "id": "fiesta_2019",
+ "event": "401135279",
+ "date": "2019-12-29T01:20Z",
+ "neutral": true,
+ "competitors": [
+  {
+   "id": "194",
+   "homeAway": "home",
+   "score": "23",
+   "team": "Ohio State Buckeyes"
+  },
+  {
+   "id": "228",
+   "homeAway": "away",
+   "score": "29",
+   "team": "Clemson Tigers"
+  }
+ ],
+ "venue": "State Farm Stadium",
+ "attendance": 71330,
+ "boxscore": [
+  {
+   "team": {
+    "id": "228",
+    "uid": "s:20~l:23~t:228",
+    "slug": "clemson-tigers",
+    "location": "Clemson",
+    "name": "Tigers",
+    "abbreviation": "CLEM",
+    "displayName": "Clemson Tigers",
+    "shortDisplayName": "Clemson",
+    "color": "F66733",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Clemson Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4360310",
+        "uid": "s:20~l:23~a:4360310",
+        "guid": "76111495-d1d9-2333-170d-4206eebe673f",
+        "firstName": "Trevor",
+        "lastName": "Lawrence",
+        "displayName": "Trevor Lawrence",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360310/trevor-lawrence",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360310.png",
+         "alt": "Trevor Lawrence"
+        },
+        "jersey": "16"
+       },
+       "stats": [
+        "18/33",
+        "259",
+        "7.8",
+        "2",
+        "0",
+        "91.4"
+       ]
+      }
+     ],
+     "totals": [
+      "18/33",
+      "259",
+      "7.8",
+      "2",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Clemson Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4360310",
+        "uid": "s:20~l:23~a:4360310",
+        "guid": "76111495-d1d9-2333-170d-4206eebe673f",
+        "firstName": "Trevor",
+        "lastName": "Lawrence",
+        "displayName": "Trevor Lawrence",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360310/trevor-lawrence",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360310.png",
+         "alt": "Trevor Lawrence"
+        },
+        "jersey": "16"
+       },
+       "stats": [
+        "16",
+        "107",
+        "6.7",
+        "1",
+        "67"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4239996",
+        "uid": "s:20~l:23~a:4239996",
+        "guid": "199fffca-dda8-1e70-55f5-bbbfa0823e33",
+        "firstName": "Travis",
+        "lastName": "Etienne Jr.",
+        "displayName": "Travis Etienne Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239996/travis-etienne-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239996.png",
+         "alt": "Travis Etienne Jr."
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "10",
+        "36",
+        "3.6",
+        "1",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360314",
+        "uid": "s:20~l:23~a:4360314",
+        "guid": "e9f7b0dc-609f-46ee-97f0-c939f04ec418",
+        "firstName": "Lyn-J",
+        "lastName": "Dixon",
+        "displayName": "Lyn-J Dixon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360314/lyn-j-dixon",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360314.png",
+         "alt": "Lyn-J Dixon"
+        },
+        "jersey": "23"
+       },
+       "stats": [
+        "1",
+        "17",
+        "17.0",
+        "0",
+        "17"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-5650",
+        "uid": "s:20~l:23~a:-5650",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "2",
+        "-2",
+        "-1.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "29",
+      "158",
+      "5.4",
+      "2",
+      "67"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Clemson Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4239996",
+        "uid": "s:20~l:23~a:4239996",
+        "guid": "199fffca-dda8-1e70-55f5-bbbfa0823e33",
+        "firstName": "Travis",
+        "lastName": "Etienne Jr.",
+        "displayName": "Travis Etienne Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239996/travis-etienne-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239996.png",
+         "alt": "Travis Etienne Jr."
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "3",
+        "98",
+        "32.7",
+        "2",
+        "53"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360306",
+        "uid": "s:20~l:23~a:4360306",
+        "guid": "e6b7fe86-b900-75b1-a287-6a7cc2e1fc3a",
+        "firstName": "Justyn",
+        "lastName": "Ross",
+        "displayName": "Justyn Ross",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360306/justyn-ross",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360306.png",
+         "alt": "Justyn Ross"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "6",
+        "47",
+        "7.8",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4239992",
+        "uid": "s:20~l:23~a:4239992",
+        "guid": "e5a7cc0a-489a-baac-647f-4d1003675f07",
+        "firstName": "Amari",
+        "lastName": "Rodgers",
+        "displayName": "Amari Rodgers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239992/amari-rodgers",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239992.png",
+         "alt": "Amari Rodgers"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "1",
+        "38",
+        "38.0",
+        "0",
+        "38"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4239993",
+        "uid": "s:20~l:23~a:4239993",
+        "guid": "f6207352-946a-a75a-aff5-28f316536d4d",
+        "firstName": "Tee",
+        "lastName": "Higgins",
+        "displayName": "Tee Higgins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239993/tee-higgins",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239993.png",
+         "alt": "Tee Higgins"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "4",
+        "33",
+        "8.3",
+        "0",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035464",
+        "uid": "s:20~l:23~a:4035464",
+        "guid": "58c96516-63f9-ddd0-84d2-5015f1406ef5",
+        "firstName": "Diondre",
+        "lastName": "Overton",
+        "displayName": "Diondre Overton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035464/diondre-overton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035464.png",
+         "alt": "Diondre Overton"
+        },
+        "jersey": "14"
+       },
+       "stats": [
+        "2",
+        "30",
+        "15.0",
+        "0",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426426",
+        "uid": "s:20~l:23~a:4426426",
+        "guid": "e910bc55-1f4f-813d-c6dd-057280ecd85e",
+        "firstName": "Joseph",
+        "lastName": "Ngata",
+        "displayName": "Joseph Ngata",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426426/joseph-ngata",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426426.png",
+         "alt": "Joseph Ngata"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "1",
+        "11",
+        "11.0",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360314",
+        "uid": "s:20~l:23~a:4360314",
+        "guid": "e9f7b0dc-609f-46ee-97f0-c939f04ec418",
+        "firstName": "Lyn-J",
+        "lastName": "Dixon",
+        "displayName": "Lyn-J Dixon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360314/lyn-j-dixon",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360314.png",
+         "alt": "Lyn-J Dixon"
+        },
+        "jersey": "23"
+       },
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "0",
+        "2"
+       ]
+      }
+     ],
+     "totals": [
+      "18",
+      "259",
+      "14.4",
+      "2",
+      "53"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Clemson Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "defensive",
+     "keys": [
+      "totalTackles",
+      "soloTackles",
+      "sacks",
+      "tacklesForLoss",
+      "passesDefended",
+      "hurries",
+      "defensiveTouchdowns"
+     ],
+     "text": "Clemson Defense",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HUR",
+      "TD"
+     ],
+     "descriptions": [
+      "Tackles",
+      "Solo Tackles",
+      "Sacks",
+      "Tackles For Loss",
+      "Passes Defended",
+      "Quarterback Hurries",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3728264",
+        "uid": "s:20~l:23~a:3728264",
+        "guid": "b0d0beac-69f8-2dd6-1f5f-6cbbc39825ff",
+        "firstName": "Chad",
+        "lastName": "Smith",
+        "displayName": "Chad Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3728264/chad-smith",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3728264.png",
+         "alt": "Chad Smith"
+        },
+        "jersey": "43"
+       },
+       "stats": [
+        "12",
+        "8",
+        "0",
+        "0.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360307",
+        "uid": "s:20~l:23~a:4360307",
+        "guid": "c51239ac-eb45-d131-2dd4-a5298155d1d7",
+        "firstName": "Derion",
+        "lastName": "Kendrick",
+        "displayName": "Derion Kendrick",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360307/derion-kendrick",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360307.png",
+         "alt": "Derion Kendrick"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "9",
+        "8",
+        "0",
+        "1",
+        "2",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035472",
+        "uid": "s:20~l:23~a:4035472",
+        "guid": "04edc63d-99e8-f0b5-7dca-67b52f9965da",
+        "firstName": "James",
+        "lastName": "Skalski",
+        "displayName": "James Skalski",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035472/james-skalski",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035472.png",
+         "alt": "James Skalski"
+        },
+        "jersey": "47"
+       },
+       "stats": [
+        "9",
+        "5",
+        "0.5",
+        "0.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4239995",
+        "uid": "s:20~l:23~a:4239995",
+        "guid": "bded3cfd-a34c-a6d2-cd33-52475abc6063",
+        "firstName": "A.J.",
+        "lastName": "Terrell Jr.",
+        "displayName": "A.J. Terrell Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239995/aj-terrell-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239995.png",
+         "alt": "A.J. Terrell Jr."
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "6",
+        "5",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4239997",
+        "uid": "s:20~l:23~a:4239997",
+        "guid": "4b29610a-f85f-73ff-3f9e-e2833cf1657f",
+        "firstName": "Baylon",
+        "lastName": "Spector",
+        "displayName": "Baylon Spector",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239997/baylon-spector",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239997.png",
+         "alt": "Baylon Spector"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "5",
+        "4",
+        "2",
+        "2",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035463",
+        "uid": "s:20~l:23~a:4035463",
+        "guid": "de048d4a-1426-a46f-79e7-75676302800e",
+        "firstName": "K'Von",
+        "lastName": "Wallace",
+        "displayName": "K'Von Wallace",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035463/kvon-wallace",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035463.png",
+         "alt": "K'Von Wallace"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "5",
+        "4",
+        "1",
+        "1",
+        "2",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4240001",
+        "uid": "s:20~l:23~a:4240001",
+        "guid": "409a7271-20a2-6a02-c7b0-bed2a25d28dd",
+        "firstName": "Justin",
+        "lastName": "Foster",
+        "displayName": "Justin Foster",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4240001/justin-foster",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4240001.png",
+         "alt": "Justin Foster"
+        },
+        "jersey": "35"
+       },
+       "stats": [
+        "5",
+        "4",
+        "0.5",
+        "1.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4568217",
+        "uid": "s:20~l:23~a:4568217",
+        "guid": "ca1aed62-f4f9-6761-bc21-0027ec5eb60c",
+        "firstName": "Tyler",
+        "lastName": "Davis",
+        "displayName": "Tyler Davis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4568217/tyler-davis",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4568217.png",
+         "alt": "Tyler Davis"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "4",
+        "4",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035462",
+        "uid": "s:20~l:23~a:4035462",
+        "guid": "2bc42631-c127-345c-240e-0522cf209284",
+        "firstName": "Isaiah",
+        "lastName": "Simmons",
+        "displayName": "Isaiah Simmons",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035462/isaiah-simmons",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035462.png",
+         "alt": "Isaiah Simmons"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "4",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360304",
+        "uid": "s:20~l:23~a:4360304",
+        "guid": "b0fea70b-c313-65ce-aaec-bec2ae23387b",
+        "firstName": "Xavier",
+        "lastName": "Thomas",
+        "displayName": "Xavier Thomas",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360304/xavier-thomas",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360304.png",
+         "alt": "Xavier Thomas"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "4",
+        "1",
+        "0",
+        "1.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3728263",
+        "uid": "s:20~l:23~a:3728263",
+        "guid": "bf2c4b3f-afbf-dc58-df7d-4a39c000742e",
+        "firstName": "Tanner",
+        "lastName": "Muse",
+        "displayName": "Tanner Muse",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3728263/tanner-muse",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3728263.png",
+         "alt": "Tanner Muse"
+        },
+        "jersey": "19"
+       },
+       "stats": [
+        "3",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4240004",
+        "uid": "s:20~l:23~a:4240004",
+        "guid": "e2c9cb6a-4120-5dae-a8f7-98b576747959",
+        "firstName": "Jordan",
+        "lastName": "Williams",
+        "displayName": "Jordan Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4240004/jordan-williams",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4240004.png",
+         "alt": "Jordan Williams"
+        },
+        "jersey": "59"
+       },
+       "stats": [
+        "3",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-5650",
+        "uid": "s:20~l:23~a:-5650",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915446",
+        "uid": "s:20~l:23~a:3915446",
+        "guid": "0b7ffd48-2d61-bed5-27d3-f3c16e73cb04",
+        "firstName": "Denzel",
+        "lastName": "Johnson",
+        "displayName": "Denzel Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915446/denzel-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915446.png",
+         "alt": "Denzel Johnson"
+        },
+        "jersey": "14"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4034028",
+        "uid": "s:20~l:23~a:4034028",
+        "guid": "74a4a60c-3e8f-2edc-38e8-aa18279964b0",
+        "firstName": "Elijah",
+        "lastName": "Turner",
+        "displayName": "Elijah Turner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4034028/elijah-turner",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4034028.png",
+         "alt": "Elijah Turner"
+        },
+        "jersey": "38"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4240002",
+        "uid": "s:20~l:23~a:4240002",
+        "guid": "c7a64174-79d7-d067-087c-b6e0e6fd1296",
+        "firstName": "Logan",
+        "lastName": "Rudolph",
+        "displayName": "Logan Rudolph",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4240002/logan-rudolph",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4240002.png",
+         "alt": "Logan Rudolph"
+        },
+        "jersey": "34"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "73",
+      "55",
+      "4",
+      "9",
+      "5",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Clemson Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4035462",
+        "uid": "s:20~l:23~a:4035462",
+        "guid": "2bc42631-c127-345c-240e-0522cf209284",
+        "firstName": "Isaiah",
+        "lastName": "Simmons",
+        "displayName": "Isaiah Simmons",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035462/isaiah-simmons",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035462.png",
+         "alt": "Isaiah Simmons"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "1",
+        "3",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035468",
+        "uid": "s:20~l:23~a:4035468",
+        "guid": "700fa419-4d97-fb97-5138-b8e04646977c",
+        "firstName": "Nolan",
+        "lastName": "Turner",
+        "displayName": "Nolan Turner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035468/nolan-turner",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035468.png",
+         "alt": "Nolan Turner"
+        },
+        "jersey": "24"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "3",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Clemson Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4239996",
+        "uid": "s:20~l:23~a:4239996",
+        "guid": "199fffca-dda8-1e70-55f5-bbbfa0823e33",
+        "firstName": "Travis",
+        "lastName": "Etienne Jr.",
+        "displayName": "Travis Etienne Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239996/travis-etienne-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239996.png",
+         "alt": "Travis Etienne Jr."
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "1",
+        "16",
+        "16.0",
+        "16",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "16",
+      "16.0",
+      "16",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Clemson Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4239992",
+        "uid": "s:20~l:23~a:4239992",
+        "guid": "e5a7cc0a-489a-baac-647f-4d1003675f07",
+        "firstName": "Amari",
+        "lastName": "Rodgers",
+        "displayName": "Amari Rodgers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239992/amari-rodgers",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239992.png",
+         "alt": "Amari Rodgers"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "2",
+        "3",
+        "1.5",
+        "2",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360307",
+        "uid": "s:20~l:23~a:4360307",
+        "guid": "c51239ac-eb45-d131-2dd4-a5298155d1d7",
+        "firstName": "Derion",
+        "lastName": "Kendrick",
+        "displayName": "Derion Kendrick",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360307/derion-kendrick",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360307.png",
+         "alt": "Derion Kendrick"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "1",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "4",
+      "1.3",
+      "2",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Clemson Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4360317",
+        "uid": "s:20~l:23~a:4360317",
+        "guid": "538be259-8769-58be-60eb-16bad67024a7",
+        "firstName": "B.T.",
+        "lastName": "Potter",
+        "displayName": "B.T. Potter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360317/bt-potter",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360317.png",
+         "alt": "B.T. Potter"
+        },
+        "jersey": "29"
+       },
+       "stats": [
+        "0/1",
+        "0.0",
+        "0",
+        "3/3",
+        "3"
+       ]
+      }
+     ],
+     "totals": [
+      "0/1",
+      "0.0",
+      "0",
+      "3/3",
+      "3"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Clemson Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4035473",
+        "uid": "s:20~l:23~a:4035473",
+        "guid": "3c2e90dc-d47e-ac1f-b705-7d2c003a5a45",
+        "firstName": "Will",
+        "lastName": "Spiers",
+        "displayName": "Will Spiers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035473/will-spiers",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035473.png",
+         "alt": "Will Spiers"
+        },
+        "jersey": "48"
+       },
+       "stats": [
+        "7",
+        "314",
+        "44.9",
+        "1",
+        "5",
+        "53"
+       ]
+      }
+     ],
+     "totals": [
+      "7",
+      "314",
+      "44.9",
+      "1",
+      "5",
+      "53"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "194",
+    "uid": "s:20~l:23~t:194",
+    "slug": "ohio-state-buckeyes",
+    "location": "Ohio State",
+    "name": "Buckeyes",
+    "abbreviation": "OSU",
+    "displayName": "Ohio State Buckeyes",
+    "shortDisplayName": "Ohio State",
+    "color": "DE3121",
+    "alternateColor": "a8adb4",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Ohio State Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4362887",
+        "uid": "s:20~l:23~a:4362887",
+        "guid": "7e9fbd60-951e-2d9a-8d8c-b3f1ab6c4a4d",
+        "firstName": "Justin",
+        "lastName": "Fields",
+        "displayName": "Justin Fields",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4362887/justin-fields",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4362887.png",
+         "alt": "Justin Fields"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "30/46",
+        "320",
+        "7.0",
+        "1",
+        "2",
+        "87.6"
+       ]
+      }
+     ],
+     "totals": [
+      "30/46",
+      "320",
+      "7.0",
+      "1",
+      "2",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Ohio State Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4241985",
+        "uid": "s:20~l:23~a:4241985",
+        "guid": "249571a5-6db7-2705-2aa0-10c3bca5b417",
+        "firstName": "J.K.",
+        "lastName": "Dobbins",
+        "displayName": "J.K. Dobbins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241985/jk-dobbins",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241985.png",
+         "alt": "J.K. Dobbins"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "18",
+        "174",
+        "9.7",
+        "1",
+        "68"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4362887",
+        "uid": "s:20~l:23~a:4362887",
+        "guid": "7e9fbd60-951e-2d9a-8d8c-b3f1ab6c4a4d",
+        "firstName": "Justin",
+        "lastName": "Fields",
+        "displayName": "Justin Fields",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4362887/justin-fields",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4362887.png",
+         "alt": "Justin Fields"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "14",
+        "13",
+        "0.9",
+        "0",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361354",
+        "uid": "s:20~l:23~a:4361354",
+        "guid": "b71cb56d-9ae7-6439-c867-949867a0c45b",
+        "firstName": "Master",
+        "lastName": "Teague",
+        "displayName": "Master Teague",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361354/master-teague",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361354.png",
+         "alt": "Master Teague"
+        },
+        "jersey": "33"
+       },
+       "stats": [
+        "7",
+        "9",
+        "1.3",
+        "0",
+        "5"
+       ]
+      }
+     ],
+     "totals": [
+      "39",
+      "196",
+      "5.0",
+      "1",
+      "68"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Ohio State Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3915522",
+        "uid": "s:20~l:23~a:3915522",
+        "guid": "52a42d8a-cb64-e2ed-74ce-5ab7ad97786b",
+        "firstName": "KJ",
+        "lastName": "Hill Jr.",
+        "displayName": "KJ Hill Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915522/kj-hill-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915522.png",
+         "alt": "KJ Hill Jr."
+        },
+        "jersey": "14"
+       },
+       "stats": [
+        "6",
+        "67",
+        "11.2",
+        "0",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4040623",
+        "uid": "s:20~l:23~a:4040623",
+        "guid": "2f75656a-e2e9-ea9c-e08d-fdfabc3997b6",
+        "firstName": "Austin",
+        "lastName": "Mack",
+        "displayName": "Austin Mack",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4040623/austin-mack",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4040623.png",
+         "alt": "Austin Mack"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "6",
+        "54",
+        "9.0",
+        "0",
+        "24"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361370",
+        "uid": "s:20~l:23~a:4361370",
+        "guid": "b36899c0-cd91-5c48-6b32-ec65159c9bb3",
+        "firstName": "Chris",
+        "lastName": "Olave",
+        "displayName": "Chris Olave",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361370/chris-olave",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361370.png",
+         "alt": "Chris Olave"
+        },
+        "jersey": "17"
+       },
+       "stats": [
+        "3",
+        "50",
+        "16.7",
+        "1",
+        "23"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4569618",
+        "uid": "s:20~l:23~a:4569618",
+        "guid": "da106063-995d-eaf0-54e4-ccecd5e90767",
+        "firstName": "Garrett",
+        "lastName": "Wilson",
+        "displayName": "Garrett Wilson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4569618/garrett-wilson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4569618.png",
+         "alt": "Garrett Wilson"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "4",
+        "47",
+        "11.8",
+        "0",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241985",
+        "uid": "s:20~l:23~a:4241985",
+        "guid": "249571a5-6db7-2705-2aa0-10c3bca5b417",
+        "firstName": "J.K.",
+        "lastName": "Dobbins",
+        "displayName": "J.K. Dobbins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241985/jk-dobbins",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241985.png",
+         "alt": "J.K. Dobbins"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "6",
+        "47",
+        "7.8",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4040628",
+        "uid": "s:20~l:23~a:4040628",
+        "guid": "806efd5e-238c-2e40-b74b-265ebf98b6f1",
+        "firstName": "Binjimen",
+        "lastName": "Victor",
+        "displayName": "Binjimen Victor",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4040628/binjimen-victor",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4040628.png",
+         "alt": "Binjimen Victor"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "3",
+        "38",
+        "12.7",
+        "0",
+        "17"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4040612",
+        "uid": "s:20~l:23~a:4040612",
+        "guid": "30ee7136-48b3-7d38-7622-bccfd809cacd",
+        "firstName": "Luke",
+        "lastName": "Farrell",
+        "displayName": "Luke Farrell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4040612/luke-farrell",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4040612.png",
+         "alt": "Luke Farrell"
+        },
+        "jersey": "89"
+       },
+       "stats": [
+        "1",
+        "11",
+        "11.0",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361372",
+        "uid": "s:20~l:23~a:4361372",
+        "guid": "98fd4841-1757-9ac1-97b6-8c22d0e5e62b",
+        "firstName": "Jeremy",
+        "lastName": "Ruckert",
+        "displayName": "Jeremy Ruckert",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361372/jeremy-ruckert",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361372.png",
+         "alt": "Jeremy Ruckert"
+        },
+        "jersey": "88"
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "0",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "30",
+      "320",
+      "10.7",
+      "1",
+      "24"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Ohio State Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "defensive",
+     "keys": [
+      "totalTackles",
+      "soloTackles",
+      "sacks",
+      "tacklesForLoss",
+      "passesDefended",
+      "hurries",
+      "defensiveTouchdowns"
+     ],
+     "text": "Ohio State Defense",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HUR",
+      "TD"
+     ],
+     "descriptions": [
+      "Tackles",
+      "Solo Tackles",
+      "Sacks",
+      "Tackles For Loss",
+      "Passes Defended",
+      "Quarterback Hurries",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4040615",
+        "uid": "s:20~l:23~a:4040615",
+        "guid": "540ade42-3b3f-be65-4b81-046ec29461e6",
+        "firstName": "Malik",
+        "lastName": "Harrison",
+        "displayName": "Malik Harrison",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4040615/malik-harrison",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4040615.png",
+         "alt": "Malik Harrison"
+        },
+        "jersey": "39"
+       },
+       "stats": [
+        "6",
+        "5",
+        "0",
+        "0.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241993",
+        "uid": "s:20~l:23~a:4241993",
+        "guid": "277bb1de-8f40-0354-dbb2-4af31ec07405",
+        "firstName": "Pete",
+        "lastName": "Werner",
+        "displayName": "Pete Werner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241993/pete-werner",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241993.png",
+         "alt": "Pete Werner"
+        },
+        "jersey": "20"
+       },
+       "stats": [
+        "6",
+        "2",
+        "0",
+        "0.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241984",
+        "uid": "s:20~l:23~a:4241984",
+        "guid": "3487e305-7ff4-10c8-7be4-9af670ab9f26",
+        "firstName": "Jeff",
+        "lastName": "Okudah",
+        "displayName": "Jeff Okudah",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241984/jeff-okudah",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241984.png",
+         "alt": "Jeff Okudah"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "5",
+        "4",
+        "0",
+        "0",
+        "2",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4040613",
+        "uid": "s:20~l:23~a:4040613",
+        "guid": "54119dd6-3674-37d9-01be-ac3d8c4822a2",
+        "firstName": "Jordan",
+        "lastName": "Fuller",
+        "displayName": "Jordan Fuller",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4040613/jordan-fuller",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4040613.png",
+         "alt": "Jordan Fuller"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "5",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361344",
+        "uid": "s:20~l:23~a:4361344",
+        "guid": "9e7511a6-5736-a140-1e3f-8c5511ea121d",
+        "firstName": "Josh",
+        "lastName": "Proctor",
+        "displayName": "Josh Proctor",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361344/josh-proctor",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361344.png",
+         "alt": "Josh Proctor"
+        },
+        "jersey": "41"
+       },
+       "stats": [
+        "4",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915520",
+        "uid": "s:20~l:23~a:3915520",
+        "guid": "38baf1ff-4157-d06c-2667-fd69e4a9e79f",
+        "firstName": "DaVon",
+        "lastName": "Hamilton",
+        "displayName": "DaVon Hamilton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915520/davon-hamilton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915520.png",
+         "alt": "DaVon Hamilton"
+        },
+        "jersey": "53"
+       },
+       "stats": [
+        "3",
+        "2",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241987",
+        "uid": "s:20~l:23~a:4241987",
+        "guid": "2ebc321c-dba5-20a0-c01e-9547f5ec6de3",
+        "firstName": "Baron",
+        "lastName": "Browning",
+        "displayName": "Baron Browning",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241987/baron-browning",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241987.png",
+         "alt": "Baron Browning"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "3",
+        "2",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4040604",
+        "uid": "s:20~l:23~a:4040604",
+        "guid": "48e86ba9-6fc3-bb18-ae49-862263976230",
+        "firstName": "Tuf",
+        "lastName": "Borland",
+        "displayName": "Tuf Borland",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4040604/tuf-borland",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4040604.png",
+         "alt": "Tuf Borland"
+        },
+        "jersey": "32"
+       },
+       "stats": [
+        "3",
+        "2",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241989",
+        "uid": "s:20~l:23~a:4241989",
+        "guid": "85c59d6a-cdb2-d24a-9b9c-f0a257033932",
+        "firstName": "Amir",
+        "lastName": "Riep",
+        "displayName": "Amir Riep",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241989/amir-riep",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241989.png",
+         "alt": "Amir Riep"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241986",
+        "uid": "s:20~l:23~a:4241986",
+        "guid": "34851fdd-fa26-e8a8-ac34-2625143d1348",
+        "firstName": "Chase",
+        "lastName": "Young",
+        "displayName": "Chase Young",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241986/chase-young",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241986.png",
+         "alt": "Chase Young"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426412",
+        "uid": "s:20~l:23~a:4426412",
+        "guid": "cb98d16f-d1b6-af4e-a74c-1b21eb10681e",
+        "firstName": "Zach",
+        "lastName": "Harrison",
+        "displayName": "Zach Harrison",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426412/zach-harrison",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426412.png",
+         "alt": "Zach Harrison"
+        },
+        "jersey": "33"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361362",
+        "uid": "s:20~l:23~a:4361362",
+        "guid": "06250d49-89d2-f31b-59d4-c77a8498a566",
+        "firstName": "Tyler",
+        "lastName": "Friday",
+        "displayName": "Tyler Friday",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361362/tyler-friday",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361362.png",
+         "alt": "Tyler Friday"
+        },
+        "jersey": "54"
+       },
+       "stats": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915506",
+        "uid": "s:20~l:23~a:3915506",
+        "guid": "40119a40-0c2f-5e50-f29f-99c71897a76d",
+        "firstName": "Damon",
+        "lastName": "Arnette",
+        "displayName": "Damon Arnette",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915506/damon-arnette",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915506.png",
+         "alt": "Damon Arnette"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915523",
+        "uid": "s:20~l:23~a:3915523",
+        "guid": "90287c63-7a8d-2448-75e1-db062416c027",
+        "firstName": "Justin",
+        "lastName": "Hilliard",
+        "displayName": "Justin Hilliard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915523/justin-hilliard",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915523.png",
+         "alt": "Justin Hilliard"
+        },
+        "jersey": "47"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915526",
+        "uid": "s:20~l:23~a:3915526",
+        "guid": "f105d82c-6a46-36c0-7503-82e651f89387",
+        "firstName": "Robert",
+        "lastName": "Landers",
+        "displayName": "Robert Landers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915526/robert-landers",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915526.png",
+         "alt": "Robert Landers"
+        },
+        "jersey": "67"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4040617",
+        "uid": "s:20~l:23~a:4040617",
+        "guid": "4cea5cb4-b268-e2af-37c2-2bf3c684a561",
+        "firstName": "Jake",
+        "lastName": "Hausmann",
+        "displayName": "Jake Hausmann",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4040617/jake-hausmann",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4040617.png",
+         "alt": "Jake Hausmann"
+        },
+        "jersey": "81"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361370",
+        "uid": "s:20~l:23~a:4361370",
+        "guid": "b36899c0-cd91-5c48-6b32-ec65159c9bb3",
+        "firstName": "Chris",
+        "lastName": "Olave",
+        "displayName": "Chris Olave",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361370/chris-olave",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361370.png",
+         "alt": "Chris Olave"
+        },
+        "jersey": "17"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3873928",
+        "uid": "s:20~l:23~a:3873928",
+        "guid": "8f252b04-bfda-f5e8-6246-a088092fabeb",
+        "firstName": "Jashon",
+        "lastName": "Cornell",
+        "displayName": "Jashon Cornell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3873928/jashon-cornell",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3873928.png",
+         "alt": "Jashon Cornell"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361340",
+        "uid": "s:20~l:23~a:4361340",
+        "guid": "03cd2010-44bc-6181-a9be-cf0f46935a10",
+        "firstName": "Tyreke",
+        "lastName": "Smith",
+        "displayName": "Tyreke Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361340/tyreke-smith",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361340.png",
+         "alt": "Tyreke Smith"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "50",
+      "32",
+      "3",
+      "5",
+      "5",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Ohio State Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Ohio State Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Ohio State Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4569618",
+        "uid": "s:20~l:23~a:4569618",
+        "guid": "da106063-995d-eaf0-54e4-ccecd5e90767",
+        "firstName": "Garrett",
+        "lastName": "Wilson",
+        "displayName": "Garrett Wilson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4569618/garrett-wilson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4569618.png",
+         "alt": "Garrett Wilson"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "2",
+        "3",
+        "1.5",
+        "2",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "3",
+      "1.5",
+      "2",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Ohio State Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4242006",
+        "uid": "s:20~l:23~a:4242006",
+        "guid": "eae34976-11c4-66f9-0006-d08f4a356a69",
+        "firstName": "Blake",
+        "lastName": "Haubeil",
+        "displayName": "Blake Haubeil",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4242006/blake-haubeil",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4242006.png",
+         "alt": "Blake Haubeil"
+        },
+        "jersey": "95"
+       },
+       "stats": [
+        "3/3",
+        "100.0",
+        "33",
+        "2/2",
+        "11"
+       ]
+      }
+     ],
+     "totals": [
+      "3/3",
+      "100.0",
+      "33",
+      "2/2",
+      "11"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Ohio State Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4040607",
+        "uid": "s:20~l:23~a:4040607",
+        "guid": "e2e167a0-938a-1761-9cba-d17d946fc317",
+        "firstName": "Drue",
+        "lastName": "Chrisman",
+        "displayName": "Drue Chrisman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4040607/drue-chrisman",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4040607.png",
+         "alt": "Drue Chrisman"
+        },
+        "jersey": "91"
+       },
+       "stats": [
+        "6",
+        "272",
+        "45.3",
+        "0",
+        "3",
+        "53"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "272",
+      "45.3",
+      "0",
+      "3",
+      "53"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "194",
+   "description": "10 plays, 71 yards, 2:57",
+   "result": "Field Goal",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "B.T. Potter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields pass complete to K.J. Hill for 9 yds to the OhSt 34",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Justin Fields pass complete to Binjimen Victor for 8 yds to the OhSt 42 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 66,
+      "team": "194"
+     },
+     "yards": 8
+    },
+    {
+     "text": "J.K. Dobbins run for 4 yds to the OhSt 46",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:12",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 58,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Justin Fields pass complete to Luke Farrell for 11 yds to the Clem 43 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "13:39",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 0,
+      "yardsToEndzone": 54,
+      "team": "194"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Justin Fields pass complete to Chris Olave for 16 yds to the Clem 27 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "13:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 43,
+      "team": "194"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Justin Fields pass complete to Garrett Wilson for 22 yds to the Clem 5 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "13:09",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 27,
+      "team": "194"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Justin Fields pass complete to J.K. Dobbins for a loss of 2 yards to the Clem 7",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "13:05",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 5,
+      "team": "194"
+     },
+     "yards": -2
+    },
+    {
+     "text": "J.K. Dobbins run for 3 yds to the Clem 4",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:47",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 7,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Justin Fields pass incomplete to Chris Olave",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "12:07",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 4,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Haubeil 21 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "12:03",
+     "home": 3,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 4,
+      "team": "194"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "9 plays, 43 yards, 3:19",
+   "result": "Missed FG",
+   "start": {
+    "period": 1,
+    "clock": "12:03",
+    "yardLine": 25,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Blake Haubeil kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "12:03",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Travis Etienne run for 8 yds to the Clem 33",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:40",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Tee Higgins for 21 yds to the OhSt 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "11:16",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 67,
+      "team": "228"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Trevor Lawrence run for no gain to the OhSt 46",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:59",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 46,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "OHIO ST Penalty, Defensive Offside (5 Yards) to the OhSt 41",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "10:34",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 46,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Diondre Overton for 3 yds to the OhSt 38",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "10:04",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 41,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Trevor Lawrence run for 3 yds to the OhSt 35 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:54",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 38,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Justyn Ross for 3 yds to the OhSt 32",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "9:24",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 35,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Trevor Lawrence pass incomplete to Justyn Ross",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "8:54",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 32,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Lawrence pass incomplete to Diondre Overton",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "8:50",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 32,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "B.T. Potter 49 yd FG MISSED",
+     "type": "Field Goal Missed",
+     "period": 1,
+     "clock": "8:44",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 32,
+      "team": "228"
+     },
+     "yards": 49
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "1 play, 68 yards, 0:09",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "8:44",
+    "yardLine": 68,
+    "text": "CLEM 32"
+   },
+   "plays": [
+    {
+     "text": "J.K. Dobbins run for 68 yds for a TD, (Blake Haubeil KICK)",
+     "type": "Rushing Touchdown",
+     "period": 1,
+     "clock": "8:35",
+     "home": 10,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 68,
+      "team": "194"
+     },
+     "yards": 68
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "6 plays, 33 yards, 2:30",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "8:35",
+    "yardLine": 22,
+    "text": "OSU 22"
+   },
+   "plays": [
+    {
+     "text": "Blake Haubeil kickoff for 59 yds , Travis Etienne return for 16 yds to the Clem 22",
+     "type": "Kickoff Return (Offense)",
+     "period": 1,
+     "clock": "8:35",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Travis Etienne run for no gain to the Clem 22",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:21",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 78,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Lawrence pass incomplete to Travis Etienne",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "7:51",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 78,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Diondre Overton for 27 yds to the Clem 49 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "7:29",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 78,
+      "team": "228"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Trevor Lawrence run for 4 yds to the OhSt 47",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:10",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 51,
+      "team": "228"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Lyn-J Dixon for 2 yds to the OhSt 45",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "6:50",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 0,
+      "yardsToEndzone": 47,
+      "team": "228"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Trevor Lawrence pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:10",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 0,
+      "yardsToEndzone": 45,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Spiers punt for 36 yds, fair catch by Garrett Wilson at the OhSt 9",
+     "type": "Punt",
+     "period": 1,
+     "clock": "6:05",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 0,
+      "yardsToEndzone": 45,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "6 plays, 6 yards, 3:18",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "6:05",
+    "yardLine": 91,
+    "text": "CLEM 9"
+   },
+   "plays": [
+    {
+     "text": "J.K. Dobbins run for 1 yd to the OhSt 10",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:50",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 91,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "OHIO ST Penalty, False Start (-5 Yards) to the OhSt 5",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "5:35",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 90,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Justin Fields pass complete to Austin Mack for no gain to the OhSt 5",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "5:07",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 0,
+      "yardsToEndzone": 95,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields pass complete to K.J. Hill for 15 yds to the OhSt 20 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "4:36",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 0,
+      "yardsToEndzone": 95,
+      "team": "194"
+     },
+     "yards": 15
+    },
+    {
+     "text": "J.K. Dobbins run for 1 yd to the OhSt 21",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:12",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 80,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Justin Fields pass incomplete to K.J. Hill",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "3:42",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 79,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields sacked by James Skalski and Justin Foster for a loss of 6 yards to the OhSt 15",
+     "type": "Sack",
+     "period": 1,
+     "clock": "3:20",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 79,
+      "team": "194"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Drue Chrisman punt for 38 yds, downed at the Clem 47",
+     "type": "Punt",
+     "period": 1,
+     "clock": "2:47",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 0,
+      "yardsToEndzone": 85,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "3 plays, 1 yard, 1:54",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "2:47",
+    "yardLine": 47,
+    "text": "OSU 47"
+   },
+   "plays": [
+    {
+     "text": "CLEMSON Penalty, False Start (-5 Yards) to the Clem 42",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "2:47",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 53,
+      "team": "228"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Justyn Ross for 9 yds to the OhSt 49",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "2:35",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 0,
+      "yardsToEndzone": 58,
+      "team": "228"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Travis Etienne run for 4 yds to the OhSt 45",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:11",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 0,
+      "yardsToEndzone": 49,
+      "team": "228"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Trevor Lawrence sacked by Tyler Friday for a loss of 7 yards to the Clem 48",
+     "type": "Sack",
+     "period": 1,
+     "clock": "1:20",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 45,
+      "team": "228"
+     },
+     "yards": -7
+    },
+    {
+     "text": "Will Spiers punt for 52 yds for a touchback",
+     "type": "Punt",
+     "period": 1,
+     "clock": "0:53",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 52,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "7 plays, 75 yards, 1:42",
+   "result": "Field Goal",
+   "start": {
+    "period": 1,
+    "clock": "0:53",
+    "yardLine": 80,
+    "text": "CLEM 20"
+   },
+   "plays": [
+    {
+     "text": "Justin Fields pass incomplete to K.J. Hill",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "0:49",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 80,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields pass complete to Garrett Wilson for 8 yds to the OhSt 28",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "0:45",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 80,
+      "team": "194"
+     },
+     "yards": 8
+    },
+    {
+     "text": "J.K. Dobbins run for 64 yds to the Clem 8 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:10",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 72,
+      "team": "194"
+     },
+     "yards": 64
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 72,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields pass incomplete to K.J. Hill",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "14:55",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 8,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.K. Dobbins run for 3 yds to the Clem 5",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:47",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 8,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Justin Fields pass incomplete to J.K. Dobbins",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "14:14",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Haubeil 22 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "14:11",
+     "home": 13,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 5,
+      "team": "194"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "3 plays, 9 yards, 1:56",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "14:11",
+    "yardLine": 25,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Blake Haubeil kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "14:11",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Justyn Ross for 5 yds to the Clem 30",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "14:00",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Trevor Lawrence run for 3 yds to the Clem 33",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:17",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 70,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Travis Etienne run for 1 yd to the Clem 34",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:56",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 67,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Will Spiers punt for 52 yds, fair catch by Garrett Wilson at the OhSt 14",
+     "type": "Punt",
+     "period": 2,
+     "clock": "12:15",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 66,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "14 plays, 70 yards, 4:55",
+   "result": "Field Goal",
+   "start": {
+    "period": 2,
+    "clock": "12:15",
+    "yardLine": 86,
+    "text": "CLEM 14"
+   },
+   "plays": [
+    {
+     "text": "CLEMSON Penalty, Defensive Pass Interference (A.J. Terrell) to the OhSt 21",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "12:12",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 86,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Justin Fields run for no gain to the OhSt 21",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:00",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 79,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields pass complete to Austin Mack for 24 yds to the OhSt 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "11:40",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 79,
+      "team": "194"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Justin Fields run for 3 yds to the OhSt 48",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:20",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 55,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Justin Fields pass complete to Jeremy Ruckert for 6 yds to the Clem 46",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:44",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 52,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Justin Fields run for 3 yds to the Clem 43 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:15",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 46,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Master Teague III run for a loss of 1 yard to the Clem 44",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:52",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 43,
+      "team": "194"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Justin Fields run for 21 yds to the Clem 23 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:17",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 0,
+      "yardsToEndzone": 44,
+      "team": "194"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Justin Fields pass incomplete to K.J. Hill",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:10",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 23,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OHIO ST, clock 09:10",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "9:10",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 23,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Master Teague III run for 2 yds to the Clem 21",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:00",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 23,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "CLEMSON Penalty, Substitution Infraction (5 Yards) to the Clem 16",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "8:40",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 0,
+      "yardsToEndzone": 21,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Master Teague III run for 5 yds to the Clem 11 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:20",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 16,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "OHIO ST Penalty, False Start (-5 Yards) to the Clem 16",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "8:00",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 11,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Justin Fields pass incomplete to K.J. Hill",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:36",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 0,
+      "yardsToEndzone": 16,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields pass incomplete to J.K. Dobbins",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:31",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 0,
+      "yardsToEndzone": 16,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields pass incomplete to Binjimen Victor",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:24",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 0,
+      "yardsToEndzone": 16,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Haubeil 33 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "7:20",
+     "home": 16,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 0,
+      "yardsToEndzone": 16,
+      "team": "194"
+     },
+     "yards": 33
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "10 plays, 75 yards, 4:35",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "7:20",
+    "yardLine": 25,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Blake Haubeil kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "7:20",
+     "home": 16,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Lawrence pass incomplete to Justyn Ross",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:16",
+     "home": 16,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Travis Etienne run for 8 yds to the Clem 33",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:07",
+     "home": 16,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Trevor Lawrence run for 6 yds to the Clem 39 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:52",
+     "home": 16,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 67,
+      "team": "228"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Travis Etienne for 11 yds to the 50 yard line for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "6:00",
+     "home": 16,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 61,
+      "team": "228"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Trevor Lawrence run for 5 yds to the OhSt 45",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:28",
+     "home": 16,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Trevor Lawrence pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "5:00",
+     "home": 16,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 45,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "OHIO ST Penalty, Personal Foul (Shaun Wade) to the OhSt 30 for a 1ST down",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "4:47",
+     "home": 16,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 45,
+      "team": "228"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Travis Etienne run for a loss of 1 yard to the OhSt 31",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:27",
+     "home": 16,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 30,
+      "team": "228"
+     },
+     "yards": -1
+    },
+    {
+     "text": "OHIO ST Penalty, Defensive Pass Interference (Amir Riep) to the OhSt 16 for a 1ST down",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "3:55",
+     "home": 16,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 0,
+      "yardsToEndzone": 31,
+      "team": "228"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Travis Etienne run for no gain to the OhSt 16",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:44",
+     "home": 16,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 16,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Lawrence run for 8 yds to the OhSt 8",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:14",
+     "home": 16,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 16,
+      "team": "228"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Travis Etienne run for 8 yds for a TD, (B.T. Potter KICK)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "2:45",
+     "home": 16,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 8,
+      "team": "228"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, 7 yards, 0:50",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "2:45",
+    "yardLine": 75,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "B.T. Potter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "2:45",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.K. Dobbins run for no gain to the OhSt 25",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:38",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout CLEMSON, clock 02:38",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "2:38",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields pass complete to Garrett Wilson for 9 yds to the OhSt 34",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:24",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "J.K. Dobbins run for a loss of 2 yards to the OhSt 32",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:05",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 66,
+      "team": "194"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Timeout CLEMSON, clock 02:05",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "2:05",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 68,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Drue Chrisman punt for 53 yds , Amari Rodgers returns for 2 yds to the Clem 17",
+     "type": "Punt",
+     "period": 2,
+     "clock": "1:55",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 68,
+      "team": "194"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "5 plays, 83 yards, 0:45",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "1:55",
+    "yardLine": 17,
+    "text": "OSU 17"
+   },
+   "plays": [
+    {
+     "text": "Trevor Lawrence pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:50",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 83,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Lawrence pass incomplete to Justyn Ross",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:45",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 83,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Justyn Ross for 16 yds to the Clem 33 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:38",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 83,
+      "team": "228"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Trevor Lawrence pass incomplete to Diondre Overton",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:22",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 67,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Lawrence run for 67 yds for a TD, (B.T. Potter KICK)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "1:10",
+     "home": 16,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 67,
+      "team": "228"
+     },
+     "yards": 67
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, 1 yard, 1:06",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "1:10",
+    "yardLine": 75,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "B.T. Potter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "1:10",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Master Teague III run for 2 yds to the OhSt 27",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:03",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout CLEMSON, clock 01:03",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "1:03",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 0,
+      "yardsToEndzone": 73,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields pass incomplete to K.J. Hill",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:56",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 0,
+      "yardsToEndzone": 73,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Master Teague III run for a loss of 1 yard to the OhSt 26",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:49",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 0,
+      "yardsToEndzone": 73,
+      "team": "194"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Timeout OHIO ST, clock 00:10",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:10",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 74,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Drue Chrisman punt for 51 yds, downed at the Clem 23",
+     "type": "Punt",
+     "period": 2,
+     "clock": "0:04",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 74,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "1 play, -1 yard, 0:04",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:04",
+    "yardLine": 23,
+    "text": "OSU 23"
+   },
+   "plays": [
+    {
+     "text": "TEAM run for a loss of 1 yard to the Clem 22",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:01",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 77,
+      "team": "228"
+     },
+     "yards": -1
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 77,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "3 plays, 19 yards, 0:54",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 25,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Blake Haubeil kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "OHIO ST Penalty, Defensive Pass Interference (12 Yards) to the Clem 37 for a 1ST down",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "14:56",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Travis Etienne run for 7 yds to the Clem 44",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:43",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 63,
+      "team": "228"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Trevor Lawrence pass incomplete to Tee Higgins",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "14:21",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 56,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Lawrence pass incomplete to Tee Higgins",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "14:18",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 56,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Spiers punt for 53 yds, downed at the OhSt 3",
+     "type": "Punt",
+     "period": 3,
+     "clock": "14:06",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 56,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "7 plays, 52 yards, 3:27",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "14:06",
+    "yardLine": 97,
+    "text": "CLEM 3"
+   },
+   "plays": [
+    {
+     "text": "Justin Fields pass complete to Binjimen Victor for 13 yds to the OhSt 16 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "13:59",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 97,
+      "team": "194"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Master Teague III run for 1 yd to the OhSt 17",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:37",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 84,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Justin Fields pass complete to K.J. Hill for 22 yds to the OhSt 39 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "13:12",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 83,
+      "team": "194"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Justin Fields pass complete to Chris Olave for 11 yds to the 50 yard line for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "12:55",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 61,
+      "team": "194"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Master Teague III run for 1 yd to the Clem 49",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:28",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Justin Fields run for 3 yds to the Clem 46",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:54",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 49,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Justin Fields run for 1 yd to the Clem 45",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:18",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 0,
+      "yardsToEndzone": 46,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Drue Chrisman punt for 44 yds, downed at the Clem 1",
+     "type": "Punt",
+     "period": 3,
+     "clock": "10:39",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 45,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "7 plays, 99 yards, 2:45",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "10:39",
+    "yardLine": 1,
+    "text": "OSU 1"
+   },
+   "plays": [
+    {
+     "text": "Trevor Lawrence pass incomplete to Justyn Ross",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "10:33",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 99,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Tee Higgins for 10 yds to the Clem 11 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "10:15",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 99,
+      "team": "228"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Tee Higgins for 3 yds to the Clem 14",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "9:52",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 89,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Trevor Lawrence run for 1 yd to the Clem 15",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:25",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 86,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Trevor Lawrence pass incomplete to Amari Rodgers",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:37",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 0,
+      "yardsToEndzone": 85,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "OHIO ST Penalty, Roughing the Kicker (15 Yards) to the Clem 30 for a 1ST down",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "8:29",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 0,
+      "yardsToEndzone": 85,
+      "team": "228"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Lyn-J Dixon run for 17 yds to the Clem 47 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:12",
+     "home": 16,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 70,
+      "team": "228"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Travis Etienne for 53 yds for a TD, (B.T. Potter KICK)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "7:54",
+     "home": 16,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 53,
+      "team": "228"
+     },
+     "yards": 53
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, -5 yards, 1:33",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "7:54",
+    "yardLine": 75,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "B.T. Potter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "7:54",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OHIO ST, clock 07:47",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "7:47",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields pass incomplete to Austin Mack",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "7:47",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.K. Dobbins run for 2 yds to the OhSt 27",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:40",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Justin Fields sacked by Baylon Spector for a loss of 7 yards to the OhSt 20",
+     "type": "Sack",
+     "period": 3,
+     "clock": "6:58",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 0,
+      "yardsToEndzone": 73,
+      "team": "194"
+     },
+     "yards": -7
+    },
+    {
+     "text": "Drue Chrisman punt for 52 yds , Amari Rodgers returns for 1 yd to the Clem 29",
+     "type": "Punt",
+     "period": 3,
+     "clock": "6:21",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 0,
+      "yardsToEndzone": 80,
+      "team": "194"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "3 plays, -9 yards, 1:34",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "6:21",
+    "yardLine": 29,
+    "text": "OSU 29"
+   },
+   "plays": [
+    {
+     "text": "Travis Etienne run for 1 yd to the Clem 30",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:09",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 71,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Trevor Lawrence sacked by Davon Hamilton for a loss of 10 yards to the Clem 20",
+     "type": "Sack",
+     "period": 3,
+     "clock": "5:30",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 70,
+      "team": "228"
+     },
+     "yards": -10
+    },
+    {
+     "text": "Trevor Lawrence pass incomplete to Justyn Ross",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:53",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 19,
+      "yardLine": 0,
+      "yardsToEndzone": 80,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Spiers punt for 36 yds , Garrett Wilson returns for 1 yd to the OhSt 45",
+     "type": "Punt",
+     "period": 3,
+     "clock": "4:47",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 19,
+      "yardLine": 0,
+      "yardsToEndzone": 80,
+      "team": "228"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, 2 yards, 0:34",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "4:47",
+    "yardLine": 55,
+    "text": "CLEM 45"
+   },
+   "plays": [
+    {
+     "text": "Justin Fields run for 2 yds to the OhSt 47",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:36",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 55,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Justin Fields pass incomplete to Chris Olave",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:20",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 0,
+      "yardsToEndzone": 53,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields pass intercepted Isaiah Simmons return for 3 yds to the Clem 36",
+     "type": "Pass Interception Return",
+     "period": 3,
+     "clock": "4:13",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 0,
+      "yardsToEndzone": 53,
+      "team": "194"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "4 plays, 8 yards, 2:35",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "4:13",
+    "yardLine": 36,
+    "text": "OSU 36"
+   },
+   "plays": [
+    {
+     "text": "Trevor Lawrence pass complete to Joe Ngata for 11 yds to the Clem 47 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "3:50",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 64,
+      "team": "228"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Trevor Lawrence run for 6 yds to the OhSt 47",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:23",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 53,
+      "team": "228"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Tee Higgins for a loss of 1 yard to the OhSt 48",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "2:50",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 0,
+      "yardsToEndzone": 47,
+      "team": "228"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Timeout CLEMSON, clock 02:30",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "2:30",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 48,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Lawrence sacked by Baron Browning for a loss of 8 yards to the Clem 44",
+     "type": "Sack",
+     "period": 3,
+     "clock": "2:25",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 48,
+      "team": "228"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Will Spiers punt for 42 yds , Garrett Wilson returns for 2 yds to the OhSt 16",
+     "type": "Punt",
+     "period": 3,
+     "clock": "1:38",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 0,
+      "yardsToEndzone": 56,
+      "team": "228"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "13 plays, 84 yards, 4:52",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "1:38",
+    "yardLine": 84,
+    "text": "CLEM 16"
+   },
+   "plays": [
+    {
+     "text": "Justin Fields pass complete to Austin Mack for 8 yds to the OhSt 24",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "1:26",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 84,
+      "team": "194"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Justin Fields pass complete to K.J. Hill for 7 yds to the OhSt 31 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "1:09",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 76,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "J.K. Dobbins run for 5 yds to the OhSt 36",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:46",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 69,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Justin Fields pass complete to K.J. Hill for 1 yd to the OhSt 37",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:27",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 64,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "OHIO ST Penalty, False Start (-5 Yards) to the OhSt 32",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "0:03",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 0,
+      "yardsToEndzone": 63,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 4,
+      "yardLine": 0,
+      "yardsToEndzone": 63,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields pass complete to J.K. Dobbins for 11 yds to the OhSt 43 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "14:50",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 68,
+      "team": "194"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Justin Fields sacked by Baylon Spector for a loss of 5 yards to the OhSt 38",
+     "type": "Sack",
+     "period": 4,
+     "clock": "14:05",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 57,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Justin Fields pass complete to Binjimen Victor for 17 yds to the Clem 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "13:45",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 0,
+      "yardsToEndzone": 62,
+      "team": "194"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Justin Fields pass complete to Austin Mack for 9 yds to the Clem 36",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "13:21",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 45,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "J.K. Dobbins run for 4 yds to the Clem 32 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:05",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 36,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Justin Fields pass complete to J.K. Dobbins for 7 yds to the Clem 25",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "12:45",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 32,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Justin Fields pass incomplete to Garrett Wilson",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "12:18",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 25,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.K. Dobbins run for 2 yds to the Clem 23",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:08",
+     "home": 16,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 25,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Justin Fields pass complete to Chris Olave for 23 yds for a TD, (Blake Haubeil KICK)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "11:46",
+     "home": 23,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 23,
+      "team": "194"
+     },
+     "yards": 23
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "4 plays, 21 yards, 1:47",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "11:46",
+    "yardLine": 25,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Blake Haubeil kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "11:46",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Lawrence run for 16 yds to the Clem 41 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:40",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Trevor Lawrence run for 2 yds to the Clem 43",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:12",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 59,
+      "team": "228"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Trevor Lawrence pass incomplete to Tee Higgins",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "10:44",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 0,
+      "yardsToEndzone": 57,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Justyn Ross for 3 yds to the Clem 46",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "10:33",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 0,
+      "yardsToEndzone": 57,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Will Spiers punt for 43 yds, downed at the OhSt 11",
+     "type": "Punt",
+     "period": 4,
+     "clock": "9:59",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 54,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "10 plays, 50 yards, 6:52",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "9:59",
+    "yardLine": 89,
+    "text": "CLEM 11"
+   },
+   "plays": [
+    {
+     "text": "CLEMSON Penalty, Defensive Holding (K'Von Wallace) to the OhSt 21 for a 1ST down",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "9:54",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 89,
+      "team": "194"
+     },
+     "yards": 10
+    },
+    {
+     "text": "J.K. Dobbins run for 11 yds to the OhSt 32 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:48",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 79,
+      "team": "194"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Justin Fields sacked by K'Von Wallace for a loss of 11 yards to the OhSt 21",
+     "type": "Sack",
+     "period": 4,
+     "clock": "9:10",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 68,
+      "team": "194"
+     },
+     "yards": -11
+    },
+    {
+     "text": "CLEMSON Penalty, Defensive Holding (Derion Kendrick) to the OhSt 31 for a 1ST down",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "8:40",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 21,
+      "yardLine": 0,
+      "yardsToEndzone": 79,
+      "team": "194"
+     },
+     "yards": 10
+    },
+    {
+     "text": "J.K. Dobbins run for 1 yd to the OhSt 32",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:17",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 69,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Justin Fields pass complete to Garrett Wilson for 8 yds to the OhSt 40",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "7:39",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 68,
+      "team": "194"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Justin Fields run for 1 yd to the OhSt 41 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:20",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 60,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "J.K. Dobbins run for 2 yds to the OhSt 43",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:40",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 59,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Justin Fields pass complete to Austin Mack for 12 yds to the Clem 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "6:10",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 0,
+      "yardsToEndzone": 57,
+      "team": "194"
+     },
+     "yards": 12
+    },
+    {
+     "text": "J.K. Dobbins run for 6 yds to the Clem 39",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:27",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 45,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "J.K. Dobbins run for a loss of 1 yard to the Clem 40",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:52",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 0,
+      "yardsToEndzone": 39,
+      "team": "194"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Justin Fields pass complete to Austin Mack for 1 yd to the Clem 39",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "4:10",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 40,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "OHIO ST Penalty, Delay of Game ( Yards) declined",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "3:23",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Drue Chrisman punt for 34 yds , Derion Kendrick returns for 1 yd to the Clem 6",
+     "type": "Punt",
+     "period": 4,
+     "clock": "3:07",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 0,
+      "yardsToEndzone": 39,
+      "team": "194"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "4 plays, 94 yards, 1:18",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "3:07",
+    "yardLine": 6,
+    "text": "OSU 6"
+   },
+   "plays": [
+    {
+     "text": "Trevor Lawrence pass complete to Justyn Ross for 11 yds to the Clem 17 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:55",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 94,
+      "team": "228"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Trevor Lawrence run for 11 yds to the Clem 28 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:35",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 83,
+      "team": "228"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Amari Rodgers for 38 yds to the OhSt 34 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:10",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 72,
+      "team": "228"
+     },
+     "yards": 38
+    },
+    {
+     "text": "Trevor Lawrence pass complete to Travis Etienne for 34 yds for a TD, (Trevor Lawrence pass  to Tee Higgins for Two-Point Conversion)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "1:49",
+     "home": 23,
+     "away": 29,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 34,
+      "team": "228"
+     },
+     "yards": 34
+    },
+    {
+     "text": "Timeout CLEMSON, clock 01:49",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:49",
+     "home": 23,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "8 plays, 52 yards, 1:12",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "1:49",
+    "yardLine": 75,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "B.T. Potter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "1:49",
+     "home": 23,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields pass complete to J.K. Dobbins for 13 yds to the OhSt 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:41",
+     "home": 23,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Justin Fields pass complete to J.K. Dobbins for 9 yds to the OhSt 47",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:29",
+     "home": 23,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 62,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Justin Fields pass complete to K.J. Hill for 13 yds to the Clem 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:16",
+     "home": 23,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 53,
+      "team": "194"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Justin Fields pass complete to J.K. Dobbins for 9 yds to the Clem 31",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:13",
+     "home": 23,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 40,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Justin Fields pass incomplete to Austin Mack",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:09",
+     "home": 23,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 31,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields run for 5 yds to the Clem 26 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:04",
+     "home": 23,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 31,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Justin Fields run for 3 yds to the Clem 23",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:43",
+     "home": 23,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 26,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout OHIO ST, clock 00:43",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:43",
+     "home": 23,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 23,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Fields pass intercepted, touchback. Nolan Turner return for no gain",
+     "type": "Pass Interception Return",
+     "period": 4,
+     "clock": "0:37",
+     "home": 23,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 23,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "1 play, -11 yards, 0:37",
+   "result": "End of Game",
+   "start": {
+    "period": 4,
+    "clock": "0:37",
+    "yardLine": 20,
+    "text": "OSU 20"
+   },
+   "plays": [
+    {
+     "text": "CLEMSON Penalty, Unsportsmanlike Conduct (-10 Yards) to the Clem 10",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:37",
+     "home": 23,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": "228"
+     },
+     "yards": -10
+    },
+    {
+     "text": "TEAM run for a loss of 1 yard to the Clem 9",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:36",
+     "home": 23,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 20,
+      "yardLine": 0,
+      "yardsToEndzone": 90,
+      "team": "228"
+     },
+     "yards": -1
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End Period",
+     "period": 4,
+     "clock": "0:00",
+     "home": 23,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 20,
+      "yardLine": 0,
+      "yardsToEndzone": 90,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "228": [],
+  "194": []
+ }
+}

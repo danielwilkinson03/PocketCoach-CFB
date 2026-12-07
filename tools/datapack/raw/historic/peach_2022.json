@@ -1,0 +1,5262 @@
+{
+ "id": "peach_2022",
+ "event": "401442015",
+ "date": "2023-01-01T01:00Z",
+ "neutral": true,
+ "competitors": [
+  {
+   "id": "61",
+   "homeAway": "home",
+   "score": "42",
+   "team": "Georgia Bulldogs"
+  },
+  {
+   "id": "194",
+   "homeAway": "away",
+   "score": "41",
+   "team": "Ohio State Buckeyes"
+  }
+ ],
+ "venue": "Mercedes-Benz Stadium",
+ "attendance": 79330,
+ "boxscore": [
+  {
+   "team": {
+    "id": "194",
+    "uid": "s:20~l:23~t:194",
+    "slug": "ohio-state-buckeyes",
+    "location": "Ohio State",
+    "name": "Buckeyes",
+    "abbreviation": "OSU",
+    "displayName": "Ohio State Buckeyes",
+    "shortDisplayName": "Ohio State",
+    "color": "DE3121",
+    "alternateColor": "a8adb4",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Ohio State Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4432577",
+        "uid": "s:20~l:23~a:4432577",
+        "guid": "147e6862-2ac0-3a97-8f36-e3b1c0147320",
+        "firstName": "C.J.",
+        "lastName": "Stroud",
+        "displayName": "C.J. Stroud",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432577/cj-stroud",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432577.png",
+         "alt": "C.J. Stroud"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "23/34",
+        "348",
+        "10.2",
+        "4",
+        "0",
+        "94.1"
+       ]
+      }
+     ],
+     "totals": [
+      "23/34",
+      "348",
+      "10.2",
+      "4",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Ohio State Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4698727",
+        "uid": "s:20~l:23~a:4698727",
+        "guid": "271dc908-2cc1-3a62-9e12-fdeaab623f6b",
+        "firstName": "Dallan",
+        "lastName": "Hayden",
+        "displayName": "Dallan Hayden",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4698727/dallan-hayden",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4698727.png",
+         "alt": "Dallan Hayden"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "9",
+        "43",
+        "4.8",
+        "0",
+        "17"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432577",
+        "uid": "s:20~l:23~a:4432577",
+        "guid": "147e6862-2ac0-3a97-8f36-e3b1c0147320",
+        "firstName": "C.J.",
+        "lastName": "Stroud",
+        "displayName": "C.J. Stroud",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432577/cj-stroud",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432577.png",
+         "alt": "C.J. Stroud"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "12",
+        "34",
+        "2.8",
+        "0",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4385430",
+        "uid": "s:20~l:23~a:4385430",
+        "guid": "91bbc49e-3078-7003-5467-a7d89eae3d8c",
+        "firstName": "Xavier",
+        "lastName": "Johnson",
+        "displayName": "Xavier Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4385430/xavier-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4385430.png",
+         "alt": "Xavier Johnson"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "6",
+        "28",
+        "4.7",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432637",
+        "uid": "s:20~l:23~a:4432637",
+        "guid": "69f47be7-a7c2-33c4-99e8-b6af5f586194",
+        "firstName": "Miyan",
+        "lastName": "Williams",
+        "displayName": "Miyan Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432637/miyan-williams",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432637.png",
+         "alt": "Miyan Williams"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "3",
+        "8",
+        "2.7",
+        "1",
+        "4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4567750",
+        "uid": "s:20~l:23~a:4567750",
+        "guid": "48fb595b-ecda-3de2-9c05-fcc8090c4b84",
+        "firstName": "Emeka",
+        "lastName": "Egbuka",
+        "displayName": "Emeka Egbuka",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567750/emeka-egbuka",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567750.png",
+         "alt": "Emeka Egbuka"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "2",
+        "6",
+        "3.0",
+        "0",
+        "3"
+       ]
+      }
+     ],
+     "totals": [
+      "32",
+      "119",
+      "3.7",
+      "1",
+      "27"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Ohio State Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4567750",
+        "uid": "s:20~l:23~a:4567750",
+        "guid": "48fb595b-ecda-3de2-9c05-fcc8090c4b84",
+        "firstName": "Emeka",
+        "lastName": "Egbuka",
+        "displayName": "Emeka Egbuka",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567750/emeka-egbuka",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567750.png",
+         "alt": "Emeka Egbuka"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "8",
+        "112",
+        "14.0",
+        "1",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432708",
+        "uid": "s:20~l:23~a:4432708",
+        "guid": "7a24e799-fc0e-395e-b740-4ecee71a3c53",
+        "firstName": "Marvin",
+        "lastName": "Harrison Jr.",
+        "displayName": "Marvin Harrison Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432708/marvin-harrison-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432708.png",
+         "alt": "Marvin Harrison Jr."
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "5",
+        "106",
+        "21.2",
+        "2",
+        "31"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430800",
+        "uid": "s:20~l:23~a:4430800",
+        "guid": "0ca2aeef-4aea-3e18-9187-b231ff8b46f4",
+        "firstName": "Julian",
+        "lastName": "Fleming",
+        "displayName": "Julian Fleming",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430800/julian-fleming",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430800.png",
+         "alt": "Julian Fleming"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "5",
+        "71",
+        "14.2",
+        "0",
+        "25"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4385430",
+        "uid": "s:20~l:23~a:4385430",
+        "guid": "91bbc49e-3078-7003-5467-a7d89eae3d8c",
+        "firstName": "Xavier",
+        "lastName": "Johnson",
+        "displayName": "Xavier Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4385430/xavier-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4385430.png",
+         "alt": "Xavier Johnson"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "3",
+        "43",
+        "14.3",
+        "1",
+        "37"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4565859",
+        "uid": "s:20~l:23~a:4565859",
+        "guid": "27542631-9347-35f3-bc09-52c22701eed3",
+        "firstName": "Joe",
+        "lastName": "Royer",
+        "displayName": "Joe Royer",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4565859/joe-royer",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4565859.png",
+         "alt": "Joe Royer"
+        },
+        "jersey": "84"
+       },
+       "stats": [
+        "1",
+        "9",
+        "9.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426496",
+        "uid": "s:20~l:23~a:4426496",
+        "guid": "31d50213-bace-aa06-e8af-f1ec60655857",
+        "firstName": "Cade",
+        "lastName": "Stover",
+        "displayName": "Cade Stover",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426496/cade-stover",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426496.png",
+         "alt": "Cade Stover"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "1",
+        "7",
+        "7.0",
+        "0",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "23",
+      "348",
+      "15.1",
+      "4",
+      "37"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Ohio State Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4432708",
+        "uid": "s:20~l:23~a:4432708",
+        "guid": "7a24e799-fc0e-395e-b740-4ecee71a3c53",
+        "firstName": "Marvin",
+        "lastName": "Harrison Jr.",
+        "displayName": "Marvin Harrison Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432708/marvin-harrison-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432708.png",
+         "alt": "Marvin Harrison Jr."
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Ohio State Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4426482",
+        "uid": "s:20~l:23~a:4426482",
+        "guid": "da0f2553-41ae-ad75-6e1e-f0866123a5fa",
+        "firstName": "Steele",
+        "lastName": "Chambers",
+        "displayName": "Steele Chambers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426482/steele-chambers",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426482.png",
+         "alt": "Steele Chambers"
+        },
+        "jersey": "22"
+       },
+       "stats": [
+        "1",
+        "15",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "15",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Ohio State Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4385430",
+        "uid": "s:20~l:23~a:4385430",
+        "guid": "91bbc49e-3078-7003-5467-a7d89eae3d8c",
+        "firstName": "Xavier",
+        "lastName": "Johnson",
+        "displayName": "Xavier Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4385430/xavier-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4385430.png",
+         "alt": "Xavier Johnson"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "1",
+        "15",
+        "15.0",
+        "15",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "15",
+      "15.0",
+      "15",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Ohio State Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Ohio State Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4240678",
+        "uid": "s:20~l:23~a:4240678",
+        "guid": "c1e1384b-18a2-862d-d6e5-73fba6e6ffcb",
+        "firstName": "Noah",
+        "lastName": "Ruggles",
+        "displayName": "Noah Ruggles",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4240678/noah-ruggles",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4240678.png",
+         "alt": "Noah Ruggles"
+        },
+        "jersey": "95"
+       },
+       "stats": [
+        "2/3",
+        "66.7",
+        "48",
+        "5/5",
+        "11"
+       ]
+      }
+     ],
+     "totals": [
+      "2/3",
+      "66.7",
+      "48",
+      "5/5",
+      "11"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Ohio State Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4683851",
+        "uid": "s:20~l:23~a:4683851",
+        "guid": "d6808c39-0749-316d-9a85-a0450fddc0d2",
+        "firstName": "Jesse",
+        "lastName": "Mirco",
+        "displayName": "Jesse Mirco",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4683851/jesse-mirco",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4683851.png",
+         "alt": "Jesse Mirco"
+        },
+        "jersey": "29"
+       },
+       "stats": [
+        "5",
+        "217",
+        "43.4",
+        "0",
+        "0",
+        "50"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "217",
+      "43.4",
+      "0",
+      "0",
+      "50"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "61",
+    "uid": "s:20~l:23~t:61",
+    "slug": "georgia-bulldogs",
+    "location": "Georgia",
+    "name": "Bulldogs",
+    "abbreviation": "UGA",
+    "displayName": "Georgia Bulldogs",
+    "shortDisplayName": "Georgia",
+    "color": "CC0000",
+    "alternateColor": "2c2a29",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Georgia Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4259553",
+        "uid": "s:20~l:23~a:4259553",
+        "guid": "ec40484b-683c-470f-ceb6-c25b13d4f1be",
+        "firstName": "Stetson",
+        "lastName": "Bennett IV",
+        "displayName": "Stetson Bennett IV",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4259553/stetson-bennett-iv",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4259553.png",
+         "alt": "Stetson Bennett IV"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "23/34",
+        "398",
+        "11.7",
+        "3",
+        "1",
+        "75.2"
+       ]
+      }
+     ],
+     "totals": [
+      "23/34",
+      "398",
+      "11.7",
+      "3",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Georgia Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4427391",
+        "uid": "s:20~l:23~a:4427391",
+        "guid": "0fde8cae-1af4-258e-5663-b32f3799ec22",
+        "firstName": "Kenny",
+        "lastName": "McIntosh",
+        "displayName": "Kenny McIntosh",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4427391/kenny-mcintosh",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4427391.png",
+         "alt": "Kenny McIntosh"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "5",
+        "70",
+        "14.0",
+        "0",
+        "52"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429610",
+        "uid": "s:20~l:23~a:4429610",
+        "guid": "7bb5f853-fef9-3934-acd2-d90219cd0adc",
+        "firstName": "Daijun",
+        "lastName": "Edwards",
+        "displayName": "Daijun Edwards",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429610/daijun-edwards",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429610.png",
+         "alt": "Daijun Edwards"
+        },
+        "jersey": "30"
+       },
+       "stats": [
+        "8",
+        "58",
+        "7.3",
+        "0",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429012",
+        "uid": "s:20~l:23~a:4429012",
+        "guid": "24363910-a89f-38ff-86dc-07c1448f10b2",
+        "firstName": "Kendall",
+        "lastName": "Milton",
+        "displayName": "Kendall Milton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429012/kendall-milton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429012.png",
+         "alt": "Kendall Milton"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "3",
+        "26",
+        "8.7",
+        "1",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432665",
+        "uid": "s:20~l:23~a:4432665",
+        "guid": "bc4ba7ee-446b-36fd-9985-7fd2a94a98bc",
+        "firstName": "Brock",
+        "lastName": "Bowers",
+        "displayName": "Brock Bowers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432665/brock-bowers",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432665.png",
+         "alt": "Brock Bowers"
+        },
+        "jersey": "19"
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-6047",
+        "uid": "s:20~l:23~a:-6047",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "2",
+        "-2",
+        "-1.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4259553",
+        "uid": "s:20~l:23~a:4259553",
+        "guid": "ec40484b-683c-470f-ceb6-c25b13d4f1be",
+        "firstName": "Stetson",
+        "lastName": "Bennett IV",
+        "displayName": "Stetson Bennett IV",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4259553/stetson-bennett-iv",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4259553.png",
+         "alt": "Stetson Bennett IV"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "7",
+        "-18",
+        "-2.6",
+        "1",
+        "3"
+       ]
+      }
+     ],
+     "totals": [
+      "26",
+      "135",
+      "5.2",
+      "2",
+      "52"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Georgia Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4429105",
+        "uid": "s:20~l:23~a:4429105",
+        "guid": "bd366b59-14d6-31b5-ab70-4dfe01e8a0eb",
+        "firstName": "Arian",
+        "lastName": "Smith",
+        "displayName": "Arian Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429105/arian-smith",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429105.png",
+         "alt": "Arian Smith"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "3",
+        "129",
+        "43.0",
+        "1",
+        "76"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432665",
+        "uid": "s:20~l:23~a:4432665",
+        "guid": "bc4ba7ee-446b-36fd-9985-7fd2a94a98bc",
+        "firstName": "Brock",
+        "lastName": "Bowers",
+        "displayName": "Brock Bowers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432665/brock-bowers",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432665.png",
+         "alt": "Brock Bowers"
+        },
+        "jersey": "19"
+       },
+       "stats": [
+        "4",
+        "64",
+        "16.0",
+        "0",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4427391",
+        "uid": "s:20~l:23~a:4427391",
+        "guid": "0fde8cae-1af4-258e-5663-b32f3799ec22",
+        "firstName": "Kenny",
+        "lastName": "McIntosh",
+        "displayName": "Kenny McIntosh",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4427391/kenny-mcintosh",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4427391.png",
+         "alt": "Kenny McIntosh"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "5",
+        "56",
+        "11.2",
+        "1",
+        "25"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4597500",
+        "uid": "s:20~l:23~a:4597500",
+        "guid": "7a99e24c-33c2-30ae-b230-8d1fa8661841",
+        "firstName": "Adonai",
+        "lastName": "Mitchell",
+        "displayName": "Adonai Mitchell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4597500/adonai-mitchell",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4597500.png",
+         "alt": "Adonai Mitchell"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "3",
+        "43",
+        "14.3",
+        "1",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361778",
+        "uid": "s:20~l:23~a:4361778",
+        "guid": "36dfcd3a-28fc-4aae-8519-761b7c2b67ba",
+        "firstName": "Kearis",
+        "lastName": "Jackson",
+        "displayName": "Kearis Jackson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361778/kearis-jackson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361778.png",
+         "alt": "Kearis Jackson"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "1",
+        "35",
+        "35.0",
+        "0",
+        "35"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429019",
+        "uid": "s:20~l:23~a:4429019",
+        "guid": "21241c42-81ed-382c-a086-e60854335a25",
+        "firstName": "Marcus",
+        "lastName": "Rosemy-Jacksaint",
+        "displayName": "Marcus Rosemy-Jacksaint",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429019/marcus-rosemy-jacksaint",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429019.png",
+         "alt": "Marcus Rosemy-Jacksaint"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "2",
+        "34",
+        "17.0",
+        "0",
+        "28"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426341",
+        "uid": "s:20~l:23~a:4426341",
+        "guid": "5bbf96ae-de69-daca-47e3-6be67c4ba5fb",
+        "firstName": "Dominick",
+        "lastName": "Blaylock",
+        "displayName": "Dominick Blaylock",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426341/dominick-blaylock",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426341.png",
+         "alt": "Dominick Blaylock"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "1",
+        "20",
+        "20.0",
+        "0",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429610",
+        "uid": "s:20~l:23~a:4429610",
+        "guid": "7bb5f853-fef9-3934-acd2-d90219cd0adc",
+        "firstName": "Daijun",
+        "lastName": "Edwards",
+        "displayName": "Daijun Edwards",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429610/daijun-edwards",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429610.png",
+         "alt": "Daijun Edwards"
+        },
+        "jersey": "30"
+       },
+       "stats": [
+        "1",
+        "9",
+        "9.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430802",
+        "uid": "s:20~l:23~a:4430802",
+        "guid": "cc423765-e806-35e3-ae40-863502fa6122",
+        "firstName": "Darnell",
+        "lastName": "Washington",
+        "displayName": "Darnell Washington",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430802/darnell-washington",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430802.png",
+         "alt": "Darnell Washington"
+        },
+        "jersey": "0"
+       },
+       "stats": [
+        "1",
+        "9",
+        "9.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4612826",
+        "uid": "s:20~l:23~a:4612826",
+        "guid": "ea99dfb4-efbc-32ae-aefe-267c745f722b",
+        "firstName": "Ladd",
+        "lastName": "McConkey",
+        "displayName": "Ladd McConkey",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4612826/ladd-mcconkey",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4612826.png",
+         "alt": "Ladd McConkey"
+        },
+        "jersey": "84"
+       },
+       "stats": [
+        "2",
+        "-1",
+        "-0.5",
+        "0",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "23",
+      "398",
+      "17.3",
+      "3",
+      "76"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Georgia Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4259553",
+        "uid": "s:20~l:23~a:4259553",
+        "guid": "ec40484b-683c-470f-ceb6-c25b13d4f1be",
+        "firstName": "Stetson",
+        "lastName": "Bennett IV",
+        "displayName": "Stetson Bennett IV",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4259553/stetson-bennett-iv",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4259553.png",
+         "alt": "Stetson Bennett IV"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Georgia Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Georgia Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4361778",
+        "uid": "s:20~l:23~a:4361778",
+        "guid": "36dfcd3a-28fc-4aae-8519-761b7c2b67ba",
+        "firstName": "Kearis",
+        "lastName": "Jackson",
+        "displayName": "Kearis Jackson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361778/kearis-jackson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361778.png",
+         "alt": "Kearis Jackson"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "2",
+        "50",
+        "25.0",
+        "27",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "50",
+      "25.0",
+      "27",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Georgia Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4361778",
+        "uid": "s:20~l:23~a:4361778",
+        "guid": "36dfcd3a-28fc-4aae-8519-761b7c2b67ba",
+        "firstName": "Kearis",
+        "lastName": "Jackson",
+        "displayName": "Kearis Jackson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361778/kearis-jackson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361778.png",
+         "alt": "Kearis Jackson"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "1",
+        "22",
+        "22.0",
+        "22",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "22",
+      "22.0",
+      "22",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Georgia Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4379410",
+        "uid": "s:20~l:23~a:4379410",
+        "guid": "1e251526-0d0c-a37f-12d2-9816ac9a6d5d",
+        "firstName": "Jack",
+        "lastName": "Podlesny",
+        "displayName": "Jack Podlesny",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4379410/jack-podlesny",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4379410.png",
+         "alt": "Jack Podlesny"
+        },
+        "jersey": "96"
+       },
+       "stats": [
+        "2/4",
+        "50.0",
+        "32",
+        "4/4",
+        "10"
+       ]
+      }
+     ],
+     "totals": [
+      "2/4",
+      "50.0",
+      "32",
+      "4/4",
+      "10"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Georgia Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4799994",
+        "uid": "s:20~l:23~a:4799994",
+        "guid": "95d1bddc-f621-3d4f-85be-bbcd6feb9422",
+        "firstName": "Brett",
+        "lastName": "Thorson",
+        "displayName": "Brett Thorson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4799994/brett-thorson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4799994.png",
+         "alt": "Brett Thorson"
+        },
+        "jersey": "92"
+       },
+       "stats": [
+        "2",
+        "89",
+        "44.5",
+        "0",
+        "1",
+        "52"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "89",
+      "44.5",
+      "0",
+      "1",
+      "52"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "194",
+   "description": "4 plays, 4 yards, 1:49",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Jack Podlesny kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "C.J. Stroud pass complete to Marvin Harrison Jr. for 11 yds to the OhSt 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Dallan Hayden run for 3 yds to the OhSt 39",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:26",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "C.J. Stroud pass incomplete to Marvin Harrison Jr.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "13:56",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "C.J. Stroud sacked by Smael Mondon Jr. for a loss of 10 yards to the OhSt 29",
+     "type": "Sack",
+     "period": 1,
+     "clock": "13:52",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "194"
+     },
+     "yards": -10
+    },
+    {
+     "text": "Jesse Mirco punt for 45 yds, fair catch by Kearis Jackson at the Geo 26",
+     "type": "Punt",
+     "period": 1,
+     "clock": "13:11",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "7 plays, 45 yards, 2:40",
+   "result": "Missed FG",
+   "start": {
+    "period": 1,
+    "clock": "13:11",
+    "yardLine": 26,
+    "text": "UGA 26"
+   },
+   "plays": [
+    {
+     "text": "Stetson Bennett pass complete to Adonai Mitchell for 11 yds to the Geo 37 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "13:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "61"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Stetson Bennett pass complete to Marcus Rosemy-Jacksaint for 6 yds to the Geo 43",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "12:33",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "61"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Stetson Bennett pass complete to Adonai Mitchell for 22 yds to the OhSt 35 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "11:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "61"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Stetson Bennett pass incomplete to Adonai Mitchell",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "11:36",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stetson Bennett pass complete to Darnell Washington for 9 yds to the OhSt 26",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "11:24",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "61"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Stetson Bennett run for a loss of 3 yards to the OhSt 29",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:12",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "61"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Jack Podlesny 47 yd FG MISSED",
+     "type": "Field Goal Missed",
+     "period": 1,
+     "clock": "10:31",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "61"
+     },
+     "yards": 47
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "4 plays, 71 yards, 2:15",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "10:31",
+    "yardLine": 71,
+    "text": "OSU 29"
+   },
+   "plays": [
+    {
+     "text": "C.J. Stroud pass complete to Marvin Harrison Jr. for 24 yds to the Geo 47 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "10:25",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "194"
+     },
+     "yards": 24
+    },
+    {
+     "text": "C.J. Stroud pass complete to Emeka Egbuka for 13 yds to the Geo 34 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "9:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "194"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Dallan Hayden run for 3 yds to the Geo 31",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:01",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Marvin Harrison Jr. 31 Yd pass from C.J. Stroud (Noah Ruggles Kick)",
+     "type": "Passing Touchdown",
+     "period": 1,
+     "clock": "8:16",
+     "home": 0,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "194"
+     },
+     "yards": 31
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "8 plays, 75 yards, 5:01",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "8:16",
+    "yardLine": 25,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "8:16",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stetson Bennett pass complete to Ladd McConkey for a loss of 7 yards to the Geo 18",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "8:06",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": -7
+    },
+    {
+     "text": "Stetson Bennett pass complete to Kenny McIntosh for 7 yds to the Geo 25",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "7:26",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "61"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Stetson Bennett pass complete to Dominick Blaylock for 20 yds to the Geo 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "6:48",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Daijun Edwards run for 2 yds to the Geo 47",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:10",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "61"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Daijun Edwards run for 18 yds to the OhSt 35 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:26",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "61"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Stetson Bennett pass complete to Brock Bowers for 17 yds to the OhSt 18 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "4:41",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "61"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Stetson Bennett sacked by Steele Chambers and Taron Vincent for a loss of 7 yards to the OhSt 25",
+     "type": "Sack",
+     "period": 1,
+     "clock": "3:59",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "61"
+     },
+     "yards": -7
+    },
+    {
+     "text": "Kenny McIntosh 25 Yd pass from Stetson Bennett (Jack Podlesny Kick)",
+     "type": "Passing Touchdown",
+     "period": 1,
+     "clock": "3:15",
+     "home": 7,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "61"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "11 plays, 75 yards, 5:45",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "3:15",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Jack Podlesny kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "3:15",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Xavier Johnson run for 7 yds to the OhSt 32",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:09",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Miyan Williams run for 2 yds to the OhSt 34",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:40",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Miyan Williams run for 4 yds to the OhSt 38 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:56",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "C.J. Stroud pass complete to Emeka Egbuka for 2 yds to the OhSt 40",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "1:16",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "C.J. Stroud pass complete to Cade Stover for 7 yds to the OhSt 47",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "0:53",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "C.J. Stroud pass complete to Emeka Egbuka for 13 yds to the Geo 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "0:14",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "194"
+     },
+     "yards": 13
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 53,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "C.J. Stroud pass complete to Marvin Harrison Jr. for 24 yds Marvin Harrison Jr. fumbled, recovered by OhSt",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "14:45",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "194"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Dallan Hayden run for 5 yds to the Geo 11",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:15",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "C.J. Stroud run for a loss of 1 yard to the Geo 12",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:28",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "194"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Stroud, C.J. pass incomplete to Egbuka, Emeka, PENALTY GEORGIA pass interference 10 yards to the GEORGIA2, NO PLAY, 1ST DOWN OHIOST.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "12:41",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "194"
+     },
+     "yards": 10
+    },
+    {
+     "text": "C.J. Stroud pass incomplete to Marvin Harrison Jr.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "12:36",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OHIO ST, clock 12:36",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "12:36",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Miyan Williams 2 Yd Run (Noah Ruggles Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "12:30",
+     "home": 7,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "194"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "1 play, 0 yards, 0:10",
+   "result": "Interception",
+   "start": {
+    "period": 2,
+    "clock": "12:30",
+    "yardLine": 25,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "12:30",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stetson Bennett pass intercepted Steele Chambers return for 15 yds to the Geo 30",
+     "type": "Pass Interception Return",
+     "period": 2,
+     "clock": "12:20",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, 30 yards, 1:24",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "12:20",
+    "yardLine": 30,
+    "text": "UGA 30"
+   },
+   "plays": [
+    {
+     "text": "C.J. Stroud pass complete to Julian Fleming for 13 yds to the Geo 17 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "12:13",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "194"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Dallan Hayden run for 1 yd to the Geo 16",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:38",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Marvin Harrison Jr. 16 Yd pass from C.J. Stroud (Noah Ruggles Kick)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "10:56",
+     "home": 7,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "194"
+     },
+     "yards": 16
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "4 plays, 75 yards, 1:40",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "10:56",
+    "yardLine": 25,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "10:56",
+     "home": 7,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Daijun Edwards run for 21 yds to the Geo 46 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:49",
+     "home": 7,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Stetson Bennett run for 1 yd to the Geo 47 GEORGIA Penalty, Illegal Forward Pass (-5 Yards) to the Geo 42",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:07",
+     "home": 7,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 54,
+      "team": "61"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Stetson Bennett pass complete to Arian Smith for 47 yds to the OhSt 11 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "9:59",
+     "home": 7,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "61"
+     },
+     "yards": 47
+    },
+    {
+     "text": "Kendall Milton 11 Yd Run (Jack Podlesny Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "9:16",
+     "home": 14,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "61"
+     },
+     "yards": 11
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, -6 yards, 1:35",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "9:16",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Jack Podlesny kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "9:16",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Emeka Egbuka run for 3 yds to the OhSt 28",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:07",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "C.J. Stroud pass incomplete to Marvin Harrison Jr.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "8:36",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "C.J. Stroud sacked by Mykel Williams for a loss of 9 yards to the OhSt 19",
+     "type": "Sack",
+     "period": 2,
+     "clock": "8:29",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "194"
+     },
+     "yards": -9
+    },
+    {
+     "text": "Jesse Mirco punt for 43 yds, fair catch by Kearis Jackson at the Geo 38",
+     "type": "Punt",
+     "period": 2,
+     "clock": "7:41",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 16,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "3 plays, 62 yards, 1:34",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "7:41",
+    "yardLine": 38,
+    "text": "UGA 38"
+   },
+   "plays": [
+    {
+     "text": "Kenny McIntosh run for 52 yds to the OhSt 10 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:33",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "61"
+     },
+     "yards": 52
+    },
+    {
+     "text": "Daijun Edwards run for 7 yds to the OhSt 3",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:46",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "61"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Stetson Bennett 3 Yd Run (Jack Podlesny Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "6:07",
+     "home": 21,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "61"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, 4 yards, 1:55",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "6:07",
+    "yardLine": 74,
+    "text": "OSU 26"
+   },
+   "plays": [
+    {
+     "text": "Jack Podlesny kickoff for 54 yds , Xavier Johnson return for 15 yds to the OhSt 26",
+     "type": "Kickoff Return (Offense)",
+     "period": 2,
+     "clock": "6:07",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 15
+    },
+    {
+     "text": "C.J. Stroud pass complete to Joe Royer for 9 yds to the OhSt 35",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "5:57",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "C.J. Stroud pass incomplete to Emeka Egbuka",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "5:21",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dallan Hayden run for no gain to the OhSt 35",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:15",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OHIO ST, clock 04:28",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "4:28",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "OHIO ST Penalty, Illegal Motion (-5 Yards) to the OhSt 30",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "4:24",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Jesse Mirco punt for 37 yds, fair catch by Kearis Jackson at the Geo 33",
+     "type": "Punt",
+     "period": 2,
+     "clock": "4:12",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "8 plays, 53 yards, 2:28",
+   "result": "Field Goal",
+   "start": {
+    "period": 2,
+    "clock": "4:12",
+    "yardLine": 33,
+    "text": "UGA 33"
+   },
+   "plays": [
+    {
+     "text": "Kenny McIntosh run for 4 yds to the Geo 37",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:02",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "61"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Stetson Bennett pass incomplete to Adonai Mitchell",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "3:50",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stetson Bennett pass complete to Marcus Rosemy-Jacksaint for 28 yds to the OhSt 35 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "3:41",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "61"
+     },
+     "yards": 28
+    },
+    {
+     "text": "Kendall Milton run for 15 yds to the OhSt 20 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:10",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "61"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Kendall Milton run for no gain to the OhSt 20",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:29",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stetson Bennett pass incomplete to Daijun Edwards",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:56",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stetson Bennett pass complete to Ladd McConkey for 6 yds to the OhSt 14",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:49",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "61"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout OHIO ST, clock 01:49",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "1:49",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout GEORGIA, clock 01:49",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "1:49",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jack Podlesny 32 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "1:44",
+     "home": 24,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "61"
+     },
+     "yards": 32
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "4 plays, 75 yards, 0:55",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "1:44",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Jack Podlesny kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "1:44",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "C.J. Stroud pass complete to Xavier Johnson for 6 yds to the OhSt 31",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:35",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "C.J. Stroud pass complete to Emeka Egbuka for 19 yds to the 50 yard line for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:19",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "194"
+     },
+     "yards": 19
+    },
+    {
+     "text": "C.J. Stroud pass complete to Julian Fleming for 13 yds to the Geo 37 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:06",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "194"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Xavier Johnson 37 Yd pass from C.J. Stroud (Noah Ruggles Kick)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "0:49",
+     "home": 24,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "194"
+     },
+     "yards": 37
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "3 plays, -1 yard, 0:49",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:49",
+    "yardLine": 25,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "0:49",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stetson Bennett pass incomplete to Kearis Jackson",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:46",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stetson Bennett pass incomplete to Ladd McConkey",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:40",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TEAM run for a loss of 1 yard to the Geo 24",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:36",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": -1
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "3 plays, 4 yards, 1:04",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 29,
+    "text": "UGA 29"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 63 yds , Kearis Jackson return for 27 yds to the Geo 29",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "15:00",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Kenny McIntosh run for 4 yds to the Geo 33",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:43",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "61"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Stetson Bennett pass incomplete to Brock Bowers",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "14:07",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stetson Bennett pass incomplete to Adonai Mitchell",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "14:03",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brett Thorson punt for 37 yds, fair catch by Emeka Egbuka at the OhSt 30",
+     "type": "Punt",
+     "period": 3,
+     "clock": "13:56",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "6 plays, 70 yards, 3:19",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "13:56",
+    "yardLine": 70,
+    "text": "OSU 30"
+   },
+   "plays": [
+    {
+     "text": "C.J. Stroud pass complete to Julian Fleming for 25 yds to the Geo 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "13:44",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "194"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Xavier Johnson run for 8 yds to the Geo 37",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:05",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "194"
+     },
+     "yards": 8
+    },
+    {
+     "text": "C.J. Stroud pass complete to Emeka Egbuka for 19 yds to the Geo 18 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "12:31",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "194"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Xavier Johnson run for 6 yds to the Geo 12",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:53",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Xavier Johnson run for 2 yds to the Geo 10",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:13",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Emeka Egbuka 10 Yd pass from C.J. Stroud (Noah Ruggles Kick)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "10:37",
+     "home": 24,
+     "away": 35,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "194"
+     },
+     "yards": 10
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "4 plays, 13 yards, 2:22",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "10:37",
+    "yardLine": 25,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "10:37",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kenny McIntosh run for 10 yds to the Geo 35 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:30",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Kenny McIntosh run for no gain to the Geo 35",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:50",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Daijun Edwards run for 3 yds to the Geo 38",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:05",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Stetson Bennett pass incomplete to Kearis Jackson",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:27",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brett Thorson punt for 52 yds, fair catch by Emeka Egbuka at the OhSt 10",
+     "type": "Punt",
+     "period": 3,
+     "clock": "8:15",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, -6 yards, 2:08",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "8:15",
+    "yardLine": 90,
+    "text": "OSU 10"
+   },
+   "plays": [
+    {
+     "text": "Emeka Egbuka run for 3 yds to the OhSt 13",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:08",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 90,
+      "yardsToEndzone": 90,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "C.J. Stroud sacked by Javon Bullard for a loss of 5 yards to the OhSt 8",
+     "type": "Sack",
+     "period": 3,
+     "clock": "7:34",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 87,
+      "yardsToEndzone": 87,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "OHIO ST Penalty, Substitution Infraction (-4 Yards) to the OhSt 4",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "6:49",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 92,
+      "yardsToEndzone": 92,
+      "team": "194"
+     },
+     "yards": -4
+    },
+    {
+     "text": "C.J. Stroud pass incomplete to Marvin Harrison Jr.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "6:21",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 16,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jesse Mirco punt for 50 yds , Kearis Jackson returns for 22 yds to the OhSt 32",
+     "type": "Punt",
+     "period": 3,
+     "clock": "6:07",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 16,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "194"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "4 plays, -2 yards, 2:17",
+   "result": "Missed FG",
+   "start": {
+    "period": 3,
+    "clock": "6:07",
+    "yardLine": 68,
+    "text": "OSU 32"
+   },
+   "plays": [
+    {
+     "text": "Daijun Edwards run for 2 yds to the OhSt 30",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:01",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "61"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Daijun Edwards run for 1 yd to the OhSt 29",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:20",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "61"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Stetson Bennett sacked by Zach Harrison and Javontae Jean-Baptiste for a loss of 5 yards to the OhSt 34",
+     "type": "Sack",
+     "period": 3,
+     "clock": "4:37",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "61"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Jack Podlesny 52 yd FG MISSED",
+     "type": "Field Goal Missed",
+     "period": 3,
+     "clock": "3:50",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 12,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "61"
+     },
+     "yards": 52
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "7 plays, 59 yards, 3:19",
+   "result": "Field Goal",
+   "start": {
+    "period": 3,
+    "clock": "3:50",
+    "yardLine": 66,
+    "text": "OSU 34"
+   },
+   "plays": [
+    {
+     "text": "Stroud, C.J. pass complete to Egbuka, Emeka for 3 yards to the OHIOST37, PENALTY OHIOST holding 10 yards to the OHIOST24, NO PLAY.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "3:50",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "194"
+     },
+     "yards": -10
+    },
+    {
+     "text": "Stroud, C.J. pass incomplete to Harrison Jr., Marvin, PENALTY GEORGIA pass interference 15 yards to the OHIOST39, NO PLAY, 1ST DOWN OHIOST.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "3:16",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 20,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "194"
+     },
+     "yards": 15
+    },
+    {
+     "text": "C.J. Stroud run for 7 yds to the OhSt 46",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:07",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Dallan Hayden run for 17 yds to the Geo 37 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:29",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "194"
+     },
+     "yards": 17
+    },
+    {
+     "text": "C.J. Stroud pass complete to Emeka Egbuka for 27 yds to the Geo 10 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "1:55",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "194"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Dallan Hayden run for 3 yds to the Geo 7",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:13",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "C.J. Stroud pass incomplete to Julian Fleming",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "0:43",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "C.J. Stroud pass incomplete to Marvin Harrison Jr.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "0:35",
+     "home": 24,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Noah Ruggles 25 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "0:31",
+     "home": 24,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "194"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "12 plays, 62 yards, 5:17",
+   "result": "Field Goal",
+   "start": {
+    "period": 3,
+    "clock": "0:31",
+    "yardLine": 25,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "0:31",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stetson Bennett pass complete to Kenny McIntosh for 17 yds to the Geo 42 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:18",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 17
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stetson Bennett pass complete to Arian Smith for 6 yds to the Geo 48",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "14:50",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "61"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Stetson Bennett pass complete to Daijun Edwards for 9 yds to the OhSt 43 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "14:07",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "61"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Stetson Bennett pass complete to Brock Bowers for 26 yds to the OhSt 17 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "13:54",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "61"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Stetson Bennett run for 3 yds to the OhSt 14",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:35",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "61"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Brock Bowers run for 1 yd to the OhSt 13",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:58",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "61"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Stetson Bennett pass incomplete to Adonai Mitchell",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "12:15",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stetson Bennett pass complete to Brock Bowers for 6 yds to the OhSt 7 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "12:10",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "61"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Daijun Edwards run for 4 yds to the OhSt 3",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:51",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "61"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Stetson Bennett run for a loss of 10 yards to the OhSt 13 Stetson Bennett fumbled, recovered by Geo Ladd McConkey",
+     "type": "Fumble Recovery (Own)",
+     "period": 4,
+     "clock": "11:08",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "61"
+     },
+     "yards": -10
+    },
+    {
+     "text": "Stetson Bennett pass incomplete to Ladd McConkey",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "10:19",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jack Podlesny 31 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "10:14",
+     "home": 27,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "61"
+     },
+     "yards": 31
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, 9 yards, 1:23",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "10:14",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Jack Podlesny kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "10:14",
+     "home": 27,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 16,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Xavier Johnson run for 3 yds to the OhSt 28",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:07",
+     "home": 27,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "C.J. Stroud pass incomplete to Emeka Egbuka",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "9:44",
+     "home": 27,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "C.J. Stroud run for 6 yds to the OhSt 34",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:30",
+     "home": 27,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout GEORGIA, clock 08:58",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "8:58",
+     "home": 27,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jesse Mirco punt for 42 yds, fair catch by Kearis Jackson at the Geo 24",
+     "type": "Punt",
+     "period": 4,
+     "clock": "8:51",
+     "home": 27,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "1 play, 76 yards, 0:10",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "8:51",
+    "yardLine": 24,
+    "text": "UGA 24"
+   },
+   "plays": [
+    {
+     "text": "Arian Smith 76 Yd pass from Stetson Bennett (Stetson Bennett Pass to Ladd McConkey for Two-Point Conversion)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "8:41",
+     "home": 35,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "61"
+     },
+     "yards": 76
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "11 plays, 45 yards, 5:58",
+   "result": "Field Goal",
+   "start": {
+    "period": 4,
+    "clock": "8:41",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Jack Podlesny kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "8:41",
+     "home": 35,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "C.J. Stroud pass complete to Julian Fleming for 8 yds to the OhSt 33",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "8:34",
+     "home": 35,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Dallan Hayden run for 12 yds to the OhSt 45 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:55",
+     "home": 35,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "194"
+     },
+     "yards": 12
+    },
+    {
+     "text": "C.J. Stroud run for 4 yds to the OhSt 49",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:14",
+     "home": 35,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "C.J. Stroud run for 17 yds to the Geo 34 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:27",
+     "home": 35,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "194"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Xavier Johnson run for 2 yds to the Geo 32",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:05",
+     "home": 35,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "C.J. Stroud pass complete to Xavier Johnson for no gain to the Geo 32",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "5:44",
+     "home": 35,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "C.J. Stroud pass complete to Emeka Egbuka for 9 yds to the Geo 23 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "5:09",
+     "home": 35,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Timeout OHIO ST, clock 04:26",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "4:26",
+     "home": 35,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "C.J. Stroud run for 5 yds to the Geo 18",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:18",
+     "home": 35,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "C.J. Stroud sacked by Jamon Dumas-Johnson for a loss of 12 yards to the Geo 30",
+     "type": "Sack",
+     "period": 4,
+     "clock": "3:40",
+     "home": 35,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "194"
+     },
+     "yards": -12
+    },
+    {
+     "text": "C.J. Stroud pass incomplete to Joe Royer",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "2:49",
+     "home": 35,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 17,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Noah Ruggles 48 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "2:43",
+     "home": 35,
+     "away": 41,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "194"
+     },
+     "yards": 48
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "5 plays, 72 yards, 1:49",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "2:43",
+    "yardLine": 28,
+    "text": "UGA 28"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 60 yds , Kearis Jackson return for 23 yds to the Geo 28",
+     "type": "Kickoff Return (Offense)",
+     "period": 4,
+     "clock": "2:43",
+     "home": 35,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 23
+    },
+    {
+     "text": "Stetson Bennett pass complete to Kenny McIntosh for 2 yds to the Geo 30",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:25",
+     "home": 35,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "61"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Stetson Bennett pass complete to Brock Bowers for 15 yds to the Geo 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:00",
+     "home": 35,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "61"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Bennett, Stetson pass incomplete to McConkey, Ladd, PENALTY OHIOST offside 5 yards to the 50 yardline, NO PLAY.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "1:49",
+     "home": 35,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Stetson Bennett pass complete to Kearis Jackson for 35 yds to the OhSt 15 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:42",
+     "home": 35,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 5,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "61"
+     },
+     "yards": 35
+    },
+    {
+     "text": "Stetson Bennett pass complete to Kenny McIntosh for 5 yds to the OhSt 10",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:28",
+     "home": 35,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Adonai Mitchell 10 Yd pass from Stetson Bennett (Jack Podlesny Kick)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "0:54",
+     "home": 42,
+     "away": 41,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "61"
+     },
+     "yards": 10
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "7 plays, 43 yards, 0:51",
+   "result": "Missed FG",
+   "start": {
+    "period": 4,
+    "clock": "0:54",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Jack Podlesny kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:54",
+     "home": 42,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "C.J. Stroud run for 5 yds to the OhSt 30",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:42",
+     "home": 42,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "C.J. Stroud pass complete to Julian Fleming for 12 yds to the OhSt 42 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:39",
+     "home": 42,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "194"
+     },
+     "yards": 12
+    },
+    {
+     "text": "C.J. Stroud run for 27 yds to the Geo 31 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:28",
+     "home": 42,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "194"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Timeout GEORGIA, clock 00:24",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:24",
+     "home": 42,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dallan Hayden run for a loss of 1 yard to the Geo 32",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:19",
+     "home": 42,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "194"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Timeout OHIO ST, clock 00:19",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:19",
+     "home": 42,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "C.J. Stroud pass incomplete to Xavier Johnson",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:15",
+     "home": 42,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "C.J. Stroud pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:08",
+     "home": 42,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout GEORGIA, clock 00:08",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:08",
+     "home": 42,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Noah Ruggles 50 yd FG MISSED",
+     "type": "Field Goal Missed",
+     "period": 4,
+     "clock": "0:03",
+     "home": 42,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "194"
+     },
+     "yards": 50
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "1 play, -16 yards, 0:03",
+   "result": "End of Game",
+   "start": {
+    "period": 4,
+    "clock": "0:03",
+    "yardLine": 32,
+    "text": "UGA 32"
+   },
+   "plays": [
+    {
+     "text": "GEORGIA Penalty, Unsportsmanlike Conduct (-15 Yards) to the Geo 17",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:03",
+     "home": 42,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "61"
+     },
+     "yards": -15
+    },
+    {
+     "text": "TEAM run for a loss of 1 yard to the Geo 16",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:00",
+     "home": 42,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 25,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "61"
+     },
+     "yards": -1
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Game",
+     "period": 4,
+     "clock": "0:00",
+     "home": 42,
+     "away": 41,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 25,
+      "yardLine": 0,
+      "yardsToEndzone": 83,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "61": [],
+  "194": []
+ }
+}

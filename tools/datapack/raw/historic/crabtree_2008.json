@@ -1,0 +1,5333 @@
+{
+ "id": "crabtree_2008",
+ "event": "283062641",
+ "date": "2008-11-02T00:00Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "2641",
+   "homeAway": "home",
+   "score": "39",
+   "team": "Texas Tech Red Raiders"
+  },
+  {
+   "id": "251",
+   "homeAway": "away",
+   "score": "33",
+   "team": "Texas Longhorns"
+  }
+ ],
+ "venue": "Galaxy Stadium",
+ "attendance": 56333,
+ "boxscore": [
+  {
+   "team": {
+    "id": "251",
+    "uid": "s:20~l:23~t:251",
+    "slug": "texas-longhorns",
+    "location": "Texas",
+    "name": "Longhorns",
+    "abbreviation": "TEX",
+    "displayName": "Texas Longhorns",
+    "shortDisplayName": "Texas",
+    "color": "af5c37",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Texas Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "175772",
+        "uid": "s:20~l:23~a:175772",
+        "guid": "2bb91653-9945-6ee0-519c-e02e85530450",
+        "firstName": "Colt",
+        "lastName": "McCoy",
+        "displayName": "Colt McCoy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/175772/colt-mccoy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "20/34",
+        "294",
+        "8.6",
+        "2",
+        "1",
+        "62.0"
+       ]
+      }
+     ],
+     "totals": [
+      "20/34",
+      "294",
+      "8.6",
+      "2",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Texas Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "232197",
+        "uid": "s:20~l:23~a:232197",
+        "guid": "1f1ca556-9bf7-d6e3-c5b1-f3c0047edbbf",
+        "firstName": "Fozzy",
+        "lastName": "Whittaker",
+        "displayName": "Fozzy Whittaker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232197/fozzy-whittaker",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "42",
+        "7.0",
+        "0",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "175772",
+        "uid": "s:20~l:23~a:175772",
+        "guid": "2bb91653-9945-6ee0-519c-e02e85530450",
+        "firstName": "Colt",
+        "lastName": "McCoy",
+        "displayName": "Colt McCoy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/175772/colt-mccoy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "13",
+        "16",
+        "1.2",
+        "0",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "162408",
+        "uid": "s:20~l:23~a:162408",
+        "guid": "2881330f-9f3e-10f1-008c-1d33adfd647a",
+        "firstName": "Chris",
+        "lastName": "Ogbonnaya",
+        "displayName": "Chris Ogbonnaya",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/162408/chris-ogbonnaya",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "14",
+        "2.3",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "183441",
+        "uid": "s:20~l:23~a:183441",
+        "guid": "bc6e0093-25ec-af53-a72d-8c715885e8f1",
+        "firstName": "Vondrell",
+        "lastName": "McGee",
+        "displayName": "Vondrell McGee",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/183441/vondrell-mcgee",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "8",
+        "2.7",
+        "1",
+        "4"
+       ]
+      }
+     ],
+     "totals": [
+      "28",
+      "80",
+      "2.9",
+      "1",
+      "27"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Texas Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "236801",
+        "uid": "s:20~l:23~a:236801",
+        "guid": "7af503f2-23a8-5bab-1aa5-b07f68db88af",
+        "firstName": "Malcolm",
+        "lastName": "Williams",
+        "displayName": "Malcolm Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/236801/malcolm-williams",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "182",
+        "45.5",
+        "2",
+        "91"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "162413",
+        "uid": "s:20~l:23~a:162413",
+        "guid": "5d54d631-d159-c8d4-0a3c-437c5e8ec32f",
+        "firstName": "Jordan",
+        "lastName": "Shipley",
+        "displayName": "Jordan Shipley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/162413/jordan-shipley",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "42",
+        "7.0",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "236668",
+        "uid": "s:20~l:23~a:236668",
+        "guid": "2465dde7-772f-9c8e-391f-58a9de2cf5b3",
+        "firstName": "Brandon",
+        "lastName": "Collins",
+        "displayName": "Brandon Collins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/236668/brandon-collins",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "25",
+        "12.5",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "162408",
+        "uid": "s:20~l:23~a:162408",
+        "guid": "2881330f-9f3e-10f1-008c-1d33adfd647a",
+        "firstName": "Chris",
+        "lastName": "Ogbonnaya",
+        "displayName": "Chris Ogbonnaya",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/162408/chris-ogbonnaya",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "20",
+        "6.7",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "236718",
+        "uid": "s:20~l:23~a:236718",
+        "guid": "da60ff2f-a778-25a9-b936-31b3038275b8",
+        "firstName": "James",
+        "lastName": "Kirkendoll",
+        "displayName": "James Kirkendoll",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/236718/james-kirkendoll",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "10",
+        "10.0",
+        "0",
+        "10"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "377926",
+        "uid": "s:20~l:23~a:377926",
+        "guid": "020066e4-658a-c1a5-6ee5-9a6fdcc8d7ad",
+        "firstName": "Dan",
+        "lastName": "Buckner",
+        "displayName": "Dan Buckner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/377926/dan-buckner",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "7",
+        "7.0",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "232197",
+        "uid": "s:20~l:23~a:232197",
+        "guid": "1f1ca556-9bf7-d6e3-c5b1-f3c0047edbbf",
+        "firstName": "Fozzy",
+        "lastName": "Whittaker",
+        "displayName": "Fozzy Whittaker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232197/fozzy-whittaker",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "175767",
+        "uid": "s:20~l:23~a:175767",
+        "guid": "b9daa696-5221-b792-f6c4-33c23b93fd86",
+        "firstName": "Quan",
+        "lastName": "Cosby",
+        "displayName": "Quan Cosby",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/175767/quan-cosby",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "3",
+        "1.5",
+        "0",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "20",
+      "294",
+      "14.7",
+      "2",
+      "91"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Texas Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Texas Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Texas Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "162413",
+        "uid": "s:20~l:23~a:162413",
+        "guid": "5d54d631-d159-c8d4-0a3c-437c5e8ec32f",
+        "firstName": "Jordan",
+        "lastName": "Shipley",
+        "displayName": "Jordan Shipley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/162413/jordan-shipley",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "45",
+        "22.5",
+        "45",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "45",
+      "45.0",
+      "45",
+      "1"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Texas Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "183437",
+        "uid": "s:20~l:23~a:183437",
+        "guid": "11126c4c-31c0-95d2-3471-576621b1f1cd",
+        "firstName": "Hunter",
+        "lastName": "Lawrence",
+        "displayName": "Hunter Lawrence",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/183437/hunter-lawrence",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "43",
+        "3/3",
+        "9"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "65",
+      "3/3",
+      "9"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Texas Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "377938",
+        "uid": "s:20~l:23~a:377938",
+        "guid": "74d02bd6-921c-484d-94fa-0bccc61e3212",
+        "firstName": "Justin",
+        "lastName": "Tucker",
+        "displayName": "Justin Tucker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/377938/justin-tucker",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "227",
+        "56.8",
+        "0",
+        "0",
+        "67"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "175772",
+        "uid": "s:20~l:23~a:175772",
+        "guid": "2bb91653-9945-6ee0-519c-e02e85530450",
+        "firstName": "Colt",
+        "lastName": "McCoy",
+        "displayName": "Colt McCoy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/175772/colt-mccoy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "25",
+        "25.0",
+        "0",
+        "0",
+        "25"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "252",
+      "50.4",
+      "0",
+      "0",
+      "67"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "2641",
+    "uid": "s:20~l:23~t:2641",
+    "slug": "texas-tech-red-raiders",
+    "location": "Texas Tech",
+    "name": "Red Raiders",
+    "abbreviation": "TTU",
+    "displayName": "Texas Tech Red Raiders",
+    "shortDisplayName": "Texas Tech",
+    "color": "da291c",
+    "alternateColor": "000000",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2641.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Texas Tech Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "160425",
+        "uid": "s:20~l:23~a:160425",
+        "guid": "5476d53b-0fb2-af3c-3ddf-4893be55a238",
+        "firstName": "Graham",
+        "lastName": "Harrell",
+        "displayName": "Graham Harrell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/160425/graham-harrell",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "36/53",
+        "474",
+        "8.9",
+        "2",
+        "0",
+        "89.6"
+       ]
+      }
+     ],
+     "totals": [
+      "36/53",
+      "474",
+      "8.9",
+      "2",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Texas Tech Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "160444",
+        "uid": "s:20~l:23~a:160444",
+        "guid": "55fd4aab-4c2a-98f5-6ded-100c9462fe9e",
+        "firstName": "Shannon",
+        "lastName": "Woods",
+        "displayName": "Shannon Woods",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/160444/shannon-woods",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "15",
+        "71",
+        "4.7",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "184839",
+        "uid": "s:20~l:23~a:184839",
+        "guid": "8a2b8c99-bb60-8a8d-4213-b43b029017fc",
+        "firstName": "Baron",
+        "lastName": "Batch",
+        "displayName": "Baron Batch",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/184839/baron-batch",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10",
+        "51",
+        "5.1",
+        "1",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "160425",
+        "uid": "s:20~l:23~a:160425",
+        "guid": "5476d53b-0fb2-af3c-3ddf-4893be55a238",
+        "firstName": "Graham",
+        "lastName": "Harrell",
+        "displayName": "Graham Harrell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/160425/graham-harrell",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "-17",
+        "-5.7",
+        "0",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "28",
+      "105",
+      "3.8",
+      "1",
+      "16"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Texas Tech Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "178607",
+        "uid": "s:20~l:23~a:178607",
+        "guid": "13663796-7a03-17a9-42a0-5d0f7d99597f",
+        "firstName": "Edward",
+        "lastName": "Britton",
+        "displayName": "Edward Britton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/178607/edward-britton",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "7",
+        "139",
+        "19.9",
+        "0",
+        "46"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "184845",
+        "uid": "s:20~l:23~a:184845",
+        "guid": "e862a054-d266-6a0e-07f7-766a6053b381",
+        "firstName": "Michael",
+        "lastName": "Crabtree",
+        "displayName": "Michael Crabtree",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/184845/michael-crabtree",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10",
+        "127",
+        "12.7",
+        "1",
+        "28"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "241306",
+        "uid": "s:20~l:23~a:241306",
+        "guid": "a9588d2d-f415-ddbe-f893-20ca1c71bdf0",
+        "firstName": "Detron",
+        "lastName": "Lewis",
+        "displayName": "Detron Lewis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/241306/detron-lewis",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "58",
+        "11.6",
+        "0",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "242053",
+        "uid": "s:20~l:23~a:242053",
+        "guid": "57450990-727e-4c04-88da-443461b02a22",
+        "firstName": "Tramain",
+        "lastName": "Swindall",
+        "displayName": "Tramain Swindall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/242053/tramain-swindall",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "52",
+        "26.0",
+        "0",
+        "29"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "160438",
+        "uid": "s:20~l:23~a:160438",
+        "guid": "dcb2d9f6-4d33-afe9-8dfb-2cb4ad75b35b",
+        "firstName": "Eric",
+        "lastName": "Morris",
+        "displayName": "Eric Morris",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/160438/eric-morris",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/160438.png",
+         "alt": "Eric Morris"
+        }
+       },
+       "stats": [
+        "4",
+        "46",
+        "11.5",
+        "1",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "185046",
+        "uid": "s:20~l:23~a:185046",
+        "guid": "d4b4dad9-a6eb-ac26-e494-6666fdfc8efb",
+        "firstName": "Lyle",
+        "lastName": "Leong",
+        "displayName": "Lyle Leong",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/185046/lyle-leong",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "28",
+        "9.3",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "185042",
+        "uid": "s:20~l:23~a:185042",
+        "guid": "28ee5746-682b-290e-4e40-6e24dba5c2ab",
+        "firstName": "Adam",
+        "lastName": "James",
+        "displayName": "Adam James",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/185042/adam-james",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "12",
+        "12.0",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "160444",
+        "uid": "s:20~l:23~a:160444",
+        "guid": "55fd4aab-4c2a-98f5-6ded-100c9462fe9e",
+        "firstName": "Shannon",
+        "lastName": "Woods",
+        "displayName": "Shannon Woods",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/160444/shannon-woods",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "9",
+        "9.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "184839",
+        "uid": "s:20~l:23~a:184839",
+        "guid": "8a2b8c99-bb60-8a8d-4213-b43b029017fc",
+        "firstName": "Baron",
+        "lastName": "Batch",
+        "displayName": "Baron Batch",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/184839/baron-batch",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "3",
+        "1.0",
+        "0",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "36",
+      "474",
+      "13.2",
+      "2",
+      "46"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Texas Tech Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "156600",
+        "uid": "s:20~l:23~a:156600",
+        "guid": "799523f6-2fb8-0ada-fba6-c7b2bf53761c",
+        "firstName": "Daniel",
+        "lastName": "Charbonnet",
+        "displayName": "Daniel Charbonnet",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/156600/daniel-charbonnet",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "18",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "18",
+      "1"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Texas Tech Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Texas Tech Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "185058",
+        "uid": "s:20~l:23~a:185058",
+        "guid": "1dc4a767-9b0b-e905-b2c6-0c8090c6cabf",
+        "firstName": "Jamar",
+        "lastName": "Wall",
+        "displayName": "Jamar Wall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/185058/jamar-wall",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0.0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Texas Tech Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "475990",
+        "uid": "s:20~l:23~a:475990",
+        "guid": "12a14a82-9a73-c9f9-c313-da4f02e6d7a5",
+        "firstName": "Matt",
+        "lastName": "Williams",
+        "displayName": "Matt Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/475990/matt-williams",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2/3",
+        "66.7",
+        "31",
+        "4/4",
+        "10"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "380630",
+        "uid": "s:20~l:23~a:380630",
+        "guid": "1de1488e-1414-e86b-9ece-44f9fe249de1",
+        "firstName": "Donnie",
+        "lastName": "Carona",
+        "displayName": "Donnie Carona",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/380630/donnie-carona",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/1",
+        "100.0",
+        "42",
+        "0/0",
+        "3"
+       ]
+      }
+     ],
+     "totals": [
+      "3/4",
+      "75.0",
+      "42",
+      "4/4",
+      "13"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Texas Tech Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "241256",
+        "uid": "s:20~l:23~a:241256",
+        "guid": "3d41a36a-3d60-29ac-0d60-591fb71dc46b",
+        "firstName": "Jonathan",
+        "lastName": "LaCour",
+        "displayName": "Jonathan LaCour",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/241256/jonathan-lacour",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "138",
+        "34.5",
+        "0",
+        "0",
+        "42"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "138",
+      "34.5",
+      "0",
+      "0",
+      "42"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "2641",
+   "description": "textc drive: 7 plays 37 yards, 04:17 textc punt, 4:17",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 19,
+    "text": "TTU 19"
+   },
+   "plays": [
+    {
+     "text": "Shannon Woods rush for 5 yards to the TexTc 24.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "2641"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Graham Harrell pass incomplete to Eric Morris.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "14:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell pass complete to Michael Crabtree for 6 yards to the TexTc 30 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "13:21",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "2641"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Graham Harrell pass complete to Tramain Swindall for 29 yards to the Texas 41 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "12:52",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2641"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Shannon Woods rush for 1 yard to the Texas 40.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:26",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "2641"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Graham Harrell pass complete to Detron Lewis for 5 yards to the Texas 35.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "12:03",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "2641"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Graham Harrell sacked by Roy Miller for a loss of 9 yards to the Texas 44.",
+     "type": "Sack",
+     "period": 1,
+     "clock": "10:54",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan LaCour punt for 42 yards, downed at the Texas 2.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "10:43",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "2641"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 1 play -2 yards, 00:05 textc saf, 0:05",
+   "result": "Safety",
+   "start": {
+    "period": 1,
+    "clock": "10:43",
+    "yardLine": 98,
+    "text": "TEX 2"
+   },
+   "plays": [
+    {
+     "text": "Chris Ogbonnaya rush for a loss of 2 yards to the Texas 0 for a SAFETY.",
+     "type": "Safety",
+     "period": 1,
+     "clock": "10:38",
+     "home": 2,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 98,
+      "yardsToEndzone": 98,
+      "team": "251"
+     },
+     "yards": -2
+    },
+    {
+     "text": "John Gold kickoff for 44 yards.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "10:38",
+     "home": 2,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2641",
+   "description": "textc drive: 11 plays 52 yards, 03:51 textc fg, 3:51",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 1,
+    "clock": "10:38",
+    "yardLine": 36,
+    "text": "TTU 36"
+   },
+   "plays": [
+    {
+     "text": "Shannon Woods rush for 5 yards to the TexTc 41.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:01",
+     "home": 2,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "2641"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Graham Harrell pass complete to Detron Lewis for 15 yards to the Texas 44 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "9:36",
+     "home": 2,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "2641"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Graham Harrell pass complete to Baron Batch for a loss of 1 yard to the Texas 45.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "9:04",
+     "home": 2,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "2641"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Graham Harrell pass complete to Michael Crabtree for 15 yards to the Texas 30 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "8:37",
+     "home": 2,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "2641"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Graham Harrell pass incomplete to Jacoby Franks.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "8:21",
+     "home": 2,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell pass incomplete to Baron Batch.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "8:15",
+     "home": 2,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell pass complete to Michael Crabtree for 18 yards to the Texas 12 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "7:48",
+     "home": 2,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "2641"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Shannon Woods rush for no gain to the Texas 12.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:32",
+     "home": 2,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell pass incomplete to Edward Britton.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:57",
+     "home": 2,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell pass incomplete to Michael Crabtree.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:52",
+     "home": 2,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Williams 29 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "6:47",
+     "home": 5,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "2641"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Donnie Carona kickoff for 62 yards returned by Quan Cosby for 23 yards to the Texas 31.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "6:47",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2641"
+     },
+     "yards": 23
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 7 plays 5 yards, 02:27 texas punt, 2:27",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "6:47",
+    "yardLine": 69,
+    "text": "TEX 31"
+   },
+   "plays": [
+    {
+     "text": "Colt McCoy pass complete to Quan Cosby for 7 yards to the Texas 38.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "6:06",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Colt McCoy pass complete to Chris Ogbonnaya for 2 yards to the Texas 40.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:43",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Chris Ogbonnaya rush for no gain to the Texas 40.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:18",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy rush for 1 yard to the Texas 41 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:01",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "251"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Colt McCoy pass incomplete to Dan Buckner.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "4:41",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass incomplete to Greg Smith.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "4:51",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Texas penalty 5 yard false start accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "4:51",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass incomplete to Jordan Shipley.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "4:32",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Tucker punt for 60 yards, returned by Jamar Wall for no gain to the TexTc 4.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "4:20",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2641",
+   "description": "textc drive: 10 plays 96 yards, 04:19 textc td, 4:19",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "4:20",
+    "yardLine": 4,
+    "text": "TTU 4"
+   },
+   "plays": [
+    {
+     "text": "Graham Harrell pass incomplete to Detron Lewis.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "4:16",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 4,
+      "yardsToEndzone": 96,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baron Batch rush for 2 yards to the TexTc 6.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:08",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 4,
+      "yardsToEndzone": 96,
+      "team": "2641"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Graham Harrell pass complete to Edward Britton for 46 yards to the Texas 48 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "3:18",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "2641"
+     },
+     "yards": 46
+    },
+    {
+     "text": "Graham Harrell pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "3:04",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell pass complete to Michael Crabtree for 8 yards to the Texas 40.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "2:28",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "2641"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Graham Harrell rush for 8 yards to the Texas 32 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:57",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "2641"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Graham Harrell pass complete to Eric Morris for 9 yards to the Texas 23.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "1:32",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "2641"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Baron Batch rush for 7 yards to the Texas 16 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:44",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "2641"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Timeout TEXAS TECH, clock 00:32.",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "0:32",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell pass complete to Eric Morris for 10 yards to the Texas 16, Texas penalty 3 yard face mask accepted for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "0:08",
+     "home": 5,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "2641"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Baron Batch rush for 3 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:01",
+     "home": 11,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2641"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Matt Williams extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "0:01",
+     "home": 12,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Donnie Carona kickoff for 70 yards returned by Jordan Shipley for 15 yards to the TexTc 30, Texas penalty 7 yard illegal block accepted.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "15:00",
+     "home": 12,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2641"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 3 plays 8 yards, 02:05 texas punt, 2:05",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "15:00",
+    "yardLine": 92,
+    "text": "TEX 8"
+   },
+   "plays": [
+    {
+     "text": "Colt McCoy pass complete to Chris Ogbonnaya for 6 yards to the Texas 14.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "14:37",
+     "home": 12,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 92,
+      "yardsToEndzone": 92,
+      "team": "251"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Colt McCoy rush for 2 yards to the Texas 16.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:57",
+     "home": 12,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Colt McCoy rush for no gain to the Texas 16.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:08",
+     "home": 12,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Tucker punt for 67 yards out-of-bounds.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "12:55",
+     "home": 12,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2641",
+   "description": "textc drive: 8 plays 83 yards, 03:16 textc td, 3:16",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "12:55",
+    "yardLine": 17,
+    "text": "TTU 17"
+   },
+   "plays": [
+    {
+     "text": "Graham Harrell pass complete to Shannon Woods for 9 yards to the TexTc 26.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:16",
+     "home": 12,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "2641"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Shannon Woods rush for 7 yards to the TexTc 33 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:07",
+     "home": 12,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "2641"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Baron Batch rush for 16 yards to the TexTc 49 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:37",
+     "home": 12,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "2641"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Graham Harrell pass complete to Tramain Swindall for 23 yards to the Texas 28 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "11:11",
+     "home": 12,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "2641"
+     },
+     "yards": 23
+    },
+    {
+     "text": "Graham Harrell pass complete to Baron Batch for a loss of 4 yards to the Texas 32.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "10:23",
+     "home": 12,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "2641"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Graham Harrell pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "10:14",
+     "home": 12,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell pass complete to Lyle Leong for 14 yards to the Texas 18 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:59",
+     "home": 12,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "2641"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Graham Harrell pass complete to Eric Morris for 18 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:39",
+     "home": 18,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "2641"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Matt Williams extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "9:39",
+     "home": 19,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Donnie Carona kickoff for 70 yards returned by Jordan Shipley for 40 yards to the Texas 40.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "9:39",
+     "home": 19,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2641"
+     },
+     "yards": 40
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 3 plays 7 yards, 00:46 texas punt, 0:46",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "9:39",
+    "yardLine": 60,
+    "text": "TEX 40"
+   },
+   "plays": [
+    {
+     "text": "Colt McCoy pass incomplete to Jordan Shipley.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:26",
+     "home": 19,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Texas Tech penalty 5 yard offside defense accepted, no play.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "9:22",
+     "home": 19,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy rush for 2 yards to the Texas 47 out-of-bounds.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:12",
+     "home": 19,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Colt McCoy pass incomplete to Brandon Collins, broken up by Daniel Charbonnet.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:00",
+     "home": 19,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Tucker punt for 39 yards out-of-bounds.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "8:53",
+     "home": 19,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2641",
+   "description": "textc drive: 1 play 15 yards, 00:10 textc fumb, 0:10",
+   "result": "Fumble",
+   "start": {
+    "period": 2,
+    "clock": "8:53",
+    "yardLine": 13,
+    "text": "TTU 13"
+   },
+   "plays": [
+    {
+     "text": "Graham Harrell pass complete to Michael Crabtree for 15 yards, fumbled, forced by Sergio Kindle, recovered by Texas Aaron Williams at the TexTc 29.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "8:43",
+     "home": 19,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "2641"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 6 plays 3 yards, 03:16 texas fg, 3:16",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 2,
+    "clock": "8:43",
+    "yardLine": 29,
+    "text": "TTU 29"
+   },
+   "plays": [
+    {
+     "text": "Chris Ogbonnaya rush for 4 yards to the TexTc 25.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:33",
+     "home": 19,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Chris Ogbonnaya rush for 9 yards to the TexTc 16 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:05",
+     "home": 19,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "251"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Chris Ogbonnaya rush for a loss of 3 yards to the TexTc 19.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:38",
+     "home": 19,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "251"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Colt McCoy sacked by Brandon Williams for a loss of 3 yards to the TexTc 22.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "6:31",
+     "home": 19,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy sacked by Marlon Williams for a loss of 4 yards to the TexTc 26.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "5:47",
+     "home": 19,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 16,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hunter Lawrence 43 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "5:27",
+     "home": 19,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 20,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "251"
+     },
+     "yards": 43
+    },
+    {
+     "text": "Justin Tucker kickoff for 62 yards out-of-bounds.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "5:27",
+     "home": 19,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2641",
+   "description": "textc drive: 8 plays 46 yards, 03:50 textc fg, 3:50",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 2,
+    "clock": "5:27",
+    "yardLine": 40,
+    "text": "TTU 40"
+   },
+   "plays": [
+    {
+     "text": "Graham Harrell pass complete to Lyle Leong for 7 yards to the TexTc 47.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "4:52",
+     "home": 19,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "2641"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Graham Harrell pass complete to Michael Crabtree for 6 yards to the Texas 47 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "4:26",
+     "home": 19,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "2641"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Shannon Woods rush for 16 yards to the Texas 31 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:12",
+     "home": 19,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "2641"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Shannon Woods rush for 11 yards to the Texas 20 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:44",
+     "home": 19,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "2641"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Baron Batch rush for 1 yard to the Texas 19.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:07",
+     "home": 19,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "2641"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Graham Harrell pass complete to Michael Crabtree for 5 yards to the Texas 14.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "2:00",
+     "home": 19,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "2641"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Graham Harrell pass incomplete to Eric Morris.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:42",
+     "home": 19,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout TEXAS TECH, clock 01:42.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "1:42",
+     "home": 19,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Williams 31 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "1:37",
+     "home": 22,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "2641"
+     },
+     "yards": 31
+    },
+    {
+     "text": "Donnie Carona kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "1:37",
+     "home": 22,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2641"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 10 plays 72 yards, 01:37 texas fg, 1:37",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 2,
+    "clock": "1:37",
+    "yardLine": 80,
+    "text": "TEX 20"
+   },
+   "plays": [
+    {
+     "text": "Colt McCoy pass complete to Chris Ogbonnaya for a loss of 4 yards to the Texas 16.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:19",
+     "home": 22,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Colt McCoy rush for 27 yards to the Texas 43 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:58",
+     "home": 22,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "251"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Colt McCoy pass complete to Brandon Collins for 11 yards to the TexTc 46 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:52",
+     "home": 22,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "251"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Timeout TEXAS TECH, clock 00:52.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:52",
+     "home": 22,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass incomplete to Brandon Collins.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:46",
+     "home": 22,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Texas penalty 15 yard personal foul accepted, no play.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "0:40",
+     "home": 22,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass incomplete to Quan Cosby, broken up by Brian Duncan.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:35",
+     "home": 22,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 25,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout TEXAS, clock 00:35.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:35",
+     "home": 22,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 25,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass complete to Malcolm Williams for 44 yards to the TexTc 17 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:28",
+     "home": 22,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 25,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "251"
+     },
+     "yards": 44
+    },
+    {
+     "text": "Colt McCoy sacked for a loss of 3 yards to the TexTc 20.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "0:22",
+     "home": 22,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout TEXAS, clock 00:22.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:22",
+     "home": 22,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:16",
+     "home": 22,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass complete to Chris Ogbonnaya for 12 yards to the TexTc 8.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:06",
+     "home": 22,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "251"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Timeout TEXAS, clock 00:06.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:06",
+     "home": 22,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hunter Lawrence 25 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "0:00",
+     "home": 22,
+     "away": 6,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "251"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Donnie Carona kickoff for 66 yards returned by Jordan Shipley for 20 yards to the Texas 24.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 22,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2641"
+     },
+     "yards": 20
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 5 plays 14 yards, 02:21 texas punt, 2:21",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 76,
+    "text": "TEX 24"
+   },
+   "plays": [
+    {
+     "text": "Vondrell McGee rush for 1 yard to the Texas 25.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:44",
+     "home": 22,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "251"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Colt McCoy pass complete to James Kirkendoll for 10 yards to the Texas 35 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "14:18",
+     "home": 22,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Colt McCoy rush for a loss of 2 yards to the Texas 33.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:39",
+     "home": 22,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Colt McCoy pass complete to Jordan Shipley for 5 yards to the Texas 38.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "13:18",
+     "home": 22,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Colt McCoy pass incomplete to Chris Ogbonnaya.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "12:49",
+     "home": 22,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Tucker punt for 61 yards, downed at the TexTc 1.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "12:39",
+     "home": 22,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2641",
+   "description": "textc drive: 3 plays 8 yards, 02:13 textc punt, 2:13",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "12:39",
+    "yardLine": 1,
+    "text": "TTU 1"
+   },
+   "plays": [
+    {
+     "text": "Shannon Woods rush for 2 yards to the TexTc 3.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:16",
+     "home": 22,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 1,
+      "yardsToEndzone": 99,
+      "team": "2641"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Shannon Woods rush for 5 yards to the TexTc 8.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:54",
+     "home": 22,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 3,
+      "yardsToEndzone": 97,
+      "team": "2641"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Shannon Woods rush for 1 yard to the TexTc 9.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:10",
+     "home": 22,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 8,
+      "yardsToEndzone": 92,
+      "team": "2641"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jonathan LaCour punt for 36 yards, returned by Jordan Shipley for 45 yards for a TOUCHDOWN.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "10:26",
+     "home": 22,
+     "away": 12,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 9,
+      "yardsToEndzone": 91,
+      "team": "2641"
+     },
+     "yards": 45
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 0 plays 45 yards, 00:00 texas td, 0:00",
+   "result": "Punt Return Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "10:26",
+    "yardLine": 45,
+    "text": "TTU 45"
+   },
+   "plays": [
+    {
+     "text": "Hunter Lawrence extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "10:26",
+     "home": 22,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Tucker kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "10:26",
+     "home": 22,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2641",
+   "description": "textc drive: 6 plays 31 yards, 02:27 textc punt, 2:27",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "10:26",
+    "yardLine": 20,
+    "text": "TTU 20"
+   },
+   "plays": [
+    {
+     "text": "Graham Harrell pass complete to Eric Morris for 9 yards to the TexTc 29.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "9:56",
+     "home": 22,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "2641"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Baron Batch rush for 4 yards to the TexTc 33 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:38",
+     "home": 22,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "2641"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Graham Harrell pass complete to Michael Crabtree for 16 yards to the TexTc 49 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "9:07",
+     "home": 22,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "2641"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Graham Harrell pass incomplete to Michael Crabtree.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:55",
+     "home": 22,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell pass complete to Lyle Leong for 7 yards to the Texas 44.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "8:39",
+     "home": 22,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "2641"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Graham Harrell pass incomplete to Lyle Leong.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:11",
+     "home": 22,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Texas Tech penalty 5 yard delay of game accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "8:11",
+     "home": 22,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan LaCour punt for 30 yards, downed at the Texas 19.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "7:59",
+     "home": 22,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "2641"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 2 plays -12 yards, 00:26 texas int, 0:26",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "7:59",
+    "yardLine": 81,
+    "text": "TEX 19"
+   },
+   "plays": [
+    {
+     "text": "Colt McCoy pass incomplete to Brandon Collins.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "7:50",
+     "home": 22,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Texas penalty 5 yard false start accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "7:48",
+     "home": 22,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Texas penalty 7 yard holding accepted, no play.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "7:44",
+     "home": 22,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass intercepted by Daniel Charbonnet at the Texas 18, returned for 18 yards for a TOUCHDOWN.",
+     "type": "Pass Interception",
+     "period": 3,
+     "clock": "7:33",
+     "home": 28,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 22,
+      "yardLine": 93,
+      "yardsToEndzone": 93,
+      "team": "251"
+     },
+     "yards": 18
+    }
+   ]
+  },
+  {
+   "team": "2641",
+   "description": "textc drive: 0 plays 0 yards, 00:00 textc td, 0:00",
+   "result": "Interception Return Touch",
+   "start": {
+    "period": 3,
+    "clock": "7:33",
+    "yardLine": 82,
+    "text": "TEX 18"
+   },
+   "plays": [
+    {
+     "text": "Matt Williams extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "7:33",
+     "home": 29,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Donnie Carona kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "7:33",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2641"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 9 plays 38 yards, 03:09 texas punt, 3:09",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "7:33",
+    "yardLine": 80,
+    "text": "TEX 20"
+   },
+   "plays": [
+    {
+     "text": "Colt McCoy pass incomplete to Chris Ogbonnaya.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "7:27",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Foswhitt Whittaker rush for 2 yards to the Texas 22.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:11",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Colt McCoy pass complete to Malcolm Williams for 10 yards to the Texas 32 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "6:29",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "251"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Foswhitt Whittaker rush for 6 yards to the Texas 38.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:19",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "251"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Colt McCoy pass complete to Dan Buckner for 7 yards to the Texas 45 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "5:40",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Colt McCoy pass complete to Jordan Shipley for 11 yards to the TexTc 44 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "5:33",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "251"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Timeout TEXAS TECH, clock 05:27.",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "5:27",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy sacked by Brandon Williams for a loss of 7 yards to the Texas 49.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "5:15",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Foswhitt Whittaker rush for 9 yards to the TexTc 42.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:38",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "251"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Colt McCoy pass incomplete to Jordan Shipley.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:34",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy punt for 25 yards, downed at the TexTc 42, Texas penalty 5 yard illegal formation accepted.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "4:24",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2641",
+   "description": "textc drive: 3 plays 6 yards, 01:46 textc punt, 1:46",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "4:24",
+    "yardLine": 18,
+    "text": "TTU 18"
+   },
+   "plays": [
+    {
+     "text": "Texas Tech penalty 11 yard personal foul accepted, no play.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "4:13",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Shannon Woods rush for 7 yards to the TexTc 18.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:48",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 21,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "2641"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Graham Harrell pass complete to Michael Crabtree for 10 yards to the TexTc 28.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "2:53",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "2641"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Graham Harrell pass incomplete to Tramain Swindall.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "2:41",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan LaCour punt for 30 yards, fair catch by Jordan Shipley at the Texas 42.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "2:38",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "2641"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 6 plays 58 yards, 02:26 texas td, 2:26",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "2:38",
+    "yardLine": 58,
+    "text": "TEX 42"
+   },
+   "plays": [
+    {
+     "text": "Foswhitt Whittaker rush for 3 yards to the Texas 45.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:29",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "251"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Colt McCoy rush for a loss of 8 yards, fumbled, recovered by Texas at the Texas 37.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:57",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "251"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Texas Tech penalty 15 yard pass interference on Jamar Wall accepted, no play.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "1:42",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass complete to Jordan Shipley for 5 yards to the TexTc 43.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "1:31",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Colt McCoy pass complete to Jordan Shipley for 3 yards to the TexTc 40.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "0:58",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "251"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Vondrell McGee rush for 3 yards to the TexTc 37 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:22",
+     "home": 29,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "251"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Colt McCoy pass complete to Malcolm Williams for 37 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "0:12",
+     "home": 29,
+     "away": 19,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "251"
+     },
+     "yards": 37
+    },
+    {
+     "text": "Two-point conversion attempt, Colt McCoy pass FAILED.",
+     "type": "Extra Point Missed",
+     "period": 3,
+     "clock": "0:12",
+     "home": 29,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Tucker kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "0:12",
+     "home": 29,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2641",
+   "description": "textc drive: 9 plays 55 yards, 03:58 textc fga, 3:58",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 3,
+    "clock": "0:12",
+    "yardLine": 20,
+    "text": "TTU 20"
+   },
+   "plays": [
+    {
+     "text": "Graham Harrell pass complete to Adam James for 12 yards to the TexTc 32 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "0:00",
+     "home": 29,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "2641"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Graham Harrell pass complete to Edward Britton for 34 yards to the Texas 34 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "15:00",
+     "home": 29,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "2641"
+     },
+     "yards": 34
+    },
+    {
+     "text": "Baron Batch rush for 6 yards to the Texas 28.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:09",
+     "home": 29,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "2641"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Baron Batch rush for 3 yards to the Texas 25.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:13",
+     "home": 29,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "2641"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout TEXAS TECH, clock 13:00.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "13:00",
+     "home": 29,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell pass complete to Edward Britton for 13 yards to the Texas 12 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "12:42",
+     "home": 29,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2641"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Shannon Woods rush for 3 yards to the Texas 9.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:16",
+     "home": 29,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "2641"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Graham Harrell pass incomplete to Michael Crabtree.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "11:57",
+     "home": 29,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell sacked by Sergio Kindle for a loss of 16 yards to the Texas 25.",
+     "type": "Sack",
+     "period": 4,
+     "clock": "11:37",
+     "home": 29,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Williams 42 yard field goal BLOCKED, Texas penalty 9 yard personal foul accepted.",
+     "type": "Field Goal Missed",
+     "period": 4,
+     "clock": "11:14",
+     "home": 29,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 23,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2641"
+     },
+     "yards": 42
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 1 play 91 yards, 00:14 texas td, 0:14",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "11:14",
+    "yardLine": 91,
+    "text": "TEX 9"
+   },
+   "plays": [
+    {
+     "text": "Colt McCoy pass complete to Malcolm Williams for 91 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "11:00",
+     "home": 29,
+     "away": 25,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "251"
+     },
+     "yards": 91
+    },
+    {
+     "text": "Hunter Lawrence extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "11:00",
+     "home": 29,
+     "away": 26,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Tucker kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "11:00",
+     "home": 29,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2641",
+   "description": "textc drive: 13 plays 55 yards, 05:15 textc fg, 5:15",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 4,
+    "clock": "11:00",
+    "yardLine": 20,
+    "text": "TTU 20"
+   },
+   "plays": [
+    {
+     "text": "Graham Harrell pass complete to Detron Lewis for 22 yards to the TexTc 42 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "10:42",
+     "home": 29,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "2641"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Graham Harrell pass complete to Edward Britton for 15 yards to the Texas 43 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "10:13",
+     "home": 29,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "2641"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Baron Batch rush for 7 yards to the Texas 36.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:50",
+     "home": 29,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "2641"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Shannon Woods rush for 1 yard to the Texas 35.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:21",
+     "home": 29,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "2641"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Shannon Woods rush for 3 yards to the Texas 32 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:27",
+     "home": 29,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "2641"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Graham Harrell pass complete to Edward Britton for 11 yards to the Texas 21 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "8:06",
+     "home": 29,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "2641"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Timeout TEXAS, clock 07:59.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "7:59",
+     "home": 29,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Texas Tech penalty 5 yard false start accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "7:59",
+     "home": 29,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baron Batch rush for 2 yards to the Texas 10 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:38",
+     "home": 29,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "2641"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Texas Tech penalty 15 yard pass interference on Michael Crabtree accepted, no play.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "6:09",
+     "home": 29,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell pass incomplete to Detron Lewis.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:01",
+     "home": 29,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell pass incomplete to Detron Lewis.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "5:56",
+     "home": 29,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell pass incomplete to Eric Morris, broken up by Earl Thomas.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "5:51",
+     "home": 29,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Donnie Carona 42 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "5:45",
+     "home": 32,
+     "away": 26,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2641"
+     },
+     "yards": 42
+    },
+    {
+     "text": "Donnie Carona kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "5:45",
+     "home": 32,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell pass complete to Edward Britton for 10 yards to the Texas 16.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "7:47",
+     "home": 32,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "2641"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Shannon Woods rush for 4 yards to the Texas 12.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:54",
+     "home": 32,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "2641"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 11 plays 80 yards, 04:16 texas td, 4:16",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "5:45",
+    "yardLine": 80,
+    "text": "TEX 20"
+   },
+   "plays": [
+    {
+     "text": "Colt McCoy pass incomplete to Jordan Shipley.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "5:40",
+     "home": 32,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Colt McCoy pass complete to Foswhitt Whittaker for 5 yards to the Texas 25.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "5:23",
+     "home": 32,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Colt McCoy pass complete to Brandon Collins for 14 yards to the Texas 39 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "4:51",
+     "home": 32,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Foswhitt Whittaker rush for 21 yards to the TexTc 40 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:23",
+     "home": 32,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "251"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Colt McCoy pass complete to Jordan Shipley for 10 yards to the TexTc 30 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "4:12",
+     "home": 32,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "251"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Colt McCoy rush for 5 yards to the TexTc 25.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:41",
+     "home": 32,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Chris Ogbonnaya rush for 6 yards to the TexTc 19 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:16",
+     "home": 32,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "251"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Colt McCoy pass complete to Jordan Shipley for 8 yards to the TexTc 11.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:43",
+     "home": 32,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "251"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Colt McCoy rush for 6 yards to the TexTc 5 out-of-bounds for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:11",
+     "home": 32,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "251"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Foswhitt Whittaker rush for 1 yard to the TexTc 4.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:58",
+     "home": 32,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "251"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Vondrell McGee rush for 4 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:29",
+     "home": 32,
+     "away": 32,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Hunter Lawrence extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "1:29",
+     "home": 32,
+     "away": 33,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Tucker kickoff for 70 yards returned by Jamar Wall for 38 yards to the TexTc 38.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "1:29",
+     "home": 32,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "251"
+     },
+     "yards": 38
+    }
+   ]
+  },
+  {
+   "team": "2641",
+   "description": "textc drive: 6 plays 62 yards, 01:29 textc td, 1:29",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "1:29",
+    "yardLine": 38,
+    "text": "TTU 38"
+   },
+   "plays": [
+    {
+     "text": "Graham Harrell pass complete to Baron Batch for 8 yards to the TexTc 46.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:07",
+     "home": 32,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "2641"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Graham Harrell pass complete to Edward Britton for 10 yards to the Texas 28 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:15",
+     "home": 32,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "2641"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Graham Harrell pass complete to Detron Lewis for 5 yards to the Texas 49 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:51",
+     "home": 32,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "2641"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Graham Harrell pass complete to Detron Lewis for 11 yards to the Texas 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:30",
+     "home": 32,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "2641"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Graham Harrell pass incomplete to Edward Britton.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:08",
+     "home": 32,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Graham Harrell pass complete to Michael Crabtree for 28 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:01",
+     "home": 38,
+     "away": 33,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "2641"
+     },
+     "yards": 28
+    },
+    {
+     "text": "Matt Williams extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "0:01",
+     "home": 39,
+     "away": 33,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Texas Tech penalty 15 yard unsportsmanlike conduct accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:01",
+     "home": 39,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Texas Tech penalty 7 yard unsportsmanlike conduct accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:01",
+     "home": 39,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "2641"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Donnie Carona kickoff for 35 yards returned by Keenan Robinson, fumbled, recovered by TexTc Franklin Mitchem at the TexTc 46 for 2 yards, lateral to John Stell for a loss of 5 yards, lateral to Franklin Mitchem for 8 yards, to the Texas 46.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:00",
+     "home": 39,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 8,
+      "yardsToEndzone": 92,
+      "team": "2641"
+     },
+     "yards": 2
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "2641": [],
+  "251": []
+ }
+}

@@ -1,0 +1,4520 @@
+{
+ "id": "backyard_brawl_2007",
+ "event": "273350277",
+ "date": "2007-12-02T00:45Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "277",
+   "homeAway": "home",
+   "score": "9",
+   "team": "West Virginia Mountaineers"
+  },
+  {
+   "id": "221",
+   "homeAway": "away",
+   "score": "13",
+   "team": "Pittsburgh Panthers"
+  }
+ ],
+ "venue": "Milan Puskar Stadium",
+ "attendance": 60100,
+ "boxscore": [
+  {
+   "team": {
+    "id": "221",
+    "uid": "s:20~l:23~t:221",
+    "slug": "pittsburgh-panthers",
+    "location": "Pittsburgh",
+    "name": "Panthers",
+    "abbreviation": "PITT",
+    "displayName": "Pittsburgh Panthers",
+    "shortDisplayName": "Pitt",
+    "color": "003594",
+    "alternateColor": "ffb81c",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/221.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Pittsburgh Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "235963",
+        "uid": "s:20~l:23~a:235963",
+        "guid": "010203e7-0162-0cf1-aaae-5e183e3469ef",
+        "firstName": "Pat",
+        "lastName": "Bostick",
+        "displayName": "Pat Bostick",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/235963/pat-bostick",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10/19",
+        "67",
+        "3.5",
+        "0",
+        "2",
+        "26.9"
+       ]
+      }
+     ],
+     "totals": [
+      "10/19",
+      "67",
+      "3.5",
+      "0",
+      "2",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Pittsburgh Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "235978",
+        "uid": "s:20~l:23~a:235978",
+        "guid": "a87f61dc-4f9a-e62f-afb7-fc35882ae2d4",
+        "firstName": "LeSean",
+        "lastName": "McCoy",
+        "displayName": "LeSean McCoy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/235978/lesean-mccoy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "38",
+        "148",
+        "3.9",
+        "0",
+        "19"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "198109",
+        "uid": "s:20~l:23~a:198109",
+        "guid": "78fdc638-1d25-a790-6147-538700c9695f",
+        "firstName": "LaRod",
+        "lastName": "Stephens-Howling",
+        "displayName": "LaRod Stephens-Howling",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/198109/larod-stephens-howling",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "15",
+        "2.5",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "173538",
+        "uid": "s:20~l:23~a:173538",
+        "guid": "2b3b6bc3-018b-8f8d-7dba-67133f902457",
+        "firstName": "Conredge",
+        "lastName": "Collins",
+        "displayName": "Conredge Collins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/173538/conredge-collins",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "11",
+        "2.8",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "173544",
+        "uid": "s:20~l:23~a:173544",
+        "guid": "4ca1ab28-fc28-eb4b-b645-7b00a77a2041",
+        "firstName": "Shane",
+        "lastName": "Murray",
+        "displayName": "Shane Murray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/173544/shane-murray",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "3",
+        "3.0",
+        "0",
+        "3"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "235963",
+        "uid": "s:20~l:23~a:235963",
+        "guid": "010203e7-0162-0cf1-aaae-5e183e3469ef",
+        "firstName": "Pat",
+        "lastName": "Bostick",
+        "displayName": "Pat Bostick",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/235963/pat-bostick",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "-4",
+        "-2.0",
+        "1",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "52",
+      "158",
+      "3.0",
+      "1",
+      "19"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Pittsburgh Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "173549",
+        "uid": "s:20~l:23~a:173549",
+        "guid": "da312723-ab08-a2d0-7b1d-b4f5075bd308",
+        "firstName": "Oderick",
+        "lastName": "Turner",
+        "displayName": "Oderick Turner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/173549/oderick-turner",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "29",
+        "9.7",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "163212",
+        "uid": "s:20~l:23~a:163212",
+        "guid": "7f23aeee-b1a2-4061-f227-98a36e371d8e",
+        "firstName": "Darrell",
+        "lastName": "Strong",
+        "displayName": "Darrell Strong",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/163212/darrell-strong",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "25",
+        "12.5",
+        "0",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "235978",
+        "uid": "s:20~l:23~a:235978",
+        "guid": "a87f61dc-4f9a-e62f-afb7-fc35882ae2d4",
+        "firstName": "LeSean",
+        "lastName": "McCoy",
+        "displayName": "LeSean McCoy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/235978/lesean-mccoy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "10",
+        "10.0",
+        "0",
+        "10"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "183292",
+        "uid": "s:20~l:23~a:183292",
+        "guid": "114eb98f-d556-3664-5555-8690d365dee3",
+        "firstName": "T.J.",
+        "lastName": "Porter",
+        "displayName": "T.J. Porter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/183292/tj-porter",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "2",
+        "1.0",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "198109",
+        "uid": "s:20~l:23~a:198109",
+        "guid": "78fdc638-1d25-a790-6147-538700c9695f",
+        "firstName": "LaRod",
+        "lastName": "Stephens-Howling",
+        "displayName": "LaRod Stephens-Howling",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/198109/larod-stephens-howling",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "1",
+        "0.5",
+        "0",
+        "4"
+       ]
+      }
+     ],
+     "totals": [
+      "10",
+      "67",
+      "6.7",
+      "0",
+      "26"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Pittsburgh Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Pittsburgh Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Pittsburgh Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "183275",
+        "uid": "s:20~l:23~a:183275",
+        "guid": "e42b7297-a0ee-6294-b39a-7f4e61cd0058",
+        "firstName": "Aaron",
+        "lastName": "Berry",
+        "displayName": "Aaron Berry",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/183275/aaron-berry",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "8",
+        "2.7",
+        "8",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "8",
+      "8.0",
+      "8",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Pittsburgh Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "156950",
+        "uid": "s:20~l:23~a:156950",
+        "guid": "2550c4b1-20e9-ec5e-b2bc-34393807d977",
+        "firstName": "Conor",
+        "lastName": "Lee",
+        "displayName": "Conor Lee",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/156950/conor-lee",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2/3",
+        "66.7",
+        "48",
+        "1/1",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "2/3",
+      "66.7",
+      "48",
+      "1/1",
+      "7"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Pittsburgh Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "161019",
+        "uid": "s:20~l:23~a:161019",
+        "guid": "49475c8d-3f41-4487-a3ba-333028fd169c",
+        "firstName": "Dave",
+        "lastName": "Brytus",
+        "displayName": "Dave Brytus",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/161019/dave-brytus",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "216",
+        "36.0",
+        "0",
+        "0",
+        "42"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "216",
+      "36.0",
+      "0",
+      "0",
+      "42"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "277",
+    "uid": "s:20~l:23~t:277",
+    "slug": "west-virginia-mountaineers",
+    "location": "West Virginia",
+    "name": "Mountaineers",
+    "abbreviation": "WVU",
+    "displayName": "West Virginia Mountaineers",
+    "shortDisplayName": "West Virginia",
+    "color": "eaaa00",
+    "alternateColor": "002855",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/277.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "West Virginia Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "159846",
+        "uid": "s:20~l:23~a:159846",
+        "guid": "5eafbaa7-8967-0f3d-8be8-7a9e8080aa83",
+        "firstName": "Pat",
+        "lastName": "White",
+        "displayName": "Pat White",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/159846/pat-white",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5/10",
+        "50",
+        "5.0",
+        "0",
+        "0",
+        "14.0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "174442",
+        "uid": "s:20~l:23~a:174442",
+        "guid": "c8b80ad0-0c74-0eb2-5d70-191d44ba406e",
+        "firstName": "Jarrett",
+        "lastName": "Brown",
+        "displayName": "Jarrett Brown",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/174442/jarrett-brown",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4/6",
+        "29",
+        "4.8",
+        "0",
+        "0",
+        "11.2"
+       ]
+      }
+     ],
+     "totals": [
+      "9/16",
+      "79",
+      "4.9",
+      "0",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "West Virginia Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "159846",
+        "uid": "s:20~l:23~a:159846",
+        "guid": "5eafbaa7-8967-0f3d-8be8-7a9e8080aa83",
+        "firstName": "Pat",
+        "lastName": "White",
+        "displayName": "Pat White",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/159846/pat-white",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "14",
+        "41",
+        "2.9",
+        "0",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "174442",
+        "uid": "s:20~l:23~a:174442",
+        "guid": "c8b80ad0-0c74-0eb2-5d70-191d44ba406e",
+        "firstName": "Jarrett",
+        "lastName": "Brown",
+        "displayName": "Jarrett Brown",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/174442/jarrett-brown",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "9",
+        "28",
+        "3.1",
+        "1",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "169597",
+        "uid": "s:20~l:23~a:169597",
+        "guid": "e1f20252-8422-0f02-a464-afda399effb9",
+        "firstName": "Owen",
+        "lastName": "Schmitt",
+        "displayName": "Owen Schmitt",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/169597/owen-schmitt",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "13",
+        "6.5",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "174468",
+        "uid": "s:20~l:23~a:174468",
+        "guid": "4cab96f6-5695-166b-bb89-4bf80568624b",
+        "firstName": "Steve",
+        "lastName": "Slaton",
+        "displayName": "Steve Slaton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/174468/steve-slaton",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "9",
+        "11",
+        "1.2",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "238902",
+        "uid": "s:20~l:23~a:238902",
+        "guid": "6a53d6cc-2c1f-6a52-0718-fec867fc823c",
+        "firstName": "Noel",
+        "lastName": "Devine",
+        "displayName": "Noel Devine",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/238902/noel-devine",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "7",
+        "11",
+        "1.6",
+        "0",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "41",
+      "104",
+      "2.5",
+      "1",
+      "21"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "West Virginia Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "159840",
+        "uid": "s:20~l:23~a:159840",
+        "guid": "ac385275-0ac5-9e9d-c457-c44111fc22d3",
+        "firstName": "Darius",
+        "lastName": "Reynaud",
+        "displayName": "Darius Reynaud",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/159840/darius-reynaud",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "46",
+        "15.3",
+        "0",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "174468",
+        "uid": "s:20~l:23~a:174468",
+        "guid": "4cab96f6-5695-166b-bb89-4bf80568624b",
+        "firstName": "Steve",
+        "lastName": "Slaton",
+        "displayName": "Steve Slaton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/174468/steve-slaton",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "9",
+        "9.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "188813",
+        "uid": "s:20~l:23~a:188813",
+        "guid": "c345d55e-f343-d882-1516-ecdb5a13d44d",
+        "firstName": "Wes",
+        "lastName": "Lyons",
+        "displayName": "Wes Lyons",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/188813/wes-lyons",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "9",
+        "9.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "159836",
+        "uid": "s:20~l:23~a:159836",
+        "guid": "6aca0567-6e92-f259-eae0-0842f19007d4",
+        "firstName": "Dorrell",
+        "lastName": "Jalloh",
+        "displayName": "Dorrell Jalloh",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/159836/dorrell-jalloh",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "6",
+        "3.0",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "159832",
+        "uid": "s:20~l:23~a:159832",
+        "guid": "4c112e7d-d846-828f-3e58-df74f66a5452",
+        "firstName": "Tito",
+        "lastName": "Gonzales",
+        "displayName": "Tito Gonzales",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/159832/tito-gonzales",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "241858",
+        "uid": "s:20~l:23~a:241858",
+        "guid": "36c4e8e6-8117-d629-20b5-315633f28a4a",
+        "firstName": "Jock",
+        "lastName": "Sanders",
+        "displayName": "Jock Sanders",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/241858/jock-sanders",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "0",
+        "4"
+       ]
+      }
+     ],
+     "totals": [
+      "9",
+      "79",
+      "8.8",
+      "0",
+      "20"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "West Virginia Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "146460",
+        "uid": "s:20~l:23~a:146460",
+        "guid": "2332d90b-0ed5-98b3-eeb5-4c34a43870a8",
+        "firstName": "Antonio",
+        "lastName": "Lewis",
+        "displayName": "Antonio Lewis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/146460/antonio-lewis",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "48",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "146546",
+        "uid": "s:20~l:23~a:146546",
+        "guid": "b1b42957-0fef-809e-5169-99b30fa69f52",
+        "firstName": "Vaughn",
+        "lastName": "Rivers",
+        "displayName": "Vaughn Rivers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/146546/vaughn-rivers",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "48",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "West Virginia Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "West Virginia Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "146546",
+        "uid": "s:20~l:23~a:146546",
+        "guid": "b1b42957-0fef-809e-5169-99b30fa69f52",
+        "firstName": "Vaughn",
+        "lastName": "Rivers",
+        "displayName": "Vaughn Rivers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/146546/vaughn-rivers",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "9",
+        "4.5",
+        "9",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "9",
+      "9.0",
+      "9",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "West Virginia Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "174460",
+        "uid": "s:20~l:23~a:174460",
+        "guid": "e6a2c378-1b93-76ef-9d05-f5fe54d6ac79",
+        "firstName": "Pat",
+        "lastName": "McAfee",
+        "displayName": "Pat McAfee",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/174460/pat-mcafee",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "0/2",
+        "0.0",
+        "0",
+        "1/1",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "0/2",
+      "0.0",
+      "49",
+      "1/1",
+      "1"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "West Virginia Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "174460",
+        "uid": "s:20~l:23~a:174460",
+        "guid": "e6a2c378-1b93-76ef-9d05-f5fe54d6ac79",
+        "firstName": "Pat",
+        "lastName": "McAfee",
+        "displayName": "Pat McAfee",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/174460/pat-mcafee",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "178",
+        "44.5",
+        "0",
+        "0",
+        "54"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "178",
+      "44.5",
+      "0",
+      "0",
+      "54"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "221",
+   "description": "pitt drive: 2 plays 12 yards, 00:33 pitt int, 0:33",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 67,
+    "text": "PITT 33"
+   },
+   "plays": [
+    {
+     "text": "LeSean McCoy rush for 12 yards to the Pitt45, 1ST DOWN Pitt, out-of-bounds, PENALTY Pittsburgh holding off-setting, PENALTY West Virginia personal foul off-setting, clock 14:44.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:44",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "221"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Pat Bostick pass intercepted by Antonio Lewis at the WVirg 25, returned for 48 yards to the Pitt 27.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "14:27",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "221"
+     },
+     "yards": 48
+    }
+   ]
+  },
+  {
+   "team": "277",
+   "description": "wvirg drive: 7 plays 25 yards, 02:43 wvirg fga, 2:43",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 1,
+    "clock": "14:27",
+    "yardLine": 73,
+    "text": "PITT 27"
+   },
+   "plays": [
+    {
+     "text": "Noel Devine rush for 6 yards to the Pitt 21.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "277"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Pat White rush for 1 yard to the Pitt 20.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:43",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "277"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Owen Schmitt rush for 12 yards to the Pitt 8 out-of-bounds for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:08",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "277"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Noel Devine rush for a loss of 1 yard to the Pitt 9.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "277"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Pat White rush for 3 yards to the Pitt 6.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "277"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Pat White rush for 4 yards to the Pitt 2 out-of-bounds.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:47",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "277"
+     },
+     "yards": 4
+    },
+    {
+     "text": "West Virginia penalty delay of game declined.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "11:47",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "277"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Pat McAfee 20 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 1,
+     "clock": "11:44",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "277"
+     },
+     "yards": 20
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "pitt drive: 3 plays 3 yards, 01:51 pitt punt, 1:51",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "11:44",
+    "yardLine": 80,
+    "text": "PITT 20"
+   },
+   "plays": [
+    {
+     "text": "LeSean McCoy rush for 1 yard to the Pitt 21.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "221"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Pat Bostick pass complete to T.J. Porter for no gain to the Pitt 21.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "10:46",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LeSean McCoy rush for 2 yards to the Pitt23, PENALTY Pittsburgh unsportsmanlike conduct off-setting, PENALTY West Virginia unsportsmanlike conduct off-setting, clock 10:05.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:05",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "221"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Dave Brytus punt for 34 yards downed at the WVirg 43.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "9:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "221"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "277",
+   "description": "wvirg drive: 3 plays 3 yards, 01:59 wvirg punt, 1:59",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "9:53",
+    "yardLine": 43,
+    "text": "WVU 43"
+   },
+   "plays": [
+    {
+     "text": "Pat White rush for 4 yards to the WVirg 47.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:27",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "277"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Steve Slaton rush for a loss of 5 yards to the WVirg 42.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "277"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Pat White pass complete to Jock Sanders for 4 yards to the WVirg 46.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "8:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "277"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Pat McAfee punt for 54 yards for a touchback.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "7:54",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "277"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "pitt drive: 3 plays 1 yard, 02:17 pitt punt, 2:17",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "7:54",
+    "yardLine": 80,
+    "text": "PITT 20"
+   },
+   "plays": [
+    {
+     "text": "LeSean McCoy rush for 4 yards to the Pitt 24.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:43",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "221"
+     },
+     "yards": 4
+    },
+    {
+     "text": "LeSean McCoy rush for 2 yards to the Pitt 26.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "221"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Pat Bostick sacked by Team at the Pitt 21 for a loss of 5 yards.",
+     "type": "Sack",
+     "period": 1,
+     "clock": "6:09",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dave Brytus punt for 36 yards, fair catch by Vaughn Rivers at the WVirg 43.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "5:37",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "221"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "277",
+   "description": "wvirg drive: 10 plays 42 yards, 04:19 wvirg fga, 4:19",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 1,
+    "clock": "5:37",
+    "yardLine": 43,
+    "text": "WVU 43"
+   },
+   "plays": [
+    {
+     "text": "Pat White pass complete to Dorrell Jalloh for 6 yards to the WVirg 49.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "277"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Steve Slaton rush for 1 yard to the 50 yard line.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "277"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Pat White rush for 21 yards to the Pitt 29 out-of-bounds for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:18",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "277"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Noel Devine rush for 7 yards to the Pitt 22.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:09",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "277"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Steve Slaton rush for 2 yards to the Pitt 20.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:22",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "277"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Owen Schmitt rush for 1 yard to the Pitt 19 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "277"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Noel Devine rush for 3 yards to the Pitt 16.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "277"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Pat White rush for 1 yard to the Pitt 15.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:01",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "277"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Pat White pass incomplete to Darius Reynaud.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "1:23",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "277"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Pat McAfee 32 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 1,
+     "clock": "1:18",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "277"
+     },
+     "yards": 32
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "pitt drive: 3 plays 7 yards, 01:28 pitt punt, 1:28",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "1:18",
+    "yardLine": 80,
+    "text": "PITT 20"
+   },
+   "plays": [
+    {
+     "text": "LaRod Stephens-Howling rush for 7 yards to the Pitt 27.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:11",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "221"
+     },
+     "yards": 7
+    },
+    {
+     "text": "LaRod Stephens-Howling rush for 1 yard to the Pitt 28.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "221"
+     },
+     "yards": 1
+    },
+    {
+     "text": "LaRod Stephens-Howling rush for a loss of 1 yard to the Pitt 27.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:24",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "221"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Dave Brytus punt for 28 yards downed at the WVirg 45.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "14:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "221"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "277",
+   "description": "wvirg drive: 1 play -5 yards, 00:07 wvirg fumb, 0:07",
+   "result": "Fumble",
+   "start": {
+    "period": 2,
+    "clock": "14:50",
+    "yardLine": 45,
+    "text": "WVU 45"
+   },
+   "plays": [
+    {
+     "text": "Pat White sacked by Team at the WVirg 40 for a loss of 7 yards.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "14:43",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "277"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "pitt drive: 3 plays 0 yards, 01:05 pitt punt, 1:05",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "14:43",
+    "yardLine": 40,
+    "text": "WVU 40"
+   },
+   "plays": [
+    {
+     "text": "LeSean McCoy rush for no gain to the WVirg 40.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Pat Bostick pass incomplete to Oderick Turner.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "13:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Pat Bostick pass incomplete to Cedric McGee.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "13:44",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dave Brytus punt for 40 yards for a touchback.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "13:38",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "221"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "277",
+   "description": "wvirg drive: 3 plays 7 yards, 01:19 wvirg punt, 1:19",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "13:38",
+    "yardLine": 20,
+    "text": "WVU 20"
+   },
+   "plays": [
+    {
+     "text": "Noel Devine rush for 3 yards to the WVirg 23.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "277"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Pat White rush for 4 yards to the WVirg 27.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:56",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "277"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Pat White pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "12:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "277"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Pat McAfee punt for 43 yards, returned by Aaron Berry for 8 yards to the Pitt 38.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "12:19",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "277"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "pitt drive: 9 plays 27 yards, 04:54 pitt int, 4:54",
+   "result": "Interception",
+   "start": {
+    "period": 2,
+    "clock": "12:19",
+    "yardLine": 62,
+    "text": "PITT 38"
+   },
+   "plays": [
+    {
+     "text": "LeSean McCoy rush for 6 yards to the Pitt 44.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:02",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "221"
+     },
+     "yards": 6
+    },
+    {
+     "text": "LeSean McCoy rush for 3 yards to the Pitt 47.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:28",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "221"
+     },
+     "yards": 3
+    },
+    {
+     "text": "LeSean McCoy rush for 1 yard to the Pitt 48 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "221"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Pat Bostick pass incomplete to Oderick Turner.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "10:26",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LeSean McCoy rush for 6 yards to the WVirg 46.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:12",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "221"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Pat Bostick pass complete to LeSean McCoy for 10 yards to the WVirg 36 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:31",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "221"
+     },
+     "yards": 10
+    },
+    {
+     "text": "LaRod Stephens-Howling rush for 1 yard to the WVirg 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "221"
+     },
+     "yards": 1
+    },
+    {
+     "text": "LeSean McCoy rush for no gain to the WVirg 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:13",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Pat Bostick pass intercepted by Vaughn Rivers at the WVirg 26, returned for no gain to the WVirg 26.",
+     "type": "Pass Interception",
+     "period": 2,
+     "clock": "7:25",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "221"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "277",
+   "description": "wvirg drive: 14 plays 74 yards, 05:42 wvirg td, 5:42",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "7:25",
+    "yardLine": 26,
+    "text": "WVU 26"
+   },
+   "plays": [
+    {
+     "text": "Steve Slaton rush for 4 yards to the WVirg 30.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:16",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "277"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Pat White pass complete to Darius Reynaud for 11 yards to the WVirg 41 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "6:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "277"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Noel Devine rush for 1 yard to the WVirg 42.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:31",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "277"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Pat White pass complete to Steve Slaton for 9 yards to the Pitt 49 for a 1ST down out-of-bounds.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "5:56",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "277"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Steve Slaton rush for 4 yards to the Pitt 45.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:22",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "277"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Pat White rush for no gain to the Pitt 45.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:12",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "277"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jarrett Brown rush for 14 yards to the Pitt 31 out-of-bounds for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:57",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "277"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Timeout PITTSBURGH, clock 04:57.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "4:57",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "277"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Steve Slaton rush for no gain to the Pitt 31.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:47",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "277"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jarrett Brown pass complete to Tito Gonzales for 5 yards to the Pitt 26.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "4:03",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "277"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jarrett Brown pass complete to Darius Reynaud for 15 yards to the Pitt 11 for a 1ST down out-of-bounds.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "3:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "277"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Steve Slaton rush for a loss of 2 yards to the Pitt 13.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "277"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Jarrett Brown rush for no gain to the Pitt 13.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:25",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "277"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jarrett Brown rush for 1 yard to the Pitt 6 for a 1ST down, Pittsburgh penalty 6 yard personal foul accepted.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:56",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "277"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jarrett Brown rush for 6 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:43",
+     "home": 7,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "277"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Pat McAfee extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "1:43",
+     "home": 7,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "277"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Pat McAfee kickoff for 53 yards returned by Dorin Dickerson for 11 yards to the Pitt 28.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "1:43",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "277"
+     },
+     "yards": 11
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "pitt drive: 6 plays 41 yards, 01:43 pitt fg, 1:43",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 2,
+    "clock": "1:43",
+    "yardLine": 72,
+    "text": "PITT 28"
+   },
+   "plays": [
+    {
+     "text": "LeSean McCoy rush for 7 yards to the Pitt 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:12",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "221"
+     },
+     "yards": 7
+    },
+    {
+     "text": "LeSean McCoy rush for 4 yards to the Pitt 39 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:55",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "221"
+     },
+     "yards": 4
+    },
+    {
+     "text": "LeSean McCoy rush for 7 yards to the Pitt 46.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:26",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "221"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Timeout PITTSBURGH, clock 00:26.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:26",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Pat Bostick pass complete to Oderick Turner for 8 yards to the WVirg 31 for a 1ST down, West Virginia penalty 15 yard personal foul accepted.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:17",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "221"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Pat Bostick pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:07",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Conor Lee 48 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "0:00",
+     "home": 7,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "221"
+     },
+     "yards": 48
+    },
+    {
+     "text": "Dave Brytus kickoff for 57 yards returned by Vaughn Rivers for 32 yards to the WVirg 48, fumbled at the WVirg 48, recovered by Pitt.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "221"
+     },
+     "yards": 32
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "pitt drive: 11 plays 48 yards, 05:12 pitt td, 5:12",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 48,
+    "text": "WVU 48"
+   },
+   "plays": [
+    {
+     "text": "LeSean McCoy rush for 1 yard to the WVirg 47.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:30",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "221"
+     },
+     "yards": 1
+    },
+    {
+     "text": "LeSean McCoy rush for 6 yards to the WVirg 41.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:57",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "221"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Pat Bostick pass complete to T.J. Porter for 2 yards to the WVirg 39.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "13:11",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "221"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Shane Murray rush for 3 yards to the WVirg 36 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:00",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "221"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Pat Bostick pass incomplete to T.J. Porter.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "12:38",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LeSean McCoy rush for 1 yard to the WVirg 35.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:15",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "221"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Pat Bostick pass complete to Oderick Turner for 18 yards to the WVirg 17 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "11:45",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "221"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Conredge Collins rush for 5 yards to the WVirg 12.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:23",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "221"
+     },
+     "yards": 5
+    },
+    {
+     "text": "LeSean McCoy rush for 8 yards to the WVirg 4 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:45",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "221"
+     },
+     "yards": 8
+    },
+    {
+     "text": "LeSean McCoy rush for 3 yards to the WVirg 1.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:21",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "221"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Pat Bostick rush for 1 yard for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:48",
+     "home": 7,
+     "away": 9,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "221"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Conor Lee extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "9:48",
+     "home": 7,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dave Brytus kickoff for 52 yards returned by Vaughn Rivers for 17 yards to the WVirg 35.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "9:48",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "221"
+     },
+     "yards": 17
+    }
+   ]
+  },
+  {
+   "team": "277",
+   "description": "wvirg drive: 3 plays -8 yards, 01:34 wvirg punt, 1:34",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "9:48",
+    "yardLine": 35,
+    "text": "WVU 35"
+   },
+   "plays": [
+    {
+     "text": "Noel Devine rush for a loss of 8 yards to the WVirg 27.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:30",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "277"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Jarrett Brown pass complete to Dorrell Jalloh for no gain to the WVirg 27.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "8:50",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 18,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "277"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jarrett Brown pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:21",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 18,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "277"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Pat McAfee punt for 37 yards, fair catch by Aaron Berry at the Pitt 36.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "8:14",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 18,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "277"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "pitt drive: 13 plays 46 yards, 07:35 pitt fga, 7:35",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 3,
+    "clock": "8:14",
+    "yardLine": 64,
+    "text": "PITT 36"
+   },
+   "plays": [
+    {
+     "text": "LeSean McCoy rush for 4 yards to the Pitt 40.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:04",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "221"
+     },
+     "yards": 4
+    },
+    {
+     "text": "LeSean McCoy rush for 3 yards to the Pitt 43.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:20",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "221"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Pat Bostick pass complete to LaRod Stephens-Howling for 4 yards to the Pitt 47 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "6:55",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "221"
+     },
+     "yards": 4
+    },
+    {
+     "text": "West Virginia penalty 5 yard offside accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "6:20",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LeSean McCoy rush for 19 yards to the WVirg 29 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:55",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 5,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "221"
+     },
+     "yards": 19
+    },
+    {
+     "text": "LaRod Stephens-Howling rush for 6 yards to the WVirg 23.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:19",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "221"
+     },
+     "yards": 6
+    },
+    {
+     "text": "LaRod Stephens-Howling rush for 1 yard to the WVirg 22.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:45",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "221"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Conredge Collins rush for 2 yards to the WVirg 20.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:59",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "221"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Conredge Collins rush for 2 yards to the WVirg 18 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:33",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "221"
+     },
+     "yards": 2
+    },
+    {
+     "text": "LeSean McCoy rush for 3 yards to the WVirg 15.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:50",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "221"
+     },
+     "yards": 3
+    },
+    {
+     "text": "LeSean McCoy rush for 2 yards to the WVirg 13.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:06",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "221"
+     },
+     "yards": 2
+    },
+    {
+     "text": "LeSean McCoy rush for 6 yards to the WVirg 17, Pittsburgh penalty 10 yard holding accepted.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:45",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "221"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Pat Bostick pass complete to Darrell Strong for a loss of 1 yard to the WVirg 18.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "1:16",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "221"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Conor Lee 35 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 3,
+     "clock": "0:39",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "221"
+     },
+     "yards": 35
+    }
+   ]
+  },
+  {
+   "team": "277",
+   "description": "wvirg drive: 3 plays 2 yards, 01:33 wvirg punt, 1:33",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "0:39",
+    "yardLine": 20,
+    "text": "WVU 20"
+   },
+   "plays": [
+    {
+     "text": "Jarrett Brown rush for 3 yards, fumbled at the WVirg 23, recovered by WVirg at the WVirg 23.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:30",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "277"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jarrett Brown rush for a loss of 1 yard to the WVirg 22.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:45",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "277"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jarrett Brown pass incomplete to Darius Reynaud.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "14:15",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "277"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Pat McAfee punt for 44 yards, returned by Aaron Berry for no gain to the WVirg 22, Pittsburgh penalty 5 yard delay of game on Aaron Berry accepted.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "14:06",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "277"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "pitt drive: 6 plays 26 yards, 03:38 pitt punt, 3:38",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "14:06",
+    "yardLine": 71,
+    "text": "PITT 29"
+   },
+   "plays": [
+    {
+     "text": "LeSean McCoy rush for a loss of 4 yards to the Pitt 25.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:57",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "221"
+     },
+     "yards": -4
+    },
+    {
+     "text": "LeSean McCoy rush for 9 yards to the Pitt 34 out-of-bounds.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:14",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "221"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Pittsburgh penalty 5 yard delay of game accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "13:14",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Pat Bostick pass complete to Darrell Strong for 26 yards to the WVirg 45 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "13:02",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "221"
+     },
+     "yards": 26
+    },
+    {
+     "text": "LeSean McCoy rush for no gain to the WVirg 45.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:38",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Pat Bostick pass complete to Oderick Turner for 3 yards to the WVirg 42.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "12:05",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "221"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Pat Bostick pass complete to LaRod Stephens-Howling for a loss of 3 yards to the WVirg 45.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "11:16",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "221"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Dave Brytus punt for 42 yards downed at the WVirg 3.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "10:28",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "221"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "277",
+   "description": "wvirg drive: 4 plays 14 yards, 00:46 wvirg fumb, 0:46",
+   "result": "Fumble",
+   "start": {
+    "period": 4,
+    "clock": "10:28",
+    "yardLine": 3,
+    "text": "WVU 3"
+   },
+   "plays": [
+    {
+     "text": "Jarrett Brown rush for 11 yards to the WVirg 14 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:23",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 3,
+      "yardsToEndzone": 97,
+      "team": "277"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Jarrett Brown pass complete to Wes Lyons for 9 yards to the WVirg 23 out-of-bounds.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "10:02",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "277"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jarrett Brown rush for 3 yards to the WVirg 26 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:59",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "277"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jarrett Brown sacked by Tommie Duhart at the WVirg 17 for a loss of 9 yards.",
+     "type": "Sack",
+     "period": 4,
+     "clock": "9:42",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "277"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "pitt drive: 7 plays 16 yards, 03:25 pitt fg, 3:25",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 4,
+    "clock": "9:42",
+    "yardLine": 17,
+    "text": "WVU 17"
+   },
+   "plays": [
+    {
+     "text": "LeSean McCoy rush for 4 yards to the WVirg 13.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:28",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "221"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Pat Bostick pass incomplete to Darrell Strong.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "9:02",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LeSean McCoy rush for 7 yards to the WVirg 6 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:55",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "221"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Timeout PITTSBURGH, clock 08:30.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "8:30",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LeSean McCoy rush for 3 yards to the WVirg 3.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:10",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "221"
+     },
+     "yards": 3
+    },
+    {
+     "text": "LeSean McCoy rush for 1 yard to the WVirg 2.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:30",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "221"
+     },
+     "yards": 1
+    },
+    {
+     "text": "LeSean McCoy rush for 1 yard to the WVirg 1.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:55",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "221"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Conor Lee 18 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "6:17",
+     "home": 7,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "221"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Dave Brytus kickoff for 51 yards returned by Noel Devine for 48 yards to the Pitt 33.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "6:17",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "221"
+     },
+     "yards": 48
+    }
+   ]
+  },
+  {
+   "team": "277",
+   "description": "wvirg drive: 4 plays 9 yards, 02:12 wvirg downs, 2:12",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 4,
+    "clock": "6:17",
+    "yardLine": 67,
+    "text": "PITT 33"
+   },
+   "plays": [
+    {
+     "text": "Pat White rush for no gain to the Pitt 33.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:00",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "277"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Steve Slaton rush for 5 yards to the Pitt 28.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:20",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "277"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Pat White rush for 2 yards to the Pitt 26.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:35",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "277"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Steve Slaton rush for 2 yards to the Pitt 24.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:05",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "277"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "pitt drive: 4 plays 3 yards, 01:05 pitt punt, 1:05",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "4:05",
+    "yardLine": 76,
+    "text": "PITT 24"
+   },
+   "plays": [
+    {
+     "text": "Timeout WEST VIRGINIA, clock 03:21.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "3:21",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LeSean McCoy rush for 4 yards to the Pitt 29.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:47",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "221"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Conredge Collins rush for 2 yards to the Pitt 31.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:21",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "221"
+     },
+     "yards": 2
+    },
+    {
+     "text": "LeSean McCoy rush for 7 yards to the Pitt 28, Pittsburgh penalty 10 yard holding on Oderick Turner accepted.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:16",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "221"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Pat Bostick pass incomplete to Oderick Turner.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "3:12",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dave Brytus punt for 35 yards, returned by Vaughn Rivers for 9 yards to the WVirg 46.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "3:00",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "221"
+     },
+     "yards": 9
+    }
+   ]
+  },
+  {
+   "team": "277",
+   "description": "wvirg drive: 7 plays 26 yards, 01:26 wvirg downs, 1:26",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 4,
+    "clock": "3:00",
+    "yardLine": 46,
+    "text": "WVU 46"
+   },
+   "plays": [
+    {
+     "text": "Pat White rush for 1 yard to the WVirg 47.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:50",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "277"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Pat White pass complete to Darius Reynaud for 20 yards to the Pitt 33 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:24",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "277"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Pat White rush for 12 yards to the Pitt 21 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:05",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "277"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Pat White pass incomplete to Darius Reynaud.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:51",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "277"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Pat White pass incomplete to Wes Lyons.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:46",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "277"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Pat White rush for a loss of 7 yards, fumbled at the Pitt 28, recovered by Pat White at the Pitt 28.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:40",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "277"
+     },
+     "yards": -7
+    },
+    {
+     "text": "Timeout WEST VIRGINIA, clock 01:40.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:40",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "277"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Pat White pass incomplete to Wes Lyons.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:34",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "277"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "221",
+   "description": "pitt drive: 4 plays -28 yards, 01:34 pitt saf, 1:34",
+   "result": "Safety",
+   "start": {
+    "period": 4,
+    "clock": "1:34",
+    "yardLine": 72,
+    "text": "PITT 28"
+   },
+   "plays": [
+    {
+     "text": "Pittsburgh penalty 14 yard unsportsmanlike conduct accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "1:34",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LeSean McCoy rush for 4 yards to the Pitt 18.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:28",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 24,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "221"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Timeout WEST VIRGINIA, clock 01:28.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:28",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LeSean McCoy rush for a loss of 1 yard to the Pitt 17.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:13",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "221"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Pittsburgh penalty 5 yard delay of game accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:46",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "221"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LeSean McCoy rush for 3 yards to the Pitt 15.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:34",
+     "home": 7,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 88,
+      "yardsToEndzone": 88,
+      "team": "221"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Dave Brytus rush for a loss of 15 yards out-of-bounds for a SAFETY.",
+     "type": "Safety",
+     "period": 4,
+     "clock": "0:00",
+     "home": 9,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "221"
+     },
+     "yards": -15
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "221": [],
+  "277": []
+ }
+}

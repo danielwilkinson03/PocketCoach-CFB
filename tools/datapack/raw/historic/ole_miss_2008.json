@@ -1,0 +1,5053 @@
+{
+ "id": "ole_miss_2008",
+ "event": "282710057",
+ "date": "2008-09-27T16:30Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "57",
+   "homeAway": "home",
+   "score": "30",
+   "team": "Florida Gators"
+  },
+  {
+   "id": "145",
+   "homeAway": "away",
+   "score": "31",
+   "team": "Ole Miss Rebels"
+  }
+ ],
+ "venue": "Ben Hill Griffin Stadium",
+ "attendance": 90106,
+ "boxscore": [
+  {
+   "team": {
+    "id": "145",
+    "uid": "s:20~l:23~t:145",
+    "slug": "ole-miss-rebels",
+    "location": "Ole Miss",
+    "name": "Rebels",
+    "abbreviation": "MISS",
+    "displayName": "Ole Miss Rebels",
+    "shortDisplayName": "Ole Miss",
+    "color": "13294b",
+    "alternateColor": "cf142b",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Ole Miss Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "183449",
+        "uid": "s:20~l:23~a:183449",
+        "guid": "17adbcaf-13f2-bedb-2d72-cab7334a94d8",
+        "firstName": "Jevan",
+        "lastName": "Snead",
+        "displayName": "Jevan Snead",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/183449/jevan-snead",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "9/20",
+        "185",
+        "9.3",
+        "2",
+        "1",
+        "81.9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "191216",
+        "uid": "s:20~l:23~a:191216",
+        "guid": "1524e04e-b0f9-08ec-9d49-795908c2a27e",
+        "firstName": "Dexter",
+        "lastName": "McCluster",
+        "displayName": "Dexter McCluster",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191216/dexter-mccluster",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "0/1",
+        "0",
+        "0.0",
+        "0",
+        "0",
+        "1.0"
+       ]
+      }
+     ],
+     "totals": [
+      "9/21",
+      "185",
+      "8.8",
+      "2",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Ole Miss Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "191216",
+        "uid": "s:20~l:23~a:191216",
+        "guid": "1524e04e-b0f9-08ec-9d49-795908c2a27e",
+        "firstName": "Dexter",
+        "lastName": "McCluster",
+        "displayName": "Dexter McCluster",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191216/dexter-mccluster",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "11",
+        "60",
+        "5.5",
+        "1",
+        "40"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "382707",
+        "uid": "s:20~l:23~a:382707",
+        "guid": "247af8c0-aa5e-3463-247e-45725a5b5391",
+        "firstName": "Brandon",
+        "lastName": "Bolden",
+        "displayName": "Brandon Bolden",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382707/brandon-bolden",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "13",
+        "55",
+        "4.2",
+        "0",
+        "28"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "235265",
+        "uid": "s:20~l:23~a:235265",
+        "guid": "ff0a7cc3-d726-97ab-1f44-0865198044f1",
+        "firstName": "Lionel",
+        "lastName": "Breaux",
+        "displayName": "Lionel Breaux",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/235265/lionel-breaux",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "15",
+        "15.0",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "191205",
+        "uid": "s:20~l:23~a:191205",
+        "guid": "fb23160e-a8d4-a458-f635-f669b96bd1ab",
+        "firstName": "Cordera",
+        "lastName": "Eason",
+        "displayName": "Cordera Eason",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191205/cordera-eason",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "13",
+        "2.2",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "382708",
+        "uid": "s:20~l:23~a:382708",
+        "guid": "a2e08684-d816-d086-b08b-7d1beb7d8c2f",
+        "firstName": "Enrique",
+        "lastName": "Davis",
+        "displayName": "Enrique Davis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382708/enrique-davis",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "1",
+        "0.5",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "183449",
+        "uid": "s:20~l:23~a:183449",
+        "guid": "17adbcaf-13f2-bedb-2d72-cab7334a94d8",
+        "firstName": "Jevan",
+        "lastName": "Snead",
+        "displayName": "Jevan Snead",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/183449/jevan-snead",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "-2",
+        "-0.5",
+        "1",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "38",
+      "140",
+      "3.7",
+      "2",
+      "40"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Ole Miss Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "191213",
+        "uid": "s:20~l:23~a:191213",
+        "guid": "c94f16e4-25f5-992d-e821-16474dc367a2",
+        "firstName": "Shay",
+        "lastName": "Hodge",
+        "displayName": "Shay Hodge",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191213/shay-hodge",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "133",
+        "44.3",
+        "1",
+        "86"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "191205",
+        "uid": "s:20~l:23~a:191205",
+        "guid": "fb23160e-a8d4-a458-f635-f669b96bd1ab",
+        "firstName": "Cordera",
+        "lastName": "Eason",
+        "displayName": "Cordera Eason",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191205/cordera-eason",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "28",
+        "14.0",
+        "1",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "191216",
+        "uid": "s:20~l:23~a:191216",
+        "guid": "1524e04e-b0f9-08ec-9d49-795908c2a27e",
+        "firstName": "Dexter",
+        "lastName": "McCluster",
+        "displayName": "Dexter McCluster",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191216/dexter-mccluster",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "17",
+        "8.5",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "160451",
+        "uid": "s:20~l:23~a:160451",
+        "guid": "a2287d51-3674-ba12-6d64-d73589e47f24",
+        "firstName": "Jason",
+        "lastName": "Cook",
+        "displayName": "Jason Cook",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/160451/jason-cook",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "0",
+        "4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "191224",
+        "uid": "s:20~l:23~a:191224",
+        "guid": "23f0edb9-e10e-f0e7-f4e1-eca3dc6ed5f8",
+        "firstName": "Mike",
+        "lastName": "Wallace",
+        "displayName": "Mike Wallace",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191224/mike-wallace",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "3",
+        "3.0",
+        "0",
+        "3"
+       ]
+      }
+     ],
+     "totals": [
+      "9",
+      "185",
+      "20.6",
+      "2",
+      "86"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Ole Miss Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Ole Miss Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Ole Miss Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "173558",
+        "uid": "s:20~l:23~a:173558",
+        "guid": "dfde860b-9b13-8eb4-d488-e0392d176e05",
+        "firstName": "Marshay",
+        "lastName": "Green",
+        "displayName": "Marshay Green",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/173558/marshay-green",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "11",
+        "5.5",
+        "11",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "11",
+      "11.0",
+      "11",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Ole Miss Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "191219",
+        "uid": "s:20~l:23~a:191219",
+        "guid": "5a37d86c-bafd-6481-b460-3e9abecb1d53",
+        "firstName": "Joshua",
+        "lastName": "Shene",
+        "displayName": "Joshua Shene",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191219/joshua-shene",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/1",
+        "100.0",
+        "33",
+        "4/4",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "1/1",
+      "100.0",
+      "47",
+      "4/4",
+      "7"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Ole Miss Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "173568",
+        "uid": "s:20~l:23~a:173568",
+        "guid": "2be37d61-7a41-7639-2956-6552e26b547c",
+        "firstName": "Rob",
+        "lastName": "Park",
+        "displayName": "Rob Park",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/173568/rob-park",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "7",
+        "284",
+        "40.6",
+        "0",
+        "0",
+        "53"
+       ]
+      }
+     ],
+     "totals": [
+      "7",
+      "284",
+      "40.6",
+      "0",
+      "0",
+      "53"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "57",
+    "uid": "s:20~l:23~t:57",
+    "slug": "florida-gators",
+    "location": "Florida",
+    "name": "Gators",
+    "abbreviation": "FLA",
+    "displayName": "Florida Gators",
+    "shortDisplayName": "Florida",
+    "color": "0021a5",
+    "alternateColor": "fa4616",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/57.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Florida Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "183484",
+        "uid": "s:20~l:23~a:183484",
+        "guid": "8d2efb5d-c098-e277-6a1e-4c8e2cc7f3ad",
+        "firstName": "Tim",
+        "lastName": "Tebow",
+        "displayName": "Tim Tebow",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/183484/tim-tebow",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "24/38",
+        "319",
+        "8.4",
+        "1",
+        "0",
+        "67.5"
+       ]
+      }
+     ],
+     "totals": [
+      "24/38",
+      "319",
+      "8.4",
+      "1",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Florida Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "186580",
+        "uid": "s:20~l:23~a:186580",
+        "guid": "c74aa771-9f29-15f4-ecea-e109d42e56fe",
+        "firstName": "Percy",
+        "lastName": "Harvin",
+        "displayName": "Percy Harvin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/186580/percy-harvin",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10",
+        "82",
+        "8.2",
+        "1",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "183234",
+        "uid": "s:20~l:23~a:183234",
+        "guid": "97a646b2-ca14-f31f-e74f-65cbbc0ec99d",
+        "firstName": "Emmanuel",
+        "lastName": "Moody",
+        "displayName": "Emmanuel Moody",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/183234/emmanuel-moody",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "16",
+        "5.3",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "186583",
+        "uid": "s:20~l:23~a:186583",
+        "guid": "3c8ba029-83a7-cfbd-714b-29899b996ea7",
+        "firstName": "Brandon",
+        "lastName": "James",
+        "displayName": "Brandon James",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/186583/brandon-james",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "9",
+        "9.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "235222",
+        "uid": "s:20~l:23~a:235222",
+        "guid": "1876c3db-6fa2-a8ad-32fb-d7777c8925da",
+        "firstName": "Chris",
+        "lastName": "Rainey",
+        "displayName": "Chris Rainey",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/235222/chris-rainey",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "9",
+        "3.0",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "183484",
+        "uid": "s:20~l:23~a:183484",
+        "guid": "8d2efb5d-c098-e277-6a1e-4c8e2cc7f3ad",
+        "firstName": "Tim",
+        "lastName": "Tebow",
+        "displayName": "Tim Tebow",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/183484/tim-tebow",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "15",
+        "7",
+        "0.5",
+        "2",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "173452",
+        "uid": "s:20~l:23~a:173452",
+        "guid": "b9876edc-d4e8-4b67-3fc0-5613175ae9cd",
+        "firstName": "Kestahn",
+        "lastName": "Moore",
+        "displayName": "Kestahn Moore",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/173452/kestahn-moore",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "381277",
+        "uid": "s:20~l:23~a:381277",
+        "guid": "5c346c22-3fd3-f015-49dc-0f340cc894c0",
+        "firstName": "Jeff",
+        "lastName": "Demps",
+        "displayName": "Jeff Demps",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/381277/jeff-demps",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "35",
+      "124",
+      "3.5",
+      "3",
+      "21"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Florida Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "186580",
+        "uid": "s:20~l:23~a:186580",
+        "guid": "c74aa771-9f29-15f4-ecea-e109d42e56fe",
+        "firstName": "Percy",
+        "lastName": "Harvin",
+        "displayName": "Percy Harvin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/186580/percy-harvin",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "13",
+        "186",
+        "14.3",
+        "1",
+        "43"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "232015",
+        "uid": "s:20~l:23~a:232015",
+        "guid": "aefe8f82-2dd7-0b68-7c55-809ada7c57fb",
+        "firstName": "Aaron",
+        "lastName": "Hernandez",
+        "displayName": "Aaron Hernandez",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232015/aaron-hernandez",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "52",
+        "13.0",
+        "0",
+        "29"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "173454",
+        "uid": "s:20~l:23~a:173454",
+        "guid": "1d5a7d3b-ae5c-ada0-43a1-8f3889db6c32",
+        "firstName": "Louis",
+        "lastName": "Murphy",
+        "displayName": "Louis Murphy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/173454/louis-murphy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "41",
+        "10.3",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "186575",
+        "uid": "s:20~l:23~a:186575",
+        "guid": "d0d46949-40cb-9d52-c3a0-ed1908f085be",
+        "firstName": "Riley",
+        "lastName": "Cooper",
+        "displayName": "Riley Cooper",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/186575/riley-cooper",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "28",
+        "14.0",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "173452",
+        "uid": "s:20~l:23~a:173452",
+        "guid": "b9876edc-d4e8-4b67-3fc0-5613175ae9cd",
+        "firstName": "Kestahn",
+        "lastName": "Moore",
+        "displayName": "Kestahn Moore",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/173452/kestahn-moore",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "12",
+        "12.0",
+        "0",
+        "12"
+       ]
+      }
+     ],
+     "totals": [
+      "24",
+      "319",
+      "13.3",
+      "1",
+      "43"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Florida Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "235228",
+        "uid": "s:20~l:23~a:235228",
+        "guid": "56885473-77ca-c09c-d7a8-b05466be337a",
+        "firstName": "Major",
+        "lastName": "Wright",
+        "displayName": "Major Wright",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/235228/major-wright",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "5",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "5",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Florida Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Florida Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "186583",
+        "uid": "s:20~l:23~a:186583",
+        "guid": "3c8ba029-83a7-cfbd-714b-29899b996ea7",
+        "firstName": "Brandon",
+        "lastName": "James",
+        "displayName": "Brandon James",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/186583/brandon-james",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "26",
+        "6.5",
+        "16",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "26",
+      "8.7",
+      "16",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Florida Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "173457",
+        "uid": "s:20~l:23~a:173457",
+        "guid": "af9dc4ea-260c-b480-5967-7296e3bcb3bf",
+        "firstName": "Jonathan",
+        "lastName": "Phillips",
+        "displayName": "Jonathan Phillips",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/173457/jonathan-phillips",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/1",
+        "100.0",
+        "32",
+        "3/4",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "1/1",
+      "100.0",
+      "40",
+      "3/4",
+      "6"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Florida Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "235168",
+        "uid": "s:20~l:23~a:235168",
+        "guid": "93d1efda-6394-762d-4838-fb73a30e984a",
+        "firstName": "Chas",
+        "lastName": "Henry",
+        "displayName": "Chas Henry",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/235168/chas-henry",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "138",
+        "34.5",
+        "0",
+        "0",
+        "53"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "138",
+      "34.5",
+      "0",
+      "0",
+      "53"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "145",
+   "description": "miss drive: 3 plays 5 yards, 02:15 miss punt, 2:15",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 79,
+    "text": "MISS 21"
+   },
+   "plays": [
+    {
+     "text": "Cordera Eason rush for no gain to the Miss 21.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cordera Eason rush for 1 yard to the Miss 22.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "145"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jevan Snead pass complete to Dexter McCluster for 2 yards to the Miss 24.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "13:07",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "145"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Rob Park punt for 41 yards, fair catch by Brandon James at the Fla 35.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "12:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "145"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "57",
+   "description": "fla drive: 10 plays 35 yards, 05:09 fla downs, 5:09",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 1,
+    "clock": "12:45",
+    "yardLine": 35,
+    "text": "FLA 35"
+   },
+   "plays": [
+    {
+     "text": "Tim Tebow pass incomplete to Riley Cooper.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "12:38",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow rush for 2 yards to the Fla 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:13",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "57"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Percy Harvin rush for 4 yards to the 50 yard line.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:25",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "57"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Percy Harvin rush for 13 yards to the Miss 37 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:58",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "57"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Chris Rainey rush for a loss of 1 yard to the Miss 38.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:28",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "57"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Tim Tebow pass complete to Tim Tebow for 10 yards to the Miss 28.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "8:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "57"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Chris Rainey rush for a loss of 2 yards to the Miss 30.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:56",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "57"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Tim Tebow pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "7:36",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kestahn Moore rush for 1 yard to the Fla 36.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:07",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "57"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Tim Tebow pass complete to Percy Harvin for 8 yards to the Fla 44.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "11:29",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "57"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "145",
+   "description": "miss drive: 10 plays 70 yards, 04:24 miss td, 4:24",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "7:36",
+    "yardLine": 70,
+    "text": "MISS 30"
+   },
+   "plays": [
+    {
+     "text": "Dexter McCluster rush for 4 yards to the Miss 34.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:22",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "145"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Brandon Bolden rush for 5 yards to the Miss 39.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:33",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "145"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Brandon Bolden rush for no gain to the Miss 39.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:08",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Lionel Breaux rush for 15 yards to the Fla 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "145"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Jevan Snead pass incomplete to Jason Cook.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:23",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jevan Snead pass complete to Shay Hodge for 11 yards to the Fla 35 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "145"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Dexter McCluster rush for a loss of 3 yards to the Fla 38.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:42",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "145"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Jevan Snead rush for 1 yard for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:12",
+     "home": 0,
+     "away": 6,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "145"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Joshua Shene extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "3:12",
+     "home": 0,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jevan Snead pass complete to Shay Hodge for 35 yards to the Fla 2 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "4:01",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "145"
+     },
+     "yards": 35
+    },
+    {
+     "text": "Enrique Davis rush for 1 yard to the Fla 1.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:26",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "145"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Justin Sparks kickoff for 68 yards out-of-bounds.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "11:29",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "145"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "57",
+   "description": "fla drive: 12 plays 46 yards, 04:41 fla fg, 4:41",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 1,
+    "clock": "3:12",
+    "yardLine": 40,
+    "text": "FLA 40"
+   },
+   "plays": [
+    {
+     "text": "Tim Tebow pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "3:06",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ole Miss penalty 5 yard offside defense on Ashlee Palmer accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "3:06",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow rush for 9 yards to the Miss 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:59",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "57"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Tim Tebow rush for 2 yards to the Miss 44.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:32",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "57"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Emmanuel Moody rush for 7 yards to the Miss 37.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:42",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "57"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Timeout FLORIDA, clock 01:12.",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "1:12",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Emmanuel Moody rush for 3 yards to the Miss 34 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:05",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "57"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Tim Tebow pass incomplete to Percy Harvin.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "0:37",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow pass complete to Percy Harvin for 11 yards to the Miss 24 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "0:31",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "57"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Chris Rainey rush for 12 yards to the Miss 12 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:02",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "57"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Tim Tebow rush for a loss of 3 yards to the Miss 15.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:26",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "57"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Tim Tebow rush for 1 yard to the Miss 14.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:14",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "57"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout FLORIDA, clock 13:41.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "13:41",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow pass incomplete to Louis Murphy.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "13:35",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Phillips 32 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "13:31",
+     "home": 3,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 12,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "57"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Caleb Sturgis kickoff for 65 yards returned by Mike Wallace for 21 yards to the Miss 26.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "13:31",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "57"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "145",
+   "description": "miss drive: 2 plays 1 yard, 00:53 miss int, 0:53",
+   "result": "Interception",
+   "start": {
+    "period": 2,
+    "clock": "13:31",
+    "yardLine": 74,
+    "text": "MISS 26"
+   },
+   "plays": [
+    {
+     "text": "Brandon Bolden rush for 1 yard to the Miss 27.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:50",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "145"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jevan Snead pass intercepted by Major Wright at the Miss 48, returned for 5 yards to the Miss 43.",
+     "type": "Pass Interception",
+     "period": 2,
+     "clock": "12:38",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "145"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "57",
+   "description": "fla drive: 1 play 43 yards, 00:12 fla td, 0:12",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "12:38",
+    "yardLine": 57,
+    "text": "MISS 43"
+   },
+   "plays": [
+    {
+     "text": "Tim Tebow pass complete to Percy Harvin for 43 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:26",
+     "home": 10,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "57"
+     },
+     "yards": 43
+    },
+    {
+     "text": "Jonathan Phillips extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "12:26",
+     "home": 10,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Caleb Sturgis kickoff for 61 yards returned by Mike Wallace for 49 yards to the Fla 42.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "12:26",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "57"
+     },
+     "yards": 49
+    }
+   ]
+  },
+  {
+   "team": "145",
+   "description": "miss drive: 3 plays -15 yards, 02:02 miss punt, 2:02",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "12:26",
+    "yardLine": 42,
+    "text": "FLA 42"
+   },
+   "plays": [
+    {
+     "text": "Jevan Snead pass incomplete to Shay Hodge.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "12:12",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jevan Snead sacked by Carlos Dunlap and Brandon Spikes for a loss of 7 yards to the Miss 43.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "11:35",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jevan Snead sacked by Brandon Spikes for a loss of 3 yards to the Miss 40.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "10:52",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 17,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ole Miss penalty 5 yard delay of game on Rob Park accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "10:52",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 20,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Rob Park punt for 22 yards, downed at the Fla 43.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "10:24",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 25,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "145"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "57",
+   "description": "fla drive: 3 plays 4 yards, 02:08 fla punt, 2:08",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "10:24",
+    "yardLine": 43,
+    "text": "FLA 43"
+   },
+   "plays": [
+    {
+     "text": "Tim Tebow sacked by Allen Walker for a loss of 10 yards to the Fla 33.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "9:45",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow pass complete to Kestahn Moore for 13 yards to the Fla 47.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "8:53",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 19,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "57"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Chas Henry punt for 53 yards for a touchback.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "8:16",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow pass complete to Percy Harvin for 1 yard, fumbled, recovered by Fla Percy Harvin at the Fla 34.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:20",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 20,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "57"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "145",
+   "description": "miss drive: 3 plays 1 yard, 01:52 miss punt, 1:52",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "8:16",
+    "yardLine": 80,
+    "text": "MISS 20"
+   },
+   "plays": [
+    {
+     "text": "Cordera Eason rush for 6 yards to the Miss 26.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:38",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "145"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Cordera Eason rush for no gain to the Miss 26.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:15",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ole Miss penalty 5 yard substitution infraction accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "9:20",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jevan Snead pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "6:37",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Rob Park punt for 53 yards, returned by Brandon James for 3 yards to the Fla 29.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "6:24",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "145"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "57",
+   "description": "fla drive: 3 plays 37 yards, 01:39 fla fumb, 1:39",
+   "result": "Fumble",
+   "start": {
+    "period": 2,
+    "clock": "6:24",
+    "yardLine": 29,
+    "text": "FLA 29"
+   },
+   "plays": [
+    {
+     "text": "Percy Harvin rush for 5 yards to the Fla 33.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:47",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "57"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Percy Harvin rush for 2 yards to the Fla 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:25",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "57"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Tim Tebow pass complete to Aaron Hernandez for 22 yards, fumbled, recovered by Miss at the Miss 35.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "4:45",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "57"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "145",
+   "description": "miss drive: 3 plays 9 yards, 02:19 miss punt, 2:19",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "4:45",
+    "yardLine": 65,
+    "text": "MISS 35"
+   },
+   "plays": [
+    {
+     "text": "Cordera Eason rush for 4 yards to the Miss 39.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:32",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "145"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jevan Snead pass complete to Jason Cook for 4 yards to the Miss 43.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "3:26",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "145"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Enrique Davis rush for 1 yard to the Miss 44.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:10",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "145"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout OLE MISS, clock 02:38.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "2:38",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Rob Park punt for 45 yards, returned by Brandon James for 8 yards to the Fla 19.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "2:26",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "145"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "57",
+   "description": "fla drive: 5 plays 81 yards, 01:20 fla td, 1:20",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "2:26",
+    "yardLine": 19,
+    "text": "FLA 19"
+   },
+   "plays": [
+    {
+     "text": "Emmanuel Moody rush for 7 yards to the Fla 26.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:14",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "57"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Tim Tebow pass complete to Aaron Hernandez for 8 yards to the Fla 25, Ole Miss penalty 15 yard roughing passer on Patrick Trahan accepted for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:48",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "57"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Tim Tebow pass complete to Percy Harvin for 22 yards to the Miss 30 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:35",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "57"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Ole Miss penalty 5 yard offside defense on Peria Jerry accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "1:35",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Florida penalty 5 yard false start on Phil Trautwein accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "1:35",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 5,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow pass complete to Percy Harvin for 29 yards to the Miss 1 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:26",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "57"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Tim Tebow rush for 1 yard for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:06",
+     "home": 16,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "57"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jonathan Phillips extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "1:06",
+     "home": 17,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Caleb Sturgis kickoff for 62 yards returned by Mike Wallace for 37 yards to the Fla 30, Florida penalty 15 yard personal foul accepted.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "1:06",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "57"
+     },
+     "yards": 37
+    }
+   ]
+  },
+  {
+   "team": "145",
+   "description": "miss drive: 6 plays 2 yards, 00:56 miss downs, 0:56",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 2,
+    "clock": "1:06",
+    "yardLine": 40,
+    "text": "FLA 40"
+   },
+   "plays": [
+    {
+     "text": "Jevan Snead pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:52",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ole Miss penalty 5 yard false start accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "0:52",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Bolden rush for 28 yards to the Fla 17 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:42",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "145"
+     },
+     "yards": 28
+    },
+    {
+     "text": "Dexter McCluster rush for 2 yards to the Fla 15.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:36",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "145"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout OLE MISS, clock 00:36.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:36",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ole Miss penalty 15 yard pass interference on Shay Hodge accepted, no play.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "0:29",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ole Miss penalty 5 yard false start on Darryl Harris accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "0:29",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 22,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jevan Snead pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:24",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 27,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ole Miss penalty 5 yard delay of game accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "0:24",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 26,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jevan Snead pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:18",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 31,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jevan Snead pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:10",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 31,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "145"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "57",
+   "description": "fla drive: 2 plays -1 yard, 00:10 fla end half, 0:10",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:10",
+    "yardLine": 38,
+    "text": "FLA 38"
+   },
+   "plays": [
+    {
+     "text": "Tim Tebow pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:04",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Team rush for a loss of 1 yard to the Fla 38.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:04",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "57"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Justin Sparks kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "145"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "57",
+   "description": "fla drive: 2 plays 14 yards, 00:24 fla fumb, 0:24",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 20,
+    "text": "FLA 20"
+   },
+   "plays": [
+    {
+     "text": "Percy Harvin rush for 8 yards to the Fla 28.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:53",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "57"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Percy Harvin rush for 6 yards, fumbled, recovered by Miss Patrick Trahan at the Fla 34.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:36",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "57"
+     },
+     "yards": 6
+    }
+   ]
+  },
+  {
+   "team": "145",
+   "description": "miss drive: 7 plays 19 yards, 00:00 miss fg, 0:00",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "14:36",
+    "yardLine": 34,
+    "text": "FLA 34"
+   },
+   "plays": [
+    {
+     "text": "Dexter McCluster rush for 7 yards to the Fla 27.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:25",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "145"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Cordera Eason rush for 2 yards to the Fla 25.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:43",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "145"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Brandon Bolden rush for 1 yard to the Fla 24 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:15",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "145"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Brandon Bolden rush for 7 yards to the Fla 17.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:30",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "145"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Brandon Bolden rush for 2 yards to the Fla 15.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:41",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "145"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Brandon Bolden rush for no gain to the Fla 15.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:30",
+     "home": 17,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Joshua Shene 33 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "11:00",
+     "home": 17,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "145"
+     },
+     "yards": 33
+    },
+    {
+     "text": "Justin Sparks kickoff for 70 yards returned by Brandon James for 21 yards to the Fla 21.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "11:00",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "145"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "57",
+   "description": "fla drive: 1 play -3 yards, 00:11 fla fumb, 0:11",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "11:00",
+    "yardLine": 79,
+    "text": "MISS 21"
+   },
+   "plays": [
+    {
+     "text": "Tim Tebow rush for a loss of 3 yards, fumbled, recovered by Miss Marcus Tillman at the Fla 18.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:49",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "57"
+     },
+     "yards": -3
+    }
+   ]
+  },
+  {
+   "team": "145",
+   "description": "miss drive: 3 plays 18 yards, 00:19 miss td, 0:19",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "10:49",
+    "yardLine": 18,
+    "text": "FLA 18"
+   },
+   "plays": [
+    {
+     "text": "Jevan Snead pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "10:43",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jevan Snead pass incomplete to Mike Wallace.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "10:37",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jevan Snead pass complete to Cordera Eason for 18 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "10:30",
+     "home": 17,
+     "away": 16,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "145"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Joshua Shene extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "10:30",
+     "home": 17,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Sparks kickoff for 66 yards returned by Brandon James for 29 yards to the Fla 33.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "10:30",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "145"
+     },
+     "yards": 29
+    }
+   ]
+  },
+  {
+   "team": "57",
+   "description": "fla drive: 3 plays -3 yards, 02:01 fla punt, 2:01",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "10:30",
+    "yardLine": 33,
+    "text": "FLA 33"
+   },
+   "plays": [
+    {
+     "text": "Tim Tebow pass complete to Aaron Hernandez for 2 yards to the Fla 35.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "10:07",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "57"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jeffrey Demps rush for no gain to the Fla 35.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:07",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Florida penalty 5 yard false start on N/A accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "9:07",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow pass incomplete to Kestahn Moore.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:36",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chas Henry punt for 16 yards, punt out-of-bounds at the Fla 30, Florida penalty 5 yard illegal shift accepted.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "8:29",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "57"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "145",
+   "description": "miss drive: 3 plays 1 yard, 01:05 miss punt, 1:05",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "8:29",
+    "yardLine": 41,
+    "text": "FLA 41"
+   },
+   "plays": [
+    {
+     "text": "Jevan Snead pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:23",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dexter McCluster rush for 1 yard to the Fla 40.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:13",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "145"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Dexter McCluster pass incomplete to Shay Hodge.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "7:32",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Rob Park punt for 40 yards for a touchback.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "7:24",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "145"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "57",
+   "description": "fla drive: 6 plays 19 yards, 02:50 fla punt, 2:50",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "7:24",
+    "yardLine": 20,
+    "text": "FLA 20"
+   },
+   "plays": [
+    {
+     "text": "Percy Harvin rush for 14 yards to the Fla 34 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:07",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "57"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Percy Harvin rush for a loss of 1 yard, fumbled, recovered by Fla Percy Harvin at the Fla 33.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:08",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "57"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Tim Tebow pass complete to Louis Murphy for 15 yards to the Fla 48 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "5:47",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "57"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Tim Tebow sacked by Greg Hardy for a loss of 9 yards to the Fla 39.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "5:02",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow pass incomplete to Louis Murphy.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:52",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 19,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:45",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 19,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chas Henry punt for 44 yards, returned by Marshay Green for 11 yards to the Miss 28.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "4:34",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 19,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "57"
+     },
+     "yards": 11
+    }
+   ]
+  },
+  {
+   "team": "145",
+   "description": "miss drive: 7 plays 72 yards, 03:42 miss td, 3:42",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "4:34",
+    "yardLine": 73,
+    "text": "MISS 27"
+   },
+   "plays": [
+    {
+     "text": "Brandon Bolden rush for 4 yards to the Miss 32.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:21",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "145"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Brandon Bolden rush for 5 yards to the Miss 37.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:37",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "145"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Brandon Bolden rush for 2 yards to the Miss 39 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:13",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "145"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jevan Snead pass complete to Dexter McCluster for 13 yards to the Fla 48 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "2:32",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "145"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Dexter McCluster rush for 4 yards to the Fla 44.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:21",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "145"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jevan Snead pass complete to Mike Wallace for 4 yards to the Fla 40.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "1:33",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "145"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Dexter McCluster rush for 40 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:52",
+     "home": 17,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "145"
+     },
+     "yards": 40
+    },
+    {
+     "text": "Joshua Shene extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "0:52",
+     "home": 17,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Sparks kickoff for 64 yards returned by Brandon James for 45 yards to the Miss 49.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "0:52",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "145"
+     },
+     "yards": 45
+    }
+   ]
+  },
+  {
+   "team": "57",
+   "description": "fla drive: 9 plays 49 yards, 04:26 fla td, 4:26",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "0:52",
+    "yardLine": 51,
+    "text": "MISS 49"
+   },
+   "plays": [
+    {
+     "text": "Tim Tebow pass complete to Percy Harvin for a loss of 2 yards to the Fla 49.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "0:10",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "57"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Tim Tebow pass incomplete to Louis Murphy.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "0:00",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow pass complete to Riley Cooper for 10 yards to the Miss 40.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "14:20",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "57"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Tim Tebow rush for 1 yard to the Miss 39 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:12",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "57"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Percy Harvin rush for 15 yards to the Miss 24 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:42",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "57"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Florida penalty 5 yard illegal touching on Maurkice Pouncey accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "13:15",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow pass complete to Louis Murphy for 5 yards to the Miss 24.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "12:49",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "57"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Tim Tebow rush for 21 yards to the Miss 3 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:33",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "57"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Tim Tebow rush for 2 yards to the Miss 1.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:57",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "57"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Tim Tebow rush for 1 yard for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:26",
+     "home": 24,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "57"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jonathan Phillips extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "11:26",
+     "home": 24,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Caleb Sturgis kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "11:26",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "57"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "145",
+   "description": "miss drive: 3 plays 3 yards, 02:14 miss punt, 2:14",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "11:26",
+    "yardLine": 80,
+    "text": "MISS 20"
+   },
+   "plays": [
+    {
+     "text": "Dexter McCluster rush for 6 yards to the Miss 26.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:16",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "145"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Dexter McCluster rush for a loss of 8 yards to the Miss 18.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:40",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "145"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Timeout OLE MISS, clock 10:07.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "10:07",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jevan Snead pass complete to Cordera Eason for 10 yards to the Miss 28.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "9:49",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "145"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Ole Miss penalty 5 yard false start on Chris Bowers accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "9:49",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Rob Park punt for 47 yards, returned by Brandon James for 16 yards to the Fla 46.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "9:12",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "145"
+     },
+     "yards": 16
+    }
+   ]
+  },
+  {
+   "team": "57",
+   "description": "fla drive: 4 plays 12 yards, 02:18 fla punt, 2:18",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "9:12",
+    "yardLine": 46,
+    "text": "FLA 46"
+   },
+   "plays": [
+    {
+     "text": "Tim Tebow pass complete to Percy Harvin for 17 yards to the Miss 37 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "8:57",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "57"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Tim Tebow sacked by Ted Laurent for a loss of 8 yards to the Miss 45.",
+     "type": "Sack",
+     "period": 4,
+     "clock": "8:14",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow pass incomplete to Carl Moore.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "7:58",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 18,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow pass complete to Percy Harvin for 8 yards to the Miss 37.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "7:19",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 18,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "57"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Florida penalty 5 yard delay of game on Chas Henry accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "7:19",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chas Henry punt for 31 yards, fair catch by Marshay Green at the Miss 11.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "6:54",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "57"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "145",
+   "description": "miss drive: 3 plays 89 yards, 01:28 miss td, 1:28",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "6:54",
+    "yardLine": 89,
+    "text": "MISS 11"
+   },
+   "plays": [
+    {
+     "text": "Dexter McCluster rush for 4 yards to the Miss 15.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:41",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 89,
+      "yardsToEndzone": 89,
+      "team": "145"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Brandon Bolden rush for a loss of 1 yard to the Miss 14.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:06",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "145"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jevan Snead pass complete to Shay Hodge for 86 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "5:26",
+     "home": 24,
+     "away": 30,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "145"
+     },
+     "yards": 86
+    },
+    {
+     "text": "Joshua Shene extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "5:26",
+     "home": 24,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Justin Sparks kickoff for 59 yards returned by Brandon James for 21 yards to the Fla 32.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "5:26",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "145"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "57",
+   "description": "fla drive: 6 plays 68 yards, 01:58 fla td, 1:58",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "5:26",
+    "yardLine": 31,
+    "text": "FLA 31"
+   },
+   "plays": [
+    {
+     "text": "Tim Tebow pass complete to Louis Murphy for 11 yards to the Miss 29 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "4:10",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "57"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Tim Tebow pass complete to Percy Harvin for 14 yards to the Miss 15 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "3:45",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "57"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Tim Tebow pass incomplete to Louis Murphy.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "3:34",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Percy Harvin rush for 15 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:28",
+     "home": 30,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "57"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Jonathan Phillips extra point BLOCKED.",
+     "type": "Extra Point Missed",
+     "period": 4,
+     "clock": "3:28",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Caleb Sturgis kickoff for 62 yards returned by Mike Wallace for 24 yards to the Miss 32.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "3:28",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "57"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Tim Tebow pass complete to Aaron Hernandez for 14 yards to the Fla 46 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "4:58",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "57"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Tim Tebow pass complete to Percy Harvin for 14 yards to the Miss 40 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "4:45",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "57"
+     },
+     "yards": 14
+    }
+   ]
+  },
+  {
+   "team": "145",
+   "description": "miss drive: 3 plays 8 yards, 01:23 miss punt, 1:23",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "3:28",
+    "yardLine": 68,
+    "text": "MISS 32"
+   },
+   "plays": [
+    {
+     "text": "Brandon Bolden rush for 1 yard to the Miss 33.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:38",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "145"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Dexter McCluster rush for no gain to the Miss 33.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:27",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout FLORIDA, clock 02:27.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "2:27",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jevan Snead rush for 7 yards to the Miss 40.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:15",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "145"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Timeout FLORIDA, clock 02:15.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "2:15",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "145"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Rob Park punt for 38 yards, downed at the Fla 22.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "2:05",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "145"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "57",
+   "description": "fla drive: 7 plays 46 yards, 01:24 fla downs, 1:24",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 4,
+    "clock": "2:05",
+    "yardLine": 22,
+    "text": "FLA 22"
+   },
+   "plays": [
+    {
+     "text": "Tim Tebow pass complete to Riley Cooper for 18 yards to the Miss 41 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:24",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "57"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Timeout OLE MISS, clock 01:22.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:22",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow pass incomplete to Louis Murphy.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:17",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tim Tebow pass incomplete to Percy Harvin.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:11",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "57"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon James rush for 9 yards to the Miss 32.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:55",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "57"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Tim Tebow pass complete to Percy Harvin for 8 yards to the Fla 30.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:50",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "57"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Tim Tebow pass complete to Percy Harvin for 11 yards to the Fla 41 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:36",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "57"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Tim Tebow rush for no gain to the Miss 32.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:41",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "57"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "145",
+   "description": "miss drive: 1 play -2 yards, 00:41 miss end game, 0:41",
+   "result": "End of Game",
+   "start": {
+    "period": 4,
+    "clock": "0:41",
+    "yardLine": 68,
+    "text": "MISS 32"
+   },
+   "plays": [
+    {
+     "text": "Team rush for a loss of 2 yards to the Miss 30.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:15",
+     "home": 30,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "145"
+     },
+     "yards": -2
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "145": [],
+  "57": []
+ }
+}

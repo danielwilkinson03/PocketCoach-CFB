@@ -1,0 +1,4832 @@
+{
+ "id": "manziel_2012",
+ "event": "323150333",
+ "date": "2012-11-10T20:30Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "333",
+   "homeAway": "home",
+   "score": "24",
+   "team": "Alabama Crimson Tide"
+  },
+  {
+   "id": "245",
+   "homeAway": "away",
+   "score": "29",
+   "team": "Texas A&M Aggies"
+  }
+ ],
+ "venue": "Bryant-Denny Stadium",
+ "attendance": 101821,
+ "boxscore": [
+  {
+   "team": {
+    "id": "245",
+    "uid": "s:20~l:23~t:245",
+    "slug": "texas-am-aggies",
+    "location": "Texas A&M",
+    "name": "Aggies",
+    "abbreviation": "TA&M",
+    "displayName": "Texas A&M Aggies",
+    "shortDisplayName": "Texas A&M",
+    "color": "500000",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/245.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Texas A&M Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "517475",
+        "uid": "s:20~l:23~a:517475",
+        "guid": "bc593af0-c251-6c02-09ee-c0ecbd65a3fb",
+        "firstName": "Johnny",
+        "lastName": "Manziel",
+        "displayName": "Johnny Manziel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517475/johnny-manziel",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "24/31",
+        "253",
+        "8.2",
+        "2",
+        "0",
+        "97.0"
+       ]
+      }
+     ],
+     "totals": [
+      "24/31",
+      "253",
+      "8.2",
+      "2",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Texas A&M Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "517475",
+        "uid": "s:20~l:23~a:517475",
+        "guid": "bc593af0-c251-6c02-09ee-c0ecbd65a3fb",
+        "firstName": "Johnny",
+        "lastName": "Manziel",
+        "displayName": "Johnny Manziel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517475/johnny-manziel",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "18",
+        "92",
+        "5.1",
+        "0",
+        "32"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "501038",
+        "uid": "s:20~l:23~a:501038",
+        "guid": "c8989072-9cbf-14ec-b9b2-60ea514c548d",
+        "firstName": "Ben",
+        "lastName": "Malena",
+        "displayName": "Ben Malena",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501038/ben-malena",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "14",
+        "50",
+        "3.6",
+        "0",
+        "10"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480214",
+        "uid": "s:20~l:23~a:480214",
+        "guid": "3d878798-f472-4bd9-7781-ad0a30f09d28",
+        "firstName": "Christine",
+        "lastName": "Michael",
+        "displayName": "Christine Michael",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480214/christine-michael",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "12",
+        "27",
+        "2.3",
+        "2",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "46",
+      "165",
+      "3.6",
+      "2",
+      "32"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Texas A&M Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "483069",
+        "uid": "s:20~l:23~a:483069",
+        "guid": "9b4345c6-0f02-b363-62ab-2dc1f2f368f9",
+        "firstName": "Ryan",
+        "lastName": "Swope",
+        "displayName": "Ryan Swope",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483069/ryan-swope",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "11",
+        "111",
+        "10.1",
+        "1",
+        "42"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "483056",
+        "uid": "s:20~l:23~a:483056",
+        "guid": "a0391798-2c3f-689e-686f-027eb86a43e1",
+        "firstName": "Kenric",
+        "lastName": "McNeal",
+        "displayName": "Kenric McNeal",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483056/kenric-mcneal",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "46",
+        "23.0",
+        "0",
+        "32"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "517502",
+        "uid": "s:20~l:23~a:517502",
+        "guid": "5073fc58-91c1-4e3d-826d-af754f9f40c7",
+        "firstName": "Mike",
+        "lastName": "Evans",
+        "displayName": "Mike Evans",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517502/mike-evans",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "40",
+        "8.0",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "501035",
+        "uid": "s:20~l:23~a:501035",
+        "guid": "699c6a6a-d283-a8af-c837-e2f8978b0420",
+        "firstName": "Malcome",
+        "lastName": "Kennedy",
+        "displayName": "Malcome Kennedy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501035/malcome-kennedy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "34",
+        "11.3",
+        "1",
+        "24"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "532115",
+        "uid": "s:20~l:23~a:532115",
+        "guid": "2234d03a-1896-2185-44f1-d57af0e5c606",
+        "firstName": "Thomas",
+        "lastName": "Johnson",
+        "displayName": "Thomas Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/532115/thomas-johnson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "22",
+        "7.3",
+        "0",
+        "9"
+       ]
+      }
+     ],
+     "totals": [
+      "24",
+      "253",
+      "10.5",
+      "2",
+      "42"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Texas A&M Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "483062",
+        "uid": "s:20~l:23~a:483062",
+        "guid": "439413a2-0701-96e9-86b5-1bc696812aba",
+        "firstName": "Sean",
+        "lastName": "Porter",
+        "displayName": "Sean Porter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483062/sean-porter",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "16",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "517480",
+        "uid": "s:20~l:23~a:517480",
+        "guid": "ebd34746-56ac-cefc-e929-2655c3edc498",
+        "firstName": "Deshazor",
+        "lastName": "Everett",
+        "displayName": "Deshazor Everett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517480/deshazor-everett",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "4",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "20",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Texas A&M Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "532121",
+        "uid": "s:20~l:23~a:532121",
+        "guid": "3ba2c503-a47b-3efc-fc85-f2286a099a16",
+        "firstName": "Trey",
+        "lastName": "Williams",
+        "displayName": "Trey Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/532121/trey-williams",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "55",
+        "18.3",
+        "22",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "55",
+      "18.3",
+      "22",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Texas A&M Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "482825",
+        "uid": "s:20~l:23~a:482825",
+        "guid": "b5f85498-f6ed-d1b2-3105-9aaaa6bfbfaf",
+        "firstName": "Dustin",
+        "lastName": "Harris",
+        "displayName": "Dustin Harris",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482825/dustin-harris",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "30",
+        "10.0",
+        "14",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "30",
+      "10.0",
+      "14",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Texas A&M Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "517506",
+        "uid": "s:20~l:23~a:517506",
+        "guid": "144dab72-d05d-c497-6244-6db635ae5704",
+        "firstName": "Taylor",
+        "lastName": "Bertolet",
+        "displayName": "Taylor Bertolet",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517506/taylor-bertolet",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/2",
+        "50.0",
+        "29",
+        "2/3",
+        "5"
+       ]
+      }
+     ],
+     "totals": [
+      "1/2",
+      "50.0",
+      "29",
+      "2/3",
+      "5"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Texas A&M Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "482821",
+        "uid": "s:20~l:23~a:482821",
+        "guid": "26d5a151-f624-db01-88d4-179563b8088b",
+        "firstName": "Ryan",
+        "lastName": "Epperson",
+        "displayName": "Ryan Epperson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482821/ryan-epperson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "122",
+        "40.7",
+        "0",
+        "0",
+        "44"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "122",
+      "40.7",
+      "0",
+      "0",
+      "44"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "333",
+    "uid": "s:20~l:23~t:333",
+    "slug": "alabama-crimson-tide",
+    "location": "Alabama",
+    "name": "Crimson Tide",
+    "abbreviation": "ALA",
+    "displayName": "Alabama Crimson Tide",
+    "shortDisplayName": "Alabama",
+    "color": "9e1b32",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Alabama Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480215",
+        "uid": "s:20~l:23~a:480215",
+        "guid": "d06f3109-b034-d70b-fe8a-34cb5f1aea73",
+        "firstName": "AJ",
+        "lastName": "McCarron",
+        "displayName": "AJ McCarron",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480215/aj-mccarron",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "21/34",
+        "309",
+        "9.1",
+        "1",
+        "2",
+        "67.7"
+       ]
+      }
+     ],
+     "totals": [
+      "21/34",
+      "309",
+      "9.1",
+      "1",
+      "2",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Alabama Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480263",
+        "uid": "s:20~l:23~a:480263",
+        "guid": "b3d44cf4-1c52-e9a2-6753-bc82a95bc392",
+        "firstName": "Eddie",
+        "lastName": "Lacy",
+        "displayName": "Eddie Lacy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480263/eddie-lacy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "16",
+        "92",
+        "5.8",
+        "1",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "534409",
+        "uid": "s:20~l:23~a:534409",
+        "guid": "d55cbde2-2ea6-cee8-6efd-7d1d13909c50",
+        "firstName": "T.J.",
+        "lastName": "Yeldon",
+        "displayName": "T.J. Yeldon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534409/tj-yeldon",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10",
+        "29",
+        "2.9",
+        "1",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480215",
+        "uid": "s:20~l:23~a:480215",
+        "guid": "d06f3109-b034-d70b-fe8a-34cb5f1aea73",
+        "firstName": "AJ",
+        "lastName": "McCarron",
+        "displayName": "AJ McCarron",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480215/aj-mccarron",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "1",
+        "0.2",
+        "0",
+        "3"
+       ]
+      }
+     ],
+     "totals": [
+      "31",
+      "122",
+      "3.9",
+      "2",
+      "18"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Alabama Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "534458",
+        "uid": "s:20~l:23~a:534458",
+        "guid": "0ef6cea0-ddbf-4e83-4495-e1b0bef18107",
+        "firstName": "Amari",
+        "lastName": "Cooper",
+        "displayName": "Amari Cooper",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534458/amari-cooper",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "136",
+        "22.7",
+        "1",
+        "54"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "482651",
+        "uid": "s:20~l:23~a:482651",
+        "guid": "55eaddb4-133e-6a2e-7a20-92b14ac69b8f",
+        "firstName": "Kenny",
+        "lastName": "Bell",
+        "displayName": "Kenny Bell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482651/kenny-bell",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "73",
+        "24.3",
+        "0",
+        "54"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480263",
+        "uid": "s:20~l:23~a:480263",
+        "guid": "b3d44cf4-1c52-e9a2-6753-bc82a95bc392",
+        "firstName": "Eddie",
+        "lastName": "Lacy",
+        "displayName": "Eddie Lacy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480263/eddie-lacy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "35",
+        "8.8",
+        "0",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "513131",
+        "uid": "s:20~l:23~a:513131",
+        "guid": "03949ee6-3afa-3e58-d0e4-04976b722688",
+        "firstName": "Christion",
+        "lastName": "Jones",
+        "displayName": "Christion Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/513131/christion-jones",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "21",
+        "7.0",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "382616",
+        "uid": "s:20~l:23~a:382616",
+        "guid": "d12e1328-fb73-44e9-aef0-e3754e467845",
+        "firstName": "Michael",
+        "lastName": "Williams",
+        "displayName": "Michael Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382616/michael-williams",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "20",
+        "20.0",
+        "0",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "534409",
+        "uid": "s:20~l:23~a:534409",
+        "guid": "d55cbde2-2ea6-cee8-6efd-7d1d13909c50",
+        "firstName": "T.J.",
+        "lastName": "Yeldon",
+        "displayName": "T.J. Yeldon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534409/tj-yeldon",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "9",
+        "4.5",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "513138",
+        "uid": "s:20~l:23~a:513138",
+        "guid": "c355dab9-7acf-0a19-6f35-dea19908bf5d",
+        "firstName": "Marvin",
+        "lastName": "Shinn",
+        "displayName": "Marvin Shinn",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/513138/marvin-shinn",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "8",
+        "8.0",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "482670",
+        "uid": "s:20~l:23~a:482670",
+        "guid": "b6093e8e-769b-9ffc-0918-e23b14e77338",
+        "firstName": "Kevin",
+        "lastName": "Norwood",
+        "displayName": "Kevin Norwood",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482670/kevin-norwood",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "7",
+        "7.0",
+        "0",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "21",
+      "309",
+      "14.7",
+      "1",
+      "54"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Alabama Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Alabama Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "535750",
+        "uid": "s:20~l:23~a:535750",
+        "guid": "e1d2ec37-d32e-cede-c58d-14325f2304de",
+        "firstName": "Cyrus",
+        "lastName": "Jones",
+        "displayName": "Cyrus Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/535750/cyrus-jones",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "35",
+        "17.5",
+        "23",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "35",
+      "17.5",
+      "23",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Alabama Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "513131",
+        "uid": "s:20~l:23~a:513131",
+        "guid": "03949ee6-3afa-3e58-d0e4-04976b722688",
+        "firstName": "Christion",
+        "lastName": "Jones",
+        "displayName": "Christion Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/513131/christion-jones",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "5",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "5",
+      "5.0",
+      "5",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Alabama Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "482674",
+        "uid": "s:20~l:23~a:482674",
+        "guid": "5973aa91-2f3b-0e2a-2382-2a45c0104839",
+        "firstName": "Jeremy",
+        "lastName": "Shelley",
+        "displayName": "Jeremy Shelley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482674/jeremy-shelley",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/1",
+        "100.0",
+        "28",
+        "3/3",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "1/1",
+      "100.0",
+      "28",
+      "3/3",
+      "6"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Alabama Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "504044",
+        "uid": "s:20~l:23~a:504044",
+        "guid": "a4016a3e-fcf6-f1c2-956f-a3138ed0fb72",
+        "firstName": "Cody",
+        "lastName": "Mandell",
+        "displayName": "Cody Mandell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504044/cody-mandell",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "226",
+        "56.5",
+        "0",
+        "0",
+        "60"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "226",
+      "56.5",
+      "0",
+      "0",
+      "60"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "333",
+   "description": "alabama drive: 3 plays 2 yards, 01:36 alabama punt, 1:36",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 25,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Eddie Lacy rush for no gain to the Alab 25.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron rush for 2 yards to the Alab 27.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "AJ McCarron pass incomplete to Amari Cooper.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "13:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Mandell punt for 60 yards, returned by Dustin Harris for 14 yards to the TexAM 27.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "13:24",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "333"
+     },
+     "yards": 14
+    }
+   ]
+  },
+  {
+   "team": "245",
+   "description": "texasam drive: 9 plays 73 yards, 02:50 texasam td, 2:50",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "13:24",
+    "yardLine": 74,
+    "text": "TA&M 26"
+   },
+   "plays": [
+    {
+     "text": "Johnny Manziel rush for 5 yards to the TexAM 32.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:24",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "245"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Johnny Manziel pass complete to Ryan Swope for 6 yards to the TexAM 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "13:10",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "245"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Ben Malena rush for 3 yards to the Alab 43.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:25",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "245"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Johnny Manziel rush for 1 yard to the Alab 46, ALABAMA penalty 15 yard Face Mask on Damion Square accepted for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "245"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Johnny Manziel rush for 29 yards to the Alab 14 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:05",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "245"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Johnny Manziel pass complete to Ryan Swope for 5 yards to the Alab 9.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "11:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "245"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Ben Malena rush for 5 yards to the Alab 4 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "245"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Ben Malena rush for 3 yards to the Alab 1.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:10",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "245"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Christine Michael rush for 1 yard for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:34",
+     "home": 0,
+     "away": 6,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "245"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Taylor Bertolet extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "10:34",
+     "home": 0,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Taylor Bertolet kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "10:34",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "245"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 4 plays 23 yards, 00:55 alabama int, 0:55",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "10:34",
+    "yardLine": 25,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Eddie Lacy rush for 18 yards to the Alab 43 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:34",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Eddie Lacy rush for 5 yards to the Alab 48.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:10",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "AJ McCarron pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "9:55",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass intercepted by Sean Porter at the TexAM 43, returned for 16 yards to the Alab 41.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "9:39",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "333"
+     },
+     "yards": 16
+    }
+   ]
+  },
+  {
+   "team": "245",
+   "description": "texasam drive: 4 plays 41 yards, 01:40 texasam td, 1:40",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "9:39",
+    "yardLine": 59,
+    "text": "TA&M 41"
+   },
+   "plays": [
+    {
+     "text": "Johnny Manziel pass complete to Kenric McNeal for 32 yards to the Alab 9 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "9:39",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "245"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Christine Michael rush for a loss of 1 yard to the Alab 10.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:20",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "245"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Christine Michael rush for no gain to the Alab 10.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:55",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Johnny Manziel pass complete to Ryan Swope for 10 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "7:59",
+     "home": 0,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "245"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Taylor Bertolet extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "7:59",
+     "home": 0,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Taylor Bertolet kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "7:59",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "245"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 3 plays 1 yard, 01:19 alabama punt, 1:19",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "7:59",
+    "yardLine": 25,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "T.J. Yeldon rush for a loss of 4 yards to the Alab 21.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:59",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": -4
+    },
+    {
+     "text": "AJ McCarron pass complete to Amari Cooper for 5 yards to the Alab 26.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "7:30",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "AJ McCarron pass incomplete to T.J. Yeldon.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "7:00",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Mandell punt for 54 yards, returned by Dustin Harris for 7 yards to the TexAM 27.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "6:40",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "333"
+     },
+     "yards": 7
+    }
+   ]
+  },
+  {
+   "team": "245",
+   "description": "texasam drive: 14 plays 73 yards, 05:59 texasam td, 5:59",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "6:40",
+    "yardLine": 73,
+    "text": "TA&M 27"
+   },
+   "plays": [
+    {
+     "text": "Johnny Manziel pass complete to Ryan Swope for 4 yards to the TexAM 31.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "6:40",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "245"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Johnny Manziel pass complete to Thomas Johnson for 5 yards to the TexAM 36.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "6:25",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "245"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Timeout ALABAMA, clock 6:02.",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "6:02",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ben Malena rush for 1 yard to the TexAM 37 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:02",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "245"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Johnny Manziel pass complete to Ryan Swope for 4 yards to the TexAM 41.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:30",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "245"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Johnny Manziel pass incomplete to Ryan Swope.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:07",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Johnny Manziel rush for 32 yards to the Alab 27 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:02",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "245"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Johnny Manziel rush for 7 yards to the Alab 20.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:15",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "245"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Johnny Manziel pass complete to Malcome Kennedy for 5 yards to the Alab 15 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "4:00",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "245"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Ben Malena rush for 8 yards to the Alab 7.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:30",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "245"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Johnny Manziel pass complete to Ryan Swope for a loss of 3 yards to the Alab 10.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "3:05",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "245"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Johnny Manziel pass complete to Thomas Johnson for 8 yards to the Alab 2 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "2:30",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "245"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Ben Malena rush for 1 yard to the Alab 1.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:56",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "245"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Christine Michael rush for no gain to the Alab 1.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:40",
+     "home": 0,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Christine Michael rush for 1 yard for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:41",
+     "home": 0,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "245"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Taylor Bertolet extra point MISSED.",
+     "type": "Extra Point Missed",
+     "period": 1,
+     "clock": "0:41",
+     "home": 0,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Taylor Bertolet kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "0:41",
+     "home": 0,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "245"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 13 plays 75 yards, 05:37 alabama td, 5:37",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "0:41",
+    "yardLine": 25,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "T.J. Yeldon rush for 4 yards to the Alab 29.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:41",
+     "home": 0,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "T.J. Yeldon rush for 4 yards to the Alab 33.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:10",
+     "home": 0,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "AJ McCarron pass complete to Kevin Norwood for 7 yards to the Alab 40 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "14:55",
+     "home": 0,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "T.J. Yeldon rush for 9 yards to the Alab 49.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:30",
+     "home": 0,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Eddie Lacy rush for 11 yards to the TexAM 40 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:15",
+     "home": 0,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Eddie Lacy rush for 4 yards to the TexAM 36.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:00",
+     "home": 0,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "AJ McCarron sacked by Kirby Ennis for a loss of 1 yard to the TexAM 37.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "13:30",
+     "home": 0,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass complete to Eddie Lacy for 3 yards to the TexAM 34.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:45",
+     "home": 0,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "AJ McCarron pass complete to Eddie Lacy for 4 yards to the TexAM 30 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:05",
+     "home": 0,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Eddie Lacy rush for 5 yards to the TexAM 25.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:40",
+     "home": 0,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "AJ McCarron pass complete to Michael Williams for 20 yards to the TexAM 5 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "11:00",
+     "home": 0,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 20
+    },
+    {
+     "text": "T.J. Yeldon rush for 3 yards to the TexAM 2.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:45",
+     "home": 0,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "T.J. Yeldon rush for 2 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:04",
+     "home": 6,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jeremy Shelley extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "10:04",
+     "home": 7,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cade Foster kickoff for 65 yards returned by Trey Williams for 12 yards to the TexAM 6, TEXAS A&M penalty 6 yard Illegal Block on Ben Malena accepted.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "10:04",
+     "home": 0,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 12
+    }
+   ]
+  },
+  {
+   "team": "245",
+   "description": "texasam drive: 13 plays 62 yards, 05:54 texasam downs, 5:54",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 2,
+    "clock": "10:04",
+    "yardLine": 94,
+    "text": "TA&M 6"
+   },
+   "plays": [
+    {
+     "text": "Johnny Manziel pass complete to Kenric McNeal for 14 yards to the TexAM 20 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "10:04",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 94,
+      "yardsToEndzone": 94,
+      "team": "245"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Johnny Manziel pass complete to Malcome Kennedy for 5 yards to the TexAM 37.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:00",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "245"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Johnny Manziel rush for 1 yard to the TexAM 38.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:30",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "245"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Christine Michael rush for 3 yards to the TexAM 23.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:45",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "245"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Johnny Manziel pass complete to Mike Evans for 9 yards to the TexAM 32 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:15",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "245"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Johnny Manziel pass complete to Mike Evans for 4 yards to the Alab 41 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "6:30",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "245"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Christine Michael rush for 1 yard to the Alab 40.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:20",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "245"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Johnny Manziel rush for 2 yards to the Alab 38.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:40",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "245"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Ben Malena rush for 1 yard to the Alab 37.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:00",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "245"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout TEXAS A&M, clock 4:17.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "4:17",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Johnny Manziel pass complete to Ryan Swope for 10 yards to the TexAM 48 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "8:20",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "245"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Christine Michael rush for 7 yards to the Alab 45.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:35",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "245"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Johnny Manziel rush for no gain to the Alab 45.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:00",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Johnny Manziel rush for 5 yards to the Alab 32.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:10",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "245"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 10 plays 67 yards, 03:51 alabama td, 3:51",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "4:10",
+    "yardLine": 32,
+    "text": "ALA 32"
+   },
+   "plays": [
+    {
+     "text": "AJ McCarron pass complete to Christion Jones for 18 yards to the TexAM 49 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "4:10",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "333"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Eddie Lacy rush for 18 yards to the TexAM 31 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:45",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "333"
+     },
+     "yards": 18
+    },
+    {
+     "text": "AJ McCarron pass incomplete to Amari Cooper.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "3:30",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass complete to Amari Cooper for 5 yards to the TexAM 26.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "3:18",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "AJ McCarron pass complete to Amari Cooper for 7 yards to the TexAM 19 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "2:45",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "AJ McCarron pass incomplete to Christion Jones.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "2:20",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "ALABAMA penalty 5 yard False Start on Cyrus Kouandjio accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "2:15",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass complete to Amari Cooper for 15 yards to the TexAM 9 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "2:15",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "333"
+     },
+     "yards": 15
+    },
+    {
+     "text": "AJ McCarron pass complete to Christion Jones for 2 yards to the TexAM 7.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:39",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Eddie Lacy rush for 5 yards to the TexAM 2.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:10",
+     "home": 7,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Eddie Lacy rush for 2 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:19",
+     "home": 13,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jeremy Shelley extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "0:19",
+     "home": 14,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cade Foster kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "0:19",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "245",
+   "description": "texasam drive: 1 play -2 yards, 00:19 texasam end half, 0:19",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:19",
+    "yardLine": 75,
+    "text": "TA&M 25"
+   },
+   "plays": [
+    {
+     "text": "Team rush for a loss of 2 yards to the TexAM 23.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:19",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "245"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Cade Foster kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "245",
+   "description": "texasam drive: 3 plays 3 yards, 01:44 texasam punt, 1:44",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "TA&M 25"
+   },
+   "plays": [
+    {
+     "text": "Ben Malena rush for 5 yards to the TexAM 30.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "15:00",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "245"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Johnny Manziel pass complete to Ryan Swope for a loss of 1 yard to the TexAM 28.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "14:00",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "245"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Johnny Manziel sacked by Damion Square and Jesse Williams for a loss of 1 yard to the TexAM 29.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "14:30",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Epperson punt for 37 yards, punt out-of-bounds at the Alab 35.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "13:16",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "245"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 3 plays 5 yards, 00:53 alabama punt, 0:53",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "13:16",
+    "yardLine": 35,
+    "text": "ALA 35"
+   },
+   "plays": [
+    {
+     "text": "Eddie Lacy rush for 5 yards to the Alab 40.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:16",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "AJ McCarron pass incomplete to Michael Williams, broken up by Howard Matthews.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "12:50",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass incomplete, broken up by Julien Obioha.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "12:40",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Mandell punt for 60 yards for a touchback.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "12:23",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "245",
+   "description": "texasam drive: 3 plays -9 yards, 02:16 texasam punt, 2:16",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "12:23",
+    "yardLine": 80,
+    "text": "TA&M 20"
+   },
+   "plays": [
+    {
+     "text": "TEXAS A&M penalty 10 yard Pass Interference on Mike Evans accepted, no play.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "12:23",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Johnny Manziel sacked by Quinton Dial for a loss of 1 yard to the TexAM 9.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "12:00",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 20,
+      "yardLine": 90,
+      "yardsToEndzone": 90,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Johnny Manziel sacked by C.J. Mosley for a loss of 8 yards to the TexAM 1.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "11:40",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 21,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ben Malena rush for 10 yards to the TexAM 11, TEXAS A&M penalty Holding declined.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:00",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 29,
+      "yardLine": 99,
+      "yardsToEndzone": 99,
+      "team": "245"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Ryan Epperson punt for 41 yards, fair catch by Christion Jones at the Alab 48.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "10:07",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 19,
+      "yardLine": 89,
+      "yardsToEndzone": 89,
+      "team": "245"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 10 plays 41 yards, 05:11 alabama fg, 5:11",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "10:07",
+    "yardLine": 48,
+    "text": "ALA 48"
+   },
+   "plays": [
+    {
+     "text": "AJ McCarron pass complete to Christion Jones for 1 yard to the Alab 49.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "10:07",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Eddie Lacy rush for 8 yards to the TexAM 43.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:30",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Eddie Lacy rush for 3 yards to the TexAM 40 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:00",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "AJ McCarron pass incomplete to Kevin Norwood.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:15",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Eddie Lacy rush for no gain to the TexAM 40.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:10",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass complete to Eddie Lacy for 21 yards to the TexAM 19 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "7:30",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Eddie Lacy rush for 3 yards to the TexAM 16.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:00",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "T.J. Yeldon rush for 5 yards to the TexAM 11.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:20",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "T.J. Yeldon rush for no gain to the TexAM 11.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:40",
+     "home": 14,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jeremy Shelley 28 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "4:56",
+     "home": 17,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "333"
+     },
+     "yards": 28
+    },
+    {
+     "text": "Cade Foster kickoff for 61 yards returned by Trey Williams for 22 yards to the TexAM 26.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "4:56",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "245",
+   "description": "texasam drive: 16 plays 63 yards, 05:40 texasam fg, 5:40",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "4:56",
+    "yardLine": 74,
+    "text": "TA&M 26"
+   },
+   "plays": [
+    {
+     "text": "TEXAS A&M penalty 5 yard Delay of Game on Johnny Manziel accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "4:56",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Johnny Manziel pass complete to Mike Evans for 15 yards to the TexAM 36 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "4:45",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "245"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Christine Michael rush for 3 yards to the TexAM 39.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:30",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "245"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Johnny Manziel rush for 6 yards to the TexAM 45.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:05",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "245"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Johnny Manziel pass complete to Thomas Johnson for 9 yards to the Alab 46 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "3:40",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "245"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Christine Michael rush for 3 yards to the Alab 43.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:20",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "245"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Johnny Manziel rush for 3 yards to the Alab 40.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:40",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "245"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Johnny Manziel pass complete to Mike Evans for 4 yards to the Alab 36 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "2:10",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "245"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Christine Michael rush for 3 yards to the Alab 33.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:55",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "245"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Johnny Manziel pass complete to Mike Evans for 8 yards to the Alab 25 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "1:30",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "245"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Johnny Manziel pass complete to Ryan Swope for 6 yards to the Alab 19.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "1:20",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "245"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout ALABAMA, clock 0:55.",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "0:55",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Johnny Manziel pass incomplete to Mike Evans, broken up by John Fulton.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "0:55",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TEXAS A&M penalty 5 yard False Start on Cedric Ogbuehi accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "0:50",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Johnny Manziel rush for 9 yards to the Alab 15 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:50",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "245"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Ben Malena rush for 4 yards to the Alab 11.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:25",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "245"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Ben Malena rush for no gain to the Alab 11.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "15:00",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Johnny Manziel pass incomplete to Mike Evans, broken up by John Fulton.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "14:25",
+     "home": 17,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Taylor Bertolet 29 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "14:16",
+     "home": 17,
+     "away": 23,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "245"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Taylor Bertolet kickoff for 65 yards returned by Cyrus Jones for 23 yards to the Alab 23.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "14:16",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "245"
+     },
+     "yards": 23
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 3 plays 4 yards, 01:56 alabama punt, 1:56",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "14:16",
+    "yardLine": 23,
+    "text": "ALA 23"
+   },
+   "plays": [
+    {
+     "text": "AJ McCarron sacked by Damontre Moore for a loss of 3 yards to the Alab 20.",
+     "type": "Sack",
+     "period": 4,
+     "clock": "14:16",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass complete to Eddie Lacy for 7 yards to the Alab 27.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "13:30",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "AJ McCarron pass incomplete to Kenny Bell.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "12:45",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Mandell punt for 52 yards, returned by Dustin Harris for 9 yards to the TexAM 30.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "12:20",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "333"
+     },
+     "yards": 9
+    }
+   ]
+  },
+  {
+   "team": "245",
+   "description": "texasam drive: 6 plays 51 yards, 02:14 texasam fga, 2:14",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 4,
+    "clock": "12:20",
+    "yardLine": 69,
+    "text": "TA&M 31"
+   },
+   "plays": [
+    {
+     "text": "Johnny Manziel pass incomplete to Uzoma Nwachukwu.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "12:20",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Johnny Manziel rush for 2 yards to the TexAM 32.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:10",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "245"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Johnny Manziel pass complete to Ryan Swope for 28 yards to the Alab 25, ALABAMA penalty 15 yard Personal Foul on Ha'Sean Clinton-Dix accepted for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "11:30",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "245"
+     },
+     "yards": 28
+    },
+    {
+     "text": "Johnny Manziel pass incomplete to Mike Evans, broken up by John Fulton.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "11:10",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Christine Michael rush for 6 yards to the Alab 19.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:55",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "245"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Johnny Manziel pass incomplete to Mike Evans, broken up by John Fulton.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "10:15",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Taylor Bertolet 37 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 4,
+     "clock": "10:06",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "245"
+     },
+     "yards": 37
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 3 plays 50 yards, 00:56 alabama fumb, 0:56",
+   "result": "Fumble",
+   "start": {
+    "period": 4,
+    "clock": "10:06",
+    "yardLine": 20,
+    "text": "ALA 20"
+   },
+   "plays": [
+    {
+     "text": "T.J. Yeldon rush for 2 yards to the Alab 12, ALABAMA penalty 10 yard Holding on Barrett Jones accepted.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:00",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "AJ McCarron pass complete to Amari Cooper for 50 yards to the TexAM 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "9:50",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 18,
+      "yardLine": 12,
+      "yardsToEndzone": 88,
+      "team": "333"
+     },
+     "yards": 50
+    },
+    {
+     "text": "T.J. Yeldon rush for 8 yards to the TexAM 30, fumbled, forced by Steven Terrell, recovered by TexAM Dustin Harris, Dustin Harris for 4 yards to the TexAM 34.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:10",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "333"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "245",
+   "description": "texasam drive: 2 plays 66 yards, 00:33 texasam td, 0:33",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "9:10",
+    "yardLine": 66,
+    "text": "TA&M 34"
+   },
+   "plays": [
+    {
+     "text": "Johnny Manziel pass complete to Ryan Swope for 42 yards to the Alab 24 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "9:10",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "245"
+     },
+     "yards": 42
+    },
+    {
+     "text": "Johnny Manziel pass complete to Malcome Kennedy for 24 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "8:37",
+     "home": 17,
+     "away": 29,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "245"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Johnny Manziel pass attempt failed .",
+     "type": "Extra Point Missed",
+     "period": 4,
+     "clock": "8:37",
+     "home": 17,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Taylor Bertolet kickoff for 65 yards returned by Cyrus Jones for 12 yards to the Alab 6, ALABAMA penalty 6 yard Illegal Block accepted.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "8:37",
+     "home": 17,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "245"
+     },
+     "yards": 12
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 9 plays 94 yards, 02:28 alabama td, 2:28",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "8:37",
+    "yardLine": 6,
+    "text": "ALA 6"
+   },
+   "plays": [
+    {
+     "text": "Eddie Lacy rush for 4 yards to the Alab 10.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:37",
+     "home": 17,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "AJ McCarron pass incomplete to Eddie Lacy.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "8:15",
+     "home": 17,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 10,
+      "yardsToEndzone": 90,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass complete to Marvin Shinn for 8 yards to the Alab 18 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "8:00",
+     "home": 17,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 10,
+      "yardsToEndzone": 90,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "AJ McCarron pass complete to Kenny Bell for 11 yards to the Alab 29 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "7:50",
+     "home": 17,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "AJ McCarron pass complete to Kenny Bell for 8 yards to the Alab 37.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "7:30",
+     "home": 17,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "AJ McCarron pass complete to T.J. Yeldon for 5 yards to the Alab 42 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "7:10",
+     "home": 17,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "AJ McCarron pass incomplete to Amari Cooper, broken up by Deshazor Everett.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:50",
+     "home": 17,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass complete to T.J. Yeldon for 4 yards to the Alab 46.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "6:45",
+     "home": 17,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "AJ McCarron pass complete to Amari Cooper for 54 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "6:09",
+     "home": 23,
+     "away": 29,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "333"
+     },
+     "yards": 54
+    },
+    {
+     "text": "Jeremy Shelley extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "6:09",
+     "home": 24,
+     "away": 29,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cade Foster kickoff for 65 yards returned by Trey Williams for 21 yards to the TexAM 21.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "6:09",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "245",
+   "description": "texasam drive: 3 plays 0 yards, 01:42 texasam punt, 1:42",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "6:09",
+    "yardLine": 79,
+    "text": "TA&M 21"
+   },
+   "plays": [
+    {
+     "text": "Johnny Manziel pass incomplete to Ryan Swope, broken up by Dee Milliner.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:09",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Johnny Manziel rush for 5 yards to the TexAM 26.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:45",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "245"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Johnny Manziel sacked by Jesse Williams and Robert Lester for a loss of 5 yards to the TexAM 21.",
+     "type": "Sack",
+     "period": 4,
+     "clock": "5:00",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Epperson punt for 44 yards, returned by Christion Jones for 5 yards to the Alab 40.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "4:27",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "245"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 5 plays 58 yards, 02:51 alabama int, 2:51",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "4:27",
+    "yardLine": 40,
+    "text": "ALA 40"
+   },
+   "plays": [
+    {
+     "text": "AJ McCarron pass complete to Kenny Bell for 54 yards to the TexAM 6 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "4:27",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 54
+    },
+    {
+     "text": "AJ McCarron rush for no gain to the TexAM 6.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:50",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Eddie Lacy rush for 1 yard to the TexAM 5.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:10",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "AJ McCarron rush for 3 yards to the TexAM 2.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:30",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "AJ McCarron pass intercepted by Deshazor Everett at the TexAM 0, returned for 4 yards to the TexAM 4.",
+     "type": "Pass Interception",
+     "period": 4,
+     "clock": "1:36",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "333"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "245",
+   "description": "texasam drive: 4 plays 12 yards, 01:36 texasam end half, 1:36",
+   "result": "End of Half",
+   "start": {
+    "period": 4,
+    "clock": "1:36",
+    "yardLine": 96,
+    "text": "TA&M 4"
+   },
+   "plays": [
+    {
+     "text": "Ben Malena rush for 5 yards to the TexAM 9.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:36",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "245"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Timeout ALABAMA, clock 1:30.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:30",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ben Malena rush for 3 yards to the TexAM 12.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:30",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "245"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout ALABAMA, clock 1:25.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:25",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 88,
+      "yardsToEndzone": 88,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ben Malena rush for 1 yard to the TexAM 13.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:25",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 88,
+      "yardsToEndzone": 88,
+      "team": "245"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout TEXAS A&M, clock 0:40.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:40",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 87,
+      "yardsToEndzone": 87,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "ALABAMA penalty 5 yard Offside accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:40",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 87,
+      "yardsToEndzone": 87,
+      "team": "245"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Team rush for a loss of 2 yards to the TexAM 16.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:40",
+     "home": 24,
+     "away": 29,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "245"
+     },
+     "yards": -2
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "245": [],
+  "333": []
+ }
+}

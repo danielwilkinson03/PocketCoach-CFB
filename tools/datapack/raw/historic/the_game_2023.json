@@ -1,0 +1,4554 @@
+{
+ "id": "the_game_2023",
+ "event": "401520434",
+ "date": "2023-11-25T17:00Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "130",
+   "homeAway": "home",
+   "score": "30",
+   "team": "Michigan Wolverines"
+  },
+  {
+   "id": "194",
+   "homeAway": "away",
+   "score": "24",
+   "team": "Ohio State Buckeyes"
+  }
+ ],
+ "venue": "Michigan Stadium",
+ "attendance": 110615,
+ "boxscore": [
+  {
+   "team": {
+    "id": "194",
+    "uid": "s:20~l:23~t:194",
+    "slug": "ohio-state-buckeyes",
+    "location": "Ohio State",
+    "name": "Buckeyes",
+    "abbreviation": "OSU",
+    "displayName": "Ohio State Buckeyes",
+    "shortDisplayName": "Ohio State",
+    "color": "ce1141",
+    "alternateColor": "a8adb4",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Ohio State Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4433971",
+        "uid": "s:20~l:23~a:4433971",
+        "guid": "50d686f7-c99d-3aba-91a0-ebc0eb61cd1f",
+        "firstName": "Kyle",
+        "lastName": "McCord",
+        "displayName": "Kyle McCord",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4433971/kyle-mccord",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4433971.png",
+         "alt": "Kyle McCord"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "18/30",
+        "271",
+        "9.0",
+        "2",
+        "2",
+        "89.7"
+       ]
+      }
+     ],
+     "totals": [
+      "18/30",
+      "271",
+      "9.0",
+      "2",
+      "2",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Ohio State Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4432710",
+        "uid": "s:20~l:23~a:4432710",
+        "guid": "714eed1f-95d7-3242-83da-3b34074b4424",
+        "firstName": "TreVeyon",
+        "lastName": "Henderson",
+        "displayName": "TreVeyon Henderson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432710/treveyon-henderson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432710.png",
+         "alt": "TreVeyon Henderson"
+        },
+        "jersey": "32"
+       },
+       "stats": [
+        "19",
+        "60",
+        "3.2",
+        "1",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430893",
+        "uid": "s:20~l:23~a:4430893",
+        "guid": "9dbc0001-cdd7-3921-8e96-a67141f5b2d4",
+        "firstName": "Chip",
+        "lastName": "Trayanum",
+        "displayName": "Chip Trayanum",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430893/chip-trayanum",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430893.png",
+         "alt": "Chip Trayanum"
+        },
+        "jersey": "19"
+       },
+       "stats": [
+        "6",
+        "37",
+        "6.2",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4385430",
+        "uid": "s:20~l:23~a:4385430",
+        "guid": "91bbc49e-3078-7003-5467-a7d89eae3d8c",
+        "firstName": "Xavier",
+        "lastName": "Johnson",
+        "displayName": "Xavier Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4385430/xavier-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4385430.png",
+         "alt": "Xavier Johnson"
+        },
+        "jersey": "0"
+       },
+       "stats": [
+        "2",
+        "13",
+        "6.5",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4433971",
+        "uid": "s:20~l:23~a:4433971",
+        "guid": "50d686f7-c99d-3aba-91a0-ebc0eb61cd1f",
+        "firstName": "Kyle",
+        "lastName": "McCord",
+        "displayName": "Kyle McCord",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4433971/kyle-mccord",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4433971.png",
+         "alt": "Kyle McCord"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "1",
+        "-3",
+        "-3.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "28",
+      "107",
+      "3.8",
+      "1",
+      "12"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Ohio State Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4432708",
+        "uid": "s:20~l:23~a:4432708",
+        "guid": "7a24e799-fc0e-395e-b740-4ecee71a3c53",
+        "firstName": "Marvin",
+        "lastName": "Harrison Jr.",
+        "displayName": "Marvin Harrison Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432708/marvin-harrison-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432708.png",
+         "alt": "Marvin Harrison Jr."
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "5",
+        "118",
+        "23.6",
+        "1",
+        "44"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430800",
+        "uid": "s:20~l:23~a:4430800",
+        "guid": "0ca2aeef-4aea-3e18-9187-b231ff8b46f4",
+        "firstName": "Julian",
+        "lastName": "Fleming",
+        "displayName": "Julian Fleming",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430800/julian-fleming",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430800.png",
+         "alt": "Julian Fleming"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "3",
+        "58",
+        "19.3",
+        "0",
+        "28"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426496",
+        "uid": "s:20~l:23~a:4426496",
+        "guid": "31d50213-bace-aa06-e8af-f1ec60655857",
+        "firstName": "Cade",
+        "lastName": "Stover",
+        "displayName": "Cade Stover",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426496/cade-stover",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426496.png",
+         "alt": "Cade Stover"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "3",
+        "42",
+        "14.0",
+        "0",
+        "32"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4567750",
+        "uid": "s:20~l:23~a:4567750",
+        "guid": "48fb595b-ecda-3de2-9c05-fcc8090c4b84",
+        "firstName": "Emeka",
+        "lastName": "Egbuka",
+        "displayName": "Emeka Egbuka",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567750/emeka-egbuka",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567750.png",
+         "alt": "Emeka Egbuka"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "3",
+        "25",
+        "8.3",
+        "1",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432710",
+        "uid": "s:20~l:23~a:4432710",
+        "guid": "714eed1f-95d7-3242-83da-3b34074b4424",
+        "firstName": "TreVeyon",
+        "lastName": "Henderson",
+        "displayName": "TreVeyon Henderson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432710/treveyon-henderson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432710.png",
+         "alt": "TreVeyon Henderson"
+        },
+        "jersey": "32"
+       },
+       "stats": [
+        "3",
+        "19",
+        "6.3",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4385430",
+        "uid": "s:20~l:23~a:4385430",
+        "guid": "91bbc49e-3078-7003-5467-a7d89eae3d8c",
+        "firstName": "Xavier",
+        "lastName": "Johnson",
+        "displayName": "Xavier Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4385430/xavier-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4385430.png",
+         "alt": "Xavier Johnson"
+        },
+        "jersey": "0"
+       },
+       "stats": [
+        "1",
+        "9",
+        "9.0",
+        "0",
+        "9"
+       ]
+      }
+     ],
+     "totals": [
+      "18",
+      "271",
+      "15.1",
+      "2",
+      "44"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Ohio State Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4430800",
+        "uid": "s:20~l:23~a:4430800",
+        "guid": "0ca2aeef-4aea-3e18-9187-b231ff8b46f4",
+        "firstName": "Julian",
+        "lastName": "Fleming",
+        "displayName": "Julian Fleming",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430800/julian-fleming",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430800.png",
+         "alt": "Julian Fleming"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Ohio State Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Ohio State Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4385430",
+        "uid": "s:20~l:23~a:4385430",
+        "guid": "91bbc49e-3078-7003-5467-a7d89eae3d8c",
+        "firstName": "Xavier",
+        "lastName": "Johnson",
+        "displayName": "Xavier Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4385430/xavier-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4385430.png",
+         "alt": "Xavier Johnson"
+        },
+        "jersey": "0"
+       },
+       "stats": [
+        "2",
+        "42",
+        "21.0",
+        "27",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "42",
+      "21.0",
+      "27",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Ohio State Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Ohio State Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "5081814",
+        "uid": "s:20~l:23~a:5081814",
+        "guid": "9473e5a2-ef0b-3af2-a6b2-a969e50d750e",
+        "firstName": "Jayden",
+        "lastName": "Fielding",
+        "displayName": "Jayden Fielding",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5081814/jayden-fielding",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5081814.png",
+         "alt": "Jayden Fielding"
+        },
+        "jersey": "38"
+       },
+       "stats": [
+        "1/2",
+        "50.0",
+        "43",
+        "3/3",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "1/2",
+      "50.0",
+      "43",
+      "3/3",
+      "6"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Ohio State Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4683851",
+        "uid": "s:20~l:23~a:4683851",
+        "guid": "d6808c39-0749-316d-9a85-a0450fddc0d2",
+        "firstName": "Jesse",
+        "lastName": "Mirco",
+        "displayName": "Jesse Mirco",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4683851/jesse-mirco",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4683851.png",
+         "alt": "Jesse Mirco"
+        },
+        "jersey": "29"
+       },
+       "stats": [
+        "3",
+        "110",
+        "36.7",
+        "0",
+        "0",
+        "43"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "110",
+      "36.7",
+      "0",
+      "0",
+      "43"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "130",
+    "uid": "s:20~l:23~t:130",
+    "slug": "michigan-wolverines",
+    "location": "Michigan",
+    "name": "Wolverines",
+    "abbreviation": "MICH",
+    "displayName": "Michigan Wolverines",
+    "shortDisplayName": "Michigan",
+    "color": "00274c",
+    "alternateColor": "ffcb05",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Michigan Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4433970",
+        "uid": "s:20~l:23~a:4433970",
+        "guid": "460fbf74-c64d-3862-b942-852d104e94dd",
+        "firstName": "J.J.",
+        "lastName": "McCarthy",
+        "displayName": "J.J. McCarthy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4433970/jj-mccarthy",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4433970.png",
+         "alt": "J.J. McCarthy"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "16/20",
+        "148",
+        "7.4",
+        "1",
+        "0",
+        "94.4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431536",
+        "uid": "s:20~l:23~a:4431536",
+        "guid": "d7099411-d617-3498-aea1-90710bc75a91",
+        "firstName": "Donovan",
+        "lastName": "Edwards",
+        "displayName": "Donovan Edwards",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431536/donovan-edwards",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431536.png",
+         "alt": "Donovan Edwards"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "1/1",
+        "34",
+        "34.0",
+        "0",
+        "0",
+        "98.1"
+       ]
+      }
+     ],
+     "totals": [
+      "17/21",
+      "182",
+      "8.7",
+      "1",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Michigan Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4429096",
+        "uid": "s:20~l:23~a:4429096",
+        "guid": "cf0a37e4-de10-3077-b71b-0f06a27d0ff1",
+        "firstName": "Blake",
+        "lastName": "Corum",
+        "displayName": "Blake Corum",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429096/blake-corum",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429096.png",
+         "alt": "Blake Corum"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "22",
+        "88",
+        "4.0",
+        "2",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431536",
+        "uid": "s:20~l:23~a:4431536",
+        "guid": "d7099411-d617-3498-aea1-90710bc75a91",
+        "firstName": "Donovan",
+        "lastName": "Edwards",
+        "displayName": "Donovan Edwards",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431536/donovan-edwards",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431536.png",
+         "alt": "Donovan Edwards"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "10",
+        "31",
+        "3.1",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685495",
+        "uid": "s:20~l:23~a:4685495",
+        "guid": "07b347f0-fe73-3534-9266-66a053073aa2",
+        "firstName": "Alex",
+        "lastName": "Orji",
+        "displayName": "Alex Orji",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685495/alex-orji",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685495.png",
+         "alt": "Alex Orji"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "2",
+        "22",
+        "11.0",
+        "0",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4433970",
+        "uid": "s:20~l:23~a:4433970",
+        "guid": "460fbf74-c64d-3862-b942-852d104e94dd",
+        "firstName": "J.J.",
+        "lastName": "McCarthy",
+        "displayName": "J.J. McCarthy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4433970/jj-mccarthy",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4433970.png",
+         "alt": "J.J. McCarthy"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "4",
+        "17",
+        "4.3",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-6635",
+        "uid": "s:20~l:23~a:-6635",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "1",
+        "-2",
+        "-2.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "39",
+      "156",
+      "4.0",
+      "2",
+      "22"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Michigan Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4723086",
+        "uid": "s:20~l:23~a:4723086",
+        "guid": "678445c0-543b-31f1-b924-67545f33ebbb",
+        "firstName": "Colston",
+        "lastName": "Loveland",
+        "displayName": "Colston Loveland",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4723086/colston-loveland",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4723086.png",
+         "alt": "Colston Loveland"
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "5",
+        "88",
+        "17.6",
+        "0",
+        "34"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431492",
+        "uid": "s:20~l:23~a:4431492",
+        "guid": "26f43986-7674-3ef9-b523-f3f66dbd16a4",
+        "firstName": "Roman",
+        "lastName": "Wilson",
+        "displayName": "Roman Wilson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431492/roman-wilson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431492.png",
+         "alt": "Roman Wilson"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "3",
+        "36",
+        "12.0",
+        "1",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426479",
+        "uid": "s:20~l:23~a:4426479",
+        "guid": "0461b5ef-f179-c4a4-cdfa-199512c34b1c",
+        "firstName": "Cornelius",
+        "lastName": "Johnson",
+        "displayName": "Cornelius Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426479/cornelius-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426479.png",
+         "alt": "Cornelius Johnson"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "4",
+        "33",
+        "8.3",
+        "0",
+        "19"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4576297",
+        "uid": "s:20~l:23~a:4576297",
+        "guid": "63c4b629-3362-32db-b424-d0f9201c846f",
+        "firstName": "AJ",
+        "lastName": "Barner",
+        "displayName": "AJ Barner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4576297/aj-barner",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4576297.png",
+         "alt": "AJ Barner"
+        },
+        "jersey": "89"
+       },
+       "stats": [
+        "2",
+        "25",
+        "12.5",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431536",
+        "uid": "s:20~l:23~a:4431536",
+        "guid": "d7099411-d617-3498-aea1-90710bc75a91",
+        "firstName": "Donovan",
+        "lastName": "Edwards",
+        "displayName": "Donovan Edwards",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431536/donovan-edwards",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431536.png",
+         "alt": "Donovan Edwards"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "2",
+        "5",
+        "2.5",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4899366",
+        "uid": "s:20~l:23~a:4899366",
+        "guid": "386f102a-38c8-3d45-bdc6-88d1eba3b925",
+        "firstName": "Semaj",
+        "lastName": "Morgan",
+        "displayName": "Semaj Morgan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4899366/semaj-morgan",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4899366.png",
+         "alt": "Semaj Morgan"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "1",
+        "-5",
+        "-5.0",
+        "0",
+        "-5"
+       ]
+      }
+     ],
+     "totals": [
+      "17",
+      "182",
+      "10.7",
+      "1",
+      "34"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Michigan Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Michigan Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4685408",
+        "uid": "s:20~l:23~a:4685408",
+        "guid": "558e02de-4bf6-3d6c-b55e-7fae4221b005",
+        "firstName": "Will",
+        "lastName": "Johnson",
+        "displayName": "Will Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685408/will-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685408.png",
+         "alt": "Will Johnson"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "18",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4603101",
+        "uid": "s:20~l:23~a:4603101",
+        "guid": "e7b7b55c-b96e-36f6-8417-c87e06cc0213",
+        "firstName": "Rod",
+        "lastName": "Moore Jr.",
+        "displayName": "Rod Moore Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4603101/rod-moore-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4603101.png",
+         "alt": "Rod Moore Jr."
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "18",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Michigan Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4899366",
+        "uid": "s:20~l:23~a:4899366",
+        "guid": "386f102a-38c8-3d45-bdc6-88d1eba3b925",
+        "firstName": "Semaj",
+        "lastName": "Morgan",
+        "displayName": "Semaj Morgan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4899366/semaj-morgan",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4899366.png",
+         "alt": "Semaj Morgan"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "1",
+        "16",
+        "16.0",
+        "16",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "16",
+      "16.0",
+      "16",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Michigan Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Michigan Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4575529",
+        "uid": "s:20~l:23~a:4575529",
+        "guid": "62fccad5-7904-b15b-2263-53edfa54a02f",
+        "firstName": "James",
+        "lastName": "Turner",
+        "displayName": "James Turner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4575529/james-turner",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4575529.png",
+         "alt": "James Turner"
+        },
+        "jersey": "32"
+       },
+       "stats": [
+        "3/3",
+        "100.0",
+        "50",
+        "3/3",
+        "12"
+       ]
+      }
+     ],
+     "totals": [
+      "3/3",
+      "100.0",
+      "50",
+      "3/3",
+      "12"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Michigan Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4682758",
+        "uid": "s:20~l:23~a:4682758",
+        "guid": "b9d172b9-8d2d-3ae0-8ab7-d5679ef1fc25",
+        "firstName": "Tommy",
+        "lastName": "Doman Jr.",
+        "displayName": "Tommy Doman Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4682758/tommy-doman-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4682758.png",
+         "alt": "Tommy Doman Jr."
+        },
+        "jersey": "19"
+       },
+       "stats": [
+        "3",
+        "156",
+        "52.0",
+        "1",
+        "1",
+        "71"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "156",
+      "52.0",
+      "1",
+      "1",
+      "71"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "194",
+   "description": "3 plays, 6 yards, 1:07",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Tommy Doman kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TreVeyon Henderson run for 5 yds to the OSU 30",
+     "type": "Rush",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "TreVeyon Henderson run for 1 yd to the OSU 31",
+     "type": "Rush",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Kyle McCord pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jesse Mirco punt for 34 yds",
+     "type": "Punt",
+     "period": 1,
+     "clock": "13:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "3 plays, 5 yards, 1:19",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "13:53",
+    "yardLine": 35,
+    "text": "MICH 35"
+   },
+   "plays": [
+    {
+     "text": "J.J. McCarthy pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "13:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Corum run for 5 yds to the MICH 40",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Donovan Edwards for no gain to the MICH 40",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "13:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Doman punt for 36 yds, fair catch by Emeka Egbuka at the OSU 24",
+     "type": "Punt",
+     "period": 1,
+     "clock": "12:34",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "5 plays, 22 yards, 2:57",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "12:34",
+    "yardLine": 76,
+    "text": "OSU 24"
+   },
+   "plays": [
+    {
+     "text": "TreVeyon Henderson run for 2 yds to the OSU 26",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:34",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Kyle McCord pass complete to TreVeyon Henderson for 11 yds to the OSU 37 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "12:34",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "194"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Kyle McCord pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "12:34",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TreVeyon Henderson run for no gain to the OSU 37",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:34",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle McCord pass complete to Xavier Johnson for 9 yds to the OSU 46",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "12:34",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jesse Mirco punt for 33 yds",
+     "type": "Punt",
+     "period": 1,
+     "clock": "9:37",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "3 plays, 8 yards, 1:56",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "9:37",
+    "yardLine": 21,
+    "text": "MICH 21"
+   },
+   "plays": [
+    {
+     "text": "Blake Corum run for 1 yd to the MICH 22",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:37",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Donovan Edwards run for 5 yds to the MICH 27",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:37",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "J.J. McCarthy run for 2 yds to the MICH 29",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:37",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Tommy Doman punt for 71 yds for a touchback",
+     "type": "Punt",
+     "period": 1,
+     "clock": "7:41",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "1 play, 0 yards, 0:09",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "7:41",
+    "yardLine": 80,
+    "text": "OSU 20"
+   },
+   "plays": [
+    {
+     "text": "Kyle McCord pass intercepted by Will Johnson, return for 18 yds to the OSU 7",
+     "type": "Pass Interception Return",
+     "period": 1,
+     "clock": "7:32",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "194"
+     },
+     "yards": 18
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "4 plays, 7 yards, 1:56",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "7:32",
+    "yardLine": 93,
+    "text": "OSU 7"
+   },
+   "plays": [
+    {
+     "text": "Blake Corum run for 1 yd to the OSU 6",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:32",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 7,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Blake Corum run for 5 yds to the OSU 1",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:32",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Blake Corum run for no gain to the OSU 1",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:32",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Corum run for 1 yd for a TD (James Turner KICK)",
+     "type": "Rushing Touchdown",
+     "period": 1,
+     "clock": "5:36",
+     "home": 7,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "130"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "9 plays, 51 yards, 3:23",
+   "result": "Field Goal",
+   "start": {
+    "period": 1,
+    "clock": "5:36",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Tommy Doman kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "5:36",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TreVeyon Henderson run for 4 yds to the OSU 29",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:36",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "TreVeyon Henderson run for 2 yds to the OSU 31",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:36",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Kyle McCord pass complete to Marvin Harrison Jr. for 24 yds to the MICH 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "5:36",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "194"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Kyle McCord pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:36",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michigan Penalty, Face mask (15 yards) (Derrick Moore) to the MICH 27 for a 1ST down",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "5:36",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "194"
+     },
+     "yards": 15
+    },
+    {
+     "text": "TreVeyon Henderson run for 3 yds to the MICH 24",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:36",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout Ohio State, clock 02:21",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "2:21",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle McCord pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "2:21",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle McCord pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "2:21",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jayden Fielding 43 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "2:13",
+     "home": 7,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "194"
+     },
+     "yards": 43
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "14 plays, 75 yards, 6:51",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "2:13",
+    "yardLine": 25,
+    "text": "MICH 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 63 yds",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "2:13",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Roman Wilson for 9 yds to the MICH 34",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "2:13",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "130"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Donovan Edwards run for 2 yds to the MICH 36 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:13",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout Ohio State, clock 00:28",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "0:28",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Colston Loveland for 16 yds to the OSU 48 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "0:28",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "130"
+     },
+     "yards": 16
+    },
+    {
+     "text": "J.J. McCarthy pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "0:28",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Donovan Edwards run for 2 yds to the OSU 46",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:00",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 48,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout Michigan, clock 14:21",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "14:21",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.J. McCarthy pass complete to AJ Barner for 7 yds to the OSU 39",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "14:21",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "130"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Blake Corum run for 1 yd to the OSU 38 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:21",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Donovan Edwards run for 2 yds to the OSU 36",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:21",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Donovan Edwards run for 2 yds to the OSU 34",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:21",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "J.J. McCarthy run for 5 yds to the OSU 29",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:21",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Colston Loveland for 7 yds to the OSU 22 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "14:21",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "130"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Donovan Edwards run for no gain to the OSU 22",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:21",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.J. McCarthy pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "14:21",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Roman Wilson for 22 yds for a TD (James Turner KICK)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "10:22",
+     "home": 14,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "130"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "7 plays, 73 yards, 3:50",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "10:17",
+    "yardLine": 73,
+    "text": "OSU 27"
+   },
+   "plays": [
+    {
+     "text": "Tommy Doman kickoff for 65 yds",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "10:17",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chip Trayanum run for 9 yds to the OSU 36",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:17",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Kyle McCord pass complete to Cade Stover for 32 yds to the MICH 32 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:17",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "194"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Kyle McCord pass complete to Emeka Egbuka for 6 yds to the MICH 26",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:17",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Kyle McCord pass complete to TreVeyon Henderson for 7 yds to the MICH 19 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:17",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Michigan Penalty, Defensive Holding (Mason Graham) to the MICH 8 for a 1ST down",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "10:17",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Chip Trayanum run for 4 yds to the MICH 3",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:17",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 7,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Kyle McCord pass complete to Emeka Egbuka for 3 yds for a TD (Jayden Fielding KICK)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "6:27",
+     "home": 14,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "194"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "5 plays, 24 yards, 3:04",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "6:27",
+    "yardLine": 25,
+    "text": "MICH 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "6:27",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Donovan Edwards for 5 yds to the MICH 30",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "6:27",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Cornelius Johnson for 19 yds to the MICH 49 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "6:27",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Blake Corum run for 3 yds to the OSU 48",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:27",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "130"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Blake Corum run for 2 yds to the OSU 46",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:27",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "J.J. McCarthy sacked by Jack Sawyer for a loss of 5 yards to the MICH 49",
+     "type": "Sack",
+     "period": 2,
+     "clock": "6:27",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "130"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Tommy Doman punt for 49 yds, downed at the OSU 2",
+     "type": "Punt",
+     "period": 2,
+     "clock": "3:23",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "8 plays, 64 yards, 3:23",
+   "result": "Missed FG",
+   "start": {
+    "period": 2,
+    "clock": "3:23",
+    "yardLine": 98,
+    "text": "OSU 2"
+   },
+   "plays": [
+    {
+     "text": "TreVeyon Henderson run for 2 yds to the OSU 4",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:23",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 98,
+      "yardsToEndzone": 98,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Chip Trayanum run for 1 yd to the OSU 5",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:23",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Kyle McCord pass complete to Julian Fleming for 9 yds to the OSU 14 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "3:23",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 95,
+      "yardsToEndzone": 95,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Kyle McCord pass complete to Marvin Harrison Jr. for 44 yds to the MICH 42 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "3:23",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "194"
+     },
+     "yards": 44
+    },
+    {
+     "text": "Kyle McCord pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "3:23",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle McCord pass complete to TreVeyon Henderson for 1 yd to the MICH 41",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "3:23",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout Michigan, clock 00:03",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:03",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle McCord pass complete to Cade Stover for 7 yds to the MICH 34",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:03",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Jayden Fielding 52 yd FG MISSED",
+     "type": "Field Goal Missed",
+     "period": 2,
+     "clock": "0:00",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "194"
+     },
+     "yards": 52
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 2,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "6 plays, 46 yards, 3:10",
+   "result": "Field Goal",
+   "start": {
+    "period": 3,
+    "clock": "14:53",
+    "yardLine": 22,
+    "text": "MICH 22"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 59 yds",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "14:53",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Colston Loveland for 21 yds to the MICH 43 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "14:53",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "130"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Alex Orji run for 20 yds to the OSU 37 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:53",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "130"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Alex Orji run for 2 yds to the OSU 35",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:53",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Blake Corum run for 3 yds to the OSU 32",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:53",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "130"
+     },
+     "yards": 3
+    },
+    {
+     "text": "J.J. McCarthy pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "14:53",
+     "home": 14,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Turner 50 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "11:43",
+     "home": 17,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "130"
+     },
+     "yards": 50
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "12 plays, 75 yards, 6:08",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "11:43",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Tommy Doman kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "11:43",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle McCord sacked by Mason Graham and Xavier Johnson for a loss of 3 yards to the OSU 22",
+     "type": "Sack",
+     "period": 3,
+     "clock": "11:43",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Kyle McCord pass complete to Marvin Harrison Jr. for 14 yds to the OSU 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "11:43",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "194"
+     },
+     "yards": 14
+    },
+    {
+     "text": "TreVeyon Henderson run for 3 yds to the OSU 39",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:43",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Kyle McCord pass complete to Emeka Egbuka for 15 yds to the MICH 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "11:43",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "194"
+     },
+     "yards": 15
+    },
+    {
+     "text": "TreVeyon Henderson run for 4 yds to the MICH 42",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:43",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "TreVeyon Henderson run for 5 yds to the MICH 37",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:43",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "TreVeyon Henderson run for 3 yds to the MICH 34 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:43",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Chip Trayanum run for 12 yds to the MICH 22 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:43",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "194"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Chip Trayanum run for 6 yds to the MICH 16",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:43",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Chip Trayanum run for 5 yds to the MICH 11 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:43",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "TreVeyon Henderson run for 8 yds to the MICH 3",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:43",
+     "home": 17,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "194"
+     },
+     "yards": 8
+    },
+    {
+     "text": "TreVeyon Henderson run for 3 yds for a TD (Jayden Fielding KICK)",
+     "type": "Rushing Touchdown",
+     "period": 3,
+     "clock": "5:35",
+     "home": 17,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "194"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "7 plays, 75 yards, 3:40",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "5:35",
+    "yardLine": 25,
+    "text": "MICH 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "5:35",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Corum run for 5 yds to the MICH 30",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:35",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Colston Loveland for 10 yds to the MICH 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "5:35",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Donovan Edwards run for 4 yds to the MICH 44",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:35",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "J.J. McCarthy run for 15 yds to the OSU 41 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:35",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "130"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Blake Corum run for 1 yd to the OSU 40",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:35",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "J.J. McCarthy pass complete to AJ Barner for 18 yds to the OSU 22 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "5:35",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "130"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Blake Corum run for 22 yds for a TD (James Turner KICK)",
+     "type": "Rushing Touchdown",
+     "period": 3,
+     "clock": "1:55",
+     "home": 24,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "130"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, 1 yard, 0:58",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "1:55",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Tommy Doman kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "1:55",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TreVeyon Henderson run for 1 yd to the OSU 26",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:55",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Kyle McCord pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "1:55",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle McCord pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "1:55",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jesse Mirco punt for 43 yds, downed at the MICH 36",
+     "type": "Punt",
+     "period": 3,
+     "clock": "0:57",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "7 plays, 44 yards, 4:00",
+   "result": "Field Goal",
+   "start": {
+    "period": 3,
+    "clock": "0:57",
+    "yardLine": 36,
+    "text": "MICH 36"
+   },
+   "plays": [
+    {
+     "text": "Donovan Edwards run for 5 yds to the MICH 41",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:57",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Roman Wilson for 5 yds to the MICH 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:00",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 5,
+      "yardLine": 46,
+      "yardsToEndzone": 59,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Donovan Edwards pass complete to Colston Loveland for 34 yds to the OSU 20 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "15:00",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "130"
+     },
+     "yards": 34
+    },
+    {
+     "text": "Blake Corum run for 2 yds to the OSU 18",
+     "type": "Rush",
+     "period": 4,
+     "clock": "15:00",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Donovan Edwards run for 3 yds to the OSU 15",
+     "type": "Rush",
+     "period": 4,
+     "clock": "15:00",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "130"
+     },
+     "yards": 3
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Semaj Morgan for a loss of 5 yards to the OSU 20",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "15:00",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "130"
+     },
+     "yards": -5
+    },
+    {
+     "text": "James Turner 38 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "11:57",
+     "home": 27,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "130"
+     },
+     "yards": 38
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "8 plays, 65 yards, 3:52",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "11:57",
+    "yardLine": 65,
+    "text": "OSU 35"
+   },
+   "plays": [
+    {
+     "text": "Tommy Doman kickoff for 57 yds",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "11:57",
+     "home": 27,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TreVeyon Henderson run for 5 yds to the OSU 40",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:57",
+     "home": 27,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "TreVeyon Henderson run for 7 yds to the OSU 47 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:57",
+     "home": 27,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Kyle McCord pass complete to Julian Fleming for 28 yds to the MICH 25 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "11:57",
+     "home": 27,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "194"
+     },
+     "yards": 28
+    },
+    {
+     "text": "Kyle McCord pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "11:57",
+     "home": 27,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TreVeyon Henderson run for 2 yds to the MICH 23",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:57",
+     "home": 27,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Xavier Johnson run for 9 yds to the MICH 14 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:57",
+     "home": 27,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "TreVeyon Henderson run for no gain to the MICH 14",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:57",
+     "home": 27,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle McCord pass complete to Marvin Harrison Jr. for 14 yds for a TD (Jayden Fielding KICK)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "8:05",
+     "home": 27,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "194"
+     },
+     "yards": 14
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "13 plays, 56 yards, 7:00",
+   "result": "Field Goal",
+   "start": {
+    "period": 4,
+    "clock": "8:05",
+    "yardLine": 25,
+    "text": "MICH 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "8:05",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Cornelius Johnson for 6 yds to the MICH 31",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "8:05",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Blake Corum run for 2 yds to the MICH 33",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:05",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Cornelius Johnson for 3 yds to the MICH 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "8:05",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "130"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Blake Corum run for 6 yds to the MICH 42",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:05",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Donovan Edwards run for 6 yds to the MICH 48 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:05",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Blake Corum run for 4 yds to the OSU 48",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:05",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "J.J. McCarthy pass complete to Cornelius Johnson for 5 yds to the OSU 43",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "8:05",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Blake Corum run for 4 yds to the OSU 39 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:05",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Timeout Ohio State, clock 02:07",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "2:07",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Corum run for 14 yds to the OSU 25 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:07",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "130"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Blake Corum run for 2 yds to the OSU 23",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:07",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Blake Corum run for 2 yds to the OSU 21",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:03",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout Ohio State, clock 02:03",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "2:03",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Blake Corum run for 2 yds to the OSU 19",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:10",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout Michigan, clock 01:10",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:10",
+     "home": 27,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Turner 37 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "1:05",
+     "home": 30,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "130"
+     },
+     "yards": 37
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "4 plays, 44 yards, 0:35",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "1:00",
+    "yardLine": 81,
+    "text": "OSU 19"
+   },
+   "plays": [
+    {
+     "text": "Tommy Doman kickoff for 61 yds",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "1:00",
+     "home": 30,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle McCord pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:00",
+     "home": 30,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle McCord pass complete to Marvin Harrison Jr. for 22 yds to the OSU 41 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:00",
+     "home": 30,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "194"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Kyle McCord pass complete to Julian Fleming for 21 yds Julian Fleming fumbled, recovered by OSU Emeka Egbuka for a 1ST down",
+     "type": "Fumble Recovery (Own)",
+     "period": 4,
+     "clock": "1:00",
+     "home": 30,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "194"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Michigan Penalty, Unsportsmanlike Conduct (Jaylen Harrell) to the MICH 11 for a 1ST down",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:25",
+     "home": 30,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "1 play, -2 yards, 0:25",
+   "result": "End of 4th Quarter",
+   "start": {
+    "period": 4,
+    "clock": "0:25",
+    "yardLine": 11,
+    "text": "MICH 11"
+   },
+   "plays": [
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Game",
+     "period": 4,
+     "clock": "0:00",
+     "home": 30,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 21,
+      "yardLine": 9,
+      "yardsToEndzone": 91,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "[NHSG] Kneel down by MCCARTHY, J.J. at MIC9 (team loss of 2), clock 00:00.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:00",
+     "home": 30,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "130": [],
+  "194": []
+ }
+}

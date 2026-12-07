@@ -1,0 +1,7042 @@
+{
+ "id": "sugar_2024",
+ "event": "401551788",
+ "date": "2024-01-02T02:00Z",
+ "neutral": true,
+ "competitors": [
+  {
+   "id": "264",
+   "homeAway": "home",
+   "score": "37",
+   "team": "Washington Huskies"
+  },
+  {
+   "id": "251",
+   "homeAway": "away",
+   "score": "31",
+   "team": "Texas Longhorns"
+  }
+ ],
+ "venue": "Caesars Superdome",
+ "attendance": 68791,
+ "boxscore": [
+  {
+   "team": {
+    "id": "251",
+    "uid": "s:20~l:23~t:251",
+    "slug": "texas-longhorns",
+    "location": "Texas",
+    "name": "Longhorns",
+    "abbreviation": "TEX",
+    "displayName": "Texas Longhorns",
+    "shortDisplayName": "Texas",
+    "color": "c15d26",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Texas Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4889929",
+        "uid": "s:20~l:23~a:4889929",
+        "guid": "81693489-80eb-3903-a1c4-67d185a59c36",
+        "firstName": "Quinn",
+        "lastName": "Ewers",
+        "displayName": "Quinn Ewers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4889929/quinn-ewers",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4889929.png",
+         "alt": "Quinn Ewers"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "24/43",
+        "318",
+        "7.4",
+        "1",
+        "0",
+        "72.9"
+       ]
+      }
+     ],
+     "totals": [
+      "24/43",
+      "318",
+      "7.4",
+      "1",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Texas Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4870609",
+        "uid": "s:20~l:23~a:4870609",
+        "guid": "2ca4e887-3598-3178-ab04-f9fc9fba15c5",
+        "firstName": "CJ",
+        "lastName": "Baxter",
+        "displayName": "CJ Baxter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870609/cj-baxter",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870609.png",
+         "alt": "CJ Baxter"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "9",
+        "64",
+        "7.1",
+        "1",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685279",
+        "uid": "s:20~l:23~a:4685279",
+        "guid": "e03727d8-8fc1-33ad-9ec4-504f46b46bc8",
+        "firstName": "Jaydon",
+        "lastName": "Blue",
+        "displayName": "Jaydon Blue",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685279/jaydon-blue",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685279.png",
+         "alt": "Jaydon Blue"
+        },
+        "jersey": "23"
+       },
+       "stats": [
+        "9",
+        "59",
+        "6.6",
+        "1",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4889929",
+        "uid": "s:20~l:23~a:4889929",
+        "guid": "81693489-80eb-3903-a1c4-67d185a59c36",
+        "firstName": "Quinn",
+        "lastName": "Ewers",
+        "displayName": "Quinn Ewers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4889929/quinn-ewers",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4889929.png",
+         "alt": "Quinn Ewers"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "8",
+        "54",
+        "6.8",
+        "0",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4569382",
+        "uid": "s:20~l:23~a:4569382",
+        "guid": "ed0b3d40-0571-c964-25c1-ec0289161f76",
+        "firstName": "Jordan",
+        "lastName": "Whittington",
+        "displayName": "Jordan Whittington",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4569382/jordan-whittington",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4569382.png",
+         "alt": "Jordan Whittington"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4570040",
+        "uid": "s:20~l:23~a:4570040",
+        "guid": "4d80e833-e4f3-3887-b4c6-8ffacef00c8a",
+        "firstName": "Byron",
+        "lastName": "Murphy II",
+        "displayName": "Byron Murphy II",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4570040/byron-murphy-ii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4570040.png",
+         "alt": "Byron Murphy II"
+        },
+        "jersey": "90"
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "1",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "28",
+      "180",
+      "6.4",
+      "3",
+      "21"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Texas Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4431588",
+        "uid": "s:20~l:23~a:4431588",
+        "guid": "0f37dc24-c28c-31e5-b599-4d9bbedb0485",
+        "firstName": "Ja'Tavion",
+        "lastName": "Sanders",
+        "displayName": "Ja'Tavion Sanders",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431588/jatavion-sanders",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431588.png",
+         "alt": "Ja'Tavion Sanders"
+        },
+        "jersey": "0"
+       },
+       "stats": [
+        "6",
+        "75",
+        "12.5",
+        "0",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4569382",
+        "uid": "s:20~l:23~a:4569382",
+        "guid": "ed0b3d40-0571-c964-25c1-ec0289161f76",
+        "firstName": "Jordan",
+        "lastName": "Whittington",
+        "displayName": "Jordan Whittington",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4569382/jordan-whittington",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4569382.png",
+         "alt": "Jordan Whittington"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "4",
+        "70",
+        "17.5",
+        "0",
+        "41"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4683062",
+        "uid": "s:20~l:23~a:4683062",
+        "guid": "36240080-be64-3e8a-a33d-8defd9119656",
+        "firstName": "Xavier",
+        "lastName": "Worthy",
+        "displayName": "Xavier Worthy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4683062/xavier-worthy",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4683062.png",
+         "alt": "Xavier Worthy"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "2",
+        "45",
+        "22.5",
+        "0",
+        "38"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685279",
+        "uid": "s:20~l:23~a:4685279",
+        "guid": "e03727d8-8fc1-33ad-9ec4-504f46b46bc8",
+        "firstName": "Jaydon",
+        "lastName": "Blue",
+        "displayName": "Jaydon Blue",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685279/jaydon-blue",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685279.png",
+         "alt": "Jaydon Blue"
+        },
+        "jersey": "23"
+       },
+       "stats": [
+        "4",
+        "45",
+        "11.3",
+        "0",
+        "19"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4870609",
+        "uid": "s:20~l:23~a:4870609",
+        "guid": "2ca4e887-3598-3178-ab04-f9fc9fba15c5",
+        "firstName": "CJ",
+        "lastName": "Baxter",
+        "displayName": "CJ Baxter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870609/cj-baxter",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870609.png",
+         "alt": "CJ Baxter"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "2",
+        "39",
+        "19.5",
+        "0",
+        "31"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4597500",
+        "uid": "s:20~l:23~a:4597500",
+        "guid": "7a99e24c-33c2-30ae-b230-8d1fa8661841",
+        "firstName": "Adonai",
+        "lastName": "Mitchell",
+        "displayName": "Adonai Mitchell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4597500/adonai-mitchell",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4597500.png",
+         "alt": "Adonai Mitchell"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "4",
+        "32",
+        "8.0",
+        "1",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685240",
+        "uid": "s:20~l:23~a:4685240",
+        "guid": "9c04b3c2-f124-3946-bf35-70a028e9cf9b",
+        "firstName": "Malik",
+        "lastName": "Agbo",
+        "displayName": "Malik Agbo",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685240/malik-agbo",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685240.png",
+         "alt": "Malik Agbo"
+        },
+        "jersey": "80"
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4686728",
+        "uid": "s:20~l:23~a:4686728",
+        "guid": "21d65606-f599-35d4-84d5-67c4c0a7bf3b",
+        "firstName": "Gunnar",
+        "lastName": "Helm",
+        "displayName": "Gunnar Helm",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4686728/gunnar-helm",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4686728.png",
+         "alt": "Gunnar Helm"
+        },
+        "jersey": "85"
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "0",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "24",
+      "318",
+      "13.3",
+      "1",
+      "41"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Texas Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4567095",
+        "uid": "s:20~l:23~a:4567095",
+        "guid": "6b52aab7-131c-2d51-edd0-2900648193bf",
+        "firstName": "Keilan",
+        "lastName": "Robinson",
+        "displayName": "Keilan Robinson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567095/keilan-robinson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567095.png",
+         "alt": "Keilan Robinson"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "2",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685279",
+        "uid": "s:20~l:23~a:4685279",
+        "guid": "e03727d8-8fc1-33ad-9ec4-504f46b46bc8",
+        "firstName": "Jaydon",
+        "lastName": "Blue",
+        "displayName": "Jaydon Blue",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685279/jaydon-blue",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685279.png",
+         "alt": "Jaydon Blue"
+        },
+        "jersey": "23"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4870609",
+        "uid": "s:20~l:23~a:4870609",
+        "guid": "2ca4e887-3598-3178-ab04-f9fc9fba15c5",
+        "firstName": "CJ",
+        "lastName": "Baxter",
+        "displayName": "CJ Baxter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870609/cj-baxter",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870609.png",
+         "alt": "CJ Baxter"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4602936",
+        "uid": "s:20~l:23~a:4602936",
+        "guid": "b7efde15-84bb-3306-a448-fa91ae574ff0",
+        "firstName": "Morice",
+        "lastName": "Blackwell Jr.",
+        "displayName": "Morice Blackwell Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4602936/morice-blackwell-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4602936.png",
+         "alt": "Morice Blackwell Jr."
+        },
+        "jersey": "37"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "2",
+      "1"
+     ]
+    },
+    {
+     "name": "defensive",
+     "keys": [
+      "totalTackles",
+      "soloTackles",
+      "sacks",
+      "tacklesForLoss",
+      "passesDefended",
+      "hurries",
+      "defensiveTouchdowns"
+     ],
+     "text": "Texas Defense",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HUR",
+      "TD"
+     ],
+     "descriptions": [
+      "Tackles",
+      "Solo Tackles",
+      "Sacks",
+      "Tackles For Loss",
+      "Passes Defended",
+      "Quarterback Hurries",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4566088",
+        "uid": "s:20~l:23~a:4566088",
+        "guid": "ec3561fe-7650-371a-a82d-d7dc850bb128",
+        "firstName": "Jaylan",
+        "lastName": "Ford",
+        "displayName": "Jaylan Ford",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4566088/jaylan-ford",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4566088.png",
+         "alt": "Jaylan Ford"
+        },
+        "jersey": "41"
+       },
+       "stats": [
+        "10",
+        "6",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685092",
+        "uid": "s:20~l:23~a:4685092",
+        "guid": "61b3705c-b18f-333a-a1c5-16f61a00d7fd",
+        "firstName": "Ryan",
+        "lastName": "Watts",
+        "displayName": "Ryan Watts",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685092/ryan-watts",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685092.png",
+         "alt": "Ryan Watts"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "6",
+        "5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4908867",
+        "uid": "s:20~l:23~a:4908867",
+        "guid": "401ec8df-a82a-3cc0-924b-1c7bfedae9a4",
+        "firstName": "Ethan",
+        "lastName": "Burke",
+        "displayName": "Ethan Burke",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4908867/ethan-burke",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4908867.png",
+         "alt": "Ethan Burke"
+        },
+        "jersey": "91"
+       },
+       "stats": [
+        "6",
+        "4",
+        "0",
+        "0.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430925",
+        "uid": "s:20~l:23~a:4430925",
+        "guid": "a42c1650-d9cd-33c4-90ce-0f5e0047b6cd",
+        "firstName": "Jahdae",
+        "lastName": "Barron",
+        "displayName": "Jahdae Barron",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430925/jahdae-barron",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430925.png",
+         "alt": "Jahdae Barron"
+        },
+        "jersey": "23"
+       },
+       "stats": [
+        "5",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4880346",
+        "uid": "s:20~l:23~a:4880346",
+        "guid": "b8762712-570f-3c22-8ffc-fec88d6dd78d",
+        "firstName": "Michael",
+        "lastName": "Taaffe",
+        "displayName": "Michael Taaffe",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4880346/michael-taaffe",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4880346.png",
+         "alt": "Michael Taaffe"
+        },
+        "jersey": "16"
+       },
+       "stats": [
+        "5",
+        "3",
+        "0",
+        "0.5",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430835",
+        "uid": "s:20~l:23~a:4430835",
+        "guid": "91fd2df7-c807-3486-8638-f227fe88bee2",
+        "firstName": "Alfred",
+        "lastName": "Collins",
+        "displayName": "Alfred Collins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430835/alfred-collins",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430835.png",
+         "alt": "Alfred Collins"
+        },
+        "jersey": "95"
+       },
+       "stats": [
+        "4",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4870805",
+        "uid": "s:20~l:23~a:4870805",
+        "guid": "988096c6-44b3-3d12-9eb9-4a1c7f30658e",
+        "firstName": "Anthony",
+        "lastName": "Hill Jr.",
+        "displayName": "Anthony Hill Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870805/anthony-hill-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870805.png",
+         "alt": "Anthony Hill Jr."
+        },
+        "jersey": "0"
+       },
+       "stats": [
+        "4",
+        "2",
+        "0",
+        "0.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4701935",
+        "uid": "s:20~l:23~a:4701935",
+        "guid": "c06cde97-61ce-3d28-8e0f-d2b78a762690",
+        "firstName": "Terrance",
+        "lastName": "Brooks",
+        "displayName": "Terrance Brooks",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4701935/terrance-brooks",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4701935.png",
+         "alt": "Terrance Brooks"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "3",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430888",
+        "uid": "s:20~l:23~a:4430888",
+        "guid": "fbb0bc37-4843-31aa-b85e-ead6139a35e7",
+        "firstName": "Jerrin",
+        "lastName": "Thompson",
+        "displayName": "Jerrin Thompson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430888/jerrin-thompson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430888.png",
+         "alt": "Jerrin Thompson"
+        },
+        "jersey": "28"
+       },
+       "stats": [
+        "3",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4870953",
+        "uid": "s:20~l:23~a:4870953",
+        "guid": "5af378f4-5e0f-314a-9d42-b9a018a3be27",
+        "firstName": "Malik",
+        "lastName": "Muhammad II",
+        "displayName": "Malik Muhammad II",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870953/malik-muhammad-ii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870953.png",
+         "alt": "Malik Muhammad II"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "3",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4428617",
+        "uid": "s:20~l:23~a:4428617",
+        "guid": "b347c47e-a092-e20d-1c83-89419ea643bf",
+        "firstName": "T'Vondre",
+        "lastName": "Sweat",
+        "displayName": "T'Vondre Sweat",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4428617/tvondre-sweat",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4428617.png",
+         "alt": "T'Vondre Sweat"
+        },
+        "jersey": "93"
+       },
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4570040",
+        "uid": "s:20~l:23~a:4570040",
+        "guid": "4d80e833-e4f3-3887-b4c6-8ffacef00c8a",
+        "firstName": "Byron",
+        "lastName": "Murphy II",
+        "displayName": "Byron Murphy II",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4570040/byron-murphy-ii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4570040.png",
+         "alt": "Byron Murphy II"
+        },
+        "jersey": "90"
+       },
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "0.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685331",
+        "uid": "s:20~l:23~a:4685331",
+        "guid": "76dd77a2-a88d-3089-ae4f-e55b4508941b",
+        "firstName": "Justice",
+        "lastName": "Finkley",
+        "displayName": "Justice Finkley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685331/justice-finkley",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685331.png",
+         "alt": "Justice Finkley"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4871044",
+        "uid": "s:20~l:23~a:4871044",
+        "guid": "1d051cf5-1833-3301-90e9-f132cc4ca889",
+        "firstName": "Derek",
+        "lastName": "Williams Jr.",
+        "displayName": "Derek Williams Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4871044/derek-williams-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4871044.png",
+         "alt": "Derek Williams Jr."
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4683643",
+        "uid": "s:20~l:23~a:4683643",
+        "guid": "5303f69e-5a91-3323-afc7-0476f31da44a",
+        "firstName": "Barryn",
+        "lastName": "Sorrell",
+        "displayName": "Barryn Sorrell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4683643/barryn-sorrell",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4683643.png",
+         "alt": "Barryn Sorrell"
+        },
+        "jersey": "88"
+       },
+       "stats": [
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426398",
+        "uid": "s:20~l:23~a:4426398",
+        "guid": "0f1d3e8f-a119-810b-2c17-15da4c131d71",
+        "firstName": "David",
+        "lastName": "Gbenda",
+        "displayName": "David Gbenda",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426398/david-gbenda",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426398.png",
+         "alt": "David Gbenda"
+        },
+        "jersey": "33"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "65",
+      "37",
+      "0",
+      "3",
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Texas Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Texas Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4685279",
+        "uid": "s:20~l:23~a:4685279",
+        "guid": "e03727d8-8fc1-33ad-9ec4-504f46b46bc8",
+        "firstName": "Jaydon",
+        "lastName": "Blue",
+        "displayName": "Jaydon Blue",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685279/jaydon-blue",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685279.png",
+         "alt": "Jaydon Blue"
+        },
+        "jersey": "23"
+       },
+       "stats": [
+        "3",
+        "80",
+        "26.7",
+        "31",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4567095",
+        "uid": "s:20~l:23~a:4567095",
+        "guid": "6b52aab7-131c-2d51-edd0-2900648193bf",
+        "firstName": "Keilan",
+        "lastName": "Robinson",
+        "displayName": "Keilan Robinson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567095/keilan-robinson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567095.png",
+         "alt": "Keilan Robinson"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "5",
+        "38",
+        "7.6",
+        "19",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4569382",
+        "uid": "s:20~l:23~a:4569382",
+        "guid": "ed0b3d40-0571-c964-25c1-ec0289161f76",
+        "firstName": "Jordan",
+        "lastName": "Whittington",
+        "displayName": "Jordan Whittington",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4569382/jordan-whittington",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4569382.png",
+         "alt": "Jordan Whittington"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "1",
+        "14",
+        "14.0",
+        "14",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "7",
+      "132",
+      "18.9",
+      "31",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Texas Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4683062",
+        "uid": "s:20~l:23~a:4683062",
+        "guid": "36240080-be64-3e8a-a33d-8defd9119656",
+        "firstName": "Xavier",
+        "lastName": "Worthy",
+        "displayName": "Xavier Worthy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4683062/xavier-worthy",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4683062.png",
+         "alt": "Xavier Worthy"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "2",
+        "13",
+        "6.5",
+        "8",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "13",
+      "6.5",
+      "8",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Texas Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4880347",
+        "uid": "s:20~l:23~a:4880347",
+        "guid": "93cc1abe-83fe-3bc0-b6c9-c1df115fbd2f",
+        "firstName": "Bert",
+        "lastName": "Auburn",
+        "displayName": "Bert Auburn",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4880347/bert-auburn",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4880347.png",
+         "alt": "Bert Auburn"
+        },
+        "jersey": "45"
+       },
+       "stats": [
+        "1/1",
+        "100.0",
+        "25",
+        "4/4",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "1/1",
+      "100.0",
+      "25",
+      "4/4",
+      "7"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Texas Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4569337",
+        "uid": "s:20~l:23~a:4569337",
+        "guid": "0e3f6d65-a7bc-49cb-ad79-1ba58966a280",
+        "firstName": "Ryan",
+        "lastName": "Sanborn",
+        "displayName": "Ryan Sanborn",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4569337/ryan-sanborn",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4569337.png",
+         "alt": "Ryan Sanborn"
+        },
+        "jersey": "27"
+       },
+       "stats": [
+        "5",
+        "237",
+        "47.4",
+        "0",
+        "2",
+        "55"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "237",
+      "47.4",
+      "0",
+      "2",
+      "55"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "264",
+    "uid": "s:20~l:23~t:264",
+    "slug": "washington-huskies",
+    "location": "Washington",
+    "name": "Huskies",
+    "abbreviation": "WASH",
+    "displayName": "Washington Huskies",
+    "shortDisplayName": "Washington",
+    "color": "33006f",
+    "alternateColor": "e8d3a2",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Washington Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4360423",
+        "uid": "s:20~l:23~a:4360423",
+        "guid": "28022fa1-9050-eee1-5160-c77a6a379ec2",
+        "firstName": "Michael",
+        "lastName": "Penix Jr.",
+        "displayName": "Michael Penix Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360423/michael-penix-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360423.png",
+         "alt": "Michael Penix Jr."
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "29/38",
+        "430",
+        "11.3",
+        "2",
+        "0",
+        "97.7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430834",
+        "uid": "s:20~l:23~a:4430834",
+        "guid": "b5e1cc88-9406-358e-986f-e2ea21704108",
+        "firstName": "Jalen",
+        "lastName": "McMillan",
+        "displayName": "Jalen McMillan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430834/jalen-mcmillan",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430834.png",
+         "alt": "Jalen McMillan"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "0/1",
+        "0",
+        "0.0",
+        "0",
+        "0",
+        "6.5"
+       ]
+      }
+     ],
+     "totals": [
+      "29/39",
+      "430",
+      "11.0",
+      "2",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Washington Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4689338",
+        "uid": "s:20~l:23~a:4689338",
+        "guid": "bdd3badd-5062-301b-b963-ff792fe061c0",
+        "firstName": "Dillon",
+        "lastName": "Johnson",
+        "displayName": "Dillon Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4689338/dillon-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4689338.png",
+         "alt": "Dillon Johnson"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "21",
+        "49",
+        "2.3",
+        "2",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360423",
+        "uid": "s:20~l:23~a:4360423",
+        "guid": "28022fa1-9050-eee1-5160-c77a6a379ec2",
+        "firstName": "Michael",
+        "lastName": "Penix Jr.",
+        "displayName": "Michael Penix Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360423/michael-penix-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360423.png",
+         "alt": "Michael Penix Jr."
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "3",
+        "31",
+        "10.3",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4921520",
+        "uid": "s:20~l:23~a:4921520",
+        "guid": "689cb9b5-7272-32bd-971a-dac2090fec9b",
+        "firstName": "Tybo",
+        "lastName": "Rogers",
+        "displayName": "Tybo Rogers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4921520/tybo-rogers",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4921520.png",
+         "alt": "Tybo Rogers"
+        },
+        "jersey": "20"
+       },
+       "stats": [
+        "5",
+        "19",
+        "3.8",
+        "0",
+        "17"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685261",
+        "uid": "s:20~l:23~a:4685261",
+        "guid": "e9fc2458-287b-37fb-a2a2-222f32efdad4",
+        "firstName": "Germie",
+        "lastName": "Bernard",
+        "displayName": "Germie Bernard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685261/germie-bernard",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685261.png",
+         "alt": "Germie Bernard"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "0",
+        "4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-7854",
+        "uid": "s:20~l:23~a:-7854",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "1",
+        "-1",
+        "-1.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "31",
+      "102",
+      "3.3",
+      "2",
+      "17"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Washington Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4431299",
+        "uid": "s:20~l:23~a:4431299",
+        "guid": "774cc71b-e83e-340d-bcda-4a8558265bb5",
+        "firstName": "Rome",
+        "lastName": "Odunze",
+        "displayName": "Rome Odunze",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431299/rome-odunze",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431299.png",
+         "alt": "Rome Odunze"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "6",
+        "125",
+        "20.8",
+        "0",
+        "52"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430637",
+        "uid": "s:20~l:23~a:4430637",
+        "guid": "4bf9907d-05a1-3fc1-875e-6c089e7ba61b",
+        "firstName": "Ja'Lynn",
+        "lastName": "Polk",
+        "displayName": "Ja'Lynn Polk",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430637/jalynn-polk",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430637.png",
+         "alt": "Ja'Lynn Polk"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "5",
+        "122",
+        "24.4",
+        "1",
+        "77"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361100",
+        "uid": "s:20~l:23~a:4361100",
+        "guid": "37c4e74b-b2c4-a0e3-7def-4b0ba7ad9121",
+        "firstName": "Jack",
+        "lastName": "Westover",
+        "displayName": "Jack Westover",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361100/jack-westover",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361100.png",
+         "alt": "Jack Westover"
+        },
+        "jersey": "37"
+       },
+       "stats": [
+        "6",
+        "59",
+        "9.8",
+        "0",
+        "19"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430834",
+        "uid": "s:20~l:23~a:4430834",
+        "guid": "b5e1cc88-9406-358e-986f-e2ea21704108",
+        "firstName": "Jalen",
+        "lastName": "McMillan",
+        "displayName": "Jalen McMillan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430834/jalen-mcmillan",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430834.png",
+         "alt": "Jalen McMillan"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "5",
+        "58",
+        "11.6",
+        "1",
+        "19"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685261",
+        "uid": "s:20~l:23~a:4685261",
+        "guid": "e9fc2458-287b-37fb-a2a2-222f32efdad4",
+        "firstName": "Germie",
+        "lastName": "Bernard",
+        "displayName": "Germie Bernard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685261/germie-bernard",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685261.png",
+         "alt": "Germie Bernard"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "3",
+        "48",
+        "16.0",
+        "0",
+        "29"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4689338",
+        "uid": "s:20~l:23~a:4689338",
+        "guid": "bdd3badd-5062-301b-b963-ff792fe061c0",
+        "firstName": "Dillon",
+        "lastName": "Johnson",
+        "displayName": "Dillon Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4689338/dillon-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4689338.png",
+         "alt": "Dillon Johnson"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "3",
+        "18",
+        "6.0",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4921520",
+        "uid": "s:20~l:23~a:4921520",
+        "guid": "689cb9b5-7272-32bd-971a-dac2090fec9b",
+        "firstName": "Tybo",
+        "lastName": "Rogers",
+        "displayName": "Tybo Rogers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4921520/tybo-rogers",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4921520.png",
+         "alt": "Tybo Rogers"
+        },
+        "jersey": "20"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "29",
+      "430",
+      "14.8",
+      "2",
+      "77"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Washington Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4685261",
+        "uid": "s:20~l:23~a:4685261",
+        "guid": "e9fc2458-287b-37fb-a2a2-222f32efdad4",
+        "firstName": "Germie",
+        "lastName": "Bernard",
+        "displayName": "Germie Bernard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685261/germie-bernard",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685261.png",
+         "alt": "Germie Bernard"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4427294",
+        "uid": "s:20~l:23~a:4427294",
+        "guid": "4e49bf04-7a73-fc03-47cd-ffb7f7582305",
+        "firstName": "Ralen",
+        "lastName": "Goforth",
+        "displayName": "Ralen Goforth",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4427294/ralen-goforth",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4427294.png",
+         "alt": "Ralen Goforth"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430616",
+        "uid": "s:20~l:23~a:4430616",
+        "guid": "7cfea2ac-36ea-29e8-bb57-88ba29a86fae",
+        "firstName": "Asa",
+        "lastName": "Turner",
+        "displayName": "Asa Turner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430616/asa-turner",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430616.png",
+         "alt": "Asa Turner"
+        },
+        "jersey": "20"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "1",
+      "2"
+     ]
+    },
+    {
+     "name": "defensive",
+     "keys": [
+      "totalTackles",
+      "soloTackles",
+      "sacks",
+      "tacklesForLoss",
+      "passesDefended",
+      "hurries",
+      "defensiveTouchdowns"
+     ],
+     "text": "Washington Defense",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HUR",
+      "TD"
+     ],
+     "descriptions": [
+      "Tackles",
+      "Solo Tackles",
+      "Sacks",
+      "Tackles For Loss",
+      "Passes Defended",
+      "Quarterback Hurries",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4374280",
+        "uid": "s:20~l:23~a:4374280",
+        "guid": "6cc10465-29d9-d942-952c-f7157ae2137a",
+        "firstName": "Edefuan",
+        "lastName": "Ulofoshio",
+        "displayName": "Edefuan Ulofoshio",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4374280/edefuan-ulofoshio",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4374280.png",
+         "alt": "Edefuan Ulofoshio"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "7",
+        "5",
+        "0",
+        "2",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361094",
+        "uid": "s:20~l:23~a:4361094",
+        "guid": "36da919b-2015-b023-21f9-c94edbd995a3",
+        "firstName": "Dominique",
+        "lastName": "Hampton",
+        "displayName": "Dominique Hampton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361094/dominique-hampton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361094.png",
+         "alt": "Dominique Hampton"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "6",
+        "4",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4428713",
+        "uid": "s:20~l:23~a:4428713",
+        "guid": "f980ad68-3aa0-b32f-641b-b478834c7d5b",
+        "firstName": "Bralen",
+        "lastName": "Trice",
+        "displayName": "Bralen Trice",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4428713/bralen-trice",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4428713.png",
+         "alt": "Bralen Trice"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "5",
+        "4",
+        "2",
+        "3",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4428726",
+        "uid": "s:20~l:23~a:4428726",
+        "guid": "4b471872-aeb4-c303-7aa7-df0646eb2945",
+        "firstName": "Alphonzo",
+        "lastName": "Tuputala",
+        "displayName": "Alphonzo Tuputala",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4428726/alphonzo-tuputala",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4428726.png",
+         "alt": "Alphonzo Tuputala"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "5",
+        "2",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430616",
+        "uid": "s:20~l:23~a:4430616",
+        "guid": "7cfea2ac-36ea-29e8-bb57-88ba29a86fae",
+        "firstName": "Asa",
+        "lastName": "Turner",
+        "displayName": "Asa Turner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430616/asa-turner",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430616.png",
+         "alt": "Asa Turner"
+        },
+        "jersey": "20"
+       },
+       "stats": [
+        "5",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429490",
+        "uid": "s:20~l:23~a:4429490",
+        "guid": "b94cea81-bc3a-3c33-bf5a-e87ff1a3de87",
+        "firstName": "Carson",
+        "lastName": "Bruener",
+        "displayName": "Carson Bruener",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429490/carson-bruener",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429490.png",
+         "alt": "Carson Bruener"
+        },
+        "jersey": "42"
+       },
+       "stats": [
+        "5",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4575923",
+        "uid": "s:20~l:23~a:4575923",
+        "guid": "a3fb1793-d723-32fb-9a60-8a7bb7cf1eea",
+        "firstName": "Elijah",
+        "lastName": "Jackson",
+        "displayName": "Elijah Jackson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4575923/elijah-jackson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4575923.png",
+         "alt": "Elijah Jackson"
+        },
+        "jersey": "25"
+       },
+       "stats": [
+        "4",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361095",
+        "uid": "s:20~l:23~a:4361095",
+        "guid": "bf6018f1-24b6-2851-f24e-d1b17ed44fcb",
+        "firstName": "Richard",
+        "lastName": "Newton",
+        "displayName": "Richard Newton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361095/richard-newton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361095.png",
+         "alt": "Richard Newton"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4427294",
+        "uid": "s:20~l:23~a:4427294",
+        "guid": "4e49bf04-7a73-fc03-47cd-ffb7f7582305",
+        "firstName": "Ralen",
+        "lastName": "Goforth",
+        "displayName": "Ralen Goforth",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4427294/ralen-goforth",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4427294.png",
+         "alt": "Ralen Goforth"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432440",
+        "uid": "s:20~l:23~a:4432440",
+        "guid": "b736a2e2-b4c7-34c1-89ea-ed8bc8a10074",
+        "firstName": "Jabbar",
+        "lastName": "Muhammad",
+        "displayName": "Jabbar Muhammad",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432440/jabbar-muhammad",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432440.png",
+         "alt": "Jabbar Muhammad"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "3",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4917046",
+        "uid": "s:20~l:23~a:4917046",
+        "guid": "53eaabc6-5666-3464-be9c-941448656585",
+        "firstName": "Jay",
+        "lastName": "Green",
+        "displayName": "Jay Green",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4917046/jay-green",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4917046.png",
+         "alt": "Jay Green"
+        },
+        "jersey": "0"
+       },
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5151880",
+        "uid": "s:20~l:23~a:5151880",
+        "guid": "cd990a48-729d-3503-b714-cdac898eaab9",
+        "firstName": "Thaddeus",
+        "lastName": "Dixon",
+        "displayName": "Thaddeus Dixon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5151880/thaddeus-dixon",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5151880.png",
+         "alt": "Thaddeus Dixon"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4683138",
+        "uid": "s:20~l:23~a:4683138",
+        "guid": "f8c21261-a118-3ebd-a610-f27d96e7c60d",
+        "firstName": "Voi",
+        "lastName": "Tunuufi",
+        "displayName": "Voi Tunuufi",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4683138/voi-tunuufi",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4683138.png",
+         "alt": "Voi Tunuufi"
+        },
+        "jersey": "52"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685322",
+        "uid": "s:20~l:23~a:4685322",
+        "guid": "3ffc1cbb-a392-353c-9e89-6f1cf4ebdf04",
+        "firstName": "Tristan",
+        "lastName": "Dunn",
+        "displayName": "Tristan Dunn",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685322/tristan-dunn",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685322.png",
+         "alt": "Tristan Dunn"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4427160",
+        "uid": "s:20~l:23~a:4427160",
+        "guid": "a918bb54-4781-7331-0a2d-6c36fbf98bf7",
+        "firstName": "Kamren",
+        "lastName": "Fabiculanan",
+        "displayName": "Kamren Fabiculanan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4427160/kamren-fabiculanan",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4427160.png",
+         "alt": "Kamren Fabiculanan"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361105",
+        "uid": "s:20~l:23~a:4361105",
+        "guid": "e2e354ab-05bd-8665-c8ab-29fa544025ab",
+        "firstName": "Zion",
+        "lastName": "Tupuola-Fetui",
+        "displayName": "Zion Tupuola-Fetui",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361105/zion-tupuola-fetui",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361105.png",
+         "alt": "Zion Tupuola-Fetui"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4684069",
+        "uid": "s:20~l:23~a:4684069",
+        "guid": "a7f4d542-996b-3457-84d9-e59d06755746",
+        "firstName": "Maurice",
+        "lastName": "Heims",
+        "displayName": "Maurice Heims",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4684069/maurice-heims",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4684069.png",
+         "alt": "Maurice Heims"
+        },
+        "jersey": "45"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4876132",
+        "uid": "s:20~l:23~a:4876132",
+        "guid": "2499193f-9129-364f-b6b6-f260918bc781",
+        "firstName": "Josh",
+        "lastName": "Cuevas",
+        "displayName": "Josh Cuevas",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4876132/josh-cuevas",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4876132.png",
+         "alt": "Josh Cuevas"
+        },
+        "jersey": "85"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361113",
+        "uid": "s:20~l:23~a:4361113",
+        "guid": "7f2e0d8b-f24d-7359-7e3a-e90ea6d96a34",
+        "firstName": "Tuli",
+        "lastName": "Letuligasenoa",
+        "displayName": "Tuli Letuligasenoa",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361113/tuli-letuligasenoa",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361113.png",
+         "alt": "Tuli Letuligasenoa"
+        },
+        "jersey": "91"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426352",
+        "uid": "s:20~l:23~a:4426352",
+        "guid": "5bc8a174-0a21-1f11-6621-9dcc5fac6243",
+        "firstName": "Jacob",
+        "lastName": "Bandes",
+        "displayName": "Jacob Bandes",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426352/jacob-bandes",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426352.png",
+         "alt": "Jacob Bandes"
+        },
+        "jersey": "55"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429694",
+        "uid": "s:20~l:23~a:4429694",
+        "guid": "c66eb0af-24ba-3822-8d8e-e1e7e9d99a1d",
+        "firstName": "Makell",
+        "lastName": "Esteen",
+        "displayName": "Makell Esteen",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429694/makell-esteen",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429694.png",
+         "alt": "Makell Esteen"
+        },
+        "jersey": "24"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426380",
+        "uid": "s:20~l:23~a:4426380",
+        "guid": "7987a625-929b-e247-abc4-c4580b1f0297",
+        "firstName": "Faatui",
+        "lastName": "Tuitele",
+        "displayName": "Faatui Tuitele",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426380/faatui-tuitele",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426380.png",
+         "alt": "Faatui Tuitele"
+        },
+        "jersey": "99"
+       },
+       "stats": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4569600",
+        "uid": "s:20~l:23~a:4569600",
+        "guid": "b5116d47-76fc-db83-b4d1-8b06eb0fb55b",
+        "firstName": "Mishael",
+        "lastName": "Powell",
+        "displayName": "Mishael Powell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4569600/mishael-powell",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4569600.png",
+         "alt": "Mishael Powell"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "59",
+      "35",
+      "2",
+      "5",
+      "8",
+      "3",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Washington Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Washington Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Washington Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4685261",
+        "uid": "s:20~l:23~a:4685261",
+        "guid": "e9fc2458-287b-37fb-a2a2-222f32efdad4",
+        "firstName": "Germie",
+        "lastName": "Bernard",
+        "displayName": "Germie Bernard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685261/germie-bernard",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685261.png",
+         "alt": "Germie Bernard"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0.0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Washington Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4910844",
+        "uid": "s:20~l:23~a:4910844",
+        "guid": "d88c2f30-98e0-3ec9-840f-f8e36b15da20",
+        "firstName": "Grady",
+        "lastName": "Gross",
+        "displayName": "Grady Gross",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4910844/grady-gross",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4910844.png",
+         "alt": "Grady Gross"
+        },
+        "jersey": "95"
+       },
+       "stats": [
+        "3/3",
+        "100.0",
+        "40",
+        "4/4",
+        "13"
+       ]
+      }
+     ],
+     "totals": [
+      "3/3",
+      "100.0",
+      "40",
+      "4/4",
+      "13"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Washington Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4890419",
+        "uid": "s:20~l:23~a:4890419",
+        "guid": "cf28ebce-8661-3e3e-b820-bb0931aeffb3",
+        "firstName": "Jack",
+        "lastName": "McCallister",
+        "displayName": "Jack McCallister",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4890419/jack-mccallister",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4890419.png",
+         "alt": "Jack McCallister"
+        },
+        "jersey": "38"
+       },
+       "stats": [
+        "3",
+        "108",
+        "36.0",
+        "0",
+        "0",
+        "41"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "108",
+      "36.0",
+      "0",
+      "0",
+      "41"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "251",
+   "description": "5 plays, 11 yards, 1:00",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 66,
+    "text": "TEX 34"
+   },
+   "plays": [
+    {
+     "text": "Grady Gross kickoff for 62 yds , Jaydon Blue return for 31 yds to the TEX 34",
+     "type": "Kickoff Return (Offense)",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "264"
+     },
+     "yards": 31
+    },
+    {
+     "text": "Texas Penalty, Illegal Procedure (Jake Majors) to the TEX 29",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "14:54",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "251"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Adonai Mitchell",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "14:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "CJ Baxter run for 16 yds to the TEX 45 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "251"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Adonai Mitchell",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "14:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Adonai Mitchell",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "14:16",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Jordan Whittington",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "14:11",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Sanborn punt for 44 yds, downed at the WASH 11",
+     "type": "Punt",
+     "period": 1,
+     "clock": "14:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "264",
+   "description": "4 plays, 89 yards, 2:59",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "14:00",
+    "yardLine": 11,
+    "text": "WASH 11"
+   },
+   "plays": [
+    {
+     "text": "Penix Jr., Michael pass complete to McMillan, Jalen for 2 yards to the WASHINGTON13, PENALTY TEXAS offside 5 yards to the WASHINGTON16, NO PLAY.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "13:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "264"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Dillon Johnson run for 3 yds to the WASH 19",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:19",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 5,
+      "yardLine": 16,
+      "yardsToEndzone": 84,
+      "team": "264"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Dillon Johnson run for 2 yds to the WASH 21 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:39",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "264"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Ja'Lynn Polk for 77 yds to the TEX 2 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "11:25",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "264"
+     },
+     "yards": 77
+    },
+    {
+     "text": "Dillon Johnson 2 Yd Run (Grady Gross Kick)",
+     "type": "Rushing Touchdown",
+     "period": 1,
+     "clock": "11:04",
+     "home": 7,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "264"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "7 plays, 75 yards, 3:55",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "11:01",
+    "yardLine": 75,
+    "text": "TEX 25"
+   },
+   "plays": [
+    {
+     "text": "Grady Gross kickoff for 62 yds , Jaydon Blue return for 22 yds to the TEX 25",
+     "type": "Kickoff Return (Offense)",
+     "period": 1,
+     "clock": "11:01",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "264"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Jaydon Blue run for 8 yds to the TEX 33",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:42",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Quinn Ewers pass complete to CJ Baxter for 31 yds to the WASH 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "9:45",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "251"
+     },
+     "yards": 31
+    },
+    {
+     "text": "Quinn Ewers run for 12 yds to the WASH 24 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:15",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "251"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Quinn Ewers run for 4 yds to the WASH 20",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:48",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "CJ Baxter run for 13 yds to the WASH 7 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "251"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Jordan Whittington run for 2 yds to the WASH 5",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:20",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jaydon Blue 5 Yd Run (Bert Auburn Kick)",
+     "type": "Rushing Touchdown",
+     "period": 1,
+     "clock": "7:06",
+     "home": 7,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "251"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "264",
+   "description": "3 plays, 6 yards, 1:41",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "7:06",
+    "yardLine": 25,
+    "text": "WASH 25"
+   },
+   "plays": [
+    {
+     "text": "Will Stone kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "7:06",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Dillon Johnson for 5 yds to the WASH 30",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "6:53",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "264"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Dillon Johnson run for 1 yd to the WASH 31",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:20",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "264"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Michael Penix Jr. pass incomplete to Jack Westover",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:35",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jack McCallister punt for 39 yds , Xavier Worthy returns for 5 yds to the TEX 35",
+     "type": "Punt",
+     "period": 1,
+     "clock": "5:25",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "264"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "4 plays, -10 yards, 2:51",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "5:25",
+    "yardLine": 65,
+    "text": "TEX 35"
+   },
+   "plays": [
+    {
+     "text": "Quinn Ewers sacked by Bralen Trice for a loss of 6 yards to the TEX 29",
+     "type": "Sack",
+     "period": 1,
+     "clock": "5:15",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": -6
+    },
+    {
+     "text": "CJ Baxter run for 2 yds to the TEX 31",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:35",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 16,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Quinn Ewers pass complete to Xavier Worthy for 7 yds to the TEX 38 Texas Penalty, Offensive Holding (Jordan Whittington) to the TEX 28",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "4:00",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 62,
+      "yardsToEndzone": 69,
+      "team": "251"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Ewers, Quinn pass complete to Baxter, CJ for 20 yards to the TEXAS48, PENALTY TEXAS holding 10 yards to the TEXAS18, NO PLAY.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "3:15",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 17,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "251"
+     },
+     "yards": -10
+    },
+    {
+     "text": "CJ Baxter run for 7 yds to the TEX 25",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:50",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 27,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Ryan Sanborn punt for 55 yds, punt out-of-bounds at the WASH 20",
+     "type": "Punt",
+     "period": 1,
+     "clock": "2:34",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 20,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "264",
+   "description": "9 plays, 80 yards, 4:26",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "2:34",
+    "yardLine": 20,
+    "text": "WASH 20"
+   },
+   "plays": [
+    {
+     "text": "Dillon Johnson run for 1 yd to the WASH 21",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:25",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "264"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Germie Bernard for 29 yds to the 50 yard line for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "1:30",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "264"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Michael Penix Jr. pass incomplete to Giles Jackson",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "1:03",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Rome Odunze for 24 yds to the TEX 26 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "0:30",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "264"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Rome Odunze for 3 yds to the TEX 23",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "0:01",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "264"
+     },
+     "yards": 3
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 26,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tybo Rogers run for 17 yds to the TEX 6 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:50",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "264"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Germie Bernard run for 4 yds to the TEX 2 for a 1ST down Texas Penalty, Personal Foul (Ryan Watts) to the TEX 1 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:40",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 6,
+      "team": "264"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Dillon Johnson run for no gain to the TEX 1",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:25",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Johnson 1 Yd Run (Grady Gross Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "13:08",
+     "home": 14,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "264"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "3 plays, 6 yards, 1:23",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "13:08",
+    "yardLine": 75,
+    "text": "TEX 25"
+   },
+   "plays": [
+    {
+     "text": "Grady Gross kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "13:08",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Ewers pass complete to Ja'Tavion Sanders for a loss of 2 yards to the TEX 23",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "12:45",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Xavier Worthy",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "12:33",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Ewers pass complete to Jordan Whittington for 8 yds to the TEX 31",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "12:18",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "251"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Ryan Sanborn punt for 47 yds , Germie Bernard returns for no gain to the WASH 22 Germie Bernard fumbled, recovered by TEX Morice Blackwell Jr.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "11:45",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "3 plays, 22 yards, 1:37",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "11:45",
+    "yardLine": 22,
+    "text": "WASH 22"
+   },
+   "plays": [
+    {
+     "text": "CJ Baxter run for 9 yds to the WASH 13",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:20",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "251"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Baxter, CJ rush for 8 yards to the WASHINGTON5, PENALTY TEXAS illegal shift 5 yards to the WASHINGTON18, NO PLAY.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "11:00",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "251"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Quinn Ewers pass complete to Jordan Whittington for 17 yds to the WASH 1 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:15",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "251"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Byron Murphy II 1 Yd Run (Bert Auburn Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "10:08",
+     "home": 14,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "251"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "264",
+   "description": "5 plays, 61 yards, 3:09",
+   "result": "Downs",
+   "start": {
+    "period": 2,
+    "clock": "10:08",
+    "yardLine": 25,
+    "text": "WASH 25"
+   },
+   "plays": [
+    {
+     "text": "Will Stone kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "10:08",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Rome Odunze for 52 yds to the TEX 23 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "9:31",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "264"
+     },
+     "yards": 52
+    },
+    {
+     "text": "Dillon Johnson run for 6 yds to the TEX 17",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:00",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "264"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Dillon Johnson run for 3 yds to the TEX 14",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:07",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "264"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Dillon Johnson run for no gain to the TEX 14",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:47",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Johnson run for no gain to the TEX 14",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:59",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "264"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "4 plays, 11 yards, 1:04",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "6:59",
+    "yardLine": 86,
+    "text": "TEX 14"
+   },
+   "plays": [
+    {
+     "text": "Jaydon Blue run for 12 yds to the TEX 26 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:51",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "251"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Xavier Worthy",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "6:46",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jaydon Blue run for a loss of 1 yard to the TEX 25",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:36",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "251"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Xavier Worthy",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "6:04",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Sanborn punt for 51 yds, fair catch by Germie Bernard at the WASH 24",
+     "type": "Punt",
+     "period": 2,
+     "clock": "5:55",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "264",
+   "description": "9 plays, 76 yards, 4:28",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "5:55",
+    "yardLine": 24,
+    "text": "WASH 24"
+   },
+   "plays": [
+    {
+     "text": "Jalen McMillan pass incomplete to Michael Penix Jr.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "5:20",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Johnson run for 6 yds to the WASH 30",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:08",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "264"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Jalen McMillan for 3 yds to the WASH 33",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "4:38",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "264"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout Washington, clock 04:15",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "4:15",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Johnson run for 5 yds to the WASH 38 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:05",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "264"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Dillon Johnson for 13 yds to the TEX 49 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "3:30",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "264"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Rome Odunze for 5 yds to the TEX 44",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:48",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "264"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Timeout Washington, clock 02:17",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "2:17",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Jack Westover for 15 yds to the TEX 29 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:05",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "264"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Michael Penix Jr. pass incomplete to Devin Culp",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:33",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ja'Lynn Polk 29 Yd pass from Michael Penix Jr. (Grady Gross Kick)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "1:27",
+     "home": 21,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "264"
+     },
+     "yards": 29
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "10 plays, 72 yards, 1:10",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "1:27",
+    "yardLine": 72,
+    "text": "TEX 28"
+   },
+   "plays": [
+    {
+     "text": "Grady Gross kickoff for 64 yds , Jaydon Blue return for 27 yds to the TEX 28",
+     "type": "Kickoff Return (Offense)",
+     "period": 2,
+     "clock": "1:27",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "264"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Adonai Mitchell",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:15",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Ewers pass complete to Jaydon Blue for 11 yds to the TEX 39 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:10",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "251"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Jaydon Blue",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:04",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Ewers pass complete to Ja'Tavion Sanders for 14 yds to the WASH 47 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:59",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "251"
+     },
+     "yards": 14
+    },
+    {
+     "text": "CJ Baxter run for 3 yds to the WASH 44",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:54",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "251"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout Texas, clock 00:54",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:54",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Ewers pass complete to Ja'Tavion Sanders for 7 yds to the WASH 37 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:48",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Quinn Ewers pass complete to Jordan Whittington for 4 yds to the WASH 33",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:37",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Quinn Ewers run for 5 yds to the WASH 28",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:29",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Quinn Ewers run for 21 yds to the WASH 7 for a 1ST down Washington Penalty, Personal Foul (Asa Turner) to the WASH 3 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:20",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 7,
+      "yardsToEndzone": 28,
+      "team": "251"
+     },
+     "yards": 25
+    },
+    {
+     "text": "CJ Baxter 3 Yd Run (Bert Auburn Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "0:17",
+     "home": 21,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "251"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "264",
+   "description": "1 play, -1 yard, 0:17",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:17",
+    "yardLine": 25,
+    "text": "WASH 25"
+   },
+   "plays": [
+    {
+     "text": "Will Stone kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "0:17",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TEAM run for a loss of 1 yard to the WASH 24",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:00",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "264"
+     },
+     "yards": -1
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "264"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "264",
+   "description": "8 plays, 70 yards, 4:30",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 30,
+    "text": "WASH 30"
+   },
+   "plays": [
+    {
+     "text": "Will Stone kickoff for 65 yds for a touchback Texas Penalty, Defensive Offside (-5 Yards)",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 60
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Jack Westover for 9 yds to the WASH 39",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "14:33",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "264"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Ja'Lynn Polk for 4 yds to the WASH 43 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "14:20",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "264"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Michael Penix Jr. run for 12 yds to the TEX 45 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:25",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "264"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Tybo Rogers run for 2 yds to the TEX 43",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:00",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "264"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Tybo Rogers for no gain to the TEX 43",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "12:18",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Jalen McMillan for 11 yds to the TEX 32 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "12:00",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "264"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Ja'Lynn Polk for 13 yds to the TEX 19 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "10:44",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "264"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Jalen McMillan 19 Yd pass from Michael Penix Jr. (Grady Gross Kick)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "10:30",
+     "home": 28,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "264"
+     },
+     "yards": 19
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "1 play, 8 yards, 0:16",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "10:30",
+    "yardLine": 75,
+    "text": "TEX 25"
+   },
+   "plays": [
+    {
+     "text": "Grady Gross kickoff for 51 yds , Keilan Robinson return for 11 yds to the TEX 25",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "10:30",
+     "home": 28,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "264"
+     },
+     "yards": 11
+    },
+    {
+     "text": "CJ Baxter run for 8 yds to the TEX 33 CJ Baxter fumbled, forced by Bralen Trice, recovered by WASH Asa Turner",
+     "type": "Fumble Recovery (Opponent)",
+     "period": 3,
+     "clock": "10:14",
+     "home": 28,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "264",
+   "description": "5 plays, 24 yards, 2:30",
+   "result": "Field Goal",
+   "start": {
+    "period": 3,
+    "clock": "10:14",
+    "yardLine": 67,
+    "text": "TEX 33"
+   },
+   "plays": [
+    {
+     "text": "Michael Penix Jr. pass complete to Jack Westover for 19 yds to the TEX 14 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "9:30",
+     "home": 28,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "264"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Dillon Johnson run for 5 yds to the TEX 9",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:20",
+     "home": 28,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "264"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Dillon Johnson run for 2 yds to the TEX 7",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:45",
+     "home": 28,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "264"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Dillon Johnson run for a loss of 2 yards to the TEX 9",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:00",
+     "home": 28,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "264"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Grady Gross 26 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "7:44",
+     "home": 31,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "264"
+     },
+     "yards": 26
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "4 plays, 21 yards, 2:05",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "7:44",
+    "yardLine": 80,
+    "text": "TEX 20"
+   },
+   "plays": [
+    {
+     "text": "Grady Gross kickoff for 64 yds , Keilan Robinson return for 19 yds to the TEX 20",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "7:44",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "264"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Jaydon Blue run for 16 yds to the TEX 36 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:20",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Jaydon Blue run for 5 yds to the TEX 41",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:00",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Texas Penalty, False Start (-5 Yards) to the TEX 36",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "6:40",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "251"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Quinn Ewers pass complete to Adonai Mitchell for 5 yds to the TEX 41",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "6:00",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Adonai Mitchell",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "5:50",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Sanborn punt for 40 yds, downed at the WASH 19",
+     "type": "Punt",
+     "period": 3,
+     "clock": "5:39",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "264",
+   "description": "12 plays, 58 yards, 5:48",
+   "result": "Field Goal",
+   "start": {
+    "period": 3,
+    "clock": "5:39",
+    "yardLine": 19,
+    "text": "WASH 19"
+   },
+   "plays": [
+    {
+     "text": "Michael Penix Jr. pass complete to Jalen McMillan for 11 yds to the WASH 30 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "5:00",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "264"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Michael Penix Jr. run for 6 yds to the WASH 36",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:30",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "264"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Jack Westover for 3 yds to the WASH 39",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "4:10",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "264"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Dillon Johnson run for 2 yds to the WASH 41 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:40",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "264"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Rome Odunze for 9 yds to the 50 yard line",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "2:55",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "264"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Germie Bernard for 14 yds to the TEX 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "1:50",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "264"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Michael Penix Jr. pass incomplete to Tybo Rogers",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "1:42",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Penix Jr. run for 13 yds to the TEX 23 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:14",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "264"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Tybo Rogers run for no gain to the TEX 23",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:00",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Germie Bernard for 5 yds to the TEX 18",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:15",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "264"
+     },
+     "yards": 5
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 23,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Washington Penalty, False Start (Nate Kalepo) to the TEX 23",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "15:00",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "264"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Michael Penix Jr. pass incomplete to Jalen McMillan",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "14:55",
+     "home": 31,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Grady Gross 40 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "14:51",
+     "home": 34,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "264"
+     },
+     "yards": 40
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "4 plays, 60 yards, 2:04",
+   "result": "Fumble",
+   "start": {
+    "period": 4,
+    "clock": "14:51",
+    "yardLine": 84,
+    "text": "TEX 16"
+   },
+   "plays": [
+    {
+     "text": "Grady Gross kickoff for 57 yds , Keilan Robinson return for 8 yds to the TEX 16",
+     "type": "Kickoff Return (Offense)",
+     "period": 4,
+     "clock": "14:51",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "264"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Jaydon Blue run for 5 yds to the TEX 21",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:35",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Quinn Ewers pass complete to Ja'Tavion Sanders for 15 yds to the TEX 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "13:30",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "251"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Quinn Ewers pass complete to Ja'Tavion Sanders for 21 yds to the WASH 43 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "13:15",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "251"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Quinn Ewers pass complete to Jaydon Blue for 19 yds Jaydon Blue fumbled, recovered by WASH Ralen Goforth",
+     "type": "Fumble Recovery (Opponent)",
+     "period": 4,
+     "clock": "12:47",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "251"
+     },
+     "yards": 19
+    }
+   ]
+  },
+  {
+   "team": "264",
+   "description": "4 plays, 15 yards, 1:28",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "12:47",
+    "yardLine": 24,
+    "text": "WASH 24"
+   },
+   "plays": [
+    {
+     "text": "Michael Penix Jr. pass incomplete to Rome Odunze",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "12:39",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Penix Jr., Michael pass incomplete to Odunze, Rome, PENALTY TEXAS pass interference (Brooks, Terrance) 15 yards to the WASHINGTON39, NO PLAY, 1ST DOWN WASHINGTON.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "12:30",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "264"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Michael Penix Jr. pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "12:21",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Penix Jr. pass incomplete to Jack Westover",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "12:18",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Dillon Johnson for no gain to the WASH 39",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "12:00",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jack McCallister punt for 41 yds , Xavier Worthy returns for 8 yds to the TEX 28",
+     "type": "Punt",
+     "period": 4,
+     "clock": "11:19",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "264"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "10 plays, 72 yards, 3:56",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "11:19",
+    "yardLine": 72,
+    "text": "TEX 28"
+   },
+   "plays": [
+    {
+     "text": "CJ Baxter run for 3 yds to the TEX 31",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:10",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "251"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Texas Penalty, False Start (DJ Campbell) to the TEX 26",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "10:50",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "251"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Quinn Ewers pass complete to Adonai Mitchell for 15 yds to the TEX 41 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "10:00",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "251"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Quinn Ewers sacked by Bralen Trice for a loss of 3 yards to the TEX 38",
+     "type": "Sack",
+     "period": 4,
+     "clock": "9:45",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "251"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Quinn Ewers pass complete to CJ Baxter for 8 yds to the TEX 46",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "9:26",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "251"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Quinn Ewers pass complete to Xavier Worthy for 38 yds to the WASH 16 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "9:03",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "251"
+     },
+     "yards": 38
+    },
+    {
+     "text": "Quinn Ewers pass complete to Malik Agbo for 6 yds to the WASH 10",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "8:30",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "251"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Xavier Worthy",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "8:14",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jaydon Blue run for 7 yds to the WASH 3 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:00",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Jaydon Blue run for 2 yds to the WASH 1",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:50",
+     "home": 34,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Adonai Mitchell 1 Yd pass from Quinn Ewers (Bert Auburn Kick)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "7:23",
+     "home": 34,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "251"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "264",
+   "description": "10 plays, 65 yards, 4:43",
+   "result": "Field Goal",
+   "start": {
+    "period": 4,
+    "clock": "7:23",
+    "yardLine": 25,
+    "text": "WASH 25"
+   },
+   "plays": [
+    {
+     "text": "Will Stone kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "7:23",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Ja'Lynn Polk for a loss of 1 yard to the WASH 24",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "7:15",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "264"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Jack Westover for 9 yds to the WASH 33",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "6:48",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "264"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Jack Westover for 4 yds to the WASH 37 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "6:30",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "264"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Jalen McMillan for 14 yds to the TEX 49 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "5:30",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "264"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Dillon Johnson run for 7 yds to the TEX 42",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:24",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "264"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Michael Penix Jr. pass complete to Rome Odunze for 32 yds to the TEX 10 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "3:48",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "264"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Tybo Rogers run for 2 yds to the TEX 8",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:25",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "264"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Tybo Rogers run for a loss of 2 yards to the TEX 10",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:50",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "264"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Michael Penix Jr. pass incomplete to Will Nixon",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "2:44",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Grady Gross 27 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "2:40",
+     "home": 37,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "264"
+     },
+     "yards": 27
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "8 plays, 68 yards, 1:31",
+   "result": "Field Goal",
+   "start": {
+    "period": 4,
+    "clock": "2:40",
+    "yardLine": 75,
+    "text": "TEX 25"
+   },
+   "plays": [
+    {
+     "text": "Grady Gross kickoff for 54 yds , Jordan Whittington return for 14 yds to the TEX 25",
+     "type": "Kickoff Return (Offense)",
+     "period": 4,
+     "clock": "2:40",
+     "home": 37,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "264"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Quinn Ewers pass complete to Adonai Mitchell for 11 yds to the TEX 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:18",
+     "home": 37,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Quinn Ewers run for 13 yds to the TEX 49 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:04",
+     "home": 37,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "251"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Quinn Ewers pass complete to Ja'Tavion Sanders for 20 yds to the WASH 31 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:40",
+     "home": 37,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "251"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Quinn Ewers run for 8 yds to the WASH 23 for a 1ST down Washington Penalty, Defensive Holding (Dominique Hampton) to the WASH 13 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:24",
+     "home": 37,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 31,
+      "team": "251"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Quinn Ewers pass complete to Gunnar Helm for 6 yds to the WASH 7",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:19",
+     "home": 37,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "251"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Adonai Mitchell",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:15",
+     "home": 37,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Ewers pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:12",
+     "home": 37,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bert Auburn 25 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "1:09",
+     "home": 37,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "251"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Timeout Washington, clock 01:09",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:09",
+     "home": 37,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "264",
+   "description": "3 plays, 0 yards, 0:24",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "1:09",
+    "yardLine": 56,
+    "text": "TEX 44"
+   },
+   "plays": [
+    {
+     "text": "Bert Auburn on-side kick recovered by Washington at the TEX 44",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "1:09",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Johnson run for 2 yds to the TEX 42",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:06",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "264"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout Texas, clock 01:06",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:06",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Johnson run for 3 yds to the TEX 39",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:02",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "264"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout Texas, clock 01:02",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:02",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Johnson run for no gain to the TEX 39",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:50",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "264"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Washington Penalty, False Start (-5 Yards) to the TEX 44",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:50",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "264"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Jack McCallister punt for 28 yds, fair catch by Jordan Whittington at the TEX 16 for a 1ST down Washington Penalty, Kick Catching Interference (-15 Yards) to the TEX 31 for a 1ST down",
+     "type": "Punt",
+     "period": 4,
+     "clock": "0:45",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "264"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "9 plays, 56 yards, 0:45",
+   "result": "Downs",
+   "start": {
+    "period": 4,
+    "clock": "0:45",
+    "yardLine": 69,
+    "text": "TEX 31"
+   },
+   "plays": [
+    {
+     "text": "Quinn Ewers pass incomplete to Ja'Tavion Sanders",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:41",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Ja'Tavion Sanders",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:38",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Ewers pass complete to Jordan Whittington for 41 yds to the WASH 28 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:28",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "251"
+     },
+     "yards": 41
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Adonai Mitchell",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:20",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout Washington, clock 00:20",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:20",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Ewers pass complete to Jaydon Blue for 16 yds to the WASH 12 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:15",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "251"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Timeout Washington, clock 00:15",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:15",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Ewers pass complete to Jaydon Blue for a loss of 1 yard to the WASH 13",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:10",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "251"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Adonai Mitchell",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:05",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Ewers pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:01",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinn Ewers pass incomplete to Adonai Mitchell",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:00",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Game",
+     "period": 4,
+     "clock": "0:00",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 11,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "264": [],
+  "251": []
+ }
+}

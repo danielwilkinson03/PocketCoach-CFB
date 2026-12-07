@@ -1,0 +1,5187 @@
+{
+ "id": "rose_2006",
+ "event": "260040030",
+ "date": "2006-01-05T01:00Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "251",
+   "homeAway": "home",
+   "score": "41",
+   "team": "Texas Longhorns"
+  },
+  {
+   "id": "30",
+   "homeAway": "away",
+   "score": "38",
+   "team": "USC Trojans"
+  }
+ ],
+ "venue": "Rose Bowl",
+ "attendance": 0,
+ "boxscore": [
+  {
+   "team": {
+    "id": "30",
+    "uid": "s:20~l:23~t:30",
+    "slug": "usc-trojans",
+    "location": "USC",
+    "name": "Trojans",
+    "abbreviation": "USC",
+    "displayName": "USC Trojans",
+    "shortDisplayName": "USC",
+    "color": "9d2235",
+    "alternateColor": "ffc72c",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "USC Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "120511",
+        "uid": "s:20~l:23~a:120511",
+        "guid": "aa355d37-8a68-b112-39e9-0dc057a5ce60",
+        "firstName": "Matt",
+        "lastName": "Leinart",
+        "displayName": "Matt Leinart",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/120511/matt-leinart",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "29/40",
+        "365",
+        "9.1",
+        "1",
+        "1",
+        "89.7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "161084",
+        "uid": "s:20~l:23~a:161084",
+        "guid": "81cd31b1-a487-48e0-9825-80eed6f10e3a",
+        "firstName": "Dwayne",
+        "lastName": "Jarrett",
+        "displayName": "Dwayne Jarrett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/161084/dwayne-jarrett",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "0/1",
+        "0",
+        "0.0",
+        "0",
+        "0",
+        "11.5"
+       ]
+      }
+     ],
+     "totals": [
+      "29/41",
+      "365",
+      "8.9",
+      "1",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "USC Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "145175",
+        "uid": "s:20~l:23~a:145175",
+        "guid": "eee81a5b-91de-c9e5-dd6f-9ab284130ca9",
+        "firstName": "LenDale",
+        "lastName": "White",
+        "displayName": "LenDale White",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/145175/lendale-white",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "20",
+        "124",
+        "6.2",
+        "3",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "145158",
+        "uid": "s:20~l:23~a:145158",
+        "guid": "e8d36fe4-af97-7dce-90f0-345da4033098",
+        "firstName": "Reggie",
+        "lastName": "Bush",
+        "displayName": "Reggie Bush",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/145158/reggie-bush",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "13",
+        "82",
+        "6.3",
+        "1",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "161084",
+        "uid": "s:20~l:23~a:161084",
+        "guid": "81cd31b1-a487-48e0-9825-80eed6f10e3a",
+        "firstName": "Dwayne",
+        "lastName": "Jarrett",
+        "displayName": "Dwayne Jarrett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/161084/dwayne-jarrett",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "120511",
+        "uid": "s:20~l:23~a:120511",
+        "guid": "aa355d37-8a68-b112-39e9-0dc057a5ce60",
+        "firstName": "Matt",
+        "lastName": "Leinart",
+        "displayName": "Matt Leinart",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/120511/matt-leinart",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "2",
+        "0.3",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "137243",
+        "uid": "s:20~l:23~a:137243",
+        "guid": "9463dbc0-99e3-a176-4c89-803468f01e9a",
+        "firstName": "Chris",
+        "lastName": "McFoy",
+        "displayName": "Chris McFoy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/137243/chris-mcfoy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "-4",
+        "-4.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "41",
+      "209",
+      "5.1",
+      "4",
+      "26"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "USC Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "161084",
+        "uid": "s:20~l:23~a:161084",
+        "guid": "81cd31b1-a487-48e0-9825-80eed6f10e3a",
+        "firstName": "Dwayne",
+        "lastName": "Jarrett",
+        "displayName": "Dwayne Jarrett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/161084/dwayne-jarrett",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10",
+        "121",
+        "12.1",
+        "1",
+        "24"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "145158",
+        "uid": "s:20~l:23~a:145158",
+        "guid": "e8d36fe4-af97-7dce-90f0-345da4033098",
+        "firstName": "Reggie",
+        "lastName": "Bush",
+        "displayName": "Reggie Bush",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/145158/reggie-bush",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "95",
+        "15.8",
+        "0",
+        "37"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "120521",
+        "uid": "s:20~l:23~a:120521",
+        "guid": "93c5b650-89f7-d27d-fdb4-0a331d69d3f6",
+        "firstName": "David",
+        "lastName": "Kirtman",
+        "displayName": "David Kirtman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/120521/david-kirtman",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "61",
+        "20.3",
+        "0",
+        "33"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "137031",
+        "uid": "s:20~l:23~a:137031",
+        "guid": "938289e6-3c12-16b7-c5c8-3a91d5acad53",
+        "firstName": "Dominique",
+        "lastName": "Byrd",
+        "displayName": "Dominique Byrd",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/137031/dominique-byrd",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "32",
+        "8.0",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "145169",
+        "uid": "s:20~l:23~a:145169",
+        "guid": "2664c1e2-3ac2-004d-e1e2-c29f5ab4abd4",
+        "firstName": "Steve",
+        "lastName": "Smith",
+        "displayName": "Steve Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/145169/steve-smith",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "29",
+        "9.7",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "156173",
+        "uid": "s:20~l:23~a:156173",
+        "guid": "51bff54d-c9a7-d70c-1ce9-00e28d665e82",
+        "firstName": "Fred",
+        "lastName": "Davis",
+        "displayName": "Fred Davis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/156173/fred-davis",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "19",
+        "9.5",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "137226",
+        "uid": "s:20~l:23~a:137226",
+        "guid": "e3904f26-2a0e-7f6a-4155-6276d521cd69",
+        "firstName": "Brandon",
+        "lastName": "Hancock",
+        "displayName": "Brandon Hancock",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/137226/brandon-hancock",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "8",
+        "8.0",
+        "0",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "29",
+      "365",
+      "12.6",
+      "1",
+      "37"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "USC Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "USC Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "USC Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "145158",
+        "uid": "s:20~l:23~a:145158",
+        "guid": "e8d36fe4-af97-7dce-90f0-345da4033098",
+        "firstName": "Reggie",
+        "lastName": "Bush",
+        "displayName": "Reggie Bush",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/145158/reggie-bush",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "0",
+      "0",
+      "0.0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "USC Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "153164",
+        "uid": "s:20~l:23~a:153164",
+        "guid": "74d4b6fe-628a-ea62-80c6-00872af5ae67",
+        "firstName": "Mario",
+        "lastName": "Danelo",
+        "displayName": "Mario Danelo",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/153164/mario-danelo",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/1",
+        "100.0",
+        "43",
+        "5/5",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "1/1",
+      "100.0",
+      "43",
+      "5/5",
+      "8"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "USC Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "137240",
+        "uid": "s:20~l:23~a:137240",
+        "guid": "d4c713c6-97fb-538b-c623-0fa20e8e4f72",
+        "firstName": "Tom",
+        "lastName": "Malone",
+        "displayName": "Tom Malone",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/137240/tom-malone",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "83",
+        "41.5",
+        "0",
+        "0",
+        "43"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "83",
+      "41.5",
+      "0",
+      "0",
+      "43"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "251",
+    "uid": "s:20~l:23~t:251",
+    "slug": "texas-longhorns",
+    "location": "Texas",
+    "name": "Longhorns",
+    "abbreviation": "TEX",
+    "displayName": "Texas Longhorns",
+    "shortDisplayName": "Texas",
+    "color": "af5c37",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Texas Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "135107",
+        "uid": "s:20~l:23~a:135107",
+        "guid": "8a566151-926d-25a9-18e4-30d6b24c70ac",
+        "firstName": "Vince",
+        "lastName": "Young",
+        "displayName": "Vince Young",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/135107/vince-young",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "30/40",
+        "267",
+        "6.7",
+        "0",
+        "0",
+        "95.8"
+       ]
+      }
+     ],
+     "totals": [
+      "30/40",
+      "267",
+      "6.7",
+      "0",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Texas Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "135107",
+        "uid": "s:20~l:23~a:135107",
+        "guid": "8a566151-926d-25a9-18e4-30d6b24c70ac",
+        "firstName": "Vince",
+        "lastName": "Young",
+        "displayName": "Vince Young",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/135107/vince-young",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "19",
+        "200",
+        "10.5",
+        "3",
+        "45"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "175766",
+        "uid": "s:20~l:23~a:175766",
+        "guid": "d233e6b3-8b08-f488-dde5-f48f89b560ba",
+        "firstName": "Jamaal",
+        "lastName": "Charles",
+        "displayName": "Jamaal Charles",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/175766/jamaal-charles",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "34",
+        "6.8",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "162414",
+        "uid": "s:20~l:23~a:162414",
+        "guid": "5cca7e78-18b5-4f8c-7970-ac3bf6e965e3",
+        "firstName": "Ramonce",
+        "lastName": "Taylor",
+        "displayName": "Ramonce Taylor",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/162414/ramonce-taylor",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "12",
+        "3.0",
+        "1",
+        "30"
+       ]
+      }
+     ],
+     "totals": [
+      "36",
+      "289",
+      "8.0",
+      "4",
+      "45"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Texas Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "135032",
+        "uid": "s:20~l:23~a:135032",
+        "guid": "b067bb0b-efad-8803-675e-d009c767f1f0",
+        "firstName": "David",
+        "lastName": "Thomas",
+        "displayName": "David Thomas",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/135032/david-thomas",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10",
+        "88",
+        "8.8",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "145643",
+        "uid": "s:20~l:23~a:145643",
+        "guid": "7b45baf1-5f34-2328-342c-569267964532",
+        "firstName": "Limas",
+        "lastName": "Sweed",
+        "displayName": "Limas Sweed",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/145643/limas-sweed",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "8",
+        "65",
+        "8.1",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "145641",
+        "uid": "s:20~l:23~a:145641",
+        "guid": "78526b9e-f2d9-3b5e-2585-b87685470bd1",
+        "firstName": "Billy",
+        "lastName": "Pittman",
+        "displayName": "Billy Pittman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/145641/billy-pittman",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "53",
+        "13.3",
+        "0",
+        "23"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "120220",
+        "uid": "s:20~l:23~a:120220",
+        "guid": "dda67ae5-15c9-c5ea-811d-cdb934a3bd06",
+        "firstName": "Brian",
+        "lastName": "Carter",
+        "displayName": "Brian Carter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/120220/brian-carter",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "52",
+        "17.3",
+        "0",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "175767",
+        "uid": "s:20~l:23~a:175767",
+        "guid": "b9daa696-5221-b792-f6c4-33c23b93fd86",
+        "firstName": "Quan",
+        "lastName": "Cosby",
+        "displayName": "Quan Cosby",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/175767/quan-cosby",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "16",
+        "8.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "162414",
+        "uid": "s:20~l:23~a:162414",
+        "guid": "5cca7e78-18b5-4f8c-7970-ac3bf6e965e3",
+        "firstName": "Ramonce",
+        "lastName": "Taylor",
+        "displayName": "Ramonce Taylor",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/162414/ramonce-taylor",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "-3",
+        "-1.5",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "29",
+      "271",
+      "9.3",
+      "0",
+      "26"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Texas Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "145634",
+        "uid": "s:20~l:23~a:145634",
+        "guid": "05868842-438f-65ad-ed72-6333f15f92cc",
+        "firstName": "Michael",
+        "lastName": "Griffin",
+        "displayName": "Michael Griffin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/145634/michael-griffin",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Texas Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Texas Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "120230",
+        "uid": "s:20~l:23~a:120230",
+        "guid": "408cf5e5-3da0-5b0c-e47e-8b71d620ddf9",
+        "firstName": "Aaron",
+        "lastName": "Ross",
+        "displayName": "Aaron Ross",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/120230/aaron-ross",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "19",
+        "9.5",
+        "15",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "19",
+      "9.5",
+      "15",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Texas Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "123318",
+        "uid": "s:20~l:23~a:123318",
+        "guid": "eb53beef-56c1-efa8-2115-55bbd9a009f2",
+        "firstName": "David",
+        "lastName": "Pino",
+        "displayName": "David Pino",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/123318/david-pino",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2/3",
+        "66.7",
+        "46",
+        "3/4",
+        "9"
+       ]
+      }
+     ],
+     "totals": [
+      "2/3",
+      "66.7",
+      "46",
+      "3/4",
+      "9"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Texas Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "123317",
+        "uid": "s:20~l:23~a:123317",
+        "guid": "c8a69c41-05f3-c09d-47f9-e65c093f4d25",
+        "firstName": "Richmond",
+        "lastName": "McGee",
+        "displayName": "Richmond McGee",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/123317/richmond-mcgee",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "68",
+        "34.0",
+        "0",
+        "0",
+        "39"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "68",
+      "34.0",
+      "0",
+      "0",
+      "39"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "30",
+   "description": "usc drive: 3 plays 3 yards, 01:21 usc punt, 1:21",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 88,
+    "text": "USC 12"
+   },
+   "plays": [
+    {
+     "text": "Reggie Bush rush for a loss of 2 yards to the USC 10.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:00",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 88,
+      "team": "30"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Matt Leinart pass complete to David Kirtman for 5 yards to the USC 15.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "14:49",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 90,
+      "yardsToEndzone": 90,
+      "team": "30"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Steve Smith.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "14:10",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tom Malone punt for 42 yards, returned by Aaron Ross for 2 yards to the Texas 46, fumbled at the Texas 46, forced by Scott Ware, recovered by USC.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "13:54",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "30"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 4 plays 46 yards, 01:10 usc td, 1:10",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "13:54",
+    "yardLine": 4,
+    "text": "TEX 4"
+   },
+   "plays": [
+    {
+     "text": "Matt Leinart pass complete to Steve Smith for 8 yards to the Texas 38.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "13:39",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "30"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Reggie Bush rush for 9 yards to the Texas 29 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:30",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "30"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Matt Leinart pass complete to David Kirtman for 23 yards to the Texas 6 for a 1ST down.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "12:50",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "30"
+     },
+     "yards": 23
+    },
+    {
+     "text": "Texas penalty 2 yard personal foul accepted, no play.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "12:41",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LenDale White rush for 4 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:29",
+     "home": 0,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "30"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Mario Danelo extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "12:29",
+     "home": 0,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Troy Van Blarcom kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "12:29",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 6 plays 29 yards, 02:57 texas downs, 2:57",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 1,
+    "clock": "12:29",
+    "yardLine": 20,
+    "text": "TEX 20"
+   },
+   "plays": [
+    {
+     "text": "Selvin Young rush for 5 yards to the Texas 25.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:29",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Vince Young pass complete to David Thomas for 18 yards to the Texas 43 for a 1ST down.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "11:59",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Vince Young pass complete to Tarell Brown for 5 yards to the Texas 48.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "11:23",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Selvin Young rush for 2 yards to the 50 yard line.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:26",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Vince Young rush for 2 yards to the USC 48.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:26",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Selvin Young rush for a loss of 3 yards to the Texas 49.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:32",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "251"
+     },
+     "yards": -3
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 9 plays 32 yards, 02:55 usc downs, 2:55",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 1,
+    "clock": "10:11",
+    "yardLine": 50,
+    "text": "50"
+   },
+   "plays": [
+    {
+     "text": "Dwayne Jarrett pass incomplete to Steve Smith.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "9:32",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Patrick Turner.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "9:21",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass complete to Reggie Bush for 5 yards to the USC 44 for a 1ST down, Texas penalty 5 yard face mask accepted.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "9:10",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "30"
+     },
+     "yards": 5
+    },
+    {
+     "text": "LenDale White rush for 4 yards to the Texas 35.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:00",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "30"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Reggie Bush rush for 9 yards to the Texas 26 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:51",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "30"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Dwayne Jarrett.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "8:42",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Reggie Bush rush for 3 yards to the Texas 23.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:42",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "30"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Matt Leinart pass complete to Reggie Bush for 6 yards to the Texas 17.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "8:30",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "30"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Matt Leinart rush for no gain to the Texas 17.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:16",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 6 plays 27 yards, 04:12 texas punt, 4:12",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "7:16",
+    "yardLine": 17,
+    "text": "TEX 17"
+   },
+   "plays": [
+    {
+     "text": "Jamaal Charles rush for 4 yards to the Texas 21.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:04",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Vince Young rush for 14 yards to the Texas 35 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:45",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "251"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Vince Young pass complete to Tarell Brown for 13 yards to the Texas 48 for a 1ST down.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "4:52",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Vince Young pass complete to Limas Sweed for 5 yards to the USC 47.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "4:52",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jamaal Charles rush for a loss of 1 yard, fumbled at the Texas 48, recovered by Tarell Brown at the Texas 48.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:32",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "251"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Vince Young pass complete to Selvin Young for a loss of 4 yards to the Texas 44.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "3:45",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "251"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Richmond McGee punt for 39 yards punt out-of-bounds at the USC 17.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "3:04",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 14,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 7 plays 65 yards, 02:41 usc fumb, 2:41",
+   "result": "Fumble",
+   "start": {
+    "period": 1,
+    "clock": "3:04",
+    "yardLine": 83,
+    "text": "USC 17"
+   },
+   "plays": [
+    {
+     "text": "LenDale White rush for 9 yards to the USC 26.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:21",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "30"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Reggie Bush rush for 9 yards to the USC 35 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:31",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "30"
+     },
+     "yards": 9
+    },
+    {
+     "text": "LenDale White rush for 5 yards to the USC 40.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:31",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Reggie Bush rush for 1 yard to the USC 41.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:17",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "30"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Matt Leinart pass complete to Dominique Byrd for 4 yards to the USC 45 for a 1ST down.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "0:38",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "30"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Dwayne Jarrett.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "15:00",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass complete to Reggie Bush for 35 yards, fumbled at the Texas 18, recovered by Michael Huff at the Texas 18.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "14:53",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "30"
+     },
+     "yards": 35
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 9 plays 53 yards, 04:15 texas fg, 4:15",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 2,
+    "clock": "14:53",
+    "yardLine": 18,
+    "text": "TEX 18"
+   },
+   "plays": [
+    {
+     "text": "Vince Young rush for 14 yards to the Texas 32 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:40",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "251"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Vince Young pass complete to David Thomas for no gain to the Texas 32.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "14:32",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vince Young pass complete to David Thomas for 10 yards to the Texas 42 for a 1ST down.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "14:24",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "251"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Usc penalty 5 yard offside accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "13:38",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vince Young pass complete to Brian Carter for 26 yards to the USC 27 for a 1ST down.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "13:23",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 5,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "251"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Vince Young rush for 12 yards to the USC 15 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:43",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "251"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Vince Young pass complete to Ramonce Taylor for a loss of 1 yard to the USC 16.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "12:34",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "251"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Ramonce Taylor rush for a loss of 5 yards, fumbled at the USC 29, recovered by Vince Young at the USC 29.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:05",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "251"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Vince Young pass incomplete to Tarell Brown.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "11:26",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 24,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "David Pino 46 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "10:38",
+     "home": 3,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 24,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "251"
+     },
+     "yards": 46
+    },
+    {
+     "text": "Greg Johnson kickoff for 59 yards returned by Darnell Bing for 21 yards to the USC 27.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "10:38",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 8 plays 48 yards, 03:42 usc int, 3:42",
+   "result": "Interception",
+   "start": {
+    "period": 2,
+    "clock": "10:38",
+    "yardLine": 73,
+    "text": "USC 27"
+   },
+   "plays": [
+    {
+     "text": "Matt Leinart pass complete to Steve Smith for 15 yards to the USC 42 for a 1ST down.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "10:38",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "30"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Matt Leinart pass complete to Dwayne Jarrett for 7 yards to the USC 49.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "9:50",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "30"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Reggie Bush rush for 2 yards to the Texas 49.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:50",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "30"
+     },
+     "yards": 2
+    },
+    {
+     "text": "LenDale White rush for 9 yards to the Texas 40 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:10",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "30"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Matt Leinart pass complete to Fred Davis for 7 yards to the Texas 33.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "8:32",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "30"
+     },
+     "yards": 7
+    },
+    {
+     "text": "LenDale White rush for 7 yards to the Texas 26 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:05",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "30"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Reggie Bush rush for 1 yard to the Texas 25.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:56",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "30"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Matt Leinart pass intercepted by Michael Griffin at the Texas 0, returned for no gain to the Texas 20.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "6:56",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 7 plays 80 yards, 01:53 texas td, 1:53",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "6:56",
+    "yardLine": 20,
+    "text": "TEX 20"
+   },
+   "plays": [
+    {
+     "text": "Selvin Young rush for 7 yards to the Texas 27.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:50",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Vince Young pass complete to Limas Sweed for 10 yards to the Texas 37 for a 1ST down.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "6:40",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "251"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Vince Young pass complete to David Thomas for 9 yards to the Texas 46.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "6:16",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "251"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Selvin Young rush for 8 yards to the USC 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:28",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "251"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Vince Young pass complete to David Thomas for 9 yards to the USC 37.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "5:28",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "251"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jamaal Charles rush for 15 yards to the USC 22 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:21",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "251"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Vince Young rush for 12 yards, lateral to Selvin Young for 10 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:57",
+     "home": 9,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "251"
+     },
+     "yards": 12
+    },
+    {
+     "text": "David Pino extra point MISSED.",
+     "type": "Extra Point Missed",
+     "period": 2,
+     "clock": "4:57",
+     "home": 9,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg Johnson kickoff for 57 yards returned by Reggie Bush for 25 yards to the USC 33.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "4:57",
+     "home": 9,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 3 plays -7 yards, 01:05 usc punt, 1:05",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "4:57",
+    "yardLine": 67,
+    "text": "USC 33"
+   },
+   "plays": [
+    {
+     "text": "Usc penalty 5 yard substitution infraction accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "4:51",
+     "home": 9,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LenDale White rush for 3 yards to the USC 31.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:51",
+     "home": 9,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "30"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Dwayne Jarrett.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "4:40",
+     "home": 9,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Usc penalty 5 yard delay of game accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "4:04",
+     "home": 9,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Dwayne Jarrett.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "4:04",
+     "home": 9,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 17,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tom Malone punt for 40 yards, returned by Aaron Ross for 15 yards to the Texas 49.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "3:46",
+     "home": 9,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "30"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 4 plays 51 yards, 01:12 texas td, 1:12",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "3:57",
+    "yardLine": 50,
+    "text": "50"
+   },
+   "plays": [
+    {
+     "text": "Vince Young pass incomplete to Limas Sweed.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "3:46",
+     "home": 9,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vince Young rush for 7 yards to the USC 44.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:38",
+     "home": 9,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Vince Young pass complete to David Thomas for 14 yards to the USC 30 for a 1ST down.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "3:25",
+     "home": 9,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "251"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Ramonce Taylor rush for 30 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:34",
+     "home": 15,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "251"
+     },
+     "yards": 30
+    },
+    {
+     "text": "David Pino extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "2:34",
+     "home": 16,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg Johnson kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "2:34",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 11 plays 54 yards, 02:32 usc fg, 2:32",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 2,
+    "clock": "2:34",
+    "yardLine": 80,
+    "text": "USC 20"
+   },
+   "plays": [
+    {
+     "text": "Matt Leinart pass complete to Reggie Bush for 6 yards to the USC 26.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "2:34",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "30"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Brian Cushing pass incomplete to Reggie Bush.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "2:27",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Reggie Bush rush for 18 yards to the USC 44 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:19",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "30"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Matt Leinart rush for 3 yards to the USC 47.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:02",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "30"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Reggie Bush rush for 4 yards to the Texas 49.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:02",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "30"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Matt Leinart pass complete to Dwayne Jarrett for 10 yards to the Texas 39 for a 1ST down.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "1:53",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "30"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Matt Leinart rush for 14 yards to the Texas 25 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:18",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "30"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Timeout Usc, clock 00:49.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:49",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass complete to Reggie Bush for 12 yards to the Texas 13 for a 1ST down.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "0:49",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "30"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Matt Leinart sacked by Frank Okam at the Texas 20 for a loss of 7 yards.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "0:40",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout Usc, clock 00:32.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:32",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart sacked by Frank Okam at the Texas 26 for a loss of 6 yards.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "0:32",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout Usc, clock 00:08.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:08",
+     "home": 16,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 23,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mario Danelo 43 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "0:02",
+     "home": 16,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 23,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "30"
+     },
+     "yards": 43
+    },
+    {
+     "text": "Troy Van Blarcom kickoff for 41 yards returned by Ahmard Hall for no gain to the Texas 24.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "0:02",
+     "home": 16,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 1 play -1 yard, 00:01 texas end half, 0:01",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:02",
+    "yardLine": 24,
+    "text": "TEX 24"
+   },
+   "plays": [
+    {
+     "text": "Vince Young rush for a loss of 1 yard to the Texas 23.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:01",
+     "home": 16,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "251"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Troy Van Blarcom kickoff for 65 yards returned by Ramonce Taylor for 29 yards to the USC 29, Texas penalty 10 yard holding accepted.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 16,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 29
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 3 plays 4 yards, 00:57 texas punt, 0:57",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 29,
+    "text": "TEX 29"
+   },
+   "plays": [
+    {
+     "text": "Vince Young rush for 4 yards to the Texas 23.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "15:00",
+     "home": 16,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Vince Young pass incomplete to Limas Sweed.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "14:43",
+     "home": 16,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vince Young pass incomplete to Limas Sweed.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "14:14",
+     "home": 16,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Richmond McGee punt for 29 yards, fair catch by Reggie Bush at the USC 48, Usc penalty 10 yard illegal block accepted.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "14:09",
+     "home": 16,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 7 plays 62 yards, 03:27 usc td, 3:27",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "14:09",
+    "yardLine": 62,
+    "text": "USC 38"
+   },
+   "plays": [
+    {
+     "text": "Matt Leinart pass complete to Dwayne Jarrett for 6 yards to the USC 44.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "14:03",
+     "home": 16,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "30"
+     },
+     "yards": 6
+    },
+    {
+     "text": "LenDale White rush for 1 yard to the USC 45.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:52",
+     "home": 16,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "30"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Matt Leinart pass complete to Brandon Hancock for 9 yards to the Texas 46 for a 1ST down.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "12:41",
+     "home": 16,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "30"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Matt Leinart pass complete to Dwayne Jarrett for 24 yards to the Texas 22 for a 1ST down.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "12:41",
+     "home": 16,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "30"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Matt Leinart pass complete to Dwayne Jarrett for 5 yards to the Texas 17.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "12:15",
+     "home": 16,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "30"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Timeout Usc, clock 11:09.",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "11:09",
+     "home": 16,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LenDale White rush for 14 yards to the Texas 3 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:09",
+     "home": 16,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "30"
+     },
+     "yards": 14
+    },
+    {
+     "text": "LenDale White rush for 3 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:36",
+     "home": 16,
+     "away": 16,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "30"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Mario Danelo extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "10:36",
+     "home": 16,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Troy Van Blarcom kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "10:36",
+     "home": 16,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 7 plays 80 yards, 02:02 texas td, 2:02",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "10:36",
+    "yardLine": 20,
+    "text": "TEX 20"
+   },
+   "plays": [
+    {
+     "text": "Vince Young rush for 7 yards to the Texas 27.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:36",
+     "home": 16,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Jamaal Charles rush for 15 yards to the Texas 42 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:20",
+     "home": 16,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "251"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Vince Young pass complete to Limas Sweed for 6 yards to the Texas 48.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "10:20",
+     "home": 16,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "251"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Vince Young rush for 17 yards to the USC 35 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:03",
+     "home": 16,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "251"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Vince Young pass complete to Limas Sweed for 15 yards to the USC 20 for a 1ST down.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "9:37",
+     "home": 16,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "251"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Jamaal Charles rush for 6 yards to the USC 14.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:21",
+     "home": 16,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "251"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Vince Young rush for 14 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:34",
+     "home": 22,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "251"
+     },
+     "yards": 14
+    },
+    {
+     "text": "David Pino extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "8:34",
+     "home": 23,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg Johnson kickoff for 61 yards returned by Reggie Bush for 22 yards to the USC 26.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "8:34",
+     "home": 23,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 9 plays 74 yards, 04:20 usc td, 4:20",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "8:34",
+    "yardLine": 74,
+    "text": "USC 26"
+   },
+   "plays": [
+    {
+     "text": "Matt Leinart pass complete to Dominique Byrd for 12 yards to the USC 38 for a 1ST down.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "8:27",
+     "home": 23,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "30"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Matt Leinart pass complete to Dwayne Jarrett for a loss of 1 yard to the USC 37.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "8:19",
+     "home": 23,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "30"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Matt Leinart pass complete to Steve Smith for 6 yards to the USC 43.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "7:55",
+     "home": 23,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "30"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Matt Leinart pass complete to Fred Davis for 12 yards to the Texas 45 for a 1ST down.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "6:30",
+     "home": 23,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "30"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Matt Leinart pass complete to Dwayne Jarrett for 24 yards to the Texas 21 for a 1ST down.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "6:30",
+     "home": 23,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "30"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Reggie Bush rush for no gain to the Texas 21.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:03",
+     "home": 23,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 21,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass complete to Dominique Byrd for 9 yards to the Texas 12.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "5:39",
+     "home": 23,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 21,
+      "team": "30"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Fred Davis.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "4:12",
+     "home": 23,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LenDale White rush for 12 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:07",
+     "home": 23,
+     "away": 23,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "30"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Mario Danelo extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "4:07",
+     "home": 23,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Troy Van Blarcom kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "4:07",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 9 plays 66 yards, 04:12 texas fga, 4:12",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 3,
+    "clock": "4:07",
+    "yardLine": 20,
+    "text": "TEX 20"
+   },
+   "plays": [
+    {
+     "text": "Vince Young pass complete to Limas Sweed for 5 yards to the Texas 25.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "4:07",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Vince Young rush for 2 yards to the Texas 27.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:57",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Vince Young pass complete to David Thomas for 7 yards to the Texas 34 for a 1ST down.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "3:33",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Ramonce Taylor rush for 1 yard to the Texas 35.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:58",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "251"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Vince Young rush for 45 yards to the USC 20 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:46",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 45
+    },
+    {
+     "text": "Ramonce Taylor rush for a loss of 6 yards to the USC 26.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:54",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "251"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Vince Young pass complete to Limas Sweed for 12 yards to the USC 14.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "1:54",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 16,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "251"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Vince Young pass complete to David Thomas for no gain to the USC 14.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "1:14",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "David Pino 31 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 4,
+     "clock": "14:55",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "251"
+     },
+     "yards": 31
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 9 plays 80 yards, 03:36 usc td, 3:36",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "14:55",
+    "yardLine": 80,
+    "text": "USC 20"
+   },
+   "plays": [
+    {
+     "text": "Matt Leinart pass complete to Dwayne Jarrett for 8 yards to the USC 28.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "14:49",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "30"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Chris McFoy rush for a loss of 4 yards to the USC 24.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:49",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "30"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Timeout Usc, clock 14:09.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "14:09",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass complete to Dwayne Jarrett for 12 yards to the USC 36 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "14:09",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "30"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Matt Leinart pass complete to Dominique Byrd for 7 yards to the USC 43.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "14:03",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "30"
+     },
+     "yards": 7
+    },
+    {
+     "text": "LenDale White rush for 8 yards to the Texas 49 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:35",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "30"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Reggie Bush rush for 2 yards to the Texas 47.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:00",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "30"
+     },
+     "yards": 2
+    },
+    {
+     "text": "LenDale White rush for 6 yards to the Texas 41.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:35",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "30"
+     },
+     "yards": 6
+    },
+    {
+     "text": "LenDale White rush for 15 yards to the Texas 26 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:26",
+     "home": 23,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "30"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Reggie Bush rush for 26 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:19",
+     "home": 23,
+     "away": 30,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "30"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Mario Danelo extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "11:19",
+     "home": 23,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Troy Van Blarcom kickoff for 34 yards fair catch by Henry Melton at the Texas 31.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "11:10",
+     "home": 23,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 9 plays 52 yards, 02:32 texas fg, 2:32",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 4,
+    "clock": "11:19",
+    "yardLine": 32,
+    "text": "TEX 32"
+   },
+   "plays": [
+    {
+     "text": "Vince Young pass incomplete to Jamaal Charles.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "11:10",
+     "home": 23,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vince Young pass complete to Billy Pittman for 12 yards to the Texas 43 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "11:10",
+     "home": 23,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "251"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Vince Young pass complete to Billy Pittman for 22 yards to the USC 35 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "10:47",
+     "home": 23,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "251"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Selvin Young rush for 8 yards to the USC 27.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:47",
+     "home": 23,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "251"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Selvin Young rush for 5 yards to the USC 22 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:47",
+     "home": 23,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Vince Young pass incomplete to Limas Sweed.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "10:40",
+     "home": 23,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vince Young rush for 5 yards to the USC 17.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:28",
+     "home": 23,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Vince Young rush for no gain, fumbled at the USC 17, recovered by #64 at the USC 17.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:19",
+     "home": 23,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "David Pino 34 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "8:46",
+     "home": 26,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "251"
+     },
+     "yards": 34
+    },
+    {
+     "text": "Greg Johnson kickoff for 60 yards returned by Reggie Bush for 14 yards to the USC 19.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "8:46",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 14
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 4 plays 81 yards, 01:58 usc td, 1:58",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "8:46",
+    "yardLine": 81,
+    "text": "USC 19"
+   },
+   "plays": [
+    {
+     "text": "LenDale White rush for 2 yards to the USC 21.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:33",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "30"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Matt Leinart pass complete to David Kirtman for 33 yards to the USC 46 for a 1ST down, Texas penalty 15 yard roughing passer accepted.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "8:33",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "30"
+     },
+     "yards": 33
+    },
+    {
+     "text": "LenDale White rush for 9 yards to the Texas 22.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:53",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "30"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Matt Leinart pass complete to Dwayne Jarrett for 22 yards for a TOUCHDOWN.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "6:42",
+     "home": 26,
+     "away": 37,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "30"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Mario Danelo extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "6:42",
+     "home": 26,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Troy Van Blarcom kickoff for 34 yards fair catch by Henry Melton at the Texas 31.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "6:42",
+     "home": 26,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 8 plays 69 yards, 02:39 texas td, 2:39",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "6:42",
+    "yardLine": 31,
+    "text": "TEX 31"
+   },
+   "plays": [
+    {
+     "text": "Vince Young pass complete to Limas Sweed for 7 yards to the Texas 38.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "6:42",
+     "home": 26,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Vince Young pass complete to Quan Cosby for 9 yards to the Texas 47 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "6:35",
+     "home": 26,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "251"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Vince Young pass complete to David Thomas for 16 yards to the USC 37 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "6:05",
+     "home": 26,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "251"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Vince Young pass incomplete to David Thomas.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "5:49",
+     "home": 26,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vince Young rush for 8 yards to the USC 29.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:20",
+     "home": 26,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "251"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Vince Young pass complete to David Thomas for 6 yards to the USC 23 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "5:20",
+     "home": 26,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "251"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Vince Young pass complete to Limas Sweed for 6 yards to the USC 17.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "4:54",
+     "home": 26,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "251"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Vince Young rush for 17 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:21",
+     "home": 32,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "251"
+     },
+     "yards": 17
+    },
+    {
+     "text": "David Pino extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "4:03",
+     "home": 33,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg Johnson kickoff for 61 yards returned by Reggie Bush for 30 yards to the USC 34.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "3:58",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 30
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 6 plays 22 yards, 01:49 usc downs, 1:49",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 4,
+    "clock": "4:03",
+    "yardLine": 67,
+    "text": "USC 33"
+   },
+   "plays": [
+    {
+     "text": "LenDale White rush for 2 yards to the USC 36.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:58",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "30"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Matt Leinart pass complete to Dwayne Jarrett for 11 yards to the USC 47 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "3:51",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "30"
+     },
+     "yards": 11
+    },
+    {
+     "text": "LenDale White rush for 3 yards to the 50 yard line.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:08",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "30"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Brandon Hancock.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "3:00",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LenDale White rush for 5 yards, fumbled at the Texas 45, recovered by Steve Smith at the Texas 45.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:22",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "30"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Timeout TEXAS, clock 02:13.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "2:13",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LenDale White rush for 1 yard to the Texas 44.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:13",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "30"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "texas drive: 10 plays 56 yards, 01:50 texas td, 1:50",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "2:13",
+    "yardLine": 44,
+    "text": "TEX 44"
+   },
+   "plays": [
+    {
+     "text": "Vince Young pass complete to Tyrell Gatewood for a loss of 2 yards to the Texas 42.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "2:09",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "251"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Vince Young pass incomplete to Limas Sweed.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "1:59",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vince Young pass complete to Quan Cosby for 7 yards to the USC 49 for a 1ST down, Usc penalty 5 yard face mask accepted.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "1:35",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Vince Young pass complete to Brian Carter for 9 yards to the USC 37.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "1:35",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "251"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Vince Young rush for 7 yards to the USC 30 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:57",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Vince Young pass complete to Brian Carter for 17 yards to the USC 13 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "0:45",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "251"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Vince Young pass incomplete to Limas Sweed.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "0:45",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vince Young rush for 5 yards to the USC 8.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:39",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Vince Young pass incomplete to Limas Sweed.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "0:30",
+     "home": 33,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Vince Young rush for 8 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:19",
+     "home": 39,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "251"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Timeout Usc, clock 00:19.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:19",
+     "home": 39,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Two-point conversion attempt, Vince Young rush GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "0:19",
+     "home": 41,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg Johnson kickoff for 41 yards returned by Rey Maualuga for 7 yards to the USC 31.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:19",
+     "home": 41,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 7
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 2 plays 26 yards, 00:00 usc end game, 0:00",
+   "result": "End of Game",
+   "start": {
+    "period": 4,
+    "clock": "0:19",
+    "yardLine": 69,
+    "text": "USC 31"
+   },
+   "plays": [
+    {
+     "text": "Matt Leinart pass complete to Reggie Bush for 26 yards to the Texas 43 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "0:08",
+     "home": 41,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "30"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Dwayne Jarrett.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "0:00",
+     "home": 41,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "251": [],
+  "30": []
+ }
+}

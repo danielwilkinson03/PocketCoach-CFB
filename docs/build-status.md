@@ -5,8 +5,12 @@ Update this file whenever a feature lands or a stub is replaced.
 
 ## Coach profile and career stats (December 2026)
 - Career tab > Coach profile (`season/CoachProfile.kt`, `ui/CoachProfileScreens.kt`): four tabs. Overview: career record, titles, playoff trips, by role, by school, postseason records (conference title games, bowls, playoff, national title games), records by situation (home/away/neutral, conference, rivalry, vs ranked/top 10/top 5, as a ranked team, one-score games, blowouts), signature wins, toughest losses, coaching honors, streaks. Seasons: every year with finish, final rank and grade, plus every postseason game. Opponents: record, streak and last result vs every team. Produced: Heismans, national awards, All-Americans, draft picks, Pro Bowls, All-Pros, rings, Hall of Famers.
-- Every game you coach is logged with both teams' rankings going into it (`Career.coachLog`, save version 18). Older saves start the log with the season in progress; older seasons still count in the season table and the by-role and by-school records, and opponent W-L reaches back to save version 8 via the rivalry book.
+- Every game you coach is logged with both teams' rankings going into it (`Career.coachLog`, save version 19). Older saves start the log with the season in progress; older seasons still count in the season table and the by-role and by-school records, and opponent W-L reaches back to save version 8 via the rivalry book.
 - Not yet: coaches produced. The coaching tree (separate PR) will add a summary to the Produced tab once both are merged.
+
+## Guided first week (December 2026)
+- **First-week tour**: opening New career for the first time starts short tips that walk a new player through picking a job, the week screen, practice, game plan, depth chart, locker room, game day (pick Full game), the first offensive or defensive call and the first result, ending after the first game. One tip per screen, shown as a card over the bottom of the screen; "Got it" or "Skip tour". On game day the clocks stop while a tip is open. Never shown in exhibitions, scenarios or Historic Moments.
+- Replay it from the top of the Coach's clinic. Tips are plain data in `FirstWeekGuide`; progress is phone-wide (`GuideProgress`), so no save-format change. The clinic's Welcome lesson mentions it.
 
 ## Film grades (December 2026)
 - **Weekly 0-100 film grades** for every player on your team after each game, graded snap by snap from the play itself (blocks, routes, throws, tackles, coverage, penalties). Season grade, trend, and game-by-game grades on the player page.

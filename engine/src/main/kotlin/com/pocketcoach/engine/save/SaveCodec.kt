@@ -70,7 +70,10 @@ object SaveCodec {
         { it },
         // 16 -> 17: weekly film grades for your players ("film" starts empty and fills in from the next game).
         { it },
-        // 17 -> 18: coach profile game log ("coachLog") and conference title / final rank on season records. The log
+        // 17 -> 18: recruiting calendar, official visits picked by game, in-home visits, summer camps, state and
+        // high-school pipelines ("trail", built from the data pack on first use; new prospect fields default to none).
+        { it },
+        // 18 -> 19: coach profile game log ("coachLog") and conference title / final rank on season records. The log
         // starts empty and fills in the season in progress the first time it's used; older seasons keep their totals.
         { it },
     )

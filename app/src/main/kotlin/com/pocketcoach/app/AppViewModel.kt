@@ -46,6 +46,8 @@ sealed interface Screen {
     data object Staff : Screen
     data class CoachingTree(val back: Screen) : Screen
     data object Carousel : Screen
+    /** A job interview in the coaching carousel. */
+    data class Interview(val teamId: String) : Screen
     data object Legacy : Screen
     data object Nil : Screen
     /** Recruiting calendar, pipelines, feeder high schools and the summer camp report. */

@@ -3,6 +3,12 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Film grades (December 2026)
+- **Weekly 0-100 film grades** for every player on your team after each game, graded snap by snap from the play itself (blocks, routes, throws, tackles, coverage, penalties). Season grade, trend, and game-by-game grades on the player page.
+- **Film grades screen** (Team tab, or Film on the depth chart): what the film says about the depth chart (a backup outgrading a starter, a starter in a slump), best and worst of the last game, every position's last, season and trend. The depth chart shows each player's season grade and adds a Film grade row to the starter-vs-backup comparison. The final score screen lists the top and bottom grades.
+- New coach's clinic lesson "Film grades". Save format version 17 (older saves start with an empty film room).
+- Simplified: only your own team is graded; two-point tries and kick returns aren't graded; grades advise but don't change the staff's Auto-fill.
+
 ## Early enrollees (December 2026)
 - About half of a big program's high school signees (5-stars and QBs most, small schools least) sign in December and enroll in January. They grow about 2 overall in winter and spring plus the spring practice focus, and star in the spring game news. Summer arrivals get no head start; winter transfers get the spring focus.
 - A commit's page shows January or Summer under Enrollment, and the board marks early enrollees "EE". You can ask a summer commit to enroll early (1 hour, one ask, before he signs). The Signing Day and spring practice screens list your early enrollees.
@@ -32,7 +38,7 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Athletic director (December 2026)
 - Every school has an athletic director with a personality (six styles, plus their own patience and spending). Career tab > Athletic director; also on the season review and offseason screens, and on the week's to-do list when the AD wants to meet.
 - The AD sets the staff budget and facilities donations, meets you three times a season (preseason, week 7, after the season), makes one demand a season, can save your job once or fire you on low trust, can leave and be replaced, and can be overruled by the university president once per job. Job offers show the hiring school's AD. Details in docs/design/season-and-career.md.
-- New coach's clinic lesson "Your athletic director". Save format version 17 (older saves get their school's AD the first time they load; no demand until the next season).
+- New coach's clinic lesson "Your athletic director". Save format version 18 (older saves get their school's AD the first time they load; no demand until the next season).
 - Simplified: coordinators only see the AD's profile (their boss is the head coach).
 
 ## Realism tuning (December 2026)

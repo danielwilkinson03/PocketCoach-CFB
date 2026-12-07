@@ -159,6 +159,7 @@ fun App(vm: AppViewModel) {
         Screen.Staff -> if (vm.career?.phase == com.pocketcoach.engine.season.SeasonPhase.OFFSEASON) Screen.Offseason else Screen.Hub(HubTab.CAREER)
         is Screen.CoachingTree -> s.back
         Screen.Carousel -> Screen.Review
+        is Screen.Interview -> Screen.Carousel
         Screen.Scenarios -> Screen.Title
         Screen.HistoricList -> Screen.Title
         is Screen.HistoricBrief -> if (s.daily) Screen.Title else Screen.HistoricList
@@ -220,6 +221,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         Screen.Staff -> com.pocketcoach.app.ui.StaffScreen(vm)
         is Screen.CoachingTree -> com.pocketcoach.app.ui.CoachingTreeScreen(vm, s.back)
         Screen.Carousel -> com.pocketcoach.app.ui.CarouselScreen(vm)
+        is Screen.Interview -> com.pocketcoach.app.ui.InterviewScreen(vm, s.teamId)
         Screen.Scenarios -> com.pocketcoach.app.ui.ScenariosScreen(vm)
         Screen.HistoricList -> com.pocketcoach.app.ui.HistoricListScreen(vm)
         is Screen.HistoricBrief -> com.pocketcoach.app.ui.HistoricBriefScreen(vm, s.id, s.daily)

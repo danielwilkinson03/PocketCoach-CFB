@@ -87,7 +87,9 @@ object SaveCodec {
         // 22 -> 23: junior college and international recruits (Prospect.origin and friends default to a high
         // schooler). If this cycle's class is still open, its JUCO and international prospects are added on first use.
         { it },
-        // 23 -> 24: revenue sharing (Career.payroll; Prospect.userRev). Both default to empty/zero; the staff split
+        // 23 -> 24: job interviews. Offers already in the save have no "status" and default to firm offers.
+        { it },
+        // 24 -> 25: revenue sharing (Career.payroll; Prospect.userRev). Both default to empty/zero; the staff split
         // the school's budget across the roster the first time the save is used.
         { it },
     )

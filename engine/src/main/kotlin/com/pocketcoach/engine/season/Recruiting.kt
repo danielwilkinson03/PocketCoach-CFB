@@ -29,7 +29,7 @@ enum class Motive(val label: String, val short: String) {
     PRO_PIPELINE("NFL pipeline", "NFL"),
 }
 
-/** Where a recruit is coming from. Added in save v13; older prospects are high schoolers. */
+/** Where a recruit is coming from. Added in save v16; older prospects are high schoolers. */
 @Serializable
 enum class RecruitOrigin(val label: String) {
     HIGH_SCHOOL("High school"),
@@ -72,7 +72,11 @@ class Prospect(
     /** Weekly interest (0..100) in the user's school and in the best rival, oldest first. Added in save v1 without a format change. */
     val trendYou: MutableList<Int> = mutableListOf(),
     val trendTop: MutableList<Int> = mutableListOf(),
-    /** Save v13: junior college or international recruits. */
+    /** Signed in the December early signing period (only December signees can enroll in January). Save v15. */
+    var signedEarly: Boolean = false,
+    /** You asked him to enroll early: 0 not asked, 1 he said yes, 2 he said no. Save v15. */
+    var earlyAsk: Int = 0,
+    /** Save v16: junior college or international recruits. */
     val origin: RecruitOrigin = RecruitOrigin.HIGH_SCHOOL,
     /** The junior college ("Hutchinson CC (KS)") or the pathway or academy ("ProKick Australia"). */
     val fromSchool: String = "",
@@ -197,7 +201,7 @@ class RecruitingState(
     val raises: MutableList<RaiseRequest> = mutableListOf(),
     val departing: MutableList<Int> = mutableListOf(),
     var nextId: Int = 1,
-    /** Save v13: this cycle's junior college and international prospects have been added. */
+    /** Save v16: this cycle's junior college and international prospects have been added. */
     var extrasAdded: Boolean = false,
 )
 
@@ -217,7 +221,7 @@ object Recruiting {
     fun state(c: Career): RecruitingState {
         val r = c.recruiting
         if (r != null && r.season == c.season) {
-            // A save from before v13: add this cycle's JUCO and international prospects if the class is still open.
+            // A save from before v16: add this cycle's JUCO and international prospects if the class is still open.
             if (!r.extrasAdded) {
                 r.extrasAdded = true
                 if (!r.earlySigningDone && r.portalStage == PortalStage.CLOSED) addExtras(c, r)
@@ -874,8 +878,68 @@ object Recruiting {
         if (st.earlySigningDone) return emptyList()
         st.earlySigningDone = true
         val signed = st.prospects.filter { it.committedTo != null && !it.transfer && !it.signed }
-        signed.forEach { it.signed = true }
+        signed.forEach { it.signed = true; it.signedEarly = true }
         return signed.filter { it.committedTo == c.userTeamId }
+    }
+
+    /**
+     * Early enrollees. About half of a power program's high school signees finish high school in December and enroll
+     * in January, so they go through winter workouts and spring practice; the rest arrive in the summer. Five-stars and
+     * quarterbacks do it most, small schools' signees least. Whether a recruit plans to is fixed by a hash (no dice are
+     * taken from the world's random stream), so it never changes between December and spring.
+     */
+    fun earlyPlanChance(c: Career, p: Prospect, schoolId: String): Int {
+        if (p.transfer) return 0
+        // Junior college players often finish their JUCO degree in December and arrive midyear; academy punters often
+        // come in January too. Other international prospects usually finish school at home first.
+        if (p.juco) return 65
+        if (p.international && (p.position == Position.P || p.position == Position.K)) return 50
+        val base = (if (p.international) 0.6 else 1.0) * when (p.stars) { 5 -> 72; 4 -> 58; 3 -> 38; else -> 18 } + (if (p.position == Position.QB) 20 else 0)
+        val school = 0.55 + c.info(schoolId).prestige.coerceIn(0, 100) / 200.0
+        return (base * school).roundToInt().coerceIn(5, 92)
+    }
+
+    private fun earlyRoll(c: Career, p: Prospect, salt: Int): Int =
+        Random(c.worldSeed * 1_000_003L + (c.recruiting?.season ?: c.season) * 7919L + p.id * 31L + salt).nextInt(100)
+
+    /** He plans to enroll in January with the school he's committed to. */
+    fun plansEarly(c: Career, p: Prospect): Boolean {
+        if (p.transfer) return false
+        val school = p.committedTo ?: return false
+        if (p.earlyAsk == 1 && school == c.userTeamId) return true
+        return earlyRoll(c, p, 0) < earlyPlanChance(c, p, school)
+    }
+
+    /** A December signee who enrolls in January and goes through spring practice. */
+    fun isEarlyEnrollee(c: Career, p: Prospect) = p.signed && p.signedEarly && plansEarly(c, p)
+
+    /** Your signees who are on campus for spring practice. */
+    fun earlyEnrollees(c: Career): List<Prospect> = incoming(c).filter { !it.transfer && isEarlyEnrollee(c, it) }
+
+    /** Why you can't ask him to enroll early, or null. */
+    fun askEarlyProblem(c: Career, p: Prospect): String? = when {
+        p.transfer -> "Transfers enroll when the portal window closes."
+        p.committedTo != c.userTeamId -> "Only recruits committed to you."
+        p.signed -> "He already signed; it's too late to change his plans."
+        !ownsPosition(c.role, p.position) -> "The other coordinator recruits that position."
+        plansEarly(c, p) -> "He already plans to enroll in January."
+        p.earlyAsk != 0 -> "You already asked. He's staying in high school until the summer."
+        state(c).hoursLeft < ASK_EARLY_HOURS -> "Not enough hours left this week."
+        else -> null
+    }
+
+    const val ASK_EARLY_HOURS = 1
+
+    /** Ask a commit to graduate high school early and join you in January. Players who want early playing time say yes most. */
+    fun askEarly(c: Career, p: Prospect): String {
+        askEarlyProblem(c, p)?.let { return it }
+        state(c).hoursLeft -= ASK_EARLY_HOURS
+        val chance = 30 + (if (Motive.PLAYING_TIME in p.motives) 25 else 0) + (if (Motive.COACH in p.motives) 15 else 0) +
+            (if (p.position == Position.QB) 10 else 0) - (if (Motive.PROXIMITY in p.motives) 10 else 0)
+        val yes = earlyRoll(c, p, 1) < chance
+        p.earlyAsk = if (yes) 1 else 2
+        return if (yes) "${p.name} will finish high school in December and enroll in January, in time for spring practice."
+        else "${p.name} wants to finish his senior year at home. He'll arrive in the summer."
     }
 
     /** National signing day (February): everyone left decides. Returns the user's new signees. */

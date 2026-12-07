@@ -3,10 +3,17 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Early enrollees (December 2026)
+- About half of a big program's high school signees (5-stars and QBs most, small schools least) sign in December and enroll in January. They grow about 2 overall in winter and spring plus the spring practice focus, and star in the spring game news. Summer arrivals get no head start; winter transfers get the spring focus.
+- A commit's page shows January or Summer under Enrollment, and the board marks early enrollees "EE". You can ask a summer commit to enroll early (1 hour, one ask, before he signs). The Signing Day and spring practice screens list your early enrollees.
+- Save format version 15 (older saves load; a save made between December and February signing days keeps its early enrollees).
+- Simplified: computer teams' early enrollees aren't tracked (their rosters don't use the recruiting class yet).
+
 ## Rule changes over time (December 2026)
 - The NCAA rules committee changes a real rule every few seasons (kickoff touchbacks, extra-point distance, two-point spot, overtime shootout, late first-down clock), with a veto on the offseason screen and a Rulebook in the Career tab. Games follow the career's rulebook through `GameSetup.rules`.
 - Fixed to the real rule: after a touchdown in the 2nd overtime a team must go for two (it could kick before). Rules version 13 (half-finished games restart).
 - Not yet: rules the game doesn't simulate (targeting, replay challenges, fair-catch kicks) aren't proposed; computer-simulated games elsewhere in the country use final scores only, so rule changes only show in games you play.
+
 ## Big-game atmosphere (December 2026)
 - **Saturday Countdown goes on the road**: every week the show broadcasts live from the biggest game's campus, announced in the news. The preview show opens with a "Live from ..." segment with fan signs and a guest picker (a real Heisman winner from that school).
 - **Prime time**: the show's game is moved to a night kickoff when both teams are ranked or it's a rivalry.
@@ -157,7 +164,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Realistic movement**: players accelerate and top out by their speed ratings, linemen engage and shed blocks, defenders cover man or zone and take pursuit angles, and after the whistle everyone eases up instead of racing to the ball.
 - **Team-branded fields**: home team's colors and name in the end zones, its logo at midfield, college hash marks, and the famous colored turf at Boise State and Coastal Carolina.
 - **Multiple save files**: 5 slots on the title screen. The 0.1 save moves into slot 1 automatically.
-- **Recruiting**: weekly hours, a 420-prospect national pool with hidden ratings until scouted, 2-3 motives per recruit with your school's grade on each, calls, scouting, offers, official visits (better on home game weekends), commitments and flips, rival schools recruiting, summer commitments, early signing period (title game week) and National Signing Day. Each class also has about 30 junior college transfers (ready now, two seasons left), 8 Australian punters and 10 other international prospects (raw, wider scouting ranges), with JUCO and International filters (save version 13). Staff use any hours you leave (can be turned off). OC/DC recruit their side with fewer hours and need head coach approval for offers.
+- **Recruiting**: weekly hours, a 420-prospect national pool with hidden ratings until scouted, 2-3 motives per recruit with your school's grade on each, calls, scouting, offers, official visits (better on home game weekends), commitments and flips, rival schools recruiting, summer commitments, early signing period (title game week) and National Signing Day. Each class also has about 30 junior college transfers (ready now, two seasons left), 8 Australian punters and 10 other international prospects (raw, wider scouting ranges), with JUCO and International filters (save version 16). Staff use any hours you leave (can be turned off). OC/DC recruit their side with fewer hours and need head coach approval for offers.
 - **NIL**: yearly NIL pool from the school's budget, multi-year deals, rival bids, boosters to pitch, raise requests from your own breakout players, "let staff set NIL" with a per-player limit.
 - **Transfer portal**: one January window (keep phase for raise requests, then 3 portal days), your unhappy or buried players may enter, 70 national transfers with visible ratings.
 - **Offseason calendar**: coaching carousel, keep your players, transfer portal, Signing Day, spring practice (pick a development focus, see position battles, spring game), then the new season. Signees and transfers join the roster; preferred walk-ons fill thin spots; 105-man limit.

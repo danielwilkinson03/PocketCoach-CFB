@@ -44,7 +44,7 @@ Status: agreed with the owner (Daniel), December 2026.
 
 ## Junior college and international recruits
 Daniel approved this in December 2026 (second feature list, item 12). Numbers aim for real life; counts and places are in `datapack/recruit_origins.json`.
-- **Junior college (JUCO)**: about 30 a cycle from real JUCO powers (Kansas, Mississippi, California, Iowa and so on). Two to four stars (a five-star is rare). More polished than high schoolers with the same stars but with less growth left. Most arrive as juniors with two seasons to play, some as sophomores with three. Every one wants playing time. College film means scouting starts one step in. They have their own JUCO ranking, not the national high school ranking. NIL deals run only as long as their eligibility.
+- **Junior college (JUCO)**: about 30 a cycle from real JUCO powers (Kansas, Mississippi, California, Iowa and so on). Two to four stars (a five-star is rare). More polished than high schoolers with the same stars but with less growth left. Most arrive as juniors with two seasons to play, some as sophomores with three. Every one wants playing time. College film means scouting starts one step in. They have their own JUCO ranking, not the national high school ranking. NIL deals run only as long as their eligibility. December signees usually enroll midyear (about 2 in 3), and academy punters about half the time.
 - **Australian punters**: about 8 a cycle (mostly punters, some kickers) from the punting academy. Aged 21 to 26, polished right away, still freshmen with four seasons. Scouting starts two steps in.
 - **Other international prospects**: about 10 a cycle, Canada most often, then European NFL academies, Africa camps and rugby converts; mostly linemen, tight ends and linebackers. Raw today with big upside; with little film their rating range is wider until scouted. Distance from home isn't one of their motives.
 - They use the same board, offers, visits, signing days and NIL as everyone else, and rival schools chase them too. The Find prospects list has JUCO and International filters.
@@ -88,3 +88,9 @@ The AI head coach accepts more often when your unit performs well, which ties re
 
 ## Save format
 - Recruiting state (board, interest values, commits, NIL budget, signed deals by year, boosters) is part of the season save and follows the save migration rule in CLAUDE.md.
+
+## Early enrollees (added December 2026)
+- About half of a power program's high school signees enroll in January (5-stars and QBs most, small schools least). Only December signees can.
+- Whether a recruit plans to is fixed per recruit and school (a hash, not the world's dice), shown on his page once he commits to you, and marked EE on the board.
+- You can ask a commit who plans a summer arrival to enroll early: 1 hour, one ask per recruit, before he signs. Playing time and coach-relationship motives make a yes likelier; close-to-home makes it less likely.
+- Early enrollees grow about 2 overall in winter and spring plus the spring practice focus; winter portal transfers get the spring focus; summer arrivals get no head start. Only early enrollees appear in the spring game news.

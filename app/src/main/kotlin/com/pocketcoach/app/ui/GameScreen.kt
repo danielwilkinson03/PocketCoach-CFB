@@ -141,7 +141,21 @@ fun GameScreen(vm: AppViewModel) {
     }
     /** A play being watched again (instant replay). Clocks stop while it's open. */
     var replayRec by remember { mutableStateOf<com.pocketcoach.engine.sim.PlayRecord?>(null) }
-    val frozen = paused || replayRec != null
+    /** Plays the user has called since this screen opened (the first-week tour's "read the result" tip waits for one). */
+    var userSnaps by remember { mutableIntStateOf(0) }
+    // The first-week tour's tip for the call waiting, if any. Clocks stop while it is open.
+    val guideSpot: com.pocketcoach.engine.clinic.GuideSpot? = if (paused || replayRec != null || halftime || anim != null) null else {
+        val call = when (pending) {
+            is Pending.OffenseCall -> com.pocketcoach.engine.clinic.GuideSpot.OFFENSE_CALL
+            is Pending.DefenseCall -> com.pocketcoach.engine.clinic.GuideSpot.DEFENSE_CALL
+            else -> null
+        }
+        if (call == null) null
+        else listOfNotNull(com.pocketcoach.engine.clinic.GuideSpot.AFTER_FIRST_SNAP.takeIf { userSnaps > 0 }, call)
+            .firstOrNull { guideTipAt(vm, it) != null }
+    }
+    val guideOpen = guideSpot != null && guideTipAt(vm, guideSpot) != null
+    val frozen = paused || replayRec != null || guideOpen
 
     BackHandler { if (replayRec != null) replayRec = null else if (depthOpen) depthOpen = false else paused = true }
 
@@ -243,11 +257,13 @@ fun GameScreen(vm: AppViewModel) {
     fun doSnap(user: Boolean = true, block: () -> SnapOutcome) {
         if (busy || (user && tapBlocked())) return
         busy = true
+        val wasCall = pending is Pending.OffenseCall || pending is Pending.DefenseCall
         try {
             val bu = sim.score(sim.userSide); val bo = sim.score(sim.userSide.other())
             val o = block()
             // The game wasn't waiting for this input (a stray or repeated tap): nothing happened, just re-read what it wants.
             if (o.ignored) { refreshPending(); return }
+            if (user && wasCall) userSnaps++
             vm.recordGame()
             if (sim.atHalftime) halftime = true
             handle(o, bu, bo)
@@ -611,6 +627,7 @@ fun GameScreen(vm: AppViewModel) {
                 GameDepthOverlay(sim, onChanged = { vm.recordGame() }, onClose = { depthOpen = false; refresh++ })
             }
         }
+        GuideOverlay(vm, guideSpot)
         replayRec?.let { r ->
             val id = vm.clipIdOf(r)
             @Suppress("UNUSED_VARIABLE") val v = vm.version

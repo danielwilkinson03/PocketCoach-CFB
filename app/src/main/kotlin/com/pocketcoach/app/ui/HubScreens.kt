@@ -352,6 +352,7 @@ private fun InboxPanel(c: Career, act: HubActions) {
             add(Triple("Head trainer", "${it.name} (${it.position.label}): ${com.pocketcoach.engine.season.Injuries.tag(c, it).lowercase()}, ${com.pocketcoach.engine.season.Injuries.typeLabel(it).lowercase()}", Screen.InjuryReport))
         }
         c.event?.let { add(Triple("Locker room", it.title, Screen.LockerRoom)) }
+        c.discipline.case?.let { add(Triple("Director of operations", "${it.title}. Your call.", Screen.LockerRoom)) }
         rst.weekLog.take(2).forEach { add(Triple("Recruiting coordinator", it, Screen.Hub(HubTab.RECRUIT))) }
         if (c.desk.stories.isEmpty()) (c.lastWeekSummary + c.news).take(3).forEach { add(Triple("Around the country", it, null)) }
     }.take(5)
@@ -527,12 +528,13 @@ fun PlayerRow(p: Player, c: Career, trailing: (@Composable RowScope.() -> Unit)?
         Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(p.position.label, style = FoType.label.copy(fontSize = 12.sp, color = if (p.injured) Fo.Gold else Fo.Muted), modifier = Modifier.weight(0.5f))
+        val out = p.outReason
+        Text(p.position.label, style = FoType.label.copy(fontSize = 12.sp, color = if (out != null) Fo.Gold else Fo.Muted), modifier = Modifier.weight(0.5f))
         Column(Modifier.weight(3f)) {
             Text(p.name, style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row {
                 Text("${p.classLabel} · ", style = FoType.small)
-                Text(if (p.injured || p.knock) com.pocketcoach.engine.season.Injuries.tag(c, p) else "Energy $energy", style = FoType.small.copy(color = if (p.injured) Fo.Gold else energyColor(energy)), maxLines = 1)
+                Text(if (p.injured || p.knock) com.pocketcoach.engine.season.Injuries.tag(c, p) else out ?: "Energy $energy", style = FoType.small.copy(color = if (out != null) Fo.Gold else energyColor(energy)), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         Text(moraleFace(p.morale), style = FoType.small.copy(color = moraleColor(p.morale)), modifier = Modifier.weight(1f), textAlign = TextAlign.End)
@@ -567,7 +569,7 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(1.dp)) {
                 listOf(
                     "Overall" to "${p.overall}", "Potential" to "${p.potential}",
-                    "Depth" to "$rank of ${mates.size}", if (p.injured) "Status" to p.injuryStatus.short else "Energy" to "${p.energy}",
+                    "Depth" to "$rank of ${mates.size}", if (p.injured) "Status" to p.injuryStatus.short else if (!p.available) "Status" to "Out" else "Energy" to "${p.energy}",
                 ).forEachIndexed { i, (k, v) ->
                     Column(Modifier.weight(1f).background(Fo.Card).padding(horizontal = 10.dp, vertical = 8.dp)) {
                         Text(k.uppercase(), style = FoType.label.copy(fontSize = 10.sp))
@@ -593,6 +595,14 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
                 KeyValueRow("Morale", moraleFace(p.morale), moraleColor(p.morale))
                 Hairline(Fo.LineSoft)
                 KeyValueRow("Eligibility", com.pocketcoach.engine.season.FifthYears.eligibilityText(c, p))
+                Hairline(Fo.LineSoft)
+                val gpa = p.gpa
+                val min = com.pocketcoach.engine.season.Discipline.minimumGpa(p.year)
+                KeyValueRow("GPA", com.pocketcoach.engine.season.Discipline.gpaText(gpa), if (min > 0 && gpa < min + 15) Fo.Gold else Fo.Text)
+                if (!p.injured && p.outReason != null) {
+                    Hairline(Fo.LineSoft)
+                    KeyValueRow("Status", p.outReason!!, Fo.Gold)
+                }
                 Hairline(Fo.LineSoft)
                 KeyValueRow("Development", if (p.devTraitRevealed) p.devTrait.name.lowercase().replace('_', ' ').replaceFirstChar { it.uppercase() } else "Not known yet")
                 com.pocketcoach.engine.season.Pros.projection(c, p)?.let {
@@ -739,6 +749,8 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
         AccessibilityCard(vm)
         Gap(8.dp)
         AppIconRow(vm, Screen.Hub(HubTab.CAREER))
+        Gap(8.dp)
+        HomeWidgetRow(vm, Screen.Hub(HubTab.CAREER))
         SectionLabel("Coaching staff")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Staff) }) {
             c.staff.sortedBy { it.role.ordinal }.forEach { co -> KeyValue("${co.role.label}: ${co.name}", "calling ${co.calling}") }

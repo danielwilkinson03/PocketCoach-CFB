@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -476,6 +477,18 @@ private fun TeamTab(vm: AppViewModel, c: Career) {
             Text("Open", style = FoType.bodyStrong.copy(color = LocalAccent.current))
         }
         Hairline(Fo.LineSoft)
+        val film = com.pocketcoach.engine.season.FilmGrades.lastGame(c)
+        Row(
+            Modifier.fillMaxWidth().clickable { vm.go(Screen.FilmRoom()) }.heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("Film grades", style = FoType.bodyStrong)
+                Text(film?.let { "0-100 for every player · Week ${it.week}: ${it.label}" } ?: "0-100 for every player after each game", style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Text("Open", style = FoType.bodyStrong.copy(color = LocalAccent.current))
+        }
+        Hairline(Fo.LineSoft)
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             PositionGroup.entries.forEach { g -> MiniChip(g.label, group == g, Modifier) { group = g } }
         }
@@ -501,7 +514,7 @@ fun PlayerTableHeader() = TableHeader("Pos" to 0.5f, "Player" to 3f, "Morale" to
 
 /** One player as a table row: position, name, class and energy, morale, overall. */
 @Composable
-fun PlayerRow(p: Player, c: Career, trailing: (@Composable () -> Unit)? = null, onClick: (() -> Unit)? = null) {
+fun PlayerRow(p: Player, c: Career, trailing: (@Composable RowScope.() -> Unit)? = null, onClick: (() -> Unit)? = null) {
     val energy = WeekPlanner.projectedEnergy(c, p)
     Row(
         Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 6.dp),
@@ -517,7 +530,7 @@ fun PlayerRow(p: Player, c: Career, trailing: (@Composable () -> Unit)? = null, 
         }
         Text(moraleFace(p.morale), style = FoType.small.copy(color = moraleColor(p.morale)), modifier = Modifier.weight(1f), textAlign = TextAlign.End)
         Text("${p.overall}", style = FoType.data.copy(fontSize = 15.sp), modifier = Modifier.weight(0.6f), textAlign = TextAlign.End)
-        trailing?.invoke()
+        trailing?.invoke(this)
     }
     Hairline(Fo.LineSoft)
 }
@@ -563,6 +576,7 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
                     }
                 }
             }
+            PlayerFilmPanel(c, p)
             Panel("Profile") {
                 KeyValueRow("Morale", moraleFace(p.morale), moraleColor(p.morale))
                 Hairline(Fo.LineSoft)

@@ -136,7 +136,7 @@ class RecruitingState(
     val raises: MutableList<RaiseRequest> = mutableListOf(),
     val departing: MutableList<Int> = mutableListOf(),
     var nextId: Int = 1,
-    /** This cycle's Signing Day shows (early period in December, National Signing Day in February). Added in save v17. */
+    /** This cycle's Signing Day shows (early period in December, National Signing Day in February). Added in save v18. */
     val shows: MutableList<SigningShow> = mutableListOf(),
 )
 

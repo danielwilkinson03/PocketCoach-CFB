@@ -3,6 +3,12 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Film grades (December 2026)
+- **Weekly 0-100 film grades** for every player on your team after each game, graded snap by snap from the play itself (blocks, routes, throws, tackles, coverage, penalties). Season grade, trend, and game-by-game grades on the player page.
+- **Film grades screen** (Team tab, or Film on the depth chart): what the film says about the depth chart (a backup outgrading a starter, a starter in a slump), best and worst of the last game, every position's last, season and trend. The depth chart shows each player's season grade and adds a Film grade row to the starter-vs-backup comparison. The final score screen lists the top and bottom grades.
+- New coach's clinic lesson "Film grades". Save format version 17 (older saves start with an empty film room).
+- Simplified: only your own team is graded; two-point tries and kick returns aren't graded; grades advise but don't change the staff's Auto-fill.
+
 ## Early enrollees (December 2026)
 - About half of a big program's high school signees (5-stars and QBs most, small schools least) sign in December and enroll in January. They grow about 2 overall in winter and spring plus the spring practice focus, and star in the spring game news. Summer arrivals get no head start; winter transfers get the spring focus.
 - A commit's page shows January or Summer under Enrollment, and the board marks early enrollees "EE". You can ask a summer commit to enroll early (1 hour, one ask, before he signs). The Signing Day and spring practice screens list your early enrollees.
@@ -111,7 +117,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 ## NFL draft and pro careers (December 2026)
 - **Juniors weighing the NFL** on the first offseason screen: projected round and board rank, "Ask him to stay" or "His decision" (deadline January 15). The NFL season's Super Bowl and your alumni's honors are shown there too.
 - **Draft night** after spring practice: 257 picks revealed one by one (Next pick, Next of yours, End of round, Skip to the end), team-colored "on the clock" card, your players highlighted with a vibration, then your class and undrafted signings.
-- **Signing Day show** (save v17): the early signing period (first Wednesday of December, title game week) and National Signing Day (first Wednesday of February) play out as a live show like draft night. Commits sign in the morning, top uncommitted recruits announce live with their finalists' hats on the table (sometimes a surprise pick), commits whose interest has slipped can flip on the day, and recruits without a clear favorite wait for February. A class ranking ticker crawls along the top, with your rank and how far it moved. Next, Next of yours, Skip to the end; your signees vibrate. The December show opens from the News panel on the week screen and the Recruit tab; February's show is the Signing Day step of the offseason, after a last push.
+- **Signing Day show** (save v18): the early signing period (first Wednesday of December, title game week) and National Signing Day (first Wednesday of February) play out as a live show like draft night. Commits sign in the morning, top uncommitted recruits announce live with their finalists' hats on the table (sometimes a surprise pick), commits whose interest has slipped can flip on the day, and recruits without a clear favorite wait for February. A class ranking ticker crawls along the top, with your rank and how far it moved. Next, Next of yours, Skip to the end; your signees vibrate. The December show opens from the News panel on the week screen and the Recruit tab; February's show is the Signing Day step of the offseason, after a last push.
 - **Your players in the NFL** (Career tab): active and retired alumni, coached-by-you filter, draft history (your schools or first round), Super Bowl champions, and a career page per player with season-by-season stats and honors.
 - **Alumni coming home**: retired pros in the coordinator hiring pool and as NIL donors.
 - **NFL pipeline** recruiting motive, and draft projections on the player screen.

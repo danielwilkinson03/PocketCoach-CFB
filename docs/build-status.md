@@ -8,13 +8,20 @@ Update this file whenever a feature lands or a stub is replaced.
 - Fans judge each result against the pregame win chance (upset wins thrill, losses as a big favorite sting; rivalry games count 1.5x; bigger jobs have harsher fans; bowl and playoff losses count half). The poll (ranked, top 10, No. 1, dropping out), podium quotes, coordinator hires and firings, and recruiting commitments and flips move it too. The mood cools 6% of the way back to normal each week, and is harder to push further near the top or bottom.
 - **Hot seat**: below 35 adds +1 a week, below 25 adds +2, 80 and up takes 1 off; at season end the fans' verdict moves it up to 3 more. Small on purpose: it never decides a job on its own.
 - **Fan feed**: posts from each school's eight fictional regulars (the die-hard, the student, the alum, the doomer, the optimist, the stats nerd, the booster, the old-timer), rival fans after rivalry games and upsets, an insider account for hires, and recruits announcing commitments and transfers. Filters: All, Fans, Recruits, Rivals.
-- A new job starts a new fan base. New coach's clinic lesson "Fan pulse". Save format version 15 (older saves start with neutral fans and an empty feed).
+- A new job starts a new fan base. New coach's clinic lesson "Fan pulse". Save format version 16 (older saves start with neutral fans and an empty feed).
 - Not built: fan mood doesn't change crowd size or noise yet (a natural fit for ticket sales and attendance).
+
+## Early enrollees (December 2026)
+- About half of a big program's high school signees (5-stars and QBs most, small schools least) sign in December and enroll in January. They grow about 2 overall in winter and spring plus the spring practice focus, and star in the spring game news. Summer arrivals get no head start; winter transfers get the spring focus.
+- A commit's page shows January or Summer under Enrollment, and the board marks early enrollees "EE". You can ask a summer commit to enroll early (1 hour, one ask, before he signs). The Signing Day and spring practice screens list your early enrollees.
+- Save format version 15 (older saves load; a save made between December and February signing days keeps its early enrollees).
+- Simplified: computer teams' early enrollees aren't tracked (their rosters don't use the recruiting class yet).
 
 ## Rule changes over time (December 2026)
 - The NCAA rules committee changes a real rule every few seasons (kickoff touchbacks, extra-point distance, two-point spot, overtime shootout, late first-down clock), with a veto on the offseason screen and a Rulebook in the Career tab. Games follow the career's rulebook through `GameSetup.rules`.
 - Fixed to the real rule: after a touchdown in the 2nd overtime a team must go for two (it could kick before). Rules version 13 (half-finished games restart).
 - Not yet: rules the game doesn't simulate (targeting, replay challenges, fair-catch kicks) aren't proposed; computer-simulated games elsewhere in the country use final scores only, so rule changes only show in games you play.
+
 ## Big-game atmosphere (December 2026)
 - **Saturday Countdown goes on the road**: every week the show broadcasts live from the biggest game's campus, announced in the news. The preview show opens with a "Live from ..." segment with fan signs and a guest picker (a real Heisman winner from that school).
 - **Prime time**: the show's game is moved to a night kickoff when both teams are ranked or it's a rivalry.

@@ -79,6 +79,10 @@ data class Ratings(
 )
 
 @Serializable
+/**
+ * Fields at their usual value (full energy, healthy, no suspension...) are left out of the save file, which keeps
+ * the thousands of recruits and prospects in a save small; they read back as the same defaults.
+ */
 data class Player(
     val id: Int,
     val firstName: String,
@@ -86,19 +90,25 @@ data class Player(
     val position: Position,
     val year: ClassYear,
     /** Unused since the NCAA's 2026 five-in-five rule ended redshirts; kept so old saves load. */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val redshirted: Boolean = false,
     val homeState: String,
     val ratings: Ratings,
     val potential: Int,
     val devTrait: DevTrait,
     /** 0..100, game-day energy. */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val energy: Int = 100,
     /** Weeks left injured; 0 = healthy. */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val injuryWeeks: Int = 0,
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val morale: Morale = Morale.NEUTRAL,
     /** Hidden until revealed in a season review. */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val devTraitRevealed: Boolean = false,
     /** Weeks in a row this player has started (feeds group chemistry). */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val startStreak: Int = 0,
     /** Inches and pounds (0 = unknown) and jersey number. */
     val height: Int = 0,
@@ -114,6 +124,7 @@ data class Player(
     @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val gpa: Int = 0,
     /** A senior playing his fifth and last season (NCAA five-in-five rule, see [Eligibility]). */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val fifthYear: Boolean = false,
 ) {
     val name: String get() = "$firstName $lastName"

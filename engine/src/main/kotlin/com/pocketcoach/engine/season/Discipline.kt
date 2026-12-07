@@ -150,7 +150,9 @@ object Discipline {
     private fun log(c: Career, text: String, playerId: Int = 0) {
         val st = state(c)
         st.log.add(0, DisciplineEntry(c.season, c.week, text, playerId))
-        while (st.log.size > 60) st.log.removeAt(st.log.lastIndex)
+        // This season and last only, at most 30 lines: the log stays small in the save file.
+        st.log.removeAll { it.season < c.season - 1 }
+        while (st.log.size > 30) st.log.removeAt(st.log.lastIndex)
     }
 
     private fun setPlayer(c: Career, id: Int, f: (Player) -> Player) {

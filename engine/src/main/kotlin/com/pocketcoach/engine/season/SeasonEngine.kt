@@ -536,7 +536,8 @@ object SeasonEngine {
         // The NFL season ends, then scouts grade every senior and junior (your juniors decide by January 15).
         c.news.addAll(0, Pros.openOffseason(c).filter { it.contains("your", ignoreCase = true) || it.startsWith("Super Bowl") })
         // Fired with offers on the table: staying is not an option, so the best offer is taken.
-        @Suppress("NAME_SHADOWING") val accept = accept ?: if (c.fired) c.offers.firstOrNull()?.also {
+        // Only a real offer can be taken: a job you haven't interviewed for (or lost) is not one.
+        @Suppress("NAME_SHADOWING") val accept = accept?.takeIf { it.status == OfferStatus.OFFERED } ?: if (c.fired) Interviews.takeable(c).firstOrNull()?.also {
             c.news.add(0, "You were fired by ${c.userTeam.school}.")
         } else null
         // A new school's roster is the one you saw on the field this season (same players, same ratings).
@@ -570,7 +571,7 @@ object SeasonEngine {
             c.roster = inherited!!.mapIndexed { i, p -> p.copy(id = c.nextPlayerId + i) }.toMutableList()
             c.nextPlayerId = c.roster.maxOf { it.id } + 1
             c.depth = TeamFactory.bestDepth(c.roster).mapValues { it.value.toMutableList() }.toMutableMap()
-            c.hotSeat = 15
+            c.hotSeat = Interviews.startingHotSeat(accept)
             c.missedGoalSeasons = 0
             c.chemistry = 55
             c.staff.clear()

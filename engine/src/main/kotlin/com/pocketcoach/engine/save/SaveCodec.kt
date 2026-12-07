@@ -84,7 +84,12 @@ object SaveCodec {
         // 21 -> 22: injury types, concussions, knocks (Player.injuryType/concussions/knock) and this week's
         // play-or-sit calls (WeekPrep.injuryCalls). All default to empty; an old injury shows as "Undisclosed".
         { it },
-        // 22 -> 23: opponent film room (WeekPrep.filmQuiz, this week's quiz answers). Defaults to empty: no film studied.
+        // 22 -> 23: junior college and international recruits (Prospect.origin and friends default to a high
+        // schooler). If this cycle's class is still open, its JUCO and international prospects are added on first use.
+        { it },
+        // 23 -> 24: job interviews. Offers already in the save have no "status" and default to firm offers.
+        { it },
+        // 24 -> 25: opponent film room (WeekPrep.filmQuiz, this week's quiz answers). Defaults to empty: no film studied.
         { it },
     )
 

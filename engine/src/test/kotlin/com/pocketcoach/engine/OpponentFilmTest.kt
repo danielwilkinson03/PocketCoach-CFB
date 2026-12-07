@@ -128,11 +128,11 @@ class OpponentFilmTest {
         assertTrue(gain < 7.0, "film must not be drastic (gain $gain)")
     }
 
-    /** A version 22 save (before the film room) loads with no film studied. */
+    /** A version 24 save (before the film room) loads with no film studied. */
     @Test
     fun oldSaveLoadsWithNoFilm() {
-        val text = javaClass.classLoader!!.getResource("saves/v22-before-film.json")!!.readText()
-        assertTrue(text.contains("\"saveVersion\":22"))
+        val text = javaClass.classLoader!!.getResource("saves/v24-before-film.json")!!.readText()
+        assertTrue(text.contains("\"saveVersion\":24"))
         val c = SaveCodec.decode(text)
         assertEquals(Career.CURRENT_SAVE_VERSION, c.saveVersion)
         assertTrue(c.prep.filmQuiz.isEmpty())

@@ -154,6 +154,8 @@ fun App(vm: AppViewModel) {
         is Screen.PreviewShow -> s.back
         Screen.Press, Screen.Storylines -> Screen.Hub()
         Screen.Legacy -> Screen.Hub(HubTab.CAREER)
+        Screen.RivalCoaches -> Screen.Hub(HubTab.CAREER)
+        is Screen.RivalCoach -> s.back
         Screen.Playbook -> Screen.Hub(HubTab.TEAM)
         is Screen.Honors -> Screen.Hub(HubTab.CAREER)
         is Screen.AppIcon -> s.back
@@ -203,6 +205,8 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         Screen.Press -> com.pocketcoach.app.ui.PressScreen(vm)
         Screen.Storylines -> com.pocketcoach.app.ui.StorylinesScreen(vm)
         Screen.Legacy -> com.pocketcoach.app.ui.LegacyScreen(vm)
+        Screen.RivalCoaches -> com.pocketcoach.app.ui.RivalCoachesScreen(vm)
+        is Screen.RivalCoach -> com.pocketcoach.app.ui.RivalCoachScreen(vm, s.id, s.back)
         Screen.Playbook -> com.pocketcoach.app.ui.PlaybookScreen(vm)
         is Screen.PlayEditor -> com.pocketcoach.app.ui.PlayEditorScreen(vm, s.offense)
         is Screen.Honors -> com.pocketcoach.app.ui.HonorsScreen(vm, s.tab)

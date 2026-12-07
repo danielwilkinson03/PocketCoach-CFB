@@ -267,6 +267,10 @@ object News {
         while (d.stories.size > MAX_STORIES) d.stories.removeAt(d.stories.lastIndex)
     }
 
+    /** A coaching story: the carousel, a feud, a handshake. */
+    fun coaching(c: Career, headline: String, body: String, teams: List<String>, big: Boolean = false) =
+        post(c, c.week, NewsCategory.COACHING, headline, body, teams.filter { it != "fcs" }, big)
+
     /** A story about your own program (press conference quotes, player storylines). */
     fun yourTeam(c: Career, headline: String, body: String, big: Boolean = false) =
         post(c, c.week, NewsCategory.YOUR_TEAM, headline, body, listOf(c.userTeamId), big)
@@ -797,6 +801,14 @@ object News {
                     else -> "win the turnover battle. On paper it's close"
                 }
                 lines += ShowLine(Analyst.LOU, "If I'm coaching ${c.userTeam.school} this week, my message is simple: $key.")
+            }
+            RivalCoaches.coachAt(c, opp)?.let { h ->
+                val feud = when {
+                    h.heat >= RivalCoaches.BITTER -> "And let's be honest, these two head coaches can't stand each other. ${h.notes.firstOrNull()?.substringAfter(": ")?.let { n -> "Ever since $n, " } ?: ""}${h.name} has had this one circled. Watch the handshake."
+                    h.heat >= RivalCoaches.HEATED -> "There's some bad blood between the coaches here. ${h.name} hasn't forgotten the last one, and his kids will play like it."
+                    else -> "${h.name} is a ${h.personality.label.lowercase()} type. ${RivalCoaches.styleLine(h)}"
+                }
+                lines += ShowLine(Analyst.LOU, feud)
             }
             star(c, opp, Position.QB, Position.RB, Position.WR)?.let { lines += ShowLine(Analyst.TRE, "The player to stop on the other side is ${it.pos.label} ${endSentence(it.name + (it.line?.let { l -> ", $l" } ?: ""))}") }
         }

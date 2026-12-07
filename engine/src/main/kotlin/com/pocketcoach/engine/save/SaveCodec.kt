@@ -59,6 +59,9 @@ object SaveCodec {
         // 13 -> 14: big-game atmosphere (homecoming, color-outs, the pregame show's campus each week). Starts empty
         // and is filled in the first time a week is looked at.
         { it },
+        // 14 -> 15: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
+        // used, named as the game already showed him (awards), with his school's old 4th-down habits.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

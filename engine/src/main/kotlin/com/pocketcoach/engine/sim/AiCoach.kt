@@ -250,8 +250,9 @@ object AiCoach {
      * Every school's coach has his own fixed style; better play callers trust their offense a little more.
      */
     fun aggressiveness(team: GameTeam): Double {
-        val style = ((team.info.id.hashCode() ushr 3) % 1000) / 1000.0 - 0.5 // -0.5..0.5, fixed per school
-        return style * 0.5 + (team.offenseCoach - 60) / 100.0 * 0.25
+        // The head coach's own habit (see RivalCoaches), or the school's fixed style when he has none.
+        val style = team.style.boldness ?: ((((team.info.id.hashCode() ushr 3) % 1000) / 1000.0 - 0.5) * 0.5)
+        return style + (team.offenseCoach - 60) / 100.0 * 0.25
     }
 
     /** Where the other team should start after our punt from [ballOn]: about 36 yards net, pinned inside the 20 from near midfield. */
@@ -355,6 +356,7 @@ object AiCoach {
         var p = 0.011 + (team.offenseCoach - 60) / 4000.0
         if (twoPoint) p = 0.12
         if (g.quarter >= 3 && diff <= -9) p += 0.012
+        if (!twoPoint && !desperation) p *= team.style.trickiness
         if (desperation) p = 0.35
         if (!twoPoint && (g.down == 4 || g.ballOn < 15)) p *= 0.3
         if (roll >= p) return null
@@ -392,7 +394,7 @@ object AiCoach {
             choice == FourthDownChoice.FIELD_GOAL && g.distance <= 4 && g.ballOn >= 70 -> 0.015
             else -> 0.0
         }
-        p *= 0.6 + g.offenseTeam.offenseCoach / 100.0
+        p *= (0.6 + g.offenseTeam.offenseCoach / 100.0) * g.offenseTeam.style.trickiness
         if (g.quarter == 4 && diff < 0 && g.clock < 480) p *= 3.0
         repeat(seen) { p *= 0.4 }
         return roll < p

@@ -391,6 +391,8 @@ fun PreGameScreen(vm: AppViewModel) {
             ConditionsCard(wx, crowd, userHome = game.homeId == c.userTeamId, neutral = game.neutral)
             BigGameBanner(c, game, vm.version, null)
             RivalryBanner(c, c.userTeamId, opp.id, game.rivalry)
+            CoachMatchupLine(c, opp.id) { vm.go(Screen.RivalCoach(it, Screen.PreGame)) }
+            FeudEdgeCard(c, opp.id)
             SectionLabel("How much do you want to play?")
             PlayMode.entries.forEach { m ->
                 PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = mode == m, onClick = { mode = m; vm.haptics.tick() }) {

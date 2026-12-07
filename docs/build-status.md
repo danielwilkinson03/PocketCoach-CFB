@@ -3,6 +3,11 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Rival coaches and feuds (December 2026)
+- **Every school has a named head coach** with a personality that changes how he calls games (4th downs, trick plays, mercy), a full career record and job security. Coaches are fired, retire and move up every offseason (the coaching carousel), and your departing coordinators take real open jobs.
+- **Feud meter** with each coach: grows from running up the score, upsets, close finishes, press-conference quotes and taking his job; a heated feud fires his team up next meeting (and yours, if he won the last one). Postgame handshakes, news stories and Saturday Countdown lines. Rival coaches screen on the Career tab; coach lines on the week hub and pregame.
+- Not built: feuds between two computer coaches, recruiting battles feeding the feud, press conference questions about a feud.
+
 ## Big-game atmosphere (December 2026)
 - **Saturday Countdown goes on the road**: every week the show broadcasts live from the biggest game's campus, announced in the news. The preview show opens with a "Live from ..." segment with fan signs and a guest picker (a real Heisman winner from that school).
 - **Prime time**: the show's game is moved to a night kickoff when both teams are ranked or it's a rivalry.

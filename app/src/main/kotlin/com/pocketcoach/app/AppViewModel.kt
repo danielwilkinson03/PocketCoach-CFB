@@ -45,6 +45,9 @@ sealed interface Screen {
     data object Staff : Screen
     data object Carousel : Screen
     data object Legacy : Screen
+    /** Every computer head coach: your feuds, your conference, the carousel. */
+    data object RivalCoaches : Screen
+    data class RivalCoach(val id: Int, val back: Screen) : Screen
     data object Nil : Screen
     /** Standalone game setup; with [scenarioId], a scenario challenge. */
     data class Exhibition(val scenarioId: String? = null) : Screen

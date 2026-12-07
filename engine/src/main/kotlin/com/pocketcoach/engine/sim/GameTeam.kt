@@ -27,6 +27,14 @@ enum class SubMode(val label: String) {
     STARTERS("Starters in"),
 }
 
+/**
+ * How a computer head coach calls a game: his 4th-down [boldness] (null = the school's old built-in style), how often
+ * he runs trick plays and fakes, and whether he keeps scoring in a blowout. Set from his personality and any feud.
+ */
+class CoachStyle(val boldness: Double? = null, val trickiness: Double = 1.0, val noMercy: Boolean = false) {
+    companion object { val DEFAULT = CoachStyle() }
+}
+
 /** One team as it takes the field for a single game. */
 class GameTeam(
     val info: TeamInfo,
@@ -41,6 +49,8 @@ class GameTeam(
     var gamePlan: Set<GamePlanPoint> = emptySet(),
     /** -1 low, 0 OK, 1 high team chemistry (a fired-up opponent plays at +1). */
     var chemistry: Int = 0,
+    /** The computer head coach's habits (ignored for the user's own calls). */
+    val style: CoachStyle = CoachStyle.DEFAULT,
 ) {
     private val byId = players.associateBy { it.id }
 
@@ -91,7 +101,7 @@ class GameTeam(
      * [resting], depth, subs, [gamePlan] and [chemistry], so a what-if must never share them with the live game.
      */
     fun copyForSim(): GameTeam =
-        GameTeam(info, players, gameDepth.toMap(), offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry).also {
+        GameTeam(info, players, gameDepth.toMap(), offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry, style).also {
             it.resting = resting
             it.subModes.putAll(subModes)
         }

@@ -293,7 +293,7 @@ object ClinicLessons {
 
     private val replayAndStats = ClinicLesson(
         id = "replay_stats", chapter = ClinicChapter.GAME_DAY, title = "Replays, highlights and the box score",
-        summary = "Watch any play again, keep your best ones, and read the stats mid-game.",
+        summary = "Watch any play again, keep your best ones, and read the stats and your live win chance mid-game.",
         pages = listOf(
             ClinicPage(
                 "Instant replay",
@@ -323,6 +323,14 @@ object ClinicLessons {
                 )),
             ),
             ClinicPage(
+                "Live win chance",
+                listOf(
+                    "The Win % tab charts your chance of winning before every snap, like a TV broadcast. Above the middle line you're favored; below it, the other team is.",
+                    "It comes from the score, the time left, who has the ball and where (a 1st down at their 20 is worth far more than 3rd and long at your own 10), and how the teams matched up before kickoff. A lead counts for more as the clock runs down.",
+                    "Biggest swings lists the plays that moved your chance the most, with how far. Tap one with a ▶ to watch it again. The same tab is on the final screen.",
+                ),
+            ),
+            ClinicPage(
                 "Flags",
                 listOf(
                     "Teams draw about 6 accepted penalties a game, like real FBS teams. A foul that would only help the team that committed it (holding on a run that lost yards) is declined.",
@@ -344,6 +352,11 @@ object ClinicLessons {
                 "What happens to the clocks while you watch a replay mid-game?",
                 listOf("They keep running", "They stop", "Only the play clock runs"), 1,
                 "Both clocks stop during a replay, just like pausing.",
+            ),
+            ClinicQuestion(
+                "You lead by 3. Where is a lead worth the most on the win chart?",
+                listOf("Early in the 1st quarter", "At halftime", "Late in the 4th quarter"), 2,
+                "The less time the other team has to answer, the more a lead is worth.",
             ),
         ),
     )

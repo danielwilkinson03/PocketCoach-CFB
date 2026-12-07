@@ -240,6 +240,7 @@ private fun todoScreen(t: TodoTarget): Screen = when (t) {
     TodoTarget.CALL_SHEET -> Screen.CallSheet(Screen.Hub())
     TodoTarget.PRESS -> Screen.Press
     TodoTarget.STORYLINES -> Screen.Storylines
+    TodoTarget.ATHLETIC_DIRECTOR -> Screen.AthleticDirector
 }
 
 // ---------------------------------------------------------------- sim ahead

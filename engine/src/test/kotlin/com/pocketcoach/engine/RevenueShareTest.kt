@@ -81,13 +81,13 @@ class RevenueShareTest {
         val p = st.prospects.first { it.stars == 5 && it.committedTo == null && c.userTeamId !in it.offers }
         val limit = RevenueShare.nilGoLimitK(c, p)
         // Too much booster money: NIL Go refuses.
-        val msg = Recruiting.act(c, p, RecruitAction.OFFER, limit + 50, 0)
+        val msg = Recruiting.act(c, p, RecruitAction.OFFER, limit + 50, revOfferK = 0)
         assertTrue(msg.startsWith("NIL Go") || msg.startsWith("Not enough NIL"), msg)
         // School pay over next season's room is refused too.
         val room = RevenueShare.nextRoomK(c)
-        assertTrue(Recruiting.act(c, p, RecruitAction.OFFER, 0, room + 1).startsWith("Not enough revenue-share room"))
+        assertTrue(Recruiting.act(c, p, RecruitAction.OFFER, 0, revOfferK = room + 1).startsWith("Not enough revenue-share room"))
         // A legal split counts against next season's room.
-        Recruiting.act(c, p, RecruitAction.OFFER, 0, 600)
+        Recruiting.act(c, p, RecruitAction.OFFER, 0, revOfferK = 600)
         assertEquals(600, p.userRev)
         assertEquals(room - 600, RevenueShare.nextRoomK(c))
         // The staff split fits both limits.
@@ -103,7 +103,7 @@ class RevenueShareTest {
         st.staffHandlesRecruiting = false
         st.hoursLeft = 500
         val p = st.prospects.first { it.committedTo == null && c.userTeamId !in it.offers }
-        Recruiting.act(c, p, RecruitAction.OFFER, 0, 400)
+        Recruiting.act(c, p, RecruitAction.OFFER, 0, revOfferK = 400)
         p.committedTo = c.userTeamId
         p.signed = true
         // A raise for a returning player is paid from next season's revenue share.

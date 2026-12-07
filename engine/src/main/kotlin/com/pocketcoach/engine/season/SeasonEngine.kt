@@ -625,7 +625,7 @@ object SeasonEngine {
             val action = if (c.userTeamId !in target.offers) RecruitAction.OFFER else RecruitAction.CALL
             if (Recruiting.canAct(c, target, action) != null) break
             val money = if (action == RecruitAction.OFFER) Recruiting.staffNil(c, target) ?: break else null
-            Recruiting.act(c, target, action, money?.second, money?.first)
+            Recruiting.act(c, target, action, money?.second, revOfferK = money?.first)
         }
     }
 

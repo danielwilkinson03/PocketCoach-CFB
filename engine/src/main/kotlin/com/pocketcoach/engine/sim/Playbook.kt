@@ -125,6 +125,8 @@ data class OffPlay(
     val motion: PreSnapMotion? = null,
     /** Custom plays: a run fake before the throw (plays from the playbook use the PLAY_ACTION concept instead). */
     val playAction: Boolean = false,
+    /** Receivers hot-routed at the line (see [PreSnap.withHotRoutes]): a quick one is thrown on time against pressure. */
+    val hot: Set<String> = emptySet(),
 ) {
     val isPass get() = run == null
     val isCustom get() = id.startsWith(CustomPlays.OFF_PREFIX)

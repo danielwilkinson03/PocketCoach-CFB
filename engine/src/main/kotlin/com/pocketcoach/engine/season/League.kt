@@ -436,10 +436,7 @@ object League {
                 }
             }
             val dev = (prog.coach - 60) / 18.0
-            // Summer conditioning: computer teams run the strength staff's usual plan (the same default your team gets).
-            val summerRng = Random(mix(c.worldSeed xor t.id.hashCode().toLong(), c.season * 2_003L + 91))
-            val next = staying.map { grow(it, dev, rng) }
-                .map { Conditioning.condition(it, Conditioning.staffPick(it.position.group), 1.0, summerRng) }.toMutableList()
+            val next = staying.map { grow(it, dev, rng) }.toMutableList()
             st?.prospects.orEmpty().filter { it.transfer && it.committedTo == t.id && it.fromTeam != t.id }.forEach { next += it.player.copy(devTraitRevealed = false) }
             next += prog.signees
             // Walk-ons fill any position below its minimum (two kickers, two punters).

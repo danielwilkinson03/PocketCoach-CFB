@@ -29,7 +29,7 @@ enum class Motive(val label: String, val short: String) {
     PRO_PIPELINE("NFL pipeline", "NFL"),
 }
 
-/** Where a recruit is coming from. Added in save v17; older prospects are high schoolers. */
+/** Where a recruit is coming from. Added in save v18; older prospects are high schoolers. */
 @Serializable
 enum class RecruitOrigin(val label: String) {
     HIGH_SCHOOL("High school"),
@@ -76,7 +76,7 @@ class Prospect(
     var signedEarly: Boolean = false,
     /** You asked him to enroll early: 0 not asked, 1 he said yes, 2 he said no. Save v15. */
     var earlyAsk: Int = 0,
-    /** Save v17: junior college or international recruits. */
+    /** Save v18: junior college or international recruits. */
     val origin: RecruitOrigin = RecruitOrigin.HIGH_SCHOOL,
     /** The junior college ("Hutchinson CC (KS)") or the pathway or academy ("ProKick Australia"). */
     val fromSchool: String = "",
@@ -201,7 +201,7 @@ class RecruitingState(
     val raises: MutableList<RaiseRequest> = mutableListOf(),
     val departing: MutableList<Int> = mutableListOf(),
     var nextId: Int = 1,
-    /** Save v17: this cycle's junior college and international prospects have been added. */
+    /** Save v18: this cycle's junior college and international prospects have been added. */
     var extrasAdded: Boolean = false,
 )
 
@@ -221,7 +221,7 @@ object Recruiting {
     fun state(c: Career): RecruitingState {
         val r = c.recruiting
         if (r != null && r.season == c.season) {
-            // A save from before v17: add this cycle's JUCO and international prospects if the class is still open.
+            // A save from before v18: add this cycle's JUCO and international prospects if the class is still open.
             if (!r.extrasAdded) {
                 r.extrasAdded = true
                 if (!r.earlySigningDone && r.portalStage == PortalStage.CLOSED) addExtras(c, r)

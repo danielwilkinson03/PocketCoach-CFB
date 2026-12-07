@@ -75,9 +75,11 @@ class YearbookPage(
     val grade: Int = -1,
     val games: List<YearbookGame> = emptyList(),
     val stars: List<YearbookStar> = emptyList(),
-    /** Awards and honors for the team and its coaches. */
+    /**
+     * Awards and honors for the team and its coaches, and rivalry trophies won or kept. Not saved with the page: the
+     * season's awards and the trophy case are already in the save, so [Scrapbook.pages] fills these in when read.
+     */
     val awards: List<String> = emptyList(),
-    /** Rivalry trophies won or kept. */
     val trophies: List<String> = emptyList(),
     /** School and national records set. */
     val records: List<String> = emptyList(),
@@ -184,8 +186,7 @@ object Scrapbook {
             confWins = ts.confWins, confLosses = ts.confLosses, finalRank = ts.rank.takeIf { it in 1..25 } ?: 0,
             pointsFor = ts.pointsFor, pointsAgainst = ts.pointsAgainst, finish = finish,
             headline = headline, story = story, grade = rec?.grade ?: -1, games = games,
-            stars = stars(c, teamId), awards = awards(c, c.season, teamId),
-            trophies = trophies(c, c.season, teamId), records = records(c, c.season, teamId),
+            stars = stars(c, teamId), records = records(c, c.season, teamId),
             signature = state(c).bestPlay?.takeIf { it.season == c.season },
         )
     }
@@ -305,15 +306,23 @@ object Scrapbook {
             "${if (t.won) "Won back" else "Kept"} the ${t.trophy.removePrefix("The ")}, ${t.score} vs ${c.info(t.opponentId).school}"
         }
 
-    private fun records(c: Career, season: Int, teamId: String): List<String> =
-        Honors.state(c).records.filter { it.years == "$season" && it.holderTeam == teamId && (it.book == teamId || it.book == RecordMark.FBS) }
+    /**
+     * National records, and school records once the school's book has an earlier season to beat (books start empty
+     * with the career, so everything in the first season would "set a record"). At most six, national first.
+     */
+    private fun records(c: Career, season: Int, teamId: String): List<String> {
+        val firstBook = Honors.state(c).seasons.minOfOrNull { it.season } ?: season
+        return Honors.state(c).records.filter {
+            it.years == "$season" && it.holderTeam == teamId && (it.book == RecordMark.FBS || (it.book == teamId && season > firstBook))
+        }
             .sortedBy { if (it.book == RecordMark.FBS) 0 else 1 }
             .map { m ->
                 val what = m.stat?.amount(m.value) ?: "${m.value} ${m.teamStat?.label?.lowercase() ?: ""}".trim()
                 val book = if (m.book == RecordMark.FBS) "National record" else "School record"
                 val who = if (m.teamStat != null) "" else "${m.holder}, "
                 "$book (${m.scope.label.lowercase()}): $who$what" + if (m.detail.isNotEmpty()) " (${m.detail})" else ""
-            }.distinct()
+            }.distinct().take(6)
+    }
 
     // ---------- the scrapbook ----------
 
@@ -340,8 +349,17 @@ object Scrapbook {
                 records = records(c, h.season, h.teamId), partial = true,
             )
         }
-        return (st.pages + old).sortedByDescending { it.season }
+        return (st.pages.map { withHonors(c, it) } + old).sortedByDescending { it.season }
     }
+
+    /** A saved page with its awards and trophies filled in from the season's honors and the trophy case. */
+    private fun withHonors(c: Career, p: YearbookPage) = YearbookPage(
+        season = p.season, teamId = p.teamId, role = p.role, wins = p.wins, losses = p.losses, confWins = p.confWins,
+        confLosses = p.confLosses, finalRank = p.finalRank, pointsFor = p.pointsFor, pointsAgainst = p.pointsAgainst,
+        finish = p.finish, headline = p.headline, story = p.story, grade = p.grade, games = p.games, stars = p.stars,
+        awards = p.awards.ifEmpty { awards(c, p.season, p.teamId) }, trophies = p.trophies.ifEmpty { trophies(c, p.season, p.teamId) },
+        records = p.records, signature = p.signature, partial = p.partial,
+    )
 
     /** Won the conference that season (title game win, or the "Conference champion" finish on older pages). */
     fun confTitle(c: Career, p: YearbookPage): Boolean =

@@ -47,6 +47,14 @@ object DataPackLoader {
     private val programCache by lazy { text("programs.json")?.let { json.decodeFromString(PackPrograms.serializer(), it) } }
 
     fun load(): DataPack = packCache
+
+    private val originsCache by lazy {
+        text("recruit_origins.json")?.let { json.decodeFromString(com.pocketcoach.engine.model.RecruitOriginsPack.serializer(), it) }
+            ?: com.pocketcoach.engine.model.RecruitOriginsPack(jucoPerCycle = 0, kickingPerCycle = 0, internationalPerCycle = 0)
+    }
+
+    /** Junior colleges, the punting academy and international pathways (recruit_origins.json). */
+    fun recruitOrigins(): com.pocketcoach.engine.model.RecruitOriginsPack = originsCache
     fun venues(): List<VenueInfo> = venueCache
     /** A stadium by name ("Sanford Stadium"), or the main stadium in a city as a fallback. */
     fun venue(name: String, city: String = ""): VenueInfo? =

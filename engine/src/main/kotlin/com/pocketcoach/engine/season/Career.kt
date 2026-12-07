@@ -100,7 +100,7 @@ class WeekPrep(
     var lockerSet: Boolean = false,
     /** This week's practice has been run (growth and injury rolls happen once a week). New in save v12, defaults off. */
     var practiceApplied: Boolean = false,
-    /** Film room answers this week, one per clip in [FilmRoom.clips] order (-1 = skipped). New in save v14, defaults empty. */
+    /** Film room answers this week, one per clip in [FilmRoom.clips] order (-1 = skipped). New in save v15, defaults empty. */
     var film: MutableList<Int> = mutableListOf(),
 ) {
     companion object {
@@ -261,6 +261,8 @@ class Career(
     var honors: HonorsState = HonorsState(),
     /** Your contract, career earnings and any extension on the table (save version 13+; built on first use). */
     var contracts: ContractState = ContractState(),
+    /** Homecoming, color-out and pregame-show picks for this season (save version 14+). */
+    var atmosphere: AtmosphereState = AtmosphereState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -274,7 +276,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 14
+        const val CURRENT_SAVE_VERSION = 15
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

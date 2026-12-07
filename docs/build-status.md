@@ -4,8 +4,18 @@ What the current test build includes, what is simplified or stubbed, and what co
 Update this file whenever a feature lands or a stub is replaced.
 
 ## Film room (December 2026)
-- **Opponent film room** before every game (Week screen and Game plan): 6 clips of the opponent's favorite calls by down and distance, each with one easy question (formation, kind of play, coverage, deep safeties) and a short lesson after. Right answers give a small edge in the game when they use those calls. New clinic lesson "The film room". Save format version 14 (older saves load with no film studied).
+- **Opponent film room** before every game (Week screen and Game plan): 6 clips of the opponent's favorite calls by down and distance, each with one easy question (formation, kind of play, coverage, deep safeties) and a short lesson after. Right answers give a small edge in the game when they use those calls. New clinic lesson "The film room". Save format version 15 (older saves load with no film studied).
 - Simplified: clips show a still pre-snap picture and the play art, not an animated replay; computer opponents don't watch film on you (they already learn your tendencies during games).
+
+## Big-game atmosphere (December 2026)
+- **Saturday Countdown goes on the road**: every week the show broadcasts live from the biggest game's campus, announced in the news. The preview show opens with a "Live from ..." segment with fan signs and a guest picker (a real Heisman winner from that school).
+- **Prime time**: the show's game is moved to a night kickoff when both teams are ranked or it's a rivalry.
+- **Blackouts, whiteouts and color-outs**: one home game a season per school, named from its colors. The head coach can move it once a season from the week card.
+- **Homecoming**: one mid-season home game per school.
+- All of them make the home crowd louder (shown under Stadium pulse and on the week card and schedule), lift official visits that week, and a few results carry small rewards (homecoming donation, a win on national TV).
+- Stadium upgrades were already feeding crowd noise and still do.
+- Save format version 14 (older saves load). A game left half-finished in an older build restarts from kickoff.
+- Simplified: computer-vs-computer games don't simulate crowd noise (only their scores), so atmosphere only changes your own games.
 
 ## Coach contracts and buyouts (December 2026)
 - **Contracts** for every job: salary at real 2025 market rates, years, guaranteed money if fired, a buyout to leave. Career tab shows the deal and career earnings.

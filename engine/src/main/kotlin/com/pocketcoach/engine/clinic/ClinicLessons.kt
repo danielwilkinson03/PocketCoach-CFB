@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, filmRoom, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, contracts, nflDraft, honors,
+            week, filmRoom, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, nilPortal, facilities, media, career, contracts, nflDraft, honors,
         )
     }
 
@@ -1227,6 +1227,61 @@ object ClinicLessons {
                 "What happens to your hot seat when you lose a rivalry game?",
                 listOf("Nothing extra", "It heats up more than a normal loss", "It cools down"), 1,
                 "Fans and boosters care most about the rival. A rivalry loss adds extra heat; a win takes some off.",
+            ),
+        ),
+    )
+
+    private val bigGames = ClinicLesson(
+        id = "big_game_atmosphere", chapter = ClinicChapter.WEEK, title = "Big games: the show, prime time, blackouts, homecoming",
+        summary = "Some Saturdays the whole stadium shows up early.",
+        pages = listOf(
+            ClinicPage(
+                "Saturday Countdown comes to town",
+                listOf(
+                    "Every week the Saturday Countdown show broadcasts live from the campus of the biggest game: two ranked teams, a rivalry, a playoff game. The pick is announced in the news at the start of the week and never changes.",
+                    "When the show is on a campus, the home crowd is louder. If both teams are ranked (or it's a rivalry) the network moves the kickoff to prime time, and night games are louder still.",
+                    "Win on the show's stage and your hot seat cools a little and the locker room gets a lift.",
+                ),
+            ),
+            ClinicPage(
+                "Blackouts and color-outs",
+                listOf(
+                    "Each school asks its fans to wear one color for one home game a season: a Blackout, a Whiteout, an Orange-out, depending on the school's colors. It's usually the biggest home game on the schedule.",
+                    "As head coach you can move your school's color-out to a different home game once a season, from the week card.",
+                    "A color-out makes the home crowd louder, so on the road expect more false starts and use the silent count.",
+                ),
+            ),
+            ClinicPage(
+                "Homecoming",
+                listOf(
+                    "Every school has one homecoming game, usually a mid-season conference game against a team it expects to beat.",
+                    "The crowd is a little louder. Win your homecoming game and the alumni give to the facilities fund; lose it and your hot seat warms a little.",
+                ),
+            ),
+            ClinicPage(
+                "Recruits notice",
+                listOf(
+                    "An official visit during a home game counts for more when the stadium is rocking: the show on campus, a color-out, prime time and homecoming all help.",
+                    "Stadium upgrades from the Facilities screen make your home crowd louder every week, on top of all of this.",
+                ),
+                Table(listOf(
+                    "Show on campus" to "Louder crowd, visits count about 10% more",
+                    "Color-out" to "Louder crowd, visits about 6% more",
+                    "Prime time" to "Night-game crowd, visits about 4% more",
+                    "Homecoming" to "A bit louder, alumni donation after a win",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You're the head coach. How often can you move your school's blackout to another home game?",
+                listOf("Every week", "Once a season", "Never"), 1,
+                "The athletic department lets the head coach move the color-out once a season.",
+            ),
+            ClinicQuestion(
+                "When is the best week to bring a recruit on an official visit?",
+                listOf("A road game", "A home game with the show on campus", "A bye week"), 1,
+                "A packed, loud home stadium sells the school, and the national show on campus helps most.",
             ),
         ),
     )

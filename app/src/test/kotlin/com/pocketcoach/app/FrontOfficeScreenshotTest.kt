@@ -126,8 +126,6 @@ class FrontOfficeScreenshotTest {
         }
     }
 
-    /** The coach-headset launcher icon in a spread of school colors. */
-    @OptIn(ExperimentalLayoutApi::class)
     /** A finished season's yearbook page (Georgia, quick-simmed). */
     @Test
     fun yearbookPage() {
@@ -151,6 +149,8 @@ class FrontOfficeScreenshotTest {
         }
     }
 
+    /** The coach-headset launcher icon in a spread of school colors. */
+    @OptIn(ExperimentalLayoutApi::class)
     @Test
     fun appIcons() {
         val teams = DataPackLoader.load().teams.sortedByDescending { it.overall }.take(30)

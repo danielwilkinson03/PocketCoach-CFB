@@ -480,10 +480,12 @@ object Pros {
         fun n(x: Double) = max(0, (x * (1 + gauss(rng) * 0.12)).roundToInt())
         return when (p.position) {
             Position.QB -> {
-                val att = n(part * 560 + 4)
+                // A full-season starter throws at least ~480 times (real NFL starters: 500-650), and yards follow from
+                // attempts and yards per attempt without a second round of noise (which made 2,400-yard 17-game seasons).
+                val att = n(part * 560 + 4).coerceAtLeast((part * 480).roundToInt())
                 val pct = (0.60 + 0.06 * q + gauss(rng) * 0.015).coerceIn(0.5, 0.74)
-                val ypa = 6.5 + 1.3 * q + gauss(rng) * 0.35
-                listOf(n(att * ypa), n(att * (0.034 + 0.02 * q)), n(att * (0.028 - 0.01 * q).coerceAtLeast(0.012)), if (att > 0) (pct * 1000).roundToInt() else 0)
+                val ypa = (6.5 + 1.3 * q + gauss(rng) * 0.35).coerceAtLeast(5.6)
+                listOf((att * ypa).roundToInt(), n(att * (0.034 + 0.02 * q)), n(att * (0.028 - 0.01 * q).coerceAtLeast(0.012)), if (att > 0) (pct * 1000).roundToInt() else 0)
             }
             Position.RB -> {
                 val car = part * 270 + 6

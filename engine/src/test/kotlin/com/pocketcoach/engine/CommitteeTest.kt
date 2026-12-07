@@ -129,10 +129,10 @@ class CommitteeTest {
         assertEquals(Committee.latest(c)!!.entries.map { it.teamId + it.reason }, Committee.latest(back)!!.entries.map { it.teamId + it.reason })
         assertTrue(back.committee.unseen)
 
-        // A version 23 save (the version just before the committee): same career, no "committee" field.
+        // A version 24 save (the version just before the committee): same career, no "committee" field.
         val v15 = kotlinx.serialization.json.Json.parseToJsonElement(SaveCodec.encode(c)).let { el ->
             val o = el as kotlinx.serialization.json.JsonObject
-            kotlinx.serialization.json.JsonObject(o - "committee" + ("saveVersion" to kotlinx.serialization.json.JsonPrimitive(23)))
+            kotlinx.serialization.json.JsonObject(o - "committee" + ("saveVersion" to kotlinx.serialization.json.JsonPrimitive(24)))
         }.toString()
         val mid = SaveCodec.decode(v15)
         assertEquals(Career.CURRENT_SAVE_VERSION, mid.saveVersion)

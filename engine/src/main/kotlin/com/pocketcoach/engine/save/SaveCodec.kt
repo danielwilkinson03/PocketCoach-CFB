@@ -87,7 +87,9 @@ object SaveCodec {
         // 22 -> 23: junior college and international recruits (Prospect.origin and friends default to a high
         // schooler). If this cycle's class is still open, its JUCO and international prospects are added on first use.
         { it },
-        // 23 -> 24: the playoff selection committee's weekly rankings ("committee" starts empty; a season in progress
+        // 23 -> 24: job interviews. Offers already in the save have no "status" and default to firm offers.
+        { it },
+        // 24 -> 25: the playoff selection committee's weekly rankings ("committee" starts empty; a season in progress
         // gets its first committee ranking at the next release week, and the playoff is picked from the final one).
         { it },
     )

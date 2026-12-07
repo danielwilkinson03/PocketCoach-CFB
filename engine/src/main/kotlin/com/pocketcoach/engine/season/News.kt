@@ -282,6 +282,22 @@ object News {
         post(c, c.week, NewsCategory.RIVALRY, headline, body, listOf(g.homeId, g.awayId).filter { it != "fcs" }, big = g.involves(c.userTeamId))
     }
 
+    /** Saturday Countdown announces where it will broadcast live this week. */
+    fun showSite(c: Career, g: ScheduledGame, primeTime: Boolean) {
+        if (!once(c, "show:${c.season}:${g.week}")) return
+        val ranks = currentRanks(c)
+        val place = if (g.neutral) venueName(g.venue).ifBlank { g.city.ifBlank { "the ${g.label.ifBlank { "big game" }}" } }
+            else c.info(g.homeId).city.ifBlank { teamName(c, g.homeId, g) }
+        val game = "${ranked(c, g.awayId, ranks, g)} ${if (g.neutral) "vs." else "at"} ${ranked(c, g.homeId, ranks, g)}"
+        val body = buildString {
+            append("Saturday Countdown will broadcast live from $place before $game")
+            append(if (g.label.isNotBlank()) " in the ${g.label}." else if (g.rivalry.isNotBlank()) " in the ${g.rivalry}." else ".")
+            if (primeTime) append(" The network has moved the kickoff to prime time.")
+            if (!g.neutral) append(" Expect a packed, rowdy crowd from sunrise on.")
+        }
+        post(c, g.week, NewsCategory.TOP, "Saturday Countdown heads to $place for $game", body, listOf(g.homeId, g.awayId).filter { it != "fcs" }, big = g.involves(c.userTeamId))
+    }
+
     /** A story from the NFL side (Super Bowl, early entries, draft night), written once per key. */
     fun nflStory(c: Career, key: String, headline: String, body: String, teams: List<String>, big: Boolean = false) {
         if (!once(c, "nfl:${c.season}:$key")) return
@@ -561,6 +577,10 @@ object News {
             if (userGame != null) add(ShowLine(Analyst.HOST, "And we'll break down ${ranked(c, c.userTeamId, ranks)} against ${ranked(c, userGame.opponentOf(c.userTeamId), ranks, userGame)}."))
         })
 
+        // 1b. Live on campus: the show's site this week, the crowd behind the set, signs and the guest picker.
+        val site = Atmosphere.showGame(c)?.takeIf { !it.played }
+        if (site != null) segs += campusSegment(c, site, ranks, rng)
+
         // 2. Last week in review.
         val last = c.desk.stories.filter { it.season == c.season && it.week == c.week - 1 }.sortedByDescending { it.big }.take(4)
         if (last.isNotEmpty()) {
@@ -692,6 +712,45 @@ object News {
         })
 
         return PreviewShow("Saturday Countdown", "$label · ${c.season}", segs)
+    }
+
+    /** The show is live from this game's campus (or the neutral site): crowd, signs, the guest picker. */
+    private fun campusSegment(c: Career, g: ScheduledGame, ranks: Map<String, Int>, rng: Random): ShowSegment {
+        val big = Atmosphere.forGame(c, g)
+        val home = c.info(g.homeId)
+        val place = if (g.neutral) venueName(g.venue).ifBlank { g.city.ifBlank { "the ${g.label}" } } else home.city.ifBlank { home.school }
+        val m = matchup(c, g)
+        val guestHost = if (g.neutral) null else g.homeId
+        val heis = guestHost?.let { id -> Honors.history.heisman.filter { it.teamId == id && it.year >= 1985 } }.orEmpty()
+        val guest = heis.takeIf { it.isNotEmpty() }?.let { it[rng.nextInt(it.size)] }
+        val fans = if (g.neutral) "both fan bases" else "${home.school} fans"
+        val abbrH = home.abbr.ifBlank { home.school }
+        val abbrA = c.info(g.awayId).abbr.ifBlank { teamName(c, g.awayId, g) }
+        val signs = listOf(
+            "\"$abbrH > YOUR GPA\"",
+            "\"I SKIPPED MY OWN WEDDING FOR THIS\"",
+            "\"$abbrA: PLEASE READ THE DEFENSE\"",
+            "\"MOM, SEND MONEY. GO ${home.nickname.uppercase().ifBlank { abbrH }}\"",
+            "\"RACHEL'S MODEL CAN'T MEASURE HEART\"",
+            "\"COACH LOU, PICK US AND I'LL NAME MY DOG AFTER YOU\"",
+        ).shuffled(rng).take(2)
+        val lines = buildList {
+            add(ShowLine(Analyst.HOST, "We are live this morning from $place for ${ranked(c, g.awayId, ranks, g)} ${if (g.neutral) "against" else "at"} ${ranked(c, g.homeId, ranks, g)}, and $fans have been here since before sunrise."))
+            if (big.primeTime) add(ShowLine(null, "Kickoff moved to prime time for a national TV audience"))
+            if (big.colorOut.isNotBlank()) add(ShowLine(Analyst.TRE, "And it's a ${big.colorOut.lowercase()} tonight. Every seat, one color. I played in one of these. You can't hear yourself think on that sideline."))
+            if (big.homecoming) add(ShowLine(Analyst.LOU, "It's homecoming weekend too. The alumni are back, the tailgates started Thursday, and nobody here wants to go home unhappy."))
+            add(ShowLine(null, "Signs in the crowd: ${signs.joinToString("  ·  ")}"))
+            add(ShowLine(Analyst.RACHEL, "For the record, home teams with a crowd like this pick up about a field goal's worth of edge in my numbers. Visitors: practice that silent count."))
+            if (guest != null) {
+                val pick = if (rng.nextDouble() < 0.85) g.homeId else m.favId
+                add(ShowLine(Analyst.HOST, "Our guest picker this week is ${guest.year} Heisman Trophy winner ${guest.name}. Welcome home."))
+                add(ShowLine(null, "${guest.name} picks ${teamName(c, pick, g)}. The crowd goes wild."))
+            } else if (!g.neutral) {
+                add(ShowLine(Analyst.HOST, "Our guest picker is the ${home.school} student body president, who has been told the whole country is watching."))
+                add(ShowLine(null, "Guest picker takes ${teamName(c, g.homeId, g)}. Of course."))
+            }
+        }
+        return ShowSegment("Live from $place", "ON CAMPUS", lines)
     }
 
     private fun upsetReason(c: Career, m: Matchup): String {

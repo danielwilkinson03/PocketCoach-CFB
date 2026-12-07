@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
+            week, newsDesk, shortcuts, rivalries, uniforms, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
         )
     }
 
@@ -1179,6 +1179,47 @@ object ClinicLessons {
                 "What happens to your hot seat when you lose a rivalry game?",
                 listOf("Nothing extra", "It heats up more than a normal loss", "It cools down"), 1,
                 "Fans and boosters care most about the rival. A rivalry loss adds extra heat; a win takes some off.",
+            ),
+        ),
+    )
+
+    private val uniforms = ClinicLesson(
+        id = "uniforms", chapter = ClinicChapter.WEEK, title = "Uniforms",
+        summary = "Pick your look before every game.",
+        pages = listOf(
+            ClinicPage(
+                "Your school's real looks",
+                listOf(
+                    "Every school has its real uniform sets: the usual home and road looks plus real alternates like blackouts, throwbacks and tribute uniforms. Some schools, like Oregon, have many. Others, like Penn State and Alabama, wear the same look nearly every week.",
+                    "Choose your set on the Game day screen before kickoff. The players on the field wear it: each dot is filled with the jersey color, ringed in the helmet color, with the numbers in the jersey's number color.",
+                ),
+            ),
+            ClinicPage(
+                "Who picks first",
+                listOf(
+                    "College rules say the visitors wear white unless the home team agrees otherwise, so the home team always picks first.",
+                    "On the road you see what the home team is wearing, and any set of yours that is too close to their jerseys is off limits. At LSU, who wear white at home, you wear color.",
+                    "At home you pick anything, and the visitors change to fit you.",
+                ),
+            ),
+            ClinicPage(
+                "Recruits notice",
+                listOf(
+                    "Kids love a fresh look. Wearing an alternate at home gives recruits a small boost of interest, mostly the ones on your board.",
+                    "Wear the same alternate week after week and it stops being news: it only counts if you haven't worn it in your last three games that season. Looks never change how a play goes.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You're the visitor and the home team is in dark jerseys. Which of your sets can you wear?",
+                listOf("Anything you like", "Only sets that contrast with their jerseys", "Only your home set"), 1,
+                "The home team picks first. Visitors must wear jerseys that clearly contrast, usually white.",
+            ),
+            ClinicQuestion(
+                "When does a uniform help recruiting?",
+                listOf("Every game", "A fresh alternate worn at home", "Only in bowl games"), 1,
+                "Recruits notice an alternate at home that you haven't worn in your last three games.",
             ),
         ),
     )

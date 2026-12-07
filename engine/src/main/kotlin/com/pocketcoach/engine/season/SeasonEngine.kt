@@ -171,7 +171,7 @@ object SeasonEngine {
     }
 
     /** Build the setup for this week's game for the user. */
-    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays, separateAnimRng: Boolean = true): GameSetup {
+    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays, separateAnimRng: Boolean = true, uniform: Int = -1): GameSetup {
         val game = c.userGameThisWeek() ?: error("No game this week")
         val userHome = game.homeId == c.userTeamId
         val me = userGameTeam(c, c.prep.gamePlan)
@@ -199,6 +199,7 @@ object SeasonEngine {
             userFilm = if (scouting) c.userFilm else null,
             customPlays = playbook,
             separateAnimRng = separateAnimRng,
+            uniforms = UniformDay.matchup(c, game, uniform),
         )
     }
 
@@ -209,9 +210,13 @@ object SeasonEngine {
     const val TEAM_RULES = 2
 
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
-    fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {
-        val sim = GameSim(gameSetup(c, mode, hcOffense, hcDefense))
-        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION, playbook = c.customPlays, separateAnimRng = true, teams = TEAM_RULES)
+    fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, uniform: Int = -1): GameSim {
+        val setup = gameSetup(c, mode, hcOffense, hcDefense, uniform = uniform)
+        val sim = GameSim(setup)
+        val game = c.userGameThisWeek()!!
+        val mine = if (game.homeId == c.userTeamId) setup.uniforms!!.home else setup.uniforms!!.away
+        UniformDay.recordWorn(c, game, mine)
+        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION, playbook = c.customPlays, separateAnimRng = true, teams = TEAM_RULES, uniform = mine.index)
         return sim
     }
 
@@ -220,7 +225,7 @@ object SeasonEngine {
         val log = c.liveGame ?: return null
         if (log.season != c.season || log.week != c.week || c.userGameThisWeek() == null) { c.liveGame = null; return null }
         if (log.rules != GameSim.RULES_VERSION || log.teams != TEAM_RULES) { c.liveGame = null; return null }
-        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays, log.separateAnimRng), log.actions) }.getOrNull()
+        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays, log.separateAnimRng, log.uniform), log.actions) }.getOrNull()
     }
 
     /** Copy the game's inputs into the save (call after each snap, before autosaving). */

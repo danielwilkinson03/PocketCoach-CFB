@@ -68,6 +68,9 @@ class ReplayItem(
     /** Builds the clip to keep when the star is tapped (null = can't be starred here). */
     val clip: (() -> Clip)? = null,
     val clipId: Long = -1,
+    /** Uniforms worn, when known (live games); saved highlights show plain team colors. */
+    val offKit: com.pocketcoach.engine.model.Uniform? = null,
+    val defKit: com.pocketcoach.engine.model.Uniform? = null,
 )
 
 fun replayItemOf(r: PlayRecord, sim: GameSim, clip: (() -> Clip)?, clipId: Long): ReplayItem? {
@@ -79,6 +82,7 @@ fun replayItemOf(r: PlayRecord, sim: GameSim, clip: (() -> Clip)?, clipId: Long)
         title = if (r.highlightScore >= 30) Clip.headline(r, off.school, def.school) else "${off.abbr} ball",
         detail = "${r.period} ${GameSim.fmtClock(r.clock)} · ${r.situation}",
         text = r.text, clip = clip, clipId = clipId,
+        offKit = sim.kit(r.offense), defKit = sim.kit(r.offense.other()),
     )
 }
 
@@ -131,6 +135,7 @@ fun ReplayViewer(item: ReplayItem, starred: Boolean?, onStar: () -> Unit, onClos
                 a.tracks.map { tr -> Dot(tr.label, tr.offense, lerpP(tr.points[i], tr.points[j], f), tr.highlight) },
                 lerpP(a.ball[i], a.ball[j], f), item.ballOn, a.firstDownY,
                 teamColor(item.offense.primaryColor), teamColor(item.defense.primaryColor), item.home, item.offenseIsHome,
+                offKit = item.offKit, defKit = item.defKit,
             )
             if (speed < 1f) {
                 Text(

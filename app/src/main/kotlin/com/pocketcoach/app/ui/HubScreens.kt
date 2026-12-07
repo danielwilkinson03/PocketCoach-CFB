@@ -738,6 +738,8 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
         }
         SectionLabel("Sound and vibration")
         SoundCard(vm)
+        Gap(8.dp)
+        SoundLinks(vm, Screen.Hub(HubTab.CAREER))
         SectionLabel("Daily reminder")
         ReminderCard(vm)
         SectionLabel("Text and colors")

@@ -1,1 +1,1 @@
-Screenshots from cfb14498377d4198adfcfd36216a3c46ffdad3f1
+Screenshots from 24477f4f78f6cc1e8c3ca22835e8f09d75c7a92a

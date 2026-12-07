@@ -473,11 +473,9 @@ object League {
                 val pos = RosterGen.rosterTarget.keys.maxByOrNull { RosterGen.rosterTarget[it]!! * 1.05 - next.count { p -> p.position == it } } ?: break
                 next += walkOnAt(pos)
             }
-            // Over the limit: release the players with the least future (a raw freshman's upside counts), not simply
-            // the lowest-rated, which would always be the newest class.
             while (next.size > MAX_ROSTER) {
-                val cut = next.filter { p -> next.count { it.position == p.position } > (RosterGen.rosterTarget[p.position] ?: 0) }.minByOrNull { grade(it) }
-                    ?: next.filter { p -> next.count { it.position == p.position } > (RosterGen.rosterShape[p.position] ?: 0) }.minByOrNull { grade(it) } ?: break
+                val cut = next.filter { p -> next.count { it.position == p.position } > (RosterGen.rosterTarget[p.position] ?: 0) }.minByOrNull { it.overall }
+                    ?: next.filter { p -> next.count { it.position == p.position } > (RosterGen.rosterShape[p.position] ?: 0) }.minByOrNull { it.overall } ?: break
                 next.remove(cut)
             }
             prog.players = next.map { it.copy(id = lg.nextId++, energy = 100, injuryWeeks = 0, startStreak = 0, morale = com.pocketcoach.engine.model.Morale.NEUTRAL) }

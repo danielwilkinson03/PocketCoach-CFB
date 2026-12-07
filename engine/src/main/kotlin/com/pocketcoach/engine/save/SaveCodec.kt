@@ -3,6 +3,8 @@ package com.pocketcoach.engine.save
 import com.pocketcoach.engine.season.Career
 import com.pocketcoach.engine.season.PositionCoaches
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.int
@@ -60,10 +62,28 @@ object SaveCodec {
         // 13 -> 14: big-game atmosphere (homecoming, color-outs, the pregame show's campus each week). Starts empty
         // and is filled in the first time a week is looked at.
         { it },
-        // 14 -> 15: position coaches (Career.positionCoaches, positionPool). Empty in old saves; [decode] hires a
+        // 14 -> 15: early enrollees. A save made between the early signing period and national signing day marks its
+        // signed high school recruits as December signees, so the ones who planned to enroll early join spring practice.
+        ::markDecemberSignees,
+        // 15 -> 16: position coaches (Career.positionCoaches, positionPool). Empty in old saves; [decode] hires a
         // staff that fits the budget, so the game keeps going with a typical staff.
         { it },
     )
+
+    private fun markDecemberSignees(obj: JsonObject): JsonObject {
+        val rec = obj["recruiting"] as? JsonObject ?: return obj
+        val early = rec["earlySigningDone"]?.jsonPrimitive?.booleanOrNull == true
+        val late = rec["signingDayDone"]?.jsonPrimitive?.booleanOrNull == true
+        if (!early || late) return obj
+        val prospects = rec["prospects"] as? JsonArray ?: return obj
+        val marked = JsonArray(prospects.map { el ->
+            val p = el.jsonObject
+            val signed = p["signed"]?.jsonPrimitive?.booleanOrNull == true
+            val transfer = p["transfer"]?.jsonPrimitive?.booleanOrNull == true
+            if (signed && !transfer) JsonObject(p + ("signedEarly" to JsonPrimitive(true))) else p
+        })
+        return JsonObject(obj + ("recruiting" to JsonObject(rec + ("prospects" to marked))))
+    }
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)
 

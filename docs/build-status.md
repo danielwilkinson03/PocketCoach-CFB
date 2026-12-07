@@ -8,7 +8,7 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Pick your look** on the Game day screen (and in exhibitions). The home team picks first (NCAA rule): on the road, your sets that clash with the home jerseys are off limits; at home the visitors change to fit you. LSU wears white at home. Computer teams break out alternates now and then, more for night, rivalry and big games, and dress for their Blackout.
 - **On the field** every dot wears its uniform: jersey fill, helmet-color ring and stripe, real number color. Instant replays too.
 - **Recruits** get a small interest bump (mostly on your board) from a fresh alternate worn at home.
-- New coach's clinic lesson "Uniforms". Save version 21 (older saves load with no uniform history).
+- New coach's clinic lesson "Uniforms". Save version 23 (older saves load with no uniform history).
 - Simplified: uniform sets were compiled by hand from public photos of the 2025 sets; smaller schools are approximate. Saved highlights and Historic Moments use each school's usual sets. Sim-ahead games wear the usual sets.
 
 ## Five seasons to play five (December 2026)
@@ -205,6 +205,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Transfer portal**: one January window (keep phase for raise requests, then 3 portal days), your unhappy or buried players may enter, 70 national transfers with visible ratings.
 - **Offseason calendar**: coaching carousel, keep your players, transfer portal, Signing Day, spring practice (pick a development focus, see position battles, spring game), then the new season. Signees and transfers join the roster; preferred walk-ons fill thin spots; 105-man limit.
 - **Coaching staff**: OC, DC (and HC when you're a coordinator) with play calling, recruiting and development ratings, schemes and salaries. As head coach you hire coordinators from a pool within a budget; good coordinators get hired away after big seasons. Staff ratings drive computer play calling, advice quality, extra recruiting hours and player growth.
+- **Coaching tree**: coordinators who coached for you join your tree when they leave; their careers keep going (head coaching jobs, records, titles, firings, retirements) and branch into new head coaches from their staffs. Career tab > Coaching tree shows the whole tree with resumes; as head coach you can hire tree coaches back after the season at about 10% under market.
 - **Mid-game saves**: closing the app in the middle of a game loses nothing; it resumes on the same snap.
 - **Halftime**: head coach can change who calls offense/defense for the second half; everyone can adjust the game plan.
 - **OC 4th-down suggestion**: as OC you suggest go/punt/kick; the head coach agrees or overrules (listens more as your reputation grows).

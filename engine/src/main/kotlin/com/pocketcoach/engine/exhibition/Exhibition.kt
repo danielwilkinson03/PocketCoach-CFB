@@ -209,6 +209,7 @@ object Exhibition {
             start = sc?.let { startFor(it, userSide) },
             scouting = true,
             uniforms = uniformsFor(me, opp, userHome, cfg),
+            injuries = sc == null,
         )
     }
 

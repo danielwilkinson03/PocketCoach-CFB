@@ -78,7 +78,13 @@ object SaveCodec {
         { it },
         // 19 -> 20: rivalry week buildup (your hate-week approach for the rivalry game). Defaults to no pick.
         { it },
-        // 20 -> 21: real team uniforms. Career.uniforms starts empty and a game in progress wears the usual sets.
+        // 20 -> 21: coaching tree (Career.tree starts empty; Coach.since/treeId default to 0, meaning "already on
+        // staff before the tree existed", so current coordinators join the tree when they leave).
+        { it },
+        // 21 -> 22: injury types, concussions, knocks (Player.injuryType/concussions/knock) and this week's
+        // play-or-sit calls (WeekPrep.injuryCalls). All default to empty; an old injury shows as "Undisclosed".
+        { it },
+        // 22 -> 23: real team uniforms. Career.uniforms starts empty and a game in progress wears the usual sets.
         { it },
     )
 

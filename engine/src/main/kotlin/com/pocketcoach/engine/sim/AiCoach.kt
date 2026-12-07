@@ -236,6 +236,10 @@ object AiCoach {
     /** What the other team's drive after a kickoff is worth (they usually start near their 25). */
     private const val AFTER_KICKOFF = 1.1
 
+    /** [AFTER_KICKOFF] under this game's rules: a touchback moved farther out makes the other team's drive worth more. */
+    private fun afterKickoff(g: GameSim): Double =
+        if (g.rules.kickoffTouchback == GameRules.REAL_2026.kickoffTouchback) AFTER_KICKOFF else expectedPoints(g.rules.kickoffTouchback)
+
     /** Chance to pick up a 4th and [dist] here: real college rates (about 70% on 4th and 1, 30% on 4th and 10), then the matchup. */
     fun conversionChance(g: GameSim, dist: Int = g.distance): Double {
         val base = if (dist <= 7) 0.70 - 0.05 * (dist - 1) else 0.40 - 0.035 * (dist - 7)
@@ -264,10 +268,10 @@ object AiCoach {
     fun fourthDownValues(g: GameSim): FourthDownValues {
         val dist = g.distance
         val p = conversionChance(g, dist)
-        val success = if (g.ballOn + dist >= 100) 7.0 - AFTER_KICKOFF else expectedPoints((g.ballOn + dist + 2).coerceAtMost(99))
+        val success = if (g.ballOn + dist >= 100) 7.0 - afterKickoff(g) else expectedPoints((g.ballOn + dist + 2).coerceAtMost(99))
         val go = p * success - (1 - p) * expectedPoints(100 - g.ballOn)
         val fgP = g.fgProbability()
-        val fg = fgP * (3.0 - AFTER_KICKOFF) - (1 - fgP) * expectedPoints((100 - (g.ballOn - 7)).coerceAtLeast(20))
+        val fg = fgP * (3.0 - afterKickoff(g)) - (1 - fgP) * expectedPoints((100 - (g.ballOn - 7)).coerceAtLeast(20))
         val punt = -expectedPoints(puntStart(g.ballOn))
         return FourthDownValues(go, fg, punt, p)
     }

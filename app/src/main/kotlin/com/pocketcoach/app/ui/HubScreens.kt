@@ -667,6 +667,11 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Text(if (top != null && top.heat >= 20) "${com.pocketcoach.engine.season.RivalCoaches.heatLabel(top.heat)}: ${top.name}" else "Every head coach in the country", style = FoType.bodyStrong)
             Text("Tap for your feuds, your conference's coaches and the coaching carousel.", style = FoType.small.copy(color = Fo.Muted))
         }
+        SectionLabel("Rulebook")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Rulebook) }) {
+            Text(com.pocketcoach.app.ui.rulebookLine(c), style = FoType.bodyStrong)
+            Text("The rules your games use, the rules committee's proposals and your veto.", style = FoType.small.copy(color = Fo.Muted))
+        }
         SectionLabel("Settings")
         PcCard(Modifier.fillMaxWidth()) {
             ToggleRow("Staff advice during games", c.settings.advice) { on -> vm.update { it.settings.advice = on } }

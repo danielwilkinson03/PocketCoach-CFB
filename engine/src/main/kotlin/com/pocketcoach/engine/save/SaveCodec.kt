@@ -53,6 +53,9 @@ object SaveCodec {
         // 11 -> 12: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
+        // 12 -> 13: the playoff selection committee's weekly rankings ("committee" starts empty; a season in progress
+        // gets its first committee ranking at the next release week, and the playoff is picked from the final one).
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

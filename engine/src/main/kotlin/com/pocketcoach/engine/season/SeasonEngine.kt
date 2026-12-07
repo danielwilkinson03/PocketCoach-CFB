@@ -328,6 +328,7 @@ object SeasonEngine {
         }
         updateRankings(c)
         News.rankingsOut(c)
+        Committee.weekly(c)
         WeekPlanner.recoverAndHeal(c, hurtInGame, bye)
         if (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP) {
             Recruiting.weekly(c)

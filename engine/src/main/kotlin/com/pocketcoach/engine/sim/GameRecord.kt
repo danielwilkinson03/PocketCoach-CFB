@@ -36,6 +36,10 @@ class PlayRecord(
     val marginBefore: Int,
     val quarterNumber: Int,
     val overtime: Int,
+    /** Who ran or caught the ball, who threw it, and the defender who made the sack or interception (for the booth calls). */
+    val carrierId: Int? = null,
+    val passerId: Int? = null,
+    val defenderId: Int? = null,
 ) {
     /** How much of a highlight this play is. 0 = routine. */
     val highlightScore: Int get() = if (anim == null) 0 else potentialScore

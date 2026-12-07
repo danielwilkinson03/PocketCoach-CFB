@@ -97,6 +97,8 @@ fun CarouselScreen(vm: AppViewModel) {
                         Column(Modifier.weight(1f)) {
                             Text("${o.role.longLabel}, ${t.school}", style = FoType.bodyStrong)
                             Text(o.pitch, style = FoType.small)
+                            val offerAd = com.pocketcoach.engine.season.AthleticDirectors.forSchool(c, o.teamId, c.season)
+                            Text("AD: ${offerAd.name} (${offerAd.style.label.lowercase()})", style = FoType.small.copy(color = Fo.Text2))
                             Text("${t.conference} · team rating ${c.ts(o.teamId)?.rating ?: t.overall}", style = FoType.small.copy(color = Fo.Muted))
                         }
                     }
@@ -179,6 +181,8 @@ private fun androidx.compose.foundation.layout.ColumnScope.KeepStep(vm: AppViewM
             BigButton("Coaching staff", Modifier.fillMaxWidth(), sub = staffLine(c)) { vm.go(Screen.Staff) }
             Gap(6.dp)
             BigButton("Facilities", Modifier.fillMaxWidth(), sub = facilitiesLine(c)) { vm.go(Screen.Facilities) }
+            Gap(6.dp)
+            BigButton("Athletic director", Modifier.fillMaxWidth(), sub = adLine(c) + if (c.ad?.meeting != null) " · wants to meet" else "") { vm.go(Screen.AthleticDirector) }
         }
         SectionLabel("Players asking for more NIL")
         Text("Before the portal opens (January 2), breakout players want raises. Say no and they may enter the portal.", style = FoType.small)

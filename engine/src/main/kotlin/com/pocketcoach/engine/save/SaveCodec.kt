@@ -59,6 +59,8 @@ object SaveCodec {
         // 13 -> 14: big-game atmosphere (homecoming, color-outs, the pregame show's campus each week). Starts empty
         // and is filled in the first time a week is looked at.
         { it },
+        // 14 -> 15: rivalry week buildup (your hate-week approach for the rivalry game). Defaults to no pick.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

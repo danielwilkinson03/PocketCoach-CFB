@@ -261,6 +261,8 @@ class Career(
     var contracts: ContractState = ContractState(),
     /** Homecoming, color-out and pregame-show picks for this season (save version 14+). */
     var atmosphere: AtmosphereState = AtmosphereState(),
+    /** Your hate-week approach for this week's rivalry game (save version 15+). */
+    var rivalryWeek: RivalryWeekState = RivalryWeekState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -274,7 +276,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 14
+        const val CURRENT_SAVE_VERSION = 15
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

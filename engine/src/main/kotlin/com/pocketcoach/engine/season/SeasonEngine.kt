@@ -101,6 +101,7 @@ object SeasonEngine {
         News.seasonStart(c)
         Atmosphere.announce(c)
         Media.mediaDays(c)
+        RivalryWeek.weekStart(c)
         c.news.add(0, "${c.season} season begins. ${c.userTeam.school} is ${rankText(c, c.userTeamId)} in the preseason poll.")
     }
 
@@ -180,6 +181,8 @@ object SeasonEngine {
         val opp = opponentGameTeam(c, game.opponentOf(c.userTeamId))
         // Bulletin-board material from your press conference fires them up.
         if (Media.opponentFiredUp(c)) opp.chemistry = (opp.chemistry + 1).coerceAtMost(1)
+        // Hate week: "Embrace the hate" sends your team out with extra fire (it can go one past the usual best).
+        me.chemistry += RivalryWeek.gameFire(c)
         val callsOff = when (c.role) { Role.OC -> true; Role.DC -> false; Role.HC -> hcOffense }
         val callsDef = when (c.role) { Role.OC -> false; Role.DC -> true; Role.HC -> hcDefense }
         val wx = GameDay.conditions(c, game)
@@ -274,8 +277,10 @@ object SeasonEngine {
         Media.afterGame(c, media)
         // Rivalry games matter more to fans, boosters and the locker room.
         if (game.rivalry.isNotEmpty() || Rivalries.series(c, game.homeId, game.awayId)?.trophy?.isNotEmpty() == true) {
-            c.hotSeat = (c.hotSeat + if (won) -2 else 4).coerceIn(0, 100)
-            c.chemistry = (c.chemistry + if (won) 3 else -2).coerceIn(0, 100)
+            // Your hate-week approach makes the swing bigger (embrace the hate) or softer (business as usual).
+            val (heat, chem) = RivalryWeek.resultSwing(c, won)
+            c.hotSeat = (c.hotSeat + (if (won) -2 else 4) + heat).coerceIn(0, 100)
+            c.chemistry = (c.chemistry + (if (won) 3 else -2) + chem).coerceIn(0, 100)
         }
         Atmosphere.afterUserGame(c, game, won).forEach { c.news.add(0, it) }
         val line = TopPlays.gameLine(c, game)
@@ -345,6 +350,7 @@ object SeasonEngine {
         c.prep = WeekPrep(practice = c.prep.practice, focus = c.prep.focus)
         WeekPlanner.maybeEvent(c, rng)
         Media.weekStart(c)
+        RivalryWeek.weekStart(c)
         when {
             c.phase == SeasonPhase.REGULAR && c.week > c.regularWeeks -> {
                 c.phase = SeasonPhase.CONF_CHAMP

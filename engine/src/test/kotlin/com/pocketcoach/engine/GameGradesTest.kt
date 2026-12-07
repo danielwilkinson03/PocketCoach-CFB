@@ -45,7 +45,7 @@ class GameGradesTest {
                 for (g in r.coaches) {
                     when (g.role) { Role.HC -> hc += g.grade; Role.OC -> oc += g.grade; Role.DC -> dc += g.grade }
                     assertTrue(g.grade in 20..99)
-                    assertTrue(g.notes.isNotEmpty())
+                    assertTrue(g.notes.isNotEmpty() == (g.teamId == r.teamId))
                 }
                 r.coaches.filter { it.role == Role.HC }.forEach { g -> if ((g.teamId == r.teamId) == r.won) winners += g.grade else losers += g.grade }
             }

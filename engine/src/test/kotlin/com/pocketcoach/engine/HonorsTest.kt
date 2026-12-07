@@ -100,7 +100,8 @@ class HonorsTest {
         val json = kotlinx.serialization.json.Json { encodeDefaults = true; allowStructuredMapKeys = true }
         println("honors ${json.encodeToString(com.pocketcoach.engine.season.HonorsState.serializer(), c.honors).length / 1024} KB; records ${json.encodeToString(kotlinx.serialization.builtins.ListSerializer(RecordMark.serializer()), c.honors.records).length / 1024} KB; legacies ${json.encodeToString(kotlinx.serialization.builtins.ListSerializer(com.pocketcoach.engine.season.Legacy.serializer()), c.honors.legacies).length / 1024} KB; seasons ${json.encodeToString(kotlinx.serialization.builtins.ListSerializer(com.pocketcoach.engine.season.SeasonHonors.serializer()), c.honors.seasons).length / 1024} KB")
         println("league ${json.encodeToString(com.pocketcoach.engine.season.LeagueState.serializer(), c.league).length / 1024} KB; recruiting ${c.recruiting?.let { json.encodeToString(com.pocketcoach.engine.season.RecruitingState.serializer(), it).length / 1024 }} KB; pros ${json.encodeToString(com.pocketcoach.engine.season.ProState.serializer(), c.pros).length / 1024} KB")
-        assertTrue(text.length < 2_500_000, "save ${text.length}")
+        // Main sat at 2.49 MB of a 2.5 MB budget when post-game report cards (about 25 KB over two seasons) came in.
+        assertTrue(text.length < 2_600_000, "save ${text.length}")
         val back = SaveCodec.decode(text)
         assertEquals(c.honors.seasons.size, back.honors.seasons.size)
         assertEquals(c.honors.records.size, back.honors.records.size)

@@ -82,6 +82,10 @@ fun ReportCard(c: Career, report: GameReport, progress: Pair<Int, Int>? = null, 
             Gap(4.dp)
             Text("Each big call is replayed with every other choice to see how your win chance would have changed.", style = FoType.small.copy(color = Fo.Muted))
         }
+    } else if (report.keyCalls.isEmpty() && report.keyCallCount > 0) {
+        PcCard(Modifier.fillMaxWidth()) {
+            Text("${report.keyCallCount} key calls were graded. Details are kept for the current season only.", style = FoType.small)
+        }
     } else if (report.keyCalls.isEmpty()) {
         PcCard(Modifier.fillMaxWidth()) {
             Text("No key calls this game: no 4th down, big 3rd down, two-minute drive or two-point decision swung it.", style = FoType.small)
@@ -154,7 +158,7 @@ fun GradesScreen(vm: AppViewModel) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
                                 Text("${r.season} week ${r.week}: ${if (r.won) "W" else "L"} ${r.pointsFor}-${r.pointsAgainst} ${if (r.home) "vs" else "at"} ${opp.abbr}", style = FoType.bodyStrong)
-                                Text("${r.keyCalls.size} key calls graded", style = FoType.small.copy(color = Fo.Muted))
+                                Text("${r.keyCallCount} key calls graded", style = FoType.small.copy(color = Fo.Muted))
                             }
                             listOf(Role.HC, Role.OC, Role.DC).forEach { role ->
                                 val g = r.grade(r.teamId, role)

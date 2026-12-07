@@ -62,7 +62,13 @@ class GameReport(
     val home: Boolean,
     val coaches: List<CoachGrade>,
     val keyCalls: List<KeyCallGrade>,
+    /** How many key calls were graded (kept when an older season's report is packed down, see [packed]). */
+    val keyCallCount: Int = keyCalls.size,
 ) {
+    /** The report without the reasons and key-call details, for seasons gone by (keeps saves small). */
+    fun packed(): GameReport = GameReport(season, week, teamId, opponentId, pointsFor, pointsAgainst, home,
+        coaches.map { CoachGrade(it.teamId, it.role, it.name, it.grade, it.user) }, emptyList(), keyCallCount)
+
     fun grade(teamId: String, role: Role): CoachGrade? = coaches.firstOrNull { it.teamId == teamId && it.role == role }
     val won get() = pointsFor > pointsAgainst
 }
@@ -184,7 +190,8 @@ object GameGrades {
     ): List<CoachGrade> {
         val us = sim.userSide
         return sideGrades(sim, us, keyCalls, expectedFor, expectedAgainst, winChance, user) +
-            sideGrades(sim, us.other(), emptyList(), expectedAgainst, expectedFor, 1.0 - winChance, opponent)
+            // The other sideline's reasons aren't shown or kept: just its grades.
+            sideGrades(sim, us.other(), emptyList(), expectedAgainst, expectedFor, 1.0 - winChance, opponent).map { CoachGrade(it.teamId, it.role, it.name, it.grade, it.user) }
     }
 
     private fun sideGrades(
@@ -311,6 +318,8 @@ object GameGrades {
      */
     fun forCareer(c: Career, sim: GameSim, game: ScheduledGame, calls: List<KeyCallGrade>, preChance: Double, prePf: Double, prePa: Double): GameReport {
         val report = build(c, sim, game, calls, preChance, prePf, prePa)
+        // Older seasons keep their grades but not the reasons or key-call details.
+        c.grades.games.replaceAll { if (it.season < c.season && (it.keyCalls.isNotEmpty() || it.coaches.any { g -> g.notes.isNotEmpty() })) it.packed() else it }
         c.grades.games.add(0, report)
         while (c.grades.games.size > GradeBook.MAX_REPORTS) c.grades.games.removeAt(c.grades.games.lastIndex)
         return report

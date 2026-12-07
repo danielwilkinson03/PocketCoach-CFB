@@ -93,6 +93,8 @@ fun TitleScreen(vm: AppViewModel) {
         AccessibilityCard(vm)
         Gap(8.dp)
         AppIconRow(vm)
+        Gap(8.dp)
+        HomeWidgetRow(vm)
         Gap(14.dp)
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Clinic(Screen.Title)) }) {
             Text("COACH'S CLINIC", style = FoType.label.copy(color = Fo.Accent))

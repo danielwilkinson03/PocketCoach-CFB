@@ -68,6 +68,7 @@ sealed interface Screen {
     data class PlayEditor(val offense: Boolean) : Screen
     /** Pick a school for the home-screen icon's colors. */
     data class AppIcon(val back: Screen) : Screen
+    data class HomeWidget(val back: Screen) : Screen
     data class Honors(val tab: com.pocketcoach.app.ui.HonorsTab = com.pocketcoach.app.ui.HonorsTab.AWARDS) : Screen
 }
 

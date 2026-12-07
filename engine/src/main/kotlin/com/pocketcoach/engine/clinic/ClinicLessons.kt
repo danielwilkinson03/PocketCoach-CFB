@@ -128,6 +128,19 @@ object ClinicLessons {
                     "Under \"App icon\" on the title screen or the Career tab, pick any school and the coach-headset icon on your home screen takes its colors. Your phone can take a few seconds to show it, and some home screens move the shortcut when it changes.",
                 ),
             ),
+            ClinicPage(
+                "The home screen widget",
+                listOf(
+                    "Put a PocketCoach card on your phone's home screen: \"Home screen widget\" on the title screen or the Career tab has an Add to home screen button. Or touch and hold an empty spot on the home screen, tap Widgets, and drag PocketCoach CFB out.",
+                    "When you place it, pick which career save it follows (or \"Last played\"), up to five lines in the order you tap them, and the look: black and metallic gold, or your school's colors.",
+                    "To change it later, touch and hold the widget and tap the pencil (or Customize). Stretch it taller and it has more room for its lines. Tap it to open the game.",
+                ),
+                Table(listOf(
+                    "Season and career" to "Record and ranking, next game, last result, conference place, career record",
+                    "Program" to "Trophy case, job security, top player, recruiting class",
+                    "Historic Moments" to "Today's Daily Moment, your daily streak, moments won, scenarios beaten",
+                )),
+            ),
         ),
         quiz = listOf(
             ClinicQuestion(
@@ -139,6 +152,11 @@ object ClinicLessons {
                 "In colorblind mode, how do you spot a hook zone in the play art?",
                 listOf("A solid blue bubble", "A dashed green bubble", "A dotted pink bubble"), 1,
                 "Hook zones have a dashed outline. Deep zones are solid and flat zones are dotted, so the shape tells you even without the color.",
+            ),
+            ClinicQuestion(
+                "You won the Daily Moment on Monday and Tuesday, then skipped Wednesday. What does the widget's daily streak say on Thursday?",
+                listOf("2 days", "0 days, best 2", "3 days"), 1,
+                "A streak needs a win every day. Miss one and it starts over, but your best streak is kept.",
             ),
         ),
     )

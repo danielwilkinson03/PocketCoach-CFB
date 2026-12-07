@@ -3,6 +3,13 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Home screen widget (December 2026)
+- **Android home screen widget** (4 x 2, resizable). When placed, pick the career save it follows (a slot, or "Last played"), up to five lines in tap order, and the look (black and metallic gold, or the career school's colors). Change it later from the widget's pencil (Android 12+). Tap it to open the game.
+- Lines: season record and ranking, next game (with rivalry name and date), last result, conference record and place, career record, trophy case, job security, top player, recruiting class, today's Daily Moment and whether it's played, the daily streak (with best), Historic Moments won, scenarios beaten.
+- "Home screen widget" on the title screen and the Career tab explains it and has an Add to home screen button. Clinic: a new page and quiz question in "Saves, backups and settings".
+- How it works: every save also writes a tiny `career_slotN.widget` summary (`engine/.../season/HomeWidget.kt`), so the widget never loads a whole career; saves before this update get one the first time the widget draws. Redraws after saves (bursts folded into one) and every 30 minutes, so the Daily Moment changes within half an hour after midnight. Save format unchanged.
+- Simplified: tapping opens the title screen, not a specific career or the Daily Moment.
+
 ## Realism tuning (December 2026)
 - Simulated games now match real FBS 2024 averages per team: points, plays, run/pass mix, yards per play, 3rd and 4th downs, punts, field goals, extra points, penalties (more kinds, NCAA yardage), sacks, turnovers and red zone. Sacks count as rushes in box scores. Score-only box scores for other games match too. Checked by `SimRealismTest`. Rules version 9 (half-finished games restart).
 

@@ -21,7 +21,7 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
 object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
+            welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, gameRotation, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
             week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
@@ -455,7 +455,7 @@ object ClinicLessons {
             ClinicPage(
                 "Change the lineup mid-game",
                 listOf(
-                    "Pause the game and tap \"Depth chart & subs\". Pick a position, tap a player, then tap the one he swaps with. The change starts with the next snap.",
+                    "Pause the game and tap \"Depth chart, rotation & subs\". Pick a position, tap a player, then tap the one he swaps with. The change starts with the next snap.",
                     "It lasts for this game only. Your weekly depth chart stays as you set it, so next week starts from there again.",
                     "This works in career games, exhibitions, scenarios and Historic Moments.",
                 ),
@@ -485,6 +485,49 @@ object ClinicLessons {
                 "You bench your starting QB in the 2nd quarter. Who starts next week?",
                 listOf("The backup", "Whoever your weekly depth chart lists"), 1,
                 "In-game changes last for that game only. Change the weekly depth chart if you want the switch to stick.",
+            ),
+        ),
+    )
+
+    private val gameRotation = ClinicLesson(
+        id = "game_rotation", chapter = ClinicChapter.GAME_DAY, title = "Energy and rotation",
+        summary = "Players tire during a game. Choose how hard each position group rotates, and use tempo to wear out a defense.",
+        pages = listOf(
+            ClinicPage(
+                "Live energy bars",
+                listOf(
+                    "Every player starts the game full and loses energy on each snap he plays. Linemen on defense and running backs tire fastest, quarterbacks slowest. Long plays, carrying the ball, heat and thin air cost more, and a high stamina rating means he tires slower.",
+                    "Tired players play worse: a player at half a tank is about 14% worse than when he's fresh. Players get their wind back on the sideline, a little between snaps, at timeouts, quarter breaks and most of it at halftime.",
+                    "The bars above the play picker show your unit on the field, group by group, plus the other side's energy. Tap them to open the depth chart and rotation.",
+                ),
+            ),
+            ClinicPage(
+                "Rotation by position group",
+                listOf(
+                    "For each group pick Ride starters, Light, Normal or Heavy. A player comes out when his energy drops below the line for that setting and goes back in once he's rested. The next fresh player on the depth chart takes his spot.",
+                    "Real staffs ride their quarterback and offensive line, rotate running backs and receivers some, and roll the defensive line in waves. That's the staff default (marked \"staff\").",
+                    "The trade-off: a fresh backup can beat a gassed starter, but every snap he plays is one your best player sits. Your settings carry into your next game.",
+                ),
+            ),
+            ClinicPage(
+                "Tempo wears them out",
+                listOf(
+                    "Under college rules the defense only gets to substitute when the offense does. When the offense snaps at hurry-up tempo in the middle of a drive, nobody subs and nobody gets a breather in the huddle.",
+                    "So a long hurry-up drive leaves the same tired defenders on the field. Watch their energy and go up-tempo when they're gassed. Your own players tire too, so don't overdo it.",
+                    "A timeout, a quarter break or a change of possession lets both teams sub again.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your offense goes hurry-up in the middle of a drive. What can the defense do?",
+                listOf("Sub in fresh players as usual", "Nothing: the same players stay on the field", "Call a free timeout"), 1,
+                "The defense only subs when the offense does. A hurry-up offense keeps tired defenders out there.",
+            ),
+            ClinicQuestion(
+                "Which group rotates the most under the staff's default?",
+                listOf("Quarterbacks", "Offensive line", "Defensive line"), 2,
+                "Defensive linemen tire fastest, so real staffs roll them in waves. Quarterbacks and the offensive line play nearly every snap.",
             ),
         ),
     )

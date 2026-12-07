@@ -132,6 +132,7 @@ object SeasonEngine {
             offTendencies = TeamFactory.offTendencies(seed),
             gamePlan = plan,
             chemistry = chem,
+            rotation = c.rotation,
         )
     }
 
@@ -249,6 +250,12 @@ object SeasonEngine {
     /** Record the user's finished game, simulate the rest of the week, and move on. */
     fun finishUserGame(c: Career, sim: GameSim) {
         c.liveGame = null
+        // Rotation changes you made during the game carry into the next one (only for the groups you run).
+        val mine = sim.team(sim.setup.userSide)
+        for (pos in com.pocketcoach.engine.sim.Rotation.groups) if (sim.userControlsDepth(pos)) {
+            val plan = mine.rotation(pos)
+            if (plan == com.pocketcoach.engine.sim.Rotation.default(pos)) c.rotation.remove(pos) else c.rotation[pos] = plan
+        }
         val game = c.userGameThisWeek() ?: return
         // Opponents get this game's film.
         if (sim.setup.scouting && sim.tendencies.snaps.isNotEmpty()) c.userFilm = sim.tendencies.mergedFilm(c.userFilm)

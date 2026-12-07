@@ -109,6 +109,8 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
         const val DEPTH = 18
         /** Who plays: [id] is the side (OFFENSE/DEFENSE), [n] the [SubMode]. */
         const val SUBS = 19
+        /** Rotation for one position group: [id] is the position, [n] the [RotationPlan]. */
+        const val ROTATION = 30
     }
 }
 
@@ -192,6 +194,7 @@ class GameSim(val setup: GameSetup) {
                         if (pos != null) g.setDepthOrder(pos, a.id.substringAfter(":").split(",").mapNotNull { it.toIntOrNull() })
                     }
                     GameAction.SUBS -> Side.entries.firstOrNull { it.name == a.id }?.let { g.setSubs(it, SubMode.entries[a.n]) }
+                    GameAction.ROTATION -> Position.entries.firstOrNull { it.name == a.id }?.let { g.setRotation(it, RotationPlan.entries[a.n]) }
                 }
             }
             return g
@@ -322,8 +325,8 @@ class GameSim(val setup: GameSetup) {
     private var awaiting: Pending? = null
     private var kickingTeam = TeamSide.HOME
     private var openingReceiver = TeamSide.AWAY
-    private var homeFatigue = 0.0
-    private var awayFatigue = 0.0
+    /** Both teams may substitute before the next snap (always, unless the offense just went hurry-up mid-drive). */
+    private var subWindow = true
     private var driveStartQuarterFirst = true
     private var drivePlays = 0
     private var otPossessionsThisPeriod = 0
@@ -540,6 +543,15 @@ class GameSim(val setup: GameSetup) {
         val sides = userDepthSides.filter { it != Side.SPECIAL }
         val anyResting = userRestingSides().isNotEmpty()
         sides.forEach { setSubs(it, if (anyResting) SubMode.STARTERS else SubMode.BACKUPS) }
+    }
+
+    /** Your rotation for one position group, for the rest of this game (recorded, so a saved game replays with it). */
+    fun setRotation(pos: Position, plan: RotationPlan) {
+        if (!userControlsDepth(pos) || pos !in Rotation.groups || isOver) return
+        val t = team(setup.userSide)
+        if (t.rotation(pos) == plan) return
+        actions += GameAction(GameAction.ROTATION, id = pos.name, n = plan.ordinal)
+        t.setRotation(pos, plan)
     }
 
     fun setSilentCount(on: Boolean) {
@@ -805,7 +817,7 @@ class GameSim(val setup: GameSetup) {
                 log += note!!
             }
         }
-        val out = runScrimmage(call, def, shownLook!!, true)
+        val out = runScrimmage(call, def, shownLook!!, true, tempo = tempo)
         return if (note == null) out else out.copy(text = "$note ${out.text}")
     }
 
@@ -831,8 +843,9 @@ class GameSim(val setup: GameSetup) {
         }
         prepareSnap()
         AiCoach.maybeTimeout(this)?.let { side -> timeoutInner(side) }
-        applyPreSnapRunoff(AiCoach.tempo(this), elapsed)
-        return runScrimmage(aiOffCall!!, play, look, true)
+        val tempo = AiCoach.tempo(this)
+        applyPreSnapRunoff(tempo, elapsed)
+        return runScrimmage(aiOffCall!!, play, look, true, tempo = tempo)
     }
 
     // ---------- clock management ----------
@@ -1077,6 +1090,8 @@ class GameSim(val setup: GameSetup) {
     private fun timeoutInner(side: TeamSide): Boolean {
         if (side == TeamSide.HOME) homeTimeouts-- else awayTimeouts--
         clockRunning = false
+        setup.home.rest(Rotation.TIMEOUT_RECOVERY); setup.away.rest(Rotation.TIMEOUT_RECOVERY)
+        subWindow = true
         log += "Timeout, ${team(side).info.abbr}."
         record(snapshot(false), PlayKind.TIMEOUT, "Timeout, ${team(side).info.abbr}.", setOf(GameEvent.TIMEOUT))
         return true
@@ -1257,7 +1272,7 @@ class GameSim(val setup: GameSetup) {
                 val off = aiOffCall ?: aiOffense()
                 val def = aiDefCall ?: AiCoach.defPlayFor(AiCoach.defenseCall(this, rng), defenseTeam, rng)
                 val look = shownLook ?: AiCoach.disguise(def.category, defenseTeam, rng)
-                runScrimmage(off, def, look, false, withAnimation)
+                runScrimmage(off, def, look, false, withAnimation, tempo)
             }
         }
     }
@@ -1285,9 +1300,7 @@ class GameSim(val setup: GameSetup) {
     private fun context(off: OffenseCall, def: DefPlay, anim: Boolean) = PlayContext(
         offense = offenseTeam, defense = defenseTeam, call = off, defPlay = def, ballOn = ballOn, down = down,
         distance = distance, hostileCrowd = crowdNoise(),
-        offenseFatigue = if (possession == TeamSide.HOME) homeFatigue * 0.5 else awayFatigue * 0.5,
         hurryUp = inTwoMinute() && score(possession) <= score(possession.other()),
-        defenseFatigue = if (possession == TeamSide.HOME) awayFatigue else homeFatigue,
         withAnimation = anim,
         trickSeen = off.play.trick?.let { tricksRun[possession to it] } ?: 0,
         conditions = conditions,
@@ -1320,7 +1333,25 @@ class GameSim(val setup: GameSetup) {
         }
     }
 
-    private fun runScrimmage(off: OffenseCall, def: DefPlay, look: DefLook, user: Boolean, withAnimation: Boolean = true): SnapOutcome {
+    /**
+     * Substitutions and the breather between snaps. Hurry-up mid-drive: nobody subs (the defense only gets to when
+     * the offense does), and the huddle's short rest is all anyone on the field gets. Returns who is on the field.
+     */
+    private fun beforeSnapRotation(ctx: PlayContext, look: DefLook, tempo: Tempo): Pair<List<Player>, List<Player>> {
+        val allowed = tempo != Tempo.HURRY || subWindow
+        subWindow = false
+        offenseTeam.rotateBeforeSnap(allowed)
+        defenseTeam.rotateBeforeSnap(allowed)
+        val off = resolver.offenseSlots(ctx)
+        val def = resolver.defenseSlots(ctx, look, off)
+        val o = off.map { it.player }
+        val d = def.map { it.player }
+        offenseTeam.recoverBeforeSnap(o.map { it.id }.toSet(), tempo)
+        defenseTeam.recoverBeforeSnap(d.map { it.id }.toSet(), tempo)
+        return o to d
+    }
+
+    private fun runScrimmage(off: OffenseCall, def: DefPlay, look: DefLook, user: Boolean, withAnimation: Boolean = true, tempo: Tempo = Tempo.NORMAL): SnapOutcome {
         val beforeBall = ballOn
         val beforePoss = possession
         if (drive == null) openDrive()
@@ -1332,6 +1363,7 @@ class GameSim(val setup: GameSetup) {
         val clockBefore = clock
         val wasRunning = clockRunning
         var ctx = context(off, def, makeAnim)
+        val onField = beforeSnapRotation(ctx, look, tempo)
         if (user && setup.scouting) {
             val onOffense = possession == setup.userSide
             ctx = ctx.copy(familiarity = if (onOffense)
@@ -1369,9 +1401,11 @@ class GameSim(val setup: GameSetup) {
         // Like real box scores, a flag that wipes out the snap isn't a play.
         if (r.type != PlayType.PENALTY) offStats.plays++
         drivePlays++
-        // Defense tires on long drives.
-        val tire = 0.06 * conditions.fatigueMult(defenseIsAway = possession == TeamSide.HOME)
-        if (possession == TeamSide.HOME) awayFatigue = min(1.0, awayFatigue + tire) else homeFatigue = min(1.0, homeFatigue + tire)
+        // Everyone on the field pays for the snap (a flag before the snap costs nothing).
+        if (r.durationSeconds > 0) {
+            offenseTeam.playedSnap(onField.first, r.durationSeconds, r.ballCarrierId, conditions.fatigueMult(defenseIsAway = possession == TeamSide.AWAY))
+            defenseTeam.playedSnap(onField.second, r.durationSeconds, null, conditions.fatigueMult(defenseIsAway = possession == TeamSide.HOME))
+        }
 
         clock = max(0, clock - r.durationSeconds)
         var text = r.text
@@ -1547,8 +1581,7 @@ class GameSim(val setup: GameSetup) {
         drivePlays = 0
         driveStartQuarterFirst = false
         lastBigGain = false
-        // The unit coming off the field gets a breather.
-        if (possession == TeamSide.HOME) homeFatigue = max(0.0, homeFatigue - 0.25) else awayFatigue = max(0.0, awayFatigue - 0.25)
+        subWindow = true
         if (overtime > 0) otPossessionEnded()
         openDrive()
     }
@@ -1971,6 +2004,8 @@ class GameSim(val setup: GameSetup) {
             1, 3 -> {
                 quarter++
                 clock = 900
+                setup.home.rest(Rotation.QUARTER_RECOVERY); setup.away.rest(Rotation.QUARTER_RECOVERY)
+                subWindow = true
                 text = "End of the ${if (quarter == 2) "1st" else "3rd"} quarter."
             }
             2 -> {
@@ -1980,7 +2015,7 @@ class GameSim(val setup: GameSetup) {
                 homeTimeouts = 3; awayTimeouts = 3
                 kickingTeam = openingReceiver
                 phase = Phase.KICKOFF
-                homeFatigue = 0.0; awayFatigue = 0.0
+                setup.home.halftime(); setup.away.halftime()
                 events += GameEvent.HALFTIME
                 atHalftime = true
                 text = "Halftime."
@@ -2013,6 +2048,8 @@ class GameSim(val setup: GameSetup) {
         phase = Phase.SCRIMMAGE
         ballOn = 75; down = 1; distance = 10
         homeTimeouts = 1; awayTimeouts = 1
+        setup.home.rest(Rotation.QUARTER_RECOVERY); setup.away.rest(Rotation.QUARTER_RECOVERY)
+        subWindow = true
         openDrive()
     }
 
@@ -2096,8 +2133,9 @@ class GameSim(val setup: GameSetup) {
          * 10: smarter computer coaches (4th downs by expected points and the scoreboard, the two-point chart,
          *    timeouts to get the ball back, running out the half, situational play calls and defenses).
          * 11: a caught pass only goes out of bounds when the receiver can reach the sideline from the catch.
+         * 12: player-by-player energy and position-group rotation replace the team-wide fatigue; no subs at hurry-up.
          */
-        const val RULES_VERSION = 11
+        const val RULES_VERSION = 12
         /** Longest field goal the user can try (the 4th-down card's limit). */
         const val MAX_FIELD_GOAL = 65
         /** The early field goal button shows with this many seconds or fewer left in a half. */

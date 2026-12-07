@@ -124,6 +124,7 @@ Each snap is simulated player by player, not rolled as one number:
    carrier vs tacklers, using player ratings (`world-data.md`).
 3. **Energy, injuries, weather and crowd:** tired players perform worse; road
    crowds can cause false starts and slow communication on big downs.
+   See "In-game energy and rotation" below.
 4. **Star power:** big talent gaps can override the call matchup. A great player
    can beat a bad call; a mismatch in the trenches shows up whatever is called.
 5. **Real chance:** drops, tipped balls, fumbles, penalties and the odd broken
@@ -344,3 +345,32 @@ Advice comes from the other coaches on your staff, like a real headset:
   going for it here, coach." or "Their corner keeps cheating inside.").
 - Advice is optional to follow. Its quality depends on that coach's ratings, so a
   good staff gives better advice. A setting can turn it off.
+
+## In-game energy and rotation
+
+Daniel's pick (December 2026): player rotation with live energy bars for each
+position group. Built in `engine/.../sim/Rotation.kt` and `GameTeam`.
+
+- **Energy:** every player starts a game at 100 and loses energy on each snap
+  he is on the field. Cost per snap depends on position (defensive line and
+  running backs most, quarterbacks least), play length, carrying the ball,
+  stamina rating, how worn down he came in from the week, and heat or altitude.
+  Players recover on the sideline (most), between snaps in the huddle (less at
+  hurry-up, none at all), at timeouts, quarter breaks and most of the way at
+  halftime. Performance falls about 14% at half a tank and 28% when empty.
+  Weekly energy from practice stays a separate, smaller effect.
+- **Rotation per position group** (QB, RB, WR, TE, OL, DL, LB, CB, S): Ride
+  starters (sub below 35%), Light (60%), Normal (75%), Heavy (85%). A player
+  goes back in after recovering 16 points (capped at 96). The next fresh
+  player on the depth chart takes the tired player's spot. Staff defaults
+  follow real staffs: QB and OL ride starters, RB and WR normal, TE, LB and DBs
+  light, DL heavy. Computer teams use the defaults.
+- **Tempo:** under NCAA rules the defense only subs when the offense does. On a
+  hurry-up snap mid-drive nobody subs; a change of possession, timeout or
+  quarter break opens a substitution window again.
+- **Screens:** live energy bars above the play picker (your unit, plus the
+  other side's overall energy); tap to open the in-game depth chart, which
+  shows each player's energy and snap count and the group's rotation choice.
+- **Saving:** in-game rotation changes are recorded inputs (`GameAction.ROTATION`)
+  and carry into the next game through `Career.rotation` (save v13). Only
+  groups you run can be changed (HC all, OC offense, DC defense).

@@ -41,7 +41,7 @@ class TrickPlayTest {
         repeat(n) { i ->
             val dp = defs[i % defs.size]
             val ctx = PlayContext(home, away, OffenseCall(play, i % 2 == 0), dp, ballOn = ballOn, down = 2, distance = 8,
-                hostileCrowd = 0.2, offenseFatigue = 0.0, defenseFatigue = 0.0, withAnimation = false, trickSeen = seen)
+                hostileCrowd = 0.2, withAnimation = false, trickSeen = seen)
             val r = resolver.resolve(ctx, DefLook.of(cat, emptySet()))
             if (r.type == PlayType.PENALTY) return@repeat
             t.n++
@@ -93,7 +93,7 @@ class TrickPlayTest {
             for (op in tricks) for (dp in Playbook.defense) {
                 val flip = seed % 2 == 1
                 val ctx = PlayContext(home, away, OffenseCall(op, flip), dp, ballOn = 35, down = 1, distance = 10,
-                    hostileCrowd = 0.2, offenseFatigue = 0.0, defenseFatigue = 0.0, trickSeen = seed % 3)
+                    hostileCrowd = 0.2, trickSeen = seed % 3)
                 val r = resolver.resolve(ctx, DefLook.of(dp.category, emptySet()))
                 val a = r.anim ?: continue
                 for (tr in a.tracks) for (i in 1 until tr.points.size) {
@@ -115,7 +115,7 @@ class TrickPlayTest {
         val hb = Playbook.off("hb_pass")
         var rbThrows = 0
         repeat(60) {
-            val ctx = PlayContext(home, away, OffenseCall(hb), Playbook.def("pinch"), 40, 1, 10, 0.0, 0.0, 0.0, withAnimation = false)
+            val ctx = PlayContext(home, away, OffenseCall(hb), Playbook.def("pinch"), 40, 1, 10, 0.0, withAnimation = false)
             val r = resolver.resolve(ctx, DefLook.of(DefCall.RUN_STUFF, emptySet()))
             if (r.passerId != null && r.passerId == home.rb.id) rbThrows++
         }
@@ -129,7 +129,7 @@ class TrickPlayTest {
         }
         val r2 = PlayResolver(Random(5))
         repeat(8) { i ->
-            val ctx = PlayContext(home, away, OffenseCall(Playbook.off("philly_special")), Playbook.def(if (i % 2 == 0) "gl_62" else "c1_press"), 97, 1, 3, 0.0, 0.0, 0.0, withAnimation = false)
+            val ctx = PlayContext(home, away, OffenseCall(Playbook.off("philly_special")), Playbook.def(if (i % 2 == 0) "gl_62" else "c1_press"), 97, 1, 3, 0.0, withAnimation = false)
             println("PHILLY " + r2.resolve(ctx, DefLook.of(DefCall.GOAL_LINE, emptySet())).text)
         }
         println("Philly Special from the 3 scores ${tds * 100.0 / tries}%")

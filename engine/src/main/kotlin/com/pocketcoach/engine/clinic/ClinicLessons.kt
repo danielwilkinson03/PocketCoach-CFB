@@ -23,6 +23,7 @@ object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
+            theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
             week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, committee, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
@@ -1538,6 +1539,42 @@ object ClinicLessons {
                 "Which loss hurts your playoff ranking the most?",
                 listOf("By 3 on the road at the No. 2 team", "By 10 at home to an unranked team with a losing record", "By 6 on a neutral field to the No. 8 team"), 1,
                 "The committee weighs who you lost to. A loss to a weak team is the most damaging; a close loss to a top team barely moves you.",
+            ),
+        ),
+    )
+
+    private val theBooth = ClinicLesson(
+        id = "the-booth", chapter = ClinicChapter.GAME_DAY, title = "The PA announcer and the radio call",
+        summary = "Hear every snap the way the stadium and the radio call it.", forRole = "Everyone",
+        pages = listOf(
+            ClinicPage(
+                "The stadium PA",
+                listOf(
+                    "After each snap, the home team's PA announcer reads the result under the field: who carried it, the gain, and the next down.",
+                    "The PA works for the home team. Its first downs, touchdowns, sacks and takeaways get the big call, and the visitors get a flat one. At a neutral site, the PA stays neutral.",
+                    "Many schools have their real traditions: Penn State's \"FIRST DOWN... PENN STATE!\", Utah's \"Third down for what?\", Iowa's wave after the first quarter, Wisconsin's \"Jump Around\" before the fourth, Texas firing Smokey the Cannon after a score.",
+                ),
+            ),
+            ClinicPage(
+                "The radio call",
+                listOf(
+                    "The radio call is your own school's network, so it cheers for you: a big \"TOUCHDOWN!\" for your scores and a groan for theirs. Every few snaps it gives the score and the clock.",
+                    "The booth only talks after a play ends, so it never gives a result away early. It changes nothing in the game.",
+                ),
+            ),
+            ClinicPage(
+                "Settings",
+                listOf(
+                    "Under \"Sound and vibration\" on the title screen or the Career tab, turn the PA and the radio call on or off.",
+                    "\"Read aloud\" has your phone's built-in voice say the PA or the radio call out loud. It works offline. Pick one, since two voices at once would talk over each other.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You're the road team and score a touchdown. How does the stadium PA call it?",
+                listOf("With the big home call and a chant", "Flat: \"Touchdown,\" and your school's name", "It says nothing"), 1,
+                "The PA works for the home team. Your own radio network gives you the big call instead.",
             ),
         ),
     )

@@ -28,6 +28,20 @@ class AppPrefs(context: Context) {
     var bandVolume by mutableIntStateOf(70)
         private set
 
+    /** The stadium PA announcer and the radio play-by-play under the field (written lines). */
+    var paAnnouncer by mutableStateOf(true)
+        private set
+    var radioCall by mutableStateOf(true)
+        private set
+    /** Which call the phone reads out loud: [VOICE_OFF], [VOICE_PA] or [VOICE_RADIO]. */
+    var boothVoice by mutableIntStateOf(VOICE_OFF)
+        private set
+
+    fun saveBooth(pa: Boolean = paAnnouncer, radio: Boolean = radioCall, voice: Int = boothVoice) {
+        paAnnouncer = pa; radioCall = radio; boothVoice = voice.coerceIn(0, 2)
+        prefs.edit().putBoolean(KEY_PA, pa).putBoolean(KEY_RADIO, radio).putInt(KEY_VOICE, boothVoice).apply()
+    }
+
     /** Copy the stored values into [A11y] so every screen picks them up. */
     fun load() {
         A11y.textScale = prefs.getFloat(KEY_TEXT, 1f).let { s -> TEXT_SIZES.minByOrNull { kotlin.math.abs(it.first - s) }!!.first }
@@ -36,6 +50,9 @@ class AppPrefs(context: Context) {
         sound = prefs.getBoolean(KEY_SOUND, true)
         crowdVolume = prefs.getInt(KEY_CROWD, 80)
         bandVolume = prefs.getInt(KEY_BAND, 70)
+        paAnnouncer = prefs.getBoolean(KEY_PA, true)
+        radioCall = prefs.getBoolean(KEY_RADIO, true)
+        boothVoice = prefs.getInt(KEY_VOICE, VOICE_OFF).coerceIn(0, 2)
     }
 
     /** True once sound and vibration live here (first run after the update copies them from the last career). */
@@ -112,6 +129,12 @@ class AppPrefs(context: Context) {
         private const val KEY_CROWD = "crowd_volume"
         private const val KEY_BAND = "band_volume"
         private const val KEY_AUDIO_SEEDED = "audio_seeded"
+        private const val KEY_PA = "booth_pa"
+        private const val KEY_RADIO = "booth_radio"
+        private const val KEY_VOICE = "booth_voice"
+        const val VOICE_OFF = 0
+        const val VOICE_PA = 1
+        const val VOICE_RADIO = 2
         /** Choices on the settings screen. On top of the phone's own font size setting. */
         val TEXT_SIZES = listOf(1f to "Normal", 1.15f to "Large", 1.3f to "Largest")
     }

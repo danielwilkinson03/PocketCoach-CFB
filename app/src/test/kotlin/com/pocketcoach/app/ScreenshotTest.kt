@@ -475,6 +475,7 @@ class ScreenshotTest {
     @Test fun pauseBoxScore() = statsShot(com.pocketcoach.app.ui.StatsTab.BOX)
     @Test fun pausePlayByPlay() = statsShot(com.pocketcoach.app.ui.StatsTab.PLAYS)
     @Test fun pauseDriveChart() = statsShot(com.pocketcoach.app.ui.StatsTab.DRIVES)
+    @Test fun pauseWinChart() = statsShot(com.pocketcoach.app.ui.StatsTab.WIN)
 
     @Test
     fun instantReplay() {

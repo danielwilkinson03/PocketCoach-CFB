@@ -51,13 +51,10 @@ class AppPrefs(context: Context) {
         sound = prefs.getBoolean(KEY_SOUND, true)
         crowdVolume = prefs.getInt(KEY_CROWD, 80)
         bandVolume = prefs.getInt(KEY_BAND, 70)
-<<<<<<< HEAD
-        loadReminder()
-=======
         paAnnouncer = prefs.getBoolean(KEY_PA, true)
         radioCall = prefs.getBoolean(KEY_RADIO, true)
         boothVoice = prefs.getInt(KEY_VOICE, VOICE_OFF).coerceIn(0, 2)
->>>>>>> origin/main
+        loadReminder()
     }
 
     /** True once sound and vibration live here (first run after the update copies them from the last career). */

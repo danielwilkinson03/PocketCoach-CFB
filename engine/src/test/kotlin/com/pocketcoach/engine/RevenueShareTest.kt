@@ -121,7 +121,7 @@ class RevenueShareTest {
     }
 
     @Test
-    fun versionThirteenSaveGetsAPayroll() {
+    fun olderSaveGetsAPayroll() {
         val text = javaClass.classLoader!!.getResource("saves/v13.json")!!.readText()
         assertTrue(text.contains("\"saveVersion\": 13") || text.contains("\"saveVersion\":13"))
         val c = SaveCodec.decode(text)

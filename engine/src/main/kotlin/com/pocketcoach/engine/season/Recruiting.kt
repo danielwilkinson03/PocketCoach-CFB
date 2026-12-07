@@ -55,7 +55,7 @@ class Prospect(
     var userNil: Int = 0,
     /** Best rival total offer (school pay plus NIL) per year, in $K. */
     var topRivalNil: Int = 0,
-    /** The user's yearly revenue-share (school pay) offer in $K, on top of [userNil] (save version 14+). */
+    /** The user's yearly revenue-share (school pay) offer in $K, on top of [userNil] (save version 15+). */
     var userRev: Int = 0,
     val transfer: Boolean = false,
     val fromTeam: String = "",
@@ -537,7 +537,7 @@ object Recruiting {
                 p.userRev = newRev!!.coerceAtLeast(0)
                 90
             }
-            RecruitAction.VISIT -> { p.visited = true; ((if (home) 230 else 160) * Facilities.visitFactor(c, home)).roundToInt() }
+            RecruitAction.VISIT -> { p.visited = true; ((if (home) 230 else 160) * Facilities.visitFactor(c, home) * Atmosphere.visitLift(c)).roundToInt() }
             RecruitAction.RAISE_NIL -> { p.userNil = newNil!!.coerceAtLeast(0); p.userRev = newRev!!.coerceAtLeast(0); 25 }
         }
         val gain = (add * (0.45 + fit)).roundToInt()

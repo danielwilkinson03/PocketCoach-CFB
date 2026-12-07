@@ -73,6 +73,8 @@ data class GameSetup(
     val animateOnly: Int = -1,
     /** Start from a game situation instead of the opening kickoff (scenario challenges). */
     val start: GameStart? = null,
+    /** The rulebook this game is played under (a career's rules committee can change it; default: the real 2026 rules). */
+    val rules: GameRules = GameRules(),
 )
 
 /**
@@ -132,7 +134,7 @@ sealed interface Pending {
     data class Kickoff(val advice: String) : Pending
     /** Head coach sets the punt return: a return side, fair catch (punt safe) or an all-out block. */
     data class PuntReturn(val advice: String) : Pending
-    /** Head coach sets the kickoff return: a return side, fair catch (ball at the 25) or the hands team. */
+    /** Head coach sets the kickoff return: a return side, fair catch (ball at the touchback spot) or the hands team. */
     data class KickReturn(val advice: String) : Pending
     /** The other team lines up for a big field goal: call timeout to ice the kicker, or let him kick. */
     data class IceKicker(val distance: Int, val chance: Double, val advice: String) : Pending
@@ -272,6 +274,9 @@ class GameSim(val setup: GameSetup) {
     /** Can switch from Key moments to Full game mid-game. */
     var mode: PlayMode = setup.mode
 
+    /** The rulebook for this game. */
+    val rules: GameRules get() = setup.rules
+
     var quarter = 1; private set
     var clock = 900; private set
     var possession = TeamSide.AWAY; private set
@@ -398,7 +403,7 @@ class GameSim(val setup: GameSetup) {
             homeTimeouts = st.homeTimeouts.coerceIn(0, 1)
             awayTimeouts = st.awayTimeouts.coerceIn(0, 1)
             driveStartQuarterFirst = false
-            log += if (st.otSecond) "Overtime. ${team(possession).info.abbr} answers, ball at the 25." else "Overtime. ${team(possession).info.abbr} has the ball first."
+            log += if (st.otSecond) "Overtime. ${team(possession).info.abbr} answers, ball at the ${rules.otStartFrom}." else "Overtime. ${team(possession).info.abbr} has the ball first."
             return
         }
         quarter = st.quarter.coerceIn(1, 4)
@@ -581,7 +586,7 @@ class GameSim(val setup: GameSetup) {
         if (mode == PlayMode.QUICK_SIM) return Pending.Auto
         if (phase == Phase.PAT) {
             if (!twoPointTry) {
-                return if (overtime < 3 && userOnOffense && setup.userBigDecisions) Pending.Pat(patAdvice()) else Pending.Auto
+                return if (!rules.mustGoForTwo(overtime) && userOnOffense && setup.userBigDecisions) Pending.Pat(patAdvice()) else Pending.Auto
             }
             // The two-point try: whoever calls this side calls the snap, like any other down.
             if (!userCallsTry()) return Pending.Auto
@@ -598,7 +603,7 @@ class GameSim(val setup: GameSetup) {
         if (phase != Phase.SCRIMMAGE) return Pending.Auto
         // The computer head coach sends out the field goal team for the last play of a half.
         if (aiKicksBeforeFourth()) return icePending() ?: Pending.Auto
-        if (down == 4 && !forcedGo && overtime < 3) {
+        if (down == 4 && !forcedGo && !rules.shootout(overtime)) {
             if (userOnOffense && setup.userBigDecisions) return Pending.FourthDown(fgDistance(), fourthAdvice())
             if (userOnOffense && callsOffense && mode != PlayMode.QUICK_SIM && !fourthSuggested) {
                 return Pending.FourthDown(fgDistance(), "Head coach: \"What do you want to do here?\"", suggestOnly = true)
@@ -699,7 +704,7 @@ class GameSim(val setup: GameSetup) {
     /** Line up for a two-point try from the 3. */
     private fun setUpTry() {
         twoPointTry = true
-        ballOn = 97; down = 1; distance = 3
+        ballOn = rules.twoPointBallOn; down = 1; distance = rules.twoPointFrom
         clearPrepared()
     }
 
@@ -1378,7 +1383,7 @@ class GameSim(val setup: GameSetup) {
             Phase.KICKOFF -> kickoff(null)
             Phase.PAT -> {
                 if (!twoPointTry) {
-                    val two = overtime >= 3 || AiCoach.goForTwo(this)
+                    val two = rules.mustGoForTwo(overtime) || AiCoach.goForTwo(this)
                     if (!two) return pat()
                     setUpTry()
                     // The user calls this side of the try: hand it to the play-call screen.
@@ -1404,7 +1409,7 @@ class GameSim(val setup: GameSetup) {
                     expiredBeforeSnap()?.let { return it }
                     return fieldGoal()
                 }
-                if (down == 4 && !forcedGo && overtime < 3 && aiClockPlay() == null) {
+                if (down == 4 && !forcedGo && !rules.shootout(overtime) && aiClockPlay() == null) {
                     val choice = AiCoach.fourthDown(this)
                     if (choice != FourthDownChoice.GO && AiCoach.wantsFake(this, choice, fakesRun[possession] ?: 0, trickRng)) {
                         return fakeKick(punt = choice == FourthDownChoice.PUNT)
@@ -1628,7 +1633,7 @@ class GameSim(val setup: GameSetup) {
                     newFirstDown(events)
                     clockRunning = !r.clockStops
                     // Last two minutes of a half: the clock stops to move the chains and starts again on the ready signal.
-                    if (clockRunning && inTwoMinute()) readyClock = true
+                    if (clockRunning && inTwoMinute() && rules.lateFirstDownStop) readyClock = true
                 } else {
                     distance -= r.yards
                     down++
@@ -1779,7 +1784,7 @@ class GameSim(val setup: GameSetup) {
         clockRunning = false
         if (overtime > 0) {
             // Overtime has no kickoffs: the possession is over and the period goes on.
-            changePossession(75)
+            changePossession(rules.otStartBallOn)
             return
         }
         kickingTeam = possession
@@ -1822,12 +1827,21 @@ class GameSim(val setup: GameSetup) {
         val events = mutableSetOf<GameEvent>()
         val k = team(side).kicker.ratings
         // FBS kickers make about 98% of extra points.
-        val good = rng.nextDouble() < ((0.965 + (k.kickAccuracy - 60) / 600.0).coerceIn(0.93, 0.995) - conditions.kickSpread * 0.012)
+        var chance = (0.965 + (k.kickAccuracy - 60) / 600.0).coerceIn(0.93, 0.995) - conditions.kickSpread * 0.012
+        if (rules.patDistance != GameRules.REAL_2026.patDistance) {
+            // A longer (or shorter) try: scale by how much harder a kick from there is than the 20-yarder.
+            val tail = conditions.tailwind(side, quarter, overtime)
+            // The field-goal curve without its 96% cap, which would hide the difference between short kicks.
+            val range = 47.5 + (k.kickPower - 70) / 3.0 + (k.kickAccuracy - 70) / 6.0 + conditions.kickRange(tail)
+            fun fg(d: Int) = 1.0 / (1.0 + exp((d - range) / (7.0 + conditions.kickSpread)))
+            chance = (chance * fg(rules.patDistance) / fg(GameRules.REAL_2026.patDistance)).coerceIn(0.05, 0.995)
+        }
+        val good = rng.nextDouble() < chance
         if (good) { addScore(side, 1); events += GameEvent.PAT_GOOD } else events += GameEvent.PAT_MISSED
         val text = if (good) "Extra point is good." else "Extra point is NO GOOD!"
         log += text
         record(b, PlayKind.PAT, text, events)
-        return afterTry(text, events, side, null, false, 97)
+        return afterTry(text, events, side, null, false, 100 - rules.patSnapFrom)
     }
 
     /**
@@ -1875,7 +1889,7 @@ class GameSim(val setup: GameSetup) {
         val text = (if (r.type == PlayType.PENALTY) "${r.text} " else "") + (if (good) "Two-point try is GOOD!" else "Two-point try fails.")
         log += text
         record(b, PlayKind.PAT, text, events, r.type, if (good) 100 - beforeBall else 0, r.anim, user)
-        if (overtime >= 3) closeDrive(if (good) "2-pt conversion" else "Failed 2-pt", if (good) 100 else 97)
+        if (rules.shootout(overtime)) closeDrive(if (good) "2-pt conversion" else "Failed 2-pt", if (good) 100 else rules.twoPointBallOn)
         twoPointTry = false
         return afterTry(text, events, side, anim, user, beforeBall)
     }
@@ -1885,7 +1899,7 @@ class GameSim(val setup: GameSetup) {
         twoPointTry = false
         if (overtime > 0) {
             phase = Phase.SCRIMMAGE
-            changePossession(75)
+            changePossession(rules.otStartBallOn)
         } else {
             kickingTeam = side
             phase = Phase.KICKOFF
@@ -1914,13 +1928,13 @@ class GameSim(val setup: GameSetup) {
         val aim = SpecialTeams.aim(team(kickingTeam), rng)
         val recTeam = team(receiving)
         if (touchback) {
-            ballOn = 25
-            text = "Kickoff, touchback. ${recTeam.info.abbr} ball at the 25."
+            ballOn = rules.kickoffTouchback
+            text = "Kickoff, touchback. ${recTeam.info.abbr} ball at the ${rules.kickoffTouchback}."
             clockRunning = false
         } else if (call == ReturnCall.FAIR_CATCH) {
-            // College rule since 2023: a fair catch inside the 25 comes out to the 25.
-            ballOn = 25
-            text = "Kickoff to the ${aim.label}, fair catch. ${recTeam.info.abbr} ball at the 25."
+            // College rule since 2023: a fair catch inside the touchback line comes out to the touchback spot.
+            ballOn = rules.kickoffTouchback
+            text = "Kickoff to the ${aim.label}, fair catch. ${recTeam.info.abbr} ball at the ${rules.kickoffTouchback}."
             clockRunning = false
         } else {
             val returner = SpecialTeams.returner(recTeam)
@@ -2311,7 +2325,7 @@ class GameSim(val setup: GameSetup) {
             text = "$iceNote$dist-yard field goal is GOOD."
             scoreLine("$dist-yd field goal", side)
             if (overtime > 0) {
-                changePossession(75)
+                changePossession(rules.otStartBallOn)
             } else {
                 kickingTeam = side
                 phase = Phase.KICKOFF
@@ -2320,7 +2334,7 @@ class GameSim(val setup: GameSetup) {
             events += GameEvent.FIELD_GOAL_MISSED
             text = "$iceNote$dist-yard field goal is NO GOOD."
             // The other team takes over at the spot of the kick (7 yards behind the line), or its own 20 if that's better.
-            if (overtime > 0) changePossession(75) else changePossession((100 - (before - 7)).coerceIn(20, 99))
+            if (overtime > 0) changePossession(rules.otStartBallOn) else changePossession((100 - (before - 7)).coerceIn(20, 99))
         }
         if (pulse.react(events, side, 4, false, quarter, homeScore, awayScore)) events += GameEvent.CROWD_SURGE
         log += text
@@ -2386,7 +2400,7 @@ class GameSim(val setup: GameSetup) {
         otFirstPossession = TeamSide.AWAY
         possession = otFirstPossession
         phase = Phase.SCRIMMAGE
-        ballOn = 75; down = 1; distance = 10
+        ballOn = rules.otStartBallOn; down = 1; distance = 10
         homeTimeouts = 1; awayTimeouts = 1
         openDrive()
     }
@@ -2406,18 +2420,18 @@ class GameSim(val setup: GameSetup) {
             homeTimeouts = 1; awayTimeouts = 1
             otFirstPossession = otFirstPossession.other()
             possession = otFirstPossession
-            ballOn = if (overtime >= 3) 97 else 75
-            down = 1; distance = if (overtime >= 3) 3 else 10
+            ballOn = if (rules.shootout(overtime)) rules.twoPointBallOn else rules.otStartBallOn
+            down = 1; distance = if (rules.shootout(overtime)) rules.twoPointFrom else 10
             if (overtime > 12) { // safety valve
                 if (rng.nextBoolean()) homeScore += 2 else awayScore += 2
                 phase = Phase.OVER
             }
         } else {
-            ballOn = if (overtime >= 3) 97 else 75
-            down = 1; distance = if (overtime >= 3) 3 else 10
+            ballOn = if (rules.shootout(overtime)) rules.twoPointBallOn else rules.otStartBallOn
+            down = 1; distance = if (rules.shootout(overtime)) rules.twoPointFrom else 10
         }
-        if (overtime >= 3 && phase != Phase.OVER) {
-            // From the 3rd overtime on, each possession is a single two-point play.
+        if (rules.shootout(overtime) && phase != Phase.OVER) {
+            // From the 3rd overtime on (in the real 2026 rules), each possession is a single two-point play.
             phase = Phase.PAT
             setUpTry()
         }
@@ -2428,7 +2442,7 @@ class GameSim(val setup: GameSetup) {
     fun situationText(): String {
         if (phase == Phase.OVER) return "FINAL"
         if (phase == Phase.KICKOFF) return "KICKOFF"
-        if (phase == Phase.PAT) return if (twoPointTry || overtime >= 3) "2-PT TRY" else "PAT"
+        if (phase == Phase.PAT) return if (twoPointTry || rules.shootout(overtime)) "2-PT TRY" else "PAT"
         val d = when (down) { 1 -> "1ST"; 2 -> "2ND"; 3 -> "3RD"; else -> "4TH" }
         val dist = if (goalToGo) "GOAL" else distance.toString()
         return "$d & $dist · ${yardText(ballOn).uppercase()}"
@@ -2474,10 +2488,12 @@ class GameSim(val setup: GameSetup) {
          * 12: more clock tools: snap at :03 on the play clock, timeout at :03, fake spike, a delay of game on purpose,
          *    ball carriers told to get out of or stay in bounds; real college delay rules (clock starts on the ready
          *    signal before the two-minute timeout, on the snap from punt formation; 10-second runoff after 2:00).
-         * 13: special teams calls: return side, fair catch, punt block, hands team, pooch and coffin-corner punts,
+         * 13: the rulebook is a setting of the game ([GameRules]); the real rule that a touchdown in the 2nd
+         *    overtime must be followed by a two-point try (it used to allow a kick).
+         * 14: special teams calls: return side, fair catch, punt block, hands team, pooch and coffin-corner punts,
          *    icing the kicker; blocked and muffed punts, roughing the kicker, return touchdowns by call and returner.
          */
-        const val RULES_VERSION = 13
+        const val RULES_VERSION = 14
         /** Longest field goal the user can try (the 4th-down card's limit). */
         const val MAX_FIELD_GOAL = 65
         /** The early field goal button shows with this many seconds or fewer left in a half. */

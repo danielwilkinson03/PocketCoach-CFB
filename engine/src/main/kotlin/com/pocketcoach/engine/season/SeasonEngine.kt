@@ -82,6 +82,7 @@ object SeasonEngine {
         }
         refreshUserRatings(c)
         c.teams.forEach { it.wins = 0; it.losses = 0; it.confWins = 0; it.confLosses = 0; it.pointsFor = 0; it.pointsAgainst = 0; it.confChampion = false }
+        FutureSchedule.state(c, c.season)
         c.schedule = Schedule.forSeason(c, rng).toMutableList()
         c.week = 1
         c.phase = SeasonPhase.REGULAR
@@ -93,6 +94,7 @@ object SeasonEngine {
         c.staffRating = TeamFactory.coachRating(c.info(c.userTeamId).prestige, c.worldSeed + c.season)
         Staff.ensureStaff(c)
         Facilities.startOfSeason(c)
+        FutureSchedule.settle(c)
         c.offseasonStep = OffseasonStep.NONE
         c.liveGame = null
         Recruiting.state(c).let { st -> st.hoursPerWeek = (if (c.role == Role.HC) 50 else 25) + Staff.recruitingHours(c); st.hoursLeft = st.hoursPerWeek }

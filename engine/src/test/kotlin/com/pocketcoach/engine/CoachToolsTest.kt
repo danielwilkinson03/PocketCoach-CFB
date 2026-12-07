@@ -136,7 +136,7 @@ class CoachToolsTest {
         assertTrue(r.stopReason.isNotBlank())
         // With every stop off, it runs to the end of the season.
         c.settings.simStopBigGame = false; c.settings.simStopInjury = false
-        c.settings.simStopRecruit = false; c.settings.simStopLocker = false
+        c.settings.simStopRecruit = false; c.settings.simStopLocker = false; c.settings.simStopDiscipline = false
         var guard = 0
         while (SimAhead.canSim(c) && guard++ < 10) SimAhead.run(c, SimTarget.NEXT_DECISION)
         assertEquals(SeasonPhase.REVIEW, c.phase)
@@ -147,7 +147,7 @@ class CoachToolsTest {
     fun endOfRegularSeasonStopsAtTitleWeek() {
         val c = career(team = "ohio-state", seed = 3)
         c.settings.simStopBigGame = false; c.settings.simStopInjury = false
-        c.settings.simStopRecruit = false; c.settings.simStopLocker = false
+        c.settings.simStopRecruit = false; c.settings.simStopLocker = false; c.settings.simStopDiscipline = false
         SimAhead.run(c, SimTarget.END_OF_REGULAR_SEASON)
         assertTrue(c.phase != SeasonPhase.REGULAR)
         assertTrue(c.week > c.regularWeeks)
@@ -156,7 +156,7 @@ class CoachToolsTest {
     @Test
     fun bigGameStopWhenRivalryIsNext() {
         val c = career(team = "michigan", seed = 5)
-        c.settings.simStopInjury = false; c.settings.simStopRecruit = false; c.settings.simStopLocker = false
+        c.settings.simStopInjury = false; c.settings.simStopRecruit = false; c.settings.simStopLocker = false; c.settings.simStopDiscipline = false
         var guard = 0
         var sawBig = false
         while (SimAhead.canSim(c) && c.phase == SeasonPhase.REGULAR && guard++ < 20) {
@@ -173,7 +173,7 @@ class CoachToolsTest {
     fun simToSigningDayRunsThePortal() {
         val c = career(seed = 21)
         c.settings.simStopBigGame = false; c.settings.simStopInjury = false
-        c.settings.simStopRecruit = false; c.settings.simStopLocker = false
+        c.settings.simStopRecruit = false; c.settings.simStopLocker = false; c.settings.simStopDiscipline = false
         var guard = 0
         while (SimAhead.canSim(c) && guard++ < 10) SimAhead.run(c, SimTarget.NEXT_DECISION)
         SeasonEngine.reviewSeason(c)

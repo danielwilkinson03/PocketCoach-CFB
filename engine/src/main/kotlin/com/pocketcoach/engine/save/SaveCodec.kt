@@ -89,7 +89,10 @@ object SaveCodec {
         { it },
         // 23 -> 24: job interviews. Offers already in the save have no "status" and default to firm offers.
         { it },
-        // 24 -> 25: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
+        // 24 -> 25: discipline, suspensions and academics. New player fields (suspendedGames, academicHold, gpa)
+        // default to none; GPAs are filled in from each player's hidden aptitude when the save loads.
+        { it },
+        // 25 -> 26: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
         // used, following the computer programs' head coaches (Career.league), with his school's old 4th-down habits.
         { it },
     )
@@ -120,6 +123,7 @@ object SaveCodec {
             version++
             obj = JsonObject(obj + ("saveVersion" to JsonPrimitive(version)))
         }
-        return json.decodeFromJsonElement(Career.serializer(), obj)
+        // Players from saves before version 25 (and anyone new) get their GPA from their hidden aptitude.
+        return json.decodeFromJsonElement(Career.serializer(), obj).also { com.pocketcoach.engine.season.Discipline.ensure(it) }
     }
 }

@@ -37,7 +37,7 @@ class PositionCoach(
  * usually has (so a computer team, which has a typical staff, is the even line):
  * - Development: in-season growth for his players is up to 15% faster (or slower), and a coach well above the
  *   usual level adds 1 point of offseason growth to his players with room to grow.
- * - Recruiting: interest from your calls, visits and offers to prospects at his positions is up to 20% higher
+ * - Recruiting: interest from your calls, visits, offers and camps for prospects at his positions is up to 20% higher
  *   (or 15% lower).
  *
  * The head coach hires and fires all of them. The OC runs the offensive position coaches and the DC the

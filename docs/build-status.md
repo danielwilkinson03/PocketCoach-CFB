@@ -10,6 +10,12 @@ Update this file whenever a feature lands or a stub is replaced.
 - League schedules are redrawn for leagues that changed (rivalries kept as non-conference games), Sun Belt divisions stay even, and a moving school's NIL pool drifts toward its new league. News stories for every announcement and move. Clinic lesson "Conference realignment". Save version 20.
 - Simplified: no new conferences are founded and no FCS schools move up; payouts are fixed rough figures.
 
+## Five seasons to play five (December 2026)
+- **Real 2026 eligibility**: the NCAA's June 2026 rule. Every player gets five seasons; there are no redshirts or hardship waivers. Seniors in their fourth season can turn pro, come back for a fifth season ("5th" on the roster) or move on; starters usually come back. Computer teams follow the same rule, so fifth-year seniors appear nationwide.
+- Draft-graded fourth-year seniors join juniors on the January "weighing the NFL Draft" list (ask them back). The rest decide when the portal's keep phase opens, and the news lists who's moving on. The player card has an Eligibility line. New clinic lesson "Five seasons to play five".
+- Save format unchanged (new fields default). In older saves every senior counts as a fourth-year senior, so some get an extra season.
+- Simplified: the free data doesn't say which seniors are already fifth-years, so 40% of the data pack's seniors are (picked by name).
+
 ## Retirement and retired saves (December 2026)
 - Career tab, season review, carousel and offseason: announce a farewell season or retire between seasons (save version 19, `season/Retirement.kt`).
 - Retiring writes a career yearbook and moves the save into the Retired section on the title screen (`RetiredStore`, `retired/` folder). Yearbook tabs: Story, Seasons, Honors, Players, Rivals, Plays; save as a web page or back up the retired career.

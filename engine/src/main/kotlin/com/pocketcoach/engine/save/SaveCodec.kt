@@ -84,7 +84,10 @@ object SaveCodec {
         // 21 -> 22: injury types, concussions, knocks (Player.injuryType/concussions/knock) and this week's
         // play-or-sit calls (WeekPrep.injuryCalls). All default to empty; an old injury shows as "Undisclosed".
         { it },
-        // 22 -> 23: offseason position changes and two-way players (Player.learning, movedFrom, twoWay and
+        // 22 -> 23: junior college and international recruits (Prospect.origin and friends default to a high
+        // schooler). If this cycle's class is still open, its JUCO and international prospects are added on first use.
+        { it },
+        // 23 -> 24: offseason position changes and two-way players (Player.learning, movedFrom, twoWay and
         // Career.positionMoves). All default to "never moved", so nothing in the old JSON needs changing.
         { it },
     )

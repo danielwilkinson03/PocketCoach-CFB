@@ -184,12 +184,14 @@ object Goals {
     fun firedAtSeasonEnd(c: Career): Boolean {
         val honeymoon = seasonsInJob(c) == 0
         val lvl = level(c)
+        // Years of guaranteed money left buy a little patience: a big buyout is expensive to pay.
+        val shield = Contracts.buyoutShield(c)
         // Big jobs run out of patience a year sooner on Relaxed; small jobs give a year more on Normal.
         return when (c.difficulty) {
             Difficulty.NO_FIRING -> false
             Difficulty.RELAXED -> !honeymoon && c.missedGoalSeasons >= (if (lvl == JobLevel.BLUE_BLOOD) 2 else 3)
-            Difficulty.NORMAL -> !honeymoon && (c.missedGoalSeasons >= (if (lvl == JobLevel.BUILDING) 3 else 2) || c.hotSeat >= 90)
-            Difficulty.RUTHLESS -> c.missedGoalSeasons >= 1 && (!honeymoon || lvl == JobLevel.BLUE_BLOOD) || c.hotSeat >= 75
+            Difficulty.NORMAL -> !honeymoon && (c.missedGoalSeasons >= (if (lvl == JobLevel.BUILDING) 3 else 2) || c.hotSeat >= 90 + shield)
+            Difficulty.RUTHLESS -> c.missedGoalSeasons >= 1 && (!honeymoon || lvl == JobLevel.BLUE_BLOOD) || c.hotSeat >= 75 + shield
         }
     }
 }

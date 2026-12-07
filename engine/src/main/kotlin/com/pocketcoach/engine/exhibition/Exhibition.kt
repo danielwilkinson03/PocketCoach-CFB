@@ -152,9 +152,9 @@ object Exhibition {
         ),
         Scenario(
             "defend_lead", "Hold the lead",
-            "Up 7 in a loud road stadium. They get the ball at their 25 with 2:05 left and two timeouts.",
-            "Don't let them tie it. Win the game.", 2, Venue.AWAY, Matchup.EVEN,
-            userHasBall = false, quarter = 4, clock = 125, userScore = 31, oppScore = 24, ballOn = 25, userTimeouts = 3, oppTimeouts = 2,
+            "Up 3 in a loud road stadium against a better team. They get the ball at their 35 with 2:40 left and all three timeouts. You have none.",
+            "A field goal sends it to overtime and a touchdown beats you. Win the game.", 3, Venue.AWAY, Matchup.UNDERDOG,
+            userHasBall = false, quarter = 4, clock = 160, userScore = 27, oppScore = 24, ballOn = 35, userTimeouts = 0, oppTimeouts = 3,
         ),
         Scenario(
             "red_zone", "Red zone, last shot",

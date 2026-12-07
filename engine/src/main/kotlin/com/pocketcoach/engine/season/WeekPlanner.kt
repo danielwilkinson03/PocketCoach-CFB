@@ -60,13 +60,14 @@ object WeekPlanner {
         val injured = mutableListOf<String>()
         val growth = Facilities.practiceGrowthFactor(c)
         val injuryFactor = Facilities.practiceInjuryFactor(c)
+        val mentoring = Mentoring.weeklyFactors(c)
         c.roster = c.roster.map { p ->
             if (p.injured) return@map p
             val days = c.prep.practice[p.position.group] ?: emptyList()
             val rested = p.id in c.prep.rested
             var injuryWeeks = 0
             val practice = Development.practiceFactor(days, Development.focusCovers(c.prep.focus, p.position.group), rested)
-            val r = Development.growWeek(p, practice, growth, rng).ratings
+            val r = Development.growWeek(p, practice * (mentoring[p.id] ?: 1.0), growth, rng).ratings
             if (!rested) {
                 val injuryRisk = days.sumOf { it.injury } * (110 - p.ratings.injury) / 60.0 * injuryFactor
                 if (rng.nextDouble() < injuryRisk) {

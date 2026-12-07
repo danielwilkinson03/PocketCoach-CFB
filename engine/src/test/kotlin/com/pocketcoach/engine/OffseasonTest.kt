@@ -86,6 +86,9 @@ class OffseasonTest {
         assertEquals(OffseasonStep.DRAFT, c.offseasonStep)
         assertTrue(c.pros.drafts.isNotEmpty())
         SeasonEngine.advanceOffseason(c)
+        // Summer conditioning comes after the draft, then the new season.
+        assertEquals(OffseasonStep.SUMMER, c.offseasonStep)
+        SeasonEngine.advanceOffseason(c)
         assertEquals(2027, c.season)
         assertEquals(OffseasonStep.NONE, c.offseasonStep)
         assertTrue(c.roster.size in 60..105, "roster within the limit (${c.roster.size})")

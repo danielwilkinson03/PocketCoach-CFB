@@ -59,6 +59,9 @@ object SaveCodec {
         // 13 -> 14: big-game atmosphere (homecoming, color-outs, the pregame show's campus each week). Starts empty
         // and is filled in the first time a week is looked at.
         { it },
+        // 14 -> 15: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
+        // "summer" defaults to an empty plan (the strength staff's picks); a save sitting on draft night moves on to it.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

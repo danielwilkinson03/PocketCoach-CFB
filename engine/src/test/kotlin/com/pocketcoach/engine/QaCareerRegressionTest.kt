@@ -129,6 +129,7 @@ class QaCareerRegressionTest {
             val draft = c.pros.drafts.last()
             assertEquals(Pros.TOTAL_PICKS, draft.picks.size, "a full draft in ${draft.year}")
             assertTrue(draft.picks.map { it.school }.toSet().size >= 40, "players drafted from many schools")
+            SeasonEngine.advanceOffseason(c) // summer conditioning
             SeasonEngine.advanceOffseason(c) // next season
             for (school in gone.map { it.first }.toSet()) {
                 val roster = TeamFactory.aiTeam(c.info(school), c.worldSeed, c.season).players.filter { it.year != ClassYear.FR }.map { it.name + "|" + it.position }.toSet()

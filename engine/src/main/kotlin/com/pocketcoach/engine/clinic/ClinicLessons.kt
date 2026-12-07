@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, earlyEnrollees, nilPortal, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
+            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
         )
     }
 
@@ -1054,6 +1054,49 @@ object ClinicLessons {
         ),
     )
 
+    private val filmGrades = ClinicLesson(
+        id = "film_grades", chapter = ClinicChapter.WEEK, title = "Film grades",
+        summary = "Every player gets a 0-100 grade from the game film. Use it to set your depth chart.",
+        pages = listOf(
+            ClinicPage(
+                "Grading the tape",
+                listOf(
+                    "After every game your staff grade the film snap by snap, like a real college staff. Each player gets credit or blame for his own job on each play: a block that held or got beaten, a route won, a throw on target, a tackle made, a pass broken up, a penalty.",
+                    "A player who barely played (fewer than 6 snaps) isn't graded that week. Kickers and punters are graded on every kick.",
+                ),
+                Table(listOf(
+                    "90+" to "Elite game",
+                    "80s" to "Very good",
+                    "70s" to "Good",
+                    "60s" to "An average day's work",
+                    "50s" to "Below average",
+                    "Under 50" to "A rough day",
+                )),
+            ),
+            ClinicPage(
+                "Season grade and trend",
+                listOf(
+                    "The season grade averages every game, counting each by how many snaps he played. The trend arrow compares his last two games with the rest of the season.",
+                    "Ratings say what a player can do. Film grades say what he actually did. A higher-rated starter can still lose his spot to a backup who keeps winning on tape.",
+                ),
+            ),
+            ClinicPage(
+                "Using it on the depth chart",
+                listOf(
+                    "Open Film grades from the Team tab, or the Film button on the depth chart. The depth chart shows each player's season grade, and the starter-versus-backup comparison adds a Film grade row.",
+                    "Once a backup has been graded in two games and beats a starter by 8 or more, the staff flag it. They also flag a starter in a slump. The call is still yours.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your starting linebacker is rated 78 and grades 58 on the season. His backup is rated 74 and grades 69 over three games. What does the film say?",
+                listOf("Ratings win, keep the starter", "The backup is outplaying him on tape", "Grades only matter for quarterbacks"), 1,
+                "The backup is beating him by 11 on film. Ratings are what a player can do; grades are what he did. You decide whether to make the switch.",
+            ),
+        ),
+    )
+
     private val shortcuts = ClinicLesson(
         id = "week_shortcuts", chapter = ClinicChapter.WEEK, title = "To-do list, plans and sim ahead",
         summary = "Spend your time on what matters and skip ahead safely.",
@@ -1202,6 +1245,37 @@ object ClinicLessons {
                 "Why be careful with huge NIL deals?",
                 listOf("They only last one season", "They take money from future years too", "Recruits don't care about NIL"), 1,
                 "Deals are multi-year, so they eat into next year's budget.",
+            ),
+        ),
+    )
+
+    private val programsRiseAndFall = ClinicLesson(
+        id = "programs_rise_fall", chapter = ClinicChapter.PROGRAM, title = "How other programs rise and fall",
+        summary = "Every school builds its roster from real classes and transfers.",
+        pages = listOf(
+            ClinicPage(
+                "Real rosters everywhere",
+                listOf(
+                    "Every other school keeps its actual players from year to year. Seniors graduate, stars leave early for the NFL, and backups transfer out.",
+                    "The recruits you battle for don't vanish when they pick someone else: on Signing Day they join that school, and you'll face them for the next four years.",
+                    "Transfers in the portal come off real rosters too. Wherever they sign is where they play next season.",
+                ),
+            ),
+            ClinicPage(
+                "Dynasties and slides",
+                listOf(
+                    "A school recruits on its prestige, how good the team is now, its brand, how it has finished lately, its head coach and its NIL money.",
+                    "Winning brings better classes, which bring more winning. That's how dynasties form.",
+                    "Programs fall too: great coaches retire or get hired away, a bad hire gets fired after a few rough years, and a slipping team recruits worse until it turns things around.",
+                    "Watch the national top classes after Signing Day to see who is loading up for the years ahead.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A 5-star you recruited signs with your rival. What happens?",
+                listOf("He disappears from the game", "He joins your rival's roster next season", "He enters the NFL draft"), 1,
+                "Every school's signees join its roster, so you'll see him across the field.",
             ),
         ),
     )

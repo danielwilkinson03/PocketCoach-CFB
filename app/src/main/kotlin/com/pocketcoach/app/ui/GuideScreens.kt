@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.pocketcoach.app.AppViewModel
+import com.pocketcoach.app.HubTab
 import com.pocketcoach.app.Screen
 import com.pocketcoach.engine.clinic.GuideSpot
 import com.pocketcoach.engine.clinic.GuideTip

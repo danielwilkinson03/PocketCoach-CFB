@@ -61,9 +61,24 @@ class MainActivity : ComponentActivity() {
         if (vm.screen == Screen.Game) vm.sound.resumeBed()
     }
 
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        openFromReminder(intent)
+    }
+
+    /** Tapping the daily reminder opens today's Historic Moment (see reminder/DailyReminder). */
+    private fun openFromReminder(intent: android.content.Intent?) {
+        if (intent?.getBooleanExtra(com.pocketcoach.app.reminder.DailyReminder.EXTRA_OPEN_DAILY, false) != true) return
+        intent.removeExtra(com.pocketcoach.app.reminder.DailyReminder.EXTRA_OPEN_DAILY)
+        vm.openDailyFromReminder()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // Keep the daily reminder's alarm in step with the setting (it's lost if the app was force-stopped).
+        com.pocketcoach.app.reminder.DailyReminder.sync(this)
+        if (savedInstanceState == null) openFromReminder(intent)
         setContent {
             PocketCoachTheme {
                 val busy = vm.busyLabel != null

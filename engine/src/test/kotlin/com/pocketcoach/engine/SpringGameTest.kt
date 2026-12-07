@@ -1,7 +1,6 @@
 package com.pocketcoach.engine
 
 import com.pocketcoach.engine.data.DataPackLoader
-import com.pocketcoach.engine.model.ClassYear
 import com.pocketcoach.engine.model.Role
 import com.pocketcoach.engine.save.SaveCodec
 import com.pocketcoach.engine.season.Career
@@ -54,7 +53,8 @@ class SpringGameTest {
             val s = SpringGame.state(c)
             val byId = c.roster.associateBy { it.id }
             val all = s.squadA + s.squadB
-            assertTrue(all.all { byId[it]?.year != ClassYear.SR }, "seniors are gone by spring")
+            val gone = com.pocketcoach.engine.season.FifthYears.movingOn(c)
+            assertTrue(all.all { id -> byId[id]?.let { com.pocketcoach.engine.season.FifthYears.hasYearLeft(it, gone) } ?: true }, "players out of eligibility are gone by spring")
             assertTrue(kotlin.math.abs(s.squadA.toSet().size - s.squadB.toSet().size) <= 8, "$team squads are even: ${s.squadA.size} vs ${s.squadB.size}")
             assertTrue(s.nameA != s.nameB, "$team squads have two names: ${s.nameA} / ${s.nameB}")
             for (b in s.battles) {

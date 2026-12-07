@@ -2,7 +2,6 @@ package com.pocketcoach.engine.season
 
 import com.pocketcoach.engine.data.DataPackLoader
 import com.pocketcoach.engine.data.RosterGen
-import com.pocketcoach.engine.model.ClassYear
 import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.Role
@@ -94,11 +93,12 @@ object SpringGame {
         return create(c).also { c.spring = it }
     }
 
-    /** Players who will be back next season and are healthy enough to play in April. */
+    /** Players who will be back next season (fifth-year seniors included) and are healthy enough to play in April. */
     fun returning(c: Career): List<Player> {
         val st = Recruiting.state(c)
         val pro = Pros.declaredJuniorIds(c)
-        return c.roster.filter { it.year != ClassYear.SR && it.id !in st.departing && it.id !in pro }
+        val gone = FifthYears.movingOn(c)
+        return c.roster.filter { FifthYears.hasYearLeft(it, gone) && it.id !in st.departing && it.id !in pro }
     }
 
     /** Early enrollees and winter transfers: on campus in the spring, under spring-only ids. */

@@ -99,6 +99,7 @@ object SeasonEngine {
         Recruiting.state(c).let { st -> st.hoursPerWeek = (if (c.role == Role.HC) 50 else 25) + Staff.recruitingHours(c); st.hoursLeft = st.hoursPerWeek }
         updateRankings(c)
         News.seasonStart(c)
+        Atmosphere.announce(c)
         Media.mediaDays(c)
         c.news.add(0, "${c.season} season begins. ${c.userTeam.school} is ${rankText(c, c.userTeamId)} in the preseason poll.")
     }
@@ -172,7 +173,7 @@ object SeasonEngine {
     }
 
     /** Build the setup for this week's game for the user. */
-    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays, separateAnimRng: Boolean = true): GameSetup {
+    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays, separateAnimRng: Boolean = true, rules: com.pocketcoach.engine.sim.GameRules = c.rulebook.rules): GameSetup {
         val game = c.userGameThisWeek() ?: error("No game this week")
         val userHome = game.homeId == c.userTeamId
         val me = userGameTeam(c, c.prep.gamePlan)
@@ -200,19 +201,21 @@ object SeasonEngine {
             userFilm = if (scouting) c.userFilm else null,
             customPlays = playbook,
             separateAnimRng = separateAnimRng,
+            rules = rules,
         )
     }
 
     /**
      * Version of the rules that build the two teams for your game (computer rosters that age year to year,
-     * opponents' game-day energy). A game in progress from older rules would replay differently, so it restarts.
+     * opponents' game-day energy, big-game crowds and prime-time kickoffs). A game in progress from older rules would
+     * replay differently, so it restarts.
      */
-    const val TEAM_RULES = 2
+    const val TEAM_RULES = 3
 
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
     fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {
         val sim = GameSim(gameSetup(c, mode, hcOffense, hcDefense))
-        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION, playbook = c.customPlays, separateAnimRng = true, teams = TEAM_RULES)
+        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION, playbook = c.customPlays, separateAnimRng = true, teams = TEAM_RULES, gameRules = c.rulebook.rules)
         return sim
     }
 
@@ -221,7 +224,7 @@ object SeasonEngine {
         val log = c.liveGame ?: return null
         if (log.season != c.season || log.week != c.week || c.userGameThisWeek() == null) { c.liveGame = null; return null }
         if (log.rules != GameSim.RULES_VERSION || log.teams != TEAM_RULES) { c.liveGame = null; return null }
-        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays, log.separateAnimRng), log.actions) }.getOrNull()
+        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays, log.separateAnimRng, log.gameRules ?: com.pocketcoach.engine.sim.GameRules()), log.actions) }.getOrNull()
     }
 
     /** Copy the game's inputs into the save (call after each snap, before autosaving). */
@@ -277,6 +280,7 @@ object SeasonEngine {
             c.hotSeat = (c.hotSeat + if (won) -2 else 4).coerceIn(0, 100)
             c.chemistry = (c.chemistry + if (won) 3 else -2).coerceIn(0, 100)
         }
+        Atmosphere.afterUserGame(c, game, won).forEach { c.news.add(0, it) }
         val line = TopPlays.gameLine(c, game)
         val userClips = sim.highlights(3).mapNotNull { r -> Clip.of(r, sim, c.season, c.week, line, userGame = true, id = clipId(c, r.index)) }
         endWeek(c, userClips, hurtToday)
@@ -361,6 +365,7 @@ object SeasonEngine {
                 if (c.phase == SeasonPhase.POSTSEASON && c.userGameThisWeek() == null) Postseason.simRestOfPostseason(c)
             }
         }
+        Atmosphere.announce(c)
         return true
     }
 
@@ -553,6 +558,8 @@ object SeasonEngine {
         c.phase = SeasonPhase.OFFSEASON
         c.offseasonStep = OffseasonStep.PORTAL_KEEP
         Recruiting.openKeepPhase(c)
+        // The rules committee meets in February: maybe a rule change for next season, which you can veto.
+        RulesCommittee.meet(c)
     }
 
     /** Move to the next offseason step, letting staff make any decision you skipped. */
@@ -640,6 +647,8 @@ object SeasonEngine {
         Pros.finishDraft(c)
         // New season, new roster: last year's film still counts, but less.
         c.userFilm = c.userFilm?.faded(0.5)
+        // The committee's proposal becomes a rule (unless you vetoed it).
+        RulesCommittee.enact(c)
         c.season++
         startSeason(c)
     }

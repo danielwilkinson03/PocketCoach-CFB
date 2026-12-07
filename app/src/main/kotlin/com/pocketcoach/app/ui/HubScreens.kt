@@ -185,10 +185,12 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                         report.edges.take(6).forEach { e -> EdgeRow(e.label, e.edge, flagged = e == worst && e.edge <= -5) }
                     }
                 }
-                val wx = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.conditions(c, game) }
-                val crowd = remember(c.season, c.week) { com.pocketcoach.engine.season.GameDay.crowd(c, game, wx) }
+                val atmo = act.vm?.version ?: 0
+                val wx = remember(c.season, c.week, atmo) { com.pocketcoach.engine.season.GameDay.conditions(c, game) }
+                val crowd = remember(c.season, c.week, atmo) { com.pocketcoach.engine.season.GameDay.crowd(c, game, wx) }
                 Gap(4.dp)
                 ForecastLine(wx, crowd, userHome = home, neutral = game.neutral)
+                BigGameBanner(c, game, act.vm?.version ?: 0, act.vm?.let { vm -> { block: (Career) -> Unit -> vm.update(block) } })
             }
             PrepPanel(c, act)
             act.vm?.let { SimAheadButtons(it, c) }
@@ -395,7 +397,7 @@ fun ScheduleTab(c: Career, act: HubActions) {
                         Column {
                             val r = c.ts(oppId)?.rank ?: 0
                             Text((if (g.neutral) "vs " else if (home) "vs " else "at ") + (if (r in 1..25) "No. $r " else "") + opp.school, style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            val tag = listOf(g.rivalry, g.label, g.date.takeIf { it.isNotBlank() }?.let { prettyDate(it) } ?: "").filter { it.isNotBlank() }.distinct().joinToString(" · ")
+                            val tag = listOf(g.rivalry, g.label, bigGameTag(c, g), g.date.takeIf { it.isNotBlank() }?.let { prettyDate(it) } ?: "").filter { it.isNotBlank() }.distinct().joinToString(" · ")
                             if (tag.isNotBlank()) Text(tag, style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
@@ -657,6 +659,11 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             KeyValue("Trophies in the case", "$held")
             KeyValue("Your career trophy wins", "${st.trophyCase.size}")
             Text("Tap for the trophy case, rivalry series records, streaks and program history.", style = FoType.small.copy(color = Fo.Muted))
+        }
+        SectionLabel("Rulebook")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Rulebook) }) {
+            Text(com.pocketcoach.app.ui.rulebookLine(c), style = FoType.bodyStrong)
+            Text("The rules your games use, the rules committee's proposals and your veto.", style = FoType.small.copy(color = Fo.Muted))
         }
         SectionLabel("Settings")
         PcCard(Modifier.fillMaxWidth()) {

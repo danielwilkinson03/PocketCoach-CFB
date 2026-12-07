@@ -1,0 +1,14 @@
+  retry 1 BYU Cougars football: HTTP Error 429: Too Many Requests; waiting 32s
+  retry 1 Cincinnati Bearcats football: HTTP Error 429: Too Many Requests; waiting 48s
+  retry 1 Florida Atlantic Owls football: HTTP Error 429: Too Many Requests; waiting 47s
+  retry 1 Illinois Fighting Illini football: HTTP Error 429: Too Many Requests; waiting 47s
+  retry 1 Kentucky Wildcats football: HTTP Error 429: Too Many Requests; waiting 47s
+  retry 1 Miami Hurricanes football: HTTP Error 429: Too Many Requests; waiting 48s
+  retry 1 Navy Midshipmen football: HTTP Error 429: Too Many Requests; waiting 47s
+  retry 1 Notre Dame Fighting Irish football: HTTP Error 429: Too Many Requests; waiting 47s
+  retry 1 Pittsburgh Panthers football: HTTP Error 429: Too Many Requests; waiting 47s
+  retry 1 South Carolina Gamecocks football: HTTP Error 429: Too Many Requests; waiting 47s
+  retry 1 Texas State Bobcats football: HTTP Error 429: Too Many Requests; waiting 48s
+  retry 1 Louisiana–Monroe Warhawks football: HTTP Error 429: Too Many Requests; waiting 47s
+  retry 1 Wake Forest Demon Deacons football: HTTP Error 429: Too Many Requests; waiting 47s
+future schedules: 138/138

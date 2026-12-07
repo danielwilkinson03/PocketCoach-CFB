@@ -78,6 +78,9 @@ object SaveCodec {
         { it },
         // 19 -> 20: rivalry week buildup (your hate-week approach for the rivalry game). Defaults to no pick.
         { it },
+        // 20 -> 21: coaching tree (Career.tree starts empty; Coach.since/treeId default to 0, meaning "already on
+        // staff before the tree existed", so current coordinators join the tree when they leave).
+        { it },
     )
 
     private fun markDecemberSignees(obj: JsonObject): JsonObject {

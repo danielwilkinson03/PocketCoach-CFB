@@ -28,7 +28,11 @@ jobs:
         if: "!contains(github.event.head_commit.message, '[build-only]')"
         run: |
           mkdir -p tools/audio/raw
-          python tools/audio/discover_audio.py 2>&1 | tee tools/audio/raw/discover_log.txt || true
+          if [[ "${{ github.event.head_commit.message }}" == *"[crowd-only]"* ]]; then
+            python tools/audio/discover_crowd.py 2>&1 | tee tools/audio/raw/crowd_log.txt || true
+          else
+            python tools/audio/discover_audio.py 2>&1 | tee tools/audio/raw/discover_log.txt || true
+          fi
       - name: Download, trim and compress the picked recordings
         if: "hashFiles('tools/audio/build_sounds.py') != '' && !contains(github.event.head_commit.message, '[survey-only]')"
         run: |

@@ -53,7 +53,13 @@ object SaveCodec {
         // 11 -> 12: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
-        // 12 -> 13: offseason position changes and two-way players (Player.learning, movedFrom, twoWay and
+        // 12 -> 13: coach contracts (salary, years, buyouts, extensions). "contracts" starts empty and the current
+        // job's contract is built from the school and your reputation the first time it's used.
+        { it },
+        // 13 -> 14: big-game atmosphere (homecoming, color-outs, the pregame show's campus each week). Starts empty
+        // and is filled in the first time a week is looked at.
+        { it },
+        // 14 -> 15: offseason position changes and two-way players (Player.learning, movedFrom, twoWay and
         // Career.positionMoves). All default to "never moved", so nothing in the old JSON needs changing.
         { it },
     )

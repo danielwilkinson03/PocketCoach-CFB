@@ -1,5 +1,8 @@
+@file:OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
+
 package com.pocketcoach.engine.model
 
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 
 /** Position on the depth chart. */
@@ -105,10 +108,16 @@ data class Player(
     /** A senior playing his fifth and last season (NCAA five-in-five rule, see [Eligibility]). */
     val fifthYear: Boolean = false,
     /** What the injury is (null with [injuryWeeks] > 0 = an injury from before injury types existed). */
+    // Left out of the save while at the default: every roster in the country carries these fields.
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
     val injuryType: InjuryType? = null,
     /** Concussions this season: each one takes longer to clear. Reset every offseason. */
+    // Left out of the save while at the default: every roster in the country carries these fields.
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
     val concussions: Int = 0,
     /** Played through a minor knock last game: listed probable this week. */
+    // Left out of the save while at the default: every roster in the country carries these fields.
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
     val knock: Boolean = false,
 ) {
     val name: String get() = "$firstName $lastName"

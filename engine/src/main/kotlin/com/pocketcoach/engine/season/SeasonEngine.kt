@@ -2,6 +2,7 @@ package com.pocketcoach.engine.season
 
 import com.pocketcoach.engine.data.RosterGen
 import com.pocketcoach.engine.model.ClassYear
+import com.pocketcoach.engine.model.Eligibility
 import com.pocketcoach.engine.model.DataPack
 import com.pocketcoach.engine.model.DevTrait
 import com.pocketcoach.engine.model.Morale
@@ -103,6 +104,7 @@ object SeasonEngine {
         News.seasonStart(c)
         Atmosphere.announce(c)
         Media.mediaDays(c)
+        RivalryWeek.weekStart(c)
         c.news.add(0, "${c.season} season begins. ${c.userTeam.school} is ${rankText(c, c.userTeamId)} in the preseason poll.")
     }
 
@@ -182,6 +184,8 @@ object SeasonEngine {
         val opp = opponentGameTeam(c, game.opponentOf(c.userTeamId))
         // Bulletin-board material from your press conference fires them up.
         if (Media.opponentFiredUp(c)) opp.chemistry = (opp.chemistry + 1).coerceAtMost(1)
+        // Hate week: "Embrace the hate" sends your team out with extra fire (it can go one past the usual best).
+        me.chemistry += RivalryWeek.gameFire(c)
         val callsOff = when (c.role) { Role.OC -> true; Role.DC -> false; Role.HC -> hcOffense }
         val callsDef = when (c.role) { Role.OC -> false; Role.DC -> true; Role.HC -> hcDefense }
         val wx = GameDay.conditions(c, game)
@@ -280,8 +284,10 @@ object SeasonEngine {
         Media.afterGame(c, media)
         // Rivalry games matter more to fans, boosters and the locker room.
         if (game.rivalry.isNotEmpty() || Rivalries.series(c, game.homeId, game.awayId)?.trophy?.isNotEmpty() == true) {
-            c.hotSeat = (c.hotSeat + if (won) -2 else 4).coerceIn(0, 100)
-            c.chemistry = (c.chemistry + if (won) 3 else -2).coerceIn(0, 100)
+            // Your hate-week approach makes the swing bigger (embrace the hate) or softer (business as usual).
+            val (heat, chem) = RivalryWeek.resultSwing(c, won)
+            c.hotSeat = (c.hotSeat + (if (won) -2 else 4) + heat).coerceIn(0, 100)
+            c.chemistry = (c.chemistry + (if (won) 3 else -2) + chem).coerceIn(0, 100)
         }
         Atmosphere.afterUserGame(c, game, won).forEach { c.news.add(0, it) }
         val line = TopPlays.gameLine(c, game)
@@ -355,6 +361,7 @@ object SeasonEngine {
         c.prep = WeekPrep(practice = c.prep.practice, focus = c.prep.focus)
         WeekPlanner.maybeEvent(c, rng)
         Media.weekStart(c)
+        RivalryWeek.weekStart(c)
         when {
             c.phase == SeasonPhase.REGULAR && c.week > c.regularWeeks -> {
                 c.phase = SeasonPhase.CONF_CHAMP
@@ -635,7 +642,8 @@ object SeasonEngine {
     fun needAt(c: Career, pos: Position): Int {
         val st = Recruiting.state(c)
         val turningPro = Pros.declaredJuniorIds(c)
-        val staying = c.roster.count { it.position == pos && it.year != ClassYear.SR && it.id !in st.departing && it.id !in turningPro }
+        val gone = FifthYears.movingOn(c)
+        val staying = c.roster.count { it.position == pos && FifthYears.hasYearLeft(it, gone) && it.id !in st.departing && it.id !in turningPro }
         val coming = Recruiting.incoming(c).count { it.position == pos }
         // Kickers and punters: two of each is plenty.
         val want = if (pos == Position.K || pos == Position.P) RosterGen.rosterShape[pos] ?: 2 else (RosterGen.rosterShape[pos] ?: 0) + RosterGen.startersAt(pos)
@@ -679,9 +687,10 @@ object SeasonEngine {
         val leaving = mutableListOf<Player>()
         val staying = mutableListOf<Player>()
         val turningPro = Pros.declaredJuniorIds(c)
+        val gone = FifthYears.movingOn(c)
         for (p in c.roster) {
             when {
-                p.year == ClassYear.SR -> leaving += p
+                !FifthYears.hasYearLeft(p, gone) -> leaving += p
                 p.id in turningPro -> leaving += p
                 p.id in st.departing -> leaving += p
                 else -> staying += p
@@ -753,8 +762,7 @@ object SeasonEngine {
         }
         val gain = min(room, base + rng.nextInt(-1, 3))
         val r = boost(p.ratings, p.position, gain)
-        val next = when (p.year) { ClassYear.FR -> ClassYear.SO; ClassYear.SO -> ClassYear.JR; else -> ClassYear.SR }
-        return p.copy(ratings = r, year = next)
+        return Eligibility.nextClass(p.copy(ratings = r))
     }
 
     /** Raise the ratings that matter for a position by about [gain] overall points. */

@@ -525,7 +525,7 @@ fun PlayerRow(p: Player, c: Career, trailing: (@Composable RowScope.() -> Unit)?
         Column(Modifier.weight(3f)) {
             Text(p.name, style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row {
-                Text("${p.year.label}${if (p.redshirted) " (RS)" else ""} · ", style = FoType.small)
+                Text("${p.classLabel} · ", style = FoType.small)
                 Text(if (p.injured) "Injured, ${p.injuryWeeks} wk" else "Energy $energy", style = FoType.small.copy(color = if (p.injured) Fo.Gold else energyColor(energy)))
             }
         }
@@ -556,7 +556,7 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
     val mates = c.roster.filter { it.position == p.position }.sortedByDescending { it.overall }
     val rank = mates.indexOfFirst { it.id == p.id } + 1
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader(p.name, onBack = { vm.go(back) }, subtitle = "${p.position.label} · ${p.year.label}${if (p.redshirted) " (RS)" else ""} · ${p.homeState}")
+        ScreenHeader(p.name, onBack = { vm.go(back) }, subtitle = "${p.position.label} · ${p.classLabel} · ${p.homeState}")
         Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(1.dp)) {
                 listOf(
@@ -580,6 +580,8 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
             PlayerFilmPanel(c, p)
             Panel("Profile") {
                 KeyValueRow("Morale", moraleFace(p.morale), moraleColor(p.morale))
+                Hairline(Fo.LineSoft)
+                KeyValueRow("Eligibility", com.pocketcoach.engine.season.FifthYears.eligibilityText(c, p))
                 Hairline(Fo.LineSoft)
                 KeyValueRow("Development", if (p.devTraitRevealed) p.devTrait.name.lowercase().replace('_', ' ').replaceFirstChar { it.uppercase() } else "Not known yet")
                 com.pocketcoach.engine.season.Pros.projection(c, p)?.let {
@@ -686,6 +688,8 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Text(com.pocketcoach.app.ui.rulebookLine(c), style = FoType.bodyStrong)
             Text("The rules your games use, the rules committee's proposals and your veto.", style = FoType.small.copy(color = Fo.Muted))
         }
+        SectionLabel("Retirement")
+        RetirementCard(vm, c)
         SectionLabel("Settings")
         PcCard(Modifier.fillMaxWidth()) {
             ToggleRow("Staff advice during games", c.settings.advice) { on -> vm.update { it.settings.advice = on } }

@@ -256,7 +256,7 @@ fun DepthChartContent(c: Career, act: HubActions, initial: Position? = null) {
                 Panel(if (hurt != null) "Replace ${shortName(hurt.name)} (injured)" else if (starters == 1) "Starter vs backups" else "Last starting spot vs backups", Modifier.padding(horizontal = 16.dp)) {
                     val skills = positionSkills(cands.first()).map { it.first }
                     CompareGrid(
-                        columns = cands.map { p -> Triple(shortName(p.name), "${p.year.label} · ${if (p.injured) "inj ${p.injuryWeeks}w" else "en ${WeekPlanner.projectedEnergy(c, p)}"}", p.overall) },
+                        columns = cands.map { p -> Triple(shortName(p.name), "${p.classLabel} · ${if (p.injured) "inj ${p.injuryWeeks}w" else "en ${WeekPlanner.projectedEnergy(c, p)}"}", p.overall) },
                         rows = skills.map { k -> k to cands.map { p -> positionSkills(p).firstOrNull { it.first == k }?.second } } +
                             listOf("Energy" to cands.map { p -> if (p.injured) 0 else WeekPlanner.projectedEnergy(c, p) }) +
                             // Season film grade, when the staff have graded him.

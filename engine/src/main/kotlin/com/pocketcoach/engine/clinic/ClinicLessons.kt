@@ -337,6 +337,7 @@ object ClinicLessons {
                 listOf(
                     "Flip mirrors the plays to the other side (every card on the screen at once), for example to attack a corner who cheats inside.",
                     "Pick a tempo, then tap the gold CALL button, which names the play you selected. The dots you watch are the real result, player by player.",
+                    "Watch them to learn: how close the cover man is when the ball arrives shows how open your receiver really was, and the defender who makes the tackle took his angle from wherever he really was on the field.",
                 ),
                 OffArt("smash", flipped = true),
             ),

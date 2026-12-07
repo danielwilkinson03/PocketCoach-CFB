@@ -152,6 +152,15 @@ class Scene(
     val highlightKey: String? = null,
     /** Who throws (the QB, or the back / receiver on a trick pass): rushers chase him and blockers protect him. */
     val passerKey: String = Slots.QB,
+    /**
+     * How far the covering defender ([coverKey]) is from the catch point when the ball arrives. The pass result
+     * decides it: a tight window on a contested catch, a step on a breakup, a few yards when the receiver won.
+     */
+    val coverSep: Float? = null,
+    /** The carrier is pushed out of bounds: a pursuer arrives at the sideline with him. */
+    val pushOut: Boolean = false,
+    /** Deep zone defenders stay on top of vertical routes (they carry them). */
+    val deepZones: Set<String> = emptySet(),
 )
 
 class Choreographer(private val rng: Random) {
@@ -213,12 +222,20 @@ class Choreographer(private val rng: Random) {
                 else -> null
             }
 
-            // Pick a tackler late in the play if none was forced.
-            if (tackler == null && !scene.noTackle && carrierPath != null && t >= scene.tWhistle - leadIn && t < scene.tWhistle) {
-                val endAt = carrierPath(scene.tWhistle)
-                tackler = defBodies.filter { it.engagedWith == null }
-                    .minByOrNull { it.pos.dist(endAt) / it.top }
-                    ?.takeIf { it.pos.dist(endAt) < (scene.tWhistle - t) * it.top * 1.25f + 2f }
+            // Pick the tackler as soon as someone has the ball: the defender who can get to the spot where the run
+            // ends soonest (a blocked man first has to shed). He takes a pursuit angle to that spot from then on.
+            // On a run he reads it a beat before the handoff; on a screen caught behind the line he's already coming.
+            val tPick = when {
+                scene.tThrow == null -> max(0.3f, scene.tCarry - 1.0f)
+                (scene.catchPt?.y ?: 5f) < 1f -> max(0.3f, scene.tThrow - 0.8f)
+                else -> scene.tThrow
+            }
+            if (tackler == null && scene.interceptorKey == null && (!scene.noTackle || scene.pushOut) && carrierPath != null && t >= tPick && t < scene.tWhistle) {
+                val endAt = scene.endPt
+                tackler = defBodies.minByOrNull { d ->
+                    val shed = if (d.engagedWith != null) ((d.shedAt - t).coerceIn(0f, 2f) * 0.5f + 0.3f) else 0f
+                    d.pos.dist(endAt) / d.top + shed + (if (d.key == scene.coverKey) -0.25f else 0f)
+                }
             }
 
             for (b in all) {
@@ -247,6 +264,14 @@ class Choreographer(private val rng: Random) {
                         steer(b, scene.catchPt!!, b.top * 1.15f, boost = 1.6f)
                         continue
                     }
+                }
+                // The tackler on a carry: takes an angle to where the run ends and arrives with the ball carrier.
+                val beforeCatch = scene.tCatch != null && t < scene.tCatch
+                if (b === tackler && carrierPath != null && scene.forcedTackler == null && t >= tPick &&
+                    !(beforeCatch && b.key == scene.coverKey && scene.coverSep != null)
+                ) {
+                    tackle(b, scene, t, carrierPath)
+                    continue
                 }
                 // Forced tackler / sacker: sheds and closes in the last moments.
                 if (b === tackler && carrierNow != null || (b === tackler && scene.forcedTackler != null && !scene.isRun && scene.carrierKey == null)) {
@@ -306,6 +331,32 @@ class Choreographer(private val rng: Random) {
     }
 
     // ---------- behaviours ----------
+
+    /**
+     * Pursuit to the tackle: aim where the carrier will be by the time we get there, stay a little off him until the
+     * end (so he isn't dragged for ten yards), shed a block when it's time to go, and arrive as the whistle blows.
+     */
+    private fun tackle(b: Body, scene: Scene, t: Float, carrierPath: (Float) -> Pt) {
+        val tLeft = (scene.tWhistle - t).coerceAtLeast(0.05f)
+        val now = carrierPath(t)
+        val toEnd = b.pos.dist(scene.endPt)
+        if (b.engagedWith != null) {
+            if (toEnd / (b.top * 1.05f) + 0.25f < tLeft) { engaged(b, scene, t); return }
+            release(b)
+        }
+        val tti = (b.pos.dist(now) / b.top).coerceAtMost(tLeft)
+        val aimT = (t + tti).coerceAtMost(scene.tWhistle)
+        var aim = carrierPath(aimT)
+        if (scene.pushOut) {
+            // Come from the field side and run him out.
+            aim = aim + Pt(-(if (scene.endPt.x >= 0f) 1f else -1f) * 1.0f, -0.4f)
+        }
+        val gap = min(b.pos.dist(aim), 0.7f + tLeft * 2.2f)
+        val dir = Motion.norm(b.pos - aim).let { if (Motion.len(it) < 0.5f) Pt(0f, 1f) else it }
+        val goal = aim + dir * gap
+        val need = b.pos.dist(goal) / (aimT - t).coerceAtLeast(0.15f)
+        steer(b, goal, max(b.top, need).coerceAtMost(11.2f), boost = 1.6f)
+    }
 
     private fun assignBlocks(scene: Scene, off: List<Body>, def: List<Body>) {
         val blockers = off.filter { (scene.fixed[it.key]?.validUntil ?: 0f) < 2f && it.key != Slots.QB && it.key != scene.passerKey }
@@ -430,6 +481,21 @@ class Choreographer(private val rng: Random) {
         val qb = byKey[scene.passerKey]!!.pos
         val tThrow = scene.tThrow
         val tCatch = scene.tCatch
+        // The man in coverage on the target: closes to the separation the result says he has when the ball arrives.
+        val sep = scene.coverSep
+        if (b.key == scene.coverKey && sep != null && tThrow != null && tCatch != null && scene.catchPt != null &&
+            t < tCatch + 0.05f && b.key != scene.interceptorKey &&
+            (t >= tThrow - 0.5f || b.pos.dist(scene.catchPt) - sep > (tCatch - t) * b.top * 0.85f)
+        ) {
+            // (A man far from the play starts closing as soon as he'd have to, like a safety rotating over.)
+            val tLeft = (tCatch - t).coerceAtLeast(0.1f)
+            val c = scene.catchPt
+            val dir = Motion.norm(b.pos - c).let { if (Motion.len(it) < 0.5f) Pt(0f, -1f) else it }
+            val goal = c + dir * sep
+            val need = b.pos.dist(goal) / tLeft
+            steer(b, goal, max(b.top * 0.9f, need).coerceAtMost(11.2f), boost = 1.8f)
+            return
+        }
         // Ball in the air: break on it.
         if (tThrow != null && tCatch != null && scene.catchPt != null && t >= tThrow + react * 0.6f && t < tCatch) {
             val d = b.pos.dist(scene.catchPt)
@@ -464,7 +530,9 @@ class Choreographer(private val rng: Random) {
                 val fixed = scene.fixed[manKey]
                 val seen = fixed?.at((t - lag).coerceAtLeast(0f)) ?: recv.pos
                 val inside = if (seen.x > 0) -0.7f else 0.7f
-                steer(b, seen + Pt(inside, 1.1f), b.top * 0.98f)
+                // A cover man runs with his receiver: a slower corner gives up a step, not ten yards.
+                val pace = max(b.top * 0.98f, Motion.topSpeed(recv.slot.player) * (0.9f + b.r.manCoverage / 1000f))
+                steer(b, seen + Pt(inside, 1.1f), pace)
                 return
             }
         }
@@ -475,7 +543,17 @@ class Choreographer(private val rng: Random) {
                 .map { scene.fixed[it.key]!!.at(t) }
                 .filter { it.dist(zone) < 8f }
                 .minByOrNull { it.dist(zone) }
-            val spot = if (threat != null && b.pos.dist(zone) < 4f) lerp(zone, threat + Pt(0f, 1f), 0.45f) else zone
+            var spot = if (threat != null && b.pos.dist(zone) < 4f) lerp(zone, threat + Pt(0f, 1f), 0.45f) else zone
+            if (b.key in scene.deepZones) {
+                // Deep zone: stay deeper than the deepest receiver in his area (carry the vertical).
+                val vert = scene.off.filter { scene.fixed.containsKey(it.key) && it.key != scene.passerKey }
+                    .map { scene.fixed[it.key]!!.at(t) }
+                    .filter { abs(it.x - zone.x) < 11f && it.y > zone.y - 5f }
+                    .maxByOrNull { it.y }
+                if (vert != null) spot = Pt(lerp(zone, vert, 0.55f).x, max(zone.y, vert.y + 2.5f))
+                steer(b, spot, b.top * 0.97f)
+                return
+            }
             steer(b, spot, b.top * 0.9f)
             return
         }

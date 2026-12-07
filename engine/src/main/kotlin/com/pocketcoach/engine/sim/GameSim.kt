@@ -2013,8 +2013,9 @@ class GameSim(val setup: GameSetup) {
          *    surer extra points, more 4th-down tries, sacks count as rushes in the box score.
          * 10: smarter computer coaches (4th downs by expected points and the scoreboard, the two-point chart,
          *    timeouts to get the ball back, running out the half, situational play calls and defenses).
+         * 11: a caught pass only goes out of bounds when the receiver can reach the sideline from the catch.
          */
-        const val RULES_VERSION = 10
+        const val RULES_VERSION = 11
         /** Longest field goal the user can try (the 4th-down card's limit). */
         const val MAX_FIELD_GOAL = 65
         /** The early field goal button shows with this many seconds or fewer left in a half. */

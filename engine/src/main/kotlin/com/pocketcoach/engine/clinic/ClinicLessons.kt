@@ -61,6 +61,7 @@ object ClinicLessons {
                     "Each week you prepare on the Week screen (practice, game plan, depth chart, locker room), then play the game.",
                     "After the season come job offers, the transfer portal, Signing Day and spring practice, then a new season.",
                     "Every tile has a \"Let staff handle it\" button, so you can spend your time on the parts you enjoy.",
+                    "Your first career starts a short first-week tour: one tip on each screen as you reach it, through your first drive. Skip it any time, or replay it from the top of the clinic.",
                 ),
             ),
             ClinicPage(

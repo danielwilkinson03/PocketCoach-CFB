@@ -47,7 +47,9 @@ object Staff {
         val info = c.userTeam
         val brand = if (info.brand > 0) info.brand else c.userSeason.prestige
         val p4 = info.conference in Postseason.POWER4
-        return ((if (p4) 1800 else 500) + brand * (if (p4) 38 else 9)).toInt()
+        val base = (if (p4) 1800 else 500) + brand * (if (p4) 38 else 9)
+        // The athletic director's generosity and this season's budget meeting.
+        return (base * AthleticDirectors.staffBudgetFactor(c)).roundToInt()
     }
 
     fun payrollK(c: Career) = c.staff.filter { it.role != Role.HC }.sumOf { it.salaryK }

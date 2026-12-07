@@ -5,7 +5,7 @@ import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.PositionGroup
 
 /** Where a to-do item sends you. */
-enum class TodoTarget { PRACTICE, GAME_PLAN, DEPTH_CHART, LOCKER_ROOM, RECRUITING, CALL_SHEET, PRESS, STORYLINES }
+enum class TodoTarget { PRACTICE, GAME_PLAN, DEPTH_CHART, LOCKER_ROOM, RECRUITING, CALL_SHEET, PRESS, STORYLINES, ATHLETIC_DIRECTOR }
 
 /**
  * One line of the week hub's to-do list. [needsYou] items are real problems (an injured starter, a recruit
@@ -54,6 +54,7 @@ object WeekTodo {
         }
         c.event?.let { out += TodoItem("Locker room: ${it.title}", TodoTarget.LOCKER_ROOM, needsYou = true) }
         storyDecisions(c).take(2).forEach { out += TodoItem("${it.headline}: decision needed.", TodoTarget.STORYLINES, needsYou = true) }
+        c.ad?.meeting?.takeIf { c.ad?.teamId == c.userTeamId }?.let { out += TodoItem("Athletic director: ${it.kind.label.lowercase()}", TodoTarget.ATHLETIC_DIRECTOR, needsYou = false) }
         c.media.press?.let { out += TodoItem("Press conference: ${it.title}", TodoTarget.PRESS, needsYou = false) }
 
         val tired = PositionGroup.entries.filter { WeekPlanner.controlsGroup(c.role, it) && WeekPlanner.projectedEnergy(c, it) < 60 }

@@ -163,21 +163,38 @@ show. Nothing on screen is invented after the fact.
   only in the last two minutes of a half, and then only to move the chains: it
   starts again on the ready signal with a 25-second play clock. The **two-minute
   timeout** (since 2024) stops the clock at 2:00 of each half. **10-second runoff:**
-  an offensive pre-snap foul (false start, delay of game) with the clock running in
-  the last minute takes 10 seconds off, unless the defense trails late; a computer
-  offense may use a timeout instead. A delay of game runs the whole play clock off.
-- **Clock tools** (Daniel, Dec 2026), shown above the play picker when they make
-  sense: **Kneel** (victory formation: lets the play clock run, -1 yard, clock keeps
+  an offensive pre-snap foul (false start, delay of game) with the clock running
+  after the two-minute timeout lets the defense take 10 seconds off; if it doesn't
+  (it trails late), the clock starts on the snap. A computer offense may use a
+  timeout instead. A delay of game runs the whole play clock off; before the
+  two-minute timeout the clock then starts on the ready signal, except a delay in
+  punt formation on 4th down, which starts it on the snap (real NCAA rule 3-2-5).
+- **Clock menu** (Daniel, Dec 2026, expanded Dec 7 2026 with "2 Minute Drill"
+  style tools): one sideways-swipe CLOCK row above the play picker showing only the
+  tools legal right now: **Spike**, **Run to :03 + TO**, **Timeout** (head coach;
+  also with the clock stopped, to dodge a delay), **Play clock :03 + TO** (head
+  coach: let the play clock run to :03, then timeout), **Fake spike** (quick throw:
+  quick outs, or fades inside the 20; fools the defense about 70% the first time,
+  rarely after), **Kneel**, **Take delay (-5)** (burn the whole play clock on
+  purpose; also "Take a delay first" on the head coach's 4th-down card, one a down).
+  A **Ball carrier** row (Auto / Get out / Stay in) sets what runners and receivers
+  do at the sideline for the drive; Auto = get out when behind late, stay in when
+  ahead in the last 5 minutes; Stay in costs about a yard. The **Snap** row is the
+  tempo: No-huddle / Huddle / Snap at :03.
+- Older clock tools, still there: **Kneel** (victory formation: lets the play clock run, -1 yard, clock keeps
   running; lights up when kneeling out the clock wins), **Spike** (stops the clock,
   costs a down, not on 4th), **Run to :03 + TO** (head coach: bleed the clock to 0:03
   and call timeout for one last play), plus the **Kick field goal** button (head
   coach: any down in the last 40 seconds of a half or in overtime; with the clock
   running the kicking team needs about 8 seconds).
-- **Tempo sticks**: the tempo you pick (Hurry-up / Normal / Milk clock) stays on
-  between snaps until you change it.
+- **Tempo sticks**: the tempo you pick (No-huddle / Huddle / Snap at :03) stays on
+  between snaps until you change it. The ball-carrier plan resets to Auto each drive.
 - **Computer coaches** kneel out wins (and the end of a half when backed up), spike
   after late first downs when chasing points, and with a sure winning kick late they
   run the ball, keep their timeouts, run the clock to 0:03, call timeout and kick.
+  They also snap at :03 to milk a lead, tell ball carriers to stay in or get out
+  of bounds, take a delay on purpose before punting from near midfield when ahead
+  in the 4th, and now and then (about 1 in 8, once a game) fake a spike.
 - **Timeouts:** 3 per half, used by whoever controls game management (see Roles).
 - **Blowouts:** once a game is out of reach (about 35 up in the 3rd quarter, 24 up
   in the 4th), coaches send in the backups and send the starters back if it gets
@@ -352,5 +369,5 @@ Daniel picked this from the December 2026 ideas list. It follows the real 2026 c
 - **Close calls.** A few plays a game are bang-bang: a sideline catch, a runner down at the 1 or in the end zone, a spot right at the line to gain on 3rd or 4th down, fumble or down by contact, an interception or a trap. On those, the officials' ruling on the field can be wrong. The engine decides what really happened first; the dots always show the truth, and the text shows the ruling on the field.
 - **The booth.** The replay booth always checks touchdowns and turnovers ruled on the field, and stops the game for other close calls when it sees a likely mistake. A ruling is overturned only with clear video; otherwise it is upheld (2025 wording: "upheld" or "overturned").
 - **Challenges (head coach only).** Two per game; winning either of the first two earns a third. A challenge needs a timeout: a lost challenge costs it, a won challenge doesn't. It must come before the next snap and can't target a play the booth already reviewed. A CLOSE CALL card shows the ruling, a hint from the booth coaches (right more often than not) and Challenge / Watch replay / Let it go. Computer-run snaps wait about 8 seconds for the decision. As OC or DC, and in quick sims, the computer head coach decides.
-- **How it's built.** `sim/ReplayReview.kt` finds close calls and settles reviews on its own dice per snap, so reviews never shift the field dice. A user challenge is recorded as `GameAction.CHALLENGE` (n = the challenged snap) and the game is rebuilt from its inputs with the challenge settled on that snap (`GameSim.challenge`). Rules version 12.
+- **How it's built.** `sim/ReplayReview.kt` finds close calls and settles reviews on its own dice per snap, so reviews never shift the field dice. A user challenge is recorded as `GameAction.CHALLENGE` (n = the challenged snap) and the game is rebuilt from its inputs with the challenge settled on that snap (`GameSim.challenge`). Rules version 13.
 - **Tuning (Claude's call, not yet confirmed by Daniel).** About 2 reviews a game, about 40% overturned, about 0.25 computer challenges a game (`ReplayReviewTest`).

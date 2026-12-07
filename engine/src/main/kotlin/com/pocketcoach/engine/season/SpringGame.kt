@@ -75,9 +75,11 @@ data class SpringGameState(
 
 object SpringGame {
     /** Ids of the second copy of a player who plays for both squads. */
-    const val CLONE = 50_000_000
+    const val CLONE = 500_000_000
     /** Ids of spring-only walk-ons who fill out a thin position. */
     const val WALK_ON = 60_000_000
+    /** Spring-only ids of early enrollees and winter transfers (they get roster ids when they join after spring). */
+    const val NEWCOMER = 70_000_000
 
     /** Positions where the box score tells who played better (no linemen on offense, no kickers). */
     private val BATTLE_POSITIONS = listOf(Position.QB, Position.RB, Position.WR, Position.TE, Position.DL, Position.LB, Position.CB, Position.S)
@@ -99,11 +101,21 @@ object SpringGame {
         return c.roster.filter { it.year != ClassYear.SR && it.id !in st.departing && it.id !in pro }
     }
 
+    /** Early enrollees and winter transfers: on campus in the spring, under spring-only ids. */
+    fun newcomers(c: Career): List<Player> = Recruiting.incoming(c)
+        .filter { it.transfer || Recruiting.isEarlyEnrollee(c, it) }
+        .map { it.player.copy(id = NEWCOMER + it.id) }
+
+    /** Everyone who can play in the spring game, by id. */
+    fun pool(c: Career): Map<Int, Player> = (c.roster + newcomers(c)).associateBy { it.id }
+
     private fun create(c: Career): SpringGameState {
         val seed = c.worldSeed * 13 + c.season * 7919L + 4
         val rng = Random(seed)
-        val players = returning(c).filter { !it.injured }.ifEmpty { returning(c) }
-        val battles = findBattles(players)
+        val vets = returning(c).filter { !it.injured }.ifEmpty { returning(c) }
+        // Battles are for returning players; newcomers still play and can shine.
+        val battles = findBattles(vets)
+        val players = vets + newcomers(c)
         val a = mutableListOf<Int>()
         val b = mutableListOf<Int>()
         for (pos in Position.entries) {
@@ -209,7 +221,7 @@ object SpringGame {
 
     fun setup(c: Career, s: SpringGameState, mode: PlayMode, callsOffense: Boolean, callsDefense: Boolean): GameSetup {
         val info = c.userTeam
-        val byId = c.roster.associateBy { it.id }
+        val byId = pool(c)
         fun squad(ids: List<Int>, other: List<Int>, first: Boolean): GameTeam {
             val otherSet = other.toSet()
             // A player on both squads plays for the second one under a separate id, so his stats stay apart.
@@ -309,7 +321,7 @@ object SpringGame {
         s.staffRan = staffRan
         s.scoreA = sim.homeScore
         s.scoreB = sim.awayScore
-        val byId = c.roster.associateBy { it.id }
+        val byId = pool(c)
         val stats = merged(sim)
         val decided = judge(c, sim)
         s.battles.clear(); s.battles += decided

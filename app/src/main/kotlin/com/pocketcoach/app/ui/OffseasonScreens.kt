@@ -271,6 +271,8 @@ private fun androidx.compose.foundation.layout.ColumnScope.SigningStep(vm: AppVi
         Gap(6.dp)
         battles.forEach { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Offseason)) }; Gap(4.dp) }
         SectionLabel("Your class so far (${mine.count { !it.transfer }} recruits, ${mine.count { it.transfer }} transfers)")
+        val early = Recruiting.earlyEnrollees(c).size
+        if (early > 0) Text("$early already enrolled in January and will go through spring practice.", style = FoType.small)
         mine.forEach { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Offseason)) }; Gap(4.dp) }
     }
     Box(Modifier.padding(14.dp)) { BigButton("Signing Day: reveal", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext() } }
@@ -298,7 +300,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.SpringStep(vm: AppVie
             Gap(6.dp)
             SpringBattlesCard(c, spring.battles, decided = true)
         } else {
-            Text("The returning players split into two squads. The players in each position battle start for opposite squads, and the job goes to whoever plays better.", style = FoType.small)
+            Text("The returning players and early enrollees split into two squads. The players in each position battle start for opposite squads, and the job goes to whoever plays better.", style = FoType.small)
             Gap(6.dp)
             SpringBattlesCard(c, spring.battles, decided = false)
             Gap(6.dp)
@@ -318,8 +320,20 @@ private fun androidx.compose.foundation.layout.ColumnScope.SpringStep(vm: AppVie
                 BigButton("Quick sim", Modifier.weight(1f), sub = "Final and box score") { vm.startSpringGame(PlayMode.QUICK_SIM, watch = true, squad = squad) }
             }
         }
+        val early = Recruiting.earlyEnrollees(c).sortedByDescending { it.stars * 100 + it.trueOverall }
+        SectionLabel("Early enrollees on campus (${early.size})")
+        if (early.isEmpty()) Text("None of your signees enrolled in January. The whole class arrives in the summer.", style = FoType.small)
+        else {
+            Text("They finished high school in December and practice this spring: they grow extra and play in the spring game.", style = FoType.small)
+            Gap(6.dp)
+            early.forEach { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Offseason)) }; Gap(4.dp) }
+        }
+        if (com.pocketcoach.engine.season.RulesCommittee.pending(c) != null) {
+            SectionLabel("Last call on the rules")
+            BigButton("Rules committee", Modifier.fillMaxWidth(), sub = rulebookLine(c)) { vm.go(Screen.Rulebook) }
+        }
         SectionLabel("Next")
-        Text("Incoming signees join after spring; set the depth chart in week 1. Battle winners start ahead of the player they beat.", style = FoType.small.copy(color = Fo.Muted))
+        Text("Summer signees join after spring; set the depth chart in week 1. Battle winners start ahead of the player they beat.", style = FoType.small.copy(color = Fo.Muted))
     }
     Box(Modifier.padding(14.dp)) {
         BigButton(if (spring.played) "End spring, then NFL Draft night" else "Let the staff run the spring game, then NFL Draft night", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext(focus) }
@@ -347,10 +361,6 @@ fun SpringBattlesCard(c: com.pocketcoach.engine.season.Career, battles: List<Spr
             } else {
                 Text("${b.position.label}: ${inc.lastName} (${inc.overall}, ${s?.nameA ?: "A"}) vs ${ch.lastName} (${ch.overall}, ${s?.nameB ?: "B"})", style = FoType.small)
             }
-        }
-        if (com.pocketcoach.engine.season.RulesCommittee.pending(c) != null) {
-            SectionLabel("Last call on the rules")
-            BigButton("Rules committee", Modifier.fillMaxWidth(), sub = rulebookLine(c)) { vm.go(Screen.Rulebook) }
         }
     }
 }

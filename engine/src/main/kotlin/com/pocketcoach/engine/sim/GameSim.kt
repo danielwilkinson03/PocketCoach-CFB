@@ -24,7 +24,7 @@ enum class FourthDownChoice(val label: String) {
 }
 enum class PatChoice(val label: String) { KICK("Kick extra point"), TWO("Go for two") }
 
-enum class GameEvent { FALSE_START, CROWD_SURGE, TOUCHDOWN, FIELD_GOAL, FIELD_GOAL_MISSED, TURNOVER, FIRST_DOWN, SACK, BIG_PLAY, BIG_HIT, SAFETY, PUNT, KICKOFF, END_QUARTER, HALFTIME, GAME_OVER, PENALTY, INCOMPLETE, TIMEOUT, TWO_POINT_GOOD, PAT_GOOD, PAT_MISSED, WEATHER }
+enum class GameEvent { FALSE_START, CROWD_SURGE, TOUCHDOWN, FIELD_GOAL, FIELD_GOAL_MISSED, TURNOVER, FIRST_DOWN, SACK, BIG_PLAY, BIG_HIT, SAFETY, PUNT, KICKOFF, END_QUARTER, HALFTIME, GAME_OVER, PENALTY, INCOMPLETE, TIMEOUT, TWO_POINT_GOOD, PAT_GOOD, PAT_MISSED, WEATHER, INJURY }
 
 /** Who has the ball. */
 enum class TeamSide { HOME, AWAY; fun other() = if (this == HOME) AWAY else HOME }
@@ -69,9 +69,38 @@ data class GameSetup(
     val animateOnly: Int = -1,
     /** Start from a game situation instead of the opening kickoff (scenario challenges). */
     val start: GameStart? = null,
+    /** Players can get hurt during the game (see [GameSim.injuries]). Off for scenarios, lessons and old saved games. */
+    val injuries: Boolean = false,
     /** The rulebook this game is played under (a career's rules committee can change it; default: the real 2026 rules). */
     val rules: GameRules = GameRules(),
 )
+
+/**
+ * A player hurt during a game. [weeks] is how long he will be out afterwards (0 = a knock he shakes off).
+ * The sideline decides on him at play [decideAt]: back in ([comesBack]) or done for the day.
+ */
+class GameInjury(
+    val playerId: Int,
+    val side: TeamSide,
+    val type: com.pocketcoach.engine.model.InjuryType,
+    val weeks: Int,
+    /** Play-by-play index of the play he got hurt on. */
+    val playIndex: Int,
+    val decideAt: Int,
+    val comesBack: Boolean,
+) {
+    /** The decision has been made (and announced). True from the start when he is out for the game right away. */
+    var settled: Boolean = false
+    /** He came back into the game. */
+    var returned: Boolean = false
+    /** What the sideline says now: "Questionable to return", "Out for the game", "Returned". */
+    val statusText: String get() = when {
+        returned -> "Returned"
+        !settled -> if (weeks == 0) "Being looked at" else "Questionable to return"
+        type == com.pocketcoach.engine.model.InjuryType.CONCUSSION -> "Out (concussion protocol)"
+        else -> "Out for the game"
+    }
+}
 
 /**
  * A game situation to start from: score, clock, ball and timeouts.
@@ -317,6 +346,8 @@ class GameSim(val setup: GameSetup) {
     val scoringSummary = mutableListOf<String>()
     /** The whole play-by-play, oldest first. */
     val plays = mutableListOf<PlayRecord>()
+    /** Everyone hurt in this game so far, both teams, oldest first. */
+    val injuries = mutableListOf<GameInjury>()
     /** Every possession, oldest first (for the drive chart). */
     val drives = mutableListOf<DriveRecord>()
     private var drive: DriveRecord? = null
@@ -1769,12 +1800,97 @@ class GameSim(val setup: GameSetup) {
             if (ctx.hostileCrowd >= 0.4) { if (beforePoss == TeamSide.HOME) homeCrowdPenalties++ else awayCrowdPenalties++ }
         }
         if (pulse.react(events, beforePoss, beforeDown, crowdFlag, quarter, homeScore, awayScore)) events += GameEvent.CROWD_SURGE
+        if (setup.injuries) {
+            sidelineUpdates()?.let { text += " $it" }
+            injuryOnPlay(r, beforePoss)?.let { text += " $it"; events += GameEvent.INJURY }
+        }
         log += text
         record(b, if (r.type == PlayType.PENALTY) PlayKind.PENALTY else PlayKind.SCRIMMAGE, text, events, r.type, r.yards, r.anim, user, who = r)
         val end = endOfPeriodIfNeeded(null)
         val allEvents = events + (end?.events ?: emptySet())
         val fullText = if (end != null) "$text ${end.text}" else text
         return SnapOutcome(fullText, if (withAnimation) r.anim else null, allEvents, beforeBall, beforePoss, user)
+    }
+
+    // ---------- injuries ----------
+
+    /**
+     * Did anyone get hurt on this snap? Roughly 2 to 3 players a game leave the field hurt (both teams together),
+     * about half of them only for a few plays; big hits, sacks and runs are riskier than an incompletion. Its own
+     * dice, picked by play number, so injuries never change anything else on the field.
+     */
+    private fun injuryOnPlay(r: PlayResult, offSide: TeamSide): String? {
+        if (r.type == PlayType.PENALTY && r.durationSeconds == 0) return null
+        val dice = Random(setup.seed * 53 + plays.size * 104_729L + 11)
+        val risk = when {
+            r.bigHit -> 2.4
+            r.type == PlayType.SACK -> 1.8
+            r.type == PlayType.RUN || r.type == PlayType.SCRAMBLE -> 1.25
+            r.type == PlayType.PASS_COMPLETE -> 1.1
+            r.type == PlayType.INCOMPLETE -> 0.55
+            else -> 1.0
+        }
+        val off = team(offSide)
+        val def = team(offSide.other())
+        val chance = BASE_INJURY_CHANCE * risk * (off.injuryFactor + def.injuryFactor) / 2.0
+        if (dice.nextDouble() >= chance) return null
+        // Who: the ball carrier and the men around the ball most often.
+        val pool = mutableListOf<Triple<Player, TeamSide, Double>>()
+        fun add(ps: List<Player>, side: TeamSide, w: Double) = ps.forEach { p -> pool += Triple(p, side, w) }
+        add(listOf(off.qb), offSide, if (r.type == PlayType.SACK) 5.0 else 1.0)
+        add(listOf(off.rb), offSide, 1.0)
+        add(off.wrs, offSide, 0.8); add(off.tes.take(1), offSide, 0.8); add(off.ol, offSide, 1.0)
+        add(def.dl, offSide.other(), 1.0); add(def.lbs, offSide.other(), 1.0); add(def.cbs.take(2), offSide.other(), 0.8); add(def.safeties, offSide.other(), 0.9)
+        val boosted = pool.map { (p, side, w) ->
+            val focus = when (p.id) { r.ballCarrierId -> if (r.bigHit) 7.0 else 4.5; r.defenderId -> 2.5; else -> 1.0 }
+            val tired = 1.0 + (if (side == TeamSide.HOME) homeFatigue else awayFatigue) * 0.4
+            Triple(p, side, w * focus * tired * (110 - p.ratings.injury) / 60.0)
+        }.filter { (p, side, _) -> p.id !in team(side).sidelined && !p.injured }
+        if (boosted.isEmpty()) return null
+        var roll = dice.nextDouble() * boosted.sumOf { it.third }
+        val (who, side, _) = boosted.firstOrNull { roll -= it.third; roll <= 0 } ?: boosted.last()
+        val type = InjuryDice.type(who.position, dice, inGame = true)
+        val weeks = InjuryDice.weeks(type, dice, who.concussions)
+        val now = plays.size
+        val inj = when {
+            weeks == 0 -> GameInjury(who.id, side, type, 0, now, now + dice.nextInt(3, 9), comesBack = true)
+            type == com.pocketcoach.engine.model.InjuryType.CONCUSSION -> GameInjury(who.id, side, type, weeks, now, now, comesBack = false).also { it.settled = true }
+            type.canPlayHurt && weeks <= 2 -> GameInjury(who.id, side, type, weeks, now, now + dice.nextInt(8, 21), comesBack = dice.nextDouble() < 0.4)
+            else -> GameInjury(who.id, side, type, weeks, now, now, comesBack = false).also { it.settled = true }
+        }
+        injuries += inj
+        team(side).sidelined += who.id
+        // The clock stops for the injury and starts again on the referee's ready signal.
+        if (clockRunning) readyClock = true
+        val name = "${team(side).info.abbr} ${who.position.label} ${who.shortName}"
+        return when {
+            weeks == 0 && type == com.pocketcoach.engine.model.InjuryType.SHAKEN_UP -> "Injury: $name is shaken up and heads to the sideline."
+            weeks == 0 && type == com.pocketcoach.engine.model.InjuryType.CRAMPS -> "Injury: $name is down with cramps and comes off."
+            weeks == 0 -> "Injury: $name comes off with a ${type.label.lowercase()}."
+            type == com.pocketcoach.engine.model.InjuryType.CONCUSSION -> "Injury: $name is down after the hit. He goes into the concussion protocol and will not return."
+            !inj.settled -> "Injury: $name is hurt (${type.label.lowercase()}). Questionable to return."
+            type.seasonEnding || weeks >= 6 -> "Injury: $name is carted off the field (${type.label.lowercase()}). He will not return."
+            else -> "Injury: $name is helped off the field (${type.label.lowercase()}) and is out for the game."
+        }
+    }
+
+    /** The sideline's news on players being looked at: back in, or ruled out. */
+    private fun sidelineUpdates(): String? {
+        val news = mutableListOf<String>()
+        for (inj in injuries) {
+            if (inj.settled || plays.size < inj.decideAt) continue
+            inj.settled = true
+            val t = team(inj.side)
+            val p = t.players.firstOrNull { it.id == inj.playerId } ?: continue
+            val name = "${t.info.abbr} ${p.position.label} ${p.shortName}"
+            if (inj.comesBack) {
+                inj.returned = true
+                t.sidelined -= inj.playerId
+                // A knock he shook off: no announcement, he just jogs back on.
+                if (inj.weeks > 0) news += "$name is back in the game."
+            } else news += "$name has been ruled out for the rest of the game."
+        }
+        return news.takeIf { it.isNotEmpty() }?.joinToString(" ")
     }
 
     /**
@@ -2423,9 +2539,14 @@ class GameSim(val setup: GameSetup) {
          *    signal before the two-minute timeout, on the snap from punt formation; 10-second runoff after 2:00).
          * 13: the rulebook is a setting of the game ([GameRules]); the real rule that a touchdown in the 2nd
          *    overtime must be followed by a two-point try (it used to allow a kick).
-         * 15: the quarterback's hard count (on a snap, and the bluff before a timeout or delay); computer offenses use it.
+         * 14: the weather can change during a game.
+         * 15: players get hurt during games (when [GameSetup.injuries] is on), and opponents bring their injury report.
+         * 16: the quarterback's hard count (on a snap, and the bluff before a timeout or delay); computer offenses use it.
          */
-        const val RULES_VERSION = 15
+        const val RULES_VERSION = 16
+
+        /** Chance per snap that someone gets hurt, before the kind of play (see [injuryOnPlay]). */
+        const val BASE_INJURY_CHANCE = 0.015
         /** Longest field goal the user can try (the 4th-down card's limit). */
         const val MAX_FIELD_GOAL = 65
         /** The early field goal button shows with this many seconds or fewer left in a half. */

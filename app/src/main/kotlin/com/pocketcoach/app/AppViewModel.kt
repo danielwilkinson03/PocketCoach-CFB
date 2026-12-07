@@ -46,6 +46,8 @@ sealed interface Screen {
     data object Carousel : Screen
     data object Legacy : Screen
     data object Nil : Screen
+    /** Recruiting calendar, pipelines, feeder high schools and the summer camp report. */
+    data class Pipelines(val back: Screen) : Screen
     /** Standalone game setup; with [scenarioId], a scenario challenge. */
     data class Exhibition(val scenarioId: String? = null) : Screen
     data object Scenarios : Screen
@@ -86,6 +88,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val sound = Sound(app)
     val prefs = AppPrefs(app).also { it.load() }
     val clinic = ClinicProgress(app)
+    /** The guided first week (skippable tips for a new player). */
+    val guide = GuideProgress(app)
 
     /** Switching the launcher icon takes hundreds of system calls: done on one background thread, in tap order. */
     private val iconWorker = java.util.concurrent.Executors.newSingleThreadExecutor()
@@ -448,6 +452,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun newCareerIn(s: Int) {
         newCareerSlot = s
+        guide.startIfNew()
         go(Screen.NewCareer)
     }
 

@@ -87,7 +87,9 @@ object SaveCodec {
         // 22 -> 23: junior college and international recruits (Prospect.origin and friends default to a high
         // schooler). If this cycle's class is still open, its JUCO and international prospects are added on first use.
         { it },
-        // 23 -> 24: discipline, suspensions and academics. New player fields (suspendedGames, academicHold, gpa)
+        // 23 -> 24: job interviews. Offers already in the save have no "status" and default to firm offers.
+        { it },
+        // 24 -> 25: discipline, suspensions and academics. New player fields (suspendedGames, academicHold, gpa)
         // default to none; GPAs are filled in from each player's hidden aptitude when the save loads.
         { it },
     )
@@ -118,7 +120,7 @@ object SaveCodec {
             version++
             obj = JsonObject(obj + ("saveVersion" to JsonPrimitive(version)))
         }
-        // Players from saves before version 24 (and anyone new) get their GPA from their hidden aptitude.
+        // Players from saves before version 25 (and anyone new) get their GPA from their hidden aptitude.
         return json.decodeFromJsonElement(Career.serializer(), obj).also { com.pocketcoach.engine.season.Discipline.ensure(it) }
     }
 }

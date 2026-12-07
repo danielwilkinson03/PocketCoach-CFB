@@ -115,13 +115,13 @@ data class Player(
     val height: Int = 0,
     val weight: Int = 0,
     val jersey: Int = 0,
-    /** Games left to sit out for a suspension (team, conference or NCAA). [Discipline.INDEFINITE] = until further notice. Save v24+. */
+    /** Games left to sit out for a suspension (team, conference or NCAA). [Discipline.INDEFINITE] = until further notice. Save v25+. */
     @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val suspendedGames: Int = 0,
-    /** Academically ineligible right now (grades). Save v24+. */
+    /** Academically ineligible right now (grades). Save v25+. */
     @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val academicHold: Boolean = false,
-    /** Cumulative GPA x100 (e.g. 285 = 2.85); 0 = not set yet (filled in on first use). Save v24+. */
+    /** Cumulative GPA x100 (e.g. 285 = 2.85); 0 = not set yet (filled in on first use). Save v25+. */
     @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val gpa: Int = 0,
     /** A senior playing his fifth and last season (NCAA five-in-five rule, see [Eligibility]). */

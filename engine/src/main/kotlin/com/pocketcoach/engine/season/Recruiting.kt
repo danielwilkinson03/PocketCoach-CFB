@@ -1,3 +1,5 @@
+@file:OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
+
 package com.pocketcoach.engine.season
 
 import com.pocketcoach.engine.data.DataPackLoader
@@ -56,6 +58,7 @@ class Prospect(
     /** Best rival total offer (school pay plus NIL) per year, in $K. */
     var topRivalNil: Int = 0,
     /** The user's yearly revenue-share (school pay) offer in $K, on top of [userNil] (save version 23+). */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     var userRev: Int = 0,
     val transfer: Boolean = false,
     val fromTeam: String = "",

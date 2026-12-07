@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
+            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, springGame, nflDraft, honors,
         )
     }
 
@@ -1255,6 +1255,39 @@ object ClinicLessons {
         ),
     )
 
+    private val springGame = ClinicLesson(
+        id = "spring_game", chapter = ClinicChapter.PROGRAM, title = "The spring game",
+        summary = "Two squads from your own roster, and starting jobs on the line.",
+        pages = listOf(
+            ClinicPage(
+                "Your team against itself",
+                listOf(
+                    "In April your returning players split into two squads named for the school colors, like Crimson and White. Seniors are gone, and the new signees haven't arrived yet.",
+                    "You can call the plays for one squad (the same side you call in the fall), play key moments, watch the staff call it, or take a quick result. Skip it and the staff run it for you.",
+                ),
+            ),
+            ClinicPage(
+                "Position battles",
+                listOf(
+                    "When two players are close for the last starting spot at a position, they start for opposite squads. The job goes mostly to whoever plays better, with a little weight on what the staff saw all spring.",
+                    "Winners get a small confidence boost and start ahead of the player they beat next season, as long as they stay healthy and don't fall clearly behind.",
+                ),
+                Table(listOf(
+                    "QB" to "Passing yards, touchdowns, completions; interceptions hurt",
+                    "Runners and receivers" to "Yards, catches and touchdowns",
+                    "Defenders" to "Tackles, sacks and interceptions",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your backup quarterback outplays the starter in the spring game. What happens?",
+                listOf("Nothing, spring games don't count", "He likely wins the job and starts ahead of him", "Both lose playing time"), 1,
+                "The spring game settles close battles. The winner starts ahead of the player he beat.",
+            ),
+        ),
+    )
+
     private val career = ClinicLesson(
         id = "career", chapter = ClinicChapter.PROGRAM, title = "The offseason and your career",
         summary = "Job offers, the calendar and hiring staff.",
@@ -1266,7 +1299,7 @@ object ClinicLessons {
                     "Coaching carousel" to "Firings and job offers. Stay or move.",
                     "Transfer portal" to "Keep your players, add transfers.",
                     "Signing Day" to "Final recruiting battles, then the class is set.",
-                    "Spring practice" to "Pick a growth focus and settle position battles.",
+                    "Spring practice" to "Pick a growth focus and settle position battles in the spring game.",
                     "NFL Draft" to "Watch your players get picked, then the new season starts.",
                 )),
             ),

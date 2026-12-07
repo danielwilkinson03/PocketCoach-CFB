@@ -3,6 +3,12 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Spring game (December 2026)
+- **Playable spring game** on the Spring practice step: the returning roster (no seniors, early NFL entries or departing transfers) splits into two squads named for the school colors (Team Crimson vs Team White). Call the plays for one squad (your usual side), play key moments, watch the staff call it, or quick sim. Skipping it lets the staff run it.
+- **Position battles**: up to 4 close races for the last starting spot (QB first, then the closest of RB, WR, TE, DL, LB, CB, S, within 5 overall). The two players start for opposite squads; the winner is decided mostly by his spring game stats, a little by overall, a little by luck. Winners get +1 overall and start ahead of the player they beat next season (the staff's lineup honors it while both are healthy and the winner isn't 3+ points worse).
+- Spring game MVPs and battle results make the news. A spring game left halfway resumes where it was. It doesn't count toward stats, records, film or highlights.
+- New coach's clinic lesson "The spring game". Save format version 13 (old saves load with no spring game yet).
+
 ## Realism tuning (December 2026)
 - Simulated games now match real FBS 2024 averages per team: points, plays, run/pass mix, yards per play, 3rd and 4th downs, punts, field goals, extra points, penalties (more kinds, NCAA yardage), sacks, turnovers and red zone. Sacks count as rushes in box scores. Score-only box scores for other games match too. Checked by `SimRealismTest`. Rules version 9 (half-finished games restart).
 

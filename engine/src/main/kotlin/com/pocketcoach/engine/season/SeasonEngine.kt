@@ -576,6 +576,7 @@ object SeasonEngine {
                 val signed = Recruiting.signingDay(c)
                 c.news.add(0, "Signing Day: your class has ${plural(Recruiting.incoming(c).count { !it.transfer }, "recruit")} (No. ${Recruiting.classRank(c)} nationally); ${signed.size} signed today.")
                 c.offseasonStep = OffseasonStep.SPRING
+                SpringGame.state(c)
             }
             OffseasonStep.SPRING -> {
                 finishSpring(c, springFocus ?: Focus.FUNDAMENTALS)
@@ -620,10 +621,12 @@ object SeasonEngine {
     /** Spring game, roster turnover and growth, then the NFL Draft (late April). */
     fun finishSpring(c: Career, springFocus: Focus) {
         val rng = Random(c.worldSeed + c.season * 37L)
+        // The spring game settles the position battles (the staff run it if you didn't).
+        SpringGame.simByStaff(c)
+        SpringGame.applyBoosts(c)
         advanceRoster(c, rng, springFocus)
         c.depth = TeamFactory.bestDepth(c.roster).mapValues { it.value.toMutableList() }.toMutableMap()
-        val star = c.roster.filter { it.year == ClassYear.FR }.maxByOrNull { it.overall }
-        if (star != null) c.news.add(0, "Spring game: freshman ${star.position.label} ${star.name} (${star.overall}) turns heads.")
+        SpringGame.honorBattles(c, c.depth)
         Pros.runDraft(c).take(4).forEach { c.news.add(0, it) }
     }
 

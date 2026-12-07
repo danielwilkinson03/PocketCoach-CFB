@@ -18,7 +18,7 @@ Status: **AGREED** (Daniel, Dec 5 2026). Details not listed under Decisions were
 7. **Playoff and bowls.**
 8. Season review (grades, goals met, awards), then back to step 1.
 
-Offseason depth (decided): **full calendar from the start**. Every phase above is its own screen with real choices: carousel (offers, hiring), portal (pursue and keep players), Signing Day (final recruiting battles), and spring practice (position battles, player growth focus, spring game).
+Offseason depth (decided): **full calendar from the start**. Every phase above is its own screen with real choices: carousel (offers, hiring), portal (pursue and keep players), Signing Day (final recruiting battles), and spring practice (position battles, player growth focus, spring game). The spring game is playable: the returning roster splits into two squads named for the school colors, the players in each close position battle start for opposite squads, and the better performer wins the job for next season.
 
 ## The weekly loop (in season)
 1. **Week hub**: opponent preview, injuries, news, current ranking.

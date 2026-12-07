@@ -52,7 +52,11 @@ fun PostGameScreen(vm: AppViewModel) {
                     Text("  ${sim.awayScore} - ${sim.homeScore}  ", style = FoType.headline)
                     TeamBadge(home, 44.dp)
                 }
-                Text(if (userWon) "WIN" else "LOSS", style = FoType.title.copy(color = if (userWon) Fo.Good else Fo.Bad))
+                if (vm.springGame) {
+                    val winner = if (sim.homeScore >= sim.awayScore) home else away
+                    Text("SPRING GAME", style = FoType.label.copy(color = Fo.Gold))
+                    Text(if (sim.homeScore == sim.awayScore) "A tie" else "${winner.school} wins", style = FoType.title)
+                } else Text(if (userWon) "WIN" else "LOSS", style = FoType.title.copy(color = if (userWon) Fo.Good else Fo.Bad))
                 if (hg != null) Text(hg.title.uppercase(), style = FoType.label.copy(color = Fo.Gold))
                 if (scenario != null) {
                     Text(
@@ -60,7 +64,7 @@ fun PostGameScreen(vm: AppViewModel) {
                         style = FoType.label.copy(color = if (userWon) Fo.Gold else Fo.Text2),
                     )
                 }
-                if (vm.exhibition == null) vm.career?.let { c ->
+                if (vm.exhibition == null && !vm.springGame) vm.career?.let { c ->
                     val s = com.pocketcoach.engine.season.Rivalries.series(c, home.id, away.id)
                     if (s != null && s.trophy.isNotEmpty()) {
                         val opp = if (home.id == c.userTeamId) away else home
@@ -74,6 +78,7 @@ fun PostGameScreen(vm: AppViewModel) {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
                 if (hg != null) RealOutcomeCard(vm.pack, hg, userWon, vm.gameGrades)
                 else if (vm.exhibition != null) GradesCard(vm.gameGrades)
+                else if (vm.springGame) vm.career?.let { SpringBattlesCard(it, com.pocketcoach.engine.season.SpringGame.judge(it, sim), decided = true) }
                 val hl = sim.highlights(5)
                 if (hl.isNotEmpty()) {
                     SectionLabel("Game highlights")
@@ -93,7 +98,7 @@ fun PostGameScreen(vm: AppViewModel) {
                             Text("▶", style = FoType.title.copy(color = Fo.Gold))
                         }
                     }
-                    Text("Your best plays can make the national Top 5 of the week.", style = FoType.small.copy(color = Fo.Muted))
+                    if (!vm.noHighlights) Text("Your best plays can make the national Top 5 of the week.", style = FoType.small.copy(color = Fo.Muted))
                 }
                 SectionLabel("Conditions")
                 PcCard(Modifier.fillMaxWidth()) {
@@ -119,7 +124,7 @@ fun PostGameScreen(vm: AppViewModel) {
         replay?.let { r ->
             val id = vm.clipIdOf(r)
             replayItemOf(r, sim, null, id)?.let { item ->
-                ReplayViewer(item, starred = if (vm.exhibition != null) null else vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replay = null })
+                ReplayViewer(item, starred = if (vm.noHighlights) null else vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replay = null })
             }
         }
     }

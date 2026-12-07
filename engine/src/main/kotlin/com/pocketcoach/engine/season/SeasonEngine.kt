@@ -73,12 +73,14 @@ object SeasonEngine {
 
     fun startSeason(c: Career) {
         val rng = Random(c.worldSeed + c.season * 101L)
-        // Computer teams: generate this season's rosters to get their strength.
+        // Computer teams: this season's real rosters set their strength (and their team overall).
+        League.ensure(c)
         for (t in c.teams) {
             if (t.id == c.userTeamId) continue
-            val gt = TeamFactory.aiTeam(c.info(t.id), c.worldSeed, c.season, t.prestige, ratingNow = t.rating)
+            val gt = League.gameTeam(c, t.id)
             t.offense = gt.offenseRating
             t.defense = gt.defenseRating
+            t.rating = League.teamOverall(gt)
         }
         refreshUserRatings(c)
         c.teams.forEach { it.wins = 0; it.losses = 0; it.confWins = 0; it.confLosses = 0; it.pointsFor = 0; it.pointsAgainst = 0; it.confChampion = false }
@@ -158,8 +160,8 @@ object SeasonEngine {
 
     /** A computer team as it stands this week, in-season development included. */
     fun computerTeam(c: Career, id: String): GameTeam {
-        val ts = c.ts(id)!!
-        return TeamFactory.aiTeam(c.info(id), c.worldSeed, c.season, ts.prestige, ratingNow = ts.rating, growthWeeks = Development.weeksFor(c, id))
+        if (c.ts(id) == null) return TeamFactory.aiTeam(c.info(id), c.worldSeed, c.season)
+        return League.gameTeam(c, id, Development.weeksFor(c, id))
     }
 
     /** Re-rate computer teams after their in-season growth (used for the scores of games you don't play, and rankings). */
@@ -208,10 +210,11 @@ object SeasonEngine {
 
     /**
      * Version of the rules that build the two teams for your game (computer rosters that age year to year,
-     * opponents' game-day energy, big-game crowds and prime-time kickoffs). A game in progress from older rules would
+     * opponents' game-day energy, big-game crowds and prime-time kickoffs, computer rosters from real classes and their
+     * head coach's game-day rating). A game in progress from older rules would
      * replay differently, so it restarts.
      */
-    const val TEAM_RULES = 3
+    const val TEAM_RULES = 4
 
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
     fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {
@@ -517,15 +520,14 @@ object SeasonEngine {
             c.news.add(0, "You were fired by ${c.userTeam.school}.")
         } else null
         // A new school's roster is the one you saw on the field this season (same players, same ratings).
-        val inherited = accept?.let { offer ->
-            val ts = c.ts(offer.teamId)!!
-            TeamFactory.aiRoster(c.info(offer.teamId), c.worldSeed, c.season, ts.prestige, ratingNow = ts.rating,
-                growthWeeks = c.schedule.count { it.involves(offer.teamId) }).players
-        }
+        val inherited = accept?.let { offer -> League.roster(c, offer.teamId, c.schedule.count { it.involves(offer.teamId) }).players }
         // Prestige drifts toward where each school finished and its long-term brand; next year's strength
         // drifts toward what the program can sustain.
         Reputation.updatePrestige(c, rng)
+        // Computer head coaches retire, get fired or get hired away (their teams' strength comes from their rosters).
+        c.news.addAll(0, League.carousel(c))
         for (t in c.teams) {
+            if (t.id != c.userTeamId && c.league.programs[t.id]?.players?.isNotEmpty() == true) continue
             val info = c.info(t.id)
             val sustainable = 58 + (t.prestige * 0.6 + (if (info.brand > 0) info.brand else t.prestige) * 0.4) * 0.36
             val now = if (t.rating > 0) t.rating else info.overall
@@ -537,6 +539,9 @@ object SeasonEngine {
             c.userTeamId = accept.teamId
             c.role = accept.role
             val info = c.info(accept.teamId)
+            // The roster you built stays at your old school, which hires a new head coach.
+            League.userLeft(c, oldTeam, c.roster)
+            League.userArrived(c, accept.teamId)
             // The new school's current roster: graduation and growth happen at the end of the offseason.
             c.roster = inherited!!.mapIndexed { i, p -> p.copy(id = c.nextPlayerId + i) }.toMutableList()
             c.nextPlayerId = c.roster.maxOf { it.id } + 1
@@ -592,6 +597,11 @@ object SeasonEngine {
             }
             OffseasonStep.SIGNING -> {
                 val signed = Recruiting.signingDay(c)
+                League.signClasses(c)
+                League.topClasses(c, 1).firstOrNull()?.let { (id, prog) ->
+                    val place = if (Recruiting.classRank(c) == 1) "No. 2" else "No. 1"
+                    c.news.add(0, "${c.info(id).school} signed the $place class in the country (${prog.signeeStars.count { it >= 4 }} four- and five-star recruits).")
+                }
                 c.news.add(0, "Signing Day: your class has ${plural(Recruiting.incoming(c).count { !it.transfer }, "recruit")} (No. ${Recruiting.classRank(c)} nationally); ${signed.size} signed today.")
                 c.offseasonStep = OffseasonStep.SPRING
             }
@@ -648,6 +658,8 @@ object SeasonEngine {
 
     /** After draft night: the new season begins. */
     fun startNextSeason(c: Career) {
+        // Every computer roster turns over: its signing class and transfers join, its departures leave.
+        League.advance(c)
         Pros.finishDraft(c)
         // New season, new roster: last year's film still counts, but less.
         c.userFilm = c.userFilm?.faded(0.5)

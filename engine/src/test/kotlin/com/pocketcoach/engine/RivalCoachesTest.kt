@@ -178,7 +178,7 @@ class RivalCoachesTest {
     fun olderSaveGetsCoachesOnFirstUse() {
         val text = javaClass.classLoader!!.getResource("saves/v12-before-roster-ageing.json")!!.readText()
         val c = SaveCodec.decode(text)
-        assertEquals(15, Career.CURRENT_SAVE_VERSION)
+        assertEquals(16, Career.CURRENT_SAVE_VERSION)
         assertTrue(c.coaches.coaches.isEmpty())
         val name = Honors.coachName(c, c.teams.first { it.id != c.userTeamId }.id, Role.HC).first
         assertOneCoachPerSchool(c.also { RivalCoaches.ensure(it) })

@@ -130,6 +130,12 @@ Approved December 2026. Each school has five facility areas, each with a level (
 ## Coach profile
 Your resume in one screen (Career > Coach profile): record overall, by season, by school and by role; postseason records (conference title games, bowls, playoff, national title games); records against ranked, top 10 and top 5 teams using rankings going into each game; record vs every opponent with streaks; coaching awards; and the players your programs produced (Heisman winners, All-Americans, NFL draft picks and pro honors). Every coached game is logged so the splits stay exact.
 
+## Eligibility (five seasons to play five)
+- Follows the NCAA's age-based rule adopted June 23, 2026: every player gets five seasons to play five. No redshirts, no four-game limit, no medical hardship waivers; every season on a roster counts. (Daniel, Dec 7 2026: real 2026 rules only, no classic redshirt option.)
+- Classes run FR, SO, JR, SR, then a fifth season as a senior ("5th"). A fifth-year senior always leaves after the season.
+- After his fourth season a senior chooses: the NFL Draft, a fifth season, or moving on. Those with a draft grade decide with the juniors by January 15 (you can ask them back; passing on the draft means coming back). The rest decide when the portal's keep phase opens: about 85% of starters, 65% of second-stringers and 40% of deeper backups return. Computer teams use the same odds.
+- The free data doesn't say which listed seniors are already fifth-years, so a stable 40% of the data pack's seniors start as fifth-years. About half of senior transfers are graduate transfers in their fifth season.
+
 ## NFL draft and pro careers
 Daniel approved this in the Dec 2026 feature picks: draft night, realistic simulated NFL careers for former players, and retired pros coming back as coaches or donors.
 - **January**: the NFL season ends (Super Bowl, standings that set the draft order). Scouts grade every senior and junior in the country. Computer schools' juniors decide by where they're projected; yours wait for you until the January 15 deadline: ask him to stay (odds depend on his projection, team chemistry, your reputation, his morale and whether you're the head coach) or let him decide.

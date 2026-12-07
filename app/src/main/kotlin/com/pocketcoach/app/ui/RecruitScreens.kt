@@ -78,7 +78,7 @@ fun ProspectRow(c: Career, p: Prospect, onClick: () -> Unit) {
             leader?.let { TeamBadge(c.info(it), 22.dp) }
         }
         val (status, col) = when {
-            p.committedTo == c.userTeamId -> (if (p.signed) "Signed" else "Committed") to Fo.Good
+            p.committedTo == c.userTeamId -> (if (Recruiting.plansEarly(c, p)) (if (p.signed) "Signed · EE" else "Commit · EE") else if (p.signed) "Signed" else "Committed") to Fo.Good
             p.committedTo != null -> "To ${c.info(p.committedTo!!).abbr}" to Fo.Muted
             p.visited -> "Visited" to Fo.Text
             c.userTeamId in p.offers -> "Offered" to Fo.Text2
@@ -239,6 +239,34 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
                         if (leaderId != null) Text(letter(Recruiting.grade(c, leaderId, p, m)), style = FoType.data.copy(color = Fo.Them), modifier = Modifier.width(48.dp), textAlign = TextAlign.Center)
                     }
                     if (m == com.pocketcoach.engine.season.Motive.PRO_PIPELINE) Text("${c.userTeam.school}: ${com.pocketcoach.engine.season.Pros.pipelineText(c, c.userTeamId)}", style = FoType.small, modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp))
+                }
+            }
+            if (p.committedTo == c.userTeamId && !p.transfer) Panel(
+                "Enrollment",
+                trailing = if (Recruiting.plansEarly(c, p)) "January" else "Summer",
+                trailingColor = if (Recruiting.plansEarly(c, p)) Fo.Good else Fo.Text2,
+            ) {
+                Column(Modifier.padding(12.dp)) {
+                    val planned = Recruiting.plansEarly(c, p)
+                    Text(
+                        when {
+                            p.signed && Recruiting.isEarlyEnrollee(c, p) -> "Early enrollee: he joins in January for winter workouts and spring practice, and arrives more ready."
+                            p.signed -> "He reports in the summer, after spring practice."
+                            planned -> "He plans to sign in December and enroll in January, in time for spring practice."
+                            p.earlyAsk == 2 -> "You asked him to enroll early. He's finishing his senior year at home and will arrive in the summer."
+                            else -> "He plans to arrive in the summer. Early enrollees must sign in December."
+                        },
+                        style = FoType.small.copy(color = Fo.Text),
+                    )
+                    val why = Recruiting.askEarlyProblem(c, p)
+                    if (!p.signed && !planned && p.earlyAsk == 0) {
+                        Gap(8.dp)
+                        SmallButton("Ask him to enroll early · ${Recruiting.ASK_EARLY_HOURS}h", Modifier.fillMaxWidth(), enabled = why == null) {
+                            vm.update { result = Recruiting.askEarly(it, p) }
+                            vm.haptics.tick()
+                        }
+                        if (why != null) Text(why, style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp))
+                    }
                 }
             }
             Panel("Recruit him · ${st.hoursLeft} hours left") {

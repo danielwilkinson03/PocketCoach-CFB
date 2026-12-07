@@ -163,21 +163,38 @@ show. Nothing on screen is invented after the fact.
   only in the last two minutes of a half, and then only to move the chains: it
   starts again on the ready signal with a 25-second play clock. The **two-minute
   timeout** (since 2024) stops the clock at 2:00 of each half. **10-second runoff:**
-  an offensive pre-snap foul (false start, delay of game) with the clock running in
-  the last minute takes 10 seconds off, unless the defense trails late; a computer
-  offense may use a timeout instead. A delay of game runs the whole play clock off.
-- **Clock tools** (Daniel, Dec 2026), shown above the play picker when they make
-  sense: **Kneel** (victory formation: lets the play clock run, -1 yard, clock keeps
+  an offensive pre-snap foul (false start, delay of game) with the clock running
+  after the two-minute timeout lets the defense take 10 seconds off; if it doesn't
+  (it trails late), the clock starts on the snap. A computer offense may use a
+  timeout instead. A delay of game runs the whole play clock off; before the
+  two-minute timeout the clock then starts on the ready signal, except a delay in
+  punt formation on 4th down, which starts it on the snap (real NCAA rule 3-2-5).
+- **Clock menu** (Daniel, Dec 2026, expanded Dec 7 2026 with "2 Minute Drill"
+  style tools): one sideways-swipe CLOCK row above the play picker showing only the
+  tools legal right now: **Spike**, **Run to :03 + TO**, **Timeout** (head coach;
+  also with the clock stopped, to dodge a delay), **Play clock :03 + TO** (head
+  coach: let the play clock run to :03, then timeout), **Fake spike** (quick throw:
+  quick outs, or fades inside the 20; fools the defense about 70% the first time,
+  rarely after), **Kneel**, **Take delay (-5)** (burn the whole play clock on
+  purpose; also "Take a delay first" on the head coach's 4th-down card, one a down).
+  A **Ball carrier** row (Auto / Get out / Stay in) sets what runners and receivers
+  do at the sideline for the drive; Auto = get out when behind late, stay in when
+  ahead in the last 5 minutes; Stay in costs about a yard. The **Snap** row is the
+  tempo: No-huddle / Huddle / Snap at :03.
+- Older clock tools, still there: **Kneel** (victory formation: lets the play clock run, -1 yard, clock keeps
   running; lights up when kneeling out the clock wins), **Spike** (stops the clock,
   costs a down, not on 4th), **Run to :03 + TO** (head coach: bleed the clock to 0:03
   and call timeout for one last play), plus the **Kick field goal** button (head
   coach: any down in the last 40 seconds of a half or in overtime; with the clock
   running the kicking team needs about 8 seconds).
-- **Tempo sticks**: the tempo you pick (Hurry-up / Normal / Milk clock) stays on
-  between snaps until you change it.
+- **Tempo sticks**: the tempo you pick (No-huddle / Huddle / Snap at :03) stays on
+  between snaps until you change it. The ball-carrier plan resets to Auto each drive.
 - **Computer coaches** kneel out wins (and the end of a half when backed up), spike
   after late first downs when chasing points, and with a sure winning kick late they
   run the ball, keep their timeouts, run the clock to 0:03, call timeout and kick.
+  They also snap at :03 to milk a lead, tell ball carriers to stay in or get out
+  of bounds, take a delay on purpose before punting from near midfield when ahead
+  in the 4th, and now and then (about 1 in 8, once a game) fake a spike.
 - **Timeouts:** 3 per half, used by whoever controls game management (see Roles).
 - **Blowouts:** once a game is out of reach (about 35 up in the 3rd quarter, 24 up
   in the 4th), coaches send in the backups and send the starters back if it gets
@@ -225,6 +242,16 @@ and the game-day screen, with plain-English notes on what it will do.
 - Heat: players tire faster. Altitude: kicks carry farther and low-altitude visitors tire faster.
 - Night games: louder crowds. The field is drawn under the lights; rain and snow fall on it.
 - Computer coaches run more and throw deep less in bad weather.
+
+**Weather changes during the game** (Daniel approved, December 2026). Before kickoff the game rolls
+how the weather will turn, checked every 5 game minutes (`Weather.evolve`, saved with the game's
+conditions so a mid-game save rebuilds exactly). Rain only starts out of clouds, and moves in
+about as often as the stadium's climate says for that month (roughly 0.42 x the share of rainy
+days, so ~12% in a wet October, almost never in the desert). Showers stop in about 4 of 10 games,
+downpours ease, rain turns to snow at 32 F, wind drifts, sometimes switches ends (~20% of games),
+and it cools after an afternoon kickoff. Changes a coach would notice show as a WEATHER banner on
+the field and a line in the play-by-play; the pre-game card shows the odds as a forecast, never
+the outcome. The new weather counts from the next snap, for both the plays and the computer coaches.
 
 **Stadium pulse** is the home crowd's energy (0 to 100: Calm, Loud, Rocking, Deafening, Stadium
 shaking), shown live under the score bar. It starts from program brand, real crowd size, night

@@ -97,7 +97,11 @@ fun PostGameScreen(vm: AppViewModel) {
                 }
                 SectionLabel("Conditions")
                 PcCard(Modifier.fillMaxWidth()) {
-                    Text(sim.conditions.summary(), style = FoType.small)
+                    val kickoffWx = sim.setup.conditions.summary()
+                    val finalWx = sim.conditions.summary()
+                    Text(if (kickoffWx == finalWx) finalWx else "Kickoff: $kickoffWx. Final whistle: $finalWx.", style = FoType.small)
+                    val changes = sim.plays.count { com.pocketcoach.engine.sim.GameEvent.WEATHER in it.events }
+                    if (changes > 0) Text("The weather changed $changes time${if (changes == 1) "" else "s"} during the game (see the play-by-play).", style = FoType.small)
                     if (!sim.setup.neutralSite) Text("Crowd at the final whistle: ${sim.pulse.level.label.lowercase()}.", style = FoType.small)
                     val crowdFlags = sim.awayCrowdPenalties + sim.homeCrowdPenalties
                     if (crowdFlags > 0) Text("Crowd-noise penalties: ${sim.setup.away.info.abbr} ${sim.awayCrowdPenalties}, ${sim.setup.home.info.abbr} ${sim.homeCrowdPenalties}.", style = FoType.small)
@@ -156,7 +160,8 @@ fun ReviewScreen(vm: AppViewModel) {
                 Meter(c.hotSeat, color = if (c.hotSeat >= 70) Fo.Bad else if (c.hotSeat >= 45) Fo.Gold else Fo.Good)
                 Gap(6.dp)
                 Text(
-                    if (c.fired) "You've been fired. You'll need to take a job elsewhere."
+                    if (c.fired && c.contracts.notRenewed) "Your contract ran out and the school won't renew it. You'll need to take a job elsewhere."
+                    else if (c.fired) "You've been fired. You'll need to take a job elsewhere."
                     else if (c.missedGoalSeasons > 0 && com.pocketcoach.engine.season.Goals.seasonsInJob(c) == 0) "A rough first year, but the boss is giving you time. Next year counts."
                     else if (c.missedGoalSeasons > 0) "The boss is not happy. Missing goals again could cost you your job."
                     else "The boss is pleased. Your job is safe.",
@@ -168,6 +173,9 @@ fun ReviewScreen(vm: AppViewModel) {
                     val diff = c.reputation - rec.reputationBefore
                     KeyValue("Reputation", "${rec.reputationBefore} → ${c.reputation} (${if (diff >= 0) "+" else ""}$diff)")
                 } else KeyValue("Reputation", "${c.reputation} / 100")
+                val deal = com.pocketcoach.engine.season.Contracts.state(c)
+                if (deal.lastPayoutK > 0) KeyValue("Buyout paid to you", com.pocketcoach.engine.season.Recruiting.money(deal.lastPayoutK))
+                deal.extension?.let { KeyValue("Extension offered", com.pocketcoach.engine.season.Contracts.termsLine(it)) }
             }
             SectionLabel("Final top 10")
             PcCard(Modifier.fillMaxWidth()) {

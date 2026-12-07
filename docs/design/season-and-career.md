@@ -61,6 +61,17 @@ The side you don't control is run by an AI coordinator with its own ratings and 
 - Coordinators who perform well get HC offers. HCs can be offered bigger jobs.
 - As HC, your coordinators may leave for HC jobs elsewhere; you hire replacements from a pool of AI coaches (ratings, scheme, salary vs. staff budget).
 
+## Contracts and buyouts
+Built in `season/Contracts.kt` (save version 13, `Career.contracts`).
+- **Every job has a contract**: salary ($K a year), years, a guarantee (share of the remaining salary the school pays if it fires you) and a leaving buyout (share of the remaining salary you owe to leave early; it shrinks as years run down).
+- **Pay follows the real 2025 market**: top head coaches $10-13M, typical Power 4 head coaches $4-7M, Group of 5 head coaches $0.6-2.5M; Power 4 coordinators $1-3M, Group of 5 coordinators $200-600K. Set by school prestige and league, then reputation (x0.8 at 0 to x1.2 at 100). Head coaches sign 4-6 years (6 at blue bloods), coordinators 2-3.
+- **Season end**: you're paid the season's salary and a year comes off. Fired: you collect the guaranteed share of what's left. A deal that runs out with a hot seat of 60+ (or a season grade under 35) is not renewed and you must find a job (not on "Firing off").
+- **Extensions**: after a season graded 70+, with an expiring or last-year deal, or when a bigger school (or a head coaching job, for a coordinator) calls and the hot seat is under 50, your school offers an extension. A counter to a rival offer comes within 95% of its salary. On the carousel you choose to sign it or keep your deal when staying.
+- **Negotiating**: one try per job offer: more money (+15%), more security (+1 year, +10% guaranteed) or both. Leverage = reputation vs. the school's prestige, other offers in hand, last season's grade (less when fired). Outcomes: full yes, halfway, hold firm; asking for both with weak leverage can get the offer pulled. Results are fixed per save (no reloading for a better roll).
+- **Buyouts when moving**: a school at or above your current prestige (minus 5), or a head coaching job for a coordinator, pays your buyout. Taking a smaller job, you pay it out of your career earnings.
+- **Job security**: years of guaranteed money buy up to 5 extra hot-seat points before a hot-seat firing (Normal and Ruthless). Missed-goal firings are unchanged.
+- Career earnings show on the Career tab.
+
 ## Facilities
 
 Approved December 2026. Each school has five facility areas, each with a level (1 to 5 stars) and a condition that wears down 5-9% a year (rivals keep building, so standing still means slipping):
@@ -79,6 +90,14 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - Only the head coach spends. As OC or DC the athletic director does it each summer (fix the most worn area, then upgrade what recruits care about most). The head coach can also hand it to the AD.
 - Facilities belong to the school: taking a new job means that school's facilities and fund.
 
+## Big-game atmosphere
+- **Saturday Countdown on campus**: each week the preview show goes live from the biggest game (ranked teams, rivalries, brand names, postseason). The pick is made when the week starts, announced in the news, and never changes. The show opens with a "Live from ..." segment (crowd, signs, guest picker: a real Heisman winner from the home school since 1985, else the student body president).
+- **Prime time**: if the show's game has two ranked teams or is a rivalry, TV moves a regular-season kickoff to night (7:30 PM local).
+- **Color-outs**: every school has one home game a season where fans wear one color. The name comes from the school's colors (Blackout, Whiteout, Orange-out...). The school picks its biggest home game at the start of the season; a head coach can move his to another home game once a season (week card).
+- **Homecoming**: one mid-season home game per school, usually a conference game against the weakest visitor.
+- **Effects**: home crowd starting energy +6 (show), +6 (color-out), +4 (homecoming), plus night and stadium upgrades as before (cap 95). Official visits in a home week: +10% show, +6% color-out, +4% prime time, +2% homecoming. Win on the show's stage: hot seat -2, chemistry +2. Homecoming win: alumni give 3% of yearly income (at least $25K) to the facilities fund; loss: hot seat +1. Color-out win: chemistry +1.
+- Saved in `Career.atmosphere` (save version 14). Changing these rules alters a game's crowd, so `SeasonEngine.TEAM_RULES` went to 3 (an unfinished game from older builds restarts from kickoff).
+
 ## Conferences, rankings, postseason
 - Conferences and schedules come from the data folder (real 2026 alignments now, swappable for fictional data if licensing requires).
 - **Top 25 poll** each week that behaves like the real AP poll (preseason hype, big drops after losses).
@@ -91,6 +110,13 @@ Approved December 2026. Each school has five facility areas, each with a level (
 ## Dynasty
 - Unlimited seasons. Players graduate, leave for the pros or transfer; new recruits arrive.
 - Career history screen: record by year, titles, jobs held, players sent to the pros.
+
+## Rule changes over time
+- Daniel's pick (Dec 7 2026): realistic NCAA rule changes every few seasons, with an option to veto.
+- A career starts with the real 2026 rules (`GameRules`). The rules committee (`season/RulesCommittee.kt`) meets every offseason, like the real February meeting, on the real two-year cycle: any change can pass before an even-numbered season (rules-book year, 60% chance); before odd-numbered seasons only player-safety changes can (20%). Right after a change the chance is halved. Over 20 seasons that is about 3 to 8 changes.
+- Proposals are only changes the sport is really discussing, often ones the NFL made: kickoff touchback to the 30 then the 35, the extra point snapped from the 15 (and back), two-point tries from the 2, the overtime shootout from the 2nd overtime, and no late-half clock stop on first downs (and back). Only rules the game actually plays by are proposed.
+- The proposal shows in the news and on the offseason screen (Rules committee button) and the Career tab's Rulebook. The user can veto it until the season starts; otherwise it becomes the rule for every game of the user's career. Computer coaches account for the touchback spot in their 4th-down math. Exhibitions, scenarios and Historic Moments always use the real 2026 rules.
+- A game in progress keeps the rules it kicked off with (`LiveGameLog.gameRules`).
 
 ## Honors and history
 - **National stats for every player in FBS.** Games you coach keep their real snap-by-snap box score (now including tackles, sacks and interceptions). Every other game gets a box score built from its final score and the two real rosters (better players, bigger numbers), the same every time, so nothing extra is saved for it.

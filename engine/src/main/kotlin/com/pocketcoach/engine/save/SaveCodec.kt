@@ -76,7 +76,9 @@ object SaveCodec {
         // 18 -> 19: retirement (farewell season, the career yearbook) and each season's final rank in the history.
         // All new fields default to "not retiring"; older seasons show no rank.
         { it },
-        // 19 -> 20: ticket sales and attendance (Career.tickets). Season tickets are sold the first time the save is used;
+        // 19 -> 20: rivalry week buildup (your hate-week approach for the rivalry game). Defaults to no pick.
+        { it },
+        // 20 -> 21: ticket sales and attendance (Career.tickets). Season tickets are sold the first time the save is used;
         // a game in progress keeps its old crowd (LiveGameLog.gate = false).
         { it },
     )

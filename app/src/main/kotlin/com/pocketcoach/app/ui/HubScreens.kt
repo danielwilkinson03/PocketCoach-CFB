@@ -194,6 +194,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                 ForecastLine(wx, crowd, userHome = home, neutral = game.neutral, gate = gate)
                 BigGameBanner(c, game, act.vm?.version ?: 0, act.vm?.let { vm -> { block: (Career) -> Unit -> vm.update(block) } })
             }
+            RivalryCountdownCard(c, version, act)
             PrepPanel(c, act)
             act.vm?.let { SimAheadButtons(it, c) }
         } else {
@@ -316,13 +317,14 @@ private fun NewsPanel(c: Career, act: HubActions) {
 
 private val extraTodos = setOf(
     com.pocketcoach.engine.season.TodoTarget.RECRUITING, com.pocketcoach.engine.season.TodoTarget.PRESS,
-    com.pocketcoach.engine.season.TodoTarget.STORYLINES,
+    com.pocketcoach.engine.season.TodoTarget.STORYLINES, com.pocketcoach.engine.season.TodoTarget.RIVALRY,
 )
 
 private fun todoTarget(t: com.pocketcoach.engine.season.TodoTarget): Screen = when (t) {
     com.pocketcoach.engine.season.TodoTarget.RECRUITING -> Screen.Hub(HubTab.RECRUIT)
     com.pocketcoach.engine.season.TodoTarget.PRESS -> Screen.Press
     com.pocketcoach.engine.season.TodoTarget.STORYLINES -> Screen.Storylines
+    com.pocketcoach.engine.season.TodoTarget.RIVALRY -> Screen.RivalryWeek()
     com.pocketcoach.engine.season.TodoTarget.CALL_SHEET -> Screen.CallSheet(Screen.Hub())
     com.pocketcoach.engine.season.TodoTarget.PRACTICE -> Screen.Practice
     com.pocketcoach.engine.season.TodoTarget.GAME_PLAN -> Screen.GamePlan
@@ -712,6 +714,8 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
         }
         SectionLabel("Sound and vibration")
         SoundCard(vm)
+        SectionLabel("Daily reminder")
+        ReminderCard(vm)
         SectionLabel("Text and colors")
         AccessibilityCard(vm)
         Gap(8.dp)

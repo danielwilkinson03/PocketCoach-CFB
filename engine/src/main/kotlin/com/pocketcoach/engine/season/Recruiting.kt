@@ -145,7 +145,7 @@ class RecruitingState(
     /** Fourth-year seniors who move on instead of using their fifth season, once decided in January ([FifthYears]). */
     val movingOn: MutableList<Int> = mutableListOf(),
     var fifthYearsDecided: Boolean = false,
-    /** This cycle's Signing Day shows (early period in December, National Signing Day in February). Added in save v20. */
+    /** This cycle's Signing Day shows (early period in December, National Signing Day in February). Added in save v23. */
     val shows: MutableList<SigningShow> = mutableListOf(),
 )
 

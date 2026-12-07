@@ -40,6 +40,7 @@ import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.HubTab
 import com.pocketcoach.app.Screen
 import com.pocketcoach.engine.model.Player
+import com.pocketcoach.engine.model.injuryStatus
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.PositionGroup
 import com.pocketcoach.engine.season.Career
@@ -193,6 +194,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                 ForecastLine(wx, crowd, userHome = home, neutral = game.neutral)
                 BigGameBanner(c, game, act.vm?.version ?: 0, act.vm?.let { vm -> { block: (Career) -> Unit -> vm.update(block) } })
             }
+            RivalryCountdownCard(c, version, act)
             PrepPanel(c, act)
             act.vm?.let { SimAheadButtons(it, c) }
         } else {
@@ -242,6 +244,7 @@ private fun PrepPanel(c: Career, act: HubActions) {
                 if (!cc.prep.depthSet || WeekPlanner.warnings(cc).isNotEmpty()) WeekPlanner.bestLineup(cc)
                 cc.event?.let { WeekPlanner.answerEvent(cc, it.choices.size / 2) }
                 cc.prep.lockerSet = true
+                com.pocketcoach.engine.season.Injuries.leaveToTrainers(cc)
             }
         },
     ) {
@@ -258,6 +261,15 @@ private fun PrepPanel(c: Career, act: HubActions) {
             status = when { warn.isNotEmpty() -> "Needs you"; p.depthSet -> "Done"; else -> "Open" },
             statusColor = when { warn.isNotEmpty() -> Fo.Gold; p.depthSet -> Fo.Good; else -> Fo.Text2 },
         ) { act.go(Screen.DepthChart) }
+        val open = com.pocketcoach.engine.season.Injuries.undecided(c)
+        val outCount = c.roster.count { it.injured && !com.pocketcoach.engine.season.Injuries.canPlayHurt(it) }
+        PanelRow(
+            "Injury report",
+            if (open.isNotEmpty()) "Game-time decision: ${open.first().position.label} ${open.first().shortName}" + (if (open.size > 1) " and ${open.size - 1} more" else "")
+            else if (outCount == 0) "Everyone is healthy" else "$outCount out this week",
+            status = if (open.isNotEmpty()) "Needs you" else "View",
+            statusColor = if (open.isNotEmpty()) Fo.Gold else Fo.Text2,
+        ) { act.go(Screen.InjuryReport) }
         PanelRow(
             "Locker room", c.event?.title ?: "Chemistry ${WeekPlanner.chemistryLabel(c.chemistry).lowercase()}",
             status = when { c.event != null -> "Needs you"; else -> "Done" },
@@ -322,18 +334,20 @@ private fun NewsPanel(c: Career, act: HubActions) {
 
 private val extraTodos = setOf(
     com.pocketcoach.engine.season.TodoTarget.RECRUITING, com.pocketcoach.engine.season.TodoTarget.PRESS,
-    com.pocketcoach.engine.season.TodoTarget.STORYLINES,
+    com.pocketcoach.engine.season.TodoTarget.STORYLINES, com.pocketcoach.engine.season.TodoTarget.RIVALRY,
 )
 
 private fun todoTarget(t: com.pocketcoach.engine.season.TodoTarget): Screen = when (t) {
     com.pocketcoach.engine.season.TodoTarget.RECRUITING -> Screen.Hub(HubTab.RECRUIT)
     com.pocketcoach.engine.season.TodoTarget.PRESS -> Screen.Press
     com.pocketcoach.engine.season.TodoTarget.STORYLINES -> Screen.Storylines
+    com.pocketcoach.engine.season.TodoTarget.RIVALRY -> Screen.RivalryWeek()
     com.pocketcoach.engine.season.TodoTarget.CALL_SHEET -> Screen.CallSheet(Screen.Hub())
     com.pocketcoach.engine.season.TodoTarget.PRACTICE -> Screen.Practice
     com.pocketcoach.engine.season.TodoTarget.GAME_PLAN -> Screen.GamePlan
     com.pocketcoach.engine.season.TodoTarget.DEPTH_CHART -> Screen.DepthChart
     com.pocketcoach.engine.season.TodoTarget.LOCKER_ROOM -> Screen.LockerRoom
+    com.pocketcoach.engine.season.TodoTarget.INJURY_REPORT -> Screen.InjuryReport
 }
 
 /** Messages from staff and the wire, built from what happened this week. */
@@ -342,7 +356,7 @@ private fun InboxPanel(c: Career, act: HubActions) {
     val rst = com.pocketcoach.engine.season.Recruiting.state(c)
     val items = buildList {
         c.roster.filter { it.injured }.sortedByDescending { it.overall }.take(2).forEach {
-            add(Triple("Head trainer", "${it.name} (${it.position.label}) is out ${it.injuryWeeks} week${if (it.injuryWeeks == 1) "" else "s"}", Screen.PlayerDetail(it.id, Screen.Hub())))
+            add(Triple("Head trainer", "${it.name} (${it.position.label}): ${com.pocketcoach.engine.season.Injuries.tag(c, it).lowercase()}, ${com.pocketcoach.engine.season.Injuries.typeLabel(it).lowercase()}", Screen.InjuryReport))
         }
         c.event?.let { add(Triple("Locker room", it.title, Screen.LockerRoom)) }
         rst.weekLog.take(2).forEach { add(Triple("Recruiting coordinator", it, Screen.Hub(HubTab.RECRUIT))) }
@@ -525,7 +539,7 @@ fun PlayerRow(p: Player, c: Career, trailing: (@Composable RowScope.() -> Unit)?
             Text(p.name, style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row {
                 Text("${p.classLabel} · ", style = FoType.small)
-                Text(if (p.injured) "Injured, ${p.injuryWeeks} wk" else "Energy $energy", style = FoType.small.copy(color = if (p.injured) Fo.Gold else energyColor(energy)))
+                Text(if (p.injured || p.knock) com.pocketcoach.engine.season.Injuries.tag(c, p) else "Energy $energy", style = FoType.small.copy(color = if (p.injured) Fo.Gold else energyColor(energy)), maxLines = 1)
             }
         }
         Text(moraleFace(p.morale), style = FoType.small.copy(color = moraleColor(p.morale)), modifier = Modifier.weight(1f), textAlign = TextAlign.End)
@@ -560,12 +574,17 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(1.dp)) {
                 listOf(
                     "Overall" to "${p.overall}", "Potential" to "${p.potential}",
-                    "Depth" to "$rank of ${mates.size}", "Energy" to if (p.injured) "Out ${p.injuryWeeks}w" else "${p.energy}",
+                    "Depth" to "$rank of ${mates.size}", if (p.injured) "Status" to p.injuryStatus.short else "Energy" to "${p.energy}",
                 ).forEachIndexed { i, (k, v) ->
                     Column(Modifier.weight(1f).background(Fo.Card).padding(horizontal = 10.dp, vertical = 8.dp)) {
                         Text(k.uppercase(), style = FoType.label.copy(fontSize = 10.sp))
                         Text(v, style = FoType.data.copy(fontSize = if (i < 2) 22.sp else 15.sp, color = if (i == 0) LocalAccent.current else Fo.Text))
                     }
+                }
+            }
+            if (p.injured || p.knock) {
+                Panel("Head trainer") {
+                    Text(com.pocketcoach.engine.season.Injuries.trainerLine(c, p), style = FoType.body, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
                 }
             }
             c.media.storylines.filter { it.playerId == p.id && it.season == c.season }.forEach { st ->
@@ -718,6 +737,8 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
         }
         SectionLabel("Sound and vibration")
         SoundCard(vm)
+        Gap(8.dp)
+        SoundLinks(vm, Screen.Hub(HubTab.CAREER))
         SectionLabel("Daily reminder")
         ReminderCard(vm)
         SectionLabel("Text and colors")
@@ -728,6 +749,11 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Staff) }) {
             c.staff.sortedBy { it.role.ordinal }.forEach { co -> KeyValue("${co.role.label}: ${co.name}", "calling ${co.calling}") }
             Text("Tap to see your staff${if (c.role == com.pocketcoach.engine.model.Role.HC) " and hire coordinators" else ""}.", style = FoType.small.copy(color = Fo.Muted))
+        }
+        SectionLabel("Coaching tree")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.CoachingTree(Screen.Hub(HubTab.CAREER))) }) {
+            Text(coachingTreeLine(c), style = FoType.bodyStrong)
+            Text("Tap to follow the assistants who worked under you, the head coaches they became, and the coaches you worked for.", style = FoType.small.copy(color = Fo.Muted))
         }
         SectionLabel("Facilities")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Facilities) }) {

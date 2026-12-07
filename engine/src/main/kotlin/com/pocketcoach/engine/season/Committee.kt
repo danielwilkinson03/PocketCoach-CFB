@@ -119,6 +119,14 @@ object Committee {
             chair(c, entries, prev, picked, out, final), fieldIds, picked.map { it.second }, out,
         )
         st.releases += release
+        // Keep the save small: releases older than the last two keep their ranking but drop the written reasons.
+        for (i in 0 until st.releases.size - 2) {
+            val old = st.releases[i]
+            if (old.chair.isEmpty() && old.entries.all { it.reason.isEmpty() }) continue
+            st.releases[i] = CommitteeRelease(old.season, old.week, old.label, old.number, old.final,
+                old.entries.map { CommitteeEntry(it.teamId, it.rank, it.prev, it.record, it.vsRanked, it.sos, "") },
+                emptyList(), old.field, old.bids, old.out)
+        }
         st.unseen = true
         News.committeeOut(c, release)
     }

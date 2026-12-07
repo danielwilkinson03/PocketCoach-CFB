@@ -143,7 +143,7 @@ private fun CommitteeRow(c: Career, e: CommitteeEntry, first: Boolean, highlight
             Text(mv, style = FoType.small.copy(color = if (mv.startsWith("▲") || mv == "NEW") Fo.Good else if (mv.startsWith("▼")) Fo.Bad else Fo.Text2, fontWeight = FontWeight.SemiBold),
                 modifier = Modifier.weight(0.6f), textAlign = TextAlign.End)
         }
-        Text(e.reason, style = FoType.small, modifier = Modifier.padding(start = 16.dp + 0.dp, end = 16.dp, bottom = 2.dp).padding(start = 30.dp))
+        if (e.reason.isNotEmpty()) Text(e.reason, style = FoType.small, modifier = Modifier.padding(start = 16.dp + 0.dp, end = 16.dp, bottom = 2.dp).padding(start = 30.dp))
         Text("vs ranked ${e.vsRanked} · schedule strength No. ${e.sos}", style = FoType.small.copy(color = Fo.Muted, fontSize = 12.sp),
             modifier = Modifier.padding(start = 46.dp, end = 16.dp, bottom = 8.dp))
         Hairline(Fo.LineSoft)

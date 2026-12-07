@@ -58,8 +58,11 @@ class CommitteeTest {
             assertEquals(25, r.entries.size)
             assertEquals(25, r.entries.map { it.teamId }.toSet().size)
             assertEquals((1..25).toList(), r.entries.map { it.rank })
-            r.entries.forEach { e -> assertTrue(e.reason.length in 10..220, "${e.teamId}: '${e.reason}'") }
-            assertTrue(r.chair.isNotEmpty())
+            // The last two releases keep their written reasons; older ones keep only the ranking (smaller saves).
+            if (r.number >= rel.size - 1) {
+                r.entries.forEach { e -> assertTrue(e.reason.length in 10..220, "${e.teamId}: '${e.reason}'") }
+                assertTrue(r.chair.isNotEmpty())
+            } else assertTrue(r.entries.all { it.reason.isEmpty() })
             assertEquals(Postseason.playoffSize(c), r.field.size)
             assertEquals(r.field.size, r.bids.size)
         }

@@ -101,6 +101,12 @@ data class Player(
     val height: Int = 0,
     val weight: Int = 0,
     val jersey: Int = 0,
+    /** What the injury is (null with [injuryWeeks] > 0 = an injury from before injury types existed). */
+    val injuryType: InjuryType? = null,
+    /** Concussions this season: each one takes longer to clear. Reset every offseason. */
+    val concussions: Int = 0,
+    /** Played through a minor knock last game: listed probable this week. */
+    val knock: Boolean = false,
 ) {
     val name: String get() = "$firstName $lastName"
     val shortName: String get() = "${firstName.first()}. $lastName"

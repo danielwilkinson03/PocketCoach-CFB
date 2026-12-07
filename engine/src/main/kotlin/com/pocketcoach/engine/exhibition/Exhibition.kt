@@ -201,6 +201,7 @@ object Exhibition {
             adviceQuality = TeamFactory.coachRating(me.prestige, cfg.seed),
             start = sc?.let { startFor(it, userSide) },
             scouting = true,
+            injuries = sc == null,
         )
     }
 

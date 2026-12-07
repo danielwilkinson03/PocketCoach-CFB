@@ -949,7 +949,10 @@ object ClinicLessons {
             ),
             ClinicPage(
                 "Today's moment",
-                listOf("Every day there's one featured moment on the title screen. Only your first try of the day counts: win on back-to-back days to build a streak."),
+                listOf(
+                    "Every day there's one featured moment on the title screen. Only your first try of the day counts: win on back-to-back days to build a streak.",
+                    "Want a nudge? Turn on the daily reminder (title screen or Career tab settings) and pick a time. Your phone gets one notification that day only if you haven't played yet. Tap it to jump straight to today's moment.",
+                ),
             ),
         ),
         quiz = listOf(

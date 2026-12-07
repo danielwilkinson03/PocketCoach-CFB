@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.pocketcoach.app.ui.A11y
+import com.pocketcoach.engine.exhibition.StreakReminder
 import com.pocketcoach.engine.season.Settings
 
 /**
@@ -15,7 +16,7 @@ import com.pocketcoach.engine.season.Settings
  * (see res/xml/backup_rules.xml).
  */
 class AppPrefs(context: Context) {
-    private val prefs = context.getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     /** Sound and vibration (phone-wide since December 2026; careers still carry their old copies, unread). */
     var vibration by mutableStateOf(true)
@@ -36,6 +37,7 @@ class AppPrefs(context: Context) {
         sound = prefs.getBoolean(KEY_SOUND, true)
         crowdVolume = prefs.getInt(KEY_CROWD, 80)
         bandVolume = prefs.getInt(KEY_BAND, 70)
+        loadReminder()
     }
 
     /** True once sound and vibration live here (first run after the update copies them from the last career). */
@@ -103,7 +105,39 @@ class AppPrefs(context: Context) {
         get() = prefs.getString(KEY_ICON, null)
         set(v) { prefs.edit().putString(KEY_ICON, v).apply() }
 
+    /** Daily Historic Moment reminder: on/off and the time of day (minutes after midnight). Off until turned on. */
+    var reminderOn by mutableStateOf(false)
+        private set
+    var reminderMinute by mutableIntStateOf(StreakReminder.DEFAULT_MINUTE_OF_DAY)
+        private set
+
+    fun loadReminder() {
+        reminderOn = prefs.getBoolean(KEY_REMINDER, false)
+        reminderMinute = prefs.getInt(KEY_REMINDER_MIN, StreakReminder.DEFAULT_MINUTE_OF_DAY)
+    }
+
+    fun saveReminderOn(on: Boolean) {
+        reminderOn = on
+        prefs.edit().putBoolean(KEY_REMINDER, on).commit()
+    }
+
+    fun saveReminderMinute(m: Int) {
+        reminderMinute = Math.floorMod(m, 24 * 60)
+        prefs.edit().putInt(KEY_REMINDER_MIN, reminderMinute).commit()
+    }
+
     companion object {
+        private const val PREFS = "app_prefs"
+        private const val KEY_REMINDER = "daily_reminder"
+        private const val KEY_REMINDER_MIN = "daily_reminder_minute"
+
+        /** Read straight from storage, for the alarm receivers (which run without the app's screens). */
+        fun reminderOn(context: Context): Boolean =
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_REMINDER, false)
+
+        fun reminderMinute(context: Context): Int =
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(KEY_REMINDER_MIN, StreakReminder.DEFAULT_MINUTE_OF_DAY)
+
         private const val KEY_ICON = "icon_team"
         private const val KEY_TEXT = "text_scale"
         private const val KEY_CB = "colorblind"

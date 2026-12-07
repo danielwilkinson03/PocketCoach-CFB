@@ -97,6 +97,7 @@ object SeasonEngine {
         c.liveGame = null
         Recruiting.state(c).let { st -> st.hoursPerWeek = (if (c.role == Role.HC) 50 else 25) + Staff.recruitingHours(c); st.hoursLeft = st.hoursPerWeek }
         updateRankings(c)
+        Captains.holdVote(c)
         News.seasonStart(c)
         Media.mediaDays(c)
         c.news.add(0, "${c.season} season begins. ${c.userTeam.school} is ${rankText(c, c.userTeamId)} in the preseason poll.")
@@ -272,7 +273,7 @@ object SeasonEngine {
         // Rivalry games matter more to fans, boosters and the locker room.
         if (game.rivalry.isNotEmpty() || Rivalries.series(c, game.homeId, game.awayId)?.trophy?.isNotEmpty() == true) {
             c.hotSeat = (c.hotSeat + if (won) -2 else 4).coerceIn(0, 100)
-            c.chemistry = (c.chemistry + if (won) 3 else -2).coerceIn(0, 100)
+            c.chemistry = (c.chemistry + Captains.softenDrop(c, if (won) 3 else -2)).coerceIn(0, 100)
         }
         val line = TopPlays.gameLine(c, game)
         val userClips = sim.highlights(3).mapNotNull { r -> Clip.of(r, sim, c.season, c.week, line, userGame = true, id = clipId(c, r.index)) }
@@ -329,6 +330,7 @@ object SeasonEngine {
         updateRankings(c)
         News.rankingsOut(c)
         WeekPlanner.recoverAndHeal(c, hurtInGame, bye)
+        Captains.weekly(c)
         if (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP) {
             Recruiting.weekly(c)
             // Early signing period: the week of the conference title games (early December).

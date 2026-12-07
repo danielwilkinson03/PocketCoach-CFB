@@ -342,6 +342,7 @@ fun LockerRoomScreen(vm: AppViewModel) {
             PcCard(Modifier.fillMaxWidth()) {
                 PositionGroup.entries.filter { it != PositionGroup.ST }.forEach { g -> KeyValue(g.label, "${WeekPlanner.groupChemistry(c, g)}") }
             }
+            CaptainsSection(vm, c)
             val e = c.event
             SectionLabel("This week")
             if (e == null) {
@@ -425,6 +426,73 @@ fun PreGameScreen(vm: AppViewModel) {
         }
         Box(Modifier.padding(14.dp)) {
             BigButton("Kick off", Modifier.fillMaxWidth(), gold = true) { vm.startGame(mode, callOff, callDef) }
+        }
+    }
+}
+
+/** Team captains: who the players voted for, how steady they keep the room, and the coach's one pick a season. */
+@Composable
+private fun CaptainsSection(vm: AppViewModel, c: Career) {
+    val caps = com.pocketcoach.engine.season.Captains.captains(c)
+    val st = c.captains
+    var replacing by rememberSaveable { mutableStateOf<Int?>(null) }
+    SectionLabel("Team captains")
+    PcCard(Modifier.fillMaxWidth()) {
+        Text("Leadership: ${com.pocketcoach.engine.season.Captains.steadinessLabel(c)}", style = FoType.bodyStrong)
+        Meter((com.pocketcoach.engine.season.Captains.steadiness(c) * 100).roundToInt())
+        Gap(6.dp)
+        Text(
+            "Your players voted these captains before the season. Steady captains soften chemistry drops after losses, " +
+                "lift low chemistry a little each week, and calm one unhappy teammate a week. A hurt captain still leads.",
+            style = FoType.small,
+        )
+    }
+    Gap(4.dp)
+    caps.forEach { p ->
+        val pct = st.votes.firstOrNull { it.playerId == p.id }?.percent
+        PlayerRow(p, c, trailing = {
+            Text(
+                "Lead ${com.pocketcoach.engine.season.Captains.leadership(p)}",
+                style = FoType.small, modifier = Modifier.padding(start = 8.dp),
+            )
+        }) { vm.go(Screen.PlayerDetail(p.id, Screen.LockerRoom)) }
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                (if (pct != null) "$pct% of the team vote" else "Your pick") + if (p.injured) " · injured, still leading" else "",
+                style = FoType.small, modifier = Modifier.weight(1f),
+            )
+            if (!st.coachPickUsed) SmallButton(if (replacing == p.id) "Cancel" else "Replace", selected = replacing == p.id) {
+                replacing = if (replacing == p.id) null else p.id
+            }
+        }
+        if (replacing == p.id) {
+            PcCard(Modifier.fillMaxWidth().padding(vertical = 4.dp), highlight = true) {
+                Text("Name your own captain instead of ${p.shortName}", style = FoType.bodyStrong)
+                Text(
+                    "Once a season. Team chemistry drops ${com.pocketcoach.engine.season.Captains.COACH_PICK_COST}: some players wanted their vote to stand.",
+                    style = FoType.small,
+                )
+                Gap(6.dp)
+                com.pocketcoach.engine.season.Captains.coachPickOptions(c, p.id).forEach { o ->
+                    SmallButton(
+                        "${o.position.label} ${o.name} (${o.year.label}, lead ${com.pocketcoach.engine.season.Captains.leadership(o)})",
+                        Modifier.fillMaxWidth().padding(vertical = 3.dp),
+                    ) {
+                        vm.update { com.pocketcoach.engine.season.Captains.coachPick(it, p.id, o.id) }
+                        replacing = null
+                    }
+                }
+            }
+        }
+        Gap(4.dp)
+    }
+    val others = com.pocketcoach.engine.season.Captains.otherLeaders(c)
+    if (others.isNotEmpty()) {
+        SectionLabel("Other leaders")
+        others.forEach { p ->
+            PlayerRow(p, c, trailing = {
+                Text("Lead ${com.pocketcoach.engine.season.Captains.leadership(p)}", style = FoType.small, modifier = Modifier.padding(start = 8.dp))
+            }) { vm.go(Screen.PlayerDetail(p.id, Screen.LockerRoom)) }
         }
     }
 }

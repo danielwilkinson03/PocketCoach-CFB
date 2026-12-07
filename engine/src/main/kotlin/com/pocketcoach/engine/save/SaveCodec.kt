@@ -53,6 +53,8 @@ object SaveCodec {
         // 11 -> 12: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
+        // 12 -> 13: team captains ("captains"). Starts empty; the team holds its vote the first time the save is used.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)
@@ -66,6 +68,9 @@ object SaveCodec {
             version++
             obj = JsonObject(obj + ("saveVersion" to JsonPrimitive(version)))
         }
-        return json.decodeFromJsonElement(Career.serializer(), obj)
+        return json.decodeFromJsonElement(Career.serializer(), obj).also {
+            // Saves from before captains hold their vote now, so screens only ever read them.
+            if (it.roster.isNotEmpty()) com.pocketcoach.engine.season.Captains.state(it)
+        }
     }
 }

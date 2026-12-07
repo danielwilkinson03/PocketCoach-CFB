@@ -15,8 +15,8 @@ import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import com.pocketcoach.app.ui.AdviceLine
 import com.pocketcoach.app.ui.ArtLegend
-import com.pocketcoach.app.ui.DefenseCarousel
-import com.pocketcoach.app.ui.OffenseCarousel
+import com.pocketcoach.app.ui.DefensePicker
+import com.pocketcoach.app.ui.OffensePicker
 import com.pocketcoach.app.ui.PlayArtCanvas
 import com.pocketcoach.app.ui.TeamBadge
 import com.pocketcoach.app.ui.Dot
@@ -76,7 +76,7 @@ class ScreenshotTest {
                     Column(Modifier.padding(10.dp)) {
                         p.advice?.let { AdviceLine("HC", it) }
                         ReadLine(p.look.describe().joinToString(" · ")) {}
-                        OffenseCarousel(nearGoal = false) { _, _, _ -> }
+                        OffensePicker(nearGoal = false) { _, _, _ -> }
                     }
                 }
             }
@@ -92,8 +92,19 @@ class ScreenshotTest {
             PocketCoachTheme {
                 Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
                     com.pocketcoach.app.ui.CallSheetStrip(pinned, sit) {}
-                    OffenseCarousel(nearGoal = false, isPinned = { it == pinned.first().first }, onPin = {}) { _, _, _ -> }
+                    OffensePicker(nearGoal = false, isPinned = { it == pinned.first().first }, onPin = {}, startConcept = "INSIDE_RUN") { _, _, _ -> }
                     com.pocketcoach.app.ui.CallSheetStrip(emptyList(), com.pocketcoach.engine.sim.SheetSituation.TWO_MINUTE) {}
+                }
+            }
+        }
+    }
+
+    @Test
+    fun offensePlayGrid() {
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
+                    OffensePicker(nearGoal = false, startConcept = "MEDIUM_PASS") { _, _, _ -> }
                 }
             }
         }
@@ -104,7 +115,8 @@ class ScreenshotTest {
         paparazzi.snapshot {
             PocketCoachTheme {
                 Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
-                    DefenseCarousel(goalLine = false) {}
+                    DefensePicker(goalLine = false) {}
+                    DefensePicker(goalLine = false, startCategory = "BLITZ") {}
                     ArtLegend(false)
                 }
             }
@@ -352,7 +364,8 @@ class ScreenshotTest {
         paparazzi.snapshot {
             PocketCoachTheme {
                 Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
-                    OffenseCarousel(nearGoal = false, custom = custom) { _, _, _ -> }
+                    OffensePicker(nearGoal = false, custom = custom) { _, _, _ -> }
+                    OffensePicker(nearGoal = false, custom = custom, startConcept = "mine") { _, _, _ -> }
                 }
             }
         }

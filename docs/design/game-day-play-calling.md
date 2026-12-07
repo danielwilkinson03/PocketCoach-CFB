@@ -57,6 +57,17 @@ Prevent, plus Goal line when near the end zone.
   personnel on the field and the situation.
 - **Full playbook (More):** pick formation, then a specific play, like a console
   football game. For players who want full control on a key snap.
+
+**As built (Daniel, December 2026):** the call screen is concept first, then
+plays. Tap a concept button (2-column grid, each showing how many plays it has;
+★ My plays when you have drawn plays), then every play in that concept shows at
+once as small play-art cards in a 2-column grid. Tap a card to select it (gold
+border), narrow by formation chips, flip all cards, then the gold CALL button,
+which names the selected play. "◀ Concepts" goes back. Tempo sits above both
+steps. Defense uses the same two steps with call types (base zone, two-deep,
+man press, blitz, run stuff, prevent, goal line near the end zone). This
+replaced the one-play-at-a-time swipe carousel. The call sheet strip and clock
+tools stay above the picker.
 - **Tempo:** a small toggle for Hurry-up / Normal / Milk the clock (offense only).
 
 ## Create-a-play (decided, December 2026)
@@ -155,7 +166,7 @@ show. Nothing on screen is invented after the fact.
   an offensive pre-snap foul (false start, delay of game) with the clock running in
   the last minute takes 10 seconds off, unless the defense trails late; a computer
   offense may use a timeout instead. A delay of game runs the whole play clock off.
-- **Clock tools** (Daniel, Dec 2026), shown above the play carousel when they make
+- **Clock tools** (Daniel, Dec 2026), shown above the play picker when they make
   sense: **Kneel** (victory formation: lets the play clock run, -1 yard, clock keeps
   running; lights up when kneeling out the clock wins), **Spike** (stops the clock,
   costs a down, not on 4th), **Run to :03 + TO** (head coach: bleed the clock to 0:03

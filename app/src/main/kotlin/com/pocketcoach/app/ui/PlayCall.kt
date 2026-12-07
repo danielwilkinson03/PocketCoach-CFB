@@ -3,12 +3,14 @@ package com.pocketcoach.app.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,9 +18,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,7 +38,6 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -227,129 +230,229 @@ internal fun <T> TabRow(items: List<Pair<T, String>>, selected: T, onPick: (T) -
     }
 }
 
-/** ◀ play card ▶ with swipe. */
+/** A concept button on the first step of the play picker. */
+internal data class ConceptTile(val key: String, val label: String, val sub: String)
+
+/** Step 1 of the play picker: big concept buttons in a 2-column grid (style guide: play-call buttons are a 2-column grid). */
 @Composable
-private fun CarouselCard(
-    index: Int, count: Int, title: String, sub: String, blurb: String,
-    onPrev: () -> Unit, onNext: () -> Unit, offense: Boolean, art: @Composable (Modifier) -> Unit,
-) {
-    var drag by remember { mutableStateOf(0f) }
-    Column(
-        Modifier.fillMaxWidth().clip(CardShape).background(Pc.Card)
-            .pointerInput(count) {
-                detectHorizontalDragGestures(
-                    onDragEnd = { if (drag < -60) onNext() else if (drag > 60) onPrev(); drag = 0f },
-                    onHorizontalDrag = { _, d -> drag += d },
-                )
-            },
-    ) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.width(48.dp).height(44.dp).clip(CardShape).clickable(onClick = onPrev), contentAlignment = Alignment.Center) {
-                Text("◀", style = PcType.title.copy(color = Pc.Gold))
-            }
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(title.uppercase(), style = PcType.title.copy(fontSize = 18.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("$sub  ·  ${index + 1} of $count", style = PcType.small.copy(fontSize = 12.sp), maxLines = 1)
-            }
-            Box(Modifier.width(48.dp).height(44.dp).clip(CardShape).clickable(onClick = onNext), contentAlignment = Alignment.Center) {
-                Text("▶", style = PcType.title.copy(color = Pc.Gold))
+internal fun ConceptGrid(tiles: List<ConceptTile>, onPick: (String) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        tiles.chunked(2).forEach { row ->
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                row.forEach { t ->
+                    Column(
+                        Modifier.weight(1f).fillMaxHeight().heightIn(min = 56.dp).clip(CardShape).background(Pc.Card)
+                            .clickable { onPick(t.key) }.padding(horizontal = 10.dp, vertical = 6.dp),
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Text(t.label.uppercase(), style = PcType.title.copy(fontSize = 16.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(t.sub, style = PcType.small.copy(fontSize = 12.sp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+                if (row.size == 1) Box(Modifier.weight(1f))
             }
         }
-        art(Modifier.fillMaxWidth().height(150.dp))
-        // In colorblind mode the key stays on screen, since the colors differ from the usual playbook ones.
-        if (A11y.colorblind) Box(Modifier.padding(horizontal = 10.dp)) { ArtLegend(offense) }
-        Text(blurb, style = PcType.small.copy(fontSize = 12.sp), maxLines = 2, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
+    }
+}
+
+/** Step 2 header: back to the concepts, plus the concept's name and how many plays it has. */
+@Composable
+private fun PickerHeader(title: String, count: Int, onBack: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier.heightIn(min = 44.dp).clip(CardShape).background(Pc.Card).clickable(onClick = onBack).padding(horizontal = 12.dp),
+            contentAlignment = Alignment.Center,
+        ) { Text("◀ CONCEPTS", style = PcType.label.copy(color = Pc.Gold, fontSize = 13.sp), maxLines = 1) }
+        Text(
+            title.uppercase(), style = PcType.title.copy(fontSize = 17.sp), maxLines = 1, overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).padding(start = 10.dp),
+        )
+        Text("$count plays", style = PcType.small.copy(fontSize = 12.sp), maxLines = 1)
     }
 }
 
 /**
- * Offense play call: pick a concept tab (or a formation, or your own drawn plays), cycle plays with ◀ ▶ or a swipe
- * while looking at the play art, flip it, set the tempo, then CALL PLAY.
+ * Step 2 of the play picker: every play in the concept at once, as small play-art cards in a 2-column grid.
+ * Tap a card to select it (gold border). The grid scrolls on its own so the call button below stays in reach.
  */
 @Composable
-fun OffenseCarousel(
+private fun <T> PlayGrid(
+    plays: List<T>, selected: Int, onSelect: (Int) -> Unit,
+    idOf: (T) -> String, title: (T) -> String, sub: (T) -> String,
+    art: @Composable (T, Modifier) -> Unit,
+) {
+    Column(
+        Modifier.fillMaxWidth().padding(top = 4.dp).heightIn(max = 300.dp).verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        plays.withIndex().chunked(2).forEach { row ->
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                row.forEach { (i, play) ->
+                    key(idOf(play)) {
+                        val on = i == selected
+                        Column(
+                            Modifier.weight(1f).fillMaxHeight().clip(CardShape).background(if (on) Pc.CardHi else Pc.Card)
+                                .border(if (on) 2.dp else 1.dp, if (on) Pc.Gold else Pc.CardHi, CardShape)
+                                .clickable { onSelect(i) },
+                        ) {
+                            art(play, Modifier.fillMaxWidth().height(78.dp))
+                            Text(
+                                title(play).uppercase(), style = PcType.label.copy(color = if (on) Pc.Gold else Pc.Text, fontSize = 13.sp),
+                                maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp),
+                            )
+                            Text(
+                                sub(play), style = PcType.small.copy(fontSize = 11.sp), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.padding(start = 8.dp, end = 8.dp, bottom = 6.dp),
+                            )
+                        }
+                    }
+                }
+                if (row.size == 1) Box(Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+/** The selected play's note and the big gold call button, naming the play so there's no doubt what goes in. */
+@Composable
+private fun CallButton(label: String, playName: String, blurb: String, onCall: () -> Unit) {
+    Text(blurb, style = PcType.small.copy(fontSize = 12.sp), maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp))
+    Box(
+        Modifier.fillMaxWidth().padding(top = 6.dp).heightIn(min = 54.dp).clip(CardShape).background(Pc.Gold).clickable(onClick = onCall).padding(horizontal = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            "$label: ${playName.uppercase()}", style = PcType.title.copy(color = Pc.NavyDark, fontWeight = FontWeight.Bold),
+            textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun PinChip(pinned: Boolean, onClick: () -> Unit) {
+    MiniChip(if (pinned) "📌 On your call sheet (tap to remove)" else "📌 Pin to call sheet for this situation", pinned, Modifier.fillMaxWidth().padding(top = 6.dp), onClick)
+}
+
+/** Plays you drew, filtered for the field position (goal-line sets only near the goal line). */
+private fun minePlays(custom: List<OffPlay>, nearGoal: Boolean) = custom.filter { nearGoal || it.formation != Formation.GOAL_LINE }.ifEmpty { custom }
+
+/**
+ * Offense play call, in two steps like a console playbook: tap a concept (inside run, quick pass, ★ My plays...),
+ * then see all its plays at once as play-art cards. Tap one to select it, flip it or filter by formation,
+ * set the tempo, then CALL. The tempo row stays on both steps.
+ */
+@Composable
+fun OffensePicker(
     nearGoal: Boolean,
     custom: List<OffPlay> = emptyList(),
     isPinned: (String) -> Boolean = { false },
     onPin: ((String) -> Unit)? = null,
-    /** The tempo is the game's, not the carousel's: hurry-up stays on between snaps until you turn it off. */
+    /** The tempo is the game's, not the picker's: hurry-up stays on between snaps until you turn it off. */
     tempo: Tempo = Tempo.NORMAL,
     onTempo: (Tempo) -> Unit = {},
+    /** Opens straight on one concept's plays (screenshots and tests); null starts on the concept buttons. */
+    startConcept: String? = null,
     onCall: (OffPlay, Boolean, Tempo) -> Unit,
 ) {
-    // Tab keys: "all", "mine" (plays you drew) or an OffConcept name.
-    var tab by remember { mutableStateOf("all") }
+    // Concept keys: null (the concept buttons), "mine" (plays you drew) or an OffConcept name.
+    var concept by remember { mutableStateOf(startConcept) }
     var formation by remember { mutableStateOf<Formation?>(null) }
     var index by remember { mutableIntStateOf(0) }
     var flipped by remember { mutableStateOf(false) }
-    val plays = remember(tab, formation, nearGoal, custom) {
-        if (tab == "mine" && custom.isNotEmpty()) {
-            val mine = custom.filter { nearGoal || it.formation != Formation.GOAL_LINE }.ifEmpty { custom }
-            if (formation != null) mine.filter { it.formation == formation }.ifEmpty { mine } else mine
-        } else PlayArt.carousel(OffConcept.entries.firstOrNull { it.name == tab }, nearGoal, formation, custom)
-    }
-    val play = plays[index.mod(plays.size)]
     val ghost = remember { PlayArt.defense(Playbook.def("c3_sky")) }
 
-    val tabs = listOf("all" to "All") + (if (custom.isNotEmpty()) listOf("mine" to "★ My plays") else emptyList()) + OffConcept.entries.map { it.name to it.label }
-    TabRow(tabs, tab) { tab = it; index = 0 }
-    TabRow(listOf<Pair<Formation?, String>>(null to "Any formation") + Formation.entries.filter { nearGoal || it != Formation.GOAL_LINE }.map { it to it.short }, formation) { formation = it; index = 0 }
-    CarouselCard(
-        index.mod(plays.size), plays.size, (if (play.isCustom) "★ " else "") + play.name, "${play.formation.label}${if (flipped) " (flipped)" else ""}", play.blurb,
-        onPrev = { index-- }, onNext = { index++ }, offense = true,
-    ) { m -> PlayArtCanvas(remember(play, flipped) { PlayArt.offense(play, flipped) }, true, m, ghost) }
-    Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-        MiniChip(if (flipped) "⇆ Flipped" else "⇆ Flip", flipped, Modifier.weight(1f)) { flipped = !flipped }
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text("TEMPO", style = PcType.label.copy(fontSize = 12.sp), modifier = Modifier.padding(end = 2.dp))
         Tempo.entries.forEach { t -> MiniChip(t.label, tempo == t, Modifier.weight(1f)) { onTempo(t) } }
     }
-    if (onPin != null && !play.isCustom) {
-        val pinned = isPinned(play.id)
-        MiniChip(if (pinned) "📌 On your call sheet (tap to remove)" else "📌 Pin to call sheet for this situation", pinned, Modifier.fillMaxWidth().padding(top = 6.dp)) { onPin(play.id) }
+
+    val c = concept
+    if (c == null || (c == "mine" && custom.isEmpty())) {
+        val tiles = buildList {
+            if (custom.isNotEmpty()) add(ConceptTile("mine", "★ My plays", "${minePlays(custom, nearGoal).size} drawn by you"))
+            OffConcept.entries.forEach { oc ->
+                add(ConceptTile(oc.name, oc.label, "${PlayArt.carousel(oc, nearGoal, null, custom).size} plays"))
+            }
+        }
+        ConceptGrid(tiles) { concept = it; formation = null; index = 0 }
+        return
     }
-    Box(
-        Modifier.fillMaxWidth().padding(top = 6.dp).height(54.dp).clip(CardShape).background(Pc.Gold).clickable { onCall(play, flipped, tempo) },
-        contentAlignment = Alignment.Center,
-    ) { Text("CALL PLAY", style = PcType.title.copy(color = Pc.NavyDark, fontWeight = FontWeight.Bold), textAlign = TextAlign.Center) }
+
+    val inConcept = remember(c, nearGoal, custom) {
+        if (c == "mine") minePlays(custom, nearGoal) else PlayArt.carousel(OffConcept.entries.firstOrNull { it.name == c }, nearGoal, null, custom)
+    }
+    val plays = remember(inConcept, formation) { formation?.let { f -> inConcept.filter { it.formation == f }.ifEmpty { inConcept } } ?: inConcept }
+    val title = if (c == "mine") "★ My plays" else OffConcept.entries.firstOrNull { it.name == c }?.label ?: "Plays"
+    PickerHeader(title, plays.size) { concept = null; formation = null; index = 0 }
+    val formations = inConcept.map { it.formation }.distinct()
+    if (formations.size > 1) {
+        TabRow(listOf<Pair<Formation?, String>>(null to "Any formation") + formations.map { it to it.short }, formation) { formation = it; index = 0 }
+    }
+    val sel = index.coerceIn(0, plays.size - 1)
+    PlayGrid(
+        plays, sel, onSelect = { index = it },
+        idOf = { it.id }, title = { (if (it.isCustom) "★ " else "") + it.name }, sub = { it.formation.short },
+    ) { play, m -> PlayArtCanvas(remember(play, flipped) { PlayArt.offense(play, flipped) }, true, m, ghost) }
+    // In colorblind mode the key stays on screen, since the colors differ from the usual playbook ones.
+    if (A11y.colorblind) ArtLegend(true)
+    val play = plays[sel]
+    Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        MiniChip(if (flipped) "⇆ Flipped (tap to undo)" else "⇆ Flip all plays", flipped, Modifier.weight(1f)) { flipped = !flipped }
+    }
+    if (onPin != null && !play.isCustom) PinChip(isPinned(play.id)) { onPin(play.id) }
+    CallButton("CALL", play.name, "${play.formation.label}${if (flipped) " (flipped)" else ""} · ${play.blurb}") { onCall(play, flipped, tempo) }
 }
 
-/** Defense call: category tabs (and your own drawn defenses), cycle defenses with their coverage art, CALL DEFENSE. */
+/**
+ * Defense call, the same two steps as offense: tap a call type (base zone, blitz, ★ My plays...),
+ * then see its defenses at once with their coverage art, tap one and CALL.
+ */
 @Composable
-fun DefenseCarousel(
+fun DefensePicker(
     goalLine: Boolean,
     custom: List<DefPlay> = emptyList(),
     isPinned: (String) -> Boolean = { false },
     onPin: ((String) -> Unit)? = null,
+    /** Opens straight on one call type's defenses (screenshots and tests); null starts on the call-type buttons. */
+    startCategory: String? = null,
     onCall: (DefPlay) -> Unit,
 ) {
-    var tab by remember { mutableStateOf("all") }
+    var cat by remember { mutableStateOf(startCategory) }
     var index by remember { mutableIntStateOf(0) }
-    val cats = DefCall.entries.filter { it != DefCall.GOAL_LINE || goalLine }
-    val plays = remember(tab, goalLine, custom) {
-        if (tab == "mine" && custom.isNotEmpty()) custom
-        else {
-            val cat = DefCall.entries.firstOrNull { it.name == tab }
-            (custom + Playbook.defense).filter { (cat == null || it.category == cat) && (goalLine || it.category != DefCall.GOAL_LINE || it.id.startsWith("cd_")) }
-                .ifEmpty { Playbook.defense }
-        }
-    }
-    val play = plays[index.mod(plays.size)]
     val ghost = remember { PlayArt.offense(Playbook.off("inside_zone"), false) }
-    val tabs = listOf("all" to "All") + (if (custom.isNotEmpty()) listOf("mine" to "★ My plays") else emptyList()) + cats.map { it.name to it.label }
-    TabRow(tabs, tab) { tab = it; index = 0 }
-    CarouselCard(
-        index.mod(plays.size), plays.size, (if (play.id.startsWith("cd_")) "★ " else "") + play.name,
-        "${play.category.label} · ${play.rushers.size} rush${if (play.man) " · man" else " · zone"}", play.blurb,
-        onPrev = { index-- }, onNext = { index++ }, offense = false,
-    ) { m -> PlayArtCanvas(remember(play) { PlayArt.defense(play) }, false, m, ghost) }
-    if (onPin != null && !play.id.startsWith("cd_")) {
-        val pinned = isPinned(play.id)
-        MiniChip(if (pinned) "📌 On your call sheet (tap to remove)" else "📌 Pin to call sheet for this situation", pinned, Modifier.fillMaxWidth().padding(top = 6.dp)) { onPin(play.id) }
+    fun inCat(key: String): List<DefPlay> {
+        if (key == "mine") return custom
+        val dc = DefCall.entries.firstOrNull { it.name == key }
+        return (custom + Playbook.defense).filter { (dc == null || it.category == dc) && (goalLine || it.category != DefCall.GOAL_LINE || it.id.startsWith("cd_")) }
+            .ifEmpty { Playbook.defense }
     }
-    Box(
-        Modifier.fillMaxWidth().padding(top = 6.dp).height(54.dp).clip(CardShape).background(Pc.Gold).clickable { onCall(play) },
-        contentAlignment = Alignment.Center,
-    ) { Text("CALL DEFENSE", style = PcType.title.copy(color = Pc.NavyDark, fontWeight = FontWeight.Bold), textAlign = TextAlign.Center) }
+
+    val c = cat
+    if (c == null || (c == "mine" && custom.isEmpty())) {
+        val tiles = buildList {
+            if (custom.isNotEmpty()) add(ConceptTile("mine", "★ My plays", "${custom.size} drawn by you"))
+            DefCall.entries.filter { it != DefCall.GOAL_LINE || goalLine }.forEach { dc ->
+                val n = inCat(dc.name).size
+                add(ConceptTile(dc.name, dc.label, "${dc.rushers} rush · $n ${if (n == 1) "call" else "calls"}"))
+            }
+        }
+        ConceptGrid(tiles) { cat = it; index = 0 }
+        return
+    }
+
+    val plays = remember(c, goalLine, custom) { inCat(c) }
+    val title = if (c == "mine") "★ My plays" else DefCall.entries.firstOrNull { it.name == c }?.label ?: "Defenses"
+    PickerHeader(title, plays.size) { cat = null; index = 0 }
+    val sel = index.coerceIn(0, plays.size - 1)
+    PlayGrid(
+        plays, sel, onSelect = { index = it },
+        idOf = { it.id }, title = { (if (it.id.startsWith("cd_")) "★ " else "") + it.name },
+        sub = { "${it.rushers.size} rush · ${if (it.man) "man" else "zone"}" },
+    ) { play, m -> PlayArtCanvas(remember(play) { PlayArt.defense(play) }, false, m, ghost) }
+    if (A11y.colorblind) ArtLegend(false)
+    val play = plays[sel]
+    if (onPin != null && !play.id.startsWith("cd_")) PinChip(isPinned(play.id)) { onPin(play.id) }
+    CallButton("CALL", play.name, play.blurb) { onCall(play) }
 }
 
 /** Key to the play-art colors and shapes. Shown under the art in colorblind mode. */

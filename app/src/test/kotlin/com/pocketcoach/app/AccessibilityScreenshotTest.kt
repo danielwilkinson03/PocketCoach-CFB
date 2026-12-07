@@ -9,9 +9,9 @@ import androidx.compose.ui.unit.dp
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import com.pocketcoach.app.ui.A11y
-import com.pocketcoach.app.ui.DefenseCarousel
+import com.pocketcoach.app.ui.DefensePicker
 import com.pocketcoach.app.ui.Meter
-import com.pocketcoach.app.ui.OffenseCarousel
+import com.pocketcoach.app.ui.OffensePicker
 import com.pocketcoach.app.ui.Pc
 import com.pocketcoach.app.ui.PcType
 import com.pocketcoach.app.ui.PocketCoachTheme
@@ -36,7 +36,7 @@ class AccessibilityScreenshotTest {
         paparazzi.snapshot {
             PocketCoachTheme {
                 Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
-                    OffenseCarousel(nearGoal = false) { _, _, _ -> }
+                    OffensePicker(nearGoal = false, startConcept = "QUICK_PASS") { _, _, _ -> }
                     androidx.compose.material3.Text("Good result", style = PcType.bodyStrong.copy(color = Pc.Good))
                     androidx.compose.material3.Text("Bad result", style = PcType.bodyStrong.copy(color = Pc.Bad))
                     Meter(40, color = Pc.Good)
@@ -51,7 +51,7 @@ class AccessibilityScreenshotTest {
         paparazzi.snapshot {
             PocketCoachTheme {
                 Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
-                    DefenseCarousel(goalLine = false) {}
+                    DefensePicker(goalLine = false, startCategory = "BASE_ZONE") {}
                 }
             }
         }
@@ -63,8 +63,8 @@ class AccessibilityScreenshotTest {
         paparazzi.snapshot {
             PocketCoachTheme {
                 Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
-                    OffenseCarousel(nearGoal = false) { _, _, _ -> }
-                    DefenseCarousel(goalLine = false) {}
+                    OffensePicker(nearGoal = false) { _, _, _ -> }
+                    OffensePicker(nearGoal = false, startConcept = "INSIDE_RUN") { _, _, _ -> }
                 }
             }
         }

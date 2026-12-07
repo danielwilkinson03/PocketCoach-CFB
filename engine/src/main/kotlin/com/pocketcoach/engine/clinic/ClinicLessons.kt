@@ -199,7 +199,7 @@ object ClinicLessons {
             ClinicPage(
                 "The clock tools",
                 listOf(
-                    "Above the play carousel you'll see the clock tools that make sense right now.",
+                    "Above the play picker you'll see the clock tools that make sense right now.",
                     "Kneel: the quarterback takes a knee and loses a yard. With the clock running, the play clock runs all the way down first, and the clock keeps running after it.",
                     "Spike: a quick snap thrown into the ground. It stops the clock but costs you a down, so it's never offered on 4th down.",
                 ),
@@ -315,13 +315,13 @@ object ClinicLessons {
 
     private val callingPlays = ClinicLesson(
         id = "calling_plays", chapter = ClinicChapter.GAME_DAY, title = "Calling a play",
-        summary = "Concept tabs, play art, flip, tempo.", forRole = "OC / HC",
+        summary = "Pick a concept, see its plays, flip, tempo.", forRole = "OC / HC",
         pages = listOf(
             ClinicPage(
                 "Find the play",
                 listOf(
-                    "The top row of tabs picks a concept: inside run, outside run, quick pass, medium pass, deep shot, screen, play action or QB run.",
-                    "The second row filters by formation. Swipe the play card, or tap ◀ ▶, to flip through the plays that match.",
+                    "First tap a concept button: inside run, outside run, quick pass, medium pass, deep shot, screen, play action, QB run or trick play. Plays you drew sit under ★ My plays.",
+                    "Every play in that concept then shows at once, each with its diagram. Tap one to select it (gold border). The formation chips narrow the list, and ◀ Concepts goes back.",
                 ),
             ),
             ClinicPage(
@@ -335,13 +335,18 @@ object ClinicLessons {
             ClinicPage(
                 "Flip, tempo, call",
                 listOf(
-                    "Flip mirrors the play to the other side, for example to attack a corner who cheats inside.",
-                    "Pick a tempo, then tap CALL PLAY. The dots you watch are the real result, player by player.",
+                    "Flip mirrors the plays to the other side (every card on the screen at once), for example to attack a corner who cheats inside.",
+                    "Pick a tempo, then tap the gold CALL button, which names the play you selected. The dots you watch are the real result, player by player.",
                 ),
                 OffArt("smash", flipped = true),
             ),
         ),
         quiz = listOf(
+            ClinicQuestion(
+                "How do you find a play-action pass on game day?",
+                listOf("Swipe through every play one by one", "Tap the Play action concept, then pick from its plays", "Ask the head coach"),
+                1, "Tap a concept button and every play in it shows at once. Tap the one you want, then CALL.",
+            ),
             ClinicQuestion(
                 "On a play card, which route is the quarterback's first read?",
                 listOf("The red one", "The gold one", "The dashed one"),
@@ -427,7 +432,7 @@ object ClinicLessons {
             ClinicPage(
                 "Using it in a game",
                 listOf(
-                    "Above the play carousel, a strip shows the box that fits the snap, like \"Call sheet · 3rd & short\". Tap a play there to call it straight away. Two-minute calls go at hurry-up tempo.",
+                    "Above the play picker, a strip shows the box that fits the snap, like \"Call sheet · 3rd & short\". Tap a play there to call it straight away. Two-minute calls go at hurry-up tempo.",
                     "Tap \"Pin to call sheet\" on any play card to add it to the current box, or tap again to remove it.",
                     "To build the whole sheet, open Call sheet on the Week screen. \"Staff suggestions\" fills every box with standard calls you can change.",
                 ),
@@ -697,6 +702,7 @@ object ClinicLessons {
             ClinicPage(
                 "Read the art",
                 listOf(
+                    "Tap a call type first (base zone, two-deep, man press, blitz, run stuff, prevent, goal line or ★ My plays), then pick from all its defenses at once.",
                     "Red lines rush the passer. Blue bubbles are deep zones, yellow are hook zones, purple are flats, and dashed lines are man coverage.",
                 ),
                 DefArt("c3_sky"),

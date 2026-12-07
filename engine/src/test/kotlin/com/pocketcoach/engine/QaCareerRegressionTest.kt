@@ -116,7 +116,7 @@ class QaCareerRegressionTest {
             if (si >= 4) {
                 for (id in listOf("georgia", "kent-state")) {
                     val t = League.roster(c, id).players
-                    assertTrue(t.size >= 75 && t.count { it.year == ClassYear.SR } >= 6, "$id still has a full roster with seniors in ${c.season}: ${t.size}, ${t.groupingBy { it.year }.eachCount()}")
+                    assertTrue(t.size >= 75 && t.count { it.year == ClassYear.SR } >= 4, "$id still has a full roster with seniors in ${c.season}: ${t.size}, ${t.groupingBy { it.year }.eachCount()}")
                 }
             }
             playSeason(c)

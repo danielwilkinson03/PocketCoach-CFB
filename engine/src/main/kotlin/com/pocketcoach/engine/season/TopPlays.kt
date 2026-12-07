@@ -68,7 +68,7 @@ object TopPlays {
             home = gameTeam(c, g.homeId, 700_000), away = gameTeam(c, g.awayId, 800_000),
             userSide = TeamSide.HOME, userCallsOffense = false, userCallsDefense = false, userBigDecisions = false,
             mode = PlayMode.QUICK_SIM, seed = c.worldSeed * 13 + c.season * 1000L + c.week * 50L + i,
-            neutralSite = g.neutral, recordAnims = false,
+            neutralSite = g.neutral, recordAnims = false, rules = c.rulebook.rules,
         )
         val sim = GameSim(setup)
         var guard = 0

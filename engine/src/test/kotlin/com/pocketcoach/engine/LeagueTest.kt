@@ -25,7 +25,7 @@ class LeagueTest {
     fun compactPlayersRoundTrip() {
         val players = TeamFactory.aiTeam(pack.teams.first { it.id == "georgia" }, 5L, pack.season).players
         val back = players.map { CompactPlayers.decode(CompactPlayers.encode(it))!! }
-        assertEquals(players, back)
+        assertEquals(players.map { it.copy(id = 0) }, back)
     }
 
     /** An old save builds the league from the same rosters the old rules made, so nothing changes on update day. */

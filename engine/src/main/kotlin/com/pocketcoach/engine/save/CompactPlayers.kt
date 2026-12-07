@@ -6,25 +6,46 @@ import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.Ratings
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.builtins.ListSerializer
-import kotlinx.serialization.builtins.serializer
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
 /**
- * Saves a list of players as one short line each instead of a full JSON object, so the save can carry every
+ * Saves a list of players as one short line each (then gzipped) instead of a full JSON object each, so the save can carry every
  * computer team's roster (about 11,000 players) without growing past a megabyte or so. Game-day state (energy,
  * injuries, morale, start streaks) is not kept: computer players start every season fresh.
  *
- * Line format: id|first|last|position|year|redshirted|state|potential|devTrait|height|weight|jersey|30 ratings
+ * Line format: first|last|position|year|redshirted|state|potential|devTrait initial|height|weight|jersey|29 ratings, one character each.
+ * Players get fresh ids when a roster is built, so none are kept.
  */
 object CompactPlayers : KSerializer<List<Player>> {
-    private val lines = ListSerializer(String.serializer())
-    override val descriptor: SerialDescriptor = lines.descriptor
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("CompactPlayers", PrimitiveKind.STRING)
 
-    override fun serialize(encoder: Encoder, value: List<Player>) = encoder.encodeSerializableValue(lines, value.map(::encode))
-    override fun deserialize(decoder: Decoder): List<Player> = decoder.decodeSerializableValue(lines).mapNotNull(::decode)
+    /** The lines, gzipped and base64-encoded into one string (about a third the size of the plain lines). */
+    override fun serialize(encoder: Encoder, value: List<Player>) {
+        if (value.isEmpty()) { encoder.encodeString(""); return }
+        val bytes = java.io.ByteArrayOutputStream()
+        java.util.zip.GZIPOutputStream(bytes).use { it.write(value.joinToString("\n", transform = ::encode).toByteArray(Charsets.UTF_8)) }
+        encoder.encodeString(java.util.Base64.getEncoder().encodeToString(bytes.toByteArray()))
+    }
+
+    override fun deserialize(decoder: Decoder): List<Player> {
+        val text = decoder.decodeString()
+        if (text.isEmpty()) return emptyList()
+        val raw = runCatching {
+            java.util.zip.GZIPInputStream(java.io.ByteArrayInputStream(java.util.Base64.getDecoder().decode(text))).use { it.readBytes().toString(Charsets.UTF_8) }
+        }.getOrDefault("")
+        return raw.split('\n').filter { it.isNotEmpty() }.mapNotNull(::decode)
+    }
+
+    /** One character per rating (ratings run 15..99 in the game; anything outside is clamped). No quote, backslash or bar. */
+    private val ALPHABET: String = (33..126).map { it.toChar() }.filter { it != '"' && it != '\\' && it != '|' }.joinToString("")
+    private const val LOW = 15
+
+    private fun ch(v: Int) = ALPHABET[(v.coerceIn(LOW, LOW + ALPHABET.length - 1)) - LOW]
+    private fun num(c: Char) = ALPHABET.indexOf(c) + LOW
 
     fun encode(p: Player): String {
         val r = p.ratings
@@ -34,16 +55,16 @@ object CompactPlayers : KSerializer<List<Player>> {
             r.carrying, r.vision, r.elusiveness, r.catching, r.routeRunning, r.release, r.blocking,
             r.runBlock, r.passBlock, r.blockShedding, r.tackling, r.passRush, r.runStop,
             r.manCoverage, r.zoneCoverage, r.ballSkills, r.kickPower, r.kickAccuracy,
-        ).joinToString(",")
+        ).map(::ch).joinToString("")
         return listOf(
-            p.id, clean(p.firstName), clean(p.lastName), p.position.name, p.year.name, if (p.redshirted) 1 else 0,
-            clean(p.homeState), p.potential, p.devTrait.name, p.height, p.weight, p.jersey, ratings,
+            clean(p.firstName), clean(p.lastName), p.position.name, p.year.name, if (p.redshirted) 1 else 0,
+            clean(p.homeState), p.potential, p.devTrait.name.first(), p.height, p.weight, p.jersey, ratings,
         ).joinToString("|")
     }
 
     fun decode(line: String): Player? = runCatching {
-        val f = line.split('|')
-        val v = f[12].split(',').map { it.toInt() }
+        val f = line.split('|', limit = 12)
+        val v = f[11].map(::num)
         val r = Ratings(
             speed = v[0], acceleration = v[1], strength = v[2], agility = v[3], stamina = v[4], injury = v[5], awareness = v[6],
             throwPower = v[7], shortAccuracy = v[8], deepAccuracy = v[9], decisions = v[10],
@@ -52,9 +73,10 @@ object CompactPlayers : KSerializer<List<Player>> {
             manCoverage = v[24], zoneCoverage = v[25], ballSkills = v[26], kickPower = v[27], kickAccuracy = v[28],
         )
         Player(
-            id = f[0].toInt(), firstName = f[1], lastName = f[2], position = Position.valueOf(f[3]),
-            year = ClassYear.valueOf(f[4]), redshirted = f[5] == "1", homeState = f[6], ratings = r,
-            potential = f[7].toInt(), devTrait = DevTrait.valueOf(f[8]), height = f[9].toInt(), weight = f[10].toInt(), jersey = f[11].toInt(),
+            id = 0, firstName = f[0], lastName = f[1], position = Position.valueOf(f[2]),
+            year = ClassYear.valueOf(f[3]), redshirted = f[4] == "1", homeState = f[5], ratings = r, potential = f[6].toInt(),
+            devTrait = DevTrait.entries.firstOrNull { it.name.first() == f[7].firstOrNull() } ?: DevTrait.NORMAL,
+            height = f[8].toInt(), weight = f[9].toInt(), jersey = f[10].toInt(),
         )
     }.getOrNull()
 

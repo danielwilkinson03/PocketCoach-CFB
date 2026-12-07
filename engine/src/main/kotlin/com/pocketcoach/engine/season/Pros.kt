@@ -483,7 +483,10 @@ object Pros {
                 val att = n(part * 560 + 4)
                 val pct = (0.60 + 0.06 * q + gauss(rng) * 0.015).coerceIn(0.5, 0.74)
                 val ypa = 6.5 + 1.3 * q + gauss(rng) * 0.35
-                listOf(n(att * ypa), n(att * (0.034 + 0.02 * q)), n(att * (0.028 - 0.01 * q).coerceAtLeast(0.012)), if (att > 0) (pct * 1000).roundToInt() else 0)
+                // Stacked lucky or unlucky rolls stay inside real NFL seasons: nobody tops the record (5,477 yards) by much,
+                // and a QB who starts nearly every game almost always clears 2,600.
+                val yards = n(att * ypa).coerceAtMost(5_500).let { if (gs >= 15) it.coerceAtLeast(2_600) else it }
+                listOf(yards, n(att * (0.034 + 0.02 * q)), n(att * (0.028 - 0.01 * q).coerceAtLeast(0.012)), if (att > 0) (pct * 1000).roundToInt() else 0)
             }
             Position.RB -> {
                 val car = part * 270 + 6

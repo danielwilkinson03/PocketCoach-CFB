@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, interviews, rulesCommittee, nflDraft, honors,
+            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, interviews, rulesCommittee, nflDraft, honors, retirement,
         )
     }
 
@@ -1700,6 +1700,54 @@ object ClinicLessons {
         ),
     )
 
+    private val interviews = ClinicLesson(
+        id = "job_interviews", chapter = ClinicChapter.PROGRAM, title = "Job interviews",
+        summary = "Read the boss, sell your plan and beat the other finalist.",
+        pages = listOf(
+            ClinicPage(
+                "Interview first, offer second",
+                listOf(
+                    "When a school wants you, it brings you in for an interview before it offers. The athletic director runs head coaching interviews; for a coordinator job you sit down with the head coach.",
+                    "Each school has one other finalist. Beat that candidate and the school offers you the job, and contract talks open. Lose and the school hires someone else. There is one interview per school and no retakes.",
+                    "Sometimes a school above your usual range brings you in as a long shot. Only a great interview wins one of those.",
+                    "If you're fired, the smallest school that calls offers outright, so you always have a job to go to.",
+                ),
+            ),
+            ClinicPage(
+                "Your resume and your answers",
+                listOf(
+                    "Before you say a word, your resume counts: your reputation against the job, how your last season went, a firing, and (for a coordinator going for a head job) whether you've ever run a program. The carousel shows where that leaves you, from Front-runner to Long shot.",
+                    "Then you answer four questions: your first year, your staff, recruiting and one more. Each answer sells something: winning now, building for the long run, recruiting, money and donors, or discipline and character.",
+                ),
+                Table(listOf(
+                    "Win-now boss" to "Wants results this year. Hates rebuilding talk.",
+                    "Long-term builder" to "Wants a lasting plan. Hates big promises.",
+                    "Talent first" to "Wants recruiting. Hates talk of money.",
+                    "Business-minded" to "Wants donors and budgets. Hates big NIL spending.",
+                    "Old school" to "Wants discipline and character. Hates talk of money.",
+                )),
+            ),
+            ClinicPage(
+                "Promises follow you",
+                listOf(
+                    "What you promise comes with you. Promise quick wins and you start the new job on a warmer seat. Ask for patience and the boss gives you a little more of it.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "The athletic director is a long-term builder. Which answer helps most?",
+                listOf("\"We win the conference this year.\"", "\"Give me three years and we'll be built to last.\"", "\"Your money goes straight to NIL.\""), 1,
+                "A builder wants a lasting plan and dislikes promises of instant wins.",
+            ),
+            ClinicQuestion(
+                "What happens if you lose an interview?",
+                listOf("You can retake it", "The school hires the other finalist", "You get the job anyway"), 1,
+                "One interview per school: lose it and the school goes with the other finalist.",
+            ),
+        ),
+    )
+
     private val rulesCommittee = ClinicLesson(
         id = "rules_committee", chapter = ClinicChapter.PROGRAM, title = "The rules committee",
         summary = "How the rulebook changes over a long career, and your veto.",
@@ -1745,50 +1793,49 @@ object ClinicLessons {
         ),
     )
 
-    private val interviews = ClinicLesson(
-        id = "job_interviews", chapter = ClinicChapter.PROGRAM, title = "Job interviews",
-        summary = "Read the boss, sell your plan and beat the other finalist.",
+    private val retirement = ClinicLesson(
+        id = "retirement", chapter = ClinicChapter.PROGRAM, title = "Retirement and your yearbook",
+        summary = "A farewell season, retiring on the spot, and the career yearbook.",
         pages = listOf(
             ClinicPage(
-                "Interview first, offer second",
+                "Going out on your terms",
                 listOf(
-                    "When a school wants you, it brings you in for an interview before it offers. The athletic director runs head coaching interviews; for a coordinator job you sit down with the head coach.",
-                    "Each school has one other finalist. Beat that candidate and the school offers you the job, and contract talks open. Lose and the school hires someone else. There is one interview per school and no retakes.",
-                    "Sometimes a school above your usual range brings you in as a long shot. Only a great interview wins one of those.",
-                    "If you're fired, the smallest school that calls offers outright, so you always have a job to go to.",
-                ),
-            ),
-            ClinicPage(
-                "Your resume and your answers",
-                listOf(
-                    "Before you say a word, your resume counts: your reputation against the job, how your last season went, a firing, and (for a coordinator going for a head job) whether you've ever run a program. The carousel shows where that leaves you, from Front-runner to Long shot.",
-                    "Then you answer four questions: your first year, your staff, recruiting and one more. Each answer sells something: winning now, building for the long run, recruiting, money and donors, or discipline and character.",
+                    "You decide when your career ends. On the Career tab (also at the season review and in the offseason) you can announce a farewell season or retire on the spot.",
+                    "Retiring is for good: there is no second career. The save leaves your five slots and moves to the Retired section on the title screen.",
                 ),
                 Table(listOf(
-                    "Win-now boss" to "Wants results this year. Hates rebuilding talk.",
-                    "Long-term builder" to "Wants a lasting plan. Hates big promises.",
-                    "Talent first" to "Wants recruiting. Hates talk of money.",
-                    "Business-minded" to "Wants donors and budgets. Hates big NIL spending.",
-                    "Old school" to "Wants discipline and character. Hates talk of money.",
+                    "Farewell season" to "Announce during the season (this one is your last) or between seasons (next one is).",
+                    "Retire now" to "Only between seasons: at the season review or in the offseason.",
+                    "Fired" to "Take a new job, or retire instead.",
                 )),
             ),
             ClinicPage(
-                "Promises follow you",
+                "The farewell tour",
                 listOf(
-                    "What you promise comes with you. Promise quick wins and you start the new job on a warmer seat. Ask for patience and the boss gives you a little more of it.",
+                    "Your players rally around you: team chemistry goes up when you announce it.",
+                    "Recruits shy away from a coach on his way out. The interest you build counts 30% less as head coach, 15% less as a coordinator.",
+                    "Nobody fires you and nobody offers you a job. Road crowds salute you and your last home game gets a send-off. After the season review, you retire.",
+                ),
+            ),
+            ClinicPage(
+                "Your yearbook",
+                listOf(
+                    "Retiring writes a yearbook: every season and stop, titles, your coaching awards, the players you sent to the NFL, records set on your watch, trophies, rivals and your starred plays.",
+                    "It also gives the College Football Hall of Fame verdict using the real coaching rule: 10 seasons and 100 games as head coach with a .600 winning percentage.",
+                    "Save it as a web page to keep or print, or back up the retired career to a file. Restoring that file puts it back in the Retired section.",
                 ),
             ),
         ),
         quiz = listOf(
             ClinicQuestion(
-                "The athletic director is a long-term builder. Which answer helps most?",
-                listOf("\"We win the conference this year.\"", "\"Give me three years and we'll be built to last.\"", "\"Your money goes straight to NIL.\""), 1,
-                "A builder wants a lasting plan and dislikes promises of instant wins.",
+                "What happens to recruiting during your farewell season?",
+                listOf("Nothing changes", "Recruits shy away from you", "Recruits flock to you"), 1,
+                "Recruits want a coach who'll be there. The interest you build counts less in your farewell season.",
             ),
             ClinicQuestion(
-                "What happens if you lose an interview?",
-                listOf("You can retake it", "The school hires the other finalist", "You get the job anyway"), 1,
-                "One interview per school: lose it and the school goes with the other finalist.",
+                "Who can the College Football Hall of Fame induct as a coach?",
+                listOf("Any coordinator with a title", "Head coaches with 10 seasons, 100 games and a .600 record", "Anyone with 100 wins"), 1,
+                "That's the real rule. Coordinators make it only through their players.",
             ),
         ),
     )

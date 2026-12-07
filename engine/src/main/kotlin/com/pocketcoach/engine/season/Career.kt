@@ -137,7 +137,7 @@ class JobOffer(
     var terms: ContractTerms? = null,
     /** The result of contract talks, once you've negotiated (one try per offer). */
     var talks: String = "",
-    /** Save version 19+: an interview comes before the offer ([Interviews]). Older offers were firm offers. */
+    /** Save version 20+: an interview comes before the offer ([Interviews]). Older offers were firm offers. */
     var status: OfferStatus = OfferStatus.OFFERED,
     var interview: InterviewResult? = null,
     /** A school above your usual range that will only hire you after a great interview. */
@@ -159,6 +159,10 @@ class SeasonRecord(
     /** Reputation before and after this season (-1 in older saves). */
     val reputationBefore: Int = -1,
     val reputationAfter: Int = -1,
+    /** Final AP-style rank (0 = unranked, or a save from before save version 19). */
+    val rank: Int = 0,
+    /** Won the conference title (false in saves before version 19; [finish] still says so when it was the best result). */
+    val confChampion: Boolean = false,
 )
 
 @Serializable
@@ -274,6 +278,12 @@ class Career(
     var league: LeagueState = LeagueState(),
     /** Weekly 0-100 film grades for your players (save version 18+); starts empty. */
     var film: FilmRoom = FilmRoom(),
+    /** The season you announced as your last (0 = none). Save version 19+. */
+    var farewellSeason: Int = 0,
+    /** Moments from the farewell tour, for the yearbook. */
+    var farewellNotes: MutableList<String> = mutableListOf(),
+    /** Set when you retire: the career is over and this save lives in the Retired section. */
+    var retired: Yearbook? = null,
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -287,7 +297,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 19
+        const val CURRENT_SAVE_VERSION = 20
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

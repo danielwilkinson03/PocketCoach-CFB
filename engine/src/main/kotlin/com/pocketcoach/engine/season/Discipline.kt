@@ -108,7 +108,7 @@ object Discipline {
     /** His natural GPA level, x100. Hidden. */
     fun aptitude(c: Career, p: Player): Int {
         val r = hash(c, p, 29)
-        return (295 + gauss(r) * 42).toInt().coerceIn(160, 400)
+        return (282 + gauss(r) * 48).toInt().coerceIn(150, 400)
     }
 
     /** NCAA progress-toward-degree minimum GPA for his class (x100). Freshmen have no minimum yet. */
@@ -396,6 +396,9 @@ object Discipline {
 
     // ---------- academics ----------
 
+    /** A semester GPA this low means he passed fewer than 9 credit hours (about 1 player a season). */
+    const val FAILED_SEMESTER = 140
+
     /** Week of midterm progress reports in the fall. */
     const val MIDTERM_WEEK = 7
 
@@ -451,7 +454,7 @@ object Discipline {
         c.roster = c.roster.map { p ->
             val sem = semesterGpa(c, p, rng, true)
             val gpa = ((p.gpa * 3 + sem) / 4).coerceIn(0, 400)
-            if (sem < 130) {
+            if (sem < FAILED_SEMESTER) {
                 st.nineHourRule += p.id
                 out += p
                 p.copy(gpa = gpa, academicHold = true)

@@ -1,3 +1,5 @@
+@file:OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
+
 package com.pocketcoach.engine.model
 
 import kotlinx.serialization.Serializable
@@ -103,10 +105,13 @@ data class Player(
     val weight: Int = 0,
     val jersey: Int = 0,
     /** Games left to sit out for a suspension (team, conference or NCAA). [Discipline.INDEFINITE] = until further notice. Save v20+. */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val suspendedGames: Int = 0,
     /** Academically ineligible right now (grades). Save v20+. */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val academicHold: Boolean = false,
     /** Cumulative GPA x100 (e.g. 285 = 2.85); 0 = not set yet (filled in on first use). Save v20+. */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val gpa: Int = 0,
     /** A senior playing his fifth and last season (NCAA five-in-five rule, see [Eligibility]). */
     val fifthYear: Boolean = false,

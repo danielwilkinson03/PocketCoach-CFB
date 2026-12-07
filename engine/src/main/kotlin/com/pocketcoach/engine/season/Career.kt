@@ -281,7 +281,9 @@ class Career(
     var retired: Yearbook? = null,
     /** Your hate-week approach for this week's rivalry game (save version 20+). */
     var rivalryWeek: RivalryWeekState = RivalryWeekState(),
-    /** Ticket office: season tickets, price and each home game's crowd (save version 21+). */
+    /** Your coaching tree: assistants who worked under you, their branches and your mentors (save version 21+). */
+    var tree: CoachingTreeState = CoachingTreeState(),
+    /** Ticket office: season tickets, price and each home game's crowd (save version 22+). */
     var tickets: TicketState = TicketState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -296,7 +298,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 21
+        const val CURRENT_SAVE_VERSION = 22
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
@@ -331,6 +333,6 @@ class LiveGameLog(
     val teams: Int = 1,
     /** The rulebook at kickoff, so a rule change can never alter a saved game's replay. Null in older saves: the real 2026 rules. */
     val gameRules: com.pocketcoach.engine.sim.GameRules? = null,
-    /** Games started in save version 21+ size the crowd from ticket sales; older games replay with the old crowd. */
+    /** Games started in save version 22+ size the crowd from ticket sales; older games replay with the old crowd. */
     val gate: Boolean = false,
 )

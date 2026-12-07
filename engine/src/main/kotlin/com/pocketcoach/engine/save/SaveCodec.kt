@@ -87,7 +87,9 @@ object SaveCodec {
         // 22 -> 23: junior college and international recruits (Prospect.origin and friends default to a high
         // schooler). If this cycle's class is still open, its JUCO and international prospects are added on first use.
         { it },
-        // 23 -> 24: bowl season (opt-outs, bowl practices, bowl trip). "bowl" starts empty and is set up on the next
+        // 23 -> 24: job interviews. Offers already in the save have no "status" and default to firm offers.
+        { it },
+        // 24 -> 25: bowl season (opt-outs, bowl practices, bowl trip). "bowl" starts empty and is set up on the next
         // selection day; a save made during bowl week plays that bowl as before (nobody opts out).
         { it },
     )

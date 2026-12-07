@@ -155,6 +155,7 @@ fun App(vm: AppViewModel) {
         Screen.Nil -> Screen.Hub(HubTab.RECRUIT)
         is Screen.Pipelines -> s.back
         Screen.Staff -> if (vm.career?.phase == com.pocketcoach.engine.season.SeasonPhase.OFFSEASON) Screen.Offseason else Screen.Hub(HubTab.CAREER)
+        is Screen.CoachingTree -> s.back
         Screen.Carousel -> Screen.Review
         Screen.Scenarios -> Screen.Title
         Screen.HistoricList -> Screen.Title
@@ -171,6 +172,7 @@ fun App(vm: AppViewModel) {
         Screen.Rulebook -> vm.career?.let { com.pocketcoach.app.ui.rulebookBack(it) }
         is Screen.News -> s.back
         is Screen.PreviewShow -> s.back
+        is Screen.RivalryWeek -> s.back
         Screen.Press, Screen.Storylines -> Screen.Hub()
         Screen.Legacy -> Screen.Hub(HubTab.CAREER)
         Screen.Playbook -> Screen.Hub(HubTab.TEAM)
@@ -211,6 +213,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         Screen.Nil -> com.pocketcoach.app.ui.NilScreen(vm)
         is Screen.Pipelines -> com.pocketcoach.app.ui.PipelinesScreen(vm, s.back)
         Screen.Staff -> com.pocketcoach.app.ui.StaffScreen(vm)
+        is Screen.CoachingTree -> com.pocketcoach.app.ui.CoachingTreeScreen(vm, s.back)
         Screen.Carousel -> com.pocketcoach.app.ui.CarouselScreen(vm)
         Screen.Scenarios -> com.pocketcoach.app.ui.ScenariosScreen(vm)
         Screen.HistoricList -> com.pocketcoach.app.ui.HistoricListScreen(vm)
@@ -229,6 +232,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.PreviewShow -> com.pocketcoach.app.ui.PreviewShowScreen(vm, s.back)
         Screen.Press -> com.pocketcoach.app.ui.PressScreen(vm)
         Screen.Storylines -> com.pocketcoach.app.ui.StorylinesScreen(vm)
+        is Screen.RivalryWeek -> com.pocketcoach.app.ui.RivalryWeekScreen(vm, s.back)
         Screen.Legacy -> com.pocketcoach.app.ui.LegacyScreen(vm)
         Screen.Playbook -> com.pocketcoach.app.ui.PlaybookScreen(vm)
         is Screen.PlayEditor -> com.pocketcoach.app.ui.PlayEditorScreen(vm, s.offense)

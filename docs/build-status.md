@@ -50,6 +50,12 @@ Update this file whenever a feature lands or a stub is replaced.
 - Save format version 14 (older saves load). A game left half-finished in an older build restarts from kickoff.
 - Simplified: computer-vs-computer games don't simulate crowd noise (only their scores), so atmosphere only changes your own games.
 
+## Rivalry week (December 2026)
+- **Countdown** on the Week screen all season: days to your next rivalry game, opening a rivalry page with the series (first meeting, streaks, biggest win, your record as a coach) and the **past meetings**: the last ten real games of each series before 2026 (ESPN, `fetch_rivalry_games.py`), then every game you play.
+- **Hate week** (the week of the game): a news story, a rivalry segment on Saturday Countdown with the recent results, and the press conference after your last game always asks about the rival (series streak, trophy). Storylines are built from the real series, last year's score, rankings, the conference race and your players from the rival's state.
+- **Your approach** (pick once, locked at kickoff): Embrace the hate (+1 game-day fire for your team; bigger hot-seat swing either way), Business as usual (no edge; a loss stings less), Bring back the legends (+4 chemistry now, recruits warm up). Save version 20.
+- New coach's clinic lesson "Rivalry week: the countdown and hate week".
+
 ## Coach contracts and buyouts (December 2026)
 - **Contracts** for every job: salary at real 2025 market rates, years, guaranteed money if fired, a buyout to leave. Career tab shows the deal and career earnings.
 - **Coaching carousel**: each offer shows its terms and who pays your buyout; negotiate once per offer (more money, more security, or both). Your school can offer an extension after a good season, before a deal runs out, or to counter a bigger school.
@@ -196,6 +202,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Transfer portal**: one January window (keep phase for raise requests, then 3 portal days), your unhappy or buried players may enter, 70 national transfers with visible ratings.
 - **Offseason calendar**: coaching carousel, keep your players, transfer portal, Signing Day, spring practice (pick a development focus, see position battles, spring game), then the new season. Signees and transfers join the roster; preferred walk-ons fill thin spots; 105-man limit.
 - **Coaching staff**: OC, DC (and HC when you're a coordinator) with play calling, recruiting and development ratings, schemes and salaries. As head coach you hire coordinators from a pool within a budget; good coordinators get hired away after big seasons. Staff ratings drive computer play calling, advice quality, extra recruiting hours and player growth.
+- **Coaching tree**: coordinators who coached for you join your tree when they leave; their careers keep going (head coaching jobs, records, titles, firings, retirements) and branch into new head coaches from their staffs. Career tab > Coaching tree shows the whole tree with resumes; as head coach you can hire tree coaches back after the season at about 10% under market.
 - **Mid-game saves**: closing the app in the middle of a game loses nothing; it resumes on the same snap.
 - **Halftime**: head coach can change who calls offense/defense for the second half; everyone can adjust the game plan.
 - **OC 4th-down suggestion**: as OC you suggest go/punt/kick; the head coach agrees or overrules (listens more as your reputation grows).

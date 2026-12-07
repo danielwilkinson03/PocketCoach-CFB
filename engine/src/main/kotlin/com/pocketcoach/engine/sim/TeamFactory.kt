@@ -4,6 +4,7 @@ import com.pocketcoach.engine.data.RosterGen
 import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.TeamInfo
+import com.pocketcoach.engine.model.injuryStatus
 import kotlin.random.Random
 
 /** Builds [GameTeam]s for games, including computer teams generated on the fly from a seed. */
@@ -11,7 +12,8 @@ object TeamFactory {
     fun bestDepth(players: List<Player>): Map<Position, List<Int>> =
         Position.entries.associateWith { pos ->
             players.filter { it.plays(pos) }
-                .sortedWith(compareBy<Player> { it.injured }.thenByDescending { it.overallAt(pos) })
+                // Out players go to the bottom; a questionable starter keeps his spot (he plays if he suits up).
+                .sortedWith(compareBy<Player> { it.injuryStatus == com.pocketcoach.engine.model.InjuryStatus.OUT }.thenByDescending { it.overallAt(pos) })
                 .map { it.id }
         }
 

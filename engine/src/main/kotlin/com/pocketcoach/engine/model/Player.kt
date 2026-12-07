@@ -1,3 +1,5 @@
+@file:OptIn(kotlinx.serialization.ExperimentalSerializationApi::class)
+
 package com.pocketcoach.engine.model
 
 import kotlinx.serialization.EncodeDefault
@@ -106,17 +108,29 @@ data class Player(
     val height: Int = 0,
     val weight: Int = 0,
     val jersey: Int = 0,
-    /** Technique points still to learn after an offseason position change (0 = knows his position). Save v21+. */
+    /** Technique points still to learn after an offseason position change (0 = knows his position). Save v23+. */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val learning: Int = 0,
-    /** The position he played before his latest position change, if any. Save v21+. */
+    /** The position he played before his latest position change, if any. Save v23+. */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val movedFrom: Position? = null,
-    /** A rare two-way player also plays this position on the other side of the ball. Save v21+. */
+    /** A rare two-way player also plays this position on the other side of the ball. Save v23+. */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val twoWay: Position? = null,
     /** A senior playing his fifth and last season (NCAA five-in-five rule, see [Eligibility]). */
     val fifthYear: Boolean = false,
+    /** What the injury is (null with [injuryWeeks] > 0 = an injury from before injury types existed). */
+    // Left out of the save while at the default: every roster in the country carries these fields.
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val injuryType: InjuryType? = null,
+    /** Concussions this season: each one takes longer to clear. Reset every offseason. */
+    // Left out of the save while at the default: every roster in the country carries these fields.
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val concussions: Int = 0,
+    /** Played through a minor knock last game: listed probable this week. */
+    // Left out of the save while at the default: every roster in the country carries these fields.
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val knock: Boolean = false,
 ) {
     val name: String get() = "$firstName $lastName"
     val shortName: String get() = "${firstName.first()}. $lastName"

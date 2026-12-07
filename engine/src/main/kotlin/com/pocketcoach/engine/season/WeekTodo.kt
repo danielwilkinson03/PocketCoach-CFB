@@ -5,7 +5,7 @@ import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.PositionGroup
 
 /** Where a to-do item sends you. */
-enum class TodoTarget { PRACTICE, GAME_PLAN, DEPTH_CHART, LOCKER_ROOM, RECRUITING, CALL_SHEET, PRESS, STORYLINES, OPPONENT_FILM }
+enum class TodoTarget { PRACTICE, GAME_PLAN, DEPTH_CHART, LOCKER_ROOM, RECRUITING, CALL_SHEET, PRESS, STORYLINES, RIVALRY, INJURY_REPORT, OPPONENT_FILM }
 
 /**
  * One line of the week hub's to-do list. [needsYou] items are real problems (an injured starter, a recruit
@@ -46,7 +46,15 @@ object WeekTodo {
         val out = mutableListOf<TodoItem>()
         val p = c.prep
 
-        injuredStarters(c).filter { WeekPlanner.controlsPosition(c.role, it.position) }.let { hurt ->
+        // Questionable and doubtful starters: play them or sit them (the trainers decide if you don't).
+        injuredStarters(c).filter { WeekPlanner.controlsPosition(c.role, it.position) && Injuries.canPlayHurt(it) }.let { q ->
+            if (q.isNotEmpty()) {
+                val open = q.filter { it.id !in p.injuryCalls }
+                val names = q.take(2).joinToString(", ") { "${it.position.label} ${it.shortName}" } + if (q.size > 2) " and ${q.size - 2} more" else ""
+                out += TodoItem("Game-time decision: $names. Play or sit?", TodoTarget.INJURY_REPORT, needsYou = open.isNotEmpty(), done = open.isEmpty())
+            }
+        }
+        injuredStarters(c).filter { WeekPlanner.controlsPosition(c.role, it.position) && !Injuries.canPlayHurt(it) }.let { hurt ->
             if (hurt.isNotEmpty()) {
                 val names = hurt.take(2).joinToString(", ") { "${it.position.label} ${it.shortName}" } + if (hurt.size > 2) " and ${hurt.size - 2} more" else ""
                 out += TodoItem("Injured starter${if (hurt.size > 1) "s" else ""}: $names. Check the depth chart.", TodoTarget.DEPTH_CHART, needsYou = !p.depthSet, done = p.depthSet)
@@ -72,6 +80,9 @@ object WeekTodo {
             out += TodoItem("${st.hoursLeft} recruiting hours unused (staff won't spend them).", TodoTarget.RECRUITING, needsYou = true)
         }
 
+        RivalryWeek.thisWeek(c)?.let { cd ->
+            out += TodoItem("Hate week: pick how you handle the ${cd.game.rivalry}", TodoTarget.RIVALRY, needsYou = false, done = RivalryWeek.approach(c) != null)
+        }
         out += TodoItem("Set practice", TodoTarget.PRACTICE, needsYou = false, done = p.practiceSet)
         out += TodoItem("Pick game plan points", TodoTarget.GAME_PLAN, needsYou = false, done = p.planSet)
         if (OpponentFilm.available(c)) out += TodoItem("Study the opponent's film (a small edge on game day)", TodoTarget.OPPONENT_FILM, needsYou = false, done = OpponentFilm.grade(c).done)

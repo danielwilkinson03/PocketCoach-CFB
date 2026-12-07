@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, nflDraft, honors, retirement,
+            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -1233,7 +1233,7 @@ object ClinicLessons {
                 "Junior college players",
                 listOf(
                     "Every class has about 30 junior college (JUCO) prospects. Use the JUCO filter in Find prospects.",
-                    "They are older and more polished than high schoolers with the same stars, so they can fill a hole right away. The catch: less room to grow, and most arrive as juniors with only two seasons to play.",
+                    "They are older and more polished than high schoolers with the same stars, so they can fill a hole right away. The catch: less room to grow, and his JUCO seasons count toward the five, so most arrive as juniors with three seasons at most.",
                     "Every JUCO player wants playing time, and his college film means scouting starts one step in. His NIL deal runs only as long as he can play. If he signs in December, he usually enrolls in January for spring practice.",
                 ),
             ),
@@ -1241,7 +1241,7 @@ object ClinicLessons {
                 "Australian punters",
                 listOf(
                     "Many real college punters come from Australia. Each year a punting academy sends about 8 punters and kickers.",
-                    "They are 21 to 26 years old and polished from Australian rules football, but they still arrive as freshmen with four seasons to play. A cheap way to win the field position battle.",
+                    "They are 21 to 26 years old and polished from Australian rules football, but they still arrive as freshmen with all five seasons to play. A cheap way to win the field position battle.",
                 ),
             ),
             ClinicPage(
@@ -1256,7 +1256,7 @@ object ClinicLessons {
             ClinicQuestion(
                 "What's the trade-off with a JUCO recruit?",
                 listOf("He can't play his first year", "Ready now, but less growth and fewer seasons", "He never wants NIL money"), 1,
-                "JUCO players help right away but usually have two seasons left and less room to grow.",
+                "JUCO players help right away, but their JUCO years count toward the five and they have less room to grow.",
             ),
             ClinicQuestion(
                 "Why scout an international prospect more?",
@@ -1694,6 +1694,41 @@ object ClinicLessons {
         ),
     )
 
+    private val eligibility = ClinicLesson(
+        id = "five_in_five", chapter = ClinicChapter.PROGRAM, title = "Five seasons to play five",
+        summary = "How long players stay: the NCAA's 2026 eligibility rule and fifth-year seniors.",
+        pages = listOf(
+            ClinicPage(
+                "The real rule",
+                listOf(
+                    "In June 2026 the NCAA replaced redshirts with an age-based rule: every player gets five seasons to play five. The clock starts the year after high school.",
+                    "There is no four-game redshirt limit and no medical hardship waiver any more. Every season on the roster counts, whether he plays every snap or none, so play your freshmen whenever they help.",
+                ),
+            ),
+            ClinicPage(
+                "Classes on the roster",
+                listOf(
+                    "Players go FR, SO, JR, SR, then a fifth season shown as 5th. The player card's Eligibility line says how many seasons he has left.",
+                    "After his fourth season a senior chooses: the NFL Draft, a fifth season, or moving on. A draft prospect decides with your juniors by January 15 (you can ask him back). The rest decide when the portal's keep phase opens: starters usually return, deep backups often move on. The news says who.",
+                ),
+            ),
+            ClinicPage(
+                "Planning",
+                listOf(
+                    "A fifth-year senior leaves after the season, no matter what. Plan recruiting around those spots and around fourth-year seniors who may not return.",
+                    "Every other school follows the same rule, so experienced fifth-year starters show up all over the country.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A freshman plays in all 12 games. How many seasons can he still play after this one?",
+                listOf("3", "4", "It depends on a redshirt"), 1,
+                "Five seasons to play five: every season counts, so after his first he has four left. Redshirts no longer exist.",
+            ),
+        ),
+    )
+
     private val contracts = ClinicLesson(
         id = "contracts", chapter = ClinicChapter.PROGRAM, title = "Contracts and buyouts",
         summary = "Salary, years, extensions, negotiating and buyouts.",
@@ -1840,8 +1875,8 @@ object ClinicLessons {
             ClinicPage(
                 "Juniors deciding",
                 listOf(
-                    "In January, NFL scouts grade every senior and junior. Your juniors with a draft grade show where they're projected.",
-                    "Before the January 15 deadline, ask a junior to come back or let him decide. First-round talents almost always go; mid-round players often stay if your team is close and he's happy.",
+                    "In January, NFL scouts grade every senior and junior. Your juniors and fourth-year seniors with a draft grade show where they're projected.",
+                    "Before the January 15 deadline, ask one to come back (for his senior year, or a fifth season) or let him decide. First-round talents almost always go; mid-round players often stay if your team is close and he's happy.",
                     "Every other school's roster works the same way: its freshmen grow into seniors, a new class arrives each year, and juniors who turn pro are gone the next season.",
                 ),
             ),

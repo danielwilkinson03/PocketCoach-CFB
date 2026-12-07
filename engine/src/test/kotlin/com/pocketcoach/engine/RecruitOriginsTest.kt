@@ -31,7 +31,7 @@ class RecruitOriginsTest {
         assertEquals(420, hs.size, "the high school class is unchanged")
         assertEquals(30, juco.size)
         assertEquals(18, intl.size)
-        // JUCO: mostly juniors with two seasons left, older, ready to play, less growth left.
+        // JUCO: mostly juniors (two of five seasons used), older, ready to play, less growth left.
         assertTrue(juco.all { it.player.year == ClassYear.JR || it.player.year == ClassYear.SO })
         assertTrue(juco.count { it.player.year == ClassYear.JR } >= 15, "most JUCO players arrive as juniors")
         assertTrue(juco.all { Motive.PLAYING_TIME in it.motives && it.scouted == 1 && it.fromSchool.isNotBlank() })
@@ -65,7 +65,10 @@ class RecruitOriginsTest {
         p.userNil = 50
         p.committedTo = c.userTeamId
         Recruiting.syncDeals(c, st)
-        assertEquals(2, st.deals.first { it.playerName == p.name }.years, "a JUCO junior signs for his two seasons")
+        assertEquals(3, p.seasonsLeft(), "a JUCO junior used two of his five seasons")
+        assertEquals(3, st.deals.first { it.playerName == p.name }.years, "NIL deals run 3 years at most and never past eligibility")
+        val so = st.prospects.first { it.juco && it.player.year == ClassYear.SO }
+        assertEquals(3, so.dealYears())
     }
 
     @Test

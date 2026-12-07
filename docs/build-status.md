@@ -3,6 +3,12 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Five seasons to play five (December 2026)
+- **Real 2026 eligibility**: the NCAA's June 2026 rule. Every player gets five seasons; there are no redshirts or hardship waivers. Seniors in their fourth season can turn pro, come back for a fifth season ("5th" on the roster) or move on; starters usually come back. Computer teams follow the same rule, so fifth-year seniors appear nationwide.
+- Draft-graded fourth-year seniors join juniors on the January "weighing the NFL Draft" list (ask them back). The rest decide when the portal's keep phase opens, and the news lists who's moving on. The player card has an Eligibility line. New clinic lesson "Five seasons to play five".
+- Save format unchanged (new fields default). In older saves every senior counts as a fourth-year senior, so some get an extra season.
+- Simplified: the free data doesn't say which seniors are already fifth-years, so 40% of the data pack's seniors are (picked by name).
+
 ## Retirement and retired saves (December 2026)
 - Career tab, season review, carousel and offseason: announce a farewell season or retire between seasons (save version 19, `season/Retirement.kt`).
 - Retiring writes a career yearbook and moves the save into the Retired section on the title screen (`RetiredStore`, `retired/` folder). Yearbook tabs: Story, Seasons, Honors, Players, Rivals, Plays; save as a web page or back up the retired career.
@@ -179,7 +185,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Realistic movement**: players accelerate and top out by their speed ratings, linemen engage and shed blocks, defenders cover man or zone and take pursuit angles, and after the whistle everyone eases up instead of racing to the ball.
 - **Team-branded fields**: home team's colors and name in the end zones, its logo at midfield, college hash marks, and the famous colored turf at Boise State and Coastal Carolina.
 - **Multiple save files**: 5 slots on the title screen. The 0.1 save moves into slot 1 automatically.
-- **Recruiting**: weekly hours, a 420-prospect national pool with hidden ratings until scouted, 2-3 motives per recruit with your school's grade on each, calls, scouting, offers, official visits (better on home game weekends), commitments and flips, rival schools recruiting, summer commitments, early signing period (title game week) and National Signing Day. Each class also has about 30 junior college transfers (ready now, two seasons left), 8 Australian punters and 10 other international prospects (raw, wider scouting ranges), with JUCO and International filters (save version 20). Staff use any hours you leave (can be turned off). OC/DC recruit their side with fewer hours and need head coach approval for offers.
+- **Recruiting**: weekly hours, a 420-prospect national pool with hidden ratings until scouted, 2-3 motives per recruit with your school's grade on each, calls, scouting, offers, official visits (better on home game weekends), commitments and flips, rival schools recruiting, summer commitments, early signing period (title game week) and National Signing Day. Each class also has about 30 junior college transfers (ready now, their JUCO seasons count toward the five), 8 Australian punters and 10 other international prospects (raw, wider scouting ranges), with JUCO and International filters (save version 20). Staff use any hours you leave (can be turned off). OC/DC recruit their side with fewer hours and need head coach approval for offers.
 - **NIL**: yearly NIL pool from the school's budget, multi-year deals, rival bids, boosters to pitch, raise requests from your own breakout players, "let staff set NIL" with a per-player limit.
 - **Transfer portal**: one January window (keep phase for raise requests, then 3 portal days), your unhappy or buried players may enter, 70 national transfers with visible ratings.
 - **Offseason calendar**: coaching carousel, keep your players, transfer portal, Signing Day, spring practice (pick a development focus, see position battles, spring game), then the new season. Signees and transfers join the roster; preferred walk-ons fill thin spots; 105-man limit.

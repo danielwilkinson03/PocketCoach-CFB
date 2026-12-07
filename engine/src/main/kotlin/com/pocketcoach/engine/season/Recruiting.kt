@@ -133,9 +133,9 @@ class Prospect(
 
     /** A plain-English line on what kind of recruit he is, or null for a normal high schooler. */
     fun background(): String? {
-        val seasons = when (seasonsLeft()) { 1 -> "one season"; 2 -> "two seasons"; 3 -> "three seasons"; else -> "four seasons" }
+        val seasons = when (seasonsLeft()) { 1 -> "one season"; 2 -> "two seasons"; 3 -> "three seasons"; 4 -> "four seasons"; else -> "five seasons" }
         return when {
-            juco -> "Junior college ${if (player.year == ClassYear.JR) "junior" else "sophomore"} from $fromSchool, age $age. Ready to play now with $seasons left, but less room to grow than a high schooler. His college film means scouting starts one step in."
+            juco -> "Junior college ${if (player.year == ClassYear.JR) "junior" else "sophomore"} from $fromSchool, age $age. Ready to play now with up to $seasons left (his JUCO years count toward the five), but less room to grow than a high schooler. His college film means scouting starts one step in."
             international && (position == Position.P || position == Position.K) ->
                 "From $country via $fromSchool, age $age. Years of Australian rules football make him polished right away, and he still has $seasons to play."
             international -> "From $country ($fromSchool), age $age. Raw today with big upside. There's little film against good competition, so his ratings are harder to scout."
@@ -150,10 +150,8 @@ class Prospect(
         else -> 2000 + (100 - stars * 10) * 10 + (99 - trueOverall).coerceAtLeast(0)
     }
 
-    /** Seasons he can play once he arrives (a junior college junior has two). */
-    fun seasonsLeft(): Int = when (player.year) {
-        ClassYear.FR -> 4; ClassYear.SO -> 3; ClassYear.JR -> 2; ClassYear.SR -> 1
-    }
+    /** Seasons he can play once he arrives, under five-in-five (a junior college junior used two, so he has three). */
+    fun seasonsLeft(): Int = com.pocketcoach.engine.model.Eligibility.seasonsLeftAfter(player) + 1
 
     /** How long a new NIL deal for him runs: transfers sign 1-year deals, everyone else up to 3 (never past his eligibility). */
     fun dealYears(): Int = if (transfer) 1 else min(3, seasonsLeft())
@@ -212,6 +210,9 @@ class RecruitingState(
     val raises: MutableList<RaiseRequest> = mutableListOf(),
     val departing: MutableList<Int> = mutableListOf(),
     var nextId: Int = 1,
+    /** Fourth-year seniors who move on instead of using their fifth season, once decided in January ([FifthYears]). */
+    val movingOn: MutableList<Int> = mutableListOf(),
+    var fifthYearsDecided: Boolean = false,
     /** Save v20: this cycle's junior college and international prospects have been added. */
     var extrasAdded: Boolean = false,
 )
@@ -384,6 +385,8 @@ object Recruiting {
         val player = base.copy(
             id = -id, firstName = Names.first[rng.nextInt(Names.first.size)], lastName = Names.last[rng.nextInt(Names.last.size)],
             potential = max(potential, base.overall), year = year,
+            // Many senior transfers are graduate transfers in their fifth and last season.
+            fifthYear = year == ClassYear.SR && id % 2 == 0,
             height = heightFor(pos, rng), weight = weightFor(pos, rng),
         )
         val motives = Motive.entries.shuffled(rng).take(2 + rng.nextInt(2))
@@ -679,7 +682,8 @@ object Recruiting {
     /** Scholarships left for new commitments: the 105 limit minus players staying and players already committed. */
     fun classRoom(c: Career, st: RecruitingState = state(c)): Int {
         val turningPro = Pros.declaredJuniorIds(c)
-        val staying = c.roster.count { it.year != ClassYear.SR && it.id !in st.departing && it.id !in turningPro }
+        val gone = FifthYears.movingOn(c)
+        val staying = c.roster.count { FifthYears.hasYearLeft(it, gone) && it.id !in st.departing && it.id !in turningPro }
         val committed = st.prospects.count { it.fromTeam != c.userTeamId && it.committedTo == c.userTeamId }
         return ROSTER_LIMIT - staying - committed
     }
@@ -1019,7 +1023,9 @@ object Recruiting {
         st.portalStage = PortalStage.KEEP
         val rng = Random(c.worldSeed + c.season * 89L)
         val starters = c.depth.values.flatMap { it.take(3) }.toSet()
-        for (p in c.roster.filter { it.year != ClassYear.SR }) {
+        FifthYears.decide(c).forEach { c.news.add(0, it) }
+        val gone = FifthYears.movingOn(c)
+        for (p in c.roster.filter { FifthYears.hasYearLeft(it, gone) }) {
             val good = p.overall >= c.userTeam.overall - 8
             if (good && p.year != ClassYear.FR && rng.nextInt(100) < 18) {
                 st.raises += RaiseRequest(p.id, (p.overall - 55).coerceAtLeast(5) * rng.nextInt(8, 16))
@@ -1059,7 +1065,8 @@ object Recruiting {
         val starterIds = Position.entries.flatMap { pos -> (c.depth[pos] ?: emptyList()).take(RosterGen.startersAt(pos)) }.toSet()
         val leaving = mutableListOf<Player>()
         val turningPro = Pros.declaredJuniorIds(c)
-        for (p in c.roster.filter { it.year != ClassYear.SR && it.id !in turningPro }) {
+        val gone = FifthYears.movingOn(c)
+        for (p in c.roster.filter { FifthYears.hasYearLeft(it, gone) && it.id !in turningPro }) {
             val refused = st.raises.any { it.playerId == p.id && it.answer == false }
             val paid = st.raises.any { it.playerId == p.id && it.answer == true }
             var chance = 4
@@ -1074,9 +1081,10 @@ object Recruiting {
         // National portal: real players from other schools' rosters, fully visible. Wherever they sign is where they
         // play next season.
         for ((from, pl) in League.portalEntrants(c, PORTAL_SIZE)) {
-            val next = ClassYear.entries[(pl.year.ordinal + 1).coerceAtMost(3)]
+            val moved = com.pocketcoach.engine.model.Eligibility.nextClass(pl)
+            val next = moved.year
             val motives = (listOf(Motive.PLAYING_TIME) + Motive.entries.filter { it != Motive.PLAYING_TIME }.shuffled(rng).take(1 + rng.nextInt(2)))
-            val p = Prospect(st.nextId++, pl.copy(id = -st.nextId, year = next, energy = 100, injuryWeeks = 0), stars = starsFor(pl.overall), motives = motives,
+            val p = Prospect(st.nextId++, pl.copy(id = -st.nextId, year = next, fifthYear = moved.fifthYear, energy = 100, injuryWeeks = 0), stars = starsFor(pl.overall), motives = motives,
                 scouted = 3, nilAsk = ((pl.overall - 50).coerceAtLeast(5) * 12 * (if (pl.position == Position.QB) 1.6 else 1.0)).roundToInt(), transfer = true, fromTeam = from)
             seedRivals(c, p, rng)
             p.interest.remove(from)

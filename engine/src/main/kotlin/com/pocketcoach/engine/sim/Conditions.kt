@@ -204,10 +204,13 @@ object Weather {
         seed: Long,
         awayState: String,
         awayElevationFt: Int,
+        /** TV moved this game to prime time (the pregame show's pick): a night kickoff whatever the schedule said. */
+        primeTime: Boolean = false,
     ): GameConditions {
         val rng = Random(seed xor 0x77EA7E5L)
         val month = date.takeIf { it.length >= 7 }?.substring(5, 7)?.toIntOrNull() ?: 10
         val (slot, local) = kickoffSlot(kickoffUtc, venue?.timezone.orEmpty(), rng)
+            .let { if (primeTime && it.first != KickoffSlot.NIGHT) KickoffSlot.NIGHT to "7:30 PM" else it }
         val warmAway = awayState in warmStates
         val lowAway = awayElevationFt < 3000
         if (venue?.indoor == true) {

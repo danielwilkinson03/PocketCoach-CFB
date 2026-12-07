@@ -371,6 +371,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // Keep the chosen home-screen icon after an update that changes the icon set (off the main thread).
         prefs.iconTeam?.let { team -> applyIcon(team) }
         career = store.load(slot)
+        career?.let { com.pocketcoach.engine.season.Atmosphere.announce(it) }
         // Sound and vibration are phone-wide now: the first run after the update copies them from the last career.
         prefs.seedAudio(career?.settings)
         applyAudio()
@@ -422,6 +423,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         slot = s
         store.lastSlot = s
         career = c
+        com.pocketcoach.engine.season.Atmosphere.announce(c)
         version++
         val resumed = SeasonEngine.resumeLiveGame(c)
         if (resumed != null) {
@@ -656,9 +658,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Leave the season review: take a job (or stay) and start the offseason calendar. */
-    fun beginOffseason(offer: JobOffer?) = guarded {
+    fun beginOffseason(offer: JobOffer?, signExtension: Boolean = true) = guarded {
         val c = career ?: return@guarded
-        runSlow("Starting the offseason", work = { SeasonEngine.beginOffseason(c, offer) }, then = {
+        runSlow("Starting the offseason", work = { SeasonEngine.beginOffseason(c, offer, signExtension) }, then = {
             savedAfterSlow()
             screen = Screen.Offseason
         })

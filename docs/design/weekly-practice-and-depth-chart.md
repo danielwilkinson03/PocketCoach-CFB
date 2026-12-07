@@ -36,7 +36,7 @@ Each tile shows a one-line status (for example "Plan set: Normal / Hard / Normal
 - Head coach: 3 clips of their offense and 3 of their defense. OC: 6 of their defense. DC: 6 of their offense.
 - One easy question per clip: name the formation (3 choices, never two look-alikes), the kind of play from its route art (4 choices, one per family: run, short pass, shot, screen), the coverage (4 choices), or count the deep safeties. After answering: what they ran, the tell, what beats it, and how often they call it in that situation.
 - Answers are final and the room closes at kickoff. Each right answer is a call your players recognize: +0.2 edge on snaps where the opponent uses it (game plan points are 0.3 to 0.6). Perfect film on every call is worth about 4 points of margin; a normal session about 1 to 2.
-- Saved as the week's answers (`WeekPrep.filmQuiz`, save version 25). Staff never watch film for you.
+- Saved as the week's answers (`WeekPrep.filmQuiz`, save version 26). Staff never watch film for you.
 ## Depth chart
 - A vertical list per position group, large rows dragged with the thumb.
 - Each row: name, class year, overall rating, energy, injury tag, morale face.
@@ -72,3 +72,16 @@ Goal: adds story and stakes without pulling focus from football. At most **one e
 ## Role limits
 - **Head coach:** controls all four tiles for the whole team.
 - **OC or DC:** controls practice focus, game plan and depth chart for their side of the ball only. The computer head coach sets practice intensity and handles the other side.
+
+## Discipline and academics (December 2026)
+
+Daniel asked for discipline, suspensions and academics, at realistic frequencies. Built in `engine/.../season/Discipline.kt`.
+
+- **Team rules** (about 2 a season): missed curfew, skipped meetings, late to practice. Head coach chooses: handle it in-house, suspend 1 game, suspend 2 (repeat offender), or dismiss (third strike). Giving a repeat offender another pass costs chemistry.
+- **Arrests** (about one every two seasons; 30% felonies): suspend indefinitely until the case settles (2-4 weeks, charges often dropped), suspend 1 game (misdemeanor), dismiss, or let him play (hot seat rises, a lot for a felony).
+- **Not your call**: the conference suspends a player ejected for fighting (about 1 game in 60); the NCAA suspends players who bet on sports for 10-30% of a season (very rare; the ban on pro sports betting stayed in place after November 2025).
+- As OC or DC, the computer head coach decides, the way most real coaches do. Unanswered cases are handled by staff at kickoff.
+- Suspended and ineligible players practice but don't dress. Suspensions count games played (not byes) and carry into bowls and next season.
+- **Academics**: every player has a GPA (hidden aptitude plus missed classes, study hall, tutoring and the football building's academic center). Study hall is automatic for freshmen, players under 2.50 and anyone who missed 3 classes. Week 7 midterm reports can put a key player in tutoring (skips Thursday practice). Fall grades post after the title games: under 9 hours passed means no bowl or playoff and, by football's real 9-hour rule, 4 games next season unless he catches up. Before each season the real progress-toward-degree minimums apply (1.8 into year two, 1.9 into year three, 2.0 after) with summer school saving most near-misses.
+- Measured over 9 simulated seasons: about 2.5 team-rule cases and 0.2-0.5 arrests a season; about 1.3 players miss the postseason for grades and 0.8 sit a whole season (real teams lose 1-3 a year to grades); about 8 player-games missed a season in all.
+- Shown in the Locker room (Team tab): the decision card, who is out, team GPA, the academic watch list and the season's log. GPA and status are on each player page; the roster shows "Suspended" or "Academically ineligible".

@@ -178,3 +178,59 @@ class ExhibitionStore(context: Context) {
         }
     }
 }
+
+/** A retired coach in the Retired list. */
+data class RetiredInfo(val id: String, val title: String, val detail: String, val retiredAt: Long)
+
+/**
+ * Retired careers live outside the five save slots, in the "retired" folder: the whole final save ("<id>.json", kept
+ * so nothing is ever lost and for backups), its yearbook ("<id>.yearbook.json", small and quick to open) and a
+ * ".meta" summary for the list. Writes go through a temp file in the app folder (excluded from cloud backup).
+ */
+class RetiredStore(context: Context) {
+    private val root = context.filesDir
+    private val dir = File(root, "retired")
+    private fun safe(id: String) = id.filter { it.isLetterOrDigit() || it == '-' }.ifEmpty { "coach" }
+    private fun career(id: String) = File(dir, "${safe(id)}.json")
+    private fun book(id: String) = File(dir, "${safe(id)}.yearbook.json")
+    private fun meta(id: String) = File(dir, "${safe(id)}.meta")
+
+    fun list(): List<RetiredInfo> = (dir.listFiles { f -> f.name.endsWith(".meta") } ?: emptyArray()).mapNotNull { f ->
+        val lines = runCatching { f.readLines() }.getOrNull() ?: return@mapNotNull null
+        RetiredInfo(f.name.removeSuffix(".meta"), lines.getOrNull(0) ?: "Retired coach", lines.getOrNull(1) ?: "",
+            lines.getOrNull(2)?.toLongOrNull() ?: f.lastModified())
+    }.sortedByDescending { it.retiredAt }
+
+    private fun write(f: File, text: String): Boolean {
+        val tmp = File(root, "retired_write.tmp")
+        if (!runCatching { tmp.writeText(text) }.isSuccess) { tmp.delete(); return false }
+        if (!tmp.renameTo(f)) { f.delete(); if (!tmp.renameTo(f)) return false }
+        return true
+    }
+
+    /** Store a retired career (its [Career.retired] must be set). Returns the id, or null if it couldn't be written. */
+    fun add(c: Career): String? {
+        val yb = c.retired ?: return null
+        dir.mkdirs()
+        // Two coaches retiring from the same world in the same year keep separate entries.
+        var id = safe(yb.id)
+        var n = 2
+        while (meta(id).exists() && runCatching { book(id).readText() }.getOrNull()?.let { com.pocketcoach.engine.season.Retirement.decode(it).retiredAt } != yb.retiredAt) id = safe(yb.id) + "-" + n++
+        val ok = write(career(id), SaveCodec.encode(c)) &&
+            write(book(id), com.pocketcoach.engine.season.Retirement.encode(yb)) &&
+            write(meta(id), "${yb.title}\n${yb.summary}\n${yb.retiredAt}\n")
+        if (!ok) { delete(id); return null }
+        return id
+    }
+
+    fun yearbook(id: String): com.pocketcoach.engine.season.Yearbook? =
+        runCatching { com.pocketcoach.engine.season.Retirement.decode(book(id).readText()) }.getOrNull()
+            ?: runCatching { SaveCodec.decode(career(id).readText()).retired }.getOrNull()
+
+    /** The full retired save as text, for "Back up to a file". */
+    fun careerText(id: String): String? = runCatching { career(id).readText() }.getOrNull()
+
+    fun delete(id: String) {
+        career(id).delete(); book(id).delete(); meta(id).delete()
+    }
+}

@@ -105,7 +105,7 @@ the offense snaps the ball.
   early field goal stay on the play picker, before lining up.
 - Saved games: lining up and the changes at the line are recorded inputs
   (`GameAction.LINEUP`, `PRESNAP`), so a game saved mid-snap resumes lined up.
-  Rules version 13 (games in progress from older builds restart).
+  Rules version 14 (games in progress from older builds restart).
 
 ## Create-a-play (decided, December 2026)
 

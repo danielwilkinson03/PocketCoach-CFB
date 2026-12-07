@@ -53,6 +53,9 @@ object SaveCodec {
         // 11 -> 12: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
+        // 12 -> 13: coaching tree (Career.tree starts empty; Coach.since/treeId default to 0, meaning "already on
+        // staff before the tree existed", so current coordinators join the tree when they leave).
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

@@ -509,6 +509,8 @@ object SeasonEngine {
         }
         // Prestige drifts toward where each school finished and its long-term brand; next year's strength
         // drifts toward what the program can sustain.
+        // Your coaching tree's careers move on, using this season's records (before any of your staff leaves).
+        val treeNews = CoachingTree.endOfSeason(c)
         Reputation.updatePrestige(c, rng)
         for (t in c.teams) {
             val info = c.info(t.id)
@@ -518,6 +520,8 @@ object SeasonEngine {
         }
         if (accept != null) {
             val oldTeam = c.userTeamId
+            // Your coordinators stay behind at the old school and join your coaching tree.
+            CoachingTree.leavingSchool(c)
             c.userTeamId = accept.teamId
             c.role = accept.role
             val info = c.info(accept.teamId)
@@ -529,6 +533,7 @@ object SeasonEngine {
             c.missedGoalSeasons = 0
             c.chemistry = 55
             c.staff.clear()
+            CoachingTree.arrived(c)
             Staff.ensureStaff(c)
             // Your old school's NIL deals stay there; the new school's commits become yours.
             c.recruiting?.let { st ->
@@ -541,6 +546,7 @@ object SeasonEngine {
             c.news.add(0, "You are the new ${c.role.longLabel} at ${info.school} (leaving ${c.info(oldTeam).school}).")
         }
         c.fired = false
+        c.news.addAll(0, treeNews)
         c.news.addAll(0, Staff.carousel(c))
         c.phase = SeasonPhase.OFFSEASON
         c.offseasonStep = OffseasonStep.PORTAL_KEEP

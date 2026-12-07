@@ -1,7 +1,9 @@
 package com.pocketcoach.engine.season
 
 import com.pocketcoach.engine.data.RosterGen
+import com.pocketcoach.engine.model.InjuryStatus
 import com.pocketcoach.engine.model.Morale
+import com.pocketcoach.engine.model.injuryStatus
 import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.PositionGroup
@@ -64,17 +66,17 @@ object WeekPlanner {
             if (p.injured) return@map p
             val days = c.prep.practice[p.position.group] ?: emptyList()
             val rested = p.id in c.prep.rested
-            var injuryWeeks = 0
+            var hurtNow: Player? = null
             val practice = Development.practiceFactor(days, Development.focusCovers(c.prep.focus, p.position.group), rested)
             val r = Development.growWeek(p, practice, growth, rng).ratings
             if (!rested) {
                 val injuryRisk = days.sumOf { it.injury } * (110 - p.ratings.injury) / 60.0 * injuryFactor
                 if (rng.nextDouble() < injuryRisk) {
-                    injuryWeeks = 1 + rng.nextInt(3)
-                    injured += "${p.name} (${p.position.label}) hurt in practice, out $injuryWeeks week${if (injuryWeeks > 1) "s" else ""}."
+                    hurtNow = Injuries.practiceInjury(p, rng)
+                    injured += Injuries.newsLine(hurtNow, "in practice")
                 }
             }
-            p.copy(ratings = r, energy = projectedEnergy(c, p), injuryWeeks = injuryWeeks)
+            (hurtNow ?: p).copy(ratings = r, energy = projectedEnergy(c, p))
         }.toMutableList()
         if (injured.isNotEmpty()) {
             c.news.addAll(0, injured)
@@ -82,11 +84,13 @@ object WeekPlanner {
         }
     }
 
+    /** Players who are out drop below the healthy ones (a questionable starter keeps his spot: he may play). */
     private fun bestLineupIfStarterHurt(c: Career) {
+        fun out(id: Int) = c.roster.firstOrNull { it.id == id }?.let { it.injuryStatus == InjuryStatus.OUT } == true
         for ((pos, ids) in c.depth) {
             val first = ids.firstOrNull() ?: continue
-            if (c.roster.firstOrNull { it.id == first }?.injured == true) {
-                val healthy = ids.filter { id -> c.roster.firstOrNull { it.id == id }?.injured == false }
+            if (out(first)) {
+                val healthy = ids.filter { id -> !out(id) }
                 val hurt = ids - healthy.toSet()
                 c.depth[pos] = (healthy + hurt).toMutableList()
             }
@@ -196,7 +200,8 @@ object WeekPlanner {
         for (pos in Position.entries) {
             val n = RosterGen.startersAt(pos).let { if (pos == Position.CB) 2 else it }
             ordered(c, pos).take(n).forEach { p ->
-                if (p.injured) w += "Starter ${p.shortName} (${pos.label}) is injured."
+                // A questionable starter is a call for the injury report, not a depth chart problem.
+                if (p.injured && !Injuries.canPlayHurt(p)) w += "Starter ${p.shortName} (${pos.label}) is injured."
                 else if (projectedEnergy(c, p) < 65) w += "Starter ${p.shortName} (${pos.label}) is very tired."
             }
         }
@@ -218,14 +223,18 @@ object WeekPlanner {
     fun afterGame(c: Career, sim: GameSim, won: Boolean): Set<Int> {
         val hurt = mutableSetOf<Int>()
         val rng = Random(c.worldSeed + c.season * 7L + c.week * 3L)
-        val starterIds = Position.entries.flatMap { pos -> ordered(c, pos).filter { !it.injured }.take(RosterGen.startersAt(pos)) }.map { it.id }.toSet()
+        // Who suited up: healthy players and the questionable ones cleared to play.
+        val playedHurt = c.roster.filter { Injuries.canPlayHurt(it) && Injuries.playsThisWeek(c, it) }.map { it.id }.toSet()
+        val starterIds = Position.entries.flatMap { pos -> ordered(c, pos).filter { !it.injured || it.id in playedHurt }.take(RosterGen.startersAt(pos)) }.map { it.id }.toSet()
+        // Games with in-game injuries: the injuries are the ones that happened on the field.
+        val fieldInjuries = sim.setup.injuries
         val injuries = mutableListOf<String>()
         val injuryFactor = Facilities.gameInjuryFactor(c)
         c.roster = c.roster.map { p ->
             val starter = p.id in starterIds
             var energy = if (starter) max(40, p.energy - 30) else max(60, p.energy - 8)
             var injury = p.injuryWeeks
-            if (starter && injury == 0 && rng.nextDouble() < 0.018 * (110 - p.ratings.injury) / 50.0 * injuryFactor) {
+            if (!fieldInjuries && starter && injury == 0 && rng.nextDouble() < 0.018 * (110 - p.ratings.injury) / 50.0 * injuryFactor) {
                 injury = 1 + rng.nextInt(4)
                 hurt += p.id
                 injuries += "${p.name} (${p.position.label}) injured in the game, out $injury week${if (injury > 1) "s" else ""}."
@@ -243,7 +252,8 @@ object WeekPlanner {
         val upsetStars = c.roster.count { it.morale == Morale.UPSET && it.overall >= 75 }
         c.chemistry = (c.chemistry + (if (won) 3 else -3) - upsetStars).coerceIn(0, 100)
         c.news.addAll(0, injuries)
-        if (injuries.isNotEmpty()) bestLineupIfStarterHurt(c)
+        if (fieldInjuries) hurt += Injuries.afterGame(c, sim, playedHurt)
+        if (hurt.isNotEmpty()) bestLineupIfStarterHurt(c)
         SeasonEngine.refreshUserRatings(c)
         return hurt
     }
@@ -262,7 +272,8 @@ object WeekPlanner {
         c.roster = c.roster.map { p ->
             val extra = if (p.injuryWeeks > 1 && rng.nextDouble() < fastHeal) 1 else 0
             val heal = if (p.id in hurtThisWeek) 0 else 1 + extra
-            p.copy(energy = min(100, p.energy + if (bye) BYE_RECOVERY else WEEKLY_RECOVERY), injuryWeeks = max(0, p.injuryWeeks - heal))
+            val weeks = max(0, p.injuryWeeks - heal)
+            p.copy(energy = min(100, p.energy + if (bye) BYE_RECOVERY else WEEKLY_RECOVERY), injuryWeeks = weeks, injuryType = if (weeks == 0) null else p.injuryType)
         }.toMutableList()
     }
 

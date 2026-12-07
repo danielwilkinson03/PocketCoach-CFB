@@ -240,6 +240,8 @@ private fun todoScreen(t: TodoTarget): Screen = when (t) {
     TodoTarget.CALL_SHEET -> Screen.CallSheet(Screen.Hub())
     TodoTarget.PRESS -> Screen.Press
     TodoTarget.STORYLINES -> Screen.Storylines
+    TodoTarget.INJURY_REPORT -> Screen.InjuryReport
+    TodoTarget.RIVALRY -> Screen.RivalryWeek()
 }
 
 // ---------------------------------------------------------------- sim ahead

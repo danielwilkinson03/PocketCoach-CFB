@@ -257,7 +257,7 @@ internal fun ConceptGrid(tiles: List<ConceptTile>, onPick: (String) -> Unit) {
 
 /** Step 2 header: back to the concepts, plus the concept's name and how many plays it has. */
 @Composable
-private fun PickerHeader(title: String, count: Int, onBack: () -> Unit) {
+private fun PickerHeader(title: String, count: Int, noun: String = "play", onBack: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(
             Modifier.heightIn(min = 44.dp).clip(CardShape).background(Pc.Card).clickable(onClick = onBack).padding(horizontal = 12.dp),
@@ -267,7 +267,7 @@ private fun PickerHeader(title: String, count: Int, onBack: () -> Unit) {
             title.uppercase(), style = PcType.title.copy(fontSize = 17.sp), maxLines = 1, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f).padding(start = 10.dp),
         )
-        Text("$count plays", style = PcType.small.copy(fontSize = 12.sp), maxLines = 1)
+        Text("$count $noun${if (count == 1) "" else "s"}", style = PcType.small.copy(fontSize = 12.sp), maxLines = 1)
     }
 }
 
@@ -442,7 +442,7 @@ fun DefensePicker(
 
     val plays = remember(c, goalLine, custom) { inCat(c) }
     val title = if (c == "mine") "★ My plays" else DefCall.entries.firstOrNull { it.name == c }?.label ?: "Defenses"
-    PickerHeader(title, plays.size) { cat = null; index = 0 }
+    PickerHeader(title, plays.size, noun = "call") { cat = null; index = 0 }
     val sel = index.coerceIn(0, plays.size - 1)
     PlayGrid(
         plays, sel, onSelect = { index = it },

@@ -132,12 +132,13 @@ class QaCareerRegressionTest {
             val draft = c.pros.drafts.last()
             assertEquals(Pros.TOTAL_PICKS, draft.picks.size, "a full draft in ${draft.year}")
             assertTrue(draft.picks.map { it.school }.toSet().size >= 40, "players drafted from many schools")
-            // Junior college signees arrive as sophomores or juniors; a generated name can match a departing player's.
+            // Junior college signees and portal transfers arrive as upperclassmen; a generated name can match a departing player's.
             val jucoSignees = Recruiting.state(c).prospects.filter { it.juco && it.committedTo != null }.map { it.committedTo to (it.name + "|" + it.position) }.toSet()
+            val transfersIn = Recruiting.state(c).prospects.filter { it.transfer && it.committedTo != null }.map { it.committedTo to (it.name + "|" + it.position) }.toSet()
             SeasonEngine.advanceOffseason(c) // next season
             for (school in gone.map { it.first }.toSet()) {
                 val roster = League.roster(c, school).players.filter { it.year != ClassYear.FR }.map { it.name + "|" + it.position }
-                    .filter { (school to it) !in jucoSignees }.toSet()
+                    .filter { (school to it) !in jucoSignees && (school to it) !in transfersIn }.toSet()
                 val back = gone.filter { it.first == school && it.second in roster }
                 assertTrue(back.isEmpty(), "drafted / declared players are gone from $school in ${c.season}: $back")
             }

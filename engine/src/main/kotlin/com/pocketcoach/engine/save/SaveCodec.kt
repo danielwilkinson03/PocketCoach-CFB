@@ -76,7 +76,9 @@ object SaveCodec {
         // 18 -> 19: retirement (farewell season, the career yearbook) and each season's final rank in the history.
         // All new fields default to "not retiring"; older seasons show no rank.
         { it },
-        // 19 -> 20: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
+        // 19 -> 20: rivalry week buildup (your hate-week approach for the rivalry game). Defaults to no pick.
+        { it },
+        // 20 -> 21: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
         // "summer" defaults to an empty plan (the strength staff's picks); a save sitting on draft night moves on to it.
         { it },
     )

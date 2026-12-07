@@ -69,9 +69,10 @@ class LeagueTest {
         SeasonEngine.advanceOffseason(c) // after the draft: summer conditioning
         SeasonEngine.advanceOffseason(c) // next season
         fun names(id: String) = League.roster(c, id).players.map { it.name + "|" + it.position }.toSet()
-        for (p in signed.take(80)) {
+        for (p in signed.take(80) + signed.filter { it.juco }.take(10)) {
             val r = League.roster(c, p.committedTo!!).players.firstOrNull { it.name == p.name && it.position == p.position }
-            assertTrue(r != null && r.year == ClassYear.FR, "${p.name} is a freshman at ${p.committedTo}")
+            val year = if (p.juco) p.player.year else ClassYear.FR
+            assertTrue(r != null && r.year == year, "${p.name} is a ${year.label} at ${p.committedTo}")
         }
         for (p in moved) assertTrue(p.name + "|" + p.position in names(p.committedTo!!), "${p.name} transferred to ${p.committedTo}")
         for (p in left) assertTrue(p.name + "|" + p.position !in names(p.fromTeam), "${p.name} left ${p.fromTeam}")

@@ -33,6 +33,8 @@ import com.pocketcoach.engine.season.Coach
 import com.pocketcoach.engine.season.Conditioning
 import com.pocketcoach.engine.season.Contracts
 import com.pocketcoach.engine.season.Focus
+import com.pocketcoach.engine.season.Interviews
+import com.pocketcoach.engine.season.OfferStatus
 import com.pocketcoach.engine.season.OffseasonStep
 import com.pocketcoach.engine.season.PortalStage
 import com.pocketcoach.engine.season.Recruiting
@@ -67,7 +69,7 @@ fun CarouselScreen(vm: AppViewModel) {
                 if (deal.lastPayoutK > 0) Text("${c.userTeam.school} pays you ${Recruiting.money(deal.lastPayoutK)} in buyout money.", style = FoType.small.copy(color = Fo.Good))
             }
             if (c.offers.isEmpty()) PcCard(Modifier.fillMaxWidth()) {
-                Text(if (c.farewellSeason > c.season) "No job offers: everyone knows ${c.farewellSeason} is your last season." else "No job offers this year.", style = FoType.body)
+                Text(if (c.farewellSeason > c.season) "No job offers: everyone knows ${c.farewellSeason} is your last season." else "No schools called this year.", style = FoType.body)
             }
             if (!mustLeave) {
                 PcCard(Modifier.fillMaxWidth(), highlight = pick == -1, onClick = { pick = -1 }) {
@@ -113,34 +115,52 @@ fun CarouselScreen(vm: AppViewModel) {
                         }
                     }
                     Gap(4.dp)
-                    Text(Contracts.termsLine(terms), style = FoType.bodyStrong.copy(color = Fo.Gold))
-                    if (!mustLeave && mine.yearsLeft > 0) {
-                        val buyout = Recruiting.money(Contracts.leaveBuyoutK(mine))
-                        Text(if (Contracts.newSchoolPaysBuyout(c, o)) "They'll pay your $buyout buyout." else "You'd pay your own $buyout buyout.", style = FoType.small)
-                    }
-                    if (o.talks.isNotEmpty()) {
-                        Text(o.talks, style = FoType.small.copy(color = Fo.Text2))
-                    } else if (pick == i) {
-                        Gap(4.dp)
-                        Text("Negotiate (one try). Leverage: ${leverageWord(Contracts.leverage(c, o))}", style = FoType.small)
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 4.dp)) {
-                            Ask.entries.forEach { ask ->
-                                SmallButton(ask.label, Modifier.weight(1f)) {
-                                    vm.update { Contracts.negotiate(it, o, ask) }
-                                    if (o !in c.offers) pick = -1
-                                    vm.haptics.tick()
+                    when (o.status) {
+                        OfferStatus.INTERVIEW -> {
+                            val style = Interviews.style(c, o)
+                            Text("Interview first · ${Interviews.interviewer(o)}: ${style.label}", style = FoType.bodyStrong.copy(color = Fo.Gold))
+                            Text(style.blurb, style = FoType.small)
+                            Text("Your chances: ${Interviews.outlook(c, o)} · pays about ${Recruiting.money(terms.salaryK)} a year", style = FoType.small.copy(color = Fo.Muted))
+                            Gap(4.dp)
+                            SmallButton("Go to the interview", Modifier.fillMaxWidth()) { vm.go(Screen.Interview(o.teamId)) }
+                        }
+                        OfferStatus.PASSED -> {
+                            Text("Not hired", style = FoType.bodyStrong.copy(color = Fo.Bad))
+                            o.interview?.let { Text(it.feedback, style = FoType.small) }
+                        }
+                        OfferStatus.OFFERED -> {
+                            o.interview?.let { Text("Interview: ${Interviews.grade(it.score - Interviews.resume(c, o))} · ${it.feedback}", style = FoType.small.copy(color = Fo.Good)) }
+                            Text(Contracts.termsLine(terms), style = FoType.bodyStrong.copy(color = Fo.Gold))
+                            if (!mustLeave && mine.yearsLeft > 0) {
+                                val buyout = Recruiting.money(Contracts.leaveBuyoutK(mine))
+                                Text(if (Contracts.newSchoolPaysBuyout(c, o)) "They'll pay your $buyout buyout." else "You'd pay your own $buyout buyout.", style = FoType.small)
+                            }
+                            if (o.talks.isNotEmpty()) {
+                                Text(o.talks, style = FoType.small.copy(color = Fo.Text2))
+                            } else if (pick == i) {
+                                Gap(4.dp)
+                                Text("Negotiate (one try). Leverage: ${leverageWord(Contracts.leverage(c, o))}", style = FoType.small)
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 4.dp)) {
+                                    Ask.entries.forEach { ask ->
+                                        SmallButton(ask.label, Modifier.weight(1f)) {
+                                            vm.update { Contracts.negotiate(it, o, ask) }
+                                            if (o !in c.offers) pick = -1
+                                            vm.haptics.tick()
+                                        }
+                                    }
                                 }
+                                Text(Ask.entries.joinToString(" ") { it.blurb }, style = FoType.small.copy(color = Fo.Muted))
                             }
                         }
-                        Text(Ask.entries.joinToString(" ") { it.blurb }, style = FoType.small.copy(color = Fo.Muted))
                     }
                 }
             }
         }
         Box(Modifier.padding(14.dp)) {
-            val canGo = !mustLeave || pick >= 0 || c.offers.isEmpty()
-            BigButton(if (pick >= 0) "Take the job" else "Start the offseason", Modifier.fillMaxWidth(), gold = true, enabled = canGo) {
-                vm.beginOffseason(c.offers.getOrNull(pick), signExt)
+            val picked = c.offers.getOrNull(pick)?.takeIf { it.status == OfferStatus.OFFERED }
+            val canGo = !mustLeave || picked != null || Interviews.takeable(c).isEmpty()
+            BigButton(if (picked != null) "Take the job" else "Start the offseason", Modifier.fillMaxWidth(), gold = true, enabled = canGo) {
+                vm.beginOffseason(picked, signExt)
             }
         }
     }

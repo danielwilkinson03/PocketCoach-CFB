@@ -266,6 +266,7 @@ object SeasonEngine {
         game.awayScore = sim.awayScore
         applyResult(c, game)
         NationalStats.recordUserGame(c, sim, game)
+        FilmGrades.record(c, sim, game)
         Retirement.afterGame(c, game)
         c.news.addAll(0, Honors.recordWatch(c, game.week))
         val won = game.winnerId() == c.userTeamId

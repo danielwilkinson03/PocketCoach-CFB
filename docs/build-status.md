@@ -7,6 +7,11 @@ Update this file whenever a feature lands or a stub is replaced.
 - **First-week tour**: opening New career for the first time starts short tips that walk a new player through picking a job, the week screen, practice, game plan, depth chart, locker room, game day (pick Full game), the first offensive or defensive call and the first result, ending after the first game. One tip per screen, shown as a card over the bottom of the screen; "Got it" or "Skip tour". On game day the clocks stop while a tip is open. Never shown in exhibitions, scenarios or Historic Moments.
 - Replay it from the top of the Coach's clinic. Tips are plain data in `FirstWeekGuide`; progress is phone-wide (`GuideProgress`), so no save-format change. The clinic's Welcome lesson mentions it.
 
+## Rule changes over time (December 2026)
+- The NCAA rules committee changes a real rule every few seasons (kickoff touchbacks, extra-point distance, two-point spot, overtime shootout, late first-down clock), with a veto on the offseason screen and a Rulebook in the Career tab. Games follow the career's rulebook through `GameSetup.rules`.
+- Fixed to the real rule: after a touchdown in the 2nd overtime a team must go for two (it could kick before). Rules version 13 (half-finished games restart).
+- Not yet: rules the game doesn't simulate (targeting, replay challenges, fair-catch kicks) aren't proposed; computer-simulated games elsewhere in the country use final scores only, so rule changes only show in games you play.
+
 ## Big-game atmosphere (December 2026)
 - **Saturday Countdown goes on the road**: every week the show broadcasts live from the biggest game's campus, announced in the news. The preview show opens with a "Live from ..." segment with fan signs and a guest picker (a real Heisman winner from that school).
 - **Prime time**: the show's game is moved to a night kickoff when both teams are ranked or it's a rivalry.

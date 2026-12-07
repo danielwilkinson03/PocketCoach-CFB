@@ -171,6 +171,7 @@ fun App(vm: AppViewModel) {
         Screen.Rulebook -> vm.career?.let { com.pocketcoach.app.ui.rulebookBack(it) }
         is Screen.News -> s.back
         is Screen.PreviewShow -> s.back
+        is Screen.RivalryWeek -> s.back
         Screen.Press, Screen.Storylines -> Screen.Hub()
         Screen.Legacy -> Screen.Hub(HubTab.CAREER)
         Screen.RivalCoaches -> Screen.Hub(HubTab.CAREER)
@@ -231,6 +232,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.PreviewShow -> com.pocketcoach.app.ui.PreviewShowScreen(vm, s.back)
         Screen.Press -> com.pocketcoach.app.ui.PressScreen(vm)
         Screen.Storylines -> com.pocketcoach.app.ui.StorylinesScreen(vm)
+        is Screen.RivalryWeek -> com.pocketcoach.app.ui.RivalryWeekScreen(vm, s.back)
         Screen.Legacy -> com.pocketcoach.app.ui.LegacyScreen(vm)
         Screen.RivalCoaches -> com.pocketcoach.app.ui.RivalCoachesScreen(vm)
         is Screen.RivalCoach -> com.pocketcoach.app.ui.RivalCoachScreen(vm, s.id, s.back)

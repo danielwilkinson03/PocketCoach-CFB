@@ -101,7 +101,7 @@ class HonorsTest {
         println("honors ${json.encodeToString(com.pocketcoach.engine.season.HonorsState.serializer(), c.honors).length / 1024} KB; records ${json.encodeToString(kotlinx.serialization.builtins.ListSerializer(RecordMark.serializer()), c.honors.records).length / 1024} KB; legacies ${json.encodeToString(kotlinx.serialization.builtins.ListSerializer(com.pocketcoach.engine.season.Legacy.serializer()), c.honors.legacies).length / 1024} KB; seasons ${json.encodeToString(kotlinx.serialization.builtins.ListSerializer(com.pocketcoach.engine.season.SeasonHonors.serializer()), c.honors.seasons).length / 1024} KB")
         println("league ${json.encodeToString(com.pocketcoach.engine.season.LeagueState.serializer(), c.league).length / 1024} KB; recruiting ${c.recruiting?.let { json.encodeToString(com.pocketcoach.engine.season.RecruitingState.serializer(), it).length / 1024 }} KB; pros ${json.encodeToString(com.pocketcoach.engine.season.ProState.serializer(), c.pros).length / 1024} KB")
         println("coaches ${json.encodeToString(com.pocketcoach.engine.season.CoachLeagueState.serializer(), c.coaches).length / 1024} KB")
-        // 2.6 MB: every computer head coach's resume and feud (about 25 KB, short keys) joined the save in version 20.
+        // 2.6 MB: every computer head coach's resume and feud (about 25 KB, short keys) joined the save in version 21.
         assertTrue(text.length < 2_600_000, "save ${text.length}")
         val back = SaveCodec.decode(text)
         assertEquals(c.honors.seasons.size, back.honors.seasons.size)

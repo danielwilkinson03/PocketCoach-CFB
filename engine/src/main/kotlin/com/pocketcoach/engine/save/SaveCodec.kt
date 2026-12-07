@@ -76,7 +76,9 @@ object SaveCodec {
         // 18 -> 19: retirement (farewell season, the career yearbook) and each season's final rank in the history.
         // All new fields default to "not retiring"; older seasons show no rank.
         { it },
-        // 19 -> 20: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
+        // 19 -> 20: rivalry week buildup (your hate-week approach for the rivalry game). Defaults to no pick.
+        { it },
+        // 20 -> 21: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
         // used, following the computer programs' head coaches (Career.league), with his school's old 4th-down habits.
         { it },
     )

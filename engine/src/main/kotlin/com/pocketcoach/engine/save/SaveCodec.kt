@@ -56,7 +56,10 @@ object SaveCodec {
         // 12 -> 13: coach contracts (salary, years, buyouts, extensions). "contracts" starts empty and the current
         // job's contract is built from the school and your reputation the first time it's used.
         { it },
-        // 13 -> 14: booster wishes count (Booster.mood, wishResult, target, walkedAway, yearsGiving and
+        // 13 -> 14: big-game atmosphere (homecoming, color-outs, the pregame show's campus each week). Starts empty
+        // and is filled in the first time a week is looked at.
+        { it },
+        // 14 -> 15: booster wishes count (Booster.mood, wishResult, target, walkedAway, yearsGiving and
         // RecruitingState.bonusNextK). All default to a neutral booster with this season's wish still open.
         { it },
     )

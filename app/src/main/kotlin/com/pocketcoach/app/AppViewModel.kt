@@ -68,6 +68,8 @@ sealed interface Screen {
     data class PlayEditor(val offense: Boolean) : Screen
     /** Pick a school for the home-screen icon's colors. */
     data class AppIcon(val back: Screen) : Screen
+    /** Add your own fight songs, chants and crowd recordings for any school. */
+    data class MySounds(val back: Screen) : Screen
     data class Honors(val tab: com.pocketcoach.app.ui.HonorsTab = com.pocketcoach.app.ui.HonorsTab.AWARDS) : Screen
 }
 
@@ -268,7 +270,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         } else {
             exSave.live = ExhibitionLive(cfg)
             saveEx()
-            sound.gameStart(sim.userSide == com.pocketcoach.engine.sim.TeamSide.HOME && !sim.setup.neutralSite)
+            startSound(sim, sim.userSide == com.pocketcoach.engine.sim.TeamSide.HOME && !sim.setup.neutralSite)
             screen = Screen.Game
         }
     }
@@ -280,7 +282,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (sim == null) { exSave.live = null; saveEx(); return }
         exhibition = live.config
         game = sim
-        if (!sim.isOver) sound.gameStart(sim.userSide == com.pocketcoach.engine.sim.TeamSide.HOME && !sim.setup.neutralSite)
+        if (!sim.isOver) startSound(sim, sim.userSide == com.pocketcoach.engine.sim.TeamSide.HOME && !sim.setup.neutralSite)
         screen = if (sim.isOver) Screen.PostGame else Screen.Game
     }
 
@@ -382,6 +384,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         super.onCleared()
     }
 
+    /** Start the game-day crowd, with both schools' bands and any sounds the player added for them. */
+    private fun startSound(sim: com.pocketcoach.engine.sim.GameSim, userHome: Boolean) =
+        sound.gameStart(userHome, sim.setup.home.info.id, sim.setup.away.info.id)
+
     /** Push the phone-wide sound and vibration settings ([AppPrefs]) into [sound] and [haptics]. */
     fun applyAudio() = prefs.applyAudio(sound, haptics)
 
@@ -425,7 +431,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (resumed != null) {
             exhibition = null
             game = resumed
-            if (!resumed.isOver) sound.gameStart(c.userGameThisWeek()?.homeId == c.userTeamId && !resumed.setup.neutralSite)
+            if (!resumed.isOver) startSound(resumed, c.userGameThisWeek()?.homeId == c.userTeamId && !resumed.setup.neutralSite)
             screen = if (resumed.isOver) Screen.PostGame else Screen.Game
             return
         }
@@ -532,7 +538,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val sim = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense)
         game = sim
         recordGame()
-        sound.gameStart(c.userGameThisWeek()?.homeId == c.userTeamId)
+        startSound(sim, c.userGameThisWeek()?.homeId == c.userTeamId && !sim.setup.neutralSite)
         screen = Screen.Game
     }
 

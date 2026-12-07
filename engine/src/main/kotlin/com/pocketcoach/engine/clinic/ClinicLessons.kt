@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
+            week, filmRoom, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
         )
     }
 
@@ -970,6 +970,52 @@ object ClinicLessons {
                 "You practice Hard every day all season. How much faster do your players grow than a rival's?",
                 listOf("Twice as fast or more", "Up to about 40% faster", "No faster at all"), 1,
                 "Practice gives a modest edge. Every team grows during the season, and most growth comes in the offseason.",
+            ),
+        ),
+    )
+
+    private val filmRoom = ClinicLesson(
+        id = "film_room", chapter = ClinicChapter.WEEK, title = "The film room",
+        summary = "Study the opponent's favorite calls before the game.",
+        pages = listOf(
+            ClinicPage(
+                "Watch their film",
+                listOf(
+                    "Every game week the Film room (on the Week screen and in the Game plan) has six clips of your next opponent: the calls they really like on 1st down, 3rd and long, short yardage and more.",
+                    "Each clip asks one easy question: name the formation, the kind of play, the coverage, or count the deep safeties. After you answer, it shows what they ran, the tell, and what beats it.",
+                    "A head coach sees three clips of their offense and three of their defense. An offensive coordinator studies their defense, a defensive coordinator their offense.",
+                ),
+                Field(look(DefCall.TWO_DEEP), Formation.I_FORM),
+            ),
+            ClinicPage(
+                "Why it matters",
+                listOf(
+                    "Every call you identify is one your players recognize on game day. When the opponent runs it, your side reacts a beat sooner: a small edge on those snaps.",
+                    "It's smaller than a game plan point and it never wins a game by itself. Miss a clip and nothing bad happens, you just don't get that edge.",
+                    "The film room is optional and closes at kickoff. Answers are final, so look before you tap.",
+                ),
+            ),
+            ClinicPage(
+                "Quick guide to formations",
+                listOf(
+                    "Under center with a fullback and tailback stacked behind: I-Form, a running formation.",
+                    "QB 5 yards back (the gun) with three receivers to one side: Gun Trips. Two on each side: Gun Doubles. Nobody next to the QB: Empty, almost always a pass.",
+                    "Pistol puts the QB 4 yards back with the back right behind him, good for both runs and passes.",
+                ),
+                OffArt("power_o"),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You named their 3rd-and-long blitz on film. What happens in the game?",
+                listOf("They can't blitz anymore", "Your offense gets a small edge when they blitz", "You win automatically on 3rd down"), 1,
+                "Film study gives a small edge on snaps where they use a call you recognized. They still call it, and it still has to be beaten.",
+            ),
+            ClinicQuestion(
+                "The QB is under center with a fullback and tailback lined up behind him. What formation is it?",
+                listOf("Gun Empty", "I-Form", "Gun Trips"), 1,
+                "Two backs stacked behind a QB under center is the I-formation, a running look.",
+                Field(look(DefCall.BASE_ZONE), Formation.I_FORM),
             ),
         ),
     )

@@ -3,6 +3,10 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Film room (December 2026)
+- **Opponent film room** before every game (Week screen and Game plan): 6 clips of the opponent's favorite calls by down and distance, each with one easy question (formation, kind of play, coverage, deep safeties) and a short lesson after. Right answers give a small edge in the game when they use those calls. New clinic lesson "The film room". Save format version 13 (older saves load with no film studied).
+- Simplified: clips show a still pre-snap picture and the play art, not an animated replay; computer opponents don't watch film on you (they already learn your tendencies during games).
+
 ## Realism tuning (December 2026)
 - Simulated games now match real FBS 2024 averages per team: points, plays, run/pass mix, yards per play, 3rd and 4th downs, punts, field goals, extra points, penalties (more kinds, NCAA yardage), sacks, turnovers and red zone. Sacks count as rushes in box scores. Score-only box scores for other games match too. Checked by `SimRealismTest`. Rules version 9 (half-finished games restart).
 

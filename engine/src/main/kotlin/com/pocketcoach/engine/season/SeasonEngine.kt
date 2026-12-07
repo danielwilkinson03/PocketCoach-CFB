@@ -110,7 +110,7 @@ object SeasonEngine {
 
     // ---------- game teams ----------
 
-    fun userGameTeam(c: Career, plan: Set<com.pocketcoach.engine.sim.GamePlanPoint>): GameTeam {
+    fun userGameTeam(c: Career, plan: Set<com.pocketcoach.engine.sim.GamePlanPoint>, film: com.pocketcoach.engine.sim.FilmReads = com.pocketcoach.engine.sim.FilmReads.NONE): GameTeam {
         val info = c.userTeam
         val seed = TeamFactory.teamSeed(c.worldSeed, info.id, c.season)
         val roster = c.roster.map { p ->
@@ -132,6 +132,7 @@ object SeasonEngine {
             offTendencies = TeamFactory.offTendencies(seed),
             gamePlan = plan,
             chemistry = chem,
+            film = film,
         )
     }
 
@@ -174,7 +175,7 @@ object SeasonEngine {
     fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays, separateAnimRng: Boolean = true): GameSetup {
         val game = c.userGameThisWeek() ?: error("No game this week")
         val userHome = game.homeId == c.userTeamId
-        val me = userGameTeam(c, c.prep.gamePlan)
+        val me = userGameTeam(c, c.prep.gamePlan, FilmRoom.reads(c))
         val opp = opponentGameTeam(c, game.opponentOf(c.userTeamId))
         // Bulletin-board material from your press conference fires them up.
         if (Media.opponentFiredUp(c)) opp.chemistry = (opp.chemistry + 1).coerceAtMost(1)

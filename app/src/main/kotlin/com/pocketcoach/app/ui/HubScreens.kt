@@ -250,6 +250,13 @@ private fun PrepPanel(c: Career, act: HubActions) {
             "Game plan", if (p.gamePlan.isEmpty()) "No keys picked yet" else "${p.gamePlan.size} keys from the scouting report",
             status = if (p.planSet) "Done" else "Open", statusColor = if (p.planSet) Fo.Good else Fo.Text2,
         ) { act.go(Screen.GamePlan) }
+        if (com.pocketcoach.engine.season.FilmRoom.available(c)) {
+            val film = com.pocketcoach.engine.season.FilmRoom.grade(c)
+            PanelRow(
+                "Film room", com.pocketcoach.engine.season.FilmRoom.summary(c) + if (!film.done) " · optional quiz, small edge" else "",
+                status = if (film.done) "Done" else "Watch", statusColor = if (film.done) Fo.Good else Fo.Text2,
+            ) { act.go(Screen.FilmRoom) }
+        }
         PanelRow(
             "Depth chart", warn.firstOrNull() ?: "No problems",
             status = when { warn.isNotEmpty() -> "Needs you"; p.depthSet -> "Done"; else -> "Open" },
@@ -324,6 +331,7 @@ private fun todoTarget(t: com.pocketcoach.engine.season.TodoTarget): Screen = wh
     com.pocketcoach.engine.season.TodoTarget.GAME_PLAN -> Screen.GamePlan
     com.pocketcoach.engine.season.TodoTarget.DEPTH_CHART -> Screen.DepthChart
     com.pocketcoach.engine.season.TodoTarget.LOCKER_ROOM -> Screen.LockerRoom
+    com.pocketcoach.engine.season.TodoTarget.FILM_ROOM -> Screen.FilmRoom
 }
 
 /** Messages from staff and the wire, built from what happened this week. */

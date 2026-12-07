@@ -78,7 +78,9 @@ class QaCareerRegressionTest {
                     assertTrue(back.size >= players.size / 2, "$id ${pack.season + yr}: most of last year's players are back (${back.size})")
                     for ((k, p) in back) {
                         val was = pv[k]!!
-                        assertEquals(was.year.ordinal + 1, p.year.ordinal, "$k moves up a class")
+                        if (was.year == ClassYear.SR) {
+                            assertTrue(!was.fifthYear && p.year == ClassYear.SR && p.fifthYear, "$k: only a fourth-year senior comes back, for his fifth season")
+                        } else assertEquals(was.year.ordinal + 1, p.year.ordinal, "$k moves up a class")
                         assertTrue(p.overall - was.overall in -5..15, "$k develops plausibly (${was.overall} -> ${p.overall})")
                     }
                 }

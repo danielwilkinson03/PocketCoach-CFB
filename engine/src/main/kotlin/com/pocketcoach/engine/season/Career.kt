@@ -129,7 +129,15 @@ class Goal(
 enum class GoalKind { WINS, POINTS_FOR_PER_GAME, POINTS_AGAINST_PER_GAME, BOWL_ELIGIBLE, MAKE_PLAYOFF, CONF_WINS, BEAT_RIVAL }
 
 @Serializable
-class JobOffer(val teamId: String, val role: Role, val pitch: String)
+class JobOffer(
+    val teamId: String,
+    val role: Role,
+    val pitch: String,
+    /** Salary, years and buyout terms on the table (save version 13+; filled in by [Contracts.terms] when missing). */
+    var terms: ContractTerms? = null,
+    /** The result of contract talks, once you've negotiated (one try per offer). */
+    var talks: String = "",
+)
 
 @Serializable
 class SeasonRecord(
@@ -249,7 +257,9 @@ class Career(
     var topPlaysLabel: String = "",
     /** Awards, record books, Rings of Honor and the Hall of Fame (save version 12+). */
     var honors: HonorsState = HonorsState(),
-    /** Team captains voted in before each season (save version 13+); the vote is held on first use. */
+    /** Your contract, career earnings and any extension on the table (save version 13+; built on first use). */
+    var contracts: ContractState = ContractState(),
+    /** Team captains voted in before each season (save version 14+); the vote is held on first use. */
     var captains: CaptainState = CaptainState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -264,7 +274,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 13
+        const val CURRENT_SAVE_VERSION = 14
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

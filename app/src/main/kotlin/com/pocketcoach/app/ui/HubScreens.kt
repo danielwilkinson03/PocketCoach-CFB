@@ -629,6 +629,17 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Text("Hot seat", style = FoType.small)
             Meter(c.hotSeat, color = if (c.hotSeat >= 70) Fo.Bad else if (c.hotSeat >= 45) Fo.Gold else Fo.Good)
         }
+        SectionLabel("Contract")
+        PcCard(Modifier.fillMaxWidth()) {
+            val deal = com.pocketcoach.engine.season.Contracts.state(c)
+            val k = deal.current!!
+            val money = com.pocketcoach.engine.season.Recruiting::money
+            KeyValue("Salary", "${money(k.salaryK)} a year")
+            KeyValue("Years left", "${k.yearsLeft} of ${k.years}" + if (k.extensions > 0) " (extended ${k.extensions}x)" else "")
+            KeyValue("If you're fired", "school owes ${money(com.pocketcoach.engine.season.Contracts.firedPayoutK(k))}")
+            KeyValue("To leave early", "you owe ${money(com.pocketcoach.engine.season.Contracts.leaveBuyoutK(k))}")
+            KeyValue("Career earnings", money(deal.earningsK))
+        }
         SectionLabel("Awards & history")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Honors()) }) {
             val last = com.pocketcoach.engine.season.Honors.state(c).seasons.lastOrNull()

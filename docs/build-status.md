@@ -3,6 +3,11 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Coach contracts and buyouts (December 2026)
+- **Contracts** for every job: salary at real 2025 market rates, years, guaranteed money if fired, a buyout to leave. Career tab shows the deal and career earnings.
+- **Coaching carousel**: each offer shows its terms and who pays your buyout; negotiate once per offer (more money, more security, or both). Your school can offer an extension after a good season, before a deal runs out, or to counter a bigger school.
+- Fired coaches collect their guaranteed money; deals that run out on a hot seat aren't renewed. Big guaranteed deals buy a little hot-seat patience. Save version 13.
+
 ## Realism tuning (December 2026)
 - Simulated games now match real FBS 2024 averages per team: points, plays, run/pass mix, yards per play, 3rd and 4th downs, punts, field goals, extra points, penalties (more kinds, NCAA yardage), sacks, turnovers and red zone. Sacks count as rushes in box scores. Score-only box scores for other games match too. Checked by `SimRealismTest`. Rules version 9 (half-finished games restart).
 
@@ -10,6 +15,7 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Clock tools above the play picker**: Kneel (victory formation; lights up when kneeling runs out the clock), Spike, and Run to :03 + timeout (head coach), next to the early Kick field goal button. Tempo now sticks between snaps until you change it.
 - **College clock rules**: two-minute timeout at 2:00 of each half; late first downs restart the clock on the ready signal (25-second play clock), so spikes matter; 10-second runoff for offensive pre-snap fouls in the last minute; a delay of game runs the play clock off the game clock.
 - **Computer coaches** kneel out wins and the end of a half, spike after late first downs, and play for a sure winning kick (run the ball, save the timeout, run it to 0:03, timeout, kick).
+- **Bigger clock menu (Dec 7 2026)**: a swipeable CLOCK row with Spike, Fake spike, Timeout, Play clock :03 + TO, Run to :03 + TO, Kneel and Take delay (-5); a Ball carrier row (Auto / Get out / Stay in bounds); tempo renamed No-huddle / Huddle / Snap at :03 (snaps with exactly 3 seconds on the play clock); "Take a delay first" on the 4th-down card. Real NCAA delay rules (clock restarts on the ready signal before 2:00, on the snap from punt formation; 10-second runoff after the two-minute timeout). Computer coaches use them. Sim rules version 12.
 - New coach's clinic lesson "Managing the clock". Sim rules version 8: a game saved halfway through in an older build restarts from kickoff. Save format unchanged.
 - Simplified: the user's own offense never burns a timeout to avoid a 10-second runoff (computer offenses can); kneels and spikes have no dot animation.
 

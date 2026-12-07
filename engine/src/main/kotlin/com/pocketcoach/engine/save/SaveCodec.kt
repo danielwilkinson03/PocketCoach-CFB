@@ -73,7 +73,10 @@ object SaveCodec {
         // 17 -> 18: recruiting calendar, official visits picked by game, in-home visits, summer camps, state and
         // high-school pipelines ("trail", built from the data pack on first use; new prospect fields default to none).
         { it },
-        // 18 -> 19: discipline, suspensions and academics. New player fields (suspendedGames, academicHold, gpa)
+        // 18 -> 19: retirement (farewell season, the career yearbook) and each season's final rank in the history.
+        // All new fields default to "not retiring"; older seasons show no rank.
+        { it },
+        // 19 -> 20: discipline, suspensions and academics. New player fields (suspendedGames, academicHold, gpa)
         // default to none; GPAs are filled in from each player's hidden aptitude when the save loads.
         { it },
     )
@@ -104,7 +107,7 @@ object SaveCodec {
             version++
             obj = JsonObject(obj + ("saveVersion" to JsonPrimitive(version)))
         }
-        // Players from saves before version 19 (and anyone new) get their GPA from their hidden aptitude.
+        // Players from saves before version 20 (and anyone new) get their GPA from their hidden aptitude.
         return json.decodeFromJsonElement(Career.serializer(), obj).also { com.pocketcoach.engine.season.Discipline.ensure(it) }
     }
 }

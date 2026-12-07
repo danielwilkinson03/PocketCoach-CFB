@@ -48,7 +48,7 @@ class FutureScheduleTest {
     @Test
     fun realSignedGamesAreLockedOnTheCalendar() {
         val c = career("ohio-state")
-        val real = c.future.games.filter { it.kind == FutureKind.REAL }
+        val real = FutureSchedule.state(c).all().filter { it.kind == FutureKind.REAL }
         val packGames = DataPackLoader.future().games.count { it.season > 2026 }
         if (packGames == 0) return
         assertTrue(real.size > packGames / 2, "seeded ${real.size} of $packGames")
@@ -90,7 +90,7 @@ class FutureScheduleTest {
 
         val base = run {
             val fresh = career("mississippi-state")
-            fresh.future.games.removeAll { it.season == season && it.kind != FutureKind.REAL }
+            fresh.future.games.clear()
             fresh.season = season
             Schedule.forSeason(fresh, Random(5))
         }
@@ -165,7 +165,10 @@ class FutureScheduleTest {
         val old = SaveCodec.decode(javaClass.classLoader!!.getResource("saves/v12-before-roster-ageing.json")!!.readText())
         assertEquals(Career.CURRENT_SAVE_VERSION, old.saveVersion)
         val st = FutureSchedule.state(old)
-        assertTrue(st.games.all { it.season > old.season })
-        if (DataPackLoader.future().games.any { it.season > old.season }) assertTrue(st.games.isNotEmpty())
+        assertTrue(st.all().all { it.season > old.season })
+        if (DataPackLoader.future().games.any { it.season > old.season }) assertTrue(st.all().isNotEmpty())
+        // Real games aren't written into the save; they come back the same way when it's opened.
+        val again = SaveCodec.decode(SaveCodec.encode(old))
+        assertEquals(st.all().size, FutureSchedule.state(again).all().size)
     }
 }

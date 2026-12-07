@@ -44,17 +44,28 @@ class FutureGame(
     fun opponentOf(id: String) = if (homeId == id) awayId else homeId
 }
 
-/** Future non-conference games of every school (save version 13+). */
+/** Future non-conference games (save version 18+). */
 @Serializable
 class FutureState(
+    /** Games head coaches signed in this career (saved). */
     var games: MutableList<FutureGame> = mutableListOf(),
-    /** Real games from the data pack have been copied in (seasons from [seededFrom] on). */
+    /** The real signed games apply from [seededFrom] on. */
     var seeded: Boolean = false,
     var seededFrom: Int = 0,
     var nextDealId: Int = 1,
     /** Last season whose game money went into the facilities fund. */
     var settledSeason: Int = 0,
-)
+) {
+    /**
+     * Real games already signed in real life, placed on the calendar from the data pack. Not saved (it would make
+     * the save much bigger): rebuilt the same way every time the save is opened.
+     */
+    @kotlinx.serialization.Transient
+    var real: MutableList<FutureGame>? = null
+
+    /** Real and signed games together. */
+    fun all(): List<FutureGame> = (real ?: emptyList<FutureGame>()) + games
+}
 
 /** A deal the head coach is thinking about. */
 data class Proposal(
@@ -174,13 +185,19 @@ object FutureSchedule {
         if (!st.seeded) {
             st.seeded = true
             st.seededFrom = from
-            seedReal(c, st, from)
+        }
+        if (st.real == null) {
+            // Placed with only the other real games in view, so the result is the same every time.
+            val tmp = FutureState().also { it.real = mutableListOf() }
+            seedReal(c, tmp, st.seededFrom)
+            st.real = tmp.real
         }
         return st
     }
 
     private fun seedReal(c: Career, st: FutureState, from: Int) {
         val p = pattern ?: return
+        val out = st.real!!
         val known = c.teams.map { it.id }.toSet()
         val real = DataPackLoader.future().games
             .filter { it.season >= from && it.season > p.pack.season && it.season <= from + YEARS_AHEAD + 5 }
@@ -197,18 +214,18 @@ object FutureSchedule {
             }
             val teams = listOf(home, away).filter { it != "fcs" }
             if (teams.any { openSlots(c, it, g.season, st) <= 0 }) continue
-            if (st.games.any { it.season == g.season && it.involves(teams[0]) && teams.size > 1 && it.involves(teams[1]) }) continue
+            if (out.any { it.season == g.season && it.involves(teams[0]) && teams.size > 1 && it.involves(teams[1]) }) continue
             val want = weekOf(g.date, g.season)
             val free = teams.map { freeWeeks(c, it, g.season, st) }.reduce { a, b -> a intersect b }
             val week = want?.takeIf { it in free } ?: pickWeek(teams, free) ?: continue
-            st.games += FutureGame(g.season, home, away, week, FutureKind.REAL, g.neutral, g.venue, g.city, g.label, g.fcsName)
+            out += FutureGame(g.season, home, away, week, FutureKind.REAL, g.neutral, g.venue, g.city, g.label, g.fcsName)
         }
     }
 
-    fun gamesIn(c: Career, season: Int): List<FutureGame> = state(c, season).games.filter { it.season == season }
+    fun gamesIn(c: Career, season: Int): List<FutureGame> = state(c, season).all().filter { it.season == season }
 
     fun gamesOf(c: Career, team: String, season: Int, st: FutureState = state(c)): List<FutureGame> =
-        st.games.filter { it.season == season && it.involves(team) }
+        st.all().filter { it.season == season && it.involves(team) }
 
     fun openSlots(c: Career, team: String, season: Int, st: FutureState = state(c)): Int =
         if (team == "fcs") 99 else slotCount(team) - gamesOf(c, team, season, st).size

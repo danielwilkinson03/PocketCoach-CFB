@@ -68,8 +68,10 @@ object SaveCodec {
         // Empty in old saves: it is built the first time it is needed from the same rosters the old rules made,
         // so every computer team looks exactly as it did before the update.
         { it },
-        // 16 -> 17: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
-        // data pack are copied in the first time the save is used (seasons after the one being played).
+        // 16 -> 17: weekly film grades for your players ("film" starts empty and fills in from the next game).
+        { it },
+        // 17 -> 18: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
+        // data pack are placed from the data pack each time the save is opened (not stored) (seasons after the one being played).
         { it },
     )
 

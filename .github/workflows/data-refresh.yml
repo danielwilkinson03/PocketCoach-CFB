@@ -47,6 +47,7 @@ jobs:
         run: |
           mkdir -p tools/datapack/raw/history
           python tools/datapack/fetch_history.py 2>&1 | tee tools/datapack/raw/history/log.txt || true
+          python tools/datapack/fetch_rivalry_games.py 2>&1 | tee tools/datapack/raw/history/rivalry_games_log.txt || true
       - name: Commit snapshot back to this branch
         run: |
           git config user.name "github-actions"

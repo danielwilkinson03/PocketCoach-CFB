@@ -70,7 +70,10 @@ object SaveCodec {
         { it },
         // 16 -> 17: weekly film grades for your players ("film" starts empty and fills in from the next game).
         { it },
-        // 17 -> 18: job interviews. Offers already in the save have no "status" and default to firm offers.
+        // 17 -> 18: recruiting calendar, official visits picked by game, in-home visits, summer camps, state and
+        // high-school pipelines ("trail", built from the data pack on first use; new prospect fields default to none).
+        { it },
+        // 18 -> 19: job interviews. Offers already in the save have no "status" and default to firm offers.
         { it },
     )
 

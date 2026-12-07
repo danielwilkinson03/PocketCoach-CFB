@@ -76,7 +76,15 @@ object SaveCodec {
         // 18 -> 19: retirement (farewell season, the career yearbook) and each season's final rank in the history.
         // All new fields default to "not retiring"; older seasons show no rank.
         { it },
-        // 19 -> 20: discipline, suspensions and academics. New player fields (suspendedGames, academicHold, gpa)
+        // 19 -> 20: rivalry week buildup (your hate-week approach for the rivalry game). Defaults to no pick.
+        { it },
+        // 20 -> 21: coaching tree (Career.tree starts empty; Coach.since/treeId default to 0, meaning "already on
+        // staff before the tree existed", so current coordinators join the tree when they leave).
+        { it },
+        // 21 -> 22: injury types, concussions, knocks (Player.injuryType/concussions/knock) and this week's
+        // play-or-sit calls (WeekPrep.injuryCalls). All default to empty; an old injury shows as "Undisclosed".
+        { it },
+        // 22 -> 23: discipline, suspensions and academics. New player fields (suspendedGames, academicHold, gpa)
         // default to none; GPAs are filled in from each player's hidden aptitude when the save loads.
         { it },
     )
@@ -107,7 +115,7 @@ object SaveCodec {
             version++
             obj = JsonObject(obj + ("saveVersion" to JsonPrimitive(version)))
         }
-        // Players from saves before version 20 (and anyone new) get their GPA from their hidden aptitude.
+        // Players from saves before version 23 (and anyone new) get their GPA from their hidden aptitude.
         return json.decodeFromJsonElement(Career.serializer(), obj).also { com.pocketcoach.engine.season.Discipline.ensure(it) }
     }
 }

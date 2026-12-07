@@ -107,7 +107,8 @@ object League {
     fun program(c: Career, teamId: String): Program? = ensure(c).programs[teamId]
 
     /** The head coach's skill at a computer school (one place to read it, so a richer coach model can plug in here). */
-    fun coachSkill(c: Career, teamId: String): Int = program(c, teamId)?.coach ?: 60
+    fun coachSkill(c: Career, teamId: String): Int =
+        CoachingTree.coachAt(c, teamId, com.pocketcoach.engine.model.Role.HC)?.calling ?: program(c, teamId)?.coach ?: 60
 
     /**
      * A computer team's roster as it stands after [growthWeeks] game weeks of this season (see [Development]), with

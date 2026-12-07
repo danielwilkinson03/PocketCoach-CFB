@@ -2,6 +2,7 @@
 
 package com.pocketcoach.engine.model
 
+import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 
 /** Position on the depth chart. */
@@ -114,18 +115,30 @@ data class Player(
     val height: Int = 0,
     val weight: Int = 0,
     val jersey: Int = 0,
-    /** Games left to sit out for a suspension (team, conference or NCAA). [Discipline.INDEFINITE] = until further notice. Save v20+. */
+    /** Games left to sit out for a suspension (team, conference or NCAA). [Discipline.INDEFINITE] = until further notice. Save v23+. */
     @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val suspendedGames: Int = 0,
-    /** Academically ineligible right now (grades). Save v20+. */
+    /** Academically ineligible right now (grades). Save v23+. */
     @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val academicHold: Boolean = false,
-    /** Cumulative GPA x100 (e.g. 285 = 2.85); 0 = not set yet (filled in on first use). Save v20+. */
+    /** Cumulative GPA x100 (e.g. 285 = 2.85); 0 = not set yet (filled in on first use). Save v23+. */
     @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val gpa: Int = 0,
     /** A senior playing his fifth and last season (NCAA five-in-five rule, see [Eligibility]). */
     @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val fifthYear: Boolean = false,
+    /** What the injury is (null with [injuryWeeks] > 0 = an injury from before injury types existed). */
+    // Left out of the save while at the default: every roster in the country carries these fields.
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val injuryType: InjuryType? = null,
+    /** Concussions this season: each one takes longer to clear. Reset every offseason. */
+    // Left out of the save while at the default: every roster in the country carries these fields.
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val concussions: Int = 0,
+    /** Played through a minor knock last game: listed probable this week. */
+    // Left out of the save while at the default: every roster in the country carries these fields.
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val knock: Boolean = false,
 ) {
     val name: String get() = "$firstName $lastName"
     val shortName: String get() = "${firstName.first()}. $lastName"

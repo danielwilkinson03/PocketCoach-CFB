@@ -8,6 +8,13 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Position battles**: up to 4 close races for the last starting spot (QB first, then the closest of RB, WR, TE, DL, LB, CB, S, within 5 overall). The two players start for opposite squads; the winner is decided mostly by his spring game stats, a little by overall, a little by luck. Winners get +1 overall and start ahead of the player they beat next season (the staff's lineup honors it while both are healthy and the winner isn't 3+ points worse).
 - Spring game MVPs and battle results make the news. A spring game left halfway resumes where it was. It doesn't count toward stats, records, film or highlights.
 - New coach's clinic lesson "The spring game". Save format version 25 (old saves load with no spring game yet).
+
+## Home screen widget (December 2026)
+- **Android home screen widget** (4 x 2, resizable). When placed, pick the career save it follows (a slot, or "Last played"), up to five lines in tap order, and the look (black and metallic gold, or the career school's colors). Change it later from the widget's pencil (Android 12+). Tap it to open the game.
+- Lines: season record and ranking, next game (with rivalry name and date), last result, conference record and place, career record, trophy case, job security, top player, recruiting class, today's Daily Moment and whether it's played, the daily streak (with best), Historic Moments won, scenarios beaten.
+- "Home screen widget" on the title screen and the Career tab explains it and has an Add to home screen button. Clinic: a new page and quiz question in "Saves, backups and settings".
+- How it works: every save also writes a tiny `career_slotN.widget` summary (`engine/.../season/HomeWidget.kt`), so the widget never loads a whole career; saves before this update get one the first time the widget draws. Redraws after saves (bursts folded into one) and every 30 minutes, so the Daily Moment changes within half an hour after midnight. Save format unchanged.
+- Simplified: tapping opens the title screen, not a specific career or the Daily Moment.
 ## Five seasons to play five (December 2026)
 - **Real 2026 eligibility**: the NCAA's June 2026 rule. Every player gets five seasons; there are no redshirts or hardship waivers. Seniors in their fourth season can turn pro, come back for a fifth season ("5th" on the roster) or move on; starters usually come back. Computer teams follow the same rule, so fifth-year seniors appear nationwide.
 - Draft-graded fourth-year seniors join juniors on the January "weighing the NFL Draft" list (ask them back). The rest decide when the portal's keep phase opens, and the news lists who's moving on. The player card has an Eligibility line. New clinic lesson "Five seasons to play five".

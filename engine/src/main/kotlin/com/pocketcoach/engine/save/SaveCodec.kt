@@ -68,7 +68,9 @@ object SaveCodec {
         // Empty in old saves: it is built the first time it is needed from the same rosters the old rules made,
         // so every computer team looks exactly as it did before the update.
         { it },
-        // 16 -> 17: real team uniforms. Career.uniforms starts empty and a game in progress wears the usual sets.
+        // 16 -> 17: weekly film grades for your players ("film" starts empty and fills in from the next game).
+        { it },
+        // 17 -> 18: real team uniforms. Career.uniforms starts empty and a game in progress wears the usual sets.
         { it },
     )
 

@@ -62,7 +62,7 @@ class Prospect(
     /** Weekly interest (0..100) in the user's school and in the best rival, oldest first. Added in save v1 without a format change. */
     val trendYou: MutableList<Int> = mutableListOf(),
     val trendTop: MutableList<Int> = mutableListOf(),
-    /** Week of the home game picked for his official visit (0 = none set). Save v17. */
+    /** Week of the home game picked for his official visit (0 = none set). Save v18. */
     var visitWeek: Int = 0,
     /** You visited his home during a contact period. */
     var inHome: Boolean = false,

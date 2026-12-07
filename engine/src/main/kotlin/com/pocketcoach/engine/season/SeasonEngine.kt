@@ -273,6 +273,7 @@ object SeasonEngine {
         game.awayScore = sim.awayScore
         applyResult(c, game)
         NationalStats.recordUserGame(c, sim, game)
+        FilmGrades.record(c, sim, game)
         c.news.addAll(0, Honors.recordWatch(c, game.week))
         val won = game.winnerId() == c.userTeamId
         val hurtToday = WeekPlanner.afterGame(c, sim, won)

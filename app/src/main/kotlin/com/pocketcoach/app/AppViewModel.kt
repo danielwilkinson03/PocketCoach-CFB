@@ -47,6 +47,8 @@ sealed interface Screen {
     data object Carousel : Screen
     data object Legacy : Screen
     data object Nil : Screen
+    /** Recruiting calendar, pipelines, feeder high schools and the summer camp report. */
+    data class Pipelines(val back: Screen) : Screen
     /** Standalone game setup; with [scenarioId], a scenario challenge. */
     data class Exhibition(val scenarioId: String? = null) : Screen
     data object Scenarios : Screen
@@ -71,6 +73,8 @@ sealed interface Screen {
     data class PlayEditor(val offense: Boolean) : Screen
     /** Pick a school for the home-screen icon's colors. */
     data class AppIcon(val back: Screen) : Screen
+    /** Weekly film grades for your players. */
+    data class FilmRoom(val back: Screen = Hub(HubTab.TEAM)) : Screen
     data class Honors(val tab: com.pocketcoach.app.ui.HonorsTab = com.pocketcoach.app.ui.HonorsTab.AWARDS) : Screen
 }
 
@@ -84,7 +88,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val haptics = Haptics(app)
     val sound = Sound(app)
     val prefs = AppPrefs(app).also { it.load() }
+    /** Reads the PA or radio call aloud when that setting is on. */
+    val announcer = Announcer(app)
     val clinic = ClinicProgress(app)
+    /** The guided first week (skippable tips for a new player). */
+    val guide = GuideProgress(app)
 
     /** Switching the launcher icon takes hundreds of system calls: done on one background thread, in tap order. */
     private val iconWorker = java.util.concurrent.Executors.newSingleThreadExecutor()
@@ -382,6 +390,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // A background simulation still running is left to finish; its result is never half-saved (saves only
         // happen on the main thread once it is done), so the last complete save stays on disk.
         store.flush()
+        announcer.shutdown()
         simWorker.shutdown()
         super.onCleared()
     }
@@ -398,7 +407,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (s == Screen.DepthChart) {
             val from = screen
             // Coming back from a player's page keeps the earlier choice.
-            if (from is Screen.Hub) depthChartBack = from
+            if (from is Screen.Hub || from is Screen.FilmRoom) depthChartBack = from
             else if (from != Screen.DepthChart && from !is Screen.PlayerDetail) depthChartBack = Screen.Hub()
         }
         screen = s
@@ -447,6 +456,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun newCareerIn(s: Int) {
         newCareerSlot = s
+        guide.startIfNew()
         go(Screen.NewCareer)
     }
 

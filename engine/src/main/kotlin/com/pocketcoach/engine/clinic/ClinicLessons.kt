@@ -2,6 +2,7 @@ package com.pocketcoach.engine.clinic
 
 import com.pocketcoach.engine.season.FacilityArea
 import com.pocketcoach.engine.season.RecruitAction
+import com.pocketcoach.engine.season.RecruitPeriod
 import com.pocketcoach.engine.sim.DefCall
 import com.pocketcoach.engine.sim.DefTendency
 import com.pocketcoach.engine.sim.Formation
@@ -22,9 +23,10 @@ object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
+            theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, bowlSeason, rulesCommittee, nflDraft, honors,
+            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, bowlSeason, rulesCommittee, nflDraft, honors,
         )
     }
 
@@ -60,6 +62,7 @@ object ClinicLessons {
                     "Each week you prepare on the Week screen (practice, game plan, depth chart, locker room), then play the game.",
                     "After the season come job offers, the transfer portal, Signing Day and spring practice, then a new season.",
                     "Every tile has a \"Let staff handle it\" button, so you can spend your time on the parts you enjoy.",
+                    "Your first career starts a short first-week tour: one tip on each screen as you reach it, through your first drive. Skip it any time, or replay it from the top of the clinic.",
                 ),
             ),
             ClinicPage(
@@ -1053,6 +1056,49 @@ object ClinicLessons {
         ),
     )
 
+    private val filmGrades = ClinicLesson(
+        id = "film_grades", chapter = ClinicChapter.WEEK, title = "Film grades",
+        summary = "Every player gets a 0-100 grade from the game film. Use it to set your depth chart.",
+        pages = listOf(
+            ClinicPage(
+                "Grading the tape",
+                listOf(
+                    "After every game your staff grade the film snap by snap, like a real college staff. Each player gets credit or blame for his own job on each play: a block that held or got beaten, a route won, a throw on target, a tackle made, a pass broken up, a penalty.",
+                    "A player who barely played (fewer than 6 snaps) isn't graded that week. Kickers and punters are graded on every kick.",
+                ),
+                Table(listOf(
+                    "90+" to "Elite game",
+                    "80s" to "Very good",
+                    "70s" to "Good",
+                    "60s" to "An average day's work",
+                    "50s" to "Below average",
+                    "Under 50" to "A rough day",
+                )),
+            ),
+            ClinicPage(
+                "Season grade and trend",
+                listOf(
+                    "The season grade averages every game, counting each by how many snaps he played. The trend arrow compares his last two games with the rest of the season.",
+                    "Ratings say what a player can do. Film grades say what he actually did. A higher-rated starter can still lose his spot to a backup who keeps winning on tape.",
+                ),
+            ),
+            ClinicPage(
+                "Using it on the depth chart",
+                listOf(
+                    "Open Film grades from the Team tab, or the Film button on the depth chart. The depth chart shows each player's season grade, and the starter-versus-backup comparison adds a Film grade row.",
+                    "Once a backup has been graded in two games and beats a starter by 8 or more, the staff flag it. They also flag a starter in a slump. The call is still yours.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your starting linebacker is rated 78 and grades 58 on the season. His backup is rated 74 and grades 69 over three games. What does the film say?",
+                listOf("Ratings win, keep the starter", "The backup is outplaying him on tape", "Grades only matter for quarterbacks"), 1,
+                "The backup is beating him by 11 on film. Ratings are what a player can do; grades are what he did. You decide whether to make the switch.",
+            ),
+        ),
+    )
+
     private val shortcuts = ClinicLesson(
         id = "week_shortcuts", chapter = ClinicChapter.WEEK, title = "To-do list, plans and sim ahead",
         summary = "Spend your time on what matters and skip ahead safely.",
@@ -1123,6 +1169,58 @@ object ClinicLessons {
                 "When is an official visit worth the most?",
                 listOf("During a bye week", "On a home-game week", "After Signing Day"), 1,
                 "Game-day visits on a home weekend give the biggest boost.",
+            ),
+        ),
+    )
+
+    private val recruitingTrail = ClinicLesson(
+        id = "recruiting_trail", chapter = ClinicChapter.PROGRAM, title = "The recruiting trail",
+        summary = "The calendar, official and in-home visits, camps and pipelines.",
+        pages = listOf(
+            ClinicPage(
+                "The calendar",
+                listOf(
+                    "Recruiting follows the real NCAA calendar. The banner on the Recruiting tab shows where you are.",
+                    "Evaluation period (most of the season): coaches watch prospects play, so scouting is cheaper. No in-home visits.",
+                    "Contact period (rivalry week to the title games, and again in January): you can visit a prospect's home.",
+                    "Dead period (the bowls and Signing Day): no visits at all, only calls and offers. Quiet period (spring and summer): campus visits only.",
+                ),
+                Table(RecruitPeriod.entries.map { it.label to it.rules }),
+            ),
+            ClinicPage(
+                "Official visits",
+                listOf(
+                    "During the season you pick which home game a prospect visits for. The boost comes after that game.",
+                    "Big games sell: a ranked opponent, a rivalry, or your own top-25 ranking. A win sends him home sold; a loss, worse a blowout, hurts.",
+                    "One official visit per prospect, so save it for the right weekend.",
+                ),
+            ),
+            ClinicPage(
+                "In-home visits",
+                listOf(
+                    "In a contact period you can sit in a prospect's living room. It's a big boost, bigger if he cares about his relationship with the coach, and bigger still when the head coach goes.",
+                ),
+            ),
+            ClinicPage(
+                "Camps and pipelines",
+                listOf(
+                    "During spring practice you pick next June's summer camp: a mega camp for your region, an elite camp at one position group, or a satellite camp in another state.",
+                    "Campers get scouted and warm up to you, and many commit over the summer.",
+                    "Pipelines are the states your school always recruits, starting from where its real roster comes from. Effort there goes further. Every signee makes his state's pipeline stronger.",
+                    "Sign two players from one high school and it becomes a feeder school, which helps even more.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "When can you make an in-home visit?",
+                listOf("Any week of the season", "During a contact period", "On Signing Day"), 1,
+                "In-home visits are only allowed in contact periods: late in the season and in January.",
+            ),
+            ClinicQuestion(
+                "Which game is best for an official visit?",
+                listOf("A home game against a ranked rival", "A road game", "A home game against an FCS team"), 0,
+                "A big home game sells the program, and a win there is the biggest boost of all.",
             ),
         ),
     )
@@ -1398,6 +1496,42 @@ object ClinicLessons {
                 "Which Group of Six team gets the automatic playoff bid in 2026?",
                 listOf("The best-ranked conference champion", "The highest-ranked team from those leagues, champion or not", "None, they need an at-large spot"), 1,
                 "From 2026 the bid goes to the highest-ranked team from the American, C-USA, MAC, Mountain West, Pac-12 or Sun Belt, even if it lost its title game.",
+            ),
+        ),
+    )
+
+    private val theBooth = ClinicLesson(
+        id = "the-booth", chapter = ClinicChapter.GAME_DAY, title = "The PA announcer and the radio call",
+        summary = "Hear every snap the way the stadium and the radio call it.", forRole = "Everyone",
+        pages = listOf(
+            ClinicPage(
+                "The stadium PA",
+                listOf(
+                    "After each snap, the home team's PA announcer reads the result under the field: who carried it, the gain, and the next down.",
+                    "The PA works for the home team. Its first downs, touchdowns, sacks and takeaways get the big call, and the visitors get a flat one. At a neutral site, the PA stays neutral.",
+                    "Many schools have their real traditions: Penn State's \"FIRST DOWN... PENN STATE!\", Utah's \"Third down for what?\", Iowa's wave after the first quarter, Wisconsin's \"Jump Around\" before the fourth, Texas firing Smokey the Cannon after a score.",
+                ),
+            ),
+            ClinicPage(
+                "The radio call",
+                listOf(
+                    "The radio call is your own school's network, so it cheers for you: a big \"TOUCHDOWN!\" for your scores and a groan for theirs. Every few snaps it gives the score and the clock.",
+                    "The booth only talks after a play ends, so it never gives a result away early. It changes nothing in the game.",
+                ),
+            ),
+            ClinicPage(
+                "Settings",
+                listOf(
+                    "Under \"Sound and vibration\" on the title screen or the Career tab, turn the PA and the radio call on or off.",
+                    "\"Read aloud\" has your phone's built-in voice say the PA or the radio call out loud. It works offline. Pick one, since two voices at once would talk over each other.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You're the road team and score a touchdown. How does the stadium PA call it?",
+                listOf("With the big home call and a chant", "Flat: \"Touchdown,\" and your school's name", "It says nothing"), 1,
+                "The PA works for the home team. Your own radio network gives you the big call instead.",
             ),
         ),
     )

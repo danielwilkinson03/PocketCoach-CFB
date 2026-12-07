@@ -61,9 +61,24 @@ class MainActivity : ComponentActivity() {
         if (vm.screen == Screen.Game) vm.sound.resumeBed()
     }
 
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        openFromReminder(intent)
+    }
+
+    /** Tapping the daily reminder opens today's Historic Moment (see reminder/DailyReminder). */
+    private fun openFromReminder(intent: android.content.Intent?) {
+        if (intent?.getBooleanExtra(com.pocketcoach.app.reminder.DailyReminder.EXTRA_OPEN_DAILY, false) != true) return
+        intent.removeExtra(com.pocketcoach.app.reminder.DailyReminder.EXTRA_OPEN_DAILY)
+        vm.openDailyFromReminder()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // Keep the daily reminder's alarm in step with the setting (it's lost if the app was force-stopped).
+        com.pocketcoach.app.reminder.DailyReminder.sync(this)
+        if (savedInstanceState == null) openFromReminder(intent)
         setContent {
             PocketCoachTheme {
                 val busy = vm.busyLabel != null
@@ -156,6 +171,7 @@ fun App(vm: AppViewModel) {
         Screen.Rulebook -> vm.career?.let { com.pocketcoach.app.ui.rulebookBack(it) }
         is Screen.News -> s.back
         is Screen.PreviewShow -> s.back
+        is Screen.RivalryWeek -> s.back
         Screen.Press, Screen.Storylines -> Screen.Hub()
         Screen.Legacy -> Screen.Hub(HubTab.CAREER)
         Screen.CoachProfile -> Screen.Hub(HubTab.CAREER)
@@ -215,6 +231,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.PreviewShow -> com.pocketcoach.app.ui.PreviewShowScreen(vm, s.back)
         Screen.Press -> com.pocketcoach.app.ui.PressScreen(vm)
         Screen.Storylines -> com.pocketcoach.app.ui.StorylinesScreen(vm)
+        is Screen.RivalryWeek -> com.pocketcoach.app.ui.RivalryWeekScreen(vm, s.back)
         Screen.Legacy -> com.pocketcoach.app.ui.LegacyScreen(vm)
         Screen.CoachProfile -> com.pocketcoach.app.ui.CoachProfileScreen(vm)
         Screen.Playbook -> com.pocketcoach.app.ui.PlaybookScreen(vm)

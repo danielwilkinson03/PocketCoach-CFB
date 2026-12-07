@@ -28,6 +28,12 @@ object WeekTodo {
         return c.roster.filter { it.id in ids && it.injured }
     }
 
+    /** Starters (by the depth chart) who are suspended or academically ineligible. */
+    fun unavailableStarters(c: Career): List<com.pocketcoach.engine.model.Player> {
+        val ids = starterIds(c)
+        return c.roster.filter { it.id in ids && !it.injured && !it.available }
+    }
+
     /** Board recruits who are uncommitted and whose leading school is close to the commitment line. */
     fun decidingSoon(c: Career, minStars: Int = 1): List<Prospect> {
         val st = c.recruiting ?: return emptyList()
@@ -61,6 +67,13 @@ object WeekTodo {
             }
         }
         c.event?.let { out += TodoItem("Locker room: ${it.title}", TodoTarget.LOCKER_ROOM, needsYou = true) }
+        c.discipline.case?.let { out += TodoItem("${it.kind.label}: ${it.title}. Your call.", TodoTarget.LOCKER_ROOM, needsYou = true) }
+        unavailableStarters(c).filter { WeekPlanner.controlsPosition(c.role, it.position) }.let { out2 ->
+            if (out2.isNotEmpty()) {
+                val names = out2.take(2).joinToString(", ") { "${it.position.label} ${it.shortName} (${it.outReason!!.lowercase()})" } + if (out2.size > 2) " and ${out2.size - 2} more" else ""
+                out += TodoItem("Starter${if (out2.size > 1) "s" else ""} can't play: $names. Check the depth chart.", TodoTarget.DEPTH_CHART, needsYou = !p.depthSet, done = p.depthSet)
+            }
+        }
         storyDecisions(c).take(2).forEach { out += TodoItem("${it.headline}: decision needed.", TodoTarget.STORYLINES, needsYou = true) }
         c.ad?.meeting?.takeIf { c.ad?.teamId == c.userTeamId }?.let { out += TodoItem("Athletic director: ${it.kind.label.lowercase()}", TodoTarget.ATHLETIC_DIRECTOR, needsYou = false) }
         c.media.press?.let { out += TodoItem("Press conference: ${it.title}", TodoTarget.PRESS, needsYou = false) }

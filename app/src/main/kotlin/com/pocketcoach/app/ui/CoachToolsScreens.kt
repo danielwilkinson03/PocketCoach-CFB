@@ -275,6 +275,7 @@ fun SimAheadButtons(vm: AppViewModel, c: Career) {
         "a top recruit is about to commit".takeIf { c.settings.simStopRecruit },
         "a big game is next".takeIf { c.settings.simStopBigGame },
         "a locker room or player story decision".takeIf { c.settings.simStopLocker },
+        "a discipline or academic decision".takeIf { c.settings.simStopDiscipline },
     )
     Text(
         "Staff run the week and games are quick-simmed. " +
@@ -291,6 +292,7 @@ fun SimStopSettings(vm: AppViewModel, c: Career) {
     ToggleRow("A top recruit is about to commit", c.settings.simStopRecruit) { on -> vm.update { it.settings.simStopRecruit = on } }
     ToggleRow("A big game is next (rivalry, ranked, postseason)", c.settings.simStopBigGame) { on -> vm.update { it.settings.simStopBigGame = on } }
     ToggleRow("A locker room or player story decision comes up", c.settings.simStopLocker) { on -> vm.update { it.settings.simStopLocker = on } }
+    ToggleRow("A discipline or academic decision comes up", c.settings.simStopDiscipline) { on -> vm.update { it.settings.simStopDiscipline = on } }
 }
 
 // ---------------------------------------------------------------- practice plans

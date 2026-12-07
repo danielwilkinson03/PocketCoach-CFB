@@ -136,6 +136,7 @@ fun App(vm: AppViewModel) {
         is Screen.PlayerDetail -> s.back
         is Screen.Prospect -> s.back
         Screen.Nil -> Screen.Hub(HubTab.RECRUIT)
+        is Screen.Pipelines -> s.back
         Screen.Staff -> if (vm.career?.phase == com.pocketcoach.engine.season.SeasonPhase.OFFSEASON) Screen.Offseason else Screen.Hub(HubTab.CAREER)
         Screen.Carousel -> Screen.Review
         Screen.Scenarios -> Screen.Title
@@ -166,7 +167,11 @@ fun App(vm: AppViewModel) {
     if (parent != null) BackHandler { vm.go(parent) }
     // Every screen but the game itself uses the Front Office look, in the coached school's colors (see themeFor).
     CompositionLocalProvider(LocalStudio provides (s != Screen.Game), LocalAccent provides Fo.Accent) {
-        Screens(vm, s)
+        androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()) {
+            Screens(vm, s)
+            // The guided first week's tip for this screen (the game screen shows its own, so it can stop the clocks).
+            if (s != Screen.Game) com.pocketcoach.app.ui.GuideOverlay(vm, com.pocketcoach.app.ui.guideSpotOf(s))
+        }
     }
 }
 
@@ -188,6 +193,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.PlayerDetail -> PlayerDetailScreen(vm, s.id, s.back)
         is Screen.Prospect -> com.pocketcoach.app.ui.ProspectScreen(vm, s.id, s.back)
         Screen.Nil -> com.pocketcoach.app.ui.NilScreen(vm)
+        is Screen.Pipelines -> com.pocketcoach.app.ui.PipelinesScreen(vm, s.back)
         Screen.Staff -> com.pocketcoach.app.ui.StaffScreen(vm)
         Screen.Carousel -> com.pocketcoach.app.ui.CarouselScreen(vm)
         Screen.Scenarios -> com.pocketcoach.app.ui.ScenariosScreen(vm)

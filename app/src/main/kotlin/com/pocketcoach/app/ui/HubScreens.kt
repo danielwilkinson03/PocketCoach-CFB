@@ -190,6 +190,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                 Gap(4.dp)
                 ForecastLine(wx, crowd, userHome = home, neutral = game.neutral)
             }
+            BowlPrepPanel(c, act)
             PrepPanel(c, act)
             act.vm?.let { SimAheadButtons(it, c) }
         } else {

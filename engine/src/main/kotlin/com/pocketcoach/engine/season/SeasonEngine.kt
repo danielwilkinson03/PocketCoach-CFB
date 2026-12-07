@@ -113,7 +113,8 @@ object SeasonEngine {
     fun userGameTeam(c: Career, plan: Set<com.pocketcoach.engine.sim.GamePlanPoint>): GameTeam {
         val info = c.userTeam
         val seed = TeamFactory.teamSeed(c.worldSeed, info.id, c.season)
-        val roster = c.roster.map { p ->
+        val out = BowlSeason.unavailable(c)
+        val roster = c.roster.filter { it.id !in out }.map { p ->
             // Upset players play slightly worse; it shows up as lower energy.
             if (p.morale == Morale.UPSET) p.copy(energy = max(40, p.energy - 8)) else p
         }
@@ -157,7 +158,12 @@ object SeasonEngine {
     /** A computer team as it stands this week, in-season development included. */
     fun computerTeam(c: Career, id: String): GameTeam {
         val ts = c.ts(id)!!
-        return TeamFactory.aiTeam(c.info(id), c.worldSeed, c.season, ts.prestige, ratingNow = ts.rating, growthWeeks = Development.weeksFor(c, id))
+        val gt = TeamFactory.aiTeam(c.info(id), c.worldSeed, c.season, ts.prestige, ratingNow = ts.rating, growthWeeks = Development.weeksFor(c, id))
+        // Players sitting out the bowl (opted out for the draft) aren't in the lineup.
+        val out = BowlSeason.cpuUnavailable(c, id)
+        if (out.isEmpty()) return gt
+        val players = gt.players.filter { it.id !in out }
+        return GameTeam(gt.info, players, TeamFactory.bestDepth(players), gt.offenseCoach, gt.defenseCoach, gt.defTendencies, gt.offTendencies, gt.gamePlan, gt.chemistry)
     }
 
     /** Re-rate computer teams after their in-season growth (used for the scores of games you don't play, and rankings). */
@@ -244,6 +250,7 @@ object SeasonEngine {
             WeekPlanner.applyPractice(c)
             c.prep.practiceApplied = true
         }
+        BowlSeason.beforeKickoff(c)
     }
 
     /** Record the user's finished game, simulate the rest of the week, and move on. */
@@ -350,6 +357,7 @@ object SeasonEngine {
             c.phase == SeasonPhase.CONF_CHAMP -> {
                 c.phase = SeasonPhase.POSTSEASON
                 Postseason.selectPlayoffAndBowls(c)
+                BowlSeason.open(c)
                 Honors.announceAwards(c)
                 if (c.userGameThisWeek() == null) Postseason.simRestOfPostseason(c)
             }
@@ -358,6 +366,7 @@ object SeasonEngine {
                 if (c.phase == SeasonPhase.POSTSEASON && c.userGameThisWeek() == null) Postseason.simRestOfPostseason(c)
             }
         }
+        BowlSeason.weekStart(c)
         return true
     }
 

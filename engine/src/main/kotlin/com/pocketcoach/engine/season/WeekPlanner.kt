@@ -146,7 +146,7 @@ object WeekPlanner {
     const val MAX_PLAN_POINTS = 3
 
     fun staffGamePlan(c: Career) {
-        val picks = scoutingReport(c).map { it.point }.distinct().take(MAX_PLAN_POINTS)
+        val picks = scoutingReport(c).map { it.point }.distinct().take(BowlSeason.maxPlanPoints(c))
         c.prep.gamePlan = picks.ifEmpty { planOptions(c.role).take(2) }.toMutableSet()
         c.prep.planSet = true
     }
@@ -320,9 +320,10 @@ object WeekPlanner {
                 )
             }.toMutableList()
         }
-        c.news.add(0, "Locker room: ${e.title}. You chose: ${choice.label}.")
+        c.news.add(0, "${if (e.bowlTrip) "Bowl trip" else "Locker room"}: ${e.title}. You chose: ${choice.label}.")
         c.event = null
         c.prep.lockerSet = true
+        BowlSeason.afterEvent(c, e, choice)
     }
 
     fun chemistryLabel(v: Int) = when {

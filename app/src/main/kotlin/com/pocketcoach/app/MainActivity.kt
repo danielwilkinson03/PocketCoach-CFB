@@ -131,7 +131,7 @@ fun App(vm: AppViewModel) {
         Screen.Title -> null
         Screen.NewCareer -> Screen.Title
         is Screen.Hub -> if (s.tab != HubTab.WEEK) Screen.Hub() else null
-        Screen.Practice, Screen.GamePlan, Screen.LockerRoom, Screen.PreGame -> Screen.Hub()
+        Screen.Practice, Screen.GamePlan, Screen.LockerRoom, Screen.BowlPrep, Screen.PreGame -> Screen.Hub()
         Screen.DepthChart -> vm.depthChartBack
         is Screen.PlayerDetail -> s.back
         is Screen.Prospect -> s.back
@@ -176,6 +176,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         Screen.GamePlan -> GamePlanScreen(vm)
         Screen.DepthChart -> DepthChartScreen(vm)
         Screen.LockerRoom -> LockerRoomScreen(vm)
+        Screen.BowlPrep -> com.pocketcoach.app.ui.BowlPrepScreen(vm)
         Screen.PreGame -> PreGameScreen(vm)
         Screen.Game -> GameScreen(vm)
         Screen.PostGame -> PostGameScreen(vm)

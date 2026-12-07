@@ -87,6 +87,7 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - **Conference standings and title games follow each league's real 2026 tiebreaker rules** (Daniel, Dec 2026: "all rules should be the same as real life"). The rule lists are data in `datapack/conference_rules.json`. Where a league uses a computer rating we don't have (SportSource, SP+, SOR, KPI), the game's own power rating stands in.
 - **2026 playoff bids**: Power 4 champions, the highest-ranked Group of Six team (champion or not), Notre Dame if top 12, then at-large; straight seeding.
 - Teams that miss the playoff but have 6+ wins go to bowls.
+- **Bowl season** (Daniel, Dec 2026: "add it, allow option to convince players not to opt out, kept realistic"): NFL-bound players opt out at real-world rates (mostly first- and second-round projections, almost never in the playoff), you get one realistic pitch per player (team talk, or NIL-paid draft insurance as head coach), bowl practices give extra development, and the bowl trip brings locker-room events. See `season/BowlSeason.kt`.
 
 ## Dynasty
 - Unlimited seasons. Players graduate, leave for the pros or transfer; new recruits arrive.

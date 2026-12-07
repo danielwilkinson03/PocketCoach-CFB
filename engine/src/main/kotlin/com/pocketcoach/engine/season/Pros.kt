@@ -562,7 +562,7 @@ object Pros {
             if (t.id == c.userTeamId) continue
             // The same players you saw on the field all season, grown by the same rules as yours (see Development),
             // so scouts grade everyone on one yardstick and your good development shows on the board.
-            val roster = TeamFactory.aiRoster(c.info(t.id), c.worldSeed, c.season, t.prestige, ratingNow = t.rating, growthWeeks = c.schedule.count { it.involves(t.id) })
+            val roster = TeamFactory.aiRoster(c.info(t.id), c.worldSeed, c.season, t.prestige, ratingNow = t.rating, growthWeeks = Development.seasonWeeks(c, t.id))
             roster.players.forEach { add(it, t.id, false) }
             roster.earlyEntrants.forEach { earlyEntrants += t.id to it }
         }
@@ -699,8 +699,7 @@ object Pros {
     fun projection(c: Career, p: Player): String? {
         if (p.year != ClassYear.SR && p.year != ClassYear.JR) return null
         state(c).board.firstOrNull { it.playerId == p.id && it.school == c.userTeamId }?.let { return "Projected ${roundText(it.projPick)} (No. ${it.projPick} on the board)" }
-        val cut = state(c).cutoffs[p.position] ?: 84.0
-        val g = p.overall + (p.potential - p.overall).coerceAtLeast(0) * 0.2 + (if (p.year == ClassYear.JR) 1 else 0) - cut + PREMIUM[p.position]!!
+        val g = scoutGrade(c, p)
         return when {
             g >= 6 -> "NFL scouts: first-round talent"
             g >= 3 -> "NFL scouts: day-two pick (rounds 2-3)"
@@ -708,6 +707,25 @@ object Pros {
             g >= -3 -> "NFL scouts: priority free agent"
             else -> null
         }
+    }
+
+    /**
+     * In-season NFL scouting grade for a junior or senior (0 = the usual last player drafted at his position).
+     * Used before the January board exists, for scouting buzz and bowl opt-outs.
+     */
+    fun scoutGrade(c: Career, p: Player): Double {
+        val cut = state(c).cutoffs[p.position] ?: 84.0
+        return p.overall + (p.potential - p.overall).coerceAtLeast(0) * 0.2 + (if (p.year == ClassYear.JR) 1 else 0) - cut + PREMIUM[p.position]!!
+    }
+
+    /** The round a [scoutGrade] points to (8 = likely undrafted). */
+    fun gradeRound(g: Double): Int = when {
+        g >= 6 -> 1
+        g >= 4.5 -> 2
+        g >= 3 -> 3
+        g >= 1.5 -> 4
+        g >= 0 -> 6
+        else -> 8
     }
 
     // ---------- draft night ----------
@@ -941,6 +959,10 @@ object Pros {
         val news = simNflSeason(c, c.season)
         buildBoard(c)
         val st = state(c)
+        // Juniors who sat out the bowl to get ready for the draft have already made up their minds.
+        val optedOut = BowlSeason.optedOutIds(c)
+        st.board.filter { it.declared == null && it.playerId in optedOut && it.school == c.userTeamId }.forEach { it.declared = true }
+        rerank(st)
         st.recap = news.toMutableList()
         st.lastSeason?.takeIf { it.year == c.season }?.let { r ->
             News.nflStory(c, "superbowl", "${teamName(r.champion)} win the Super Bowl", "The ${teamName(r.champion)} beat the ${teamName(r.runnerUp)} ${r.score}. " +

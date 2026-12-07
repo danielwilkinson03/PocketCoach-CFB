@@ -53,6 +53,9 @@ object SaveCodec {
         // 11 -> 12: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
+        // 12 -> 13: bowl season (opt-outs, bowl practices, bowl trip). "bowl" starts empty and is set up on the next
+        // selection day; a save made during bowl week plays that bowl as before (nobody opts out).
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

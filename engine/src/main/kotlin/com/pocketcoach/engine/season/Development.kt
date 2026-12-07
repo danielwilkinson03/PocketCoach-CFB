@@ -73,6 +73,20 @@ object Development {
         }
     }
 
-    /** Game weeks a team has practiced for so far this season (its games up to and including this week). */
-    fun weeksFor(c: Career, teamId: String): Int = c.schedule.count { it.involves(teamId) && it.week <= c.week }
+    /**
+     * Game weeks a team has practiced for so far this season (its games up to and including this week), plus the
+     * extra bowl practices every postseason team gets once its bowl or playoff game is on the calendar.
+     */
+    fun weeksFor(c: Career, teamId: String): Int =
+        c.schedule.count { it.involves(teamId) && it.week <= c.week } + bowlWeeks(c, teamId, c.week)
+
+    /** Every week a team practiced this season, bowl practices included (for the January draft board). */
+    fun seasonWeeks(c: Career, teamId: String): Int =
+        c.schedule.count { it.involves(teamId) } + bowlWeeks(c, teamId, Int.MAX_VALUE)
+
+    /** Bowl practices (up to 15 extra practices in December) count as this many weeks of growth. */
+    const val BOWL_PRACTICE_WEEKS = 2
+
+    private fun bowlWeeks(c: Career, teamId: String, upTo: Int): Int =
+        if (c.schedule.any { it.involves(teamId) && it.label.isNotEmpty() && it.week >= c.firstPostseasonWeek && it.week <= upTo }) BOWL_PRACTICE_WEEKS else 0
 }

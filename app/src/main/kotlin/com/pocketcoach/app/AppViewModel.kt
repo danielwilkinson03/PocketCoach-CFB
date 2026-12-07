@@ -35,6 +35,7 @@ sealed interface Screen {
     data object GamePlan : Screen
     data object DepthChart : Screen
     data object LockerRoom : Screen
+    data object BowlPrep : Screen
     data object PreGame : Screen
     data object Game : Screen
     data object PostGame : Screen

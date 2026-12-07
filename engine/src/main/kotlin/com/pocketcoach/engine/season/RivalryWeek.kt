@@ -21,7 +21,7 @@ enum class HateWeekApproach(val label: String, val blurb: String) {
     ),
 }
 
-/** Your hate-week pick for one game (save version 16+). */
+/** Your hate-week pick for one game (save version 17+). */
 @Serializable
 class RivalryWeekState(
     /** season * 100 + week of the game the pick is for (-1 = none). */

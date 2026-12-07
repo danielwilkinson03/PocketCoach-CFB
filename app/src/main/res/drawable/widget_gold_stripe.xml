@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Metallic gold stripe under the widget header (same stops as the Black and gold menu look). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="0" android:startColor="#A97D2C" android:centerColor="#F7E6A4" android:endColor="#A97D2C" />
+</shape>

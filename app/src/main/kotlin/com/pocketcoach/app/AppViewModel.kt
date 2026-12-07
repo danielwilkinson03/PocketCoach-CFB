@@ -77,6 +77,7 @@ sealed interface Screen {
     data class PlayEditor(val offense: Boolean) : Screen
     /** Pick a school for the home-screen icon's colors. */
     data class AppIcon(val back: Screen) : Screen
+    data class HomeWidget(val back: Screen) : Screen
     /** Add your own fight songs, chants and crowd recordings for any school. */
     data class MySounds(val back: Screen) : Screen
     /** Weekly film grades for your players. */

@@ -1,0 +1,5021 @@
+{
+ "id": "camback_2010",
+ "event": "303300333",
+ "date": "2010-11-26T19:30Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "333",
+   "homeAway": "home",
+   "score": "27",
+   "team": "Alabama Crimson Tide"
+  },
+  {
+   "id": "2",
+   "homeAway": "away",
+   "score": "28",
+   "team": "Auburn Tigers"
+  }
+ ],
+ "venue": "Bryant-Denny Stadium",
+ "attendance": 0,
+ "boxscore": [
+  {
+   "team": {
+    "id": "2",
+    "uid": "s:20~l:23~t:2",
+    "slug": "auburn-tigers",
+    "location": "Auburn",
+    "name": "Tigers",
+    "abbreviation": "AUB",
+    "displayName": "Auburn Tigers",
+    "shortDisplayName": "Auburn",
+    "color": "002b5c",
+    "alternateColor": "f26522",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Auburn Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "232016",
+        "uid": "s:20~l:23~a:232016",
+        "guid": "5437b449-f7f2-5df7-0177-b5df4da18434",
+        "firstName": "Cam",
+        "lastName": "Newton",
+        "displayName": "Cam Newton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232016/cam-newton",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "13/20",
+        "216",
+        "10.8",
+        "3",
+        "0",
+        "85.4"
+       ]
+      }
+     ],
+     "totals": [
+      "13/20",
+      "216",
+      "10.8",
+      "3",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Auburn Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480385",
+        "uid": "s:20~l:23~a:480385",
+        "guid": "98bd5b18-f009-aaaa-1461-9af049546b8a",
+        "firstName": "Onterio",
+        "lastName": "McCalebb",
+        "displayName": "Onterio McCalebb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480385/onterio-mccalebb",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "8",
+        "50",
+        "6.3",
+        "0",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "232016",
+        "uid": "s:20~l:23~a:232016",
+        "guid": "5437b449-f7f2-5df7-0177-b5df4da18434",
+        "firstName": "Cam",
+        "lastName": "Newton",
+        "displayName": "Cam Newton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232016/cam-newton",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "22",
+        "39",
+        "1.8",
+        "1",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "504101",
+        "uid": "s:20~l:23~a:504101",
+        "guid": "e20ca0ce-28ee-ae68-ee3b-2bb615758027",
+        "firstName": "Michael",
+        "lastName": "Dyer",
+        "displayName": "Michael Dyer",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504101/michael-dyer",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "9",
+        "27",
+        "3.0",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "189742",
+        "uid": "s:20~l:23~a:189742",
+        "guid": "418b6dc2-ab47-26ed-712b-77a5ad98a753",
+        "firstName": "Terrell",
+        "lastName": "Zachery",
+        "displayName": "Terrell Zachery",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/189742/terrell-zachery",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "-5",
+        "-5.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "41",
+      "108",
+      "2.6",
+      "1",
+      "20"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Auburn Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "189742",
+        "uid": "s:20~l:23~a:189742",
+        "guid": "418b6dc2-ab47-26ed-712b-77a5ad98a753",
+        "firstName": "Terrell",
+        "lastName": "Zachery",
+        "displayName": "Terrell Zachery",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/189742/terrell-zachery",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "79",
+        "39.5",
+        "1",
+        "70"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480370",
+        "uid": "s:20~l:23~a:480370",
+        "guid": "86d40b41-d292-8168-5ada-c9853f9e2ef3",
+        "firstName": "Emory",
+        "lastName": "Blake",
+        "displayName": "Emory Blake",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480370/emory-blake",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "39",
+        "13.0",
+        "1",
+        "36"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "238240",
+        "uid": "s:20~l:23~a:238240",
+        "guid": "9679cfd1-7c9a-4201-d266-53b8751bdf9b",
+        "firstName": "Kodi",
+        "lastName": "Burns",
+        "displayName": "Kodi Burns",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/238240/kodi-burns",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "32",
+        "16.0",
+        "0",
+        "19"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "382646",
+        "uid": "s:20~l:23~a:382646",
+        "guid": "d1959c99-aa57-3823-01bf-680f1d5d4ceb",
+        "firstName": "Darvin",
+        "lastName": "Adams",
+        "displayName": "Darvin Adams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382646/darvin-adams",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "29",
+        "14.5",
+        "0",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480385",
+        "uid": "s:20~l:23~a:480385",
+        "guid": "98bd5b18-f009-aaaa-1461-9af049546b8a",
+        "firstName": "Onterio",
+        "lastName": "McCalebb",
+        "displayName": "Onterio McCalebb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480385/onterio-mccalebb",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "24",
+        "12.0",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480384",
+        "uid": "s:20~l:23~a:480384",
+        "guid": "5a168e40-6e9e-5da1-15bf-9055b0207982",
+        "firstName": "Philip",
+        "lastName": "Lutzenkirchen",
+        "displayName": "Philip Lutzenkirchen",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480384/philip-lutzenkirchen",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "7",
+        "7.0",
+        "1",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "189729",
+        "uid": "s:20~l:23~a:189729",
+        "guid": "7044b119-12d3-fb8e-2ff4-2d215331356e",
+        "firstName": "Mario",
+        "lastName": "Fannin",
+        "displayName": "Mario Fannin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/189729/mario-fannin",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "0",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "13",
+      "216",
+      "16.6",
+      "3",
+      "70"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Auburn Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Auburn Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480393",
+        "uid": "s:20~l:23~a:480393",
+        "guid": "fe0d4569-4a15-680f-6b8a-e4d9319e0916",
+        "firstName": "Demond",
+        "lastName": "Washington",
+        "displayName": "Demond Washington",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480393/demond-washington",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "65",
+        "21.7",
+        "28",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480385",
+        "uid": "s:20~l:23~a:480385",
+        "guid": "98bd5b18-f009-aaaa-1461-9af049546b8a",
+        "firstName": "Onterio",
+        "lastName": "McCalebb",
+        "displayName": "Onterio McCalebb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480385/onterio-mccalebb",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "38",
+        "19.0",
+        "25",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "382668",
+        "uid": "s:20~l:23~a:382668",
+        "guid": "743c5838-355d-de1c-fb10-178b99eee673",
+        "firstName": "Eric",
+        "lastName": "Smith",
+        "displayName": "Eric Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382668/eric-smith",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "4",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "107",
+      "17.8",
+      "28",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Auburn Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "238245",
+        "uid": "s:20~l:23~a:238245",
+        "guid": "b0928ed5-fffd-31ee-acf4-19714a682461",
+        "firstName": "Quindarius",
+        "lastName": "Carr",
+        "displayName": "Quindarius Carr",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/238245/quindarius-carr",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "-8",
+        "-2.0",
+        "1",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "-8",
+      "-8.0",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Auburn Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "238242",
+        "uid": "s:20~l:23~a:238242",
+        "guid": "43602a92-7620-32af-3cd8-2f956e3aee09",
+        "firstName": "Wes",
+        "lastName": "Byrum",
+        "displayName": "Wes Byrum",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/238242/wes-byrum",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "0/0",
+        "0.0",
+        "0",
+        "4/4",
+        "4"
+       ]
+      }
+     ],
+     "totals": [
+      "0/0",
+      "0.0",
+      "0",
+      "4/4",
+      "4"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Auburn Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "189738",
+        "uid": "s:20~l:23~a:189738",
+        "guid": "2fd157a6-c273-672e-0e3c-e26bbbbe494d",
+        "firstName": "Ryan",
+        "lastName": "Shoemaker",
+        "displayName": "Ryan Shoemaker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/189738/ryan-shoemaker",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "7",
+        "271",
+        "38.7",
+        "0",
+        "0",
+        "48"
+       ]
+      }
+     ],
+     "totals": [
+      "7",
+      "271",
+      "38.7",
+      "0",
+      "0",
+      "48"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "333",
+    "uid": "s:20~l:23~t:333",
+    "slug": "alabama-crimson-tide",
+    "location": "Alabama",
+    "name": "Crimson Tide",
+    "abbreviation": "ALA",
+    "displayName": "Alabama Crimson Tide",
+    "shortDisplayName": "Alabama",
+    "color": "9e1b32",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Alabama Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "191494",
+        "uid": "s:20~l:23~a:191494",
+        "guid": "1419033e-55c7-9c93-b40a-0128add95ca6",
+        "firstName": "Greg",
+        "lastName": "McElroy",
+        "displayName": "Greg McElroy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191494/greg-mcelroy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "27/37",
+        "377",
+        "10.2",
+        "2",
+        "0",
+        "76.5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480215",
+        "uid": "s:20~l:23~a:480215",
+        "guid": "d06f3109-b034-d70b-fe8a-34cb5f1aea73",
+        "firstName": "AJ",
+        "lastName": "McCarron",
+        "displayName": "AJ McCarron",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480215/aj-mccarron",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "0/4",
+        "0",
+        "0.0",
+        "0",
+        "0",
+        "1.3"
+       ]
+      }
+     ],
+     "totals": [
+      "27/41",
+      "377",
+      "9.2",
+      "2",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Alabama Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "379061",
+        "uid": "s:20~l:23~a:379061",
+        "guid": "b7122d38-15a6-0ef3-9f2b-d40b70b89b30",
+        "firstName": "Mark",
+        "lastName": "Ingram II",
+        "displayName": "Mark Ingram II",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379061/mark-ingram-ii",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10",
+        "36",
+        "3.6",
+        "1",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480206",
+        "uid": "s:20~l:23~a:480206",
+        "guid": "51722218-ed70-7768-cf44-f1cd126577c7",
+        "firstName": "Trent",
+        "lastName": "Richardson",
+        "displayName": "Trent Richardson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480206/trent-richardson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10",
+        "24",
+        "2.4",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "379062",
+        "uid": "s:20~l:23~a:379062",
+        "guid": "60c39f46-3690-2f4d-6a78-0ca8da6a057c",
+        "firstName": "Julio",
+        "lastName": "Jones",
+        "displayName": "Julio Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379062/julio-jones",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "12",
+        "12.0",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "237211",
+        "uid": "s:20~l:23~a:237211",
+        "guid": "25105538-d8a6-7833-9299-16381e792cec",
+        "firstName": "Marquis",
+        "lastName": "Maze",
+        "displayName": "Marquis Maze",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/237211/marquis-maze",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "7",
+        "7.0",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "191494",
+        "uid": "s:20~l:23~a:191494",
+        "guid": "1419033e-55c7-9c93-b40a-0128add95ca6",
+        "firstName": "Greg",
+        "lastName": "McElroy",
+        "displayName": "Greg McElroy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191494/greg-mcelroy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "8",
+        "-10",
+        "-1.3",
+        "0",
+        "10"
+       ]
+      }
+     ],
+     "totals": [
+      "30",
+      "69",
+      "2.3",
+      "1",
+      "12"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Alabama Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "379062",
+        "uid": "s:20~l:23~a:379062",
+        "guid": "60c39f46-3690-2f4d-6a78-0ca8da6a057c",
+        "firstName": "Julio",
+        "lastName": "Jones",
+        "displayName": "Julio Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379062/julio-jones",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10",
+        "199",
+        "19.9",
+        "1",
+        "68"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "379061",
+        "uid": "s:20~l:23~a:379061",
+        "guid": "b7122d38-15a6-0ef3-9f2b-d40b70b89b30",
+        "firstName": "Mark",
+        "lastName": "Ingram II",
+        "displayName": "Mark Ingram II",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379061/mark-ingram-ii",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "91",
+        "22.8",
+        "0",
+        "41"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "237204",
+        "uid": "s:20~l:23~a:237204",
+        "guid": "f805a105-0e5d-6b99-fba9-eaefe33519ec",
+        "firstName": "Darius",
+        "lastName": "Hanks",
+        "displayName": "Darius Hanks",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/237204/darius-hanks",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "39",
+        "7.8",
+        "1",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "191485",
+        "uid": "s:20~l:23~a:191485",
+        "guid": "d0ee6cce-f21c-7452-7e44-2a5e7f555028",
+        "firstName": "Preston",
+        "lastName": "Dial",
+        "displayName": "Preston Dial",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191485/preston-dial",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "26",
+        "8.7",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "237211",
+        "uid": "s:20~l:23~a:237211",
+        "guid": "25105538-d8a6-7833-9299-16381e792cec",
+        "firstName": "Marquis",
+        "lastName": "Maze",
+        "displayName": "Marquis Maze",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/237211/marquis-maze",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "13",
+        "6.5",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480206",
+        "uid": "s:20~l:23~a:480206",
+        "guid": "51722218-ed70-7768-cf44-f1cd126577c7",
+        "firstName": "Trent",
+        "lastName": "Richardson",
+        "displayName": "Trent Richardson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480206/trent-richardson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "9",
+        "3.0",
+        "0",
+        "9"
+       ]
+      }
+     ],
+     "totals": [
+      "27",
+      "377",
+      "14.0",
+      "2",
+      "68"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Alabama Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Alabama Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "379062",
+        "uid": "s:20~l:23~a:379062",
+        "guid": "60c39f46-3690-2f4d-6a78-0ca8da6a057c",
+        "firstName": "Julio",
+        "lastName": "Jones",
+        "displayName": "Julio Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379062/julio-jones",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "62",
+        "20.7",
+        "25",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "62",
+      "20.7",
+      "25",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Alabama Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "237211",
+        "uid": "s:20~l:23~a:237211",
+        "guid": "25105538-d8a6-7833-9299-16381e792cec",
+        "firstName": "Marquis",
+        "lastName": "Maze",
+        "displayName": "Marquis Maze",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/237211/marquis-maze",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "0",
+      "0.0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Alabama Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "482674",
+        "uid": "s:20~l:23~a:482674",
+        "guid": "5973aa91-2f3b-0e2a-2382-2a45c0104839",
+        "firstName": "Jeremy",
+        "lastName": "Shelley",
+        "displayName": "Jeremy Shelley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482674/jeremy-shelley",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "32",
+        "3/3",
+        "9"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "32",
+      "3/3",
+      "9"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Alabama Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "504044",
+        "uid": "s:20~l:23~a:504044",
+        "guid": "a4016a3e-fcf6-f1c2-956f-a3138ed0fb72",
+        "firstName": "Cody",
+        "lastName": "Mandell",
+        "displayName": "Cody Mandell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504044/cody-mandell",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "135",
+        "33.8",
+        "0",
+        "0",
+        "47"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "135",
+      "33.8",
+      "0",
+      "0",
+      "47"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "333",
+   "description": "alabama drive: 7 plays 71 yards, 03:26 alabama td, 3:26",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 29,
+    "text": "ALA 29"
+   },
+   "plays": [
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 9 yards to the Alab 38.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Greg McElroy pass complete to Darius Hanks for 6 yards to the Alab 44 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "14:12",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Marquis Maze rush reverse for 7 yards to the Aub 49.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:42",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Mark Ingram rush for 5 yards to the Aub 44 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:14",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Greg McElroy pass complete to Mark Ingram for 8 yards to the Aub 36.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "12:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Julio Jones rush for 12 yards to the Aub 24 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:06",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "333"
+     },
+     "yards": 12
+    },
+    {
+     "text": "AUBURN penalty 15 yard Pass Interference on Demond Washington accepted, no play.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "11:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mark Ingram rush for 9 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:34",
+     "home": 6,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jeremy Shelley extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "11:34",
+     "home": 7,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cade Foster kickoff for 49 yards returned by Eric Smith for 4 yards to the Aub 25.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "11:32",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 3 plays 9 yards, 02:18 auburn punt, 2:18",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "11:34",
+    "yardLine": 75,
+    "text": "AUB 25"
+   },
+   "plays": [
+    {
+     "text": "Michael Dyer rush for no gain to the Aub 25.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "ALABAMA penalty 5 yard 12 Men on the Field accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "10:53",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton rush for 4 yards to the Aub 34.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:30",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Michael Dyer rush for no gain to the Aub 34.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Shoemaker punt for 48 yards, downed at the Alab 18.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "9:16",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 2 plays 81 yards, 00:37 alabama td, 0:37",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "9:16",
+    "yardLine": 18,
+    "text": "ALA 18"
+   },
+   "plays": [
+    {
+     "text": "Alabama ball on Alab 19.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "9:16",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Preston Dial for 13 yards to the Alab 32 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "9:09",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "333"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 68 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "8:39",
+     "home": 14,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 68
+    },
+    {
+     "text": "Jeremy Shelley extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "8:39",
+     "home": 14,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 100,
+      "yardsToEndzone": 0,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cade Foster kickoff for 63 yards returned by Demond Washington for 25 yards to the Aub 37, ALABAMA penalty 5 yard Offside accepted.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "8:31",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 3 plays -14 yards, 01:33 auburn punt, 1:33",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "8:31",
+    "yardLine": 62,
+    "text": "AUB 38"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton sacked by Marcell Dareus for a loss of 7 yards to the Aub 30.",
+     "type": "Sack",
+     "period": 1,
+     "clock": "8:31",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton sacked by Courtney Upshaw for a loss of 7 yards to the Aub 23.",
+     "type": "Sack",
+     "period": 1,
+     "clock": "7:45",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton pass incomplete, broken up by Mark Barron.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "7:14",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 24,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Shoemaker punt for 38 yards, fair catch by Marquis Maze at the Alab 39.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "7:06",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 24,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 10 plays 61 yards, 05:08 alabama td, 5:08",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "7:06",
+    "yardLine": 39,
+    "text": "ALA 39"
+   },
+   "plays": [
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 11 yards to the 50 yard line for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "6:56",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Trent Richardson rush for 3 yards to the Aub 47.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:15",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 9 yards to the Aub 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:40",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Trent Richardson rush for 1 yard to the Aub 37.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:00",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout ALABAMA, clock 4:48.",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "4:48",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trent Richardson rush for 1 yard to the Aub 36.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:30",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Greg McElroy sacked by Nick Fairley for a loss of 11 yards to the Aub 47.",
+     "type": "Sack",
+     "period": 1,
+     "clock": "4:30",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AUBURN penalty 15 yard Unsportsmanlike Conduct on Nick Fairley accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "4:30",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 19,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Marquis Maze for 9 yards to the Aub 23 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "3:35",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Trent Richardson rush for no gain to the Aub 23.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:00",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 11 yards to the Aub 12 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "2:28",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Greg McElroy pass complete to Darius Hanks for 12 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "1:58",
+     "home": 20,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "333"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Jeremy Shelley extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "1:58",
+     "home": 21,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cade Foster kickoff for 60 yards returned by Demond Washington for 16 yards to the Aub 26.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "1:53",
+     "home": 14,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 16
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 3 plays 2 yards, 02:14 auburn punt, 2:14",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "1:53",
+    "yardLine": 74,
+    "text": "AUB 26"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton rush for 1 yard to the Aub 27.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:30",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Onterio McCalebb rush for a loss of 2 yards to the Aub 25.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:00",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "2"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Cameron Newton scramble for 3 yards to the Aub 28.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:00",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Start of 2nd quarter, clock 15:00.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "15:00",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Shoemaker punt for 44 yards, returned by Marquis Maze for no gain to the Alab 28, ALABAMA penalty 11 yard Illegal Block accepted.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "14:44",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 5 plays 64 yards, 02:22 alabama fumb, 2:22",
+   "result": "Fumble",
+   "start": {
+    "period": 2,
+    "clock": "14:44",
+    "yardLine": 17,
+    "text": "ALA 17"
+   },
+   "plays": [
+    {
+     "text": "Greg McElroy pass complete to Darius Hanks for 7 yards to the Alab 24.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "14:44",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Mark Ingram rush for 2 yards to the Alab 26.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:00",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Mark Ingram rush for 4 yards to the Alab 30 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:30",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Greg McElroy rush for 10 yards to the Alab 40 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:05",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Greg McElroy pass complete to Mark Ingram for 41 yards, fumbled, forced by Antoine Carter, recovered by Aub in the endzone.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:22",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 41
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 6 plays 10 yards, 02:07 auburn punt, 2:07",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "12:22",
+    "yardLine": 80,
+    "text": "AUB 20"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton pass incomplete to Emory Blake.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "12:18",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton pass complete to Terrell Zachery for 9 yards to the Aub 29.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "11:43",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "2"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Cameron Newton rush for 3 yards to the Aub 32 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:30",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Michael Dyer rush for 3 yards to the Aub 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:15",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Terrell Zachery rush for a loss of 5 yards to the Aub 30.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:40",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Terrell Zachery.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "10:23",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Shoemaker punt for 20 yards, punt out-of-bounds at the 50 yard line.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "10:15",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 12,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 7 plays 48 yards, 02:14 alabama fg, 2:14",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 2,
+    "clock": "10:15",
+    "yardLine": 50,
+    "text": "50"
+   },
+   "plays": [
+    {
+     "text": "Trent Richardson rush for 5 yards to the Aub 45.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:00",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Greg McElroy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:33",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 42 yards to the Aub 3 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:09",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "333"
+     },
+     "yards": 42
+    },
+    {
+     "text": "Greg McElroy pass incomplete to Trent Richardson.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "8:53",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trent Richardson rush for 1 yard to the Aub 2.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:45",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Greg McElroy pass incomplete to Darius Hanks.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "8:06",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jeremy Shelley 20 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "8:01",
+     "home": 24,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "333"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Cade Foster kickoff for 63 yards returned by Onterio McCalebb for 13 yards to the Aub 20.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "7:56",
+     "home": 21,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 8 plays 78 yards, 02:53 auburn td, 2:53",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "7:56",
+    "yardLine": 80,
+    "text": "AUB 20"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton rush for 5 yards to the Aub 25.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:45",
+     "home": 24,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Michael Dyer rush for no gain to the Aub 25.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:10",
+     "home": 24,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton pass complete to Kodi Burns for 19 yards to the Aub 44 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "6:38",
+     "home": 24,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": 19
+    },
+    {
+     "text": "ALABAMA penalty 5 yard 12 Men on the Field accepted, no play.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "6:28",
+     "home": 24,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton sacked by Courtney Upshaw for a loss of 4 yards, fumbled, recovered by Aub at the Aub 45.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "6:15",
+     "home": 24,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 5,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Darvin Adams.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "5:52",
+     "home": 24,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Auburn ball on Aub 47, respotted after previous play was reviewed.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "5:45",
+     "home": 24,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wes Byrum kickoff for 64 yards returned by Julio Jones for 17 yards to the Alab 23.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "5:00",
+     "home": 24,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Cameron Newton pass complete to Kodi Burns for 13 yards to the Alab 40 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "5:45",
+     "home": 24,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "2"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Michael Dyer rush for 4 yards to the Alab 36.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:30",
+     "home": 24,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Cameron Newton pass complete to Emory Blake for 36 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "5:08",
+     "home": 24,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "2"
+     },
+     "yards": 36
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 9 plays 65 yards, 04:14 alabama fumb, 4:14",
+   "result": "Fumble",
+   "start": {
+    "period": 2,
+    "clock": "5:00",
+    "yardLine": 23,
+    "text": "ALA 23"
+   },
+   "plays": [
+    {
+     "text": "Greg McElroy pass incomplete to Marquis Maze.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "4:44",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass incomplete to Marquis Maze.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "4:44",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Preston Dial for 2 yards to the Alab 25.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "4:40",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Greg McElroy pass complete to Darius Hanks for 10 yards to the Alab 35 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "4:09",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 24 yards to the Aub 41 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "3:55",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Greg McElroy pass complete to Mark Ingram for 17 yards to the Aub 24.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "3:04",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "333"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Timeout AUBURN, clock 2:41.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "2:41",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Mark Ingram for 6 yards to the Aub 18.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "2:25",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Greg McElroy pass complete to Preston Dial for 11 yards to the Aub 7 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:58",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Mark Ingram rush for a loss of 1 yard to the Aub 8.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:02",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Timeout AUBURN, clock 1:02.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "1:02",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy sacked by Nick Fairley for a loss of 4 yards, fumbled, forced by Nick Fairley, recovered by Aub Nick Fairley at the Aub 12.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "0:54",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 4 plays 12 yards, 00:54 auburn punt, 0:54",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "0:54",
+    "yardLine": 87,
+    "text": "AUB 13"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton pass complete to Darvin Adams for 20 yards to the Aub 32.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:49",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 88,
+      "team": "2"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Darvin Adams, broken up by Dre Kirkpatrick.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:42",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Onterio McCalebb rush for no gain to the Aub 32.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:30",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton sacked by Courtney Upshaw for a loss of 8 yards to the Aub 24.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "0:11",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout ALABAMA, clock 00:11.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:11",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 18,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Shoemaker punt for 43 yards, downed at the Alab 33.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "0:00",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 18,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 0 plays 0 yards, 00:00 alabama end half, 0:00",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": null,
+    "yardLine": 33,
+    "text": "ALA 33"
+   },
+   "plays": [
+    {
+     "text": "Cade Foster kickoff for 60 yards returned by Demond Washington for 21 yards to the Aub 31.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 2 plays 69 yards, 00:56 auburn td, 0:56",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 69,
+    "text": "AUB 31"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton rush for a loss of 1 yard to the Aub 30.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:51",
+     "home": 24,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "2"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Cameron Newton pass complete to Terrell Zachery for 70 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "14:04",
+     "home": 24,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 70
+    },
+    {
+     "text": "Wes Byrum extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "14:04",
+     "home": 24,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wes Byrum kickoff for 66 yards out-of-bounds.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "14:04",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 7 plays 10 yards, 03:16 alabama punt, 3:16",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "14:04",
+    "yardLine": 40,
+    "text": "ALA 40"
+   },
+   "plays": [
+    {
+     "text": "Mark Ingram rush for 5 yards to the Alab 45.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:50",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Greg McElroy pass incomplete to Marquis Maze.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "13:25",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Darius Hanks for 4 yards to the Alab 49.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "13:10",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Greg McElroy rush quarterback sneak for 1 yard to the 50 yard line for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:37",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Mark Ingram rush for 2 yards to the Aub 48.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:00",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Greg McElroy pass complete to Trent Richardson for a loss of 2 yards to the 50 yard line.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "11:30",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "333"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Timeout ALABAMA, clock 11:02.",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "11:02",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass incomplete to Darius Hanks, broken up by T'Sharvan Bell.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "10:57",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Mandell punt for 33 yards, fair catch by Quindarius Carr at the Aub 17.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "10:48",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 5 plays 22 yards, 01:43 auburn punt, 1:43",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "10:48",
+    "yardLine": 81,
+    "text": "AUB 19"
+   },
+   "plays": [
+    {
+     "text": "Auburn ball on Aub 18.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton rush for 6 yards to the Aub 24.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:30",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "2"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Onterio McCalebb rush for 15 yards to the Aub 39.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:12",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "2"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Michael Dyer rush for 1 yard to the Aub 40 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:30",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Eric Smith, broken up by C.J. Mosley.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "9:22",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton pass incomplete to Darvin Adams.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "9:12",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Shoemaker punt for 36 yards, fair catch by Marquis Maze at the Alab 24.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "9:05",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 3 plays 4 yards, 01:26 alabama punt, 1:26",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "9:05",
+    "yardLine": 24,
+    "text": "ALA 24"
+   },
+   "plays": [
+    {
+     "text": "Greg McElroy sacked by Michael Goggans for a loss of 1 yard to the Alab 23.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "8:30",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 5 yards to the Alab 28.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "8:15",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Greg McElroy pass incomplete to Darius Hanks, ALABAMA penalty Ineligible Downfield on Pass declined.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "7:47",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Mandell punt for 47 yards, fair catch by Quindarius Carr at the Aub 25.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "7:39",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 8 plays 75 yards, 03:14 auburn td, 3:14",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "7:39",
+    "yardLine": 75,
+    "text": "AUB 25"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton rush for 9 yards to the Aub 34.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:20",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Cameron Newton pass complete to Onterio McCalebb for 15 yards to the Aub 49 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "7:04",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "2"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Cameron Newton rush for 3 yards to the Alab 48.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:30",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "ALABAMA penalty 5 yard Substitution Infraction accepted, no play.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "6:09",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Onterio McCalebb rush for 11 yards to the Alab 32 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:56",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "2"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Onterio McCalebb rush for 20 yards to the Alab 12 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:44",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "2"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Cameron Newton rush for 5 yards to the Alab 7.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:20",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Cameron Newton pass complete to Mario Fannin for 6 yards to the Alab 1 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "4:44",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "2"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Cameron Newton rush for 1 yard for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:25",
+     "home": 24,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Wes Byrum extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "4:25",
+     "home": 24,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wes Byrum kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "4:25",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 3 plays 3 yards, 01:45 alabama fumb, 1:45",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "4:25",
+    "yardLine": 20,
+    "text": "ALA 20"
+   },
+   "plays": [
+    {
+     "text": "Trent Richardson rush for 1 yard to the Alab 21.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:15",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Greg McElroy pass incomplete to Julio Jones.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:15",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Trent Richardson for 2 yards to the Alab 23.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "3:20",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Cody Mandell punt for 42 yards, returned by Quindarius Carr for 1 yard, fumbled, forced by Courtney Upshaw, recovered by Alab Dre Kirkpatrick at the Aub 27.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "2:40",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "333"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 5 plays 12 yards, 01:35 alabama fg, 1:35",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "2:40",
+    "yardLine": 27,
+    "text": "ALA 27"
+   },
+   "plays": [
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 15 yards to the Aub 12 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "2:34",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "333"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 5 yards to the Aub 7.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "2:00",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Greg McElroy pass incomplete to Julio Jones, broken up by Neiko Thorpe.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "1:22",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "ALABAMA penalty 5 yard False Start on Chance Warmack accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "1:18",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy sacked by Eltoro Freeman for a loss of 3 yards to the Aub 15.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "1:10",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jeremy Shelley 32 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "1:05",
+     "home": 27,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "333"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Cade Foster kickoff for 65 yards returned by Demond Washington for 28 yards to the Aub 33.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "0:57",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 28
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 11 plays 67 yards, 04:10 auburn td, 4:10",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "0:57",
+    "yardLine": 67,
+    "text": "AUB 33"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton rush for 4 yards to the Aub 37.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:30",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Cameron Newton pass complete to Onterio McCalebb for 9 yards to the Aub 46 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "0:10",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "2"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Michael Dyer rush for 3 yards to the Aub 49.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:00",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Onterio McCalebb rush for 4 yards to the Alab 47.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "15:00",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Cameron Newton pass complete to Emory Blake for no gain to the Alab 47.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "14:15",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout AUBURN, clock 13:49.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "13:49",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Newton pass complete to Darvin Adams for 9 yards to the Alab 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "13:41",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "2"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Cameron Newton rush for 12 yards to the Alab 26 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:22",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "2"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Michael Dyer rush for 13 yards to the Alab 13 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:58",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "2"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Michael Dyer rush for 3 yards to the Alab 10.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:45",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Cameron Newton pass complete to Emory Blake for 3 yards to the Alab 7.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "12:00",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Cameron Newton pass complete to Philip Lutzenkirchen for 7 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "11:55",
+     "home": 27,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Wes Byrum extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "11:55",
+     "home": 27,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wes Byrum kickoff for 59 yards returned by Julio Jones for 20 yards to the Alab 31.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "11:48",
+     "home": 27,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 20
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 11 plays 29 yards, 06:37 alabama punt, 6:37",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "11:48",
+    "yardLine": 32,
+    "text": "ALA 32"
+   },
+   "plays": [
+    {
+     "text": "Trent Richardson rush for 7 yards to the Alab 38.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:30",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Trent Richardson rush for 5 yards to the Alab 43 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:50",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Greg McElroy pass complete to Trent Richardson for 9 yards to the Aub 48.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "9:45",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Trent Richardson rush for no gain to the Aub 48.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:20",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout ALABAMA, clock 9:00.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "9:00",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "ALABAMA penalty 4 yard Illegal Shift accepted, no play.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "8:56",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Marquis Maze for 4 yards to the Aub 48.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "8:23",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Greg McElroy rush for 2 yards to the Aub 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:11",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Mark Ingram rush for 4 yards to the Aub 42.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:30",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Mark Ingram rush for 8 yards to the Aub 34 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:00",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Mark Ingram rush for a loss of 2 yards to the Aub 36.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:20",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "333"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Greg McElroy pass incomplete to Kevin Norwood.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "5:45",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy sacked by T'Sharvan Bell for a loss of 4 yards to the Aub 40.  Greg McElroy injured on play.",
+     "type": "Sack",
+     "period": 4,
+     "clock": "5:36",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Mandell punt for 13 yards, punt out-of-bounds at the Aub 27.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "5:18",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 16,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 7 plays 12 yards, 04:27 auburn punt, 4:27",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "5:18",
+    "yardLine": 73,
+    "text": "AUB 27"
+   },
+   "plays": [
+    {
+     "text": "Cameron Newton rush for 1 yard to the Aub 28.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:00",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Cameron Newton rush for 5 yards to the Aub 33.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:15",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Cameron Newton rush for 3 yards to the Aub 36 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:42",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Cameron Newton rush for 3 yards to the Aub 39 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:08",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Cameron Newton rush for a loss of 2 yards to the Aub 37.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:35",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "2"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Timeout ALABAMA, clock 2:35.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "2:35",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Onterio McCalebb rush for 3 yards to the Aub 40.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:00",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout AUBURN, clock 1:47.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:47",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Onterio McCalebb rush for a loss of 1 yard to the Aub 39.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:30",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "2"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Timeout AUBURN, clock 1:01.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:01",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Shoemaker punt for 42 yards, returned by Marquis Maze for no gain to the Alab 19.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "0:51",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 4 plays 0 yards, 00:21 alabama downs, 0:21",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 4,
+    "clock": "0:51",
+    "yardLine": 19,
+    "text": "ALA 19"
+   },
+   "plays": [
+    {
+     "text": "A.J. McCarron pass incomplete to Julio Jones.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:46",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "A.J. McCarron pass incomplete to Kevin Norwood, broken up by T'Sharvan Bell.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:39",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "A.J. McCarron pass incomplete to Kevin Norwood.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:35",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "A.J. McCarron pass incomplete to Julio Jones, broken up by Neiko Thorpe.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:30",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 1 play -2 yards, 00:30 auburn end half, 0:30",
+   "result": "End of Half",
+   "start": {
+    "period": 4,
+    "clock": "0:30",
+    "yardLine": 81,
+    "text": "AUB 19"
+   },
+   "plays": [
+    {
+     "text": "Team rush for a loss of 2 yards to the Alab 21.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:00",
+     "home": 27,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "2"
+     },
+     "yards": -2
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "2": [],
+  "333": []
+ }
+}

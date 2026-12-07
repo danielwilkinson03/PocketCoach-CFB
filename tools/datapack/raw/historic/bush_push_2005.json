@@ -1,0 +1,5186 @@
+{
+ "id": "bush_push_2005",
+ "event": "252880087",
+ "date": "2005-10-15T19:30Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "87",
+   "homeAway": "home",
+   "score": "31",
+   "team": "Notre Dame Fighting Irish"
+  },
+  {
+   "id": "30",
+   "homeAway": "away",
+   "score": "34",
+   "team": "USC Trojans"
+  }
+ ],
+ "venue": "Notre Dame Stadium",
+ "attendance": 0,
+ "boxscore": [
+  {
+   "team": {
+    "id": "30",
+    "uid": "s:20~l:23~t:30",
+    "slug": "usc-trojans",
+    "location": "USC",
+    "name": "Trojans",
+    "abbreviation": "USC",
+    "displayName": "USC Trojans",
+    "shortDisplayName": "USC",
+    "color": "9d2235",
+    "alternateColor": "ffc72c",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "USC Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "120511",
+        "uid": "s:20~l:23~a:120511",
+        "guid": "aa355d37-8a68-b112-39e9-0dc057a5ce60",
+        "firstName": "Matt",
+        "lastName": "Leinart",
+        "displayName": "Matt Leinart",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/120511/matt-leinart",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "17/32",
+        "301",
+        "9.4",
+        "0",
+        "2",
+        "51.4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "145158",
+        "uid": "s:20~l:23~a:145158",
+        "guid": "e8d36fe4-af97-7dce-90f0-345da4033098",
+        "firstName": "Reggie",
+        "lastName": "Bush",
+        "displayName": "Reggie Bush",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/145158/reggie-bush",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "0/1",
+        "0",
+        "0.0",
+        "0",
+        "0",
+        "3.2"
+       ]
+      }
+     ],
+     "totals": [
+      "17/33",
+      "301",
+      "9.1",
+      "0",
+      "2",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "USC Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "145158",
+        "uid": "s:20~l:23~a:145158",
+        "guid": "e8d36fe4-af97-7dce-90f0-345da4033098",
+        "firstName": "Reggie",
+        "lastName": "Bush",
+        "displayName": "Reggie Bush",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/145158/reggie-bush",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "15",
+        "160",
+        "10.7",
+        "3",
+        "45"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "145175",
+        "uid": "s:20~l:23~a:145175",
+        "guid": "eee81a5b-91de-c9e5-dd6f-9ab284130ca9",
+        "firstName": "LenDale",
+        "lastName": "White",
+        "displayName": "LenDale White",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/145175/lendale-white",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10",
+        "26",
+        "2.6",
+        "1",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "120511",
+        "uid": "s:20~l:23~a:120511",
+        "guid": "aa355d37-8a68-b112-39e9-0dc057a5ce60",
+        "firstName": "Matt",
+        "lastName": "Leinart",
+        "displayName": "Matt Leinart",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/120511/matt-leinart",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "-11",
+        "-1.8",
+        "1",
+        "2"
+       ]
+      }
+     ],
+     "totals": [
+      "31",
+      "175",
+      "5.6",
+      "5",
+      "45"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "USC Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "161084",
+        "uid": "s:20~l:23~a:161084",
+        "guid": "81cd31b1-a487-48e0-9825-80eed6f10e3a",
+        "firstName": "Dwayne",
+        "lastName": "Jarrett",
+        "displayName": "Dwayne Jarrett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/161084/dwayne-jarrett",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "101",
+        "25.3",
+        "0",
+        "61"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "145169",
+        "uid": "s:20~l:23~a:145169",
+        "guid": "2664c1e2-3ac2-004d-e1e2-c29f5ab4abd4",
+        "firstName": "Steve",
+        "lastName": "Smith",
+        "displayName": "Steve Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/145169/steve-smith",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "90",
+        "22.5",
+        "0",
+        "40"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "137031",
+        "uid": "s:20~l:23~a:137031",
+        "guid": "938289e6-3c12-16b7-c5c8-3a91d5acad53",
+        "firstName": "Dominique",
+        "lastName": "Byrd",
+        "displayName": "Dominique Byrd",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/137031/dominique-byrd",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "56",
+        "28.0",
+        "0",
+        "52"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "145158",
+        "uid": "s:20~l:23~a:145158",
+        "guid": "e8d36fe4-af97-7dce-90f0-345da4033098",
+        "firstName": "Reggie",
+        "lastName": "Bush",
+        "displayName": "Reggie Bush",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/145158/reggie-bush",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "35",
+        "8.8",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "137243",
+        "uid": "s:20~l:23~a:137243",
+        "guid": "9463dbc0-99e3-a176-4c89-803468f01e9a",
+        "firstName": "Chris",
+        "lastName": "McFoy",
+        "displayName": "Chris McFoy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/137243/chris-mcfoy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "19",
+        "6.3",
+        "0",
+        "12"
+       ]
+      }
+     ],
+     "totals": [
+      "17",
+      "301",
+      "17.7",
+      "0",
+      "61"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "USC Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "161103",
+        "uid": "s:20~l:23~a:161103",
+        "guid": "4861ef25-7cac-8953-edae-0c05fbddddbd",
+        "firstName": "Keith",
+        "lastName": "Rivers",
+        "displayName": "Keith Rivers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/161103/keith-rivers",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "10",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "14",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "USC Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "USC Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "145158",
+        "uid": "s:20~l:23~a:145158",
+        "guid": "e8d36fe4-af97-7dce-90f0-345da4033098",
+        "firstName": "Reggie",
+        "lastName": "Bush",
+        "displayName": "Reggie Bush",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/145158/reggie-bush",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "13",
+        "3.3",
+        "21",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "13",
+      "4.3",
+      "21",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "USC Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "153164",
+        "uid": "s:20~l:23~a:153164",
+        "guid": "74d4b6fe-628a-ea62-80c6-00872af5ae67",
+        "firstName": "Mario",
+        "lastName": "Danelo",
+        "displayName": "Mario Danelo",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/153164/mario-danelo",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "0/0",
+        "0.0",
+        "0",
+        "4/5",
+        "4"
+       ]
+      }
+     ],
+     "totals": [
+      "0/0",
+      "0.0",
+      "36",
+      "4/5",
+      "4"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "USC Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "137240",
+        "uid": "s:20~l:23~a:137240",
+        "guid": "d4c713c6-97fb-538b-c623-0fa20e8e4f72",
+        "firstName": "Tom",
+        "lastName": "Malone",
+        "displayName": "Tom Malone",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/137240/tom-malone",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "275",
+        "45.8",
+        "0",
+        "0",
+        "62"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "275",
+      "45.8",
+      "0",
+      "0",
+      "62"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "87",
+    "uid": "s:20~l:23~t:87",
+    "slug": "notre-dame-fighting-irish",
+    "location": "Notre Dame",
+    "name": "Fighting Irish",
+    "abbreviation": "ND",
+    "displayName": "Notre Dame Fighting Irish",
+    "shortDisplayName": "Notre Dame",
+    "color": "062340",
+    "alternateColor": "c99700",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/87.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Notre Dame Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "150329",
+        "uid": "s:20~l:23~a:150329",
+        "guid": "28b64d2c-0a09-417a-70b4-e4feb6b7670c",
+        "firstName": "Brady",
+        "lastName": "Quinn",
+        "displayName": "Brady Quinn",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/150329/brady-quinn",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "19/35",
+        "264",
+        "7.5",
+        "1",
+        "1",
+        "85.1"
+       ]
+      }
+     ],
+     "totals": [
+      "19/35",
+      "264",
+      "7.5",
+      "1",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Notre Dame Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "161739",
+        "uid": "s:20~l:23~a:161739",
+        "guid": "4ea929ff-caf2-c95f-afbe-575d3e4773f9",
+        "firstName": "Darius",
+        "lastName": "Walker",
+        "displayName": "Darius Walker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/161739/darius-walker",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "19",
+        "72",
+        "3.8",
+        "0",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "150336",
+        "uid": "s:20~l:23~a:150336",
+        "guid": "95218026-2dff-c246-9648-d327db9ae0c0",
+        "firstName": "Travis",
+        "lastName": "Thomas",
+        "displayName": "Travis Thomas",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/150336/travis-thomas",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "18",
+        "52",
+        "2.9",
+        "1",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "150329",
+        "uid": "s:20~l:23~a:150329",
+        "guid": "28b64d2c-0a09-417a-70b4-e4feb6b7670c",
+        "firstName": "Brady",
+        "lastName": "Quinn",
+        "displayName": "Brady Quinn",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/150329/brady-quinn",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "13",
+        "21",
+        "1.6",
+        "1",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "174085",
+        "uid": "s:20~l:23~a:174085",
+        "guid": "2a446dbd-f91d-2167-1c98-856db6ab0531",
+        "firstName": "David",
+        "lastName": "Grimes",
+        "displayName": "David Grimes",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/174085/david-grimes",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "8",
+        "4.0",
+        "0",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "52",
+      "153",
+      "2.9",
+      "2",
+      "20"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Notre Dame Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "150332",
+        "uid": "s:20~l:23~a:150332",
+        "guid": "99ac868c-874d-787c-dbf2-341b26b537e0",
+        "firstName": "Jeff",
+        "lastName": "Samardzija",
+        "displayName": "Jeff Samardzija",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/150332/jeff-samardzija",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "99",
+        "16.5",
+        "1",
+        "32"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "134719",
+        "uid": "s:20~l:23~a:134719",
+        "guid": "9fd3dba1-fba1-18b4-740b-4fbdbce56dc9",
+        "firstName": "Anthony",
+        "lastName": "Fasano",
+        "displayName": "Anthony Fasano",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/134719/anthony-fasano",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "86",
+        "21.5",
+        "0",
+        "46"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "161739",
+        "uid": "s:20~l:23~a:161739",
+        "guid": "4ea929ff-caf2-c95f-afbe-575d3e4773f9",
+        "firstName": "Darius",
+        "lastName": "Walker",
+        "displayName": "Darius Walker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/161739/darius-walker",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "43",
+        "10.8",
+        "0",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "134738",
+        "uid": "s:20~l:23~a:134738",
+        "guid": "04d3d3cb-e06a-b117-3952-683da05ff96a",
+        "firstName": "Maurice",
+        "lastName": "Stovall",
+        "displayName": "Maurice Stovall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/134738/maurice-stovall",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "30",
+        "10.0",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "118948",
+        "uid": "s:20~l:23~a:118948",
+        "guid": "b232302d-f42e-6c87-3517-c5058cf7cb44",
+        "firstName": "Matt",
+        "lastName": "Shelton",
+        "displayName": "Matt Shelton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/118948/matt-shelton",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "174097",
+        "uid": "s:20~l:23~a:174097",
+        "guid": "4177690d-178b-6a04-1d20-7df00ef4c45f",
+        "firstName": "Asaph",
+        "lastName": "Schwapp",
+        "displayName": "Asaph Schwapp",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/174097/asaph-schwapp",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "19",
+      "264",
+      "13.9",
+      "1",
+      "46"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Notre Dame Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "150324",
+        "uid": "s:20~l:23~a:150324",
+        "guid": "05e20286-3bd3-1831-28f7-d8310ed7def9",
+        "firstName": "Chinedum",
+        "lastName": "Ndukwe",
+        "displayName": "Chinedum Ndukwe",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/150324/chinedum-ndukwe",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "20",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "134732",
+        "uid": "s:20~l:23~a:134732",
+        "guid": "b2828531-04c0-16b0-dd2a-b404b2a85070",
+        "firstName": "Mike",
+        "lastName": "Richardson",
+        "displayName": "Mike Richardson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/134732/mike-richardson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "12",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "13",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Notre Dame Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Notre Dame Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "150339",
+        "uid": "s:20~l:23~a:150339",
+        "guid": "b1d76c3c-40c3-f045-0758-0c37b83a7807",
+        "firstName": "Tom",
+        "lastName": "Zbikowski",
+        "displayName": "Tom Zbikowski",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/150339/tom-zbikowski",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "87",
+        "21.8",
+        "60",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "87",
+      "21.8",
+      "60",
+      "1"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Notre Dame Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "130208",
+        "uid": "s:20~l:23~a:130208",
+        "guid": "22ee4aee-ef2d-7b59-39a6-7977a6c573b9",
+        "firstName": "D.J.",
+        "lastName": "Fitzpatrick",
+        "displayName": "D.J. Fitzpatrick",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/130208/dj-fitzpatrick",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/2",
+        "50.0",
+        "32",
+        "4/4",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "1/2",
+      "50.0",
+      "48",
+      "4/4",
+      "7"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Notre Dame Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "130208",
+        "uid": "s:20~l:23~a:130208",
+        "guid": "22ee4aee-ef2d-7b59-39a6-7977a6c573b9",
+        "firstName": "D.J.",
+        "lastName": "Fitzpatrick",
+        "displayName": "D.J. Fitzpatrick",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/130208/dj-fitzpatrick",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "199",
+        "39.8",
+        "0",
+        "0",
+        "45"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "199",
+      "39.8",
+      "0",
+      "0",
+      "45"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "87",
+   "description": "ndame drive: 8 plays 31 yards, 03:46 ndame punt, 3:46",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "14:55",
+    "yardLine": 18,
+    "text": "ND 18"
+   },
+   "plays": [
+    {
+     "text": "Darius Walker rush for 6 yards to the NDame 24.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Darius Walker rush for 4 yards to the NDame 28 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:14",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Darius Walker rush for 2 yards to the NDame 30.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:42",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Travis Thomas rush for 6 yards to the NDame 36.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Darius Walker rush for 9 yards to the NDame 45 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "87"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Brady Quinn rush for 4 yards to the NDame 49.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Brady Quinn pass incomplete to Jeff Samardzija.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "11:29",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brady Quinn pass incomplete to Matt Shelton.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "11:25",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "DJ Fitzpatrick punt for 45 yards downed at the USC 6.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "11:14",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 3 plays 8 yards, 01:36 usc punt, 1:36",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "11:14",
+    "yardLine": 94,
+    "text": "USC 6"
+   },
+   "plays": [
+    {
+     "text": "Reggie Bush rush for 7 yards to the USC 13.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:43",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 94,
+      "yardsToEndzone": 94,
+      "team": "30"
+     },
+     "yards": 7
+    },
+    {
+     "text": "LenDale White rush for 1 yard to the USC 14.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 87,
+      "yardsToEndzone": 87,
+      "team": "30"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Matt Leinart pass incomplete.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "9:51",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tom Malone punt for 61 yards, returned by Tom Zbikowski for 17 yards to the NDame 42.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "9:38",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "30"
+     },
+     "yards": 17
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "ndame drive: 1 play 0 yards, 00:11 ndame int, 0:11",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "9:38",
+    "yardLine": 42,
+    "text": "ND 42"
+   },
+   "plays": [
+    {
+     "text": "Brady Quinn pass intercepted by Keith Rivers at the USC 40, returned for 10 yards to the 50 yard line.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "9:27",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "87"
+     },
+     "yards": 10
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 2 plays 50 yards, 00:34 usc td, 0:34",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "9:27",
+    "yardLine": 50,
+    "text": "50"
+   },
+   "plays": [
+    {
+     "text": "Matt Leinart pass complete to Dwayne Jarrett for 14 yards to the NDame 36 for a 1ST down.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "9:03",
+     "home": 0,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "30"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Reggie Bush rush for 36 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:53",
+     "home": 0,
+     "away": 6,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "30"
+     },
+     "yards": 36
+    },
+    {
+     "text": "Mario Danelo extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "8:53",
+     "home": 0,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Troy Van Blarco kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "8:53",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "ndame drive: 13 plays 80 yards, 05:47 ndame td, 5:47",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "8:53",
+    "yardLine": 20,
+    "text": "ND 20"
+   },
+   "plays": [
+    {
+     "text": "Darius Walker rush for 1 yard to the NDame 21.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:40",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Brady Quinn pass complete to Darius Walker for 5 yards to the NDame 26.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "8:06",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Brady Quinn rush for 3 yards to the NDame 29.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:52",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout Usc, clock 07:34.",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "7:34",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brady Quinn rush for 1 yard to the NDame 30 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:31",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Brady Quinn pass incomplete.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "7:05",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brady Quinn pass complete to Anthony Fasano for 12 yards to the NDame 42 for a 1ST down.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "6:45",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "87"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Travis Thomas rush for 3 yards to the NDame 45.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:27",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Travis Thomas rush for 5 yards to the 50 yard line.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:35",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Travis Thomas rush for 3 yards to the USC 47 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:15",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Travis Thomas rush for a loss of 2 yards to the USC 49.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:33",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "87"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Darius Walker rush for 2 yards to the USC 47.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:03",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Usc penalty 14 yard pass interference accepted, no play.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "3:17",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brady Quinn pass complete to Asaph Schwapp for 3 yards to the NDame 30 for a 1ST down, Usc penalty 14 yard personal foul accepted.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "3:12",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Travis Thomas rush for 16 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:06",
+     "home": 6,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "87"
+     },
+     "yards": 16
+    },
+    {
+     "text": "DJ Fitzpatrick extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "3:06",
+     "home": 7,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "DJ Fitzpatrick kickoff for 57 yards returned by Desmond Reed for 31 yards to the USC 39.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "2:59",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 31
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 3 plays 61 yards, 00:57 usc td, 0:57",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "2:59",
+    "yardLine": 61,
+    "text": "USC 39"
+   },
+   "plays": [
+    {
+     "text": "Matt Leinart pass complete to Dominique Byrd for 52 yards to the NDame 9 for a 1ST down.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "2:48",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "30"
+     },
+     "yards": 52
+    },
+    {
+     "text": "Reggie Bush rush for 6 yards to the NDame 3.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:22",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "30"
+     },
+     "yards": 6
+    },
+    {
+     "text": "LenDale White rush for 3 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:02",
+     "home": 7,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "30"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Mario Danelo extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "2:02",
+     "home": 7,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Troy Van Blarco kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "2:02",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "ndame drive: 3 plays 0 yards, 01:49 ndame punt, 1:49",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "2:02",
+    "yardLine": 20,
+    "text": "ND 20"
+   },
+   "plays": [
+    {
+     "text": "Darius Walker rush for no gain to the NDame 20.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:46",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "David Grimes rush for a loss of 1 yard to the NDame 19.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:05",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "87"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 00:30.",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "0:30",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brady Quinn pass incomplete to Maurice Stovall.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "0:22",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "DJ Fitzpatrick punt for 40 yards, returned by Reggie Bush for 2 yards to the USC 42.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "0:13",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "87"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 3 plays -5 yards, 00:21 usc punt, 0:21",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "0:13",
+    "yardLine": 58,
+    "text": "USC 42"
+   },
+   "plays": [
+    {
+     "text": "Matt Leinart pass incomplete to Steve Smith.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "0:08",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Usc penalty 5 yard false start accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "0:08",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass incomplete.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "0:03",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass incomplete to LenDale White.",
+     "type": "Pass",
+     "period": 1,
+     "clock": "0:00",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tom Malone punt for 41 yards, returned by Tom Zbikowski for 6 yards to the NDame 28.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "14:52",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "30"
+     },
+     "yards": 6
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "ndame drive: 10 plays 72 yards, 02:25 ndame td, 2:25",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "14:52",
+    "yardLine": 28,
+    "text": "ND 28"
+   },
+   "plays": [
+    {
+     "text": "Brady Quinn rush for 6 yards to the NDame 34.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:36",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Darius Walker rush for 9 yards to the NDame 43 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:01",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "87"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Brady Quinn pass incomplete to Anthony Fasano.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "13:41",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brady Quinn pass complete to Maurice Stovall for 11 yards to the USC 46 for a 1ST down.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "13:35",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "87"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Brady Quinn pass incomplete to Anthony Fasano.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "13:30",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brady Quinn pass incomplete to Jeff Samardzija.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "13:27",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brady Quinn pass complete to Jeff Samardzija for 13 yards to the USC 33 for a 1ST down.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "13:20",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "87"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Travis Thomas rush for 1 yard to the USC 32.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:59",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Brady Quinn pass incomplete to Anthony Fasano.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "12:33",
+     "home": 7,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brady Quinn pass complete to Jeff Samardzija for 32 yards for a TOUCHDOWN.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "12:27",
+     "home": 13,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "87"
+     },
+     "yards": 32
+    },
+    {
+     "text": "DJ Fitzpatrick extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "12:27",
+     "home": 14,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "DJ Fitzpatrick kickoff for 60 yards returned by Reggie Bush for 14 yards to the USC 19.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "12:20",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 14
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 3 plays 0 yards, 01:57 usc punt, 1:57",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "12:20",
+    "yardLine": 81,
+    "text": "USC 19"
+   },
+   "plays": [
+    {
+     "text": "LenDale White rush for no gain to the USC 19.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:04",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Usc penalty 5 yard delay of game accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "11:33",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Reggie Bush rush for 6 yards to the USC 20.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:09",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "30"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Matt Leinart pass complete to Reggie Bush for no gain to the USC 19.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "10:40",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tom Malone punt for 40 yards, returned by Tom Zbikowski for 59 yards for a TOUCHDOWN.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "10:23",
+     "home": 20,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "30"
+     },
+     "yards": 59
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "ndame drive: 1 play 59 yards, 00:00 ndame td, 0:00",
+   "result": "Punt Return Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "10:23",
+    "yardLine": 41,
+    "text": "ND 41"
+   },
+   "plays": [
+    {
+     "text": "DJ Fitzpatrick extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "10:23",
+     "home": 21,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "DJ Fitzpatrick kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "10:23",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 7 plays 69 yards, 02:13 usc int, 2:13",
+   "result": "Interception",
+   "start": {
+    "period": 2,
+    "clock": "10:23",
+    "yardLine": 80,
+    "text": "USC 20"
+   },
+   "plays": [
+    {
+     "text": "Matt Leinart pass complete to Dominique Byrd for 4 yards to the USC 24.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "10:17",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "30"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Matt Leinart pass complete to Steve Smith for 1 yard to the USC 25.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "9:50",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "30"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Matt Leinart pass complete to Steve Smith for 37 yards to the NDame 38 for a 1ST down, Notre Dame penalty offside defense on Freddie Parish declined.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "9:16",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "30"
+     },
+     "yards": 37
+    },
+    {
+     "text": "Reggie Bush pass incomplete to Dwayne Jarrett.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "9:09",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Reggie Bush rush for 2 yards to the NDame 36, Usc penalty illegal formation on Dwayne Jarrett declined.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:50",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "30"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Matt Leinart pass complete to Dwayne Jarrett for 14 yards to the NDame 22 for a 1ST down, Notre Dame penalty 11 yard roughing passer accepted.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "8:15",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "30"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Matt Leinart pass intercepted by Chinedum Ndukwe at the NDame 0, returned for 20 yards to the NDame 20.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "8:10",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "30"
+     },
+     "yards": 20
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "ndame drive: 11 plays 35 yards, 05:30 ndame punt, 5:30",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "8:10",
+    "yardLine": 20,
+    "text": "ND 20"
+   },
+   "plays": [
+    {
+     "text": "Darius Walker rush for 1 yard to the NDame 21.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:03",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Brady Quinn sacked by Keith Rivers at the NDame 10 for a loss of 11 yards.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "7:01",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Usc penalty 15 yard personal foul accepted, no play.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "6:23",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 20,
+      "yardLine": 10,
+      "yardsToEndzone": 90,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brady Quinn rush for 2 yards to the NDame 27.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:01",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Brady Quinn pass complete to Matt Shelton for 5 yards to the NDame 41.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "5:22",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Brady Quinn pass incomplete to Matt Shelton.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "5:16",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brady Quinn rush for 6 yards to the NDame 47 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:11",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Brady Quinn pass incomplete to Anthony Fasano.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "4:51",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Usc penalty 15 yard pass interference accepted, no play.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "4:30",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darius Walker rush for no gain to the USC 38.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:07",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Notre Dame penalty 10 yard holding accepted, no play.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "4:01",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brady Quinn pass complete to Darius Walker for 3 yards to the USC 45.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "3:25",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 20,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 02:57.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "2:57",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 17,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brady Quinn pass incomplete to Maurice Stovall.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "2:48",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 17,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "DJ Fitzpatrick punt for 36 yards, fair catch by Reggie Bush at the NDame 9, Notre Dame penalty 15 yard kick catching interference accepted.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "2:40",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 5 plays 28 yards, 01:02 usc punt, 1:02",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "2:40",
+    "yardLine": 76,
+    "text": "USC 24"
+   },
+   "plays": [
+    {
+     "text": "Matt Leinart pass complete to Reggie Bush for 13 yards to the USC 37 for a 1ST down.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "2:33",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "30"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Matt Leinart pass complete to Reggie Bush for 11 yards to the USC 48 for a 1ST down, Notre Dame penalty offside defense on Rhema McKnight declined.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "2:29",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "30"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Matt Leinart sacked by Victor Abiamiri at the USC 41 for a loss of 7 yards.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "2:16",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass complete to Chris McFoy for 3 yards to the USC 44.",
+     "type": "Pass",
+     "period": 2,
+     "clock": "1:53",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "30"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Reggie Bush rush for 9 yards to the NDame 48.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:47",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "30"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Tom Malone punt for 41 yards downed at the NDame 7.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "1:38",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "ndame drive: 3 plays 4 yards, 01:29 ndame punt, 1:29",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "1:38",
+    "yardLine": 7,
+    "text": "ND 7"
+   },
+   "plays": [
+    {
+     "text": "Travis Thomas rush for a loss of 4 yards to the NDame 3.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:27",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 7,
+      "yardsToEndzone": 93,
+      "team": "87"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Timeout Usc, clock 01:27.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "1:27",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 3,
+      "yardsToEndzone": 97,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Travis Thomas rush for 10 yards to the NDame 13.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:15",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 3,
+      "yardsToEndzone": 97,
+      "team": "87"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Timeout Usc, clock 01:15.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "1:15",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Travis Thomas rush for a loss of 1 yard to the NDame 11.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:50",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 12,
+      "yardsToEndzone": 88,
+      "team": "87"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 00:29.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:29",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "DJ Fitzpatrick punt for 41 yards, returned by Reggie Bush for a loss of 12 yards to the USC 36.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "0:09",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "87"
+     },
+     "yards": -12
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 1 play 8 yards, 00:09 usc end half, 0:09",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:09",
+    "yardLine": 64,
+    "text": "USC 36"
+   },
+   "plays": [
+    {
+     "text": "LenDale White rush for 8 yards to the USC 44.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:00",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "30"
+     },
+     "yards": 8
+    },
+    {
+     "text": "DJ Fitzpatrick kickoff for 64 yards returned by Reggie Bush for 9 yards to the USC 10.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "14:53",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 9
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 7 plays 53 yards, 02:58 usc int, 2:58",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "14:53",
+    "yardLine": 90,
+    "text": "USC 10"
+   },
+   "plays": [
+    {
+     "text": "LenDale White rush for 4 yards to the USC 14.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:42",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 90,
+      "yardsToEndzone": 90,
+      "team": "30"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Chris McFoy.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "14:12",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass complete to Chris McFoy for 5 yards to the USC 19.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "13:32",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "30"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Timeout Usc, clock 13:27.",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "13:27",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart rush for 1 yard to the USC 20 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:22",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "30"
+     },
+     "yards": 1
+    },
+    {
+     "text": "LenDale White rush for 3 yards to the USC 23.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:41",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "30"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Matt Leinart pass complete to Steve Smith for 40 yards to the NDame 37 for a 1ST down.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "12:10",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "30"
+     },
+     "yards": 40
+    },
+    {
+     "text": "Matt Leinart pass intercepted by Mike Richardson at the NDame 26, returned for 12 yards to the NDame 38.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "11:55",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "30"
+     },
+     "yards": 12
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "ndame drive: 3 plays -5 yards, 01:34 ndame punt, 1:34",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "11:55",
+    "yardLine": 38,
+    "text": "ND 38"
+   },
+   "plays": [
+    {
+     "text": "Brady Quinn pass incomplete to Jeff Samardzija.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "11:49",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darius Walker rush for 1 yard to the NDame 39.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:34",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Brady Quinn sacked by Sedrick Ellis at the NDame 33 for a loss of 6 yards.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "10:36",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "DJ Fitzpatrick punt for 38 yards, returned by Reggie Bush for 20 yards to the USC 49.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "10:21",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "87"
+     },
+     "yards": 20
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 2 plays 50 yards, 00:53 usc td, 0:53",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "10:21",
+    "yardLine": 51,
+    "text": "USC 49"
+   },
+   "plays": [
+    {
+     "text": "LenDale White rush for 5 yards to the NDame 46.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:55",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "30"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Reggie Bush rush for 45 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:28",
+     "home": 21,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "30"
+     },
+     "yards": 45
+    },
+    {
+     "text": "Mario Danelo extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "9:28",
+     "home": 21,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Troy Van Blarco kickoff for 61 yards returned by David Grimes for 21 yards to the NDame 25.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "9:24",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "ndame drive: 8 plays 69 yards, 03:42 ndame fumb, 3:42",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "9:24",
+    "yardLine": 25,
+    "text": "ND 25"
+   },
+   "plays": [
+    {
+     "text": "Brady Quinn pass complete to Jeff Samardzija for 7 yards to the NDame 32.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "8:42",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Travis Thomas rush for 1 yard to the NDame 33.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:27",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Brady Quinn rush for 5 yards to the NDame 38 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:33",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Brady Quinn pass incomplete to John Carlson.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "7:28",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Darius Walker rush for a loss of 3 yards to the NDame 36.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:23",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "87"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Brady Quinn pass complete to Jeff Samardzija for 15 yards to the USC 49 for a 1ST down.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "7:03",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "87"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Travis Thomas rush for 1 yard to the USC 48.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:40",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Notre Dame penalty 5 yard false start accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "6:06",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brady Quinn pass complete to Anthony Fasano for 26 yards, fumbled at the USC 6, forced by Darnell Bing, recovered by Keith Rivers at the USC 6, tackled by Darnell Bing.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "5:42",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "87"
+     },
+     "yards": 26
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 6 plays 7 yards, 02:31 usc punt, 2:31",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "5:42",
+    "yardLine": 96,
+    "text": "USC 4"
+   },
+   "plays": [
+    {
+     "text": "Reggie Bush rush for 8 yards to the USC 14.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:27",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 94,
+      "yardsToEndzone": 94,
+      "team": "30"
+     },
+     "yards": 8
+    },
+    {
+     "text": "LenDale White rush for 1 yard to the USC 15.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:56",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "30"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Reggie Bush rush for 2 yards to the USC 17 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:30",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Dwayne Jarrett.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "4:09",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "LenDale White rush for a loss of 4 yards to the USC 13.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:48",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "30"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Dwayne Jarrett.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "3:21",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 87,
+      "yardsToEndzone": 87,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tom Malone punt for 41 yards downed at the NDame 46.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "3:11",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 14,
+      "yardLine": 87,
+      "yardsToEndzone": 87,
+      "team": "30"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "ndame drive: 8 plays 40 yards, 03:21 ndame fg, 3:21",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "3:11",
+    "yardLine": 46,
+    "text": "ND 46"
+   },
+   "plays": [
+    {
+     "text": "Darius Walker rush for 4 yards to the 50 yard line.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:00",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Darius Walker rush for 2 yards to the USC 48.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:01",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Brady Quinn pass complete to Maurice Stovall for 6 yards to the USC 42 for a 1ST down.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "1:38",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Brady Quinn pass complete to Anthony Fasano for 22 yards to the USC 21 for a 1ST down.",
+     "type": "Pass",
+     "period": 3,
+     "clock": "1:10",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "87"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Brady Quinn rush for 4 yards to the USC 17.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:48",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Travis Thomas rush for 3 yards to the USC 14.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:40",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Brady Quinn pass incomplete to Jeff Samardzija.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "14:51",
+     "home": 21,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "DJ Fitzpatrick 32 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "14:50",
+     "home": 24,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "87"
+     },
+     "yards": 32
+    },
+    {
+     "text": "DJ Fitzpatrick kickoff for 61 yards returned by Reggie Bush for 28 yards to the NDame 32, Usc penalty 25 yard illegal block accepted.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "14:50",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 28
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 4 plays -4 yards, 01:19 usc punt, 1:19",
+   "result": "Punt",
+   "start": {
+    "period": 0,
+    "clock": null,
+    "yardLine": 0,
+    "text": "ND 0"
+   },
+   "plays": [
+    {
+     "text": "Reggie Bush rush for 31 yards to the NDame 38, Usc penalty 34 yard holding accepted.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:32",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 93,
+      "yardsToEndzone": 93,
+      "team": "30"
+     },
+     "yards": 31
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Dwayne Jarrett.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "14:27",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 13,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Reggie Bush rush for a loss of 1 yard to the USC 3.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:49",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "30"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Matt Leinart pass incomplete.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "13:35",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 97,
+      "yardsToEndzone": 97,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tom Malone punt for 53 yards, returned by Tom Zbikowski for 13 yards to the NDame 43, Notre Dame penalty 23 yard illegal block accepted.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "13:22",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 14,
+      "yardLine": 97,
+      "yardsToEndzone": 97,
+      "team": "30"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "ndame drive: 12 plays 48 yards, 05:54 ndame fga, 5:54",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 4,
+    "clock": "13:22",
+    "yardLine": 35,
+    "text": "ND 35"
+   },
+   "plays": [
+    {
+     "text": "Darius Walker rush for 1 yard to the NDame 36.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:48",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "David Grimes rush for 8 yards to the NDame 44.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:17",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "87"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Brady Quinn rush for 2 yards to the NDame 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:53",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Travis Thomas rush for 6 yards to the USC 48.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:26",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Travis Thomas rush for 4 yards to the USC 44 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:18",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Travis Thomas rush for 2 yards to the USC 42.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:36",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Brady Quinn rush for a loss of 3 yards to the USC 45.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:36",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "87"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Brady Quinn pass complete to Darius Walker for 25 yards to the USC 20 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "9:13",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "87"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Darius Walker rush for 3 yards to the USC 17.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:43",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Travis Thomas rush for no gain to the USC 17.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:07",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brady Quinn pass incomplete to Asaph Schwapp.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "7:33",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "DJ Fitzpatrick 34 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 4,
+     "clock": "7:28",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "87"
+     },
+     "yards": 34
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 10 plays 80 yards, 02:19 usc td, 2:19",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "7:28",
+    "yardLine": 73,
+    "text": "USC 27"
+   },
+   "plays": [
+    {
+     "text": "Matt Leinart pass complete to Steve Smith for 12 yards to the USC 32 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "7:22",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "30"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Steve Smith.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "7:16",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Reggie Bush.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "7:12",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass complete to Dwayne Jarrett for 12 yards to the USC 44 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "7:07",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "30"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Reggie Bush rush for 22 yards to the NDame 34 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:00",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "30"
+     },
+     "yards": 22
+    },
+    {
+     "text": "LenDale White rush for 4 yards to the NDame 30.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:45",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "30"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Matt Leinart pass complete to Chris McFoy for 12 yards to the NDame 18 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "6:16",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "30"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Reggie Bush rush for a loss of 3 yards to the NDame 21.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:03",
+     "home": 24,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "30"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Matt Leinart rush for 3 yards to the NDame 18 for a 1ST down, Notre Dame penalty 9 yard personal foul accepted.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:21",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 21,
+      "yardsToEndzone": 21,
+      "team": "30"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Reggie Bush rush for 9 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:09",
+     "home": 24,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "30"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Mario Danelo extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "5:09",
+     "home": 24,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Troy Van Blarco kickoff for 65 yards returned by Brandon Harris for 13 yards to the NDame 13.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "5:04",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "ndame drive: 8 plays 87 yards, 03:00 ndame td, 3:00",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "5:04",
+    "yardLine": 13,
+    "text": "ND 13"
+   },
+   "plays": [
+    {
+     "text": "Brady Quinn pass complete to Jeff Samardzija for 18 yards to the NDame 31 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "4:59",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "87"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Brady Quinn pass complete to Jeff Samardzija for 14 yards to the NDame 45 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "4:39",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "87"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Brady Quinn pass complete to Maurice Stovall for 15 yards to the USC 40 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "4:32",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "87"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Brady Quinn pass complete to Anthony Fasano for 6 yards to the USC 34.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "3:40",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Darius Walker rush for 5 yards to the USC 29 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:20",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Darius Walker rush for 20 yards to the USC 9 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:52",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "87"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Darius Walker rush for 4 yards to the USC 5.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:42",
+     "home": 24,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Brady Quinn rush for 5 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:04",
+     "home": 30,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "DJ Fitzpatrick extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "2:04",
+     "home": 31,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "DJ Fitzpatrick kickoff for 59 yards returned by Reggie Bush for 18 yards to the USC 24.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "1:58",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 18
+    }
+   ]
+  },
+  {
+   "team": "30",
+   "description": "usc drive: 9 plays 75 yards, 01:55 usc td, 1:55",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "1:58",
+    "yardLine": 76,
+    "text": "USC 24"
+   },
+   "plays": [
+    {
+     "text": "Matt Leinart pass incomplete to Dwayne Jarrett.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "1:54",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart sacked by Trevor Laws at the USC 15 for a loss of 10 yards.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "1:44",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout Usc, clock 01:44.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:44",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 20,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass complete to Reggie Bush for 12 yards to the USC 27.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "1:32",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 20,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "30"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Timeout Usc, clock 01:32.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:32",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Matt Leinart pass complete to Dwayne Jarrett for 61 yards to the NDame 13 for a 1ST down.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "1:14",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "30"
+     },
+     "yards": 61
+    },
+    {
+     "text": "Matt Leinart pass incomplete to Steve Smith.",
+     "type": "Pass",
+     "period": 4,
+     "clock": "1:02",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Reggie Bush rush for 6 yards to the NDame 7.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:36",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "30"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Reggie Bush rush for 5 yards to the NDame 2 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:23",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "30"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Matt Leinart rush for 1 yard to the NDame 1.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:07",
+     "home": 31,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "30"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Matt Leinart rush for 1 yard for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:03",
+     "home": 31,
+     "away": 34,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "30"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Usc penalty 15 yard unsportsmanlike conduct accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:03",
+     "home": 31,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mario Danelo extra point MISSED.",
+     "type": "Extra Point Missed",
+     "period": 4,
+     "clock": "0:03",
+     "home": 31,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "30"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Troy Van Blarco kickoff for 42 yards returned by Tom Zbikowski for 3 yards to the NDame 18, lateral to Maurice Crum for a loss of 2 yards.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:00",
+     "home": 31,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "30"
+     },
+     "yards": 3
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "30": [],
+  "87": []
+ }
+}

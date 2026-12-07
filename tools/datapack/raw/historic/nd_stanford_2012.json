@@ -1,0 +1,5022 @@
+{
+ "id": "nd_stanford_2012",
+ "event": "322870087",
+ "date": "2012-10-13T19:30Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "87",
+   "homeAway": "home",
+   "score": "20",
+   "team": "Notre Dame Fighting Irish"
+  },
+  {
+   "id": "24",
+   "homeAway": "away",
+   "score": "13",
+   "team": "Stanford Cardinal"
+  }
+ ],
+ "venue": "Notre Dame Stadium",
+ "attendance": 80975,
+ "boxscore": [
+  {
+   "team": {
+    "id": "24",
+    "uid": "s:20~l:23~t:24",
+    "slug": "stanford-cardinal",
+    "location": "Stanford",
+    "name": "Cardinal",
+    "abbreviation": "STAN",
+    "displayName": "Stanford Cardinal",
+    "shortDisplayName": "Stanford",
+    "color": "8c1515",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/24.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Stanford Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480259",
+        "uid": "s:20~l:23~a:480259",
+        "guid": "ea5cecf1-566a-1bf6-17c7-0c08869c8924",
+        "firstName": "Josh",
+        "lastName": "Nunes",
+        "displayName": "Josh Nunes",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480259/josh-nunes",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "12/25",
+        "125",
+        "5.0",
+        "0",
+        "2",
+        "45.4"
+       ]
+      }
+     ],
+     "totals": [
+      "12/25",
+      "125",
+      "5.0",
+      "0",
+      "2",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Stanford Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "482574",
+        "uid": "s:20~l:23~a:482574",
+        "guid": "714d4c92-b108-109f-0a72-544d76923b1b",
+        "firstName": "Stepfan",
+        "lastName": "Taylor",
+        "displayName": "Stepfan Taylor",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482574/stepfan-taylor",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "28",
+        "102",
+        "3.6",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "501548",
+        "uid": "s:20~l:23~a:501548",
+        "guid": "adbbaa0a-7ca9-f49a-b6d4-430a402bffb1",
+        "firstName": "Anthony",
+        "lastName": "Wilkerson",
+        "displayName": "Anthony Wilkerson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501548/anthony-wilkerson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "12",
+        "4.0",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "511943",
+        "uid": "s:20~l:23~a:511943",
+        "guid": "f76b51f6-d8b7-9f6d-c0e6-69c8d6312c88",
+        "firstName": "Kelsey",
+        "lastName": "Young",
+        "displayName": "Kelsey Young",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/511943/kelsey-young",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "11",
+        "5.5",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480259",
+        "uid": "s:20~l:23~a:480259",
+        "guid": "ea5cecf1-566a-1bf6-17c7-0c08869c8924",
+        "firstName": "Josh",
+        "lastName": "Nunes",
+        "displayName": "Josh Nunes",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480259/josh-nunes",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "10",
+        "5.0",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "511941",
+        "uid": "s:20~l:23~a:511941",
+        "guid": "d282dcaa-75ad-2364-70dd-270e66eec4ab",
+        "firstName": "Remound",
+        "lastName": "Wright",
+        "displayName": "Remound Wright",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/511941/remound-wright",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "7",
+        "3.5",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "482589",
+        "uid": "s:20~l:23~a:482589",
+        "guid": "6e16834f-07b7-5108-7e51-7e489bb3df1d",
+        "firstName": "Ryan",
+        "lastName": "Hewitt",
+        "displayName": "Ryan Hewitt",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482589/ryan-hewitt",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "505319",
+        "uid": "s:20~l:23~a:505319",
+        "guid": "733e9e0a-ec9d-26cf-387e-099f2dac0bd8",
+        "firstName": "Ricky",
+        "lastName": "Seale",
+        "displayName": "Ricky Seale",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/505319/ricky-seale",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "0",
+        "2"
+       ]
+      }
+     ],
+     "totals": [
+      "40",
+      "147",
+      "3.7",
+      "0",
+      "13"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Stanford Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "482590",
+        "uid": "s:20~l:23~a:482590",
+        "guid": "34bf2037-ed92-60b5-3855-20a3971b837c",
+        "firstName": "Zach",
+        "lastName": "Ertz",
+        "displayName": "Zach Ertz",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482590/zach-ertz",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "55",
+        "13.8",
+        "0",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "482563",
+        "uid": "s:20~l:23~a:482563",
+        "guid": "0ac8814d-515f-1a78-ab20-b7cf69e3e8e1",
+        "firstName": "Drew",
+        "lastName": "Terrell",
+        "displayName": "Drew Terrell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482563/drew-terrell",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "37",
+        "12.3",
+        "0",
+        "17"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "482574",
+        "uid": "s:20~l:23~a:482574",
+        "guid": "714d4c92-b108-109f-0a72-544d76923b1b",
+        "firstName": "Stepfan",
+        "lastName": "Taylor",
+        "displayName": "Stepfan Taylor",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482574/stepfan-taylor",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "22",
+        "5.5",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "511943",
+        "uid": "s:20~l:23~a:511943",
+        "guid": "f76b51f6-d8b7-9f6d-c0e6-69c8d6312c88",
+        "firstName": "Kelsey",
+        "lastName": "Young",
+        "displayName": "Kelsey Young",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/511943/kelsey-young",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "11",
+        "11.0",
+        "0",
+        "11"
+       ]
+      }
+     ],
+     "totals": [
+      "12",
+      "125",
+      "10.4",
+      "0",
+      "22"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Stanford Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Stanford Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Stanford Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "482563",
+        "uid": "s:20~l:23~a:482563",
+        "guid": "0ac8814d-515f-1a78-ab20-b7cf69e3e8e1",
+        "firstName": "Drew",
+        "lastName": "Terrell",
+        "displayName": "Drew Terrell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482563/drew-terrell",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "24",
+        "8.0",
+        "13",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "24",
+      "8.0",
+      "13",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Stanford Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "505326",
+        "uid": "s:20~l:23~a:505326",
+        "guid": "3455b9d9-e30e-0e79-8554-32e6c75472f0",
+        "firstName": "Jordan",
+        "lastName": "Williamson",
+        "displayName": "Jordan Williamson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/505326/jordan-williamson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2/3",
+        "66.7",
+        "48",
+        "1/1",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "2/3",
+      "66.7",
+      "48",
+      "1/1",
+      "7"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Stanford Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "380497",
+        "uid": "s:20~l:23~a:380497",
+        "guid": "87e5576c-9543-a990-d082-f09260ed4092",
+        "firstName": "Daniel",
+        "lastName": "Zychlinski",
+        "displayName": "Daniel Zychlinski",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/380497/daniel-zychlinski",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "274",
+        "45.7",
+        "0",
+        "0",
+        "57"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "274",
+      "45.7",
+      "0",
+      "0",
+      "57"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "87",
+    "uid": "s:20~l:23~t:87",
+    "slug": "notre-dame-fighting-irish",
+    "location": "Notre Dame",
+    "name": "Fighting Irish",
+    "abbreviation": "ND",
+    "displayName": "Notre Dame Fighting Irish",
+    "shortDisplayName": "Notre Dame",
+    "color": "062340",
+    "alternateColor": "c99700",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/87.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Notre Dame Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "515409",
+        "uid": "s:20~l:23~a:515409",
+        "guid": "0467fbf0-baec-23b1-7116-f4bb4b877719",
+        "firstName": "Everett",
+        "lastName": "Golson",
+        "displayName": "Everett Golson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/515409/everett-golson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "12/24",
+        "141",
+        "5.9",
+        "1",
+        "0",
+        "38.3"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "500923",
+        "uid": "s:20~l:23~a:500923",
+        "guid": "4a0f0415-9c6b-fe5f-9b6a-1c378848ac64",
+        "firstName": "Thomas",
+        "lastName": "Rees",
+        "displayName": "Thomas Rees",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/500923/thomas-rees",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4/4",
+        "43",
+        "10.8",
+        "1",
+        "0",
+        "100.0"
+       ]
+      }
+     ],
+     "totals": [
+      "16/28",
+      "184",
+      "6.6",
+      "2",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Notre Dame Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480250",
+        "uid": "s:20~l:23~a:480250",
+        "guid": "5b815863-f169-62a6-c768-e881441b4c6e",
+        "firstName": "Cierre",
+        "lastName": "Wood",
+        "displayName": "Cierre Wood",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480250/cierre-wood",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "12",
+        "66",
+        "5.5",
+        "0",
+        "17"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "483393",
+        "uid": "s:20~l:23~a:483393",
+        "guid": "f64bfa73-e79e-e0c7-a888-93abfa1c4e9f",
+        "firstName": "Theo",
+        "lastName": "Riddick",
+        "displayName": "Theo Riddick",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483393/theo-riddick",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "12",
+        "45",
+        "3.8",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "515409",
+        "uid": "s:20~l:23~a:515409",
+        "guid": "0467fbf0-baec-23b1-7116-f4bb4b877719",
+        "firstName": "Everett",
+        "lastName": "Golson",
+        "displayName": "Everett Golson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/515409/everett-golson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "15",
+        "41",
+        "2.7",
+        "0",
+        "23"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "517604",
+        "uid": "s:20~l:23~a:517604",
+        "guid": "9a9e6e1d-92f1-add6-610d-99a8129adf93",
+        "firstName": "George",
+        "lastName": "Atkinson III",
+        "displayName": "George Atkinson III",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517604/george-atkinson-iii",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "21",
+        "7.0",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "500923",
+        "uid": "s:20~l:23~a:500923",
+        "guid": "4a0f0415-9c6b-fe5f-9b6a-1c378848ac64",
+        "firstName": "Thomas",
+        "lastName": "Rees",
+        "displayName": "Thomas Rees",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/500923/thomas-rees",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "-7",
+        "-7.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "483401",
+        "uid": "s:20~l:23~a:483401",
+        "guid": "4a7634a3-ca80-1494-aff5-2bf8af09b88f",
+        "firstName": "Ben",
+        "lastName": "Turk",
+        "displayName": "Ben Turk",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483401/ben-turk",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "-16",
+        "-16.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "44",
+      "150",
+      "3.4",
+      "0",
+      "23"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Notre Dame Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "483387",
+        "uid": "s:20~l:23~a:483387",
+        "guid": "8c0bd272-15fe-85ac-3ee8-1a4dece7d3da",
+        "firstName": "Tyler",
+        "lastName": "Eifert",
+        "displayName": "Tyler Eifert",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483387/tyler-eifert",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "57",
+        "14.3",
+        "1",
+        "24"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "500915",
+        "uid": "s:20~l:23~a:500915",
+        "guid": "260b811b-5b74-0715-f368-769a96e3fdd6",
+        "firstName": "TJ",
+        "lastName": "Jones",
+        "displayName": "TJ Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/500915/tj-jones",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "52",
+        "13.0",
+        "1",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "483393",
+        "uid": "s:20~l:23~a:483393",
+        "guid": "f64bfa73-e79e-e0c7-a888-93abfa1c4e9f",
+        "firstName": "Theo",
+        "lastName": "Riddick",
+        "displayName": "Theo Riddick",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483393/theo-riddick",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "38",
+        "12.7",
+        "0",
+        "23"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "517610",
+        "uid": "s:20~l:23~a:517610",
+        "guid": "881c66c3-8d36-e507-fc4b-76a0b8b6ad03",
+        "firstName": "DaVaris",
+        "lastName": "Daniels",
+        "displayName": "DaVaris Daniels",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517610/davaris-daniels",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "24",
+        "12.0",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "500929",
+        "uid": "s:20~l:23~a:500929",
+        "guid": "7ac4b5c1-6067-d5b4-ec18-f1a6efa4cc4a",
+        "firstName": "Daniel",
+        "lastName": "Smith",
+        "displayName": "Daniel Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/500929/daniel-smith",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "8",
+        "8.0",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "483400",
+        "uid": "s:20~l:23~a:483400",
+        "guid": "6ad33208-6a14-f4b8-d8d1-295abe72ba3f",
+        "firstName": "Robby",
+        "lastName": "Toma",
+        "displayName": "Robby Toma",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483400/robby-toma",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "517604",
+        "uid": "s:20~l:23~a:517604",
+        "guid": "9a9e6e1d-92f1-add6-610d-99a8129adf93",
+        "firstName": "George",
+        "lastName": "Atkinson III",
+        "displayName": "George Atkinson III",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517604/george-atkinson-iii",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "16",
+      "184",
+      "11.5",
+      "2",
+      "24"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Notre Dame Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "517611",
+        "uid": "s:20~l:23~a:517611",
+        "guid": "25f00a10-f1c3-8fc5-1eb0-a37893164591",
+        "firstName": "Matthias",
+        "lastName": "Farley",
+        "displayName": "Matthias Farley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517611/matthias-farley",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "49",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "500914",
+        "uid": "s:20~l:23~a:500914",
+        "guid": "338bcfde-aa5d-a776-ad29-891b5e25eed8",
+        "firstName": "Bennett",
+        "lastName": "Jackson",
+        "displayName": "Bennett Jackson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/500914/bennett-jackson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "49",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Notre Dame Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "517604",
+        "uid": "s:20~l:23~a:517604",
+        "guid": "9a9e6e1d-92f1-add6-610d-99a8129adf93",
+        "firstName": "George",
+        "lastName": "Atkinson III",
+        "displayName": "George Atkinson III",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517604/george-atkinson-iii",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "36",
+        "18.0",
+        "23",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "36",
+      "18.0",
+      "23",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Notre Dame Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "535956",
+        "uid": "s:20~l:23~a:535956",
+        "guid": "d3ae79c8-2453-f448-1357-0fff0c937b78",
+        "firstName": "DaVonte'",
+        "lastName": "Neal",
+        "displayName": "DaVonte' Neal",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/535956/davonte-neal",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "9",
+        "4.5",
+        "8",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "9",
+      "4.5",
+      "8",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Notre Dame Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "515407",
+        "uid": "s:20~l:23~a:515407",
+        "guid": "39dc0bc5-1345-420d-a639-aed2e3fda707",
+        "firstName": "Kyle",
+        "lastName": "Brindza",
+        "displayName": "Kyle Brindza",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/515407/kyle-brindza",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "29",
+        "2/2",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "29",
+      "2/2",
+      "8"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Notre Dame Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "483401",
+        "uid": "s:20~l:23~a:483401",
+        "guid": "4a7634a3-ca80-1494-aff5-2bf8af09b88f",
+        "firstName": "Ben",
+        "lastName": "Turk",
+        "displayName": "Ben Turk",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483401/ben-turk",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "206",
+        "41.2",
+        "0",
+        "0",
+        "46"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "206",
+      "41.2",
+      "0",
+      "0",
+      "46"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "24",
+   "description": "stanford drive: 3 plays 7 yards, 01:27 stanford punt, 1:27",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "STAN 25"
+   },
+   "plays": [
+    {
+     "text": "Stepfan Taylor rush for 3 yards to the Stanf 28.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "24"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Anthony Wilkerson rush for 4 yards to the Stanf 32.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "24"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Josh Nunes pass incomplete to Zach Ertz.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "13:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Daniel Zychlinski punt for 42 yards, fair catch by Davonte' Neal at the NDame 26.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "13:33",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "24"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 8 plays 21 yards, 03:24 notredame fumb, 3:24",
+   "result": "Fumble",
+   "start": {
+    "period": 1,
+    "clock": "13:33",
+    "yardLine": 26,
+    "text": "ND 26"
+   },
+   "plays": [
+    {
+     "text": "NOTRE DAME penalty 5 yard False Start on Braxston Cave accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "13:33",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Everett Golson pass complete to Tyler Eifert for 9 yards to the NDame 30.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "13:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "87"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Cierre Wood rush for 5 yards to the NDame 35.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:42",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Everett Golson rush for 2 yards to the NDame 37 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Cierre Wood rush for 3 yards to the NDame 40.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Everett Golson pass complete to George Atkinson III for no gain to the NDame 40.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "11:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Everett Golson pass complete to TJ Jones for 11 yards to the Stanf 49 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "11:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "87"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Everett Golson pass incomplete to TJ Jones.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "10:09",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Everett Golson rush for a loss of 4 yards, fumbled, recovered by Stanf Usua Amanam at the NDame 47.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:09",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "87"
+     },
+     "yards": -4
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 5 plays 27 yards, 02:27 stanford int, 2:27",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "10:09",
+    "yardLine": 53,
+    "text": "STAN 47"
+   },
+   "plays": [
+    {
+     "text": "Stepfan Taylor rush for 6 yards to the NDame 41.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:05",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "24"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Josh Nunes pass complete to Zach Ertz for 14 yards to the NDame 27 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "9:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "24"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Remound Wright rush for 6 yards to the NDame 21.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "24"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Stepfan Taylor rush for 1 yard to the NDame 20.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:05",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 21,
+      "yardsToEndzone": 21,
+      "team": "24"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 7:48.",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "7:48",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Josh Nunes pass intercepted by Bennett Jackson at the NDame 1, returned for no gain to the NDame 1.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "7:42",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "24"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 3 plays 8 yards, 01:29 notredame punt, 1:29",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "7:42",
+    "yardLine": 1,
+    "text": "ND 1"
+   },
+   "plays": [
+    {
+     "text": "Theo Riddick rush for 5 yards to the NDame 6.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 1,
+      "yardsToEndzone": 99,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Everett Golson rush for 3 yards to the NDame 9.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Everett Golson pass incomplete to Robby Toma.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 9,
+      "yardsToEndzone": 91,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ben Turk punt for 43 yards, fair catch by Drew Terrell at the Stanf 48.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "6:13",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 9,
+      "yardsToEndzone": 91,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 3 plays -2 yards, 02:24 stanford punt, 2:24",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "6:13",
+    "yardLine": 53,
+    "text": "STAN 47"
+   },
+   "plays": [
+    {
+     "text": "Ryan Hewitt rush for 5 yards to the NDame 47.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "24"
+     },
+     "yards": 5
+    },
+    {
+     "text": "STANFORD penalty 5 yard False Start on Khalil Wilkes accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "5:28",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "STANFORD penalty 10 yard Holding on Cameron Fleming accepted, no play.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "5:07",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kelsey Young rush for 8 yards to the Stanf 46.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:10",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 20,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "24"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Josh Nunes pass incomplete to Jamal-Rashad Patterson.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "3:57",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Daniel Zychlinski punt for 54 yards for a touchback.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "3:49",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 12,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "24"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 3 plays 4 yards, 01:29 notredame punt, 1:29",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "3:49",
+    "yardLine": 20,
+    "text": "ND 20"
+   },
+   "plays": [
+    {
+     "text": "Cierre Wood rush for 5 yards to the NDame 25.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:37",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Theo Riddick rush for a loss of 1 yard to the NDame 24.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Everett Golson pass incomplete to DaVaris Daniels.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "2:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ben Turk punt for 44 yards, returned by Drew Terrell for 5 yards to the Stanf 37.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "2:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "87"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 2 plays 5 yards, 00:53 stanford int, 0:53",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "2:20",
+    "yardLine": 64,
+    "text": "STAN 36"
+   },
+   "plays": [
+    {
+     "text": "Stepfan Taylor rush for 5 yards to the Stanf 42.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:10",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "24"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Josh Nunes pass intercepted by Matthias Farley at the NDame 35, returned for 49 yards to the Stanf 16.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "1:27",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "24"
+     },
+     "yards": 49
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 4 plays 4 yards, 00:51 notredame fg, 0:51",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 1,
+    "clock": "1:27",
+    "yardLine": 16,
+    "text": "ND 16"
+   },
+   "plays": [
+    {
+     "text": "Everett Golson pass incomplete to Theo Riddick.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "1:22",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Theo Riddick rush for 4 yards to the Stanf 12.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Everett Golson pass incomplete to TJ Jones.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "0:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Brindza 29 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "0:36",
+     "home": 3,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "87"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Kyle Brindza kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "0:36",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 11 plays 67 yards, 05:50 stanford fga, 5:50",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 1,
+    "clock": "0:36",
+    "yardLine": 75,
+    "text": "STAN 25"
+   },
+   "plays": [
+    {
+     "text": "Stepfan Taylor rush for 4 yards to the Stanf 29.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:00",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "24"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Remound Wright rush for 1 yard to the Stanf 30.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "15:00",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "24"
+     },
+     "yards": 1
+    },
+    {
+     "text": "NOTRE DAME penalty 15 yard Roughing Passer on Stephon Tuitt accepted, no play.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "14:07",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kelsey Young rush for 3 yards to the Stanf 48.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:00",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "24"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Stepfan Taylor rush for 3 yards to the NDame 49.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:55",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "24"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout STANFORD, clock 12:48.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "12:48",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Josh Nunes pass complete to Zach Ertz for 22 yards to the NDame 27 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:40",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "24"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Stepfan Taylor rush for 8 yards to the NDame 19.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:27",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "24"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Stepfan Taylor rush for 1 yard to the NDame 18.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:15",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "24"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout STANFORD, clock 11:34.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "11:34",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stepfan Taylor rush for 6 yards to the NDame 12 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:30",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "24"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Stepfan Taylor rush for 3 yards to the NDame 9.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:25",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "24"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Josh Nunes pass incomplete to Ryan Hewitt.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:00",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Josh Nunes pass complete to Stepfan Taylor for 1 yard to the NDame 8.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "10:00",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "24"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jordan Williamson 25 yard field goal BLOCKED.",
+     "type": "Field Goal Missed",
+     "period": 2,
+     "clock": "9:46",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "24"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 4 plays 13 yards, 01:54 notredame punt, 1:54",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "9:46",
+    "yardLine": 20,
+    "text": "ND 20"
+   },
+   "plays": [
+    {
+     "text": "Everett Golson pass complete to Tyler Eifert for 13 yards to the NDame 33 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:19",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "87"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 9:18.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "9:18",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Everett Golson pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:15",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "George Atkinson III rush for 5 yards to the NDame 38.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:00",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Everett Golson rush for a loss of 5 yards, fumbled, recovered by NDame Theo Riddick at the NDame 33.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:30",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "87"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Ben Turk punt for 46 yards, returned by Drew Terrell for 13 yards to the Stanf 34.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "7:52",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "87"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 3 plays 5 yards, 00:57 stanford punt, 0:57",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "7:52",
+    "yardLine": 66,
+    "text": "STAN 34"
+   },
+   "plays": [
+    {
+     "text": "Stepfan Taylor rush for 5 yards to the Stanf 39.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:45",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "24"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Josh Nunes pass incomplete to Drew Terrell.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:15",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Josh Nunes pass incomplete to Levine Toilolo.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:07",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Daniel Zychlinski punt for 42 yards, returned by Davonte' Neal for 1 yard to the NDame 10, NOTRE DAME penalty 10 yard Illegal Block accepted.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "6:55",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "24"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 3 plays -10 yards, 00:49 notredame fumb, 0:49",
+   "result": "Fumble",
+   "start": {
+    "period": 2,
+    "clock": "6:55",
+    "yardLine": 10,
+    "text": "ND 10"
+   },
+   "plays": [
+    {
+     "text": "Everett Golson sacked by A.J. Tarpley for a loss of 6 yards to the NDame 4.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "6:15",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 10,
+      "yardsToEndzone": 90,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Everett Golson pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "6:11",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 16,
+      "yardLine": 4,
+      "yardsToEndzone": 96,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan Williamson kickoff for 65 yards returned by George Atkinson III for 23 yards to the NDame 13, NOTRE DAME penalty 10 yard Holding accepted.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "6:06",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "24"
+     },
+     "yards": 23
+    },
+    {
+     "text": "Jordan Williamson extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "6:06",
+     "home": 3,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Everett Golson sacked by Ben Gardner for a loss of 4 yards, fumbled, forced by Ben Gardner, recovered by Stanf Chase Thomas in the endzone for a TOUCHDOWN.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "6:06",
+     "home": 3,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 16,
+      "yardLine": 4,
+      "yardsToEndzone": 96,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 11 plays 61 yards, 04:32 notredame fumb, 4:32",
+   "result": "Fumble",
+   "start": {
+    "period": 2,
+    "clock": "6:06",
+    "yardLine": 13,
+    "text": "ND 13"
+   },
+   "plays": [
+    {
+     "text": "Theo Riddick rush for 12 yards to the NDame 25 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:45",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "87"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Everett Golson pass complete to TJ Jones for 20 yards to the NDame 45 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "5:13",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Everett Golson pass incomplete to Theo Riddick.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "5:00",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Everett Golson rush for 23 yards to the Stanf 32 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:45",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "87"
+     },
+     "yards": 23
+    },
+    {
+     "text": "Everett Golson pass incomplete to DaVaris Daniels.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "4:15",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Everett Golson pass complete to Daniel Smith for 8 yards to the Stanf 24.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "4:00",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "87"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Everett Golson rush for 8 yards to the Stanf 16 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:00",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "87"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Theo Riddick rush for 2 yards to the Stanf 14.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:45",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Theo Riddick rush for 4 yards to the Stanf 10.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:15",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Everett Golson pass incomplete to Robby Toma.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:38",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ben Turk rush for a loss of 16 yards, fumbled, recovered by NDame Ben Turk at the Stanf 26.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:34",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "87"
+     },
+     "yards": -16
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 7 plays 44 yards, 01:34 stanford end half, 1:34",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "1:34",
+    "yardLine": 74,
+    "text": "STAN 26"
+   },
+   "plays": [
+    {
+     "text": "Josh Nunes pass complete to Drew Terrell for 12 yards to the Stanf 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:30",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "24"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Josh Nunes pass complete to Stepfan Taylor for 14 yards to the NDame 48 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:07",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "24"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Josh Nunes pass complete to Zach Ertz for 7 yards to the NDame 41.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:50",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "24"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Stepfan Taylor rush for 3 yards to the NDame 38 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:45",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "24"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Josh Nunes pass incomplete to Stepfan Taylor.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:26",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Josh Nunes pass complete to Drew Terrell for 8 yards to the NDame 30.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:10",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "24"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Timeout STANFORD, clock 0:03.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:03",
+     "home": 3,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan Williamson 48 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "0:00",
+     "home": 3,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "24"
+     },
+     "yards": 48
+    },
+    {
+     "text": "Jordan Williamson kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "24"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 3 plays 2 yards, 01:01 notredame punt, 1:01",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 25,
+    "text": "ND 25"
+   },
+   "plays": [
+    {
+     "text": "Everett Golson pass complete to Theo Riddick for a loss of 1 yard to the NDame 24.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "14:54",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Everett Golson pass incomplete to Theo Riddick.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "14:30",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Everett Golson rush for 3 yards to the NDame 27.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:20",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Ben Turk punt for 37 yards, returned by Drew Terrell for 6 yards to the Stanf 42.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "13:59",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "87"
+     },
+     "yards": 6
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 3 plays 1 yard, 02:18 stanford punt, 2:18",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "13:59",
+    "yardLine": 58,
+    "text": "STAN 42"
+   },
+   "plays": [
+    {
+     "text": "STANFORD penalty 10 yard Holding accepted, no play.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "13:38",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stepfan Taylor rush for 13 yards to the Stanf 45.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:23",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 20,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "24"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Stepfan Taylor rush for 1 yard to the Stanf 46.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:00",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "24"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Daniel Zychlinski punt for 57 yards for a touchback.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "11:41",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Josh Nunes sacked by Stephon Tuitt and Kapron Lewis-Moore for a loss of 3 yards to the Stanf 43.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "12:55",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "24"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 3 plays -1 yard, 02:14 notredame punt, 2:14",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "11:41",
+    "yardLine": 20,
+    "text": "ND 20"
+   },
+   "plays": [
+    {
+     "text": "Everett Golson rush for 2 yards to the NDame 22.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:05",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Theo Riddick rush for 4 yards to the NDame 19.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:00",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Everett Golson sacked by Shayne Skov and Trent Murphy for a loss of 7 yards to the NDame 15.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "11:05",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ben Turk punt for 36 yards, downed at the Stanf 45.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "9:27",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 3 plays 6 yards, 01:22 stanford punt, 1:22",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "9:27",
+    "yardLine": 55,
+    "text": "STAN 45"
+   },
+   "plays": [
+    {
+     "text": "Stepfan Taylor rush for 4 yards to the Stanf 49.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:00",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "24"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Ricky Seale rush for 2 yards to the NDame 49.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:45",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "24"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Josh Nunes pass incomplete to Stepfan Taylor.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:13",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Daniel Zychlinski punt for 37 yards, punt out-of-bounds at the NDame 12.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "8:05",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "24"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 8 plays 51 yards, 03:33 notredame fumb, 3:33",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "8:05",
+    "yardLine": 12,
+    "text": "ND 12"
+   },
+   "plays": [
+    {
+     "text": "Everett Golson pass complete to Robby Toma for 5 yards to the NDame 17.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "8:00",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 12,
+      "yardsToEndzone": 88,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Cierre Wood rush for 7 yards to the NDame 24 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:15",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "87"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Everett Golson pass incomplete to Tyler Eifert.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "6:55",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Everett Golson pass complete to DaVaris Daniels for 15 yards to the NDame 39 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "6:40",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "87"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Cierre Wood rush for 13 yards to the Stanf 48 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:32",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "87"
+     },
+     "yards": 13
+    },
+    {
+     "text": "George Atkinson III rush for 8 yards to the Stanf 40.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:15",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "87"
+     },
+     "yards": 8
+    },
+    {
+     "text": "George Atkinson III rush for 8 yards to the Stanf 32 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:30",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "87"
+     },
+     "yards": 8
+    },
+    {
+     "text": "NOTRE DAME penalty 5 yard False Start on Chris Watt accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "5:20",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Everett Golson rush for 20 yards, fumbled, recovered by Stanf Ben Gardner at the Stanf 17.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:32",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "87"
+     },
+     "yards": 20
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 3 plays 2 yards, 00:59 stanford punt, 0:59",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "4:32",
+    "yardLine": 83,
+    "text": "STAN 17"
+   },
+   "plays": [
+    {
+     "text": "Josh Nunes pass incomplete to Drew Terrell.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:28",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stepfan Taylor rush for 2 yards to the Stanf 19.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:15",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "24"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Josh Nunes pass incomplete to Zach Ertz.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "3:45",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Daniel Zychlinski punt for 41 yards, returned by Davonte' Neal for 8 yards to the NDame 48.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "3:33",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "24"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 8 plays 52 yards, 04:18 notredame td, 4:18",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "3:33",
+    "yardLine": 48,
+    "text": "ND 48"
+   },
+   "plays": [
+    {
+     "text": "Everett Golson rush for 1 yard to the NDame 49.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:20",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Cierre Wood rush for 1 yard to the 50 yard line.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:45",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Everett Golson pass complete to Theo Riddick for 23 yards to the Stanf 27 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "2:00",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "87"
+     },
+     "yards": 23
+    },
+    {
+     "text": "Theo Riddick rush for 6 yards to the Stanf 21.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:38",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Cierre Wood rush for 5 yards to the Stanf 16 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:15",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "NOTRE DAME penalty 5 yard False Start on Mike Golic Jr. accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "1:08",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cierre Wood rush for 1 yard to the Stanf 20.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:15",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "NOTRE DAME penalty 5 yard False Start on Mike Golic Jr. accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "0:00",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Everett Golson rush for 1 yard to the Stanf 24.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:50",
+     "home": 3,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 19,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Everett Golson pass complete to Tyler Eifert for 24 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "14:15",
+     "home": 9,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 18,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "87"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Kyle Brindza extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "14:15",
+     "home": 10,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Brindza kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "14:15",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 16 plays 68 yards, 08:03 stanford fg, 8:03",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 4,
+    "clock": "14:15",
+    "yardLine": 75,
+    "text": "STAN 25"
+   },
+   "plays": [
+    {
+     "text": "Josh Nunes pass complete to Kelsey Young for 11 yards to the Stanf 36 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "13:45",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "24"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Anthony Wilkerson rush for 3 yards to the Stanf 39.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:40",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "24"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Josh Nunes pass incomplete to Zach Ertz.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "13:21",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Josh Nunes pass complete to Zach Ertz for 12 yards to the NDame 49 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "13:15",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "24"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Stepfan Taylor rush for 1 yard to the NDame 48.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:35",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "24"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Josh Nunes pass incomplete to Levine Toilolo.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "12:00",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Josh Nunes pass complete to Drew Terrell for 17 yards to the NDame 34 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "11:45",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "24"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Stepfan Taylor rush for 2 yards to the NDame 32.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:15",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "24"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Stepfan Taylor rush for 8 yards to the NDame 24 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:00",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "24"
+     },
+     "yards": 8
+    },
+    {
+     "text": "STANFORD penalty 10 yard Holding accepted, no play.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "10:05",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Anthony Wilkerson rush for 5 yards to the NDame 29.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:30",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 20,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "24"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Josh Nunes pass complete to Stepfan Taylor for 12 yards to the NDame 17.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "9:00",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "24"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Stepfan Taylor rush for 6 yards to the NDame 11 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:50",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "24"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Stepfan Taylor rush for 1 yard to the NDame 10.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:40",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "24"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Stepfan Taylor rush for 7 yards to the NDame 3.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:15",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "24"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Stepfan Taylor rush for a loss of 7 yards to the NDame 10.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:00",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "24"
+     },
+     "yards": -7
+    },
+    {
+     "text": "Jordan Williamson 27 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "6:12",
+     "home": 10,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "24"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Jordan Williamson kickoff for 62 yards returned by George Atkinson III for 13 yards to the NDame 16.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "6:12",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "24"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 12 plays 79 yards, 05:52 notredame fg, 5:52",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 4,
+    "clock": "6:12",
+    "yardLine": 16,
+    "text": "ND 16"
+   },
+   "plays": [
+    {
+     "text": "Cierre Wood rush for 17 yards to the NDame 33 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:00",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 84,
+      "team": "87"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Cierre Wood rush for 5 yards to the NDame 38.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:45",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Cierre Wood rush for 1 yard to the NDame 39.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:00",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Everett Golson pass complete to TJ Jones for 14 yards to the Stanf 47 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "4:40",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "87"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Everett Golson rush for 4 yards to the Stanf 34, STANFORD penalty 15 yard Personal Foul accepted for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:20",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 16,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Theo Riddick rush for 4 yards to the NDame 47, NOTRE DAME penalty 10 yard Illegal Block accepted.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:34",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Theo Riddick rush for no gain to the Stanf 34.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:30",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "NOTRE DAME penalty 5 yard False Start on Mike Golic Jr. accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "2:24",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass complete to Tyler Eifert for 11 yards to the Stanf 28.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:50",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "87"
+     },
+     "yards": 11
+    },
+    {
+     "text": "STANFORD penalty 15 yard Pass Interference on Terrence Brown accepted, no play.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "1:14",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cierre Wood rush for 3 yards to the Stanf 10.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:00",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Theo Riddick rush for 5 yards to the Stanf 5.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:45",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 0:33.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:33",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Theo Riddick rush for no gain to the Stanf 5.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:22",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout STANFORD, clock 0:21.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:21",
+     "home": 10,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyle Brindza 22 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "0:20",
+     "home": 13,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "87"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Kyle Brindza kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:20",
+     "home": 13,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "24",
+   "description": "stanford drive: 1 play -2 yards, 00:20 stanford end half, 0:20",
+   "result": "End of Half",
+   "start": {
+    "period": 4,
+    "clock": "0:20",
+    "yardLine": 75,
+    "text": "STAN 25"
+   },
+   "plays": [
+    {
+     "text": "Team rush for a loss of 2 yards to the Stanf 23.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:00",
+     "home": 13,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "24"
+     },
+     "yards": -2
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 4 plays 25 yards, 00:00 notredame td",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 5,
+    "clock": "15:00",
+    "yardLine": 25,
+    "text": "ND 25"
+   },
+   "plays": [
+    {
+     "text": "Tommy Rees sacked by Trent Murphy for a loss of 7 yards to the Stanf 32.",
+     "type": "Sack",
+     "period": 5,
+     "clock": "15:00",
+     "home": 13,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tommy Rees pass complete to DaVaris Daniels for 9 yards to the Stanf 23.",
+     "type": "Pass Completion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 13,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "87"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Tommy Rees pass complete to Theo Riddick for 16 yards to the Stanf 7 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 13,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "87"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Tommy Rees pass complete to TJ Jones for 7 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 19,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "87"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Kyle Brindza extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 5,
+     "clock": "15:00",
+     "home": 20,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "notredame drive: 7 plays 24 yards,  notredame ",
+   "result": null,
+   "start": {
+    "period": 5,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "STAN 25"
+   },
+   "plays": [
+    {
+     "text": "Josh Nunes pass complete to Stepfan Taylor for a loss of 5 yards to the NDame 30.",
+     "type": "Pass Completion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "24"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Josh Nunes rush for 13 yards to the NDame 17.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "24"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Timeout STANFORD, clock 15:00.",
+     "type": "Timeout",
+     "period": 5,
+     "clock": "15:00",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stepfan Taylor rush for 13 yards to the NDame 4 for a 1ST down.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "24"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Stepfan Taylor rush for 1 yard to the NDame 3.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "24"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Stepfan Taylor rush for 2 yards to the NDame 1.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "24"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Stepfan Taylor rush for no gain to the NDame 1.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "24"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Stepfan Taylor rush for no gain to the NDame 1.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 20,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "24"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "87": [],
+  "24": []
+ }
+}

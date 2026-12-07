@@ -1,0 +1,5309 @@
+{
+ "id": "dicker_2018",
+ "event": "401013067",
+ "date": "2018-10-06T16:00Z",
+ "neutral": true,
+ "competitors": [
+  {
+   "id": "201",
+   "homeAway": "home",
+   "score": "45",
+   "team": "Oklahoma Sooners"
+  },
+  {
+   "id": "251",
+   "homeAway": "away",
+   "score": "48",
+   "team": "Texas Longhorns"
+  }
+ ],
+ "venue": "Cotton Bowl",
+ "attendance": 92300,
+ "boxscore": [
+  {
+   "team": {
+    "id": "251",
+    "uid": "s:20~l:23~t:251",
+    "slug": "texas-longhorns",
+    "location": "Texas",
+    "name": "Longhorns",
+    "abbreviation": "TEX",
+    "displayName": "Texas Longhorns",
+    "shortDisplayName": "Texas",
+    "color": "EE7524",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Texas Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4241820",
+        "uid": "s:20~l:23~a:4241820",
+        "guid": "3b64457b-6f8b-08c7-dec6-3ec959e25e92",
+        "firstName": "Sam",
+        "lastName": "Ehlinger",
+        "displayName": "Sam Ehlinger",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241820/sam-ehlinger",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241820.png",
+         "alt": "Sam Ehlinger"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "24/35",
+        "314",
+        "9.0",
+        "2",
+        "0",
+        "82.3"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4039057",
+        "uid": "s:20~l:23~a:4039057",
+        "guid": "a427fd34-58c6-bda0-8a03-9d58a5b0e704",
+        "firstName": "Lil'Jordan",
+        "lastName": "Humphrey",
+        "displayName": "Lil'Jordan Humphrey",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4039057/liljordan-humphrey",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4039057.png",
+         "alt": "Lil'Jordan Humphrey"
+        },
+        "jersey": "84"
+       },
+       "stats": [
+        "2/2",
+        "10",
+        "5.0",
+        "1",
+        "0",
+        "97.9"
+       ]
+      }
+     ],
+     "totals": [
+      "26/37",
+      "324",
+      "8.8",
+      "3",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Texas Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4362087",
+        "uid": "s:20~l:23~a:4362087",
+        "guid": "64d337e8-e943-2c0c-4809-867b51c5b7ae",
+        "firstName": "Keaontay",
+        "lastName": "Ingram",
+        "displayName": "Keaontay Ingram",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4362087/keaontay-ingram",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4362087.png",
+         "alt": "Keaontay Ingram"
+        },
+        "jersey": "26"
+       },
+       "stats": [
+        "13",
+        "86",
+        "6.6",
+        "0",
+        "31"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241820",
+        "uid": "s:20~l:23~a:4241820",
+        "guid": "3b64457b-6f8b-08c7-dec6-3ec959e25e92",
+        "firstName": "Sam",
+        "lastName": "Ehlinger",
+        "displayName": "Sam Ehlinger",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241820/sam-ehlinger",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241820.png",
+         "alt": "Sam Ehlinger"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "19",
+        "72",
+        "3.8",
+        "3",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3127200",
+        "uid": "s:20~l:23~a:3127200",
+        "guid": "d9c304b7-241d-7dd2-ac4b-cb4bd5f857b1",
+        "firstName": "Tre",
+        "lastName": "Watson",
+        "displayName": "Tre Watson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3127200/tre-watson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "5"
+       },
+       "stats": [
+        "6",
+        "19",
+        "3.2",
+        "0",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "38",
+      "177",
+      "4.7",
+      "3",
+      "31"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Texas Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4039057",
+        "uid": "s:20~l:23~a:4039057",
+        "guid": "a427fd34-58c6-bda0-8a03-9d58a5b0e704",
+        "firstName": "Lil'Jordan",
+        "lastName": "Humphrey",
+        "displayName": "Lil'Jordan Humphrey",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4039057/liljordan-humphrey",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4039057.png",
+         "alt": "Lil'Jordan Humphrey"
+        },
+        "jersey": "84"
+       },
+       "stats": [
+        "9",
+        "133",
+        "14.8",
+        "1",
+        "29"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4039043",
+        "uid": "s:20~l:23~a:4039043",
+        "guid": "e066f984-4f23-97f7-ef1e-8dd52da38b4d",
+        "firstName": "Collin",
+        "lastName": "Johnson",
+        "displayName": "Collin Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4039043/collin-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4039043.png",
+         "alt": "Collin Johnson"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "6",
+        "81",
+        "13.5",
+        "1",
+        "36"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4039050",
+        "uid": "s:20~l:23~a:4039050",
+        "guid": "440b5040-a233-6a40-6e44-4a088d5dcb9b",
+        "firstName": "Devin",
+        "lastName": "Duvernay",
+        "displayName": "Devin Duvernay",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4039050/devin-duvernay",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4039050.png",
+         "alt": "Devin Duvernay"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "3",
+        "34",
+        "11.3",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3127200",
+        "uid": "s:20~l:23~a:3127200",
+        "guid": "d9c304b7-241d-7dd2-ac4b-cb4bd5f857b1",
+        "firstName": "Tre",
+        "lastName": "Watson",
+        "displayName": "Tre Watson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3127200/tre-watson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "5"
+       },
+       "stats": [
+        "3",
+        "30",
+        "10.0",
+        "1",
+        "28"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3125107",
+        "uid": "s:20~l:23~a:3125107",
+        "guid": "98770993-e401-8c9c-9b5c-a2d66a0b8764",
+        "firstName": "Andrew",
+        "lastName": "Beck",
+        "displayName": "Andrew Beck",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3125107/andrew-beck",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3125107.png",
+         "alt": "Andrew Beck"
+        },
+        "jersey": "47"
+       },
+       "stats": [
+        "3",
+        "29",
+        "9.7",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3929844",
+        "uid": "s:20~l:23~a:3929844",
+        "guid": "fcb38c7b-7aef-bb93-e2a0-5a5a7a038a67",
+        "firstName": "John",
+        "lastName": "Burt",
+        "displayName": "John Burt",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3929844/john-burt",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3929844.png",
+         "alt": "John Burt"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "1",
+        "9",
+        "9.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241820",
+        "uid": "s:20~l:23~a:4241820",
+        "guid": "3b64457b-6f8b-08c7-dec6-3ec959e25e92",
+        "firstName": "Sam",
+        "lastName": "Ehlinger",
+        "displayName": "Sam Ehlinger",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241820/sam-ehlinger",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241820.png",
+         "alt": "Sam Ehlinger"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "1",
+        "8",
+        "8.0",
+        "0",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "26",
+      "324",
+      "12.5",
+      "3",
+      "36"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Texas Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3929860",
+        "uid": "s:20~l:23~a:3929860",
+        "guid": "711063b2-61a1-521e-517f-a1cd63ca8958",
+        "firstName": "Breckyn",
+        "lastName": "Hager",
+        "displayName": "Breckyn Hager",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3929860/breckyn-hager",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3929860.png",
+         "alt": "Breckyn Hager"
+        },
+        "jersey": "44"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4259349",
+        "uid": "s:20~l:23~a:4259349",
+        "guid": "be8e9703-dbb7-6116-f434-768645449bc3",
+        "firstName": "Gary",
+        "lastName": "Johnson",
+        "displayName": "Gary Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4259349/gary-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4259349.png",
+         "alt": "Gary Johnson"
+        },
+        "jersey": "33"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "0",
+      "0",
+      "2"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Texas Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4039059",
+        "uid": "s:20~l:23~a:4039059",
+        "guid": "ae9d5ad4-f516-5bb3-4bda-e1544d766125",
+        "firstName": "Brandon",
+        "lastName": "Jones",
+        "displayName": "Brandon Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4039059/brandon-jones",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4039059.png",
+         "alt": "Brandon Jones"
+        },
+        "jersey": "19"
+       },
+       "stats": [
+        "1",
+        "19",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "19",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Texas Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Texas Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4362082",
+        "uid": "s:20~l:23~a:4362082",
+        "guid": "e25c6afa-d175-03f9-e935-8a8f55fa9000",
+        "firstName": "D'Shawn",
+        "lastName": "Jamison",
+        "displayName": "D'Shawn Jamison",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4362082/dshawn-jamison",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4362082.png",
+         "alt": "D'Shawn Jamison"
+        },
+        "jersey": "17"
+       },
+       "stats": [
+        "1",
+        "-1",
+        "-1.0",
+        "-1",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "-1",
+      "-1.0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Texas Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4362081",
+        "uid": "s:20~l:23~a:4362081",
+        "guid": "95bcfbce-0656-189a-21e9-5550b3d70ce6",
+        "firstName": "Cameron",
+        "lastName": "Dicker",
+        "displayName": "Cameron Dicker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4362081/cameron-dicker",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4362081.png",
+         "alt": "Cameron Dicker"
+        },
+        "jersey": "17"
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "44",
+        "6/6",
+        "12"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "44",
+      "6/6",
+      "12"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Texas Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4362078",
+        "uid": "s:20~l:23~a:4362078",
+        "guid": "9b56b40d-9628-10af-af4a-fb2c97f2b088",
+        "firstName": "Ryan",
+        "lastName": "Bujcevski",
+        "displayName": "Ryan Bujcevski",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4362078/ryan-bujcevski",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4362078.png",
+         "alt": "Ryan Bujcevski"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "4",
+        "145",
+        "36.3",
+        "0",
+        "0",
+        "45"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "145",
+      "36.3",
+      "0",
+      "0",
+      "45"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "201",
+    "uid": "s:20~l:23~t:201",
+    "slug": "oklahoma-sooners",
+    "location": "Oklahoma",
+    "name": "Sooners",
+    "abbreviation": "OKLA",
+    "displayName": "Oklahoma Sooners",
+    "shortDisplayName": "Oklahoma",
+    "color": "7b0000",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Oklahoma Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3917315",
+        "uid": "s:20~l:23~a:3917315",
+        "guid": "9bef707d-d33f-266b-3020-81900d735915",
+        "firstName": "Kyler",
+        "lastName": "Murray",
+        "displayName": "Kyler Murray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3917315/kyler-murray",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3917315.png",
+         "alt": "Kyler Murray"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "19/26",
+        "304",
+        "11.7",
+        "4",
+        "1",
+        "93.5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4037642",
+        "uid": "s:20~l:23~a:4037642",
+        "guid": "3db65447-60d9-3cfb-0238-74129a3852fa",
+        "firstName": "Austin",
+        "lastName": "Kendall",
+        "displayName": "Austin Kendall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4037642/austin-kendall",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4037642.png",
+         "alt": "Austin Kendall"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "1/1",
+        "6",
+        "6.0",
+        "0",
+        "0",
+        "63.9"
+       ]
+      }
+     ],
+     "totals": [
+      "20/27",
+      "310",
+      "11.5",
+      "4",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Oklahoma Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3917315",
+        "uid": "s:20~l:23~a:3917315",
+        "guid": "9bef707d-d33f-266b-3020-81900d735915",
+        "firstName": "Kyler",
+        "lastName": "Murray",
+        "displayName": "Kyler Murray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3917315/kyler-murray",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3917315.png",
+         "alt": "Kyler Murray"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "11",
+        "92",
+        "8.4",
+        "1",
+        "67"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241401",
+        "uid": "s:20~l:23~a:4241401",
+        "guid": "463c03c0-95ec-a7b7-6900-71a295abb4a9",
+        "firstName": "Trey",
+        "lastName": "Sermon",
+        "displayName": "Trey Sermon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241401/trey-sermon",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241401.png",
+         "alt": "Trey Sermon"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "9",
+        "54",
+        "6.0",
+        "1",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241403",
+        "uid": "s:20~l:23~a:4241403",
+        "guid": "39508265-7e10-69ef-1cc5-dd6c455f1a5a",
+        "firstName": "Marcelias",
+        "lastName": "Sutton",
+        "displayName": "Marcelias Sutton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241403/marcelias-sutton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241403.png",
+         "alt": "Marcelias Sutton"
+        },
+        "jersey": "21"
+       },
+       "stats": [
+        "8",
+        "42",
+        "5.3",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241371",
+        "uid": "s:20~l:23~a:4241371",
+        "guid": "128ba147-9393-2d7c-eb1f-61b9076bea2a",
+        "firstName": "Kennedy",
+        "lastName": "Brooks",
+        "displayName": "Kennedy Brooks",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241371/kennedy-brooks",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241371.png",
+         "alt": "Kennedy Brooks"
+        },
+        "jersey": "26"
+       },
+       "stats": [
+        "3",
+        "34",
+        "11.3",
+        "0",
+        "19"
+       ]
+      }
+     ],
+     "totals": [
+      "31",
+      "222",
+      "7.2",
+      "2",
+      "67"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Oklahoma Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4241372",
+        "uid": "s:20~l:23~a:4241372",
+        "guid": "e69daeb0-d5d8-fa4b-6561-c2a6e2587612",
+        "firstName": "Hollywood",
+        "lastName": "Brown",
+        "displayName": "Hollywood Brown",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241372/hollywood-brown",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241372.png",
+         "alt": "Hollywood Brown"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "9",
+        "131",
+        "14.6",
+        "2",
+        "77"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241389",
+        "uid": "s:20~l:23~a:4241389",
+        "guid": "2994891b-8927-33cb-6999-e809560d0545",
+        "firstName": "CeeDee",
+        "lastName": "Lamb",
+        "displayName": "CeeDee Lamb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241389/ceedee-lamb",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241389.png",
+         "alt": "CeeDee Lamb"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "6",
+        "75",
+        "12.5",
+        "1",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241401",
+        "uid": "s:20~l:23~a:4241401",
+        "guid": "463c03c0-95ec-a7b7-6900-71a295abb4a9",
+        "firstName": "Trey",
+        "lastName": "Sermon",
+        "displayName": "Trey Sermon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241401/trey-sermon",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241401.png",
+         "alt": "Trey Sermon"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "2",
+        "63",
+        "31.5",
+        "0",
+        "35"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3921729",
+        "uid": "s:20~l:23~a:3921729",
+        "guid": "54c1e7b9-9b90-8401-c7ae-3de80b9c6ef6",
+        "firstName": "Lee",
+        "lastName": "Morris",
+        "displayName": "Lee Morris",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3921729/lee-morris",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3921729.png",
+         "alt": "Lee Morris"
+        },
+        "jersey": "84"
+       },
+       "stats": [
+        "2",
+        "33",
+        "16.5",
+        "1",
+        "19"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3116384",
+        "uid": "s:20~l:23~a:3116384",
+        "guid": "67826649-bc89-569a-503b-a92c51bbae59",
+        "firstName": "Carson",
+        "lastName": "Meier",
+        "displayName": "Carson Meier",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3116384/carson-meier",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3116384.png",
+         "alt": "Carson Meier"
+        },
+        "jersey": "45"
+       },
+       "stats": [
+        "1",
+        "18",
+        "18.0",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3708008",
+        "uid": "s:20~l:23~a:3708008",
+        "guid": "5ecf0c47-543a-3c18-fcc0-931d5ce0fcab",
+        "firstName": "A.D.",
+        "lastName": "Miller",
+        "displayName": "A.D. Miller",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3708008/ad-miller",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3708008.png",
+         "alt": "A.D. Miller"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "0",
+        "-10",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "20",
+      "310",
+      "15.5",
+      "4",
+      "77"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Oklahoma Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3708008",
+        "uid": "s:20~l:23~a:3708008",
+        "guid": "5ecf0c47-543a-3c18-fcc0-931d5ce0fcab",
+        "firstName": "A.D.",
+        "lastName": "Miller",
+        "displayName": "A.D. Miller",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3708008/ad-miller",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3708008.png",
+         "alt": "A.D. Miller"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3917315",
+        "uid": "s:20~l:23~a:3917315",
+        "guid": "9bef707d-d33f-266b-3020-81900d735915",
+        "firstName": "Kyler",
+        "lastName": "Murray",
+        "displayName": "Kyler Murray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3917315/kyler-murray",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3917315.png",
+         "alt": "Kyler Murray"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "2",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Oklahoma Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Oklahoma Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4241373",
+        "uid": "s:20~l:23~a:4241373",
+        "guid": "25a9d17f-9686-76eb-dce4-df44459a8cb7",
+        "firstName": "Tre",
+        "lastName": "Brown",
+        "displayName": "Tre Brown",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241373/tre-brown",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241373.png",
+         "alt": "Tre Brown"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "3",
+        "71",
+        "23.7",
+        "32",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "71",
+      "23.7",
+      "32",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Oklahoma Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4241389",
+        "uid": "s:20~l:23~a:4241389",
+        "guid": "2994891b-8927-33cb-6999-e809560d0545",
+        "firstName": "CeeDee",
+        "lastName": "Lamb",
+        "displayName": "CeeDee Lamb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241389/ceedee-lamb",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241389.png",
+         "alt": "CeeDee Lamb"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "7",
+        "7.0",
+        "7",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "7",
+      "7.0",
+      "7",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Oklahoma Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3821683",
+        "uid": "s:20~l:23~a:3821683",
+        "guid": "ff1e314f-68e5-f3c4-ea36-aa455dcd75f5",
+        "firstName": "Austin",
+        "lastName": "Seibert",
+        "displayName": "Austin Seibert",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3821683/austin-seibert",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3821683.png",
+         "alt": "Austin Seibert"
+        },
+        "jersey": "43"
+       },
+       "stats": [
+        "1/1",
+        "100.0",
+        "32",
+        "6/6",
+        "9"
+       ]
+      }
+     ],
+     "totals": [
+      "1/1",
+      "100.0",
+      "32",
+      "6/6",
+      "9"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Oklahoma Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3821683",
+        "uid": "s:20~l:23~a:3821683",
+        "guid": "ff1e314f-68e5-f3c4-ea36-aa455dcd75f5",
+        "firstName": "Austin",
+        "lastName": "Seibert",
+        "displayName": "Austin Seibert",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3821683/austin-seibert",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3821683.png",
+         "alt": "Austin Seibert"
+        },
+        "jersey": "43"
+       },
+       "stats": [
+        "3",
+        "139",
+        "46.3",
+        "0",
+        "0",
+        "54"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "139",
+      "46.3",
+      "0",
+      "0",
+      "54"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "201",
+   "description": "6 plays, 65 yards, 2:40",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 35,
+    "text": "OU 35"
+   },
+   "plays": [
+    {
+     "text": "Cameron Dicker kickoff for 62 yds , Tre Brown return for 32 yds to the Okla 35",
+     "type": "Kickoff Return (Offense)",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Kyler Murray run for 9 yds to the Okla 44",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:46",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Kyler Murray pass complete to Marquise Brown for 16 yds to the Texas 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:16",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "201"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Trey Sermon run for 12 yds to the Texas 28 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:43",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "201"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Kyler Murray pass incomplete to Grant Calcaterra, broken up by Kris Boyd",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "13:06",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 0,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyler Murray pass complete to Trey Sermon for 24 yds to the Texas 4 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "12:56",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "201"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Marquise Brown 4 Yd pass from Kyler Murray (Austin Seibert Kick)",
+     "type": "Passing Touchdown",
+     "period": 1,
+     "clock": "12:20",
+     "home": 7,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "201"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "5 plays, 75 yards, 2:06",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "12:20",
+    "yardLine": 75,
+    "text": "TEX 25"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "12:20",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TEXAS Penalty, Delay of Game (-5 Yards) to the Texas 20",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "12:20",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Sam Ehlinger run for 6 yds to the Texas 26",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:11",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "251"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Lil'Jordan Humphrey for 29 yds to the Okla 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "11:42",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "251"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Collin Johnson for 36 yds to the Okla 9 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "11:25",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "251"
+     },
+     "yards": 36
+    },
+    {
+     "text": "Tre Watson run for 4 yds to the Okla 5",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:01",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Ehlinger, Sam rush for 1 yard to the OKLAHOMA4, PENALTY TEXAS illegal formation 5 yards to the OKLAHOMA10, NO PLAY.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "10:31",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "251"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Ehlinger, Sam pass incomplete to Johnson, Collin, PENALTY OKLAHOMA pass interference (Motley, Parnell) 8 yards to the OKLAHOMA2, NO PLAY, 1ST DOWN TEXAS.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "10:18",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "251"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Collin Johnson 2 Yd pass from Lil'Jordan Humphrey (Cameron Dicker Kick)",
+     "type": "Passing Touchdown",
+     "period": 1,
+     "clock": "10:14",
+     "home": 7,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "251"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "4 plays, 16 yards, 2:17",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "10:14",
+    "yardLine": 25,
+    "text": "OU 25"
+   },
+   "plays": [
+    {
+     "text": "Cameron Dicker kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "10:14",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trey Sermon run for 3 yds to the Okla 28",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:07",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "201"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Kyler Murray pass complete to CeeDee Lamb for 26 yds to the Texas 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "9:33",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "201"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Murray, Kyler pass complete to Lamb, CeeDee for 14 yards to the TEXAS32, PENALTY OKLAHOMA holding (Ford, Cody) 10 yards to the OKLAHOMA44, NO PLAY.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "9:04",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "201"
+     },
+     "yards": -10
+    },
+    {
+     "text": "Kyler Murray pass complete to Marquise Brown for a loss of 3 yards to the Okla 41",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "8:37",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 20,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "201"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Kyler Murray pass intercepted Brandon Jones return for 19 yds to the OKLAHOMA 40 OKLAHOMA Penalty, Personal Foul (Kyler Murray) to the Okla 29",
+     "type": "Pass Interception Return",
+     "period": 1,
+     "clock": "7:57",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 23,
+      "yardLine": 44,
+      "yardsToEndzone": 59,
+      "team": "201"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "4 plays, 2 yards, 1:59",
+   "result": "Field Goal",
+   "start": {
+    "period": 1,
+    "clock": "7:57",
+    "yardLine": 29,
+    "text": "OU 29"
+   },
+   "plays": [
+    {
+     "text": "Sam Ehlinger run for no gain to the Okla 29",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:47",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Keaontay Ingram run for a loss of 1 yard to the Okla 30",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:05",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "251"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Devin Duvernay for 3 yds to the Okla 27",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "6:31",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "251"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Cameron Dicker 44 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "5:58",
+     "home": 7,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "251"
+     },
+     "yards": 44
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "11 plays, 60 yards, 6:02",
+   "result": "Field Goal",
+   "start": {
+    "period": 1,
+    "clock": "5:58",
+    "yardLine": 25,
+    "text": "OU 25"
+   },
+   "plays": [
+    {
+     "text": "Cameron Dicker kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "5:58",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trey Sermon run for 1 yd to the Okla 26",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:48",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "201"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Kyler Murray run for 11 yds to the Okla 37 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:03",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "201"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Marcelias Sutton run for 4 yds to the Okla 41",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:31",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "201"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Kyler Murray pass complete to CeeDee Lamb for 10 yds to the Texas 49 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "3:53",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "201"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Kyler Murray pass complete to Lee Morris for 14 yds to the Texas 35 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "3:20",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "201"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Marcelias Sutton run for 5 yds to the Texas 30",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:54",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "201"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Marcelias Sutton run for 7 yds to the Texas 23 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:12",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "201"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Marcelias Sutton run for 6 yds to the Texas 17",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:30",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "201"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Marcelias Sutton run for 3 yds to the Texas 14",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:55",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "201"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Marcelias Sutton run for a loss of 1 yard to the Texas 15",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:17",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "201"
+     },
+     "yards": -1
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 14,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Austin Seibert 32 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "14:56",
+     "home": 10,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "201"
+     },
+     "yards": 32
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "10 plays, 75 yards, 4:38",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "14:56",
+    "yardLine": 75,
+    "text": "TEX 25"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "14:56",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tre Watson run for 4 yds to the Texas 29",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:47",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Sam Ehlinger run for 7 yds to the Texas 36 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:11",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Devin Duvernay for 13 yds to the Texas 49 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "13:35",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "251"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Lil'Jordan Humphrey for 7 yds to the Okla 44",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "13:18",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Lil'Jordan Humphrey for 5 yds to the Okla 39 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "12:56",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Ehlinger, Sam rush for 9 yards to the OKLAHOMA30, PENALTY TEXAS holding (Shackelford, Zach) 10 yards to the OKLAHOMA49, NO PLAY.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "12:26",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "251"
+     },
+     "yards": -10
+    },
+    {
+     "text": "Sam Ehlinger run for no gain to the Okla 49",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:01",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 20,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger pass incomplete to Lil'Jordan Humphrey",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:20",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 20,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Andrew Beck for 18 yds to the Okla 31",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "11:07",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 20,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "251"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 10:55",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "10:55",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Tre Watson for 3 yds to the Okla 28 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:49",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "251"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Tre Watson 28 Yd pass from Sam Ehlinger (Cameron Dicker Kick)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "10:18",
+     "home": 10,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "251"
+     },
+     "yards": 28
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "3 plays, -4 yards, 2:04",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "10:18",
+    "yardLine": 25,
+    "text": "OU 25"
+   },
+   "plays": [
+    {
+     "text": "Cameron Dicker kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "10:18",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyler Murray sacked by Charles Omenihu for a loss of 10 yards to the Okla 15",
+     "type": "Sack",
+     "period": 2,
+     "clock": "10:09",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "201"
+     },
+     "yards": -10
+    },
+    {
+     "text": "Kyler Murray run for a loss of 1 yard to the Okla 14",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:33",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 20,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "201"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Kyler Murray run for 7 yds to the Okla 21",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:51",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 21,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "201"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Austin Seibert punt for 54 yds, downed at the Texas 25",
+     "type": "Punt",
+     "period": 2,
+     "clock": "8:14",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 14,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "201"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "8 plays, 75 yards, 3:02",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "8:14",
+    "yardLine": 75,
+    "text": "TEX 25"
+   },
+   "plays": [
+    {
+     "text": "Sam Ehlinger run for 14 yds to the Texas 39 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:07",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Keaontay Ingram run for 4 yds to the Texas 43",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:40",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Keaontay Ingram run for 7 yds to the 50 yard line for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:11",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Keaontay Ingram run for 14 yds to the Okla 36 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:32",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "251"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Sam Ehlinger pass incomplete to Devin Duvernay",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "6:00",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Collin Johnson for 19 yds to the Okla 17 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "5:53",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "251"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Lil'Jordan Humphrey pass complete to Sam Ehlinger for 8 yds to the Okla 9",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "5:25",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "251"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Sam Ehlinger 9 Yd Run (Cameron Dicker Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "5:12",
+     "home": 10,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "251"
+     },
+     "yards": 9
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "11 plays, 82 yards, 4:44",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "5:12",
+    "yardLine": 18,
+    "text": "OU 18"
+   },
+   "plays": [
+    {
+     "text": "Cameron Dicker kickoff for 59 yds , Tre Brown return for 22 yds to the OKLAHOMA 43 OKLAHOMA Penalty, Offensive Holding (Lee Morris) to the Okla 18",
+     "type": "Kickoff Return (Offense)",
+     "period": 2,
+     "clock": "5:12",
+     "home": 10,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 28,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Kyler Murray pass complete to Carson Meier for 18 yds to the Okla 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "4:55",
+     "home": 10,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "201"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Kyler Murray pass complete to Marquise Brown for 9 yds to the Okla 45",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "4:41",
+     "home": 10,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "201"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Kennedy Brooks run for 19 yds to the Texas 36 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:15",
+     "home": 10,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "201"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Kennedy Brooks run for 7 yds to the Texas 29",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:39",
+     "home": 10,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "201"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Kyler Murray pass incomplete to CeeDee Lamb",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "3:05",
+     "home": 10,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 03:05",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "3:05",
+     "home": 10,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyler Murray pass incomplete to CeeDee Lamb",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "3:03",
+     "home": 10,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 03:03",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "3:03",
+     "home": 10,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyler Murray pass complete to CeeDee Lamb for 12 yds to the Texas 17 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:55",
+     "home": 10,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "201"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Trey Sermon run for 2 yds to the Texas 15",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:19",
+     "home": 10,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "201"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Kyler Murray run for 6 yds to the Texas 9",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:38",
+     "home": 10,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "201"
+     },
+     "yards": 6
+    },
+    {
+     "text": "OKLAHOMA Penalty, Delay of Game (-5 Yards) to the Texas 14",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "1:00",
+     "home": 10,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 91,
+      "yardsToEndzone": 0,
+      "team": "201"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Timeout TEXAS, clock 00:58",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:58",
+     "home": 10,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyler Murray run for 9 yds to the Texas 5 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:52",
+     "home": 10,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "201"
+     },
+     "yards": 9
+    },
+    {
+     "text": "CeeDee Lamb 5 Yd pass from Kyler Murray (Austin Seibert Kick)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "0:28",
+     "home": 17,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "201"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "1 play, 2 yards, 0:28",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:28",
+    "yardLine": 75,
+    "text": "TEX 25"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "0:28",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tre Watson run for 2 yds to the Texas 27",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:16",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "11 plays, 75 yards, 4:34",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "TEX 25"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Keaontay Ingram run for 5 yds to the Texas 30",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:51",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Collin Johnson for 4 yds to the Texas 34",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "14:26",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Keaontay Ingram run for 31 yds to the Okla 35 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:09",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "251"
+     },
+     "yards": 31
+    },
+    {
+     "text": "Sam Ehlinger run for 1 yd to the Okla 34",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:52",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "251"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Sam Ehlinger sacked by Curtis Bolton for a loss of 12 yards to the Okla 46",
+     "type": "Sack",
+     "period": 3,
+     "clock": "13:07",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "251"
+     },
+     "yards": -12
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Lil'Jordan Humphrey for 19 yds to the Okla 27",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "12:21",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 21,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "251"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 12:09",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "12:09",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger run for 7 yds to the Okla 20 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:04",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Sam Ehlinger pass incomplete to Devin Duvernay",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "11:37",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger run for no gain to the Okla 20",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:29",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Lil'Jordan Humphrey for 15 yds to the Okla 5 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "10:45",
+     "home": 17,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "251"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Sam Ehlinger 5 Yd Run (Cameron Dicker Kick)",
+     "type": "Rushing Touchdown",
+     "period": 3,
+     "clock": "10:26",
+     "home": 17,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "251"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "3 plays, 83 yards, 1:11",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "10:26",
+    "yardLine": 17,
+    "text": "OU 17"
+   },
+   "plays": [
+    {
+     "text": "Cameron Dicker kickoff for 65 yds , Tre Brown return for 17 yds to the Okla 17",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "10:26",
+     "home": 17,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Trey Sermon run for a loss of 1 yard to the Okla 16",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:13",
+     "home": 17,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "201"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Kyler Murray run for 7 yds to the Okla 23",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:39",
+     "home": 17,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 16,
+      "yardsToEndzone": 84,
+      "team": "201"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Marquise Brown 77 Yd pass from Kyler Murray (Austin Seibert Kick)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "9:15",
+     "home": 24,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "201"
+     },
+     "yards": 77
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "3 plays, 2 yards, 0:46",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "9:15",
+    "yardLine": 75,
+    "text": "TEX 25"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "9:15",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tre Watson run for 2 yds to the Texas 27",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:00",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Sam Ehlinger pass incomplete to Andrew Beck",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:41",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger pass incomplete to Devin Duvernay",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:35",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Bujcevski punt for 45 yds, fair catch by CeeDee Lamb at the Okla 28",
+     "type": "Punt",
+     "period": 3,
+     "clock": "8:29",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "1 play, -5 yards, 0:09",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "8:29",
+    "yardLine": 28,
+    "text": "OU 28"
+   },
+   "plays": [
+    {
+     "text": "Kyler Murray run for a loss of 5 yards to the Okla 23 Kyler Murray fumbled, recovered by Texas Breckyn Hager",
+     "type": "Fumble Recovery (Opponent)",
+     "period": 3,
+     "clock": "8:20",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "201"
+     },
+     "yards": -5
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "5 plays, 23 yards, 1:59",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "8:20",
+    "yardLine": 23,
+    "text": "OU 23"
+   },
+   "plays": [
+    {
+     "text": "Keaontay Ingram run for 4 yds to the Okla 19",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:11",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Keaontay Ingram run for 2 yds to the Okla 17",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:35",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Collin Johnson for 10 yds to the Okla 7 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "6:57",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "251"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Sam Ehlinger run for 5 yds to the Okla 2",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:29",
+     "home": 24,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Sam Ehlinger 2 Yd Run (Cameron Dicker Kick)",
+     "type": "Rushing Touchdown",
+     "period": 3,
+     "clock": "6:21",
+     "home": 24,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "251"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "3 plays, 7 yards, 1:21",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "6:21",
+    "yardLine": 25,
+    "text": "OU 25"
+   },
+   "plays": [
+    {
+     "text": "Cameron Dicker kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "6:21",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kennedy Brooks run for 8 yds to the Okla 33",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:13",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "201"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Kyler Murray pass complete to Marquise Brown for a loss of 1 yard to the Okla 32",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "5:47",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "201"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Timeout TEXAS, clock 05:20",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "5:20",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyler Murray pass incomplete to Lee Morris, broken up by B.J. Foster",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "5:11",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Austin Seibert punt for 49 yds , D'Shawn Jamison returns for a loss of 1 yard to the Texas 18",
+     "type": "Punt",
+     "period": 3,
+     "clock": "5:00",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "201"
+     },
+     "yards": 49
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "9 plays, 82 yards, 4:04",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "5:00",
+    "yardLine": 82,
+    "text": "TEX 18"
+   },
+   "plays": [
+    {
+     "text": "Keaontay Ingram run for 9 yds to the Texas 27",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:51",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "251"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Keaontay Ingram run for 3 yds to the Texas 30 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:36",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "251"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Sam Ehlinger pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:05",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger run for 4 yds to the Texas 34",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:58",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Collin Johnson for 10 yds to the Texas 44 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "3:14",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "251"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Keaontay Ingram run for 3 yds to the Texas 47",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:44",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "251"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Sam Ehlinger pass complete to John Burt for 9 yds to the Okla 44 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "2:01",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "251"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Lil'Jordan Humphrey for 29 yds to the Okla 15 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "1:19",
+     "home": 24,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "251"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Lil'Jordan Humphrey 15 Yd pass from Sam Ehlinger (Cameron Dicker Kick)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "0:56",
+     "home": 24,
+     "away": 45,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "251"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "5 plays, 22 yards, 2:17",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "0:56",
+    "yardLine": 25,
+    "text": "OU 25"
+   },
+   "plays": [
+    {
+     "text": "Cameron Dicker kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "0:56",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyler Murray pass complete to Marquise Brown for 15 yds to the Okla 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:48",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "201"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Kyler Murray pass complete to CeeDee Lamb for 19 yds to the Texas 41 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:30",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "201"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Murray, Kyler rush for 28 yards to the TEXAS13, PENALTY OKLAHOMA holding (Powers, Ben) 10 yards to the OKLAHOMA49, NO PLAY.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "0:14",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "201"
+     },
+     "yards": -10
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 41,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trey Sermon run for 6 yds to the Texas 45",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:51",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 20,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "201"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Kyler Murray pass incomplete to Lee Morris",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "14:22",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyler Murray sacked by B.J. Foster for a loss of 8 yards to the Okla 47",
+     "type": "Sack",
+     "period": 4,
+     "clock": "14:09",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "201"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Austin Seibert punt for 36 yds, fair catch by D'Shawn Jamison at the Texas 17",
+     "type": "Punt",
+     "period": 4,
+     "clock": "13:39",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 22,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "201"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "3 plays, 2 yards, 3:11",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "13:39",
+    "yardLine": 83,
+    "text": "TEX 17"
+   },
+   "plays": [
+    {
+     "text": "Watson, Tre rush for 3 yards to the TEXAS20, PENALTY TEXAS holding (Cosmi, Samuel) 9 yards to the TEXAS8, NO PLAY.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "13:33",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "251"
+     },
+     "yards": -9
+    },
+    {
+     "text": "Watson, Tre rush for 7 yards to the TEXAS15, PENALTY TEXAS holding (Rodriguez, Elijah) 4 yards to the TEXAS4, NO PLAY.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "13:02",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 19,
+      "yardLine": 92,
+      "yardsToEndzone": 92,
+      "team": "251"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Tre Watson run for 1 yd to the Texas 5",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:33",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 23,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "251"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Tre Watson run for 6 yds to the Texas 11",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:47",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 22,
+      "yardLine": 95,
+      "yardsToEndzone": 95,
+      "team": "251"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Lil'Jordan Humphrey for 8 yds to the Texas 19",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "11:05",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 16,
+      "yardLine": 89,
+      "yardsToEndzone": 89,
+      "team": "251"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Ryan Bujcevski punt for 35 yds, downed at the Okla 46",
+     "type": "Punt",
+     "period": 4,
+     "clock": "10:28",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "6 plays, 54 yards, 2:00",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "10:28",
+    "yardLine": 46,
+    "text": "OU 46"
+   },
+   "plays": [
+    {
+     "text": "Trey Sermon run for 9 yds to the Texas 45",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:18",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "201"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Kyler Murray pass incomplete to Trey Sermon",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "9:53",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Marcelias Sutton run for 3 yds to the Texas 42 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:48",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "201"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Kyler Murray pass complete to Marquise Brown for 8 yds to the Texas 34",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "9:24",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "201"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Marcelias Sutton run for 15 yds to the Texas 19 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:47",
+     "home": 24,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "201"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Lee Morris 19 Yd pass from Kyler Murray (Austin Seibert Kick)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "8:28",
+     "home": 31,
+     "away": 45,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "201"
+     },
+     "yards": 19
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "6 plays, 20 yards, 3:06",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "8:28",
+    "yardLine": 75,
+    "text": "TEX 25"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "8:28",
+     "home": 31,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger run for 9 yds to the Texas 34",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:17",
+     "home": 31,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Keaontay Ingram run for no gain to the Texas 34",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:37",
+     "home": 31,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Andrew Beck for 4 yds to the Texas 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "6:56",
+     "home": 31,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Sam Ehlinger run for 2 yds to the Texas 40",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:18",
+     "home": 31,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "251"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Keaontay Ingram run for 5 yds to the Texas 45",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:34",
+     "home": 31,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "251"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 05:33",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "5:33",
+     "home": 31,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger pass incomplete to Keaontay Ingram",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "5:28",
+     "home": 31,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Bujcevski punt for 22 yds, punt out-of-bounds at the Okla 33",
+     "type": "Punt",
+     "period": 4,
+     "clock": "5:22",
+     "home": 31,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "251"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "1 play, 67 yards, 0:11",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "5:22",
+    "yardLine": 33,
+    "text": "OU 33"
+   },
+   "plays": [
+    {
+     "text": "Kyler Murray 67 Yd Run (Austin Seibert Kick)",
+     "type": "Rushing Touchdown",
+     "period": 4,
+     "clock": "5:11",
+     "home": 38,
+     "away": 45,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "201"
+     },
+     "yards": 67
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "3 plays, -4 yards, 1:28",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "5:11",
+    "yardLine": 75,
+    "text": "TEX 25"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "5:11",
+     "home": 38,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ingram, Keaontay rush for 15 yards to the TEXAS40, PENALTY TEXAS holding (Shackelford, Zach) 10 yards to the TEXAS15, NO PLAY.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "5:04",
+     "home": 38,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": -10
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Lil'Jordan Humphrey for 6 yds to the Texas 21",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "4:34",
+     "home": 38,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 20,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "251"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Sam Ehlinger pass incomplete to Lil'Jordan Humphrey",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "4:00",
+     "home": 38,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger pass incomplete to Collin Johnson",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "3:54",
+     "home": 38,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Bujcevski punt for 43 yds , CeeDee Lamb returns for 7 yds to the Okla 43",
+     "type": "Punt",
+     "period": 4,
+     "clock": "3:43",
+     "home": 38,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 14,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "251"
+     },
+     "yards": 7
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "3 plays, 57 yards, 1:05",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "3:43",
+    "yardLine": 43,
+    "text": "OU 43"
+   },
+   "plays": [
+    {
+     "text": "Kyler Murray pass complete to Trey Sermon for 35 yds to the Texas 22 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "3:34",
+     "home": 38,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "201"
+     },
+     "yards": 35
+    },
+    {
+     "text": "Trey Sermon run for 15 yds to the Texas 7 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:00",
+     "home": 38,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "201"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Trey Sermon 7 Yd Run (Austin Seibert Kick)",
+     "type": "Rushing Touchdown",
+     "period": 4,
+     "clock": "2:38",
+     "home": 45,
+     "away": 45,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "201"
+     },
+     "yards": 7
+    }
+   ]
+  },
+  {
+   "team": "251",
+   "description": "9 plays, 52 yards, 2:29",
+   "result": "Field Goal",
+   "start": {
+    "period": 4,
+    "clock": "2:38",
+    "yardLine": 75,
+    "text": "TEX 25"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "2:38",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Tre Watson for a loss of 1 yard to the Texas 24",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:31",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "251"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Ehlinger, Sam pass incomplete to Johnson, Collin, PENALTY OKLAHOMA pass interference (Norwood, Tre) 15 yards to the TEXAS39, NO PLAY, 1ST DOWN TEXAS.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "2:02",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "251"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Devin Duvernay for 18 yds to the Okla 43 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:55",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "251"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Sam Ehlinger pass incomplete to Devin Duvernay, broken up by Parnell Motley",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:49",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger pass complete to Andrew Beck for 7 yds to the Okla 36",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:34",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "251"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Sam Ehlinger run for 4 yds to the Okla 32 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:18",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "251"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Sam Ehlinger pass incomplete to Collin Johnson",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:04",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger run for 8 yds to the Okla 24",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:59",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "251"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 00:58",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:58",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sam Ehlinger run for 1 yd to the Okla 23",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:52",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "251"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout TEXAS, clock 00:14",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:14",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Dicker 40 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "0:09",
+     "home": 45,
+     "away": 48,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "251"
+     },
+     "yards": 40
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "2 plays, 3 yards, 0:09",
+   "result": "Fumble",
+   "start": {
+    "period": 4,
+    "clock": "0:09",
+    "yardLine": 25,
+    "text": "OU 25"
+   },
+   "plays": [
+    {
+     "text": "Cameron Dicker kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:09",
+     "home": 45,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "251"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout TEXAS, clock 00:09",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:09",
+     "home": 45,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Austin Kendall pass complete to Marquise Brown for 6 yds to the Okla 31",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:03",
+     "home": 45,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "201"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Kyler Murray pass complete to CeeDee Lamb for 3 yds to the Okla 28 lat. to Trey Sermon for 4 yds to the Okla 28 lat. to A.D. Miller for a loss of 10 yards A.D. Miller fumbled, recovered by Texas Gary Johnson",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:00",
+     "home": 45,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "201"
+     },
+     "yards": 4
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End Period",
+     "period": 4,
+     "clock": "0:00",
+     "home": 45,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 4,
+      "yardLine": 0,
+      "yardsToEndzone": 69,
+      "team": "201"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "251": [],
+  "201": []
+ }
+}

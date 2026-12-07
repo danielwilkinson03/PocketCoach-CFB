@@ -1,0 +1,4576 @@
+{
+ "id": "lsu_bama_2011",
+ "event": "313090333",
+ "date": "2011-11-06T00:00Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "333",
+   "homeAway": "home",
+   "score": "6",
+   "team": "Alabama Crimson Tide"
+  },
+  {
+   "id": "99",
+   "homeAway": "away",
+   "score": "9",
+   "team": "LSU Tigers"
+  }
+ ],
+ "venue": "Bryant-Denny Stadium",
+ "attendance": 0,
+ "boxscore": [
+  {
+   "team": {
+    "id": "99",
+    "uid": "s:20~l:23~t:99",
+    "slug": "lsu-tigers",
+    "location": "LSU",
+    "name": "Tigers",
+    "abbreviation": "LSU",
+    "displayName": "LSU Tigers",
+    "shortDisplayName": "LSU",
+    "color": "461d76",
+    "alternateColor": "fdd023",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/99.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "LSU Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "378564",
+        "uid": "s:20~l:23~a:378564",
+        "guid": "8f3bcc36-83cc-3eb6-27c6-835f7212a252",
+        "firstName": "Jordan",
+        "lastName": "Jefferson",
+        "displayName": "Jordan Jefferson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/378564/jordan-jefferson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6/10",
+        "67",
+        "6.7",
+        "0",
+        "0",
+        "83.7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "232417",
+        "uid": "s:20~l:23~a:232417",
+        "guid": "e0bcdbee-0a47-ef0a-b7b7-799a289dd176",
+        "firstName": "Jarrett",
+        "lastName": "Lee",
+        "displayName": "Jarrett Lee",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232417/jarrett-lee",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3/7",
+        "24",
+        "3.4",
+        "0",
+        "2",
+        "16.1"
+       ]
+      }
+     ],
+     "totals": [
+      "9/17",
+      "91",
+      "5.4",
+      "0",
+      "2",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "LSU Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480240",
+        "uid": "s:20~l:23~a:480240",
+        "guid": "b445570d-c44b-c18f-e7db-a579ebacf25e",
+        "firstName": "Michael",
+        "lastName": "Ford",
+        "displayName": "Michael Ford",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480240/michael-ford",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "11",
+        "72",
+        "6.5",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "378564",
+        "uid": "s:20~l:23~a:378564",
+        "guid": "8f3bcc36-83cc-3eb6-27c6-835f7212a252",
+        "firstName": "Jordan",
+        "lastName": "Jefferson",
+        "displayName": "Jordan Jefferson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/378564/jordan-jefferson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "11",
+        "43",
+        "3.9",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "504167",
+        "uid": "s:20~l:23~a:504167",
+        "guid": "0487cdd5-0966-29ce-f803-88411a447285",
+        "firstName": "Spencer",
+        "lastName": "Ware",
+        "displayName": "Spencer Ware",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504167/spencer-ware",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "16",
+        "29",
+        "1.8",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480205",
+        "uid": "s:20~l:23~a:480205",
+        "guid": "c2d12a66-0bf6-8538-aa51-4c8b9531bf8e",
+        "firstName": "Russell",
+        "lastName": "Shepard",
+        "displayName": "Russell Shepard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480205/russell-shepard",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "517214",
+        "uid": "s:20~l:23~a:517214",
+        "guid": "89bc3405-17d4-5599-e4bd-6d21a76bd22f",
+        "firstName": "Kenny",
+        "lastName": "Hilliard",
+        "displayName": "Kenny Hilliard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517214/kenny-hilliard",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "2",
+        "1.0",
+        "0",
+        "2"
+       ]
+      }
+     ],
+     "totals": [
+      "41",
+      "148",
+      "3.6",
+      "0",
+      "18"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "LSU Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480205",
+        "uid": "s:20~l:23~a:480205",
+        "guid": "c2d12a66-0bf6-8538-aa51-4c8b9531bf8e",
+        "firstName": "Russell",
+        "lastName": "Shepard",
+        "displayName": "Russell Shepard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480205/russell-shepard",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "39",
+        "19.5",
+        "0",
+        "34"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "378557",
+        "uid": "s:20~l:23~a:378557",
+        "guid": "5ef597a5-a9a9-b04d-b55c-ab2887a79a95",
+        "firstName": "Chase",
+        "lastName": "Clement",
+        "displayName": "Chase Clement",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/378557/chase-clement",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "19",
+        "9.5",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480208",
+        "uid": "s:20~l:23~a:480208",
+        "guid": "fc1262ff-2b39-66f4-6bb5-bad6fb19a2aa",
+        "firstName": "Rueben",
+        "lastName": "Randle",
+        "displayName": "Rueben Randle",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480208/rueben-randle",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "19",
+        "9.5",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "517215",
+        "uid": "s:20~l:23~a:517215",
+        "guid": "5d48f58b-0d2b-a3bc-6230-ed9284c7158a",
+        "firstName": "Odell",
+        "lastName": "Beckham Jr.",
+        "displayName": "Odell Beckham Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517215/odell-beckham-jr",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "16",
+        "8.0",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "378569",
+        "uid": "s:20~l:23~a:378569",
+        "guid": "127d4e12-9680-3570-0e76-7c38c66f37d7",
+        "firstName": "Deangelo",
+        "lastName": "Peterson",
+        "displayName": "Deangelo Peterson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/378569/deangelo-peterson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "-2",
+        "-2.0",
+        "0",
+        "-2"
+       ]
+      }
+     ],
+     "totals": [
+      "9",
+      "91",
+      "10.1",
+      "0",
+      "34"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "LSU Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "481953",
+        "uid": "s:20~l:23~a:481953",
+        "guid": "0b73f1a7-fdf5-d9d0-54de-48e0f22ad4fb",
+        "firstName": "Morris",
+        "lastName": "Claiborne",
+        "displayName": "Morris Claiborne",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/481953/morris-claiborne",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "33",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "504161",
+        "uid": "s:20~l:23~a:504161",
+        "guid": "7d80dbb3-4b07-7e2e-3570-ea43b1900234",
+        "firstName": "Eric",
+        "lastName": "Reid",
+        "displayName": "Eric Reid",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504161/eric-reid",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "33",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "LSU Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "232419",
+        "uid": "s:20~l:23~a:232419",
+        "guid": "01edcfa6-4962-9c14-3c82-b7c0b9a3a33b",
+        "firstName": "Ron",
+        "lastName": "Brooks",
+        "displayName": "Ron Brooks",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/232419/ron-brooks",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "49",
+        "16.3",
+        "18",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "49",
+      "16.3",
+      "18",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "LSU Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "517215",
+        "uid": "s:20~l:23~a:517215",
+        "guid": "5d48f58b-0d2b-a3bc-6230-ed9284c7158a",
+        "firstName": "Odell",
+        "lastName": "Beckham Jr.",
+        "displayName": "Odell Beckham Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517215/odell-beckham-jr",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0.0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "LSU Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "378535",
+        "uid": "s:20~l:23~a:378535",
+        "guid": "169de9d5-86c7-fbdc-038c-d2ef175cc35a",
+        "firstName": "Drew",
+        "lastName": "Alleman",
+        "displayName": "Drew Alleman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/378535/drew-alleman",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3/3",
+        "100.0",
+        "30",
+        "0/0",
+        "9"
+       ]
+      }
+     ],
+     "totals": [
+      "3/3",
+      "100.0",
+      "30",
+      "0/0",
+      "9"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "LSU Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "504174",
+        "uid": "s:20~l:23~a:504174",
+        "guid": "f84e35c9-4d29-326f-00fd-6ce0c64da3a8",
+        "firstName": "Brad",
+        "lastName": "Wing",
+        "displayName": "Brad Wing",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504174/brad-wing",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "229",
+        "38.2",
+        "0",
+        "0",
+        "73"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "229",
+      "38.2",
+      "0",
+      "0",
+      "73"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "333",
+    "uid": "s:20~l:23~t:333",
+    "slug": "alabama-crimson-tide",
+    "location": "Alabama",
+    "name": "Crimson Tide",
+    "abbreviation": "ALA",
+    "displayName": "Alabama Crimson Tide",
+    "shortDisplayName": "Alabama",
+    "color": "9e1b32",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Alabama Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480215",
+        "uid": "s:20~l:23~a:480215",
+        "guid": "d06f3109-b034-d70b-fe8a-34cb5f1aea73",
+        "firstName": "AJ",
+        "lastName": "McCarron",
+        "displayName": "AJ McCarron",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480215/aj-mccarron",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "16/28",
+        "199",
+        "7.1",
+        "0",
+        "1",
+        "48.5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "237211",
+        "uid": "s:20~l:23~a:237211",
+        "guid": "25105538-d8a6-7833-9299-16381e792cec",
+        "firstName": "Marquis",
+        "lastName": "Maze",
+        "displayName": "Marquis Maze",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/237211/marquis-maze",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "0/1",
+        "0",
+        "0.0",
+        "0",
+        "1",
+        "0.0"
+       ]
+      }
+     ],
+     "totals": [
+      "16/29",
+      "199",
+      "6.9",
+      "0",
+      "2",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Alabama Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480206",
+        "uid": "s:20~l:23~a:480206",
+        "guid": "51722218-ed70-7768-cf44-f1cd126577c7",
+        "firstName": "Trent",
+        "lastName": "Richardson",
+        "displayName": "Trent Richardson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480206/trent-richardson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "23",
+        "89",
+        "3.9",
+        "0",
+        "24"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480263",
+        "uid": "s:20~l:23~a:480263",
+        "guid": "b3d44cf4-1c52-e9a2-6753-bc82a95bc392",
+        "firstName": "Eddie",
+        "lastName": "Lacy",
+        "displayName": "Eddie Lacy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480263/eddie-lacy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "19",
+        "3.8",
+        "0",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480215",
+        "uid": "s:20~l:23~a:480215",
+        "guid": "d06f3109-b034-d70b-fe8a-34cb5f1aea73",
+        "firstName": "AJ",
+        "lastName": "McCarron",
+        "displayName": "AJ McCarron",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480215/aj-mccarron",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "-6",
+        "-3.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "237211",
+        "uid": "s:20~l:23~a:237211",
+        "guid": "25105538-d8a6-7833-9299-16381e792cec",
+        "firstName": "Marquis",
+        "lastName": "Maze",
+        "displayName": "Marquis Maze",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/237211/marquis-maze",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "-6",
+        "-6.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "31",
+      "96",
+      "3.1",
+      "0",
+      "24"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Alabama Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480206",
+        "uid": "s:20~l:23~a:480206",
+        "guid": "51722218-ed70-7768-cf44-f1cd126577c7",
+        "firstName": "Trent",
+        "lastName": "Richardson",
+        "displayName": "Trent Richardson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480206/trent-richardson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "80",
+        "16.0",
+        "0",
+        "39"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "237211",
+        "uid": "s:20~l:23~a:237211",
+        "guid": "25105538-d8a6-7833-9299-16381e792cec",
+        "firstName": "Marquis",
+        "lastName": "Maze",
+        "displayName": "Marquis Maze",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/237211/marquis-maze",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "61",
+        "10.2",
+        "0",
+        "19"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "237204",
+        "uid": "s:20~l:23~a:237204",
+        "guid": "f805a105-0e5d-6b99-fba9-eaefe33519ec",
+        "firstName": "Darius",
+        "lastName": "Hanks",
+        "displayName": "Darius Hanks",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/237204/darius-hanks",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "38",
+        "19.0",
+        "0",
+        "19"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480263",
+        "uid": "s:20~l:23~a:480263",
+        "guid": "b3d44cf4-1c52-e9a2-6753-bc82a95bc392",
+        "firstName": "Eddie",
+        "lastName": "Lacy",
+        "displayName": "Eddie Lacy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480263/eddie-lacy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "11",
+        "11.0",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "382611",
+        "uid": "s:20~l:23~a:382611",
+        "guid": "50ed75f3-27e4-0f7b-2660-4f4ef0a4dcdc",
+        "firstName": "Brad",
+        "lastName": "Smelley",
+        "displayName": "Brad Smelley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382611/brad-smelley",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "8",
+        "8.0",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "382616",
+        "uid": "s:20~l:23~a:382616",
+        "guid": "d12e1328-fb73-44e9-aef0-e3754e467845",
+        "firstName": "Michael",
+        "lastName": "Williams",
+        "displayName": "Michael Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382616/michael-williams",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "16",
+      "199",
+      "12.4",
+      "0",
+      "39"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Alabama Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "382590",
+        "uid": "s:20~l:23~a:382590",
+        "guid": "9aebf42b-c6e8-e8ac-46f0-950262665483",
+        "firstName": "Mark",
+        "lastName": "Barron",
+        "displayName": "Mark Barron",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382590/mark-barron",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "14",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "382605",
+        "uid": "s:20~l:23~a:382605",
+        "guid": "0c8e37ec-dfcd-0575-1bc2-578b8904ef57",
+        "firstName": "Robert",
+        "lastName": "Lester",
+        "displayName": "Robert Lester",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382605/robert-lester",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "14",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Alabama Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "237211",
+        "uid": "s:20~l:23~a:237211",
+        "guid": "25105538-d8a6-7833-9299-16381e792cec",
+        "firstName": "Marquis",
+        "lastName": "Maze",
+        "displayName": "Marquis Maze",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/237211/marquis-maze",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "26",
+        "26.0",
+        "26",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480206",
+        "uid": "s:20~l:23~a:480206",
+        "guid": "51722218-ed70-7768-cf44-f1cd126577c7",
+        "firstName": "Trent",
+        "lastName": "Richardson",
+        "displayName": "Trent Richardson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480206/trent-richardson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "23",
+        "23.0",
+        "23",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "49",
+      "24.5",
+      "26",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Alabama Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "513131",
+        "uid": "s:20~l:23~a:513131",
+        "guid": "03949ee6-3afa-3e58-d0e4-04976b722688",
+        "firstName": "Christion",
+        "lastName": "Jones",
+        "displayName": "Christion Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/513131/christion-jones",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "0",
+      "0",
+      "0.0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Alabama Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "482674",
+        "uid": "s:20~l:23~a:482674",
+        "guid": "5973aa91-2f3b-0e2a-2382-2a45c0104839",
+        "firstName": "Jeremy",
+        "lastName": "Shelley",
+        "displayName": "Jeremy Shelley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482674/jeremy-shelley",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/2",
+        "50.0",
+        "34",
+        "0/0",
+        "3"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "504026",
+        "uid": "s:20~l:23~a:504026",
+        "guid": "663de6e2-7db9-8171-6d6e-f6faf0a5f67e",
+        "firstName": "Cade",
+        "lastName": "Foster",
+        "displayName": "Cade Foster",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504026/cade-foster",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/4",
+        "25.0",
+        "46",
+        "0/0",
+        "3"
+       ]
+      }
+     ],
+     "totals": [
+      "2/6",
+      "33.3",
+      "46",
+      "0/0",
+      "6"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Alabama Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "504044",
+        "uid": "s:20~l:23~a:504044",
+        "guid": "a4016a3e-fcf6-f1c2-956f-a3138ed0fb72",
+        "firstName": "Cody",
+        "lastName": "Mandell",
+        "displayName": "Cody Mandell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504044/cody-mandell",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "79",
+        "39.5",
+        "0",
+        "0",
+        "41"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "79",
+      "39.5",
+      "0",
+      "0",
+      "41"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "333",
+   "description": "alabama drive: 5 plays 43 yards, 02:51 alabama fga, 2:51",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 30,
+    "text": "ALA 30"
+   },
+   "plays": [
+    {
+     "text": "Trent Richardson rush for 18 yards to the Alab 48 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:43",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Trent Richardson rush for a loss of 5 yards to the LSU 35.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "AJ McCarron pass complete to Brad Smelley for 8 yards to the LSU 27.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "13:10",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "AJ McCarron pass complete to Trent Richardson for no gain to the LSU 27.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "12:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass complete to Trent Richardson for 22 yards, fumbled, forced by Eric Reid at the LSU 30 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "14:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "333"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Cade Foster 44 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 1,
+     "clock": "12:09",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "333"
+     },
+     "yards": 44
+    }
+   ]
+  },
+  {
+   "team": "99",
+   "description": "lsu drive: 8 plays 31 yards, 03:52 lsu punt, 3:52",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "12:03",
+    "yardLine": 73,
+    "text": "LSU 27"
+   },
+   "plays": [
+    {
+     "text": "Spencer Ware rush for 5 yards to the LSU 32.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:56",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "99"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jarrett Lee pass complete to Odell Beckham for 13 yards to the LSU 45 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "11:21",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "99"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Jarrett Lee pass complete to Rueben Randle for 6 yards to the Alab 49.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "10:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "99"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Spencer Ware rush for 3 yards to the Alab 46.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:08",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "99"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jordan Jefferson rush for 2 yards to the Alab 44 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "99"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout LOUISIANA STATE, clock 9:15.",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "9:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jarrett Lee pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "9:09",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Spencer Ware rush for 2 yards to the Alab 42.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "99"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jarrett Lee pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "8:27",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brad Wing punt for 37 yards, punt out-of-bounds at the Alab 5.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "8:17",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "99"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 11 plays 62 yards, 06:00 alabama fga, 6:00",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 1,
+    "clock": "8:17",
+    "yardLine": 5,
+    "text": "ALA 5"
+   },
+   "plays": [
+    {
+     "text": "Trent Richardson rush for 1 yard to the Alab 6.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "AJ McCarron pass incomplete to Marquis Maze.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "7:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass complete to Marquis Maze for 19 yards to the Alab 40, LSU penalty 15 yard Personal Foul accepted for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "7:14",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "333"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Trent Richardson rush for 1 yard to the Alab 41.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "AJ McCarron pass complete to Marquis Maze for 8 yards to the Alab 49.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "6:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Trent Richardson rush for 4 yards to the LSU 47 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:56",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Trent Richardson rush for 4 yards to the LSU 43.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Eddie Lacy rush for 20 yards to the LSU 23 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "333"
+     },
+     "yards": 20
+    },
+    {
+     "text": "ALABAMA penalty 5 yard Substitution Infraction accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "4:10",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Eddie Lacy rush for 1 yard to the LSU 27.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Eddie Lacy rush for a loss of 6 yards to the LSU 33.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "333"
+     },
+     "yards": -6
+    },
+    {
+     "text": "AJ McCarron pass incomplete to Kenny Bell.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "2:24",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 20,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout ALABAMA, clock 02:24.",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "2:24",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 20,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cade Foster 50 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 1,
+     "clock": "2:17",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 20,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "333"
+     },
+     "yards": 50
+    }
+   ]
+  },
+  {
+   "team": "99",
+   "description": "lsu drive: 3 plays 2 yards, 01:39 lsu int, 1:39",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "2:17",
+    "yardLine": 67,
+    "text": "LSU 33"
+   },
+   "plays": [
+    {
+     "text": "Spencer Ware rush for 2 yards to the LSU 35.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "99"
+     },
+     "yards": 2
+    },
+    {
+     "text": "LSU penalty 5 yard False Start accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "1:29",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jarrett Lee pass complete to Russell Shepard for 5 yards to the LSU 35.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "1:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "99"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jarrett Lee pass intercepted by Robert Lester at the Alab 47, returned for no gain to the Alab 47.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "0:38",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "99"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 6 plays 22 yards, 02:52 alabama fga, 2:52",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 1,
+    "clock": "0:38",
+    "yardLine": 47,
+    "text": "ALA 47"
+   },
+   "plays": [
+    {
+     "text": "AJ McCarron pass complete to Darius Hanks for 19 yards to the LSU 34 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "0:29",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "333"
+     },
+     "yards": 19
+    },
+    {
+     "text": "AJ McCarron pass incomplete to Darius Hanks.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "0:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trent Richardson rush for 10 yards to the LSU 24 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "333"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Marquis Maze rush for a loss of 6 yards to the LSU 30.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "333"
+     },
+     "yards": -6
+    },
+    {
+     "text": "AJ McCarron sacked by Sam Montgomery for a loss of 1 yard to the LSU 31.",
+     "type": "Sack",
+     "period": 2,
+     "clock": "13:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 16,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "12:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 17,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jeremy Shelley 49 yard field goal BLOCKED, Eric Reid for 26 yards, to the Alab 48.",
+     "type": "Field Goal Missed",
+     "period": 2,
+     "clock": "12:46",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "333"
+     },
+     "yards": 49
+    }
+   ]
+  },
+  {
+   "team": "99",
+   "description": "lsu drive: 6 plays 9 yards, 03:53 lsu punt, 3:53",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "12:46",
+    "yardLine": 50,
+    "text": "50"
+   },
+   "plays": [
+    {
+     "text": "Michael Ford rush for 6 yards to the Alab 42.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "99"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout LOUISIANA STATE, clock 11:58.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "11:58",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Spencer Ware rush for 3 yards to the Alab 39.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "99"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Spencer Ware rush for 1 yard to the Alab 38 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:08",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "99"
+     },
+     "yards": 1
+    },
+    {
+     "text": "LSU penalty 5 yard Illegal Shift accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "10:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan Jefferson rush for 1 yard to the Alab 42.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "99"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jordan Jefferson pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:27",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan Jefferson pass complete to Odell Beckham for 3 yards to the Alab 39.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "99"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Brad Wing punt for 35 yards, downed at the Alab 4.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "8:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "99"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 9 plays 79 yards, 05:00 alabama fg, 5:00",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 2,
+    "clock": "8:53",
+    "yardLine": 4,
+    "text": "ALA 4"
+   },
+   "plays": [
+    {
+     "text": "Eddie Lacy rush for 3 yards to the Alab 7.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 4,
+      "yardsToEndzone": 96,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Trent Richardson rush for 11 yards to the Alab 18 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 7,
+      "yardsToEndzone": 93,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Trent Richardson rush for 3 yards to the Alab 36, LSU penalty 15 yard Face Mask accepted for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Trent Richardson rush for 2 yards to the Alab 38.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Trent Richardson rush for 4 yards to the Alab 42.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "AJ McCarron pass complete to Trent Richardson for 39 yards to the LSU 19 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "5:56",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "333"
+     },
+     "yards": 39
+    },
+    {
+     "text": "AJ McCarron pass complete to Michael Williams for 1 yard to the LSU 18.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "5:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Eddie Lacy rush for 1 yard to the LSU 17.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "AJ McCarron pass incomplete to Darius Hanks.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "3:59",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jeremy Shelley 34 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "3:53",
+     "home": 3,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "333"
+     },
+     "yards": 34
+    },
+    {
+     "text": "Cade Foster kickoff for 64 yards returned by Ron Brooks for 18 yards to the LSU 24.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "3:53",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 18
+    }
+   ]
+  },
+  {
+   "team": "99",
+   "description": "lsu drive: 11 plays 74 yards, 03:53 lsu end half, 3:53",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "3:53",
+    "yardLine": 76,
+    "text": "LSU 24"
+   },
+   "plays": [
+    {
+     "text": "Michael Ford rush for 5 yards to the Alab 37 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:20",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "99"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jordan Jefferson rush for 5 yards to the Alab 42.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:30",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "99"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jordan Jefferson pass complete to Russell Shepard for 29 yards to the Alab 8 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:45",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "99"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Michael Ford rush for 4 yards to the Alab 4.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:25",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "99"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jordan Jefferson pass incomplete to Rueben Randle.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:19",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Ford rush for 15 yards to the LSU 39 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:38",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "99"
+     },
+     "yards": 15
+    },
+    {
+     "text": "ALABAMA penalty 5 yard Offside Defense accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "1:56",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "ALABAMA penalty 2 yard Holding accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "0:15",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan Jefferson pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:08",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Spencer Ware rush for no gain to the Alab 2.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:01",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout LOUISIANA STATE, clock 0:01.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:01",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Michael Ford rush for 9 yards to the LSU 48.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:00",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "99"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Spencer Ware rush for no gain to the LSU 48.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:00",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout ALABAMA, clock 00:01.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:01",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Drew Alleman 19 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "0:00",
+     "home": 3,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "99"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Cade Foster kickoff for 68 yards returned by Ron Brooks for 16 yards to the LSU 18.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 16
+    }
+   ]
+  },
+  {
+   "team": "99",
+   "description": "lsu drive: 6 plays 12 yards, 04:02 lsu punt, 4:02",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 82,
+    "text": "LSU 18"
+   },
+   "plays": [
+    {
+     "text": "Russell Shepard rush for 2 yards to the LSU 20.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:30",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "99"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jordan Jefferson pass complete to Chase Clement for 5 yards to the LSU 25.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "14:00",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "99"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jordan Jefferson rush for 7 yards to the LSU 32 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:45",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "99"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Spencer Ware rush for 3 yards to the LSU 35.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:15",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "99"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jordan Jefferson pass complete to Deangelo Peterson for a loss of 2 yards to the LSU 33.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "12:45",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "99"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Jordan Jefferson sacked by Courtney Upshaw for a loss of 3 yards to the LSU 30.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "11:30",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brad Wing punt for 22 yards, punt out-of-bounds at the Alab 48.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "10:58",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 12,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "99"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 3 plays -3 yards, 00:58 alabama punt, 0:58",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "10:58",
+    "yardLine": 48,
+    "text": "ALA 48"
+   },
+   "plays": [
+    {
+     "text": "Trent Richardson rush for 2 yards to the 50 yard line.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:30",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "AJ McCarron pass incomplete to Marquis Maze.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "10:14",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "10:08",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "ALABAMA penalty 5 yard False Start accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "10:08",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Mandell punt for 38 yards, punt out-of-bounds at the LSU 17.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "10:00",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "99",
+   "description": "lsu drive: 1 play 0 yards, 00:13 lsu int, 0:13",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "10:00",
+    "yardLine": 83,
+    "text": "LSU 17"
+   },
+   "plays": [
+    {
+     "text": "Jarrett Lee pass intercepted by Mark Barron at the LSU 39, returned for 14 yards to the LSU 35, ALABAMA penalty 10 yard Illegal Block accepted.",
+     "type": "Pass Interception",
+     "period": 3,
+     "clock": "9:47",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "99"
+     },
+     "yards": 14
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 4 plays 6 yards, 01:51 alabama fg, 1:51",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "9:47",
+    "yardLine": 35,
+    "text": "ALA 35"
+   },
+   "plays": [
+    {
+     "text": "AJ McCarron pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "9:40",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Trent Richardson rush for 1 yard to the LSU 34.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:00",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "AJ McCarron pass complete to Marquis Maze for 5 yards to the LSU 29.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "8:30",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Cade Foster 46 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "7:56",
+     "home": 6,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "333"
+     },
+     "yards": 46
+    },
+    {
+     "text": "Cade Foster kickoff for 54 yards returned by Ron Brooks for 15 yards to the LSU 31.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "7:56",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "99",
+   "description": "lsu drive: 8 plays 31 yards, 04:41 lsu punt, 4:41",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "7:56",
+    "yardLine": 69,
+    "text": "LSU 31"
+   },
+   "plays": [
+    {
+     "text": "Jordan Jefferson rush for 7 yards to the LSU 38.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:30",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "99"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Michael Ford rush for 4 yards to the LSU 42 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:00",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "99"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jordan Jefferson pass complete to Rueben Randle for 13 yards to the Alab 45 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "6:45",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "99"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Michael Ford rush for 7 yards to the Alab 38.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:00",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "99"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Michael Ford rush for 4 yards to the Alab 34 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:30",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "99"
+     },
+     "yards": 4
+    },
+    {
+     "text": "LSU penalty 5 yard False Start accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "5:08",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan Jefferson rush for 2 yards to the Alab 37.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:45",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "99"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Michael Ford rush for a loss of 1 yard to the Alab 38.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:00",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "99"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jordan Jefferson pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "3:23",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brad Wing punt for 27 yards, fair catch by Christion Jones at the Alab 11.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "3:15",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 14,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "99"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 5 plays 30 yards, 02:09 alabama int, 2:09",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "3:15",
+    "yardLine": 11,
+    "text": "ALA 11"
+   },
+   "plays": [
+    {
+     "text": "AJ McCarron pass complete to Darius Hanks for 19 yards to the Alab 30 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "3:08",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "333"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Trent Richardson rush for no gain to the Alab 30.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:15",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout ALABAMA, clock 1:56.",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "1:56",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass incomplete to DeAndrew White.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "1:51",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass complete to Eddie Lacy for 11 yards to the Alab 41 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "1:30",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "AJ McCarron pass intercepted by Morris Claiborne at the Alab 48, returned for 33 yards to the Alab 15.",
+     "type": "Pass Interception",
+     "period": 3,
+     "clock": "1:06",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "333"
+     },
+     "yards": 33
+    }
+   ]
+  },
+  {
+   "team": "99",
+   "description": "lsu drive: 4 plays 2 yards, 01:53 lsu fg, 1:53",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "1:06",
+    "yardLine": 85,
+    "text": "LSU 15"
+   },
+   "plays": [
+    {
+     "text": "Spencer Ware rush for no gain to the Alab 15.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:45",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan Jefferson rush for a loss of 1 yard to the Alab 16.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:00",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "99"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jordan Jefferson rush for 3 yards to the Alab 13.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:50",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "99"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Drew Alleman 30 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "14:13",
+     "home": 6,
+     "away": 6,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "99"
+     },
+     "yards": 30
+    },
+    {
+     "text": "Drew Alleman kickoff for 70 yards returned by Trent Richardson for 23 yards to the Alab 23.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "14:13",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "99"
+     },
+     "yards": 23
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 6 plays 49 yards, 03:06 alabama int, 3:06",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "14:13",
+    "yardLine": 23,
+    "text": "ALA 23"
+   },
+   "plays": [
+    {
+     "text": "AJ McCarron pass complete to Trent Richardson for 2 yards to the Alab 25.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "13:45",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Trent Richardson rush for 2 yards to the Alab 27.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:25",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "AJ McCarron pass complete to Marquis Maze for 18 yards to the Alab 45 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "12:40",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "333"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Trent Richardson rush for 3 yards to the Alab 48.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Trent Richardson rush for 24 yards to the LSU 28 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:25",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "333"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Marquis Maze pass intercepted by Eric Reid at the LSU 1, returned for no gain to the LSU 1.",
+     "type": "Pass Interception",
+     "period": 4,
+     "clock": "11:07",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "99",
+   "description": "lsu drive: 3 plays 8 yards, 02:07 lsu punt, 2:07",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "11:07",
+    "yardLine": 99,
+    "text": "LSU 1"
+   },
+   "plays": [
+    {
+     "text": "Jordan Jefferson rush for 2 yards to the LSU 3.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:40",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 99,
+      "yardsToEndzone": 99,
+      "team": "99"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Kenny Hilliard rush for 2 yards to the LSU 5.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 97,
+      "yardsToEndzone": 97,
+      "team": "99"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Michael Ford rush for 4 yards to the LSU 9.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:30",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 95,
+      "yardsToEndzone": 95,
+      "team": "99"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Brad Wing punt for 73 yards, downed at the Alab 18.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "9:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "99"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 7 plays 30 yards, 04:27 alabama punt, 4:27",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "9:00",
+    "yardLine": 18,
+    "text": "ALA 18"
+   },
+   "plays": [
+    {
+     "text": "Trent Richardson rush for 9 yards to the Alab 28.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:44",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Trent Richardson rush for 2 yards to the Alab 30 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "AJ McCarron pass complete to Marquis Maze for 9 yards to the Alab 39.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "7:45",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Trent Richardson rush for 2 yards to the Alab 41 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Trent Richardson rush for a loss of 6 yards to the Alab 35.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:30",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "333"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Trent Richardson rush for a loss of 3 yards to the Alab 32.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:55",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 16,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": -3
+    },
+    {
+     "text": "AJ McCarron pass complete to Trent Richardson for 17 yards to the Alab 49.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "5:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 19,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Cody Mandell punt for 42 yards, returned by Odell Beckham for no gain to the LSU 5, LSU penalty 4 yard Holding accepted.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "4:33",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "99",
+   "description": "lsu drive: 6 plays 40 yards, 03:41 lsu punt, 3:41",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "4:33",
+    "yardLine": 95,
+    "text": "LSU 5"
+   },
+   "plays": [
+    {
+     "text": "Jordan Jefferson pass complete to Chase Clement for 14 yards to the LSU 19 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "4:05",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 95,
+      "yardsToEndzone": 95,
+      "team": "99"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Spencer Ware rush for 1 yard to the LSU 20.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:30",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "99"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jordan Jefferson rush for 18 yards to the LSU 38 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:10",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "99"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Spencer Ware rush for 6 yards to the LSU 44.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:30",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "99"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Spencer Ware rush for 2 yards to the LSU 46.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "99"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Spencer Ware rush for a loss of 1 yard to the LSU 45.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:30",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "99"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Brad Wing punt for 35 yards, fair catch by Christion Jones at the Alab 20.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "0:52",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "99"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 2 plays 2 yards, 00:52 alabama end half, 0:52",
+   "result": "End of Half",
+   "start": {
+    "period": 4,
+    "clock": "0:52",
+    "yardLine": 20,
+    "text": "ALA 20"
+   },
+   "plays": [
+    {
+     "text": "AJ McCarron pass complete to Marquis Maze for 2 yards to the Alab 22.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:40",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Trent Richardson rush for no gain to the Alab 22.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alabama drive: 3 plays -10 yards, 00:00 alabama fga",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 5,
+    "clock": "15:00",
+    "yardLine": 25,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "AJ McCarron pass incomplete to Trent Richardson.",
+     "type": "Pass Incompletion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "ALABAMA penalty 5 yard Substitution Infraction accepted.",
+     "type": "Penalty",
+     "period": 5,
+     "clock": "15:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron pass incomplete to Trent Richardson.",
+     "type": "Pass Incompletion",
+     "period": 5,
+     "clock": "15:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AJ McCarron sacked by Sam Montgomery for a loss of 5 yards to the LSU 35.",
+     "type": "Sack",
+     "period": 5,
+     "clock": "15:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cade Foster 52 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 5,
+     "clock": "15:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 20,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "333"
+     },
+     "yards": 52
+    }
+   ]
+  },
+  {
+   "team": "99",
+   "description": "lsu drive: 5 plays 17 yards, 00:00 lsu fg",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 5,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "LSU 25"
+   },
+   "plays": [
+    {
+     "text": "Spencer Ware rush for 3 yards to the Alab 22.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "99"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Michael Ford rush for 15 yards to the Alab 7 for a 1ST down.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "99"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Kenny Hilliard rush for no gain to the Alab 7.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Spencer Ware rush for a loss of 1 yard to the Alab 8.",
+     "type": "Rush",
+     "period": 5,
+     "clock": "15:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "99"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Timeout ALABAMA, clock 15:00.",
+     "type": "Timeout",
+     "period": 5,
+     "clock": "15:00",
+     "home": 6,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "99"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Drew Alleman 25 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 5,
+     "clock": "15:00",
+     "home": 6,
+     "away": 9,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "99"
+     },
+     "yards": 25
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "99": [],
+  "333": []
+ }
+}

@@ -1,0 +1,5279 @@
+{
+ "id": "app_state_2007",
+ "event": "272440130",
+ "date": "2007-09-01T16:07Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "130",
+   "homeAway": "home",
+   "score": "32",
+   "team": "Michigan Wolverines"
+  },
+  {
+   "id": "2026",
+   "homeAway": "away",
+   "score": "34",
+   "team": "Appalachian State Mountaineers"
+  }
+ ],
+ "venue": "Michigan Stadium",
+ "attendance": 109218,
+ "boxscore": [
+  {
+   "team": {
+    "id": "2026",
+    "uid": "s:20~l:23~t:2026",
+    "slug": "appalachian-state-mountaineers",
+    "location": "Appalachian State",
+    "name": "Mountaineers",
+    "abbreviation": "APP",
+    "displayName": "Appalachian State Mountaineers",
+    "shortDisplayName": "Appalachian St",
+    "color": "000000",
+    "alternateColor": "ffcd00",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2026.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Appalachian State Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "190009",
+        "uid": "s:20~l:23~a:190009",
+        "guid": "6f890986-c5dd-a924-7331-93f7edf241ac",
+        "firstName": "Armanti",
+        "lastName": "Edwards",
+        "displayName": "Armanti Edwards",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/190009/armanti-edwards",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "17/23",
+        "227",
+        "9.9",
+        "3",
+        "2",
+        "--"
+       ]
+      }
+     ],
+     "totals": [
+      "17/23",
+      "227",
+      "9.9",
+      "3",
+      "2",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Appalachian State Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "164449",
+        "uid": "s:20~l:23~a:164449",
+        "guid": "2fcf35b6-5e0b-1b66-0e97-2ee0537fcf40",
+        "firstName": "Kevin",
+        "lastName": "Richardson",
+        "displayName": "Kevin Richardson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/164449/kevin-richardson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "24",
+        "88",
+        "3.7",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "190009",
+        "uid": "s:20~l:23~a:190009",
+        "guid": "6f890986-c5dd-a924-7331-93f7edf241ac",
+        "firstName": "Armanti",
+        "lastName": "Edwards",
+        "displayName": "Armanti Edwards",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/190009/armanti-edwards",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "17",
+        "62",
+        "3.6",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "160674",
+        "uid": "s:20~l:23~a:160674",
+        "guid": "1ea76ba4-f979-7ac2-12e2-d376de13f62e",
+        "firstName": "Dexter",
+        "lastName": "Jackson",
+        "displayName": "Dexter Jackson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/160674/dexter-jackson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "19",
+        "19.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "190019",
+        "uid": "s:20~l:23~a:190019",
+        "guid": "60833cd7-0a6e-8278-4b92-33b72ac9aacb",
+        "firstName": "CoCo",
+        "lastName": "Hillary",
+        "displayName": "CoCo Hillary",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/190019/coco-hillary",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "-4",
+        "-4.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "44",
+      "160",
+      "3.6",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Appalachian State Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "160674",
+        "uid": "s:20~l:23~a:160674",
+        "guid": "1ea76ba4-f979-7ac2-12e2-d376de13f62e",
+        "firstName": "Dexter",
+        "lastName": "Jackson",
+        "displayName": "Dexter Jackson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/160674/dexter-jackson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "92",
+        "30.7",
+        "2",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "190019",
+        "uid": "s:20~l:23~a:190019",
+        "guid": "60833cd7-0a6e-8278-4b92-33b72ac9aacb",
+        "firstName": "CoCo",
+        "lastName": "Hillary",
+        "displayName": "CoCo Hillary",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/190019/coco-hillary",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "63",
+        "15.8",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "180781",
+        "uid": "s:20~l:23~a:180781",
+        "guid": "9d4a0f83-8ef3-6098-f148-9c6416b63c91",
+        "firstName": "T.J.",
+        "lastName": "Courman",
+        "displayName": "T.J. Courman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/180781/tj-courman",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "30",
+        "10.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "160675",
+        "uid": "s:20~l:23~a:160675",
+        "guid": "d7ef9ac3-6c42-503a-6cf1-c779595e4545",
+        "firstName": "Hans",
+        "lastName": "Batichon",
+        "displayName": "Hans Batichon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/160675/hans-batichon",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "22",
+        "7.3",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "190022",
+        "uid": "s:20~l:23~a:190022",
+        "guid": "51e3e72e-dd73-e66f-850c-836d5f490b2f",
+        "firstName": "Josh",
+        "lastName": "Johnson",
+        "displayName": "Josh Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/190022/josh-johnson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "11",
+        "11.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "190007",
+        "uid": "s:20~l:23~a:190007",
+        "guid": "d2e699cc-939d-075a-9090-f575342f98d2",
+        "firstName": "Matt",
+        "lastName": "Cline",
+        "displayName": "Matt Cline",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/190007/matt-cline",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "164449",
+        "uid": "s:20~l:23~a:164449",
+        "guid": "2fcf35b6-5e0b-1b66-0e97-2ee0537fcf40",
+        "firstName": "Kevin",
+        "lastName": "Richardson",
+        "displayName": "Kevin Richardson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/164449/kevin-richardson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "3",
+        "1.5",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "17",
+      "227",
+      "13.4",
+      "3",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Appalachian State Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "175785",
+        "uid": "s:20~l:23~a:175785",
+        "guid": "874162b3-defb-d256-0267-f32658447461",
+        "firstName": "Leonard",
+        "lastName": "Love",
+        "displayName": "Leonard Love",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/175785/leonard-love",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "26",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Appalachian State Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Appalachian State Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Appalachian State Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "158714",
+        "uid": "s:20~l:23~a:158714",
+        "guid": "e9cfca04-bc6f-55fd-22b0-17ef29d26871",
+        "firstName": "Julian",
+        "lastName": "Rauch",
+        "displayName": "Julian Rauch",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/158714/julian-rauch",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "31",
+        "4/4",
+        "10"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "49",
+      "4/4",
+      "10"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Appalachian State Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "185966",
+        "uid": "s:20~l:23~a:185966",
+        "guid": "c0b2ebf0-d386-cfda-2ffc-6cf7c61ca9ab",
+        "firstName": "Neil",
+        "lastName": "Young",
+        "displayName": "Neil Young",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/185966/neil-young",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "131",
+        "32.8",
+        "0",
+        "0",
+        "36"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "132",
+      "33.0",
+      "0",
+      "0",
+      "36"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "130",
+    "uid": "s:20~l:23~t:130",
+    "slug": "michigan-wolverines",
+    "location": "Michigan",
+    "name": "Wolverines",
+    "abbreviation": "MICH",
+    "displayName": "Michigan Wolverines",
+    "shortDisplayName": "Michigan",
+    "color": "00274c",
+    "alternateColor": "ffcb05",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Michigan Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "160898",
+        "uid": "s:20~l:23~a:160898",
+        "guid": "84acd5b7-40f3-60ac-73a8-9b96c0bfe022",
+        "firstName": "Chad",
+        "lastName": "Henne",
+        "displayName": "Chad Henne",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/160898/chad-henne",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "19/37",
+        "233",
+        "6.3",
+        "1",
+        "1",
+        "13.8"
+       ]
+      }
+     ],
+     "totals": [
+      "19/37",
+      "233",
+      "6.3",
+      "1",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Michigan Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "160897",
+        "uid": "s:20~l:23~a:160897",
+        "guid": "35f6978b-d176-3b01-a749-ae835ec136af",
+        "firstName": "Mike",
+        "lastName": "Hart",
+        "displayName": "Mike Hart",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/160897/mike-hart",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "23",
+        "188",
+        "8.2",
+        "3",
+        "54"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "196784",
+        "uid": "s:20~l:23~a:196784",
+        "guid": "2250557b-9f6d-72ac-4734-0929a7d13118",
+        "firstName": "Brandon",
+        "lastName": "Minor",
+        "displayName": "Brandon Minor",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/196784/brandon-minor",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "13",
+        "50",
+        "3.8",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "180763",
+        "uid": "s:20~l:23~a:180763",
+        "guid": "64342410-7d13-446f-aaf4-9c12abccb007",
+        "firstName": "Mario",
+        "lastName": "Manningham",
+        "displayName": "Mario Manningham",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/180763/mario-manningham",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "9",
+        "4.5",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "160898",
+        "uid": "s:20~l:23~a:160898",
+        "guid": "84acd5b7-40f3-60ac-73a8-9b96c0bfe022",
+        "firstName": "Chad",
+        "lastName": "Henne",
+        "displayName": "Chad Henne",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/160898/chad-henne",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "-1",
+        "-0.5",
+        "0",
+        "9"
+       ]
+      }
+     ],
+     "totals": [
+      "40",
+      "246",
+      "6.2",
+      "3",
+      "54"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Michigan Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "191444",
+        "uid": "s:20~l:23~a:191444",
+        "guid": "9906316b-0c40-b83f-cdf5-dc36ee5bfd7a",
+        "firstName": "Greg",
+        "lastName": "Mathews",
+        "displayName": "Greg Mathews",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191444/greg-mathews",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "7",
+        "68",
+        "9.7",
+        "1",
+        "24"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "180763",
+        "uid": "s:20~l:23~a:180763",
+        "guid": "64342410-7d13-446f-aaf4-9c12abccb007",
+        "firstName": "Mario",
+        "lastName": "Manningham",
+        "displayName": "Mario Manningham",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/180763/mario-manningham",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "66",
+        "22.0",
+        "0",
+        "46"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "160889",
+        "uid": "s:20~l:23~a:160889",
+        "guid": "12ccf0cd-41d0-f78a-3dd6-8463438f2591",
+        "firstName": "Adrian",
+        "lastName": "Arrington",
+        "displayName": "Adrian Arrington",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/160889/adrian-arrington",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "52",
+        "13.0",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "160886",
+        "uid": "s:20~l:23~a:160886",
+        "guid": "bb93481f-b25c-44fe-1dd0-6bd0817c018e",
+        "firstName": "Mike",
+        "lastName": "Massey",
+        "displayName": "Mike Massey",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/160886/mike-massey",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "36",
+        "12.0",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "196784",
+        "uid": "s:20~l:23~a:196784",
+        "guid": "2250557b-9f6d-72ac-4734-0929a7d13118",
+        "firstName": "Brandon",
+        "lastName": "Minor",
+        "displayName": "Brandon Minor",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/196784/brandon-minor",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "10",
+        "10.0",
+        "0",
+        "10"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "194467",
+        "uid": "s:20~l:23~a:194467",
+        "guid": "85abd7bb-2530-efde-dcb0-ac864ec1f8cb",
+        "firstName": "Mark",
+        "lastName": "Moundros",
+        "displayName": "Mark Moundros",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/194467/mark-moundros",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "19",
+      "233",
+      "12.3",
+      "1",
+      "46"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Michigan Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "146070",
+        "uid": "s:20~l:23~a:146070",
+        "guid": "e32d425d-1ba0-b834-91bf-8102ec5ba174",
+        "firstName": "Brandent",
+        "lastName": "Englemon",
+        "displayName": "Brandent Englemon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/146070/brandent-englemon",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "160905",
+        "uid": "s:20~l:23~a:160905",
+        "guid": "4d4a3d38-750e-d60b-0415-8e52200b1c79",
+        "firstName": "Morgan",
+        "lastName": "Trent",
+        "displayName": "Morgan Trent",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/160905/morgan-trent",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Michigan Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Michigan Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "180840",
+        "uid": "s:20~l:23~a:180840",
+        "guid": "4408ae51-67b7-3a7d-5659-3d03184617ab",
+        "firstName": "Johnny",
+        "lastName": "Sears",
+        "displayName": "Johnny Sears",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/180840/johnny-sears",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "14",
+        "4.7",
+        "14",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "14",
+      "7.0",
+      "14",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Michigan Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "169201",
+        "uid": "s:20~l:23~a:169201",
+        "guid": "10a49a8a-8459-213b-44ac-be5cf3c69fbf",
+        "firstName": "Jason",
+        "lastName": "Gingell",
+        "displayName": "Jason Gingell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/169201/jason-gingell",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2/4",
+        "50.0",
+        "42",
+        "2/2",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "2/4",
+      "50.0",
+      "42",
+      "2/2",
+      "8"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Michigan Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "180834",
+        "uid": "s:20~l:23~a:180834",
+        "guid": "6b80b2f4-4f49-cdc0-a413-eef504580d4b",
+        "firstName": "Zoltan",
+        "lastName": "Mesko",
+        "displayName": "Zoltan Mesko",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/180834/zoltan-mesko",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "146",
+        "48.7",
+        "0",
+        "0",
+        "56"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "146",
+      "48.7",
+      "0",
+      "0",
+      "56"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "130",
+   "description": "mich drive: 6 plays 67 yards, 02:29 mich td, 2:29",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "14:55",
+    "yardLine": 34,
+    "text": "MICH 34"
+   },
+   "plays": [
+    {
+     "text": "Chad Henne pass complete to Mike Massey for 18 yards to the AppSt 37 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "13:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "130"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Mike Hart rush for 33 yards to the AppSt 4 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "130"
+     },
+     "yards": 33
+    },
+    {
+     "text": "Mike Hart rush for 4 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:31",
+     "home": 6,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jason Gingell extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "12:31",
+     "home": 7,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mike Hart rush for 6 yards to the Mich 39.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:25",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Chad Henne pass complete to Mario Manningham for 3 yards to the Mich 42.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "13:50",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "130"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Mike Hart rush for 3 yards to the Mich 45 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:40",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "130"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Bryan Wright kickoff for 60 yards returned by CoCo Hillary for 16 yards to the AppSt 26.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "12:25",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 16
+    }
+   ]
+  },
+  {
+   "team": "2026",
+   "description": "appst drive: 3 plays 74 yards, 01:30 appst td, 1:30",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "12:25",
+    "yardLine": 79,
+    "text": "APP 21"
+   },
+   "plays": [
+    {
+     "text": "Kevin Richardson rush for no gain to the AppSt 26.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:25",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Armanti Edwards pass complete to Matt Cline for 6 yards to the AppSt 32.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "11:30",
+     "home": 7,
+     "away": 6,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "2026"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Armanti Edwards pass complete to Dexter Jackson for 68 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "10:55",
+     "home": 7,
+     "away": 6,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "2026"
+     },
+     "yards": 68
+    },
+    {
+     "text": "Julian Rauch extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "10:55",
+     "home": 7,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Julian Rauch kickoff for 58 yards returned by Johnny Sears for 31 yards to the Mich 43.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "10:48",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2026"
+     },
+     "yards": 31
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "mich drive: 3 plays -3 yards, 01:18 mich punt, 1:18",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "10:48",
+    "yardLine": 43,
+    "text": "MICH 43"
+   },
+   "plays": [
+    {
+     "text": "Mike Hart rush for 1 yard to the Mich 44.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:17",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Chad Henne pass complete to Greg Mathews for 6 yards to the 50 yard line out-of-bounds.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "10:01",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Chad Henne sacked by Pierre Banks at the Mich 40 for a loss of 10 yards, Michigan penalty illegal formation declined.",
+     "type": "Sack",
+     "period": 1,
+     "clock": "9:46",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Zoltan Mesko punt for 44 yards, fair catch by Dexter Jackson at the AppSt 16.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "9:30",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2026",
+   "description": "appst drive: 3 plays 3 yards, 02:36 appst punt, 2:36",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "9:30",
+    "yardLine": 89,
+    "text": "APP 11"
+   },
+   "plays": [
+    {
+     "text": "Armanti Edwards rush for 8 yards to the AppSt 24.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:55",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "2026"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Appalachian St penalty 5 yard false start on Jonathan Bieschke accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "8:55",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Armanti Edwards sacked by Shawn Crable and Will Johnson at the AppSt 14 for a loss of 5 yards.",
+     "type": "Sack",
+     "period": 1,
+     "clock": "7:50",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Armanti Edwards rush for 5 yards to the AppSt 19.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:20",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "2026"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Neil Young punt for 33 yards out-of-bounds.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "6:54",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "2026"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "mich drive: 10 plays 52 yards, 03:38 mich td, 3:38",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "6:54",
+    "yardLine": 48,
+    "text": "MICH 48"
+   },
+   "plays": [
+    {
+     "text": "Mike Hart rush for no gain to the Mich 48.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:25",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass complete to Brandon Minor for 10 yards to the AppSt 42 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "6:09",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "130"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Chad Henne pass incomplete to Mario Manningham, broken up by Justin Woazeah.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:01",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass incomplete to Greg Mathews.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:56",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass complete to Adrian Arrington for 17 yards to the AppSt 25 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:56",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "130"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Mike Hart rush for a loss of 2 yards to the AppSt 27.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:30",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "130"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Mike Hart rush for 8 yards to the AppSt 19.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:59",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "130"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Chad Henne pass complete to Mario Manningham for 9 yards to the AppSt 10 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "4:59",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "130"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Mike Hart rush for no gain to the AppSt 10.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:00",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass complete to Greg Mathews for 10 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "3:16",
+     "home": 13,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "130"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Jason Gingell extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "3:16",
+     "home": 14,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryan Wright kickoff for 68 yards returned by CoCo Hillary for 33 yards to the AppSt 35.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "3:09",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 33
+    }
+   ]
+  },
+  {
+   "team": "2026",
+   "description": "appst drive: 12 plays 65 yards, 04:34 appst td, 4:34",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "3:09",
+    "yardLine": 65,
+    "text": "APP 35"
+   },
+   "plays": [
+    {
+     "text": "Kevin Richardson rush for no gain to the AppSt 44.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:25",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kevin Richardson rush for 5 yards to the AppSt 49 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:25",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "2026"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Kevin Richardson rush for 5 yards to the AppSt 40.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:09",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "2026"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Kevin Richardson rush for 4 yards to the AppSt 44.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:25",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "2026"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Kevin Richardson rush for 1 yard to the 50 yard line.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:45",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "2026"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Armanti Edwards pass complete to T.J. Courman for 8 yards to the Mich 42.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "1:45",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2026"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Appalachian St penalty 5 yard illegal procedure accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "0:45",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Armanti Edwards pass complete to Josh Johnson for 11 yards to the Mich 36 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "0:20",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "2026"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Kevin Richardson rush for 4 yards to the Mich 32.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:00",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "2026"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Kevin Richardson rush for 9 yards to the Mich 23 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:45",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "2026"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Dexter Jackson rush for 19 yards to the Mich 4 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:33",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "2026"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Timeout APPALACHIAN ST, clock 14:33.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "14:33",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kevin Richardson rush for no gain to the Mich 4.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:00",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Appalachian St penalty 5 yard false start on Jonathan Bieschke accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "14:00",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Armanti Edwards pass complete to Hans Batichon for 9 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "13:35",
+     "home": 14,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "2026"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Julian Rauch extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "13:35",
+     "home": 14,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Julian Rauch kickoff for 70 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "13:35",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2026"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "mich drive: 3 plays 4 yards, 01:33 mich punt, 1:33",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "13:35",
+    "yardLine": 20,
+    "text": "MICH 20"
+   },
+   "plays": [
+    {
+     "text": "Mike Hart rush for 4 yards to the Mich 24.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:20",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Michigan penalty 5 yard false start on Mike Massey accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "13:20",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass incomplete to Mario Manningham.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "12:30",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "12:23",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Appalachian St penalty 5 yard roughing the kicker on Corey Lynch accepted, no play.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "12:13",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Zoltan Mesko punt for 46 yards, returned by Dexter Jackson for 16 yards to the Mich 37, Michigan penalty 17 yard personal foul on Austin Panter accepted.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "12:02",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "130"
+     },
+     "yards": 16
+    }
+   ]
+  },
+  {
+   "team": "2026",
+   "description": "appst drive: 5 plays 37 yards, 02:15 appst td, 2:15",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "12:13",
+    "yardLine": 37,
+    "text": "MICH 37"
+   },
+   "plays": [
+    {
+     "text": "Kevin Richardson rush for 2 yards to the Mich 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:45",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "2026"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Armanti Edwards pass complete to Kevin Richardson for 7 yards to the Mich 28.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "11:00",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "2026"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Kevin Richardson rush for 6 yards to the Mich 22 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:45",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "2026"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Armanti Edwards rush for 2 yards to the Mich 20.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:01",
+     "home": 14,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "2026"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Armanti Edwards pass complete to Dexter Jackson for 20 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "9:47",
+     "home": 14,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "2026"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Julian Rauch extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "9:47",
+     "home": 14,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Julian Rauch kickoff for 70 yards returned by Johnny Sears for 20 yards to the Mich 20.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "9:39",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2026"
+     },
+     "yards": 20
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "mich drive: 8 plays 45 yards, 02:46 mich downs, 2:46",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 2,
+    "clock": "9:39",
+    "yardLine": 20,
+    "text": "MICH 20"
+   },
+   "plays": [
+    {
+     "text": "Brandon Minor rush for 7 yards to the Mich 27.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:39",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "130"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Brandon Minor rush for 4 yards to the Mich 31 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:00",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Chad Henne pass complete to Mario Manningham for 11 yards to the Mich 42 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "8:43",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "130"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Chad Henne pass complete to Mike Massey for 18 yards to the AppSt 40 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "8:30",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "130"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Brandon Minor rush for 5 yards to the AppSt 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:30",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Brandon Minor rush for no gain to the AppSt 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:14",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass incomplete to Mario Manningham.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:14",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass incomplete to Greg Mathews.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "6:53",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2026",
+   "description": "appst drive: 9 plays 65 yards, 04:38 appst td, 4:38",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "6:53",
+    "yardLine": 65,
+    "text": "APP 35"
+   },
+   "plays": [
+    {
+     "text": "Armanti Edwards rush for 2 yards to the Mich 48 for a 1ST down, Michigan penalty 15 yard personal foul on Tim Jamison accepted.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:53",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "2026"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Kevin Richardson rush for 5 yards to the Mich 43.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:53",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "2026"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Kevin Richardson rush for 9 yards to the Mich 34 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:53",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "2026"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Kevin Richardson rush for 3 yards to the Mich 31.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:53",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "2026"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Armanti Edwards rush for 2 yards to the Mich 29.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:00",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "2026"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Armanti Edwards rush for 20 yards to the Mich 9 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:15",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "2026"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Appalachian St penalty 5 yard false start on John Holt accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "4:10",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kevin Richardson rush for 7 yards to the Mich 7.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:30",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "2026"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Kevin Richardson rush for 1 yard to the Mich 6.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:45",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "2026"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout APPALACHIAN ST, clock 02:23.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "2:23",
+     "home": 14,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Armanti Edwards rush for 6 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:15",
+     "home": 14,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "2026"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Julian Rauch extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "2:15",
+     "home": 14,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Julian Rauch kickoff for 63 yards returned by Johnny Sears for 25 yards to the Mich 32.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "2:15",
+     "home": 14,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2026"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "mich drive: 10 plays 63 yards, 01:52 mich fg, 1:52",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 2,
+    "clock": "2:15",
+    "yardLine": 32,
+    "text": "MICH 32"
+   },
+   "plays": [
+    {
+     "text": "Chad Henne pass complete to Mike Massey for 1 yard to the Mich 33.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:45",
+     "home": 14,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Chad Henne pass complete to Adrian Arrington for 9 yards to the AppSt 40.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:33",
+     "home": 14,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "130"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Timeout MICHIGAN, clock 01:19.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "1:19",
+     "home": 14,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass incomplete to Adrian Arrington.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:14",
+     "home": 14,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Minor rush for 5 yards to the AppSt 35 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:05",
+     "home": 14,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Chad Henne pass complete to Greg Mathews for 24 yards to the AppSt 11 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:05",
+     "home": 14,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "130"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Brandon Minor rush for a loss of 3 yards to the AppSt 14.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:51",
+     "home": 14,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "130"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Timeout MICHIGAN, clock 00:51.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:51",
+     "home": 14,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass complete to Greg Mathews for 9 yards to the AppSt 5.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:35",
+     "home": 14,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "130"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Chad Henne pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:35",
+     "home": 14,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout MICHIGAN, clock 00:23.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:23",
+     "home": 14,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jason Gingell 22 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "0:16",
+     "home": 17,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "130"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Bryan Wright kickoff for 52 yards downed at the AppSt 18.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "0:14",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass complete to Adrian Arrington for 18 yards to the AppSt 49 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:33",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "130"
+     },
+     "yards": 18
+    }
+   ]
+  },
+  {
+   "team": "2026",
+   "description": "appst drive: 1 play -5 yards, 00:14 appst end half, 0:14",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:14",
+    "yardLine": 85,
+    "text": "APP 15"
+   },
+   "plays": [
+    {
+     "text": "Team rush for a loss of 5 yards to the AppSt 13.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:00",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "2026"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Bryan Wright kickoff for 65 yards returned by CoCo Hillary for 31 yards to the AppSt 36.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "14:54",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 31
+    }
+   ]
+  },
+  {
+   "team": "2026",
+   "description": "appst drive: 2 plays -4 yards, 00:50 appst int, 0:50",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "14:54",
+    "yardLine": 64,
+    "text": "APP 36"
+   },
+   "plays": [
+    {
+     "text": "Armanti Edwards pass complete to Kevin Richardson for a loss of 4 yards to the AppSt 32.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "14:15",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "2026"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Armanti Edwards pass intercepted by Morgan Trent at the AppSt 39, returned for no gain to the AppSt 39.",
+     "type": "Pass Interception",
+     "period": 3,
+     "clock": "14:04",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "2026"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "mich drive: 5 plays 14 yards, 01:07 mich fg, 1:07",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "14:04",
+    "yardLine": 60,
+    "text": "APP 40"
+   },
+   "plays": [
+    {
+     "text": "Chad Henne pass incomplete to Brandon Minor.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "13:07",
+     "home": 17,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Brandon Minor rush for 13 yards to the AppSt 27 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:54",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "130"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Brandon Minor rush for 2 yards to the AppSt 25.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:30",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Chad Henne pass incomplete to Greg Mathews.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "13:03",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jason Gingell 42 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "12:57",
+     "home": 20,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "130"
+     },
+     "yards": 42
+    },
+    {
+     "text": "Bryan Wright kickoff for 65 yards returned by CoCo Hillary for 19 yards to the AppSt 24.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "12:52",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 19
+    }
+   ]
+  },
+  {
+   "team": "2026",
+   "description": "appst drive: 11 plays 64 yards, 04:35 appst fg, 4:35",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "12:52",
+    "yardLine": 76,
+    "text": "APP 24"
+   },
+   "plays": [
+    {
+     "text": "Kevin Richardson rush for 8 yards to the AppSt 32.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:40",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "2026"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Kevin Richardson rush for 3 yards to the AppSt 35 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:15",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "2026"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Armanti Edwards rush for 11 yards to the AppSt 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:02",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "2026"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Armanti Edwards pass complete to CoCo Hillary for 13 yards to the Mich 41 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "12:02",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "2026"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Armanti Edwards pass complete to CoCo Hillary for a loss of 1 yard to the Mich 42.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "11:25",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "2026"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Armanti Edwards rush for 1 yard to the Mich 41.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:25",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "2026"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Armanti Edwards pass incomplete to Brian Quick.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:25",
+     "home": 20,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Armanti Edwards pass complete to CoCo Hillary for 27 yards to the Mich 14 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "10:05",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "2026"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Kevin Richardson rush for 1 yard to the Mich 13.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:35",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "2026"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Armanti Edwards rush for 1 yard to the Mich 12.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:35",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "2026"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Julian Rauch 31 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "8:17",
+     "home": 20,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "2026"
+     },
+     "yards": 31
+    },
+    {
+     "text": "Julian Rauch kickoff for 70 yards returned by Johnny Sears for 11 yards to the Mich 11.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "8:13",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2026"
+     },
+     "yards": 11
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "mich drive: 5 plays 17 yards, 01:17 mich fumb, 1:17",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "8:13",
+    "yardLine": 10,
+    "text": "MICH 10"
+   },
+   "plays": [
+    {
+     "text": "Timeout MICHIGAN, clock 08:13.",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "8:13",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass complete to Mark Moundros for 1 yard to the Mich 12.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "8:08",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Mario Manningham rush for 6 yards to the Mich 18.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:00",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 12,
+      "yardsToEndzone": 88,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Chad Henne pass complete to Greg Mathews for 8 yards to the Mich 26 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "7:45",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "130"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Brandon Minor rush for 6 yards to the Mich 32.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:45",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Brandon Minor rush for a loss of 2 yards, fumbled at the Mich 28, forced by Jacque Roman, recovered by Pierre Banks at the Mich 28.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:56",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "130"
+     },
+     "yards": -2
+    }
+   ]
+  },
+  {
+   "team": "2026",
+   "description": "appst drive: 4 plays 0 yards, 02:06 appst fga, 2:06",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 3,
+    "clock": "6:56",
+    "yardLine": 28,
+    "text": "MICH 28"
+   },
+   "plays": [
+    {
+     "text": "Kevin Richardson rush for 2 yards to the Mich 26.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:40",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "2026"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Armanti Edwards rush for 1 yard to the Mich 25.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:55",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "2026"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Armanti Edwards sacked by Tim Jamison at the Mich 28 for a loss of 3 yards.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "5:55",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Julian Rauch 46 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 3,
+     "clock": "4:50",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "2026"
+     },
+     "yards": 46
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "mich drive: 3 plays 0 yards, 00:23 mich punt, 0:23",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "4:50",
+    "yardLine": 29,
+    "text": "MICH 29"
+   },
+   "plays": [
+    {
+     "text": "Chad Henne pass incomplete to Mario Manningham.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:38",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass incomplete to Mike Massey.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:32",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass incomplete to Mike Massey.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:27",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Zoltan Mesko punt for 55 yards downed at the AppSt 16.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "4:27",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2026",
+   "description": "appst drive: 4 plays 15 yards, 01:46 appst fumb, 1:46",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "4:27",
+    "yardLine": 84,
+    "text": "APP 16"
+   },
+   "plays": [
+    {
+     "text": "Kevin Richardson rush for no gain to the AppSt 16.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:50",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout APPALACHIAN ST, clock 03:35.",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "3:35",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kevin Richardson rush for 16 yards to the AppSt 32 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:35",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "2026"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Kevin Richardson rush for no gain to the AppSt 32.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:50",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Armanti Edwards rush for a loss of 1 yard, fumbled at the AppSt 31, forced by Shawn Crable, recovered by John Thompson at the AppSt 31.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:28",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "2026"
+     },
+     "yards": -1
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "mich drive: 6 plays 31 yards, 02:04 mich td, 2:04",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "2:28",
+    "yardLine": 69,
+    "text": "APP 31"
+   },
+   "plays": [
+    {
+     "text": "Chad Henne pass incomplete to Adrian Arrington.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "2:24",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass complete to Adrian Arrington for 8 yards to the AppSt 23.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "2:24",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "130"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Brandon Minor rush for 8 yards to the AppSt 15 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:42",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "130"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Mike Hart rush for 5 yards to the AppSt 10.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:15",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Mike Hart rush for 6 yards to the AppSt 4 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:15",
+     "home": 20,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Mike Hart rush for 4 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:24",
+     "home": 26,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Two-point conversion attempt, Chad Henne rush FAILED.",
+     "type": "Extra Point Missed",
+     "period": 3,
+     "clock": "0:24",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryan Wright kickoff for 69 yards returned by CoCo Hillary for 25 yards to the AppSt 26.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "0:19",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "2026",
+   "description": "appst drive: 3 plays 0 yards, 01:09 appst punt, 1:09",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "0:19",
+    "yardLine": 74,
+    "text": "APP 26"
+   },
+   "plays": [
+    {
+     "text": "Armanti Edwards pass complete to Hans Batichon for 6 yards to the AppSt 32.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "0:00",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "2026"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Kevin Richardson rush for a loss of 1 yard to the AppSt 31.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:40",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "2026"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Appalachian St penalty 5 yard delay of game accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "14:40",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Armanti Edwards pass incomplete to CoCo Hillary.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "14:10",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Neil Young punt for 36 yards, returned by Johnny Sears for 13 yards to the AppSt 34, Appalachian St penalty 15 yard face mask on Russell Wilson accepted.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "14:10",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "2026"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "mich drive: 3 plays 9 yards, 01:27 mich int, 0:00",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "14:10",
+    "yardLine": 66,
+    "text": "APP 34"
+   },
+   "plays": [
+    {
+     "text": "Mike Hart rush for 7 yards to the AppSt 27.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:45",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "130"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Mike Hart rush for 7 yards to the AppSt 20 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:00",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "130"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Michigan penalty 5 yard false start on Adam Kraus accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "13:00",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass intercepted by Leonard Love at the AppSt 15, returned for 26 yards to the AppSt 41.",
+     "type": "Pass Interception",
+     "period": 4,
+     "clock": "12:23",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "130"
+     },
+     "yards": 26
+    }
+   ]
+  },
+  {
+   "team": "2026",
+   "description": "appst drive: 3 plays 0 yards, 00:52 appst punt, 0:52",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "12:23",
+    "yardLine": 59,
+    "text": "APP 41"
+   },
+   "plays": [
+    {
+     "text": "Kevin Richardson rush for no gain to the AppSt 41.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:05",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Armanti Edwards pass incomplete to Dexter Jackson.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "11:44",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Armanti Edwards pass incomplete to Hans Batichon.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "11:39",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Neil Young punt for 35 yards, fair catch by Johnny Sears at the Mich 24.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "11:31",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "2026"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "mich drive: 9 plays 43 yards, 04:36 mich downs, 4:36",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 4,
+    "clock": "11:31",
+    "yardLine": 23,
+    "text": "MICH 23"
+   },
+   "plays": [
+    {
+     "text": "Mike Hart rush for 5 yards to the Mich 29.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:00",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Mike Hart rush for 21 yards to the 50 yard line for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:00",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "130"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Brandon Minor rush for 2 yards to the AppSt 48.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:12",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Mike Hart rush for 4 yards to the AppSt 44.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:50",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Chad Henne pass complete to Greg Mathews for 6 yards to the AppSt 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "9:25",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Michigan penalty 5 yard false start on Mark Ortmann accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "9:25",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mike Hart rush for 6 yards to the AppSt 37.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:25",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Michigan penalty 5 yard illegal formation on Mike Massey accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "9:25",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass incomplete to Greg Mathews.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "7:45",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne rush for 9 yards to the AppSt 33.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:19",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "130"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Chad Henne pass incomplete to Mike Massey.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:55",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2026",
+   "description": "appst drive: 3 plays -6 yards, 02:04 appst punt, 2:04",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "6:55",
+    "yardLine": 67,
+    "text": "APP 33"
+   },
+   "plays": [
+    {
+     "text": "Armanti Edwards pass complete to T.J. Courman for 2 yards to the AppSt 35.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "6:40",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "2026"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Armanti Edwards sacked by Terrance Taylor and Shawn Crable at the AppSt 32 for a loss of 3 yards.",
+     "type": "Sack",
+     "period": 4,
+     "clock": "5:45",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Armanti Edwards sacked by Shawn Crable at the AppSt 27 for a loss of 5 yards.",
+     "type": "Sack",
+     "period": 4,
+     "clock": "5:10",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Neil Young punt for 27 yards, returned by Johnny Sears for no gain to the Mich 46, fumbled at the Mich 46, recovered by Johnny Sears.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "4:51",
+     "home": 26,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 16,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "2026"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "mich drive: 1 play 54 yards, 00:15 mich td, 0:15",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "4:51",
+    "yardLine": 46,
+    "text": "MICH 46"
+   },
+   "plays": [
+    {
+     "text": "Mike Hart rush for 54 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:36",
+     "home": 32,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "130"
+     },
+     "yards": 54
+    },
+    {
+     "text": "Two-point conversion attempt, Brandon Minor rush FAILED.",
+     "type": "Extra Point Missed",
+     "period": 4,
+     "clock": "4:36",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryan Wright kickoff for 69 yards returned by CoCo Hillary for 25 yards to the AppSt 26.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "4:31",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "2026",
+   "description": "appst drive: 1 play 0 yards, 00:00 appst int, 0:00",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "4:31",
+    "yardLine": 74,
+    "text": "APP 26"
+   },
+   "plays": [
+    {
+     "text": "Armanti Edwards pass intercepted by Brandent Englemon at the AppSt 43, returned for no gain to the AppSt 43.",
+     "type": "Pass Interception",
+     "period": 4,
+     "clock": "4:31",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "2026"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "mich drive: 6 plays 17 yards, 02:48 mich fga, 2:48",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 4,
+    "clock": "4:31",
+    "yardLine": 57,
+    "text": "APP 43"
+   },
+   "plays": [
+    {
+     "text": "Brandon Minor rush for 6 yards to the AppSt 37.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:15",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout APPALACHIAN ST, clock 04:15.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "4:15",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mike Hart rush for 7 yards to the AppSt 30 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:15",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "130"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Mike Hart rush for no gain to the AppSt 30.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:30",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mike Hart rush for 5 yards to the AppSt 25.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:30",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Michigan penalty 5 yard delay of game accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "2:30",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass complete to Greg Mathews for 4 yards to the AppSt 26.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:30",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Timeout APPALACHIAN ST, clock 01:47.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:47",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jason Gingell 43 yard field goal BLOCKED.",
+     "type": "Field Goal Missed",
+     "period": 4,
+     "clock": "1:37",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "130"
+     },
+     "yards": 43
+    }
+   ]
+  },
+  {
+   "team": "2026",
+   "description": "appst drive: 7 plays 69 yards, 01:11 appst fg, 1:11",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 4,
+    "clock": "1:37",
+    "yardLine": 74,
+    "text": "APP 26"
+   },
+   "plays": [
+    {
+     "text": "Armanti Edwards rush for 18 yards to the AppSt 44 out-of-bounds for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:37",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "2026"
+     },
+     "yards": 18
+    },
+    {
+     "text": "CoCo Hillary rush for a loss of 4 yards to the AppSt 40 out-of-bounds.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:22",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "2026"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Armanti Edwards pass complete to T.J. Courman for 20 yards to the Mich 40 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:15",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "2026"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Armanti Edwards pass complete to Hans Batichon for 6 yards to the Mich 34.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:04",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "2026"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Armanti Edwards pass complete to Dexter Jackson for 5 yards to the Mich 29 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:50",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "2026"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Armanti Edwards pass complete to CoCo Hillary for 24 yards to the Mich 5 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:30",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "2026"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Timeout MICHIGAN, clock 00:30.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:30",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "2026"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Julian Rauch 24 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "0:26",
+     "home": 32,
+     "away": 34,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "2026"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Julian Rauch kickoff for 51 yards returned by Brandon Minor for 15 yards to the Mich 34.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:21",
+     "home": 32,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2026"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "mich drive: 3 plays 46 yards, 00:21 mich fga, 0:21",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 4,
+    "clock": "0:21",
+    "yardLine": 34,
+    "text": "MICH 34"
+   },
+   "plays": [
+    {
+     "text": "Chad Henne pass incomplete to Greg Mathews.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:15",
+     "home": 32,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Henne pass complete to Mario Manningham for 46 yards to the AppSt 20 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:06",
+     "home": 32,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "130"
+     },
+     "yards": 46
+    },
+    {
+     "text": "Timeout MICHIGAN, clock 00:06.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:06",
+     "home": 32,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jason Gingell 37 yard field goal BLOCKED.",
+     "type": "Field Goal Missed",
+     "period": 4,
+     "clock": "0:00",
+     "home": 32,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "130"
+     },
+     "yards": 37
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "2026": [],
+  "130": []
+ }
+}

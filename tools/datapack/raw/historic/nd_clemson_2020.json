@@ -1,0 +1,7317 @@
+{
+ "id": "nd_clemson_2020",
+ "event": "401234632",
+ "date": "2020-11-08T00:30Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "87",
+   "homeAway": "home",
+   "score": "47",
+   "team": "Notre Dame Fighting Irish"
+  },
+  {
+   "id": "228",
+   "homeAway": "away",
+   "score": "40",
+   "team": "Clemson Tigers"
+  }
+ ],
+ "venue": "Notre Dame Stadium",
+ "attendance": 11011,
+ "boxscore": [
+  {
+   "team": {
+    "id": "228",
+    "uid": "s:20~l:23~t:228",
+    "slug": "clemson-tigers",
+    "location": "Clemson",
+    "name": "Tigers",
+    "abbreviation": "CLEM",
+    "displayName": "Clemson Tigers",
+    "shortDisplayName": "Clemson",
+    "color": "F66733",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Clemson Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4429020",
+        "uid": "s:20~l:23~a:4429020",
+        "guid": "7767104d-2d12-34e6-bc32-cca7b544f572",
+        "firstName": "DJ",
+        "lastName": "Uiagalelei",
+        "displayName": "DJ Uiagalelei",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429020/dj-uiagalelei",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429020.png",
+         "alt": "DJ Uiagalelei"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "29/44",
+        "439",
+        "10.0",
+        "2",
+        "0",
+        "89.1"
+       ]
+      }
+     ],
+     "totals": [
+      "29/44",
+      "439",
+      "10.0",
+      "2",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Clemson Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4239996",
+        "uid": "s:20~l:23~a:4239996",
+        "guid": "199fffca-dda8-1e70-55f5-bbbfa0823e33",
+        "firstName": "Travis",
+        "lastName": "Etienne Jr.",
+        "displayName": "Travis Etienne Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239996/travis-etienne-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239996.png",
+         "alt": "Travis Etienne Jr."
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "18",
+        "28",
+        "1.6",
+        "1",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426409",
+        "uid": "s:20~l:23~a:4426409",
+        "guid": "93ca7539-8c84-6841-5557-8c6ce4629bd8",
+        "firstName": "Chez",
+        "lastName": "Mellusi",
+        "displayName": "Chez Mellusi",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426409/chez-mellusi",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426409.png",
+         "alt": "Chez Mellusi"
+        },
+        "jersey": "27"
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429020",
+        "uid": "s:20~l:23~a:4429020",
+        "guid": "7767104d-2d12-34e6-bc32-cca7b544f572",
+        "firstName": "DJ",
+        "lastName": "Uiagalelei",
+        "displayName": "DJ Uiagalelei",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429020/dj-uiagalelei",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429020.png",
+         "alt": "DJ Uiagalelei"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "13",
+        "2",
+        "0.2",
+        "1",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-5650",
+        "uid": "s:20~l:23~a:-5650",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "1",
+        "-1",
+        "-1.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "33",
+      "34",
+      "1.0",
+      "2",
+      "13"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Clemson Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4035465",
+        "uid": "s:20~l:23~a:4035465",
+        "guid": "1e59ec46-5fcf-f29f-6865-b851813a6640",
+        "firstName": "Cornell",
+        "lastName": "Powell",
+        "displayName": "Cornell Powell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035465/cornell-powell",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035465.png",
+         "alt": "Cornell Powell"
+        },
+        "jersey": "17"
+       },
+       "stats": [
+        "6",
+        "161",
+        "26.8",
+        "1",
+        "53"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4239992",
+        "uid": "s:20~l:23~a:4239992",
+        "guid": "e5a7cc0a-489a-baac-647f-4d1003675f07",
+        "firstName": "Amari",
+        "lastName": "Rodgers",
+        "displayName": "Amari Rodgers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239992/amari-rodgers",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239992.png",
+         "alt": "Amari Rodgers"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "8",
+        "134",
+        "16.8",
+        "0",
+        "35"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4239996",
+        "uid": "s:20~l:23~a:4239996",
+        "guid": "199fffca-dda8-1e70-55f5-bbbfa0823e33",
+        "firstName": "Travis",
+        "lastName": "Etienne Jr.",
+        "displayName": "Travis Etienne Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239996/travis-etienne-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239996.png",
+         "alt": "Travis Etienne Jr."
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "8",
+        "57",
+        "7.1",
+        "0",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360323",
+        "uid": "s:20~l:23~a:4360323",
+        "guid": "e7f1f3b6-941e-09ea-53fc-e6f9a5fa5bbb",
+        "firstName": "Braden",
+        "lastName": "Galloway",
+        "displayName": "Braden Galloway",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360323/braden-galloway",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360323.png",
+         "alt": "Braden Galloway"
+        },
+        "jersey": "88"
+       },
+       "stats": [
+        "3",
+        "46",
+        "15.3",
+        "0",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426553",
+        "uid": "s:20~l:23~a:4426553",
+        "guid": "2fda5284-e123-8887-04c5-42972484b8b7",
+        "firstName": "Davis",
+        "lastName": "Allen",
+        "displayName": "Davis Allen",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426553/davis-allen",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426553.png",
+         "alt": "Davis Allen"
+        },
+        "jersey": "84"
+       },
+       "stats": [
+        "2",
+        "19",
+        "9.5",
+        "1",
+        "10"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426426",
+        "uid": "s:20~l:23~a:4426426",
+        "guid": "e910bc55-1f4f-813d-c6dd-057280ecd85e",
+        "firstName": "Joseph",
+        "lastName": "Ngata",
+        "displayName": "Joseph Ngata",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426426/joseph-ngata",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426426.png",
+         "alt": "Joseph Ngata"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "1",
+        "14",
+        "14.0",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4686093",
+        "uid": "s:20~l:23~a:4686093",
+        "guid": "b8388144-4e1a-387c-b12d-537498dd7c89",
+        "firstName": "E.J.",
+        "lastName": "Williams Jr.",
+        "displayName": "E.J. Williams Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4686093/ej-williams-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4686093.png",
+         "alt": "E.J. Williams Jr."
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "1",
+        "8",
+        "8.0",
+        "0",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "29",
+      "439",
+      "15.1",
+      "2",
+      "53"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Clemson Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4239992",
+        "uid": "s:20~l:23~a:4239992",
+        "guid": "e5a7cc0a-489a-baac-647f-4d1003675f07",
+        "firstName": "Amari",
+        "lastName": "Rodgers",
+        "displayName": "Amari Rodgers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239992/amari-rodgers",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239992.png",
+         "alt": "Amari Rodgers"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4239996",
+        "uid": "s:20~l:23~a:4239996",
+        "guid": "199fffca-dda8-1e70-55f5-bbbfa0823e33",
+        "firstName": "Travis",
+        "lastName": "Etienne Jr.",
+        "displayName": "Travis Etienne Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239996/travis-etienne-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239996.png",
+         "alt": "Travis Etienne Jr."
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360323",
+        "uid": "s:20~l:23~a:4360323",
+        "guid": "e7f1f3b6-941e-09ea-53fc-e6f9a5fa5bbb",
+        "firstName": "Braden",
+        "lastName": "Galloway",
+        "displayName": "Braden Galloway",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360323/braden-galloway",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360323.png",
+         "alt": "Braden Galloway"
+        },
+        "jersey": "88"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4239997",
+        "uid": "s:20~l:23~a:4239997",
+        "guid": "4b29610a-f85f-73ff-3f9e-e2833cf1657f",
+        "firstName": "Baylon",
+        "lastName": "Spector",
+        "displayName": "Baylon Spector",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239997/baylon-spector",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239997.png",
+         "alt": "Baylon Spector"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "3",
+      "1"
+     ]
+    },
+    {
+     "name": "defensive",
+     "keys": [
+      "totalTackles",
+      "soloTackles",
+      "sacks",
+      "tacklesForLoss",
+      "passesDefended",
+      "hurries",
+      "defensiveTouchdowns"
+     ],
+     "text": "Clemson Defense",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HUR",
+      "TD"
+     ],
+     "descriptions": [
+      "Tackles",
+      "Solo Tackles",
+      "Sacks",
+      "Tackles For Loss",
+      "Passes Defended",
+      "Quarterback Hurries",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4239997",
+        "uid": "s:20~l:23~a:4239997",
+        "guid": "4b29610a-f85f-73ff-3f9e-e2833cf1657f",
+        "firstName": "Baylon",
+        "lastName": "Spector",
+        "displayName": "Baylon Spector",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239997/baylon-spector",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239997.png",
+         "alt": "Baylon Spector"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "7",
+        "7",
+        "0",
+        "2",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4427402",
+        "uid": "s:20~l:23~a:4427402",
+        "guid": "143363bd-9050-6122-e0c5-4a9f41296eb2",
+        "firstName": "Joseph",
+        "lastName": "Charleston",
+        "displayName": "Joseph Charleston",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4427402/joseph-charleston",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4427402.png",
+         "alt": "Joseph Charleston"
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "7",
+        "6",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426390",
+        "uid": "s:20~l:23~a:4426390",
+        "guid": "78cb76d3-671e-8aa2-0323-031abee91dc5",
+        "firstName": "Sheridan",
+        "lastName": "Jones",
+        "displayName": "Sheridan Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426390/sheridan-jones",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426390.png",
+         "alt": "Sheridan Jones"
+        },
+        "jersey": "26"
+       },
+       "stats": [
+        "6",
+        "6",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430831",
+        "uid": "s:20~l:23~a:4430831",
+        "guid": "c21194a6-80cc-3234-ab07-20229955e7f2",
+        "firstName": "Trenton",
+        "lastName": "Simpson",
+        "displayName": "Trenton Simpson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430831/trenton-simpson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430831.png",
+         "alt": "Trenton Simpson"
+        },
+        "jersey": "22"
+       },
+       "stats": [
+        "6",
+        "5",
+        "0",
+        "0.5",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035468",
+        "uid": "s:20~l:23~a:4035468",
+        "guid": "700fa419-4d97-fb97-5138-b8e04646977c",
+        "firstName": "Nolan",
+        "lastName": "Turner",
+        "displayName": "Nolan Turner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035468/nolan-turner",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035468.png",
+         "alt": "Nolan Turner"
+        },
+        "jersey": "24"
+       },
+       "stats": [
+        "5",
+        "5",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360309",
+        "uid": "s:20~l:23~a:4360309",
+        "guid": "c119cfb7-c4e2-1831-704c-4cca20a5f3d4",
+        "firstName": "Jake",
+        "lastName": "Venables",
+        "displayName": "Jake Venables",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360309/jake-venables",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360309.png",
+         "alt": "Jake Venables"
+        },
+        "jersey": "15"
+       },
+       "stats": [
+        "5",
+        "3",
+        "1",
+        "1",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360307",
+        "uid": "s:20~l:23~a:4360307",
+        "guid": "c51239ac-eb45-d131-2dd4-a5298155d1d7",
+        "firstName": "Derion",
+        "lastName": "Kendrick",
+        "displayName": "Derion Kendrick",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360307/derion-kendrick",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360307.png",
+         "alt": "Derion Kendrick"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "3",
+        "3",
+        "0",
+        "0",
+        "2",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360308",
+        "uid": "s:20~l:23~a:4360308",
+        "guid": "1dc1a913-0a8e-bc43-ae5c-ed57709d3e3e",
+        "firstName": "KJ",
+        "lastName": "Henry",
+        "displayName": "KJ Henry",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360308/kj-henry",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360308.png",
+         "alt": "KJ Henry"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "3",
+        "2",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035484",
+        "uid": "s:20~l:23~a:4035484",
+        "guid": "8f23b0b5-4df8-6716-5d34-be201b94e195",
+        "firstName": "Nyles",
+        "lastName": "Pinckney",
+        "displayName": "Nyles Pinckney",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035484/nyles-pinckney",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035484.png",
+         "alt": "Nyles Pinckney"
+        },
+        "jersey": "44"
+       },
+       "stats": [
+        "3",
+        "2",
+        "0",
+        "0.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426344",
+        "uid": "s:20~l:23~a:4426344",
+        "guid": "dfe9b417-54b1-1480-bc76-82e02ea82b38",
+        "firstName": "Andrew",
+        "lastName": "Booth",
+        "displayName": "Andrew Booth",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426344/andrew-booth",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426344.png",
+         "alt": "Andrew Booth"
+        },
+        "jersey": "23"
+       },
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4428971",
+        "uid": "s:20~l:23~a:4428971",
+        "guid": "3746fe6a-1116-6ab7-7377-57ad54076a81",
+        "firstName": "Lannden",
+        "lastName": "Zanders",
+        "displayName": "Lannden Zanders",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4428971/lannden-zanders",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4428971.png",
+         "alt": "Lannden Zanders"
+        },
+        "jersey": "36"
+       },
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4428988",
+        "uid": "s:20~l:23~a:4428988",
+        "guid": "14d6b803-5ea3-31b1-99fc-506513c6fc65",
+        "firstName": "Bryan",
+        "lastName": "Bresee",
+        "displayName": "Bryan Bresee",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4428988/bryan-bresee",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4428988.png",
+         "alt": "Bryan Bresee"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4568218",
+        "uid": "s:20~l:23~a:4568218",
+        "guid": "ecbff665-5fd1-8e84-1475-3087223c0642",
+        "firstName": "Ray",
+        "lastName": "Thornton III",
+        "displayName": "Ray Thornton III",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4568218/ray-thornton-iii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4568218.png",
+         "alt": "Ray Thornton III"
+        },
+        "jersey": "16"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426343",
+        "uid": "s:20~l:23~a:4426343",
+        "guid": "dd66ad0b-b5bc-3b7b-bcc7-3f5992f3abca",
+        "firstName": "Frank",
+        "lastName": "Ladson Jr.",
+        "displayName": "Frank Ladson Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426343/frank-ladson-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426343.png",
+         "alt": "Frank Ladson Jr."
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4427863",
+        "uid": "s:20~l:23~a:4427863",
+        "guid": "de93a48c-3f66-23bd-a050-85b11c32fe5b",
+        "firstName": "Keith",
+        "lastName": "Maguire",
+        "displayName": "Keith Maguire",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4427863/keith-maguire",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4427863.png",
+         "alt": "Keith Maguire"
+        },
+        "jersey": "30"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4428237",
+        "uid": "s:20~l:23~a:4428237",
+        "guid": "ab064213-9c83-3f79-3e7f-1bf1036ba085",
+        "firstName": "Jalyn",
+        "lastName": "Phillips",
+        "displayName": "Jalyn Phillips",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4428237/jalyn-phillips",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4428237.png",
+         "alt": "Jalyn Phillips"
+        },
+        "jersey": "25"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4428985",
+        "uid": "s:20~l:23~a:4428985",
+        "guid": "cfd391f6-93c2-3e9f-bfeb-723c48112e9c",
+        "firstName": "Myles",
+        "lastName": "Murphy",
+        "displayName": "Myles Murphy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4428985/myles-murphy",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4428985.png",
+         "alt": "Myles Murphy"
+        },
+        "jersey": "98"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431454",
+        "uid": "s:20~l:23~a:4431454",
+        "guid": "44243f82-a2e0-31a9-b1d3-e71c4b926447",
+        "firstName": "Tyler",
+        "lastName": "Venables",
+        "displayName": "Tyler Venables",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431454/tyler-venables",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431454.png",
+         "alt": "Tyler Venables"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360311",
+        "uid": "s:20~l:23~a:4360311",
+        "guid": "766e118d-23e5-c2bb-2758-14ab3aee29a8",
+        "firstName": "Justin",
+        "lastName": "Mascoll",
+        "displayName": "Justin Mascoll",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360311/justin-mascoll",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360311.png",
+         "alt": "Justin Mascoll"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360323",
+        "uid": "s:20~l:23~a:4360323",
+        "guid": "e7f1f3b6-941e-09ea-53fc-e6f9a5fa5bbb",
+        "firstName": "Braden",
+        "lastName": "Galloway",
+        "displayName": "Braden Galloway",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360323/braden-galloway",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360323.png",
+         "alt": "Braden Galloway"
+        },
+        "jersey": "88"
+       },
+       "stats": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "59",
+      "51",
+      "2",
+      "8",
+      "4",
+      "4",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Clemson Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Clemson Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4239996",
+        "uid": "s:20~l:23~a:4239996",
+        "guid": "199fffca-dda8-1e70-55f5-bbbfa0823e33",
+        "firstName": "Travis",
+        "lastName": "Etienne Jr.",
+        "displayName": "Travis Etienne Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4239996/travis-etienne-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4239996.png",
+         "alt": "Travis Etienne Jr."
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "3",
+        "55",
+        "18.3",
+        "24",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360314",
+        "uid": "s:20~l:23~a:4360314",
+        "guid": "e9f7b0dc-609f-46ee-97f0-c939f04ec418",
+        "firstName": "Lyn-J",
+        "lastName": "Dixon",
+        "displayName": "Lyn-J Dixon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360314/lyn-j-dixon",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360314.png",
+         "alt": "Lyn-J Dixon"
+        },
+        "jersey": "23"
+       },
+       "stats": [
+        "2",
+        "26",
+        "13.0",
+        "15",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "81",
+      "16.2",
+      "24",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Clemson Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Clemson Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4360317",
+        "uid": "s:20~l:23~a:4360317",
+        "guid": "538be259-8769-58be-60eb-16bad67024a7",
+        "firstName": "B.T.",
+        "lastName": "Potter",
+        "displayName": "B.T. Potter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360317/bt-potter",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360317.png",
+         "alt": "B.T. Potter"
+        },
+        "jersey": "29"
+       },
+       "stats": [
+        "4/4",
+        "100.0",
+        "46",
+        "4/4",
+        "16"
+       ]
+      }
+     ],
+     "totals": [
+      "4/4",
+      "100.0",
+      "46",
+      "4/4",
+      "16"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Clemson Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4035473",
+        "uid": "s:20~l:23~a:4035473",
+        "guid": "3c2e90dc-d47e-ac1f-b705-7d2c003a5a45",
+        "firstName": "Will",
+        "lastName": "Spiers",
+        "displayName": "Will Spiers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035473/will-spiers",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035473.png",
+         "alt": "Will Spiers"
+        },
+        "jersey": "48"
+       },
+       "stats": [
+        "3",
+        "125",
+        "41.7",
+        "0",
+        "1",
+        "45"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "125",
+      "41.7",
+      "0",
+      "1",
+      "45"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "87",
+    "uid": "s:20~l:23~t:87",
+    "slug": "notre-dame-fighting-irish",
+    "location": "Notre Dame",
+    "name": "Fighting Irish",
+    "abbreviation": "ND",
+    "displayName": "Notre Dame Fighting Irish",
+    "shortDisplayName": "Notre Dame",
+    "color": "00122b",
+    "alternateColor": "c99700",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/87.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Notre Dame Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4046678",
+        "uid": "s:20~l:23~a:4046678",
+        "guid": "510fa710-4a06-8535-e085-a6cbe5f17825",
+        "firstName": "Ian",
+        "lastName": "Book",
+        "displayName": "Ian Book",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4046678/ian-book",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4046678.png",
+         "alt": "Ian Book"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "22/39",
+        "310",
+        "7.9",
+        "1",
+        "0",
+        "81.2"
+       ]
+      }
+     ],
+     "totals": [
+      "22/39",
+      "310",
+      "7.9",
+      "1",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Notre Dame Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4430737",
+        "uid": "s:20~l:23~a:4430737",
+        "guid": "f22d9167-1359-d2cc-4c4d-b31ab83ad48d",
+        "firstName": "Kyren",
+        "lastName": "Williams",
+        "displayName": "Kyren Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430737/kyren-williams",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430737.png",
+         "alt": "Kyren Williams"
+        },
+        "jersey": "23"
+       },
+       "stats": [
+        "23",
+        "140",
+        "6.1",
+        "3",
+        "65"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4046678",
+        "uid": "s:20~l:23~a:4046678",
+        "guid": "510fa710-4a06-8535-e085-a6cbe5f17825",
+        "firstName": "Ian",
+        "lastName": "Book",
+        "displayName": "Ian Book",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4046678/ian-book",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4046678.png",
+         "alt": "Ian Book"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "14",
+        "67",
+        "4.8",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4372765",
+        "uid": "s:20~l:23~a:4372765",
+        "guid": "ea9859e2-77f0-21f0-7b39-91187c1e1ce2",
+        "firstName": "C'Bo",
+        "lastName": "Flemister",
+        "displayName": "C'Bo Flemister",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4372765/cbo-flemister",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4372765.png",
+         "alt": "C'Bo Flemister"
+        },
+        "jersey": "20"
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430804",
+        "uid": "s:20~l:23~a:4430804",
+        "guid": "0e66d5ce-493d-3698-a12d-79b12b6caafe",
+        "firstName": "Chris",
+        "lastName": "Tyree",
+        "displayName": "Chris Tyree",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430804/chris-tyree",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430804.png",
+         "alt": "Chris Tyree"
+        },
+        "jersey": "25"
+       },
+       "stats": [
+        "2",
+        "-4",
+        "-2.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "40",
+      "208",
+      "5.2",
+      "3",
+      "65"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Notre Dame Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4046686",
+        "uid": "s:20~l:23~a:4046686",
+        "guid": "6ac4736c-ae9a-1aee-1c6f-7fc427bd1935",
+        "firstName": "Javon",
+        "lastName": "McKinley",
+        "displayName": "Javon McKinley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4046686/javon-mckinley",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4046686.png",
+         "alt": "Javon McKinley"
+        },
+        "jersey": "88"
+       },
+       "stats": [
+        "5",
+        "102",
+        "20.4",
+        "0",
+        "45"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4258586",
+        "uid": "s:20~l:23~a:4258586",
+        "guid": "becee9d9-4b0f-4eee-319f-e2c4163047c7",
+        "firstName": "Avery",
+        "lastName": "Davis",
+        "displayName": "Avery Davis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4258586/avery-davis",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4258586.png",
+         "alt": "Avery Davis"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "4",
+        "78",
+        "19.5",
+        "1",
+        "53"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429086",
+        "uid": "s:20~l:23~a:4429086",
+        "guid": "a1368d48-6e19-3f5e-8ccb-69e7e93dedac",
+        "firstName": "Michael",
+        "lastName": "Mayer",
+        "displayName": "Michael Mayer",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429086/michael-mayer",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429086.png",
+         "alt": "Michael Mayer"
+        },
+        "jersey": "87"
+       },
+       "stats": [
+        "5",
+        "67",
+        "13.4",
+        "0",
+        "29"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035656",
+        "uid": "s:20~l:23~a:4035656",
+        "guid": "6db86c11-4877-9443-8b4f-2f3af45dfab0",
+        "firstName": "Ben",
+        "lastName": "Skowronek",
+        "displayName": "Ben Skowronek",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035656/ben-skowronek",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035656.png",
+         "alt": "Ben Skowronek"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "4",
+        "33",
+        "8.3",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4372780",
+        "uid": "s:20~l:23~a:4372780",
+        "guid": "54c3ddb5-384f-f590-22e9-920dfab421c6",
+        "firstName": "Tommy",
+        "lastName": "Tremble",
+        "displayName": "Tommy Tremble",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4372780/tommy-tremble",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4372780.png",
+         "alt": "Tommy Tremble"
+        },
+        "jersey": "24"
+       },
+       "stats": [
+        "3",
+        "32",
+        "10.7",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430737",
+        "uid": "s:20~l:23~a:4430737",
+        "guid": "f22d9167-1359-d2cc-4c4d-b31ab83ad48d",
+        "firstName": "Kyren",
+        "lastName": "Williams",
+        "displayName": "Kyren Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430737/kyren-williams",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430737.png",
+         "alt": "Kyren Williams"
+        },
+        "jersey": "23"
+       },
+       "stats": [
+        "1",
+        "-2",
+        "-2.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "22",
+      "310",
+      "14.1",
+      "1",
+      "53"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Notre Dame Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4046678",
+        "uid": "s:20~l:23~a:4046678",
+        "guid": "510fa710-4a06-8535-e085-a6cbe5f17825",
+        "firstName": "Ian",
+        "lastName": "Book",
+        "displayName": "Ian Book",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4046678/ian-book",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4046678.png",
+         "alt": "Ian Book"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4036169",
+        "uid": "s:20~l:23~a:4036169",
+        "guid": "f93d716a-9d99-6ab1-3141-ffd8efe3296f",
+        "firstName": "Nick",
+        "lastName": "McCloud",
+        "displayName": "Nick McCloud",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4036169/nick-mccloud",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4036169.png",
+         "alt": "Nick McCloud"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "0",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4258599",
+        "uid": "s:20~l:23~a:4258599",
+        "guid": "04b622f5-3f66-4c90-8d82-d22fee9008af",
+        "firstName": "Jeremiah",
+        "lastName": "Owusu-Koramoah",
+        "displayName": "Jeremiah Owusu-Koramoah",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4258599/jeremiah-owusu-koramoah",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4258599.png",
+         "alt": "Jeremiah Owusu-Koramoah"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "1",
+      "3"
+     ]
+    },
+    {
+     "name": "defensive",
+     "keys": [
+      "totalTackles",
+      "soloTackles",
+      "sacks",
+      "tacklesForLoss",
+      "passesDefended",
+      "hurries",
+      "defensiveTouchdowns"
+     ],
+     "text": "Notre Dame Defense",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HUR",
+      "TD"
+     ],
+     "descriptions": [
+      "Tackles",
+      "Solo Tackles",
+      "Sacks",
+      "Tackles For Loss",
+      "Passes Defended",
+      "Quarterback Hurries",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4258599",
+        "uid": "s:20~l:23~a:4258599",
+        "guid": "04b622f5-3f66-4c90-8d82-d22fee9008af",
+        "firstName": "Jeremiah",
+        "lastName": "Owusu-Koramoah",
+        "displayName": "Jeremiah Owusu-Koramoah",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4258599/jeremiah-owusu-koramoah",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4258599.png",
+         "alt": "Jeremiah Owusu-Koramoah"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "9",
+        "7",
+        "0.5",
+        "2.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4258603",
+        "uid": "s:20~l:23~a:4258603",
+        "guid": "9c3ecb84-2783-a706-c749-0983e8d67d83",
+        "firstName": "Drew",
+        "lastName": "White",
+        "displayName": "Drew White",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4258603/drew-white",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4258603.png",
+         "alt": "Drew White"
+        },
+        "jersey": "40"
+       },
+       "stats": [
+        "9",
+        "6",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4575517",
+        "uid": "s:20~l:23~a:4575517",
+        "guid": "b528bb83-eea2-8d7f-db71-0fd0d32f8c2f",
+        "firstName": "Kyle",
+        "lastName": "Hamilton",
+        "displayName": "Kyle Hamilton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4575517/kyle-hamilton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4575517.png",
+         "alt": "Kyle Hamilton"
+        },
+        "jersey": "14"
+       },
+       "stats": [
+        "8",
+        "8",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431226",
+        "uid": "s:20~l:23~a:4431226",
+        "guid": "aceba734-9655-379d-b483-cf663df6dd32",
+        "firstName": "Clarence",
+        "lastName": "Lewis",
+        "displayName": "Clarence Lewis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431226/clarence-lewis",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431226.png",
+         "alt": "Clarence Lewis"
+        },
+        "jersey": "26"
+       },
+       "stats": [
+        "5",
+        "5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4372778",
+        "uid": "s:20~l:23~a:4372778",
+        "guid": "a05aacde-984e-5250-d005-78ae4af5e5b3",
+        "firstName": "Shayne",
+        "lastName": "Simon",
+        "displayName": "Shayne Simon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4372778/shayne-simon",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4372778.png",
+         "alt": "Shayne Simon"
+        },
+        "jersey": "33"
+       },
+       "stats": [
+        "4",
+        "4",
+        "0",
+        "1",
+        "2",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361324",
+        "uid": "s:20~l:23~a:4361324",
+        "guid": "15061be4-8864-2b0d-0194-466b2633294b",
+        "firstName": "Jack",
+        "lastName": "Lamb",
+        "displayName": "Jack Lamb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361324/jack-lamb",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361324.png",
+         "alt": "Jack Lamb"
+        },
+        "jersey": "31"
+       },
+       "stats": [
+        "4",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426457",
+        "uid": "s:20~l:23~a:4426457",
+        "guid": "900553cf-17f3-0287-ce4a-c25c2139c064",
+        "firstName": "Isaiah",
+        "lastName": "Foskey",
+        "displayName": "Isaiah Foskey",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426457/isaiah-foskey",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426457.png",
+         "alt": "Isaiah Foskey"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "4",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4036169",
+        "uid": "s:20~l:23~a:4036169",
+        "guid": "f93d716a-9d99-6ab1-3141-ffd8efe3296f",
+        "firstName": "Nick",
+        "lastName": "McCloud",
+        "displayName": "Nick McCloud",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4036169/nick-mccloud",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4036169.png",
+         "alt": "Nick McCloud"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "3",
+        "3",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4258594",
+        "uid": "s:20~l:23~a:4258594",
+        "guid": "6e6003c3-cc71-a5f8-e90f-7f60edd256a2",
+        "firstName": "Kurt",
+        "lastName": "Hinish",
+        "displayName": "Kurt Hinish",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4258594/kurt-hinish",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4258594.png",
+         "alt": "Kurt Hinish"
+        },
+        "jersey": "41"
+       },
+       "stats": [
+        "3",
+        "3",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3932426",
+        "uid": "s:20~l:23~a:3932426",
+        "guid": "eed5efd9-112d-9934-429b-42e1257db18b",
+        "firstName": "Shaun",
+        "lastName": "Crawford",
+        "displayName": "Shaun Crawford",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3932426/shaun-crawford",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3932426.png",
+         "alt": "Shaun Crawford"
+        },
+        "jersey": "20"
+       },
+       "stats": [
+        "3",
+        "2",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4039028",
+        "uid": "s:20~l:23~a:4039028",
+        "guid": "1b70fa90-6fc7-7e3d-4f35-0239a4a280b3",
+        "firstName": "Daelin",
+        "lastName": "Hayes",
+        "displayName": "Daelin Hayes",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4039028/daelin-hayes",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4039028.png",
+         "alt": "Daelin Hayes"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "2",
+        "2",
+        "1",
+        "2",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4372761",
+        "uid": "s:20~l:23~a:4372761",
+        "guid": "2b1c2027-261c-1176-e88a-6f9b123cfc49",
+        "firstName": "TaRiq",
+        "lastName": "Bracy",
+        "displayName": "TaRiq Bracy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4372761/tariq-bracy",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4372761.png",
+         "alt": "TaRiq Bracy"
+        },
+        "jersey": "28"
+       },
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361326",
+        "uid": "s:20~l:23~a:4361326",
+        "guid": "942c5d62-7679-f810-b79b-df7431027203",
+        "firstName": "Ovie",
+        "lastName": "Oghoufo",
+        "displayName": "Ovie Oghoufo",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361326/ovie-oghoufo",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361326.png",
+         "alt": "Ovie Oghoufo"
+        },
+        "jersey": "29"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4372755",
+        "uid": "s:20~l:23~a:4372755",
+        "guid": "9b78d4d3-709e-9ef4-f494-010c6557a9d9",
+        "firstName": "Justin",
+        "lastName": "Ademilola",
+        "displayName": "Justin Ademilola",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4372755/justin-ademilola",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4372755.png",
+         "alt": "Justin Ademilola"
+        },
+        "jersey": "19"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4372762",
+        "uid": "s:20~l:23~a:4372762",
+        "guid": "38fd8feb-8c6d-9402-8ec3-7764c30e9659",
+        "firstName": "DJ",
+        "lastName": "Brown",
+        "displayName": "DJ Brown",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4372762/dj-brown",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4372762.png",
+         "alt": "DJ Brown"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426768",
+        "uid": "s:20~l:23~a:4426768",
+        "guid": "2acfd422-8a97-60e7-3acf-0a80d457f9c6",
+        "firstName": "Jay",
+        "lastName": "Bramblett",
+        "displayName": "Jay Bramblett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426768/jay-bramblett",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426768.png",
+         "alt": "Jay Bramblett"
+        },
+        "jersey": "19"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4046693",
+        "uid": "s:20~l:23~a:4046693",
+        "guid": "e8a54b66-a54f-06b0-bc94-51ab417096c3",
+        "firstName": "Adetokunbo",
+        "lastName": "Ogundeji",
+        "displayName": "Adetokunbo Ogundeji",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4046693/adetokunbo-ogundeji",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4046693.png",
+         "alt": "Adetokunbo Ogundeji"
+        },
+        "jersey": "91"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.5",
+        "0.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4372754",
+        "uid": "s:20~l:23~a:4372754",
+        "guid": "503fcc1e-d4c1-ff6b-5f7d-27885763dd6b",
+        "firstName": "Jayson",
+        "lastName": "Ademilola",
+        "displayName": "Jayson Ademilola",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4372754/jayson-ademilola",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4372754.png",
+         "alt": "Jayson Ademilola"
+        },
+        "jersey": "57"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426992",
+        "uid": "s:20~l:23~a:4426992",
+        "guid": "0af52c7e-8c35-a510-f546-60211842dbea",
+        "firstName": "Howard",
+        "lastName": "Cross III",
+        "displayName": "Howard Cross III",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426992/howard-cross-iii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426992.png",
+         "alt": "Howard Cross III"
+        },
+        "jersey": "56"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429101",
+        "uid": "s:20~l:23~a:4429101",
+        "guid": "ce9a6533-8c0b-3a59-b4fb-39e6178fa4cd",
+        "firstName": "Jordan",
+        "lastName": "Botelho",
+        "displayName": "Jordan Botelho",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429101/jordan-botelho",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429101.png",
+         "alt": "Jordan Botelho"
+        },
+        "jersey": "17"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4258601",
+        "uid": "s:20~l:23~a:4258601",
+        "guid": "5186d6e2-dced-ef9f-3537-b11ed8d14200",
+        "firstName": "Myron",
+        "lastName": "Tagovailoa-Amosa",
+        "displayName": "Myron Tagovailoa-Amosa",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4258601/myron-tagovailoa-amosa",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4258601.png",
+         "alt": "Myron Tagovailoa-Amosa"
+        },
+        "jersey": "95"
+       },
+       "stats": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4361321",
+        "uid": "s:20~l:23~a:4361321",
+        "guid": "eb19de3c-c3db-f278-24a8-8efd3be2b46f",
+        "firstName": "Bo",
+        "lastName": "Bauer",
+        "displayName": "Bo Bauer",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4361321/bo-bauer",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4361321.png",
+         "alt": "Bo Bauer"
+        },
+        "jersey": "52"
+       },
+       "stats": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "64",
+      "52",
+      "2",
+      "10",
+      "5",
+      "4",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Notre Dame Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Notre Dame Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Notre Dame Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4372776",
+        "uid": "s:20~l:23~a:4372776",
+        "guid": "dfafff33-e053-b4c0-f645-5ec35671ce29",
+        "firstName": "Matt",
+        "lastName": "Salerno",
+        "displayName": "Matt Salerno",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4372776/matt-salerno",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4372776.png",
+         "alt": "Matt Salerno"
+        },
+        "jersey": "32"
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "5",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "5",
+      "5.0",
+      "5",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Notre Dame Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4258587",
+        "uid": "s:20~l:23~a:4258587",
+        "guid": "d849eb93-9379-9ab0-6823-f5e0440e843f",
+        "firstName": "Jonathan",
+        "lastName": "Doerer",
+        "displayName": "Jonathan Doerer",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4258587/jonathan-doerer",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4258587.png",
+         "alt": "Jonathan Doerer"
+        },
+        "jersey": "39"
+       },
+       "stats": [
+        "4/5",
+        "80.0",
+        "45",
+        "5/5",
+        "17"
+       ]
+      }
+     ],
+     "totals": [
+      "4/5",
+      "80.0",
+      "45",
+      "5/5",
+      "17"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Notre Dame Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4426768",
+        "uid": "s:20~l:23~a:4426768",
+        "guid": "2acfd422-8a97-60e7-3acf-0a80d457f9c6",
+        "firstName": "Jay",
+        "lastName": "Bramblett",
+        "displayName": "Jay Bramblett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426768/jay-bramblett",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426768.png",
+         "alt": "Jay Bramblett"
+        },
+        "jersey": "19"
+       },
+       "stats": [
+        "3",
+        "123",
+        "41.0",
+        "0",
+        "0",
+        "54"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "123",
+      "41.0",
+      "0",
+      "0",
+      "54"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "87",
+   "description": "1 play, 75 yards, 0:33",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "B.T. Potter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Book, Ian pass complete to Wright, Brock for 8 yards to the NOTREDAME33, PENALTY CLEMSON holding (Spector, Baylon) 10 yards to the NOTREDAME35, NO PLAY, 1ST DOWN NOTREDAME.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "14:48",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Kyren Williams run for 65 yds for a TD, (Jonathan Doerer KICK)",
+     "type": "Rushing Touchdown",
+     "period": 1,
+     "clock": "14:27",
+     "home": 7,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 65
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "4 plays, 18 yards, 2:08",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "14:27",
+    "yardLine": 6,
+    "text": "ND 6"
+   },
+   "plays": [
+    {
+     "text": "Jonathan Doerer kickoff for 64 yds , Lyn-J Dixon return for 11 yds to the Clem 12 CLEMSON Penalty, Offensive Holding (6 Yards) to the Clem 6",
+     "type": "Kickoff Return (Offense)",
+     "period": 1,
+     "clock": "14:27",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Travis Etienne run for 10 yds to the Clem 16 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:20",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 94,
+      "team": "228"
+     },
+     "yards": 10
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Cornell Powell for 7 yds to the Clem 23",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 84,
+      "team": "228"
+     },
+     "yards": 7
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Travis Etienne for 2 yds to the Clem 25",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "13:30",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 77,
+      "team": "228"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Travis Etienne run for a loss of 1 yard to the Clem 24",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:02",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Will Spiers punt for 37 yds , Matt Salerno returns for 5 yds to the NDame 44",
+     "type": "Punt",
+     "period": 1,
+     "clock": "12:19",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 76,
+      "team": "228"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "10 plays, 49 yards, 6:24",
+   "result": "Field Goal",
+   "start": {
+    "period": 1,
+    "clock": "12:19",
+    "yardLine": 56,
+    "text": "CLEM 44"
+   },
+   "plays": [
+    {
+     "text": "Ian Book sacked by Jake Venables for a loss of 1 yard to the NDame 43",
+     "type": "Sack",
+     "period": 1,
+     "clock": "12:10",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "87"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Kyren Williams run for 4 yds to the NDame 47",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:35",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Ian Book pass complete to Javon McKinley for 28 yds to the Clem 25 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "11:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "87"
+     },
+     "yards": 28
+    },
+    {
+     "text": "Kyren Williams run for 1 yd to the Clem 24",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:25",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 25,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Ian Book run for 5 yds to the Clem 19",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:45",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 24,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Ian Book pass complete to Tommy Tremble for 8 yds to the Clem 11 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "9:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 0,
+      "yardsToEndzone": 19,
+      "team": "87"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Ian Book run for 1 yd to the Clem 10",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:25",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 11,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Ian Book run for 6 yds to the Clem 4",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:50",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 10,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Kyren Williams run for 2 yds to the Clem 2",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:07",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 4,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "NOTRE DAME Penalty, False Start (Michael Mayer) to the Clem 7",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "6:19",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 2,
+      "team": "87"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Jonathan Doerer 24 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "5:55",
+     "home": 10,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 0,
+      "yardsToEndzone": 7,
+      "team": "87"
+     },
+     "yards": 24
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "4 plays, 75 yards, 1:44",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "5:55",
+    "yardLine": 25,
+    "text": "ND 25"
+   },
+   "plays": [
+    {
+     "text": "Jonathan Doerer kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "5:55",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Travis Etienne for 7 yds to the Clem 32",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "5:45",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Travis Etienne run for 1 yd to the Clem 33",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:30",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 68,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Joseph Ngata for 14 yds to the Clem 47 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "4:50",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 67,
+      "team": "228"
+     },
+     "yards": 14
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Cornell Powell for 53 yds for a TD, (B.T. Potter KICK)",
+     "type": "Passing Touchdown",
+     "period": 1,
+     "clock": "4:11",
+     "home": 10,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 53,
+      "team": "228"
+     },
+     "yards": 53
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "13 plays, 66 yards, 6:02",
+   "result": "Field Goal",
+   "start": {
+    "period": 1,
+    "clock": "4:11",
+    "yardLine": 75,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "B.T. Potter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "4:11",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chris Tyree run for no gain to the NDame 25",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:00",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Book run for 6 yds to the NDame 31",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:30",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Ian Book pass complete to Ben Skowronek for 7 yds to the NDame 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "2:50",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "87"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Kyren Williams run for 5 yds to the NDame 43",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:00",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Kyren Williams run for 1 yd to the NDame 44",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:25",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Ian Book pass complete to Tommy Tremble for 14 yds to the Clem 42 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "0:40",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "87"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Ian Book pass complete to Javon McKinley for 14 yds to the Clem 28 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "0:10",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 42,
+      "team": "87"
+     },
+     "yards": 14
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 42,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyren Williams run for 3 yds to the Clem 25",
+     "type": "Rush",
+     "period": 2,
+     "clock": "15:00",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Kyren Williams run for 15 yds to the Clem 10 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:35",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 25,
+      "team": "87"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Kyren Williams run for 1 yd to the Clem 9",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:00",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 10,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Ian Book pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "13:21",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 9,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 13:20",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "13:20",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Book pass incomplete to Michael Mayer",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "13:13",
+     "home": 10,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 9,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Doerer 27 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "13:09",
+     "home": 13,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 9,
+      "team": "87"
+     },
+     "yards": 27
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "11 plays, 80 yards, 4:37",
+   "result": "Field Goal",
+   "start": {
+    "period": 2,
+    "clock": "13:09",
+    "yardLine": 12,
+    "text": "ND 12"
+   },
+   "plays": [
+    {
+     "text": "Jonathan Doerer kickoff for 65 yds , Travis Etienne return for 12 yds to the Clem 12",
+     "type": "Kickoff Return (Offense)",
+     "period": 2,
+     "clock": "13:09",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 12
+    },
+    {
+     "text": "D.J. Uiagalelei pass incomplete to Braden Galloway",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "13:01",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 88,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Amari Rodgers for 27 yds to the Clem 39 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "12:53",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 88,
+      "team": "228"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Travis Etienne run for a loss of 1 yard to the Clem 38",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:25",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 61,
+      "team": "228"
+     },
+     "yards": -1
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Amari Rodgers for 35 yds to the NDame 27 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "11:50",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 0,
+      "yardsToEndzone": 62,
+      "team": "228"
+     },
+     "yards": 35
+    },
+    {
+     "text": "Travis Etienne run for a loss of 2 yards to the NDame 29",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:10",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "228"
+     },
+     "yards": -2
+    },
+    {
+     "text": "D.J. Uiagalelei pass incomplete to Joseph Ngata",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "10:35",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Amari Rodgers for 16 yds to the NDame 13 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:29",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "228"
+     },
+     "yards": 16
+    },
+    {
+     "text": "D.J. Uiagalelei run for a loss of 1 yard to the NDame 14",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:54",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "228"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Travis Etienne run for 6 yds to the NDame 8",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:15",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 14,
+      "yardsToEndzone": 14,
+      "team": "228"
+     },
+     "yards": 6
+    },
+    {
+     "text": "D.J. Uiagalelei pass incomplete to Cornell Powell",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "8:36",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "B.T. Potter 25 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "8:32",
+     "home": 13,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "228"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "5 plays, 6 yards, 2:34",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "8:32",
+    "yardLine": 75,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "B.T. Potter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "8:32",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Book pass incomplete to Avery Davis",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "8:28",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Book pass complete to Ben Skowronek for 13 yds to the NDame 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "8:18",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Ian Book sacked by K.J. Henry for a loss of 7 yards to the NDame 31",
+     "type": "Sack",
+     "period": 2,
+     "clock": "7:40",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "87"
+     },
+     "yards": -7
+    },
+    {
+     "text": "C'Bo Flemister run for 5 yds to the NDame 36",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:05",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "NOTRE DAME Penalty, False Start (-5 Yards) to the NDame 31",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "6:27",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "87"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Ian Book pass incomplete to Avery Davis",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "6:05",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 17,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jay Bramblett punt for 38 yds, fair catch by Amari Rodgers at the Clem 31",
+     "type": "Punt",
+     "period": 2,
+     "clock": "5:58",
+     "home": 13,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "1 play, -8 yards, 0:05",
+   "result": "Fumble Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "5:58",
+    "yardLine": 31,
+    "text": "ND 31"
+   },
+   "plays": [
+    {
+     "text": "Travis Etienne run for a loss of 8 yards Travis Etienne fumbled, recovered by NDame Jeremiah Owusu-Koramoah  , return for 23 yds, (Jonathan Doerer KICK)",
+     "type": "Fumble Recovery (Opponent)",
+     "period": 2,
+     "clock": "5:53",
+     "home": 20,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 69,
+      "team": "228"
+     },
+     "yards": 23
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "3 plays, 13 yards, 0:47",
+   "result": "Fumble",
+   "start": {
+    "period": 2,
+    "clock": "5:53",
+    "yardLine": 15,
+    "text": "ND 15"
+   },
+   "plays": [
+    {
+     "text": "Jonathan Doerer kickoff for 65 yds , Lyn-J Dixon return for 15 yds to the Clem 15",
+     "type": "Kickoff Return (Offense)",
+     "period": 2,
+     "clock": "5:53",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Travis Etienne run for 3 yds to the Clem 18",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:50",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 85,
+      "team": "228"
+     },
+     "yards": 3
+    },
+    {
+     "text": "D.J. Uiagalelei pass incomplete to Joseph Ngata",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "5:15",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 82,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Amari Rodgers for 10 yds Amari Rodgers fumbled, recovered by NDame Nick McCloud  , return for 3 yds to the Clem 25",
+     "type": "Fumble Recovery (Opponent)",
+     "period": 2,
+     "clock": "5:06",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 82,
+      "team": "228"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "4 plays, -2 yards, 2:25",
+   "result": "Field Goal",
+   "start": {
+    "period": 2,
+    "clock": "5:06",
+    "yardLine": 75,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "Williams, Kyren rush for no gain to the CLEMSON25, PENALTY NOTREDAME personal foul (Skowronek, Ben) 15 yards to the CLEMSON40, NO PLAY.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "5:00",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 25,
+      "team": "87"
+     },
+     "yards": -15
+    },
+    {
+     "text": "Ian Book pass complete to Kyren Williams for a loss of 2 yards to the Clem 42",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "4:35",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 25,
+      "yardLine": 0,
+      "yardsToEndzone": 40,
+      "team": "87"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Ian Book run for 5 yds to the Clem 37",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:00",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 27,
+      "yardLine": 0,
+      "yardsToEndzone": 42,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Ian Book pass complete to Tommy Tremble for 10 yds to the Clem 27",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "3:10",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 22,
+      "yardLine": 0,
+      "yardsToEndzone": 37,
+      "team": "87"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Timeout CLEMSON, clock 02:46",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "2:46",
+     "home": 20,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 12,
+      "yardLine": 0,
+      "yardsToEndzone": 27,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Doerer 45 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "2:41",
+     "home": 23,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 12,
+      "yardLine": 0,
+      "yardsToEndzone": 27,
+      "team": "87"
+     },
+     "yards": 45
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "6 plays, 47 yards, 1:32",
+   "result": "Field Goal",
+   "start": {
+    "period": 2,
+    "clock": "2:41",
+    "yardLine": 25,
+    "text": "ND 25"
+   },
+   "plays": [
+    {
+     "text": "Jonathan Doerer kickoff for 64 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "2:41",
+     "home": 23,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 12,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Braden Galloway for 27 yds to the NDame 48 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:35",
+     "home": 23,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 27
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Travis Etienne for 22 yds to the NDame 26 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:00",
+     "home": 23,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "228"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Travis Etienne run for a loss of 2 yards to the NDame 28",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:41",
+     "home": 23,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "228"
+     },
+     "yards": -2
+    },
+    {
+     "text": "D.J. Uiagalelei pass incomplete to Cornell Powell",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:18",
+     "home": 23,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "D.J. Uiagalelei pass incomplete to Travis Etienne",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:13",
+     "home": 23,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "B.T. Potter 45 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "1:09",
+     "home": 23,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 12,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "228"
+     },
+     "yards": 45
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "7 plays, 36 yards, 1:09",
+   "result": "Downs",
+   "start": {
+    "period": 2,
+    "clock": "1:09",
+    "yardLine": 75,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "B.T. Potter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "1:09",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 12,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Book run for 8 yds to the NDame 33",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:05",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Ian Book pass incomplete to Javon McKinley",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:00",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyren Williams run for 5 yds to the NDame 38 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:40",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Ian Book pass complete to Avery Davis for 9 yds to the NDame 47",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:35",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "87"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Ian Book run for 10 yds to the Clem 43 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:25",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "87"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 00:17",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:17",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 43,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Book run for 4 yds to the Clem 39",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:12",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 43,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 00:03",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:03",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 0,
+      "yardsToEndzone": 39,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Doerer 57 yd FG RETURNED , Travis Etienne return for 37 yds to the Clem 37",
+     "type": "Missed Field Goal Return",
+     "period": 2,
+     "clock": "0:00",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": "87"
+     },
+     "yards": 37
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 6,
+      "yardLine": 0,
+      "yardsToEndzone": 39,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "9 plays, 36 yards, 2:45",
+   "result": "Field Goal",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 35,
+    "text": "ND 35"
+   },
+   "plays": [
+    {
+     "text": "Jonathan Doerer kickoff for 64 yds",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 0,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "D.J. Uiagalelei run for 1 yd to the Clem 36",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:55",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to E.J. Williams for 8 yds to the Clem 44",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "14:30",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 64,
+      "team": "228"
+     },
+     "yards": 8
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Amari Rodgers for 15 yds to the NDame 41 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "13:55",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 56,
+      "team": "228"
+     },
+     "yards": 15
+    },
+    {
+     "text": "D.J. Uiagalelei pass incomplete to Cornell Powell",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "13:11",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Cornell Powell for 11 yds to the NDame 30 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "13:05",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "228"
+     },
+     "yards": 11
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Travis Etienne for 1 yd to the NDame 29",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "12:55",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "D.J. Uiagalelei pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "12:25",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "D.J. Uiagalelei pass incomplete to Amari Rodgers",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "12:20",
+     "home": 23,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "B.T. Potter 46 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "12:15",
+     "home": 23,
+     "away": 16,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "228"
+     },
+     "yards": 46
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "3 plays, 4 yards, 1:34",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "12:15",
+    "yardLine": 75,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "B.T. Potter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "12:15",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyren Williams run for a loss of 3 yards to the NDame 22",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:00",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Kyren Williams run for 7 yds to the NDame 29",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:35",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "87"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Ian Book pass incomplete to Avery Davis",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "10:50",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jay Bramblett punt for 31 yds, downed at the Clem 40",
+     "type": "Punt",
+     "period": 3,
+     "clock": "10:41",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "13 plays, 60 yards, 6:29",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "10:41",
+    "yardLine": 40,
+    "text": "ND 40"
+   },
+   "plays": [
+    {
+     "text": "D.J. Uiagalelei pass complete to Amari Rodgers for 8 yds to the Clem 48",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "10:35",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 60,
+      "team": "228"
+     },
+     "yards": 8
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Amari Rodgers for 7 yds to the NDame 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "10:20",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 52,
+      "team": "228"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Travis Etienne run for 5 yds to the NDame 40",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:40",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Travis Etienne for 8 yds to the NDame 32 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "9:00",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "228"
+     },
+     "yards": 8
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Travis Etienne for 5 yds to the NDame 27",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "8:15",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "D.J. Uiagalelei pass incomplete to Amari Rodgers",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "7:45",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Travis Etienne for 7 yds to the NDame 20 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "7:40",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "228"
+     },
+     "yards": 7
+    },
+    {
+     "text": "D.J. Uiagalelei run for 2 yds to the NDame 18",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:00",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "228"
+     },
+     "yards": 2
+    },
+    {
+     "text": "D.J. Uiagalelei run for 1 yd to the NDame 17",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:25",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Braden Galloway for 6 yds to the NDame 11",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "5:50",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "228"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout CLEMSON, clock 05:10",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "5:10",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "D.J. Uiagalelei run for 1 yd to the NDame 10 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:06",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "D.J. Uiagalelei run for no gain to the NDame 10",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:00",
+     "home": 23,
+     "away": 16,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Davis Allen for 10 yds for a TD, (B.T. Potter KICK)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "4:12",
+     "home": 23,
+     "away": 23,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "228"
+     },
+     "yards": 10
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "7 plays, 68 yards, 3:12",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "4:12",
+    "yardLine": 75,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "B.T. Potter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "4:12",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Book pass complete to Javon McKinley for 45 yds to the Clem 30 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "3:42",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 45
+    },
+    {
+     "text": "Kyren Williams run for 4 yds to the Clem 26",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:21",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 30,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Ian Book pass complete to Ben Skowronek for 3 yds to the Clem 23",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "2:56",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Ian Book pass complete to Michael Mayer for 7 yds to the Clem 16 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "2:35",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 23,
+      "team": "87"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Ian Book run for 2 yds to the Clem 14",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:00",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 16,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Kyren Williams run for 7 yds to the Clem 7",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:30",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 0,
+      "yardsToEndzone": 14,
+      "team": "87"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Ian Book run for 6 yds Ian Book fumbled, recovered by Clem Baylon Spector",
+     "type": "Fumble Recovery (Opponent)",
+     "period": 3,
+     "clock": "1:00",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 7,
+      "team": "87"
+     },
+     "yards": 6
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "3 plays, 7 yards, 1:11",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "1:00",
+    "yardLine": 20,
+    "text": "ND 20"
+   },
+   "plays": [
+    {
+     "text": "Travis Etienne run for 5 yds to the Clem 25",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:40",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 80,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Travis Etienne run for 2 yds to the Clem 27",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:25",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "228"
+     },
+     "yards": 2
+    },
+    {
+     "text": "D.J. Uiagalelei pass incomplete to Amari Rodgers",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "0:01",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 73,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 73,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Spiers punt for 45 yds, fair catch by Matt Salerno at the NOTREDAME 28 CLEMSON Penalty, Kick Catching Interference (-15 Yards) to the NDame 43",
+     "type": "Punt",
+     "period": 4,
+     "clock": "14:49",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": "228"
+     },
+     "yards": 30
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "7 plays, 31 yards, 3:12",
+   "result": "Field Goal",
+   "start": {
+    "period": 4,
+    "clock": "14:49",
+    "yardLine": 57,
+    "text": "CLEM 43"
+   },
+   "plays": [
+    {
+     "text": "Kyren Williams run for a loss of 1 yard to the NDame 42",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:45",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "87"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Ian Book pass incomplete to Ben Skowronek",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "14:02",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Book pass complete to Michael Mayer for 29 yds to the Clem 29 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "13:45",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "87"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Chris Tyree run for a loss of 4 yards to the Clem 33",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:00",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 29,
+      "team": "87"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Kyren Williams run for 7 yds to the Clem 26",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:35",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 0,
+      "yardsToEndzone": 33,
+      "team": "87"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Ian Book pass incomplete to Avery Davis",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "11:42",
+     "home": 23,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 26,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Doerer 44 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "11:37",
+     "home": 26,
+     "away": 23,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 26,
+      "team": "87"
+     },
+     "yards": 44
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "5 plays, 58 yards, 1:55",
+   "result": "Field Goal",
+   "start": {
+    "period": 4,
+    "clock": "11:37",
+    "yardLine": 29,
+    "text": "ND 29"
+   },
+   "plays": [
+    {
+     "text": "Jonathan Doerer kickoff for 60 yds , Travis Etienne return for 24 yds to the Clem 29",
+     "type": "Kickoff Return (Offense)",
+     "period": 4,
+     "clock": "11:37",
+     "home": 26,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 24
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Cornell Powell for 51 yds to the NDame 20 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "11:30",
+     "home": 26,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 71,
+      "team": "228"
+     },
+     "yards": 51
+    },
+    {
+     "text": "Chez Mellusi run for 5 yds to the NDame 15",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:00",
+     "home": 26,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "D.J. Uiagalelei run for 2 yds to the NDame 13",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:30",
+     "home": 26,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "228"
+     },
+     "yards": 2
+    },
+    {
+     "text": "D.J. Uiagalelei pass incomplete to Amari Rodgers",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "9:46",
+     "home": 26,
+     "away": 23,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "B.T. Potter 30 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "9:42",
+     "home": 26,
+     "away": 26,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "228"
+     },
+     "yards": 30
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "3 plays, -5 yards, 0:28",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "9:42",
+    "yardLine": 75,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "B.T. Potter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "9:42",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Book pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "9:34",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Book pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "9:30",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "NOTRE DAME Penalty, False Start (-5 Yards) to the NDame 20",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "9:29",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Ian Book pass incomplete to Ben Skowronek",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "9:21",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jay Bramblett punt for 54 yds, fair catch by Amari Rodgers at the Clem 26",
+     "type": "Punt",
+     "period": 4,
+     "clock": "9:14",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "12 plays, 74 yards, 5:41",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "9:14",
+    "yardLine": 26,
+    "text": "ND 26"
+   },
+   "plays": [
+    {
+     "text": "D.J. Uiagalelei pass incomplete to Travis Etienne",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "9:11",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 74,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Davis Allen for 9 yds to the Clem 35",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "9:00",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 74,
+      "team": "228"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Travis Etienne run for no gain to the Clem 35",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:17",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "NOTRE DAME Penalty, Defensive Offside (Myron Tagovailoa-Amosa) to the Clem 40 for a 1ST down",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "8:00",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "D.J. Uiagalelei run for 9 yds to the Clem 49",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:45",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 60,
+      "team": "228"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Travis Etienne run for 2 yds to the NDame 49 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:15",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 51,
+      "team": "228"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Travis Etienne run for a loss of 3 yards to the Clem 48",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:45",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "228"
+     },
+     "yards": -3
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Amari Rodgers for 16 yds to the NDame 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "6:11",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 0,
+      "yardsToEndzone": 52,
+      "team": "228"
+     },
+     "yards": 16
+    },
+    {
+     "text": "D.J. Uiagalelei pass incomplete to Amari Rodgers",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "5:34",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Uiagalelei, D.J. pass incomplete to Spector, Brannon, PENALTY NOTREDAME pass interference 6 yards to the NOTREDAME30, NO PLAY, 1ST DOWN CLEMSON.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "5:30",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "228"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Travis Etienne run for 13 yds to the NDame 17 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:25",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "228"
+     },
+     "yards": 13
+    },
+    {
+     "text": "D.J. Uiagalelei run for a loss of 1 yard to the NDame 18",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:50",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "228"
+     },
+     "yards": -1
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Cornell Powell for 15 yds to the NDame 3 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "4:20",
+     "home": 26,
+     "away": 26,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "228"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Travis Etienne run for 3 yds for a TD, (B.T. Potter KICK)",
+     "type": "Rushing Touchdown",
+     "period": 4,
+     "clock": "3:33",
+     "home": 26,
+     "away": 33,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "228"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "6 plays, 28 yards, 1:23",
+   "result": "Downs",
+   "start": {
+    "period": 4,
+    "clock": "3:33",
+    "yardLine": 75,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "B.T. Potter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "3:33",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Book pass complete to Michael Mayer for 13 yds to the NDame 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "3:30",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Ian Book pass complete to Avery Davis for 12 yds to the 50 yard line for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "3:03",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "87"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Ian Book pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "2:47",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Book pass complete to Michael Mayer for 3 yds to the Clem 47",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:40",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Ian Book pass incomplete to Ben Skowronek",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "2:25",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 47,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Book pass incomplete to Ben Skowronek",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "2:10",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 47,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "3 plays, 1 yard, 0:22",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "2:10",
+    "yardLine": 47,
+    "text": "ND 47"
+   },
+   "plays": [
+    {
+     "text": "D.J. Uiagalelei run for 1 yd to the Clem 48",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:09",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 53,
+      "team": "228"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 02:06",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "2:06",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 52,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Travis Etienne run for a loss of 5 yards to the Clem 43",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:04",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 52,
+      "team": "228"
+     },
+     "yards": -5
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Travis Etienne for 5 yds to the Clem 48",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:54",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 0,
+      "yardsToEndzone": 57,
+      "team": "228"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Will Spiers punt for 43 yds, fair catch by Matt Salerno at the NDame 9",
+     "type": "Punt",
+     "period": 4,
+     "clock": "1:48",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 0,
+      "yardsToEndzone": 52,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "8 plays, 91 yards, 1:26",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "1:48",
+    "yardLine": 91,
+    "text": "CLEM 9"
+   },
+   "plays": [
+    {
+     "text": "Ian Book pass complete to Javon McKinley for 10 yds to the NDame 19 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:41",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 9,
+      "yardsToEndzone": 91,
+      "team": "87"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Ian Book run for 9 yds to the NDame 28",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:26",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "87"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Ian Book pass incomplete to Michael Mayer",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:19",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyren Williams run for 15 yds to the NDame 43 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:14",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "87"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Ian Book pass complete to Avery Davis for 53 yds to the Clem 4 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:00",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "87"
+     },
+     "yards": 53
+    },
+    {
+     "text": "Ian Book pass incomplete to Ben Skowronek",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:30",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 4,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Book pass incomplete to Ben Skowronek, broken up by Baylon Spector",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:27",
+     "home": 26,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 4,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ian Book pass complete to Avery Davis for 4 yds for a TD, (Jonathan Doerer KICK)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "0:22",
+     "home": 33,
+     "away": 33,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 4,
+      "team": "87"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "2 plays, -1 yard, 0:00",
+   "result": "End of Game",
+   "start": {
+    "period": 4,
+    "clock": "0:22",
+    "yardLine": 27,
+    "text": "ND 27"
+   },
+   "plays": [
+    {
+     "text": "Jonathan Doerer kickoff for 57 yds , Travis Etienne return for 19 yds to the Clem 27",
+     "type": "Kickoff Return (Offense)",
+     "period": 4,
+     "clock": "0:22",
+     "home": 33,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 19
+    },
+    {
+     "text": "TEAM run for a loss of 1 yard to the Clem 26",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:16",
+     "home": 33,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 73,
+      "team": "228"
+     },
+     "yards": -1
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Regulation",
+     "period": 4,
+     "clock": "0:00",
+     "home": 33,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 73,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "2 plays, 25 yards",
+   "result": "Touchdown",
+   "start": {
+    "period": 5,
+    "clock": null,
+    "yardLine": 25,
+    "text": "ND 25"
+   },
+   "plays": [
+    {
+     "text": "D.J. Uiagalelei pass complete to Cornell Powell for 24 yds to the NDame 1 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 5,
+     "clock": "0:00",
+     "home": 33,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "228"
+     },
+     "yards": 24
+    },
+    {
+     "text": "D.J. Uiagalelei run for 1 yd for a TD, (B.T. Potter KICK)",
+     "type": "Rushing Touchdown",
+     "period": 5,
+     "clock": "0:00",
+     "home": 33,
+     "away": 40,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "228"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "4 plays, 25 yards",
+   "result": "Touchdown",
+   "start": {
+    "period": 5,
+    "clock": null,
+    "yardLine": 97,
+    "text": "CLEM 3"
+   },
+   "plays": [
+    {
+     "text": "Kyren Williams run for 2 yds to the Clem 23",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 33,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 25,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Ian Book pass complete to Michael Mayer for 15 yds to the Clem 8 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 5,
+     "clock": "0:00",
+     "home": 33,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 0,
+      "yardsToEndzone": 23,
+      "team": "87"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Ian Book pass complete to Javon McKinley for 5 yds to the Clem 3",
+     "type": "Pass Reception",
+     "period": 5,
+     "clock": "0:00",
+     "home": 33,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 8,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Kyren Williams run for 3 yds for a TD Kyren Williams run for 3 yds for a TD, (Jonathan Doerer KICK)",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 40,
+     "away": 40,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 3,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "End of OT",
+     "type": "End of Game",
+     "period": 5,
+     "clock": "0:00",
+     "home": 40,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 3,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "7 plays, 25 yards",
+   "result": "Touchdown",
+   "start": {
+    "period": 6,
+    "clock": null,
+    "yardLine": 75,
+    "text": "CLEM 25"
+   },
+   "plays": [
+    {
+     "text": "Kyren Williams run for a loss of 1 yard to the Clem 26",
+     "type": "Rush",
+     "period": 6,
+     "clock": "0:00",
+     "home": 40,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 25,
+      "team": "87"
+     },
+     "yards": -1
+    },
+    {
+     "text": "NOTRE DAME Penalty, Offensive Holding (-9 Yards) to the Clem 35",
+     "type": "Rush",
+     "period": 6,
+     "clock": "0:00",
+     "home": 40,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 0,
+      "yardsToEndzone": 26,
+      "team": "87"
+     },
+     "yards": -9
+    },
+    {
+     "text": "CLEMSON Penalty, Personal Foul (15 Yards) to the Clem 20 for a 1ST down",
+     "type": "Penalty",
+     "period": 6,
+     "clock": "0:00",
+     "home": 40,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 20,
+      "yardLine": 0,
+      "yardsToEndzone": 35,
+      "team": "87"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Kyren Williams run for a loss of 5 yards to the Clem 25",
+     "type": "Rush",
+     "period": 6,
+     "clock": "0:00",
+     "home": 40,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 20,
+      "team": "87"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Ian Book run for 12 yds to the Clem 13",
+     "type": "Rush",
+     "period": 6,
+     "clock": "0:00",
+     "home": 40,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 0,
+      "yardsToEndzone": 25,
+      "team": "87"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Ian Book pass complete to Ben Skowronek for 10 yds to the Clem 3 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 6,
+     "clock": "0:00",
+     "home": 40,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 13,
+      "team": "87"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Kyren Williams run for no gain to the Clem 3",
+     "type": "Rush",
+     "period": 6,
+     "clock": "0:00",
+     "home": 40,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 3,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout NOTRE DAME, clock 00:00",
+     "type": "Timeout",
+     "period": 6,
+     "clock": "0:00",
+     "home": 40,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 3,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kyren Williams run for 3 yds for a TD, (Jonathan Doerer KICK)",
+     "type": "Rushing Touchdown",
+     "period": 6,
+     "clock": "0:00",
+     "home": 47,
+     "away": 40,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 3,
+      "team": "87"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "228",
+   "description": "4 plays, -1 yard",
+   "result": null,
+   "start": {
+    "period": 6,
+    "clock": null,
+    "yardLine": 3,
+    "text": "ND 3"
+   },
+   "plays": [
+    {
+     "text": "D.J. Uiagalelei sacked by Adetokunbo Ogundeji and Jeremiah Owusu-Koramoah for a loss of 9 yards to the NDame 34",
+     "type": "Sack",
+     "period": 6,
+     "clock": "0:00",
+     "home": 47,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "228"
+     },
+     "yards": -9
+    },
+    {
+     "text": "D.J. Uiagalelei sacked by Adetokunbo Ogundeji for a loss of 5 yards to the NDame 39",
+     "type": "Sack",
+     "period": 6,
+     "clock": "0:00",
+     "home": 47,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 19,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "228"
+     },
+     "yards": -5
+    },
+    {
+     "text": "D.J. Uiagalelei pass incomplete to Davis Allen, broken up by Shaun Crawford",
+     "type": "Pass Incompletion",
+     "period": 6,
+     "clock": "0:00",
+     "home": 47,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 24,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "228"
+     },
+     "yards": 0
+    },
+    {
+     "text": "D.J. Uiagalelei pass complete to Braden Galloway for 13 yds Braden Galloway fumbled, recovered by NDame Nick McCloud",
+     "type": "Fumble Recovery (Opponent)",
+     "period": 6,
+     "clock": "0:00",
+     "home": 47,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 24,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "228"
+     },
+     "yards": 13
+    },
+    {
+     "text": "End of Quarter",
+     "type": "End Period",
+     "period": 6,
+     "clock": "0:00",
+     "home": 47,
+     "away": 40,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 24,
+      "yardLine": 0,
+      "yardsToEndzone": 39,
+      "team": "228"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "87": [],
+  "228": []
+ }
+}

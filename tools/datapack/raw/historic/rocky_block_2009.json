@@ -1,0 +1,4795 @@
+{
+ "id": "rocky_block_2009",
+ "event": "292970333",
+ "date": "2009-10-24T19:30Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "333",
+   "homeAway": "home",
+   "score": "12",
+   "team": "Alabama Crimson Tide"
+  },
+  {
+   "id": "2633",
+   "homeAway": "away",
+   "score": "10",
+   "team": "Tennessee Volunteers"
+  }
+ ],
+ "venue": "Bryant-Denny Stadium",
+ "attendance": 0,
+ "boxscore": [
+  {
+   "team": {
+    "id": "2633",
+    "uid": "s:20~l:23~t:2633",
+    "slug": "tennessee-volunteers",
+    "location": "Tennessee",
+    "name": "Volunteers",
+    "abbreviation": "TENN",
+    "displayName": "Tennessee Volunteers",
+    "shortDisplayName": "Tennessee",
+    "color": "ff8200",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2633.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Tennessee Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "175658",
+        "uid": "s:20~l:23~a:175658",
+        "guid": "b0a01021-be0d-0c2d-cb4c-e3ea4978a789",
+        "firstName": "Jonathan",
+        "lastName": "Crompton",
+        "displayName": "Jonathan Crompton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/175658/jonathan-crompton",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "21/36",
+        "265",
+        "7.4",
+        "1",
+        "1",
+        "87.3"
+       ]
+      }
+     ],
+     "totals": [
+      "21/37",
+      "265",
+      "7.2",
+      "1",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Tennessee Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "175660",
+        "uid": "s:20~l:23~a:175660",
+        "guid": "70c61d3f-7824-b813-e8e5-7c9ae49ae28d",
+        "firstName": "Montario",
+        "lastName": "Hardesty",
+        "displayName": "Montario Hardesty",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/175660/montario-hardesty",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "18",
+        "48",
+        "2.7",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480207",
+        "uid": "s:20~l:23~a:480207",
+        "guid": "d885e2bb-54af-25ae-6cb5-9c0fae3544e4",
+        "firstName": "Bryce",
+        "lastName": "Brown",
+        "displayName": "Bryce Brown",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480207/bryce-brown",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "11",
+        "35",
+        "3.2",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "483404",
+        "uid": "s:20~l:23~a:483404",
+        "guid": "9ef15937-3d9f-8f49-9c05-acd47c41ba1d",
+        "firstName": "Marsalis",
+        "lastName": "Teague",
+        "displayName": "Marsalis Teague",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483404/marsalis-teague",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480253",
+        "uid": "s:20~l:23~a:480253",
+        "guid": "3c728ab4-3daa-5f87-3a6a-67b8a6efb4bb",
+        "firstName": "David",
+        "lastName": "Oku",
+        "displayName": "David Oku",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480253/david-oku",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "175658",
+        "uid": "s:20~l:23~a:175658",
+        "guid": "b0a01021-be0d-0c2d-cb4c-e3ea4978a789",
+        "firstName": "Jonathan",
+        "lastName": "Crompton",
+        "displayName": "Jonathan Crompton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/175658/jonathan-crompton",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "-15",
+        "-3.8",
+        "0",
+        "2"
+       ]
+      }
+     ],
+     "totals": [
+      "35",
+      "76",
+      "2.2",
+      "0",
+      "9"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Tennessee Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "236013",
+        "uid": "s:20~l:23~a:236013",
+        "guid": "65393211-bda1-e62f-783a-c1f30536dc9d",
+        "firstName": "Denarius",
+        "lastName": "Moore",
+        "displayName": "Denarius Moore",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/236013/denarius-moore",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "73",
+        "18.3",
+        "0",
+        "31"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "236008",
+        "uid": "s:20~l:23~a:236008",
+        "guid": "d20ed05d-7fef-7878-229a-275587014fdc",
+        "firstName": "Gerald",
+        "lastName": "Jones",
+        "displayName": "Gerald Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/236008/gerald-jones",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "7",
+        "72",
+        "10.3",
+        "1",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "175660",
+        "uid": "s:20~l:23~a:175660",
+        "guid": "70c61d3f-7824-b813-e8e5-7c9ae49ae28d",
+        "firstName": "Montario",
+        "lastName": "Hardesty",
+        "displayName": "Montario Hardesty",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/175660/montario-hardesty",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "66",
+        "16.5",
+        "0",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "189985",
+        "uid": "s:20~l:23~a:189985",
+        "guid": "c4a7ea57-c688-a657-cfe3-03d74fc8afdd",
+        "firstName": "Luke",
+        "lastName": "Stocker",
+        "displayName": "Luke Stocker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/189985/luke-stocker",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "33",
+        "11.0",
+        "0",
+        "23"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "483404",
+        "uid": "s:20~l:23~a:483404",
+        "guid": "9ef15937-3d9f-8f49-9c05-acd47c41ba1d",
+        "firstName": "Marsalis",
+        "lastName": "Teague",
+        "displayName": "Marsalis Teague",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/483404/marsalis-teague",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "17",
+        "8.5",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "378233",
+        "uid": "s:20~l:23~a:378233",
+        "guid": "f5de9916-2611-30f2-edae-61c579c58079",
+        "firstName": "Austin",
+        "lastName": "Johnson",
+        "displayName": "Austin Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/378233/austin-johnson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "0",
+        "4"
+       ]
+      }
+     ],
+     "totals": [
+      "21",
+      "265",
+      "12.6",
+      "1",
+      "31"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Tennessee Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Tennessee Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480253",
+        "uid": "s:20~l:23~a:480253",
+        "guid": "3c728ab4-3daa-5f87-3a6a-67b8a6efb4bb",
+        "firstName": "David",
+        "lastName": "Oku",
+        "displayName": "David Oku",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480253/david-oku",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "90",
+        "30.0",
+        "33",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480241",
+        "uid": "s:20~l:23~a:480241",
+        "guid": "55fab868-41c3-3855-81db-c9966439aa92",
+        "firstName": "Nu'Keese",
+        "lastName": "Richardson",
+        "displayName": "Nu'Keese Richardson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480241/nukeese-richardson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "52",
+        "26.0",
+        "28",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "142",
+      "28.4",
+      "33",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Tennessee Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "236015",
+        "uid": "s:20~l:23~a:236015",
+        "guid": "9f3b226d-6661-0075-a5b4-8c134fbc7566",
+        "firstName": "Dennis",
+        "lastName": "Rogan",
+        "displayName": "Dennis Rogan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/236015/dennis-rogan",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "23",
+        "11.5",
+        "23",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "23",
+      "23.0",
+      "23",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Tennessee Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "189979",
+        "uid": "s:20~l:23~a:189979",
+        "guid": "0af97148-9ca4-128f-e4c6-e4af99838607",
+        "firstName": "Daniel",
+        "lastName": "Lincoln",
+        "displayName": "Daniel Lincoln",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/189979/daniel-lincoln",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/4",
+        "25.0",
+        "24",
+        "1/1",
+        "4"
+       ]
+      }
+     ],
+     "totals": [
+      "1/4",
+      "25.0",
+      "49",
+      "1/1",
+      "4"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Tennessee Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "192636",
+        "uid": "s:20~l:23~a:192636",
+        "guid": "7a4289d8-d484-d990-3eb9-9fad2a209d5f",
+        "firstName": "Chad",
+        "lastName": "Cunningham",
+        "displayName": "Chad Cunningham",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/192636/chad-cunningham",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "185",
+        "37.0",
+        "0",
+        "0",
+        "58"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "185",
+      "37.0",
+      "0",
+      "0",
+      "58"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "333",
+    "uid": "s:20~l:23~t:333",
+    "slug": "alabama-crimson-tide",
+    "location": "Alabama",
+    "name": "Crimson Tide",
+    "abbreviation": "ALA",
+    "displayName": "Alabama Crimson Tide",
+    "shortDisplayName": "Alabama",
+    "color": "9e1b32",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Alabama Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "191494",
+        "uid": "s:20~l:23~a:191494",
+        "guid": "1419033e-55c7-9c93-b40a-0128add95ca6",
+        "firstName": "Greg",
+        "lastName": "McElroy",
+        "displayName": "Greg McElroy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191494/greg-mcelroy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "18/29",
+        "120",
+        "4.1",
+        "0",
+        "0",
+        "64.7"
+       ]
+      }
+     ],
+     "totals": [
+      "18/29",
+      "120",
+      "4.1",
+      "0",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Alabama Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "379061",
+        "uid": "s:20~l:23~a:379061",
+        "guid": "b7122d38-15a6-0ef3-9f2b-d40b70b89b30",
+        "firstName": "Mark",
+        "lastName": "Ingram II",
+        "displayName": "Mark Ingram II",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379061/mark-ingram-ii",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "18",
+        "99",
+        "5.5",
+        "0",
+        "25"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "191494",
+        "uid": "s:20~l:23~a:191494",
+        "guid": "1419033e-55c7-9c93-b40a-0128add95ca6",
+        "firstName": "Greg",
+        "lastName": "McElroy",
+        "displayName": "Greg McElroy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191494/greg-mcelroy",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "22",
+        "7.3",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480206",
+        "uid": "s:20~l:23~a:480206",
+        "guid": "51722218-ed70-7768-cf44-f1cd126577c7",
+        "firstName": "Trent",
+        "lastName": "Richardson",
+        "displayName": "Trent Richardson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480206/trent-richardson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "8",
+        "18",
+        "2.3",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "180748",
+        "uid": "s:20~l:23~a:180748",
+        "guid": "7f202416-2e4b-926d-6b34-05253233b4e1",
+        "firstName": "Roy",
+        "lastName": "Upchurch",
+        "displayName": "Roy Upchurch",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/180748/roy-upchurch",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "-3",
+        "-3.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "30",
+      "136",
+      "4.5",
+      "0",
+      "25"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Alabama Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "379062",
+        "uid": "s:20~l:23~a:379062",
+        "guid": "60c39f46-3690-2f4d-6a78-0ca8da6a057c",
+        "firstName": "Julio",
+        "lastName": "Jones",
+        "displayName": "Julio Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/379062/julio-jones",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "7",
+        "54",
+        "7.7",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "237211",
+        "uid": "s:20~l:23~a:237211",
+        "guid": "25105538-d8a6-7833-9299-16381e792cec",
+        "firstName": "Marquis",
+        "lastName": "Maze",
+        "displayName": "Marquis Maze",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/237211/marquis-maze",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "19",
+        "19.0",
+        "0",
+        "19"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "237204",
+        "uid": "s:20~l:23~a:237204",
+        "guid": "f805a105-0e5d-6b99-fba9-eaefe33519ec",
+        "firstName": "Darius",
+        "lastName": "Hanks",
+        "displayName": "Darius Hanks",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/237204/darius-hanks",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "17",
+        "5.7",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "382611",
+        "uid": "s:20~l:23~a:382611",
+        "guid": "50ed75f3-27e4-0f7b-2660-4f4ef0a4dcdc",
+        "firstName": "Brad",
+        "lastName": "Smelley",
+        "displayName": "Brad Smelley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382611/brad-smelley",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "10",
+        "10.0",
+        "0",
+        "10"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "180748",
+        "uid": "s:20~l:23~a:180748",
+        "guid": "7f202416-2e4b-926d-6b34-05253233b4e1",
+        "firstName": "Roy",
+        "lastName": "Upchurch",
+        "displayName": "Roy Upchurch",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/180748/roy-upchurch",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "6",
+        "3.0",
+        "0",
+        "4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "180750",
+        "uid": "s:20~l:23~a:180750",
+        "guid": "79120729-7121-d79b-c219-304e3d216f56",
+        "firstName": "Baron",
+        "lastName": "Huber",
+        "displayName": "Baron Huber",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/180750/baron-huber",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "0",
+        "4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "191485",
+        "uid": "s:20~l:23~a:191485",
+        "guid": "d0ee6cce-f21c-7452-7e44-2a5e7f555028",
+        "firstName": "Preston",
+        "lastName": "Dial",
+        "displayName": "Preston Dial",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191485/preston-dial",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "0",
+        "4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "382616",
+        "uid": "s:20~l:23~a:382616",
+        "guid": "d12e1328-fb73-44e9-aef0-e3754e467845",
+        "firstName": "Michael",
+        "lastName": "Williams",
+        "displayName": "Michael Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382616/michael-williams",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "0",
+        "4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480206",
+        "uid": "s:20~l:23~a:480206",
+        "guid": "51722218-ed70-7768-cf44-f1cd126577c7",
+        "firstName": "Trent",
+        "lastName": "Richardson",
+        "displayName": "Trent Richardson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480206/trent-richardson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "0",
+        "2"
+       ]
+      }
+     ],
+     "totals": [
+      "18",
+      "120",
+      "6.7",
+      "0",
+      "19"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Alabama Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "382590",
+        "uid": "s:20~l:23~a:382590",
+        "guid": "9aebf42b-c6e8-e8ac-46f0-950262665483",
+        "firstName": "Mark",
+        "lastName": "Barron",
+        "displayName": "Mark Barron",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/382590/mark-barron",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "11",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "11",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Alabama Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "191486",
+        "uid": "s:20~l:23~a:191486",
+        "guid": "bedad736-96cb-24df-06a7-a05aa30f3f6a",
+        "firstName": "Terry",
+        "lastName": "Grant",
+        "displayName": "Terry Grant",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191486/terry-grant",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "30",
+        "30.0",
+        "30",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "30",
+      "30.0",
+      "30",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Alabama Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "191481",
+        "uid": "s:20~l:23~a:191481",
+        "guid": "9f4bf067-efe0-f1cf-6e11-638718fef17c",
+        "firstName": "Javier",
+        "lastName": "Arenas",
+        "displayName": "Javier Arenas",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191481/javier-arenas",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "33",
+        "11.0",
+        "24",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "33",
+      "16.5",
+      "24",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Alabama Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "191503",
+        "uid": "s:20~l:23~a:191503",
+        "guid": "a15c95bf-fb4f-ccd2-be1b-ea82f1d54285",
+        "firstName": "Leigh",
+        "lastName": "Tiffin",
+        "displayName": "Leigh Tiffin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/191503/leigh-tiffin",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4/4",
+        "100.0",
+        "50",
+        "0/0",
+        "12"
+       ]
+      }
+     ],
+     "totals": [
+      "4/4",
+      "100.0",
+      "50",
+      "0/0",
+      "12"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Alabama Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "180150",
+        "uid": "s:20~l:23~a:180150",
+        "guid": "df07131c-4cf2-56b5-e791-aa0affd6af4e",
+        "firstName": "P.J.",
+        "lastName": "Fitzgerald",
+        "displayName": "P.J. Fitzgerald",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/180150/pj-fitzgerald",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "132",
+        "44.0",
+        "0",
+        "0",
+        "49"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "132",
+      "44.0",
+      "0",
+      "0",
+      "49"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "333",
+   "description": "alab drive: 3 plays 5 yards, 00:56 alab punt, 0:56",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 21,
+    "text": "ALA 21"
+   },
+   "plays": [
+    {
+     "text": "Mark Ingram rush for 2 yards to the Alab 25.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Mark Ingram rush for 3 yards to the Alab 28.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Greg McElroy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "14:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "P.J. Fitzgerald punt for 49 yards, returned by Dennis Rogan for 23 yards to the Tenn 46.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "14:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "333"
+     },
+     "yards": 23
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "tenn drive: 6 plays 15 yards, 03:31 tenn punt, 3:31",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "14:04",
+    "yardLine": 54,
+    "text": "TENN 46"
+   },
+   "plays": [
+    {
+     "text": "Montario Hardesty rush for 4 yards to the 50 yard line.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "2633"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jonathan Crompton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "13:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Denarius Moore for 15 yards to the Alab 35 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "13:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2633"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Montario Hardesty rush for 2 yards to the Alab 33.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "2633"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Montario Hardesty rush for a loss of 6 yards to the Alab 39.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "2633"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Jonathan Crompton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "10:41",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Cunningham punt for 19 yards, fair catch by Javier Arenas at the Alab 20.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "10:33",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 14,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "2633"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alab drive: 11 plays 45 yards, 04:13 alab downs, 4:13",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 1,
+    "clock": "10:33",
+    "yardLine": 19,
+    "text": "ALA 19"
+   },
+   "plays": [
+    {
+     "text": "Greg McElroy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "10:23",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mark Ingram rush for 2 yards to the Alab 22.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Greg McElroy rush for 10 yards to the Alab 32 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "333"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 14 yards to the Alab 46 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "9:08",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Greg McElroy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "8:44",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mark Ingram rush for no gain to the Alab 46.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 12 yards to the Tenn 42 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "8:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "333"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Trent Richardson rush for 3 yards to the Tenn 39.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:24",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout ALABAMA, clock 07:13.",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "7:13",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Trent Richardson for 2 yards to the Tenn 37.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "6:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Greg McElroy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:28",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Roy Upchurch for 2 yards to the Tenn 35.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "6:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "333"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "tenn drive: 3 plays 24 yards, 01:30 tenn int, 1:30",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "6:20",
+    "yardLine": 65,
+    "text": "TENN 35"
+   },
+   "plays": [
+    {
+     "text": "Jonathan Crompton pass complete to Montario Hardesty for 26 yards to the Alab 39 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:52",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "2633"
+     },
+     "yards": 26
+    },
+    {
+     "text": "TENNESSEE penalty 5 yard false start accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "5:52",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Montario Hardesty rush for 3 yards to the Alab 41.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "2633"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jonathan Crompton pass intercepted by Mark Barron at the Alab 19, returned for 11 yards to the Alab 30.",
+     "type": "Pass Interception",
+     "period": 1,
+     "clock": "4:46",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "2633"
+     },
+     "yards": 11
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alab drive: 10 plays 49 yards, 03:24 alab fg, 3:24",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 1,
+    "clock": "4:46",
+    "yardLine": 29,
+    "text": "ALA 29"
+   },
+   "plays": [
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 7 yards to the Alab 37.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "4:39",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Trent Richardson rush for 3 yards to the Alab 40 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:18",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Mark Ingram rush for 8 yards to the Alab 48.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Mark Ingram rush for 25 yards to the Tenn 37, ALABAMA penalty 10 yard illegal block accepted for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:09",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "333"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Trent Richardson rush for 2 yards to the Tenn 35.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:18",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Greg McElroy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "2:16",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TENNESSEE penalty 8 yard pass interference accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "2:16",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 6 yards to the Tenn 21.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "2:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Greg McElroy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "1:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "1:28",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Leigh Tiffin 38 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "1:22",
+     "home": 3,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "333"
+     },
+     "yards": 38
+    },
+    {
+     "text": "Leigh Tiffin kickoff for 67 yards returned by Nu'Keese Richardson for 28 yards to the Tenn 31.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "0:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 28
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "tenn drive: 11 plays 63 yards, 04:44 tenn fg, 4:44",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 1,
+    "clock": "1:22",
+    "yardLine": 69,
+    "text": "TENN 31"
+   },
+   "plays": [
+    {
+     "text": "Bryce Brown rush for 1 yard to the Tenn 32.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:55",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "2633"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Montario Hardesty for 27 yards to the Alab 41 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "0:40",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "2633"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Bryce Brown rush for 7 yards to the Alab 34.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:00",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "2633"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Bryce Brown rush for 5 yards to the Alab 29 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:53",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "2633"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Bryce Brown rush for a loss of 1 yard to the Alab 30.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:00",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "2633"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Montario Hardesty rush for 3 yards to the Alab 27.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:30",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "2633"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Denarius Moore for 19 yards to the Alab 8 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:57",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "2633"
+     },
+     "yards": 19
+    },
+    {
+     "text": "David Oku rush for 2 yards to the Alab 6.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:00",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "2633"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jonathan Crompton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:50",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Crompton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:43",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Daniel Lincoln 24 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "11:38",
+     "home": 3,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "2633"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Chad Cunningham kickoff for 55 yards returned by Terry Grant for 30 yards to the Alab 45.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "11:38",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2633"
+     },
+     "yards": 30
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alab drive: 8 plays 22 yards, 03:44 alab fg, 3:44",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 2,
+    "clock": "11:38",
+    "yardLine": 45,
+    "text": "ALA 45"
+   },
+   "plays": [
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 12 yards to the Tenn 43 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "11:20",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Trent Richardson rush for 4 yards to the Tenn 39.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:35",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 43,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Greg McElroy pass complete to Michael Williams for 4 yards to the Tenn 35.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "10:10",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Trent Richardson rush for 5 yards to the Tenn 30 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:45",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Trent Richardson rush for no gain to the Tenn 30.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:00",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "8:40",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for a loss of 3 yards to the Tenn 33.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "8:10",
+     "home": 3,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "333"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Leigh Tiffin 50 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "7:54",
+     "home": 6,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "333"
+     },
+     "yards": 50
+    },
+    {
+     "text": "Leigh Tiffin kickoff for 69 yards returned by David Oku for 32 yards to the Tenn 33.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "7:54",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 32
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "tenn drive: 3 plays 1 yard, 01:07 tenn punt, 1:07",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "7:54",
+    "yardLine": 67,
+    "text": "TENN 33"
+   },
+   "plays": [
+    {
+     "text": "Montario Hardesty rush for 1 yard to the Tenn 34.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:30",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "2633"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jonathan Crompton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:01",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Crompton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "6:55",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Cunningham punt for 34 yards out-of-bounds.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "6:47",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "2633"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alab drive: 13 plays 64 yards, 05:36 alab fg, 5:36",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 2,
+    "clock": "6:47",
+    "yardLine": 32,
+    "text": "ALA 32"
+   },
+   "plays": [
+    {
+     "text": "Greg McElroy pass complete to Preston Dial for 4 yards to the Alab 36.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "6:39",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Mark Ingram rush for 5 yards to the Alab 41.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:00",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Timeout ALABAMA, clock 05:29.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "5:29",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mark Ingram rush for 4 yards to the Alab 45 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:20",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Mark Ingram rush for 7 yards to the Tenn 48.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:35",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Mark Ingram rush for 4 yards to the Tenn 44 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:06",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Greg McElroy pass complete to Darius Hanks for 5 yards to the Tenn 39.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "3:50",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Mark Ingram rush for 4 yards to the Tenn 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:55",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Greg McElroy pass complete to Baron Huber for 4 yards to the Tenn 31 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "2:30",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Greg McElroy pass complete to Marquis Maze for 19 yards to the Tenn 12 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:35",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "333"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Mark Ingram rush for 8 yards to the Tenn 4.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:28",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Greg McElroy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:22",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:17",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Leigh Tiffin 22 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "1:11",
+     "home": 9,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "333"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Leigh Tiffin kickoff for 67 yards returned by David Oku for 25 yards to the Tenn 28.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "1:11",
+     "home": 6,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 25
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "tenn drive: 7 plays 42 yards, 01:11 tenn fga, 1:11",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 2,
+    "clock": "1:11",
+    "yardLine": 73,
+    "text": "TENN 27"
+   },
+   "plays": [
+    {
+     "text": "Montario Hardesty rush for 7 yards to the Tenn 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:50",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "2633"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Montario Hardesty rush for 5 yards to the Tenn 40 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:38",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "2633"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Luke Stocker for 3 yards to the Tenn 43.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:26",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "2633"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout TENNESSEE, clock 00:26.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:26",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Gerald Jones for 11 yards to the Alab 46 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:19",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "2633"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Gerald Jones for 13 yards to the Alab 33 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:10",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "2633"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Timeout TENNESSEE, clock 00:10.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:10",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Gerald Jones for 3 yards to the Alab 30.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:01",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "2633"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout ALABAMA, clock 00:01.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:01",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Daniel Lincoln 47 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 2,
+     "clock": "0:00",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "2633"
+     },
+     "yards": 47
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alab drive: 0 plays 0 yards, 00:00 alab end half, 0:00",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": null,
+    "yardLine": 30,
+    "text": "ALA 30"
+   },
+   "plays": [
+    {
+     "text": "Leigh Tiffin kickoff for 57 yards returned by Nu'Keese Richardson for 24 yards to the Tenn 37.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "13:55",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 24
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "tenn drive: 3 plays 4 yards, 01:28 tenn punt, 1:28",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 61,
+    "text": "TENN 39"
+   },
+   "plays": [
+    {
+     "text": "Montario Hardesty rush for 1 yard to the Tenn 38.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:30",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "2633"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Montario Hardesty rush for 3 yards to the Tenn 41.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:55",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "2633"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jonathan Crompton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "13:32",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chad Cunningham punt for 42 yards, returned by Javier Arenas for 23 yards to the Tenn 45, TENNESSEE penalty 15 yard illegal block accepted.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "11:07",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "2633"
+     },
+     "yards": 23
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alab drive: 3 plays 5 yards, 02:25 alab punt, 2:25",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "13:32",
+    "yardLine": 55,
+    "text": "TENN 45"
+   },
+   "plays": [
+    {
+     "text": "Mark Ingram rush for no gain to the Tenn 45.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:45",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Greg McElroy pass complete to Darius Hanks for 8 yards to the Tenn 37.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "12:45",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Roy Upchurch rush for a loss of 3 yards to the Tenn 40.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:40",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "333"
+     },
+     "yards": -3
+    },
+    {
+     "text": "P.J. Fitzgerald punt for 40 yards for a touchback.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "11:07",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "tenn drive: 13 plays 30 yards, 07:49 tenn punt, 7:49",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "11:07",
+    "yardLine": 80,
+    "text": "TENN 20"
+   },
+   "plays": [
+    {
+     "text": "Jonathan Crompton pass complete to Gerald Jones for 15 yards to the Tenn 35 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "10:58",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "2633"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Bryce Brown rush for 3 yards to the Tenn 38.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:30",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "2633"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Marsalis Teague for 5 yards to the Tenn 43.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "10:00",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "2633"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Montario Hardesty rush for 1 yard to the Tenn 44.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:55",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "2633"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jonathan Crompton rush for 2 yards to the Tenn 46 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:51",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "2633"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Montario Hardesty rush for 8 yards to the Alab 46.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:00",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "2633"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Bryce Brown rush for 4 yards to the Alab 42 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:43",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "2633"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Austin Johnson for 4 yards to the Alab 38.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "6:50",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "2633"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Montario Hardesty rush for 3 yards to the Alab 35.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:10",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "2633"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Montario Hardesty rush for 5 yards to the Alab 30 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:50",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "2633"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jonathan Crompton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "5:19",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Crompton sacked by Javier Arenas for a loss of 12 yards to the Alab 42.",
+     "type": "Sack",
+     "period": 3,
+     "clock": "4:55",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TENNESSEE penalty 5 yard delay of game accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "4:55",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 22,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Montario Hardesty for a loss of 3 yards to the 50 yard line.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "3:40",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 27,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "2633"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Chad Cunningham punt for 32 yards, returned by Javier Arenas for 9 yards to the Alab 27.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "3:18",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 30,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2633"
+     },
+     "yards": 9
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alab drive: 3 plays 9 yards, 01:08 alab punt, 1:08",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "3:18",
+    "yardLine": 26,
+    "text": "ALA 26"
+   },
+   "plays": [
+    {
+     "text": "Trent Richardson rush for 3 yards to the Alab 30.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:10",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Greg McElroy pass complete to Julio Jones for 6 yards to the Alab 36.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "2:50",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Greg McElroy rush for no gain to the Alab 36.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:30",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "P.J. Fitzgerald punt for 43 yards, fair catch by Dennis Rogan at the Tenn 21.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "2:10",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "tenn drive: 12 plays 52 yards, 06:37 tenn fga, 6:37",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 3,
+    "clock": "2:10",
+    "yardLine": 79,
+    "text": "TENN 21"
+   },
+   "plays": [
+    {
+     "text": "Montario Hardesty rush for 1 yard to the Tenn 22.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:50",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "2633"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Gerald Jones for 5 yards to the Tenn 27.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "1:00",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "2633"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Marsalis Teague for 12 yards to the Tenn 39 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "0:30",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "2633"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Denarius Moore for 31 yards to the Alab 30 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "0:19",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "2633"
+     },
+     "yards": 31
+    },
+    {
+     "text": "Montario Hardesty rush for 1 yard to the Alab 21.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:15",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "2633"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jonathan Crompton rush for 2 yards to the Alab 19 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:54",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 21,
+      "yardsToEndzone": 21,
+      "team": "2633"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Bryce Brown rush for a loss of 1 yard to the Alab 31.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:40",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "2633"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Bryce Brown rush for 9 yards to the Alab 22.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:00",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "2633"
+     },
+     "yards": 9
+    },
+    {
+     "text": "TENNESSEE penalty 5 yard false start accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "12:54",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Montario Hardesty rush for 7 yards to the Alab 17.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:15",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "2633"
+     },
+     "yards": 7
+    },
+    {
+     "text": "TENNESSEE penalty 10 yard holding accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "12:15",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Crompton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "10:49",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 18,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout TENNESSEE, clock 10:49.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "10:49",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 18,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Crompton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "10:42",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 18,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Daniel Lincoln 43 yard field goal BLOCKED.",
+     "type": "Field Goal Missed",
+     "period": 4,
+     "clock": "10:33",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 18,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "2633"
+     },
+     "yards": 43
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alab drive: 7 plays 31 yards, 04:02 alab fg, 4:02",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 4,
+    "clock": "10:33",
+    "yardLine": 35,
+    "text": "ALA 35"
+   },
+   "plays": [
+    {
+     "text": "Mark Ingram rush for 3 yards to the Alab 40.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:00",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Greg McElroy pass complete to Brad Smelley for 10 yards to the 50 yard line for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "9:45",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Greg McElroy rush for 12 yards to the Tenn 38 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:16",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Trent Richardson rush for a loss of 2 yards to the Tenn 40.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:30",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "333"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Greg McElroy pass complete to Darius Hanks for 4 yards to the Tenn 36.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "7:45",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Greg McElroy pass complete to Roy Upchurch for 4 yards to the Tenn 32.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "6:55",
+     "home": 9,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Leigh Tiffin 49 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "6:31",
+     "home": 9,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "333"
+     },
+     "yards": 49
+    },
+    {
+     "text": "Leigh Tiffin kickoff for 70 yards returned by David Oku for 33 yards to the Tenn 33.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "6:31",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "333"
+     },
+     "yards": 33
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "tenn drive: 3 plays 6 yards, 01:10 tenn punt, 1:10",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "6:31",
+    "yardLine": 67,
+    "text": "TENN 33"
+   },
+   "plays": [
+    {
+     "text": "Jonathan Crompton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:18",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Crompton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "5:36",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Marsalis Teague rush for 6 yards to the Tenn 39.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:21",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "2633"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Chad Cunningham punt for 57 yards, downed at the Alab 4.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "5:21",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "2633"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "alab drive: 5 plays 39 yards, 01:52 alab fumb, 1:52",
+   "result": "Fumble",
+   "start": {
+    "period": 4,
+    "clock": "5:21",
+    "yardLine": 4,
+    "text": "ALA 4"
+   },
+   "plays": [
+    {
+     "text": "Mark Ingram rush for 13 yards to the Alab 17 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:14",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 4,
+      "yardsToEndzone": 96,
+      "team": "333"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Timeout TENNESSEE, clock 03:58.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "3:58",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mark Ingram rush for 3 yards to the Alab 20.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:30",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Mark Ingram rush for 3 yards to the Alab 23.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:58",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Greg McElroy pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "3:53",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TENNESSEE penalty 15 yard roughing the kicker accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "3:53",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mark Ingram rush for 5 yards, fumbled, recovered by Tenn at the Alab 43.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:29",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "333"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "tenn drive: 8 plays 43 yards, 02:10 tenn td, 2:10",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "3:29",
+    "yardLine": 43,
+    "text": "ALA 43"
+   },
+   "plays": [
+    {
+     "text": "Jonathan Crompton sacked by Marcell Dareus for a loss of 7 yards to the 50 yard line.",
+     "type": "Sack",
+     "period": 4,
+     "clock": "3:15",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Montario Hardesty for 16 yards to the Alab 34.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:45",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2633"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Bryce Brown rush for 2 yards to the Alab 32 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:26",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "2633"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Denarius Moore for 8 yards to the Alab 24.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:05",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "2633"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Bryce Brown rush for 8 yards to the Alab 16 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:50",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "2633"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Bryce Brown rush for a loss of 2 yards to the Alab 18.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:46",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "2633"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Timeout TENNESSEE, clock 01:46.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:46",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Luke Stocker for 7 yards to the Alab 11.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:30",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "2633"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Gerald Jones for 11 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:19",
+     "home": 12,
+     "away": 9,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "2633"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Daniel Lincoln extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "1:19",
+     "home": 12,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Daniel Lincoln on-side kick recovered by TENNESSEE at the Tenn 41.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "1:00",
+     "home": 12,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "2633"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "tenn drive: 7 plays 31 yards, 01:19 tenn fga, 1:19",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 4,
+    "clock": "1:19",
+    "yardLine": 59,
+    "text": "TENN 41"
+   },
+   "plays": [
+    {
+     "text": "Jonathan Crompton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:10",
+     "home": 12,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Gerald Jones for 14 yards to the Alab 45 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:00",
+     "home": 12,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "2633"
+     },
+     "yards": 14
+    },
+    {
+     "text": "TENNESSEE penalty 5 yard false start accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "1:00",
+     "home": 12,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Crompton pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:55",
+     "home": 12,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jonathan Crompton pass complete to Luke Stocker for 23 yards to the Alab 27 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:46",
+     "home": 12,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2633"
+     },
+     "yards": 23
+    },
+    {
+     "text": "Montario Hardesty rush for a loss of 1 yard to the Alab 28.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:25",
+     "home": 12,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "2633"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Team pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:05",
+     "home": 12,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout ALABAMA, clock 00:04.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:04",
+     "home": 12,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Daniel Lincoln 44 yard field goal BLOCKED, Team for no gain, to the Alab 30.",
+     "type": "Field Goal Missed",
+     "period": 4,
+     "clock": "0:00",
+     "home": 12,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "2633"
+     },
+     "yards": 44
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "333": [],
+  "2633": []
+ }
+}

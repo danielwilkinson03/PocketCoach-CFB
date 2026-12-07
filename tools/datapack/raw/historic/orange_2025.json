@@ -1,0 +1,6877 @@
+{
+ "id": "orange_2025",
+ "event": "401677189",
+ "date": "2025-01-10T00:30Z",
+ "neutral": true,
+ "competitors": [
+  {
+   "id": "213",
+   "homeAway": "home",
+   "score": "24",
+   "team": "Penn State Nittany Lions"
+  },
+  {
+   "id": "87",
+   "homeAway": "away",
+   "score": "27",
+   "team": "Notre Dame Fighting Irish"
+  }
+ ],
+ "venue": "Hard Rock Stadium",
+ "attendance": 66881,
+ "boxscore": [
+  {
+   "team": {
+    "id": "87",
+    "uid": "s:20~l:23~t:87",
+    "slug": "notre-dame-fighting-irish",
+    "location": "Notre Dame",
+    "name": "Fighting Irish",
+    "abbreviation": "ND",
+    "displayName": "Notre Dame Fighting Irish",
+    "shortDisplayName": "Notre Dame",
+    "color": "0c2340",
+    "alternateColor": "c99700",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/87.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Notre Dame Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4683423",
+        "uid": "s:20~l:23~a:4683423",
+        "guid": "0fc207a0-e79c-31b6-9e66-3049f845027f",
+        "firstName": "Riley",
+        "lastName": "Leonard",
+        "displayName": "Riley Leonard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4683423/riley-leonard",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4683423.png",
+         "alt": "Riley Leonard"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "15/23",
+        "223",
+        "9.7",
+        "1",
+        "2",
+        "80.3"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685694",
+        "uid": "s:20~l:23~a:4685694",
+        "guid": "55b3265a-4a33-3192-947f-df360990b295",
+        "firstName": "Steve",
+        "lastName": "Angeli",
+        "displayName": "Steve Angeli",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685694/steve-angeli",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685694.png",
+         "alt": "Steve Angeli"
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "6/7",
+        "44",
+        "6.3",
+        "0",
+        "0",
+        "72.5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-6965",
+        "uid": "s:20~l:23~a:-6965",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "0/1",
+        "0",
+        "0.0",
+        "0",
+        "0",
+        "--"
+       ]
+      }
+     ],
+     "totals": [
+      "21/31",
+      "267",
+      "8.6",
+      "1",
+      "2",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Notre Dame Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4870808",
+        "uid": "s:20~l:23~a:4870808",
+        "guid": "56491a70-2fa6-3f66-9731-4167ecbeb252",
+        "firstName": "Jeremiyah",
+        "lastName": "Love",
+        "displayName": "Jeremiyah Love",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870808/jeremiyah-love",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870808.png",
+         "alt": "Jeremiyah Love"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "11",
+        "46",
+        "4.2",
+        "1",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4683423",
+        "uid": "s:20~l:23~a:4683423",
+        "guid": "0fc207a0-e79c-31b6-9e66-3049f845027f",
+        "firstName": "Riley",
+        "lastName": "Leonard",
+        "displayName": "Riley Leonard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4683423/riley-leonard",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4683423.png",
+         "alt": "Riley Leonard"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "18",
+        "35",
+        "1.9",
+        "1",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431600",
+        "uid": "s:20~l:23~a:4431600",
+        "guid": "9a799cea-65ba-34f3-be66-e0b6d60a62c2",
+        "firstName": "Jayden",
+        "lastName": "Thomas",
+        "displayName": "Jayden Thomas",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431600/jayden-thomas",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431600.png",
+         "alt": "Jayden Thomas"
+        },
+        "jersey": "83"
+       },
+       "stats": [
+        "1",
+        "18",
+        "18.0",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5079742",
+        "uid": "s:20~l:23~a:5079742",
+        "guid": "f904b9db-df7f-3cb5-84c2-abcac18c7089",
+        "firstName": "Aneyas",
+        "lastName": "Williams",
+        "displayName": "Aneyas Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5079742/aneyas-williams",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5079742.png",
+         "alt": "Aneyas Williams"
+        },
+        "jersey": "20"
+       },
+       "stats": [
+        "2",
+        "17",
+        "8.5",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685512",
+        "uid": "s:20~l:23~a:4685512",
+        "guid": "705bfe8e-8678-32bc-a5b8-535fcca2e1cd",
+        "firstName": "Jadarian",
+        "lastName": "Price",
+        "displayName": "Jadarian Price",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685512/jadarian-price",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685512.png",
+         "alt": "Jadarian Price"
+        },
+        "jersey": "24"
+       },
+       "stats": [
+        "7",
+        "13",
+        "1.9",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-6965",
+        "uid": "s:20~l:23~a:-6965",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685694",
+        "uid": "s:20~l:23~a:4685694",
+        "guid": "55b3265a-4a33-3192-947f-df360990b295",
+        "firstName": "Steve",
+        "lastName": "Angeli",
+        "displayName": "Steve Angeli",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685694/steve-angeli",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685694.png",
+         "alt": "Steve Angeli"
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "2",
+        "-12",
+        "-6.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "42",
+      "117",
+      "2.8",
+      "2",
+      "18"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Notre Dame Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4870768",
+        "uid": "s:20~l:23~a:4870768",
+        "guid": "e67e56cb-8760-36cd-ba71-84cd142c23ac",
+        "firstName": "Jaden",
+        "lastName": "Greathouse",
+        "displayName": "Jaden Greathouse",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870768/jaden-greathouse",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870768.png",
+         "alt": "Jaden Greathouse"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "7",
+        "105",
+        "15.0",
+        "1",
+        "54"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5079742",
+        "uid": "s:20~l:23~a:5079742",
+        "guid": "f904b9db-df7f-3cb5-84c2-abcac18c7089",
+        "firstName": "Aneyas",
+        "lastName": "Williams",
+        "displayName": "Aneyas Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5079742/aneyas-williams",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5079742.png",
+         "alt": "Aneyas Williams"
+        },
+        "jersey": "20"
+       },
+       "stats": [
+        "5",
+        "66",
+        "13.2",
+        "0",
+        "36"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4683243",
+        "uid": "s:20~l:23~a:4683243",
+        "guid": "c30155e1-0201-372e-97a5-a27eb96b20a7",
+        "firstName": "Mitchell",
+        "lastName": "Evans",
+        "displayName": "Mitchell Evans",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4683243/mitchell-evans",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4683243.png",
+         "alt": "Mitchell Evans"
+        },
+        "jersey": "88"
+       },
+       "stats": [
+        "5",
+        "58",
+        "11.6",
+        "0",
+        "32"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5150424",
+        "uid": "s:20~l:23~a:5150424",
+        "guid": "963a503c-92fe-3d3b-b0e2-2ba7084cdaac",
+        "firstName": "Jordan",
+        "lastName": "Faison",
+        "displayName": "Jordan Faison",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5150424/jordan-faison",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5150424.png",
+         "alt": "Jordan Faison"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "2",
+        "25",
+        "12.5",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4428025",
+        "uid": "s:20~l:23~a:4428025",
+        "guid": "dcd23d76-89f7-0ea7-4b5e-97fa75699cfa",
+        "firstName": "Kris",
+        "lastName": "Mitchell",
+        "displayName": "Kris Mitchell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4428025/kris-mitchell",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4428025.png",
+         "alt": "Kris Mitchell"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "1",
+        "7",
+        "7.0",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4870808",
+        "uid": "s:20~l:23~a:4870808",
+        "guid": "56491a70-2fa6-3f66-9731-4167ecbeb252",
+        "firstName": "Jeremiyah",
+        "lastName": "Love",
+        "displayName": "Jeremiyah Love",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870808/jeremiyah-love",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870808.png",
+         "alt": "Jeremiyah Love"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "0",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "21",
+      "267",
+      "12.7",
+      "1",
+      "54"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Notre Dame Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4685694",
+        "uid": "s:20~l:23~a:4685694",
+        "guid": "55b3265a-4a33-3192-947f-df360990b295",
+        "firstName": "Steve",
+        "lastName": "Angeli",
+        "displayName": "Steve Angeli",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685694/steve-angeli",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685694.png",
+         "alt": "Steve Angeli"
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "defensive",
+     "keys": [
+      "totalTackles",
+      "soloTackles",
+      "sacks",
+      "tacklesForLoss",
+      "passesDefended",
+      "hurries",
+      "defensiveTouchdowns"
+     ],
+     "text": "Notre Dame Defense",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HUR",
+      "TD"
+     ],
+     "descriptions": [
+      "Tackles",
+      "Solo Tackles",
+      "Sacks",
+      "Tackles For Loss",
+      "Passes Defended",
+      "Quarterback Hurries",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4427716",
+        "uid": "s:20~l:23~a:4427716",
+        "guid": "47a530b6-947d-aa2a-6a22-5a9149505f0e",
+        "firstName": "Jack",
+        "lastName": "Kiser",
+        "displayName": "Jack Kiser",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4427716/jack-kiser",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4427716.png",
+         "alt": "Jack Kiser"
+        },
+        "jersey": "24"
+       },
+       "stats": [
+        "10",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431005",
+        "uid": "s:20~l:23~a:4431005",
+        "guid": "138f98fa-b2b6-318b-a1df-8d0bb7edd8a9",
+        "firstName": "Xavier",
+        "lastName": "Watts",
+        "displayName": "Xavier Watts",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431005/xavier-watts",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431005.png",
+         "alt": "Xavier Watts"
+        },
+        "jersey": "0"
+       },
+       "stats": [
+        "8",
+        "5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4870622",
+        "uid": "s:20~l:23~a:4870622",
+        "guid": "6aa88f89-adb8-3e86-9b2a-4a8c54732c7d",
+        "firstName": "Drayk",
+        "lastName": "Bowen",
+        "displayName": "Drayk Bowen",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870622/drayk-bowen",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870622.png",
+         "alt": "Drayk Bowen"
+        },
+        "jersey": "34"
+       },
+       "stats": [
+        "8",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685527",
+        "uid": "s:20~l:23~a:4685527",
+        "guid": "38867e85-dde4-3780-bd00-dfae41463616",
+        "firstName": "Jaylen",
+        "lastName": "Sneed",
+        "displayName": "Jaylen Sneed",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685527/jaylen-sneed",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685527.png",
+         "alt": "Jaylen Sneed"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "6",
+        "2",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5079748",
+        "uid": "s:20~l:23~a:5079748",
+        "guid": "77edde6e-3db0-3a11-b7b9-3608036ca850",
+        "firstName": "Kyngstonn",
+        "lastName": "Viliamu-Asa",
+        "displayName": "Kyngstonn Viliamu-Asa",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5079748/kyngstonn-viliamu-asa",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5079748.png",
+         "alt": "Kyngstonn Viliamu-Asa"
+        },
+        "jersey": "27"
+       },
+       "stats": [
+        "4",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5112630",
+        "uid": "s:20~l:23~a:5112630",
+        "guid": "1f1b23fb-91f3-34aa-aad4-47f4a4d5737a",
+        "firstName": "Bryce",
+        "lastName": "Young",
+        "displayName": "Bryce Young",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5112630/bryce-young",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5112630.png",
+         "alt": "Bryce Young"
+        },
+        "jersey": "30"
+       },
+       "stats": [
+        "4",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431533",
+        "uid": "s:20~l:23~a:4431533",
+        "guid": "35ba77e7-32b5-37c7-8958-02a0e269fe04",
+        "firstName": "Gabriel",
+        "lastName": "Rubio",
+        "displayName": "Gabriel Rubio",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431533/gabriel-rubio",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431533.png",
+         "alt": "Gabriel Rubio"
+        },
+        "jersey": "97"
+       },
+       "stats": [
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4870589",
+        "uid": "s:20~l:23~a:4870589",
+        "guid": "5459ace2-a197-3b57-b607-9412829dc658",
+        "firstName": "Jaiden",
+        "lastName": "Ausberry",
+        "displayName": "Jaiden Ausberry",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870589/jaiden-ausberry",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870589.png",
+         "alt": "Jaiden Ausberry"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "3",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4427427",
+        "uid": "s:20~l:23~a:4427427",
+        "guid": "3c3aab31-224d-b590-ac43-d47d31eafcb1",
+        "firstName": "Rod",
+        "lastName": "Heard II",
+        "displayName": "Rod Heard II",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4427427/rod-heard-ii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4427427.png",
+         "alt": "Rod Heard II"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "3",
+        "2",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4880937",
+        "uid": "s:20~l:23~a:4880937",
+        "guid": "6a012c78-31f5-319c-b4d7-510feb4c9707",
+        "firstName": "Adon",
+        "lastName": "Shuler",
+        "displayName": "Adon Shuler",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4880937/adon-shuler",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4880937.png",
+         "alt": "Adon Shuler"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426992",
+        "uid": "s:20~l:23~a:4426992",
+        "guid": "0af52c7e-8c35-a510-f546-60211842dbea",
+        "firstName": "Howard",
+        "lastName": "Cross III",
+        "displayName": "Howard Cross III",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426992/howard-cross-iii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426992.png",
+         "alt": "Howard Cross III"
+        },
+        "jersey": "56"
+       },
+       "stats": [
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4870708",
+        "uid": "s:20~l:23~a:4870708",
+        "guid": "d58785f1-8597-3f14-ae3f-4a1c290bb8fa",
+        "firstName": "Christian",
+        "lastName": "Gray",
+        "displayName": "Christian Gray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870708/christian-gray",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870708.png",
+         "alt": "Christian Gray"
+        },
+        "jersey": "29"
+       },
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5121819",
+        "uid": "s:20~l:23~a:5121819",
+        "guid": "223ad5ef-448d-307d-a972-16c963dfb74c",
+        "firstName": "Luke",
+        "lastName": "Talich",
+        "displayName": "Luke Talich",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5121819/luke-talich",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5121819.png",
+         "alt": "Luke Talich"
+        },
+        "jersey": "28"
+       },
+       "stats": [
+        "2",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685299",
+        "uid": "s:20~l:23~a:4685299",
+        "guid": "e9cc472a-719c-3501-b2b3-1544c2ec8877",
+        "firstName": "Josh",
+        "lastName": "Burnham",
+        "displayName": "Josh Burnham",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685299/josh-burnham",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685299.png",
+         "alt": "Josh Burnham"
+        },
+        "jersey": "40"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5081702",
+        "uid": "s:20~l:23~a:5081702",
+        "guid": "337f962d-1fdf-355f-b333-464134db186e",
+        "firstName": "Junior",
+        "lastName": "Tuihalamaka",
+        "displayName": "Junior Tuihalamaka",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5081702/junior-tuihalamaka",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5081702.png",
+         "alt": "Junior Tuihalamaka"
+        },
+        "jersey": "44"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4428151",
+        "uid": "s:20~l:23~a:4428151",
+        "guid": "4cc27a4d-8157-b50a-c0b1-89b473def9e5",
+        "firstName": "RJ",
+        "lastName": "Oben",
+        "displayName": "RJ Oben",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4428151/rj-oben",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4428151.png",
+         "alt": "RJ Oben"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429411",
+        "uid": "s:20~l:23~a:4429411",
+        "guid": "d0a12e41-cf5a-c39f-585b-53a7120d92b6",
+        "firstName": "Jordan",
+        "lastName": "Clark",
+        "displayName": "Jordan Clark",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429411/jordan-clark",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429411.png",
+         "alt": "Jordan Clark"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4567545",
+        "uid": "s:20~l:23~a:4567545",
+        "guid": "c1392d64-88d2-15f0-89b4-af29c763197c",
+        "firstName": "Jayden",
+        "lastName": "Harrison",
+        "displayName": "Jayden Harrison",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567545/jayden-harrison",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567545.png",
+         "alt": "Jayden Harrison"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4705639",
+        "uid": "s:20~l:23~a:4705639",
+        "guid": "9303e101-1505-3ddb-bac4-2b6a90296c6e",
+        "firstName": "Donovan",
+        "lastName": "Hinish",
+        "displayName": "Donovan Hinish",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4705639/donovan-hinish",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4705639.png",
+         "alt": "Donovan Hinish"
+        },
+        "jersey": "41"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5079629",
+        "uid": "s:20~l:23~a:5079629",
+        "guid": "255cc855-104b-31d7-86b8-9bd4cc0afb67",
+        "firstName": "Leonard",
+        "lastName": "Moore",
+        "displayName": "Leonard Moore",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5079629/leonard-moore",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5079629.png",
+         "alt": "Leonard Moore"
+        },
+        "jersey": "15"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "70",
+      "32",
+      "1",
+      "2",
+      "1",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Notre Dame Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4870708",
+        "uid": "s:20~l:23~a:4870708",
+        "guid": "d58785f1-8597-3f14-ae3f-4a1c290bb8fa",
+        "firstName": "Christian",
+        "lastName": "Gray",
+        "displayName": "Christian Gray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870708/christian-gray",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870708.png",
+         "alt": "Christian Gray"
+        },
+        "jersey": "29"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Notre Dame Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4567545",
+        "uid": "s:20~l:23~a:4567545",
+        "guid": "c1392d64-88d2-15f0-89b4-af29c763197c",
+        "firstName": "Jayden",
+        "lastName": "Harrison",
+        "displayName": "Jayden Harrison",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567545/jayden-harrison",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567545.png",
+         "alt": "Jayden Harrison"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "19",
+        "19.0",
+        "19",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "19",
+      "19.0",
+      "19",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Notre Dame Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4694237",
+        "uid": "s:20~l:23~a:4694237",
+        "guid": "c594fa98-bf7e-39ae-a32b-eb664a8e7a36",
+        "firstName": "Max",
+        "lastName": "Hurleman",
+        "displayName": "Max Hurleman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4694237/max-hurleman",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4694237.png",
+         "alt": "Max Hurleman"
+        },
+        "jersey": "37"
+       },
+       "stats": [
+        "2",
+        "8",
+        "4.0",
+        "8",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "8",
+      "4.0",
+      "8",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Notre Dame Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4607894",
+        "uid": "s:20~l:23~a:4607894",
+        "guid": "c316d6d0-b445-3cad-b227-adb11ef090b7",
+        "firstName": "Mitch",
+        "lastName": "Jeter",
+        "displayName": "Mitch Jeter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4607894/mitch-jeter",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4607894.png",
+         "alt": "Mitch Jeter"
+        },
+        "jersey": "98"
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "41",
+        "3/3",
+        "9"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "41",
+      "3/3",
+      "9"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Notre Dame Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "5218505",
+        "uid": "s:20~l:23~a:5218505",
+        "guid": "bdf1a427-62f7-3159-b329-b069dbbc4e3b",
+        "firstName": "James",
+        "lastName": "Rendell",
+        "displayName": "James Rendell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5218505/james-rendell",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5218505.png",
+         "alt": "James Rendell"
+        },
+        "jersey": "16"
+       },
+       "stats": [
+        "4",
+        "157",
+        "39.3",
+        "0",
+        "4",
+        "44"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "157",
+      "39.3",
+      "0",
+      "4",
+      "44"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "213",
+    "uid": "s:20~l:23~t:213",
+    "slug": "penn-state-nittany-lions",
+    "location": "Penn State",
+    "name": "Nittany Lions",
+    "abbreviation": "PSU",
+    "displayName": "Penn State Nittany Lions",
+    "shortDisplayName": "Penn State",
+    "color": "00265D",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/213.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Penn State Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4714771",
+        "uid": "s:20~l:23~a:4714771",
+        "guid": "7bb8f199-a273-303f-aa57-af966d886efa",
+        "firstName": "Drew",
+        "lastName": "Allar",
+        "displayName": "Drew Allar",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4714771/drew-allar",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4714771.png",
+         "alt": "Drew Allar"
+        },
+        "jersey": "15"
+       },
+       "stats": [
+        "12/23",
+        "135",
+        "5.9",
+        "0",
+        "1",
+        "69.3"
+       ]
+      }
+     ],
+     "totals": [
+      "12/23",
+      "135",
+      "5.9",
+      "0",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Penn State Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4685555",
+        "uid": "s:20~l:23~a:4685555",
+        "guid": "8356da0a-8128-3af2-8784-3a2bc54abe0f",
+        "firstName": "Nicholas",
+        "lastName": "Singleton",
+        "displayName": "Nicholas Singleton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685555/nicholas-singleton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685555.png",
+         "alt": "Nicholas Singleton"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "15",
+        "84",
+        "5.6",
+        "3",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685246",
+        "uid": "s:20~l:23~a:4685246",
+        "guid": "ce1acb6d-37f5-30c1-b4d1-421424a5a448",
+        "firstName": "Kaytron",
+        "lastName": "Allen",
+        "displayName": "Kaytron Allen",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685246/kaytron-allen",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685246.png",
+         "alt": "Kaytron Allen"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "19",
+        "82",
+        "4.3",
+        "0",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431459",
+        "uid": "s:20~l:23~a:4431459",
+        "guid": "0f413f35-0856-304f-8a14-953ee7532190",
+        "firstName": "Tyler",
+        "lastName": "Warren",
+        "displayName": "Tyler Warren",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431459/tyler-warren",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431459.png",
+         "alt": "Tyler Warren"
+        },
+        "jersey": "44"
+       },
+       "stats": [
+        "2",
+        "21",
+        "10.5",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4714771",
+        "uid": "s:20~l:23~a:4714771",
+        "guid": "7bb8f199-a273-303f-aa57-af966d886efa",
+        "firstName": "Drew",
+        "lastName": "Allar",
+        "displayName": "Drew Allar",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4714771/drew-allar",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4714771.png",
+         "alt": "Drew Allar"
+        },
+        "jersey": "15"
+       },
+       "stats": [
+        "6",
+        "17",
+        "2.8",
+        "0",
+        "11"
+       ]
+      }
+     ],
+     "totals": [
+      "42",
+      "204",
+      "4.9",
+      "3",
+      "20"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Penn State Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4431459",
+        "uid": "s:20~l:23~a:4431459",
+        "guid": "0f413f35-0856-304f-8a14-953ee7532190",
+        "firstName": "Tyler",
+        "lastName": "Warren",
+        "displayName": "Tyler Warren",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431459/tyler-warren",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431459.png",
+         "alt": "Tyler Warren"
+        },
+        "jersey": "44"
+       },
+       "stats": [
+        "6",
+        "75",
+        "12.5",
+        "0",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685555",
+        "uid": "s:20~l:23~a:4685555",
+        "guid": "8356da0a-8128-3af2-8784-3a2bc54abe0f",
+        "firstName": "Nicholas",
+        "lastName": "Singleton",
+        "displayName": "Nicholas Singleton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685555/nicholas-singleton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685555.png",
+         "alt": "Nicholas Singleton"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "2",
+        "33",
+        "16.5",
+        "0",
+        "23"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4699678",
+        "uid": "s:20~l:23~a:4699678",
+        "guid": "ca182dc3-1812-3141-9da4-207871bf13b1",
+        "firstName": "Khalil",
+        "lastName": "Dinkins",
+        "displayName": "Khalil Dinkins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4699678/khalil-dinkins",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4699678.png",
+         "alt": "Khalil Dinkins"
+        },
+        "jersey": "16"
+       },
+       "stats": [
+        "2",
+        "21",
+        "10.5",
+        "0",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5138451",
+        "uid": "s:20~l:23~a:5138451",
+        "guid": "1dbcbd3d-8435-3707-81af-cf33ab00d55e",
+        "firstName": "Luke",
+        "lastName": "Reynolds",
+        "displayName": "Luke Reynolds",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5138451/luke-reynolds",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5138451.png",
+         "alt": "Luke Reynolds"
+        },
+        "jersey": "85"
+       },
+       "stats": [
+        "1",
+        "7",
+        "7.0",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685246",
+        "uid": "s:20~l:23~a:4685246",
+        "guid": "ce1acb6d-37f5-30c1-b4d1-421424a5a448",
+        "firstName": "Kaytron",
+        "lastName": "Allen",
+        "displayName": "Kaytron Allen",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685246/kaytron-allen",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685246.png",
+         "alt": "Kaytron Allen"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4699354",
+        "uid": "s:20~l:23~a:4699354",
+        "guid": "d7760cef-313c-358d-a0a7-fa1d7d6f1f73",
+        "firstName": "Harrison",
+        "lastName": "Wallace III",
+        "displayName": "Harrison Wallace III",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4699354/harrison-wallace-iii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4699354.png",
+         "alt": "Harrison Wallace III"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "0",
+        "-3",
+        "0.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4714771",
+        "uid": "s:20~l:23~a:4714771",
+        "guid": "7bb8f199-a273-303f-aa57-af966d886efa",
+        "firstName": "Drew",
+        "lastName": "Allar",
+        "displayName": "Drew Allar",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4714771/drew-allar",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4714771.png",
+         "alt": "Drew Allar"
+        },
+        "jersey": "15"
+       },
+       "stats": [
+        "0",
+        "-4",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "12",
+      "135",
+      "11.3",
+      "0",
+      "27"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Penn State Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4714771",
+        "uid": "s:20~l:23~a:4714771",
+        "guid": "7bb8f199-a273-303f-aa57-af966d886efa",
+        "firstName": "Drew",
+        "lastName": "Allar",
+        "displayName": "Drew Allar",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4714771/drew-allar",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4714771.png",
+         "alt": "Drew Allar"
+        },
+        "jersey": "15"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "defensive",
+     "keys": [
+      "totalTackles",
+      "soloTackles",
+      "sacks",
+      "tacklesForLoss",
+      "passesDefended",
+      "hurries",
+      "defensiveTouchdowns"
+     ],
+     "text": "Penn State Defense",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HUR",
+      "TD"
+     ],
+     "descriptions": [
+      "Tackles",
+      "Solo Tackles",
+      "Sacks",
+      "Tackles For Loss",
+      "Passes Defended",
+      "Quarterback Hurries",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4566384",
+        "uid": "s:20~l:23~a:4566384",
+        "guid": "76d65c01-c5fa-3175-8e55-f7ffc74eaa81",
+        "firstName": "Zakee",
+        "lastName": "Wheatley",
+        "displayName": "Zakee Wheatley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4566384/zakee-wheatley",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4566384.png",
+         "alt": "Zakee Wheatley"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "16",
+        "9",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4588300",
+        "uid": "s:20~l:23~a:4588300",
+        "guid": "51b47312-ca8a-3d60-b296-ddecffe245bd",
+        "firstName": "Kobe",
+        "lastName": "King",
+        "displayName": "Kobe King",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4588300/kobe-king",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4588300.png",
+         "alt": "Kobe King"
+        },
+        "jersey": "41"
+       },
+       "stats": [
+        "9",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685315",
+        "uid": "s:20~l:23~a:4685315",
+        "guid": "6ccf88f9-6a81-341b-b811-304d554e7f4d",
+        "firstName": "Dani",
+        "lastName": "Dennis-Sutton",
+        "displayName": "Dani Dennis-Sutton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685315/dani-dennis-sutton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685315.png",
+         "alt": "Dani Dennis-Sutton"
+        },
+        "jersey": "33"
+       },
+       "stats": [
+        "6",
+        "4",
+        "2",
+        "2",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432758",
+        "uid": "s:20~l:23~a:4432758",
+        "guid": "a0a7312a-296e-3cd9-865e-03be2e347a51",
+        "firstName": "Jaylen",
+        "lastName": "Reed",
+        "displayName": "Jaylen Reed",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432758/jaylen-reed",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432758.png",
+         "alt": "Jaylen Reed"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "6",
+        "4",
+        "0",
+        "0.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429076",
+        "uid": "s:20~l:23~a:4429076",
+        "guid": "63f9d441-2e1e-3f28-a4ec-4d22fa9c76a9",
+        "firstName": "Coziah",
+        "lastName": "Izzard",
+        "displayName": "Coziah Izzard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429076/coziah-izzard",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429076.png",
+         "alt": "Coziah Izzard"
+        },
+        "jersey": "99"
+       },
+       "stats": [
+        "6",
+        "3",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4725996",
+        "uid": "s:20~l:23~a:4725996",
+        "guid": "df4ecbf0-8676-3fbd-8563-25721d12b4ba",
+        "firstName": "Abdul",
+        "lastName": "Carter",
+        "displayName": "Abdul Carter",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4725996/abdul-carter",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4725996.png",
+         "alt": "Abdul Carter"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "5",
+        "3",
+        "1",
+        "2",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685347",
+        "uid": "s:20~l:23~a:4685347",
+        "guid": "c170402e-ee1f-3253-bfe6-cd740e371643",
+        "firstName": "Zane",
+        "lastName": "Durant",
+        "displayName": "Zane Durant",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685347/zane-durant",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685347.png",
+         "alt": "Zane Durant"
+        },
+        "jersey": "28"
+       },
+       "stats": [
+        "3",
+        "2",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4870721",
+        "uid": "s:20~l:23~a:4870721",
+        "guid": "a2750176-83e7-3bbe-b002-18f2b56021d3",
+        "firstName": "A.J.",
+        "lastName": "Harris",
+        "displayName": "A.J. Harris",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870721/aj-harris",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870721.png",
+         "alt": "A.J. Harris"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "3",
+        "2",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4871026",
+        "uid": "s:20~l:23~a:4871026",
+        "guid": "35c19d19-5bff-38b0-adf5-f5b9c06b309e",
+        "firstName": "Elliot",
+        "lastName": "Washington II",
+        "displayName": "Elliot Washington II",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4871026/elliot-washington-ii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4871026.png",
+         "alt": "Elliot Washington II"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "3",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430819",
+        "uid": "s:20~l:23~a:4430819",
+        "guid": "c7f4857b-e603-3e25-ab98-b45068e2dd01",
+        "firstName": "Jalen",
+        "lastName": "Kimber",
+        "displayName": "Jalen Kimber",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430819/jalen-kimber",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430819.png",
+         "alt": "Jalen Kimber"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4875379",
+        "uid": "s:20~l:23~a:4875379",
+        "guid": "7c2c5bf1-ece9-3875-b158-7a29e7b3f30e",
+        "firstName": "Dominic",
+        "lastName": "DeLuca",
+        "displayName": "Dominic DeLuca",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4875379/dominic-deluca",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4875379.png",
+         "alt": "Dominic DeLuca"
+        },
+        "jersey": "0"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4918098",
+        "uid": "s:20~l:23~a:4918098",
+        "guid": "dbe61f01-f388-3d88-a357-5c36ea0be337",
+        "firstName": "Tony",
+        "lastName": "Rojas",
+        "displayName": "Tony Rojas",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4918098/tony-rojas",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4918098.png",
+         "alt": "Tony Rojas"
+        },
+        "jersey": "13"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5100946",
+        "uid": "s:20~l:23~a:5100946",
+        "guid": "02547255-e74e-32ed-ab65-84727f32d873",
+        "firstName": "Zion",
+        "lastName": "Tracy",
+        "displayName": "Zion Tracy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5100946/zion-tracy",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5100946.png",
+         "alt": "Zion Tracy"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4565490",
+        "uid": "s:20~l:23~a:4565490",
+        "guid": "8e67f237-95c3-305b-9882-e933bb65a010",
+        "firstName": "Tyler",
+        "lastName": "Elsdon",
+        "displayName": "Tyler Elsdon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4565490/tyler-elsdon",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4565490.png",
+         "alt": "Tyler Elsdon"
+        },
+        "jersey": "43"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4594337",
+        "uid": "s:20~l:23~a:4594337",
+        "guid": "e31ccfea-3c4b-3354-aeab-61f3808df658",
+        "firstName": "Liam",
+        "lastName": "Clifford",
+        "displayName": "Liam Clifford",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4594337/liam-clifford",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4594337.png",
+         "alt": "Liam Clifford"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4702576",
+        "uid": "s:20~l:23~a:4702576",
+        "guid": "f9269a17-8b43-342a-b1a5-14501dddd08f",
+        "firstName": "Cam",
+        "lastName": "Miller",
+        "displayName": "Cam Miller",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4702576/cam-miller",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4702576.png",
+         "alt": "Cam Miller"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4428758",
+        "uid": "s:20~l:23~a:4428758",
+        "guid": "3e436814-5e04-c7f6-36e6-35b4754c5507",
+        "firstName": "Smith",
+        "lastName": "Vilbert",
+        "displayName": "Smith Vilbert",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4428758/smith-vilbert",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4428758.png",
+         "alt": "Smith Vilbert"
+        },
+        "jersey": "92"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432610",
+        "uid": "s:20~l:23~a:4432610",
+        "guid": "51d57e6a-89e7-3dec-a1fe-873cd32b7190",
+        "firstName": "Amin",
+        "lastName": "Vanover",
+        "displayName": "Amin Vanover",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432610/amin-vanover",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432610.png",
+         "alt": "Amin Vanover"
+        },
+        "jersey": "15"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4570055",
+        "uid": "s:20~l:23~a:4570055",
+        "guid": "6337b6bc-ff90-305c-2a33-8cec68082828",
+        "firstName": "Dvon",
+        "lastName": "J-Thomas",
+        "displayName": "Dvon J-Thomas",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4570055/dvon-j-thomas",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4570055.png",
+         "alt": "Dvon J-Thomas"
+        },
+        "jersey": "91"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4837460",
+        "uid": "s:20~l:23~a:4837460",
+        "guid": "a3acf818-2a42-3eee-a72f-d5a8e2d1f2fd",
+        "firstName": "Audavion",
+        "lastName": "Collins",
+        "displayName": "Audavion Collins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4837460/audavion-collins",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4837460.png",
+         "alt": "Audavion Collins"
+        },
+        "jersey": "29"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "72",
+      "40",
+      "5",
+      "8",
+      "4",
+      "3",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Penn State Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4566384",
+        "uid": "s:20~l:23~a:4566384",
+        "guid": "76d65c01-c5fa-3175-8e55-f7ffc74eaa81",
+        "firstName": "Zakee",
+        "lastName": "Wheatley",
+        "displayName": "Zakee Wheatley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4566384/zakee-wheatley",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4566384.png",
+         "alt": "Zakee Wheatley"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685315",
+        "uid": "s:20~l:23~a:4685315",
+        "guid": "6ccf88f9-6a81-341b-b811-304d554e7f4d",
+        "firstName": "Dani",
+        "lastName": "Dennis-Sutton",
+        "displayName": "Dani Dennis-Sutton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685315/dani-dennis-sutton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685315.png",
+         "alt": "Dani Dennis-Sutton"
+        },
+        "jersey": "33"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Penn State Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4685555",
+        "uid": "s:20~l:23~a:4685555",
+        "guid": "8356da0a-8128-3af2-8784-3a2bc54abe0f",
+        "firstName": "Nicholas",
+        "lastName": "Singleton",
+        "displayName": "Nicholas Singleton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685555/nicholas-singleton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685555.png",
+         "alt": "Nicholas Singleton"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "1",
+        "21",
+        "21.0",
+        "21",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "21",
+      "21.0",
+      "21",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Penn State Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "5100946",
+        "uid": "s:20~l:23~a:5100946",
+        "guid": "02547255-e74e-32ed-ab65-84727f32d873",
+        "firstName": "Zion",
+        "lastName": "Tracy",
+        "displayName": "Zion Tracy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5100946/zion-tracy",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5100946.png",
+         "alt": "Zion Tracy"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0.0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Penn State Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "5092232",
+        "uid": "s:20~l:23~a:5092232",
+        "guid": "fc95a539-c939-3a7d-96c8-2f31ac3b9f95",
+        "firstName": "Ryan",
+        "lastName": "Barker",
+        "displayName": "Ryan Barker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5092232/ryan-barker",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5092232.png",
+         "alt": "Ryan Barker"
+        },
+        "jersey": "94"
+       },
+       "stats": [
+        "1/1",
+        "100.0",
+        "20",
+        "3/3",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "1/1",
+      "100.0",
+      "20",
+      "3/3",
+      "6"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Penn State Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "5082019",
+        "uid": "s:20~l:23~a:5082019",
+        "guid": "e3d2e239-1299-34c4-b3ba-85bd67c5a441",
+        "firstName": "Riley",
+        "lastName": "Thompson",
+        "displayName": "Riley Thompson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5082019/riley-thompson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5082019.png",
+         "alt": "Riley Thompson"
+        },
+        "jersey": "95"
+       },
+       "stats": [
+        "5",
+        "210",
+        "42.0",
+        "0",
+        "1",
+        "48"
+       ]
+      }
+     ],
+     "totals": [
+      "5",
+      "210",
+      "42.0",
+      "0",
+      "1",
+      "48"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "213",
+   "description": "5 plays, 31 yards, 2:34",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 25,
+    "text": "PSU 25"
+   },
+   "plays": [
+    {
+     "text": "Mitch Jeter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nicholas Singleton run for 6 yds to the PSU 31",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:54",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "213"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Drew Allar pass complete to Nicholas Singleton for 23 yds to the ND 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:12",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "213"
+     },
+     "yards": 23
+    },
+    {
+     "text": "Nicholas Singleton run for 1 yd to the ND 45",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:39",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "213"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Drew Allar pass incomplete to Omari Evans",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "13:09",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Penn State Penalty, False Start (Olaivavega Ioane) to the 50 yard line",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "13:09",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "213"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Drew Allar pass complete to Kaytron Allen for 6 yds to the ND 44",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "13:01",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 14,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "213"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Riley Thompson punt for 33 yds, fair catch by Max Hurleman at the ND 11",
+     "type": "Punt",
+     "period": 1,
+     "clock": "12:26",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "213"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "8 plays, 48 yards, 3:51",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "12:26",
+    "yardLine": 89,
+    "text": "ND 11"
+   },
+   "plays": [
+    {
+     "text": "Riley Leonard pass complete to Mitchell Evans for 6 yds to the ND 17",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "12:22",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 89,
+      "yardsToEndzone": 89,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Jeremiyah Love run for 5 yds to the ND 22 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Riley Leonard run for 2 yds to the ND 24",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jeremiyah Love run for 1 yd to the ND 25",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:43",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Riley Leonard pass complete to Mitchell Evans for 32 yds to the PSU 43 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "10:03",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Aneyas Williams run for 2 yds to the PSU 41",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:27",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Riley Leonard pass incomplete to Mitchell Evans, broken up by Amin Vanover",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "8:47",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Riley Leonard pass incomplete to Mitchell Evans, broken up by A.J. Harris",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "8:42",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Rendell punt for 39 yds, fair catch by Zion Tracy at the PSU 2",
+     "type": "Punt",
+     "period": 1,
+     "clock": "8:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "6 plays, 18 yards, 2:39",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "8:35",
+    "yardLine": 2,
+    "text": "PSU 2"
+   },
+   "plays": [
+    {
+     "text": "Kaytron Allen run for 1 yd to the PSU 3",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 2,
+      "yardsToEndzone": 98,
+      "team": "213"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Kaytron Allen run for 6 yds to the PSU 9",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:48",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 3,
+      "yardsToEndzone": 97,
+      "team": "213"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Kaytron Allen run for 6 yds to the PSU 15 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:08",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 9,
+      "yardsToEndzone": 91,
+      "team": "213"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Drew Allar pass incomplete to Harrison Wallace III",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kaytron Allen run for 5 yds to the PSU 20",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:44",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "213"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Drew Allar pass incomplete to Harrison Wallace III, broken up by Jordan Clark",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:04",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Riley Thompson punt for 45 yds , Max Hurleman returns for no gain to the ND 35",
+     "type": "Punt",
+     "period": 1,
+     "clock": "5:56",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "213"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "3 plays, -2 yards, 1:13",
+   "result": "Interception",
+   "start": {
+    "period": 1,
+    "clock": "5:56",
+    "yardLine": 65,
+    "text": "ND 35"
+   },
+   "plays": [
+    {
+     "text": "Riley Leonard pass incomplete to Jayden Harrison, broken up by Abdul Carter",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:51",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Riley Leonard run for 3 yds to the ND 38",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:47",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Notre Dame Penalty, False Start (Anthonie Knapp) to the ND 33",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "5:11",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "87"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Riley Leonard pass intercepted Zakee Wheatley return for no gain to the PSU 42",
+     "type": "Pass Interception Return",
+     "period": 1,
+     "clock": "4:43",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "14 plays, 55 yards, 4:51",
+   "result": "Field Goal",
+   "start": {
+    "period": 1,
+    "clock": "4:43",
+    "yardLine": 42,
+    "text": "PSU 42"
+   },
+   "plays": [
+    {
+     "text": "Drew Allar pass incomplete to Nicholas Singleton",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "4:39",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Drew Allar pass complete to Tyler Warren for 13 yds to the ND 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "4:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "213"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Nicholas Singleton run for 4 yds to the ND 41",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:15",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "213"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Drew Allar pass incomplete to Tyler Warren",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "3:54",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nicholas Singleton run for 4 yds to the ND 37",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:49",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "213"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Nicholas Singleton run for 8 yds to the ND 29 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:06",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "213"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Kaytron Allen run for 7 yds to the ND 22",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:32",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "213"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Drew Allar pass complete to Luke Reynolds for 7 yds to the ND 15 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "1:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "213"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Nicholas Singleton run for 6 yds to the ND 9",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:05",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "213"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Drew Allar pass incomplete to Nicholas Singleton",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "0:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Allar, Drew pass pass intercepted by Gray, Christian at the NOTREDAME0, Gray, Christian return 0 yards to the NOTREDAME0, PENALTY NOTREDAME holding (Gray, Christian) 5 yards to the NOTREDAME4, NO PLAY, 1ST DOWN PSU.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "0:38",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "213"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Kaytron Allen run for 3 yds to the ND 1",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:32",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "213"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Kaytron Allen run for a loss of 2 yards to the ND 3",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "213"
+     },
+     "yards": -2
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 1,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Drew Allar pass incomplete to Nicholas Singleton",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "14:57",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout Notre Dame, clock 14:57",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "14:57",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ryan Barker 20 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "14:52",
+     "home": 3,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "213"
+     },
+     "yards": 20
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "8 plays, 24 yards, 5:17",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "14:52",
+    "yardLine": 75,
+    "text": "ND 25"
+   },
+   "plays": [
+    {
+     "text": "Gabriel Nwosu kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "14:52",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jadarian Price run for a loss of 4 yards to the ND 21",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:48",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Jadarian Price run for 12 yds to the ND 33",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:06",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "87"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Riley Leonard run for 3 yds to the ND 36 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:31",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Riley Leonard pass complete to Kris Mitchell for 7 yds to the ND 43",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "12:54",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "87"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Riley Leonard run for 3 yds to the ND 46 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:20",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jeremiyah Love run for 4 yds to the 50 yard line",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:40",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Riley Leonard run for a loss of 4 yards to the ND 46",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:03",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "87"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Riley Leonard pass complete to Jaden Greathouse for 3 yds to the ND 49",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:16",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "James Rendell punt for 41 yds, fair catch by Zion Tracy at the PSU 10",
+     "type": "Punt",
+     "period": 2,
+     "clock": "9:35",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "15 plays, 90 yards, 7:17",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "9:35",
+    "yardLine": 10,
+    "text": "PSU 10"
+   },
+   "plays": [
+    {
+     "text": "Drew Allar pass incomplete to Nicholas Singleton",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:30",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 10,
+      "yardsToEndzone": 90,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kaytron Allen run for 20 yds to the PSU 30 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:23",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 10,
+      "yardsToEndzone": 90,
+      "team": "213"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Kaytron Allen run for 2 yds to the PSU 32",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:05",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "213"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Tyler Warren run for 12 yds to the PSU 44 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:25",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "213"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Tyler Warren run for 9 yds to the ND 47",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:43",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "213"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Nicholas Singleton run for 10 yds to the ND 37 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:05",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "213"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Drew Allar run for 5 yds to the ND 32",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:44",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "213"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Kaytron Allen run for 8 yds to the ND 24 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:07",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "213"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Kaytron Allen run for 5 yds to the ND 19",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:50",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "213"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Kaytron Allen run for no gain to the ND 19",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:28",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nicholas Singleton run for 3 yds to the ND 16",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:45",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "213"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Drew Allar pass complete to Tyler Warren for 4 yds to the ND 12 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "4:05",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "213"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Nicholas Singleton run for 5 yds to the ND 7",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:24",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "213"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Kaytron Allen run for 2 yds to the ND 5",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:57",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "213"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Nicholas Singleton run for 5 yds for a TD (Ryan Barker KICK)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "2:18",
+     "home": 10,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "213"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "13 plays, 52 yards, 2:18",
+   "result": "Field Goal",
+   "start": {
+    "period": 2,
+    "clock": "2:18",
+    "yardLine": 75,
+    "text": "ND 25"
+   },
+   "plays": [
+    {
+     "text": "Gabriel Nwosu kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "2:18",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Riley Leonard pass complete to Aneyas Williams for 9 yds to the ND 34",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:10",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Timeout, clock 02:00",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "2:00",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Riley Leonard pass complete to Mitchell Evans for 6 yds to the ND 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:54",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Riley Leonard pass incomplete to Jordan Faison",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:39",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Steve Angeli pass complete to Aneyas Williams for 5 yds to the ND 45",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:34",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Steve Angeli pass complete to Jordan Faison for 14 yds to the PSU 41 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:26",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "87"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Steve Angeli sacked by Dani Dennis-Sutton for a loss of 4 yards to the PSU 45 Steve Angeli fumbled, forced by Dani Dennis-Sutton, recovered by ND Aamil Wagner , return for 0 yards",
+     "type": "Fumble Recovery (Own)",
+     "period": 2,
+     "clock": "1:11",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "87"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Timeout Notre Dame, clock 01:10",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "1:10",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Steve Angeli pass complete to Aneyas Williams for 12 yds to the PSU 33",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:05",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "87"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Steve Angeli pass complete to Mitchell Evans for 5 yds to the PSU 28 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:44",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Steve Angeli pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:39",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Steve Angeli pass complete to Jaden Greathouse for 4 yds to the PSU 24",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:33",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Timeout Penn State, clock 00:20",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:20",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Penn State Penalty, Defensive Offside (Dani Dennis-Sutton) to the PSU 19",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "0:20",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Steve Angeli pass complete to Aneyas Williams for 4 yds to the PSU 15 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:16",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "87"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Steve Angeli sacked by Abdul Carter for a loss of 8 yards to the PSU 23",
+     "type": "Sack",
+     "period": 2,
+     "clock": "0:11",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "87"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Timeout Notre Dame, clock 00:02",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:02",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 18,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mitch Jeter 41 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "0:00",
+     "home": 10,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 18,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "87"
+     },
+     "yards": 41
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 18,
+      "yardLine": 0,
+      "yardsToEndzone": 23,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "8 plays, 75 yards, 4:14",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "ND 25"
+   },
+   "plays": [
+    {
+     "text": "Gabriel Nwosu kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Notre Dame Penalty, Delay of Game (-5 Yards) to the ND 20",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "15:00",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Jeremiyah Love run for 6 yds to the ND 26",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:55",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Jeremiyah Love run for 9 yds to the ND 35 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:27",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "87"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jeremiyah Love run for 9 yds to the ND 44",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:56",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jadarian Price run for 1 yd to the ND 45 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:20",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Riley Leonard pass complete to Aneyas Williams for 36 yds to the PSU 19 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "12:39",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "87"
+     },
+     "yards": 36
+    },
+    {
+     "text": "Aneyas Williams run for 15 yds to the PSU 4 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:08",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "87"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Riley Leonard run for 1 yd to the PSU 3",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:35",
+     "home": 10,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Riley Leonard run for 3 yds for a TD (Mitch Jeter KICK)",
+     "type": "Rushing Touchdown",
+     "period": 3,
+     "clock": "10:46",
+     "home": 10,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "87"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "3 plays, 8 yards, 2:05",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "10:46",
+    "yardLine": 22,
+    "text": "PSU 22"
+   },
+   "plays": [
+    {
+     "text": "Mitch Jeter kickoff for 64 yds , Nicholas Singleton return for 21 yds to the PSU 22",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "10:46",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Kaytron Allen run for 2 yds to the PSU 24",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:33",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "213"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Drew Allar pass complete to Tyler Warren for 6 yds to the PSU 30",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "9:53",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "213"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Kaytron Allen run for no gain to the PSU 30",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:21",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Riley Thompson punt for 40 yds, fair catch by Max Hurleman at the ND 30",
+     "type": "Punt",
+     "period": 3,
+     "clock": "8:41",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "213"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "4 plays, 11 yards, 2:09",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "8:41",
+    "yardLine": 70,
+    "text": "ND 30"
+   },
+   "plays": [
+    {
+     "text": "Riley Leonard pass complete to Jordan Faison for 11 yds to the ND 41 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "8:35",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "87"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Jadarian Price run for 2 yds to the ND 43",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:00",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jadarian Price run for a loss of 2 yards to the ND 41",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:18",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "87"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Riley Leonard pass incomplete to Mitchell Evans, broken up by Cam Miller",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "6:40",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Rendell punt for 44 yds , Zion Tracy returns for no gain to the PSU 15",
+     "type": "Punt",
+     "period": 3,
+     "clock": "6:32",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "4 plays, 17 yards, 2:06",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "6:32",
+    "yardLine": 15,
+    "text": "PSU 15"
+   },
+   "plays": [
+    {
+     "text": "Drew Allar pass complete to Tyler Warren for 22 yds to the PSU 37 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "6:24",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "213"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Nicholas Singleton run for 3 yds to the PSU 40",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:07",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "213"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Drew Allar run for no gain to the PSU 40",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:48",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Drew Allar sacked by Rod Heard II for a loss of 8 yards to the PSU 32",
+     "type": "Sack",
+     "period": 3,
+     "clock": "5:07",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "213"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Riley Thompson punt for 48 yds , Max Hurleman returns for 8 yds to the ND 28",
+     "type": "Punt",
+     "period": 3,
+     "clock": "4:26",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "213"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "10 plays, 71 yards, 5:19",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "4:26",
+    "yardLine": 72,
+    "text": "ND 28"
+   },
+   "plays": [
+    {
+     "text": "Riley Leonard pass complete to Mitchell Evans for 9 yds to the ND 37",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "4:19",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "87"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Riley Leonard run for no gain to the ND 37",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:36",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Riley Leonard run for 2 yds to the ND 39 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:50",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Riley Leonard sacked by Dani Dennis-Sutton for a loss of 2 yards to the ND 37",
+     "type": "Sack",
+     "period": 3,
+     "clock": "2:07",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "87"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Jeremiyah Love run for 3 yds to the ND 40",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:29",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Riley Leonard pass complete to Jaden Greathouse for 17 yds to the PSU 43 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:53",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "87"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Riley Leonard run for 5 yds to the PSU 38",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:25",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jeremiyah Love run for 3 yds to the PSU 35",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:00",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 5,
+      "yardLine": 35,
+      "yardsToEndzone": 38,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jayden Thomas run for 18 yds to the PSU 16 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:52",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "87"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Leonard, Riley pass incomplete to Raridon, Eli, PENALTY PSU pass interference (King, Kobe) 14 yards to the PSU2, NO PLAY, 1ST DOWN NOTREDAME.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "14:15",
+     "home": 10,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "87"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Jeremiyah Love run for 2 yds for a TD (Mitch Jeter KICK)",
+     "type": "Rushing Touchdown",
+     "period": 4,
+     "clock": "14:07",
+     "home": 10,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "87"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "7 plays, 75 yards, 3:47",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "14:07",
+    "yardLine": 1,
+    "text": "PSU 1"
+   },
+   "plays": [
+    {
+     "text": "Mitch Jeter kickoff for 40 yds fair catch by Nicholas Singleton at the PSU 1",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "14:07",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Drew Allar pass complete to Tyler Warren for 27 yds to the ND 48 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "13:59",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "213"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Drew Allar pass complete to Khalil Dinkins for 1 yd to the ND 47",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "13:37",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "213"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Drew Allar run for 9 yds to the ND 38 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:58",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "213"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Drew Allar pass complete to Khalil Dinkins for 20 yds to the ND 18 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "12:16",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "213"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Kaytron Allen run for 10 yds to the ND 8 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:44",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "213"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Kaytron Allen run for 1 yd to the ND 7",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:00",
+     "home": 10,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "213"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Nicholas Singleton run for 7 yds for a TD (Ryan Barker KICK)",
+     "type": "Rushing Touchdown",
+     "period": 4,
+     "clock": "10:20",
+     "home": 17,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "213"
+     },
+     "yards": 7
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "1 play, 0 yards, 0:05",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "10:20",
+    "yardLine": 75,
+    "text": "ND 25"
+   },
+   "plays": [
+    {
+     "text": "Gabriel Nwosu kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "10:20",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Riley Leonard pass intercepted Dani Dennis-Sutton return for no gain to the ND 39",
+     "type": "Pass Interception Return",
+     "period": 4,
+     "clock": "10:15",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "5 plays, 39 yards, 2:20",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "10:15",
+    "yardLine": 61,
+    "text": "ND 39"
+   },
+   "plays": [
+    {
+     "text": "Kaytron Allen run for 4 yds to the ND 35",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:08",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "213"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Drew Allar pass incomplete to Harrison Wallace III",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "9:33",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Drew Allar run for 11 yds to the ND 24 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:25",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "213"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Allar, Drew pass pass intended for Warren, Tyler intercepted by Kiser, Jack at the NOTREDAME0, Kiser, Jack return 0 yards to the NOTREDAME0, PENALTY NOTREDAME pass interference (Shuler, Adon) 15 yards to the NOTREDAME9, NO PLAY, 1ST DOWN PSU.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "8:42",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "213"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Kaytron Allen run for 2 yds to the ND 7",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:37",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "213"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Nicholas Singleton run for 7 yds for a TD (Ryan Barker KICK)",
+     "type": "Rushing Touchdown",
+     "period": 4,
+     "clock": "7:55",
+     "home": 24,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "213"
+     },
+     "yards": 7
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "7 plays, 81 yards, 3:17",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "7:55",
+    "yardLine": 81,
+    "text": "ND 19"
+   },
+   "plays": [
+    {
+     "text": "Gabriel Nwosu kickoff for 65 yds , Jayden Harrison return for 19 yds to the ND 19",
+     "type": "Kickoff Return (Offense)",
+     "period": 4,
+     "clock": "7:55",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "213"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Jadarian Price run for a loss of 4 yards to the ND 15",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:46",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "87"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Riley Leonard pass complete to Jaden Greathouse for 11 yds to the ND 26",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "7:12",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "87"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Riley Leonard pass complete to Jaden Greathouse for 6 yds to the ND 32 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "6:40",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Riley Leonard pass complete to Jeremiyah Love for 6 yds to the ND 38",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "5:55",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Riley Leonard run for 6 yds to the ND 44 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:43",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "87"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Jeremiyah Love run for 2 yds to the ND 46",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:07",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Riley Leonard pass complete to Jaden Greathouse for 54 yds for a TD (Mitch Jeter KICK)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "4:38",
+     "home": 24,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "87"
+     },
+     "yards": 54
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "3 plays, 7 yards, 2:04",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "4:38",
+    "yardLine": 25,
+    "text": "PSU 25"
+   },
+   "plays": [
+    {
+     "text": "Mitch Jeter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "4:38",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Penn State Penalty, False Start (Nicholas Singleton) to the PSU 20",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "4:38",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "213"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Drew Allar pass complete to Nicholas Singleton for 10 yds to the PSU 30",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "4:30",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "213"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Nicholas Singleton run for 2 yds to the PSU 32",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:57",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "213"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Drew Allar run for no gain to the PSU 32",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:13",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Riley Thompson punt for 44 yds, fair catch by Max Hurleman at the ND 24",
+     "type": "Punt",
+     "period": 4,
+     "clock": "2:34",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "213"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "6 plays, 28 yards, 1:47",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "2:34",
+    "yardLine": 76,
+    "text": "ND 24"
+   },
+   "plays": [
+    {
+     "text": "Jadarian Price run for 8 yds to the ND 32",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:27",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "87"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Timeout, clock 02:00",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "2:00",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jeremiyah Love run for 1 yd to the ND 33",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:55",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "87"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Riley Leonard run for 3 yds to the ND 36 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:27",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "87"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Leonard, Riley pass sacked for loss of 3 yards to the NOTREDAME33 (Carter, Abdul), PENALTY PSU personal foul (Durant, Zane) 15 yards to the PSU49, NO PLAY, 1ST DOWN NOTREDAME.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "1:14",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "87"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Riley Leonard run for 5 yds to the PSU 44",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:07",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Riley Leonard pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:59",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Riley Leonard sacked by Coziah Izzard for a loss of 4 yards to the PSU 48",
+     "type": "Sack",
+     "period": 4,
+     "clock": "0:59",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "87"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Timeout Penn State, clock 00:52",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:52",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Rendell punt for 33 yds, fair catch by Zion Tracy at the PSU 15",
+     "type": "Punt",
+     "period": 4,
+     "clock": "0:47",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "87"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "2 plays, 13 yards, 0:14",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "0:47",
+    "yardLine": 15,
+    "text": "PSU 15"
+   },
+   "plays": [
+    {
+     "text": "Nicholas Singleton run for 13 yds to the PSU 28 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:38",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "213"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Drew Allar pass intercepted Christian Gray return for no gain to the PSU 42",
+     "type": "Pass Interception Return",
+     "period": 4,
+     "clock": "0:33",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "213"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "87",
+   "description": "7 plays, 19 yards, 0:26",
+   "result": "Field Goal",
+   "start": {
+    "period": 4,
+    "clock": "0:33",
+    "yardLine": 42,
+    "text": "PSU 42"
+   },
+   "plays": [
+    {
+     "text": "Riley Leonard run for 5 yds to the PSU 37",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:30",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "87"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Timeout Notre Dame, clock 00:29",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:29",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Riley Leonard run for 2 yds to the PSU 35",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:24",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout Notre Dame, clock 00:23",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:23",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Riley Leonard pass complete to Jaden Greathouse for 10 yds to the PSU 25 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:17",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "87"
+     },
+     "yards": 10
+    },
+    {
+     "text": "TEAM pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:16",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TEAM run for no gain to the PSU 25",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:15",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout Penn State, clock 00:14",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:14",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Riley Leonard run for 2 yds to the PSU 23",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:13",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "87"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout Penn State, clock 00:12",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:12",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mitch Jeter 41 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "0:07",
+     "home": 24,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "87"
+     },
+     "yards": 41
+    }
+   ]
+  },
+  {
+   "team": "213",
+   "description": "2 plays, -4 yards, 0:07",
+   "result": "End of Game",
+   "start": {
+    "period": 4,
+    "clock": "0:07",
+    "yardLine": 25,
+    "text": "PSU 25"
+   },
+   "plays": [
+    {
+     "text": "Mitch Jeter kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:07",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "87"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Drew Allar pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:04",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "213"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Drew Allar pass complete to Tyler Warren for 3 yds to the PSU 21 lat. to Harrison Wallace III for a loss of 3 yards to the PSU 21 lat. to Drew Allar for a loss of 4 yards Drew Allar fumbled, recovered by PSU",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:00",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "213"
+     },
+     "yards": 3
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Game",
+     "period": 4,
+     "clock": "0:00",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 75,
+      "team": "213"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "87": [],
+  "213": []
+ }
+}

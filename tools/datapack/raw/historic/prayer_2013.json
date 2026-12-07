@@ -1,0 +1,5503 @@
+{
+ "id": "prayer_2013",
+ "event": "333200002",
+ "date": "2013-11-16T20:30Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "2",
+   "homeAway": "home",
+   "score": "43",
+   "team": "Auburn Tigers"
+  },
+  {
+   "id": "61",
+   "homeAway": "away",
+   "score": "38",
+   "team": "Georgia Bulldogs"
+  }
+ ],
+ "venue": "Jordan-Hare Stadium",
+ "attendance": 87451,
+ "boxscore": [
+  {
+   "team": {
+    "id": "61",
+    "uid": "s:20~l:23~t:61",
+    "slug": "georgia-bulldogs",
+    "location": "Georgia",
+    "name": "Bulldogs",
+    "abbreviation": "UGA",
+    "displayName": "Georgia Bulldogs",
+    "shortDisplayName": "Georgia",
+    "color": "ba0c2f",
+    "alternateColor": "2c2a29",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Georgia Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "480210",
+        "uid": "s:20~l:23~a:480210",
+        "guid": "b89deaf8-b688-8287-1ac8-c823e33fa770",
+        "firstName": "Aaron",
+        "lastName": "Murray",
+        "displayName": "Aaron Murray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480210/aaron-murray",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "33/49",
+        "415",
+        "8.5",
+        "2",
+        "1",
+        "88.3"
+       ]
+      }
+     ],
+     "totals": [
+      "33/49",
+      "415",
+      "8.5",
+      "2",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Georgia Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "534669",
+        "uid": "s:20~l:23~a:534669",
+        "guid": "7241840c-3e99-0a3a-f370-d0faa5033632",
+        "firstName": "Todd",
+        "lastName": "Gurley",
+        "displayName": "Todd Gurley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534669/todd-gurley",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "15",
+        "79",
+        "5.3",
+        "1",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "480210",
+        "uid": "s:20~l:23~a:480210",
+        "guid": "b89deaf8-b688-8287-1ac8-c823e33fa770",
+        "firstName": "Aaron",
+        "lastName": "Murray",
+        "displayName": "Aaron Murray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/480210/aaron-murray",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "9",
+        "37",
+        "4.1",
+        "2",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546329",
+        "uid": "s:20~l:23~a:546329",
+        "guid": "ee686b60-173b-d14f-a6ac-ab87488c590e",
+        "firstName": "Brendan",
+        "lastName": "Douglas",
+        "displayName": "Brendan Douglas",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546329/brendan-douglas",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "25",
+      "117",
+      "4.7",
+      "3",
+      "16"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Georgia Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "489145",
+        "uid": "s:20~l:23~a:489145",
+        "guid": "16aec394-130d-8f62-48e7-b4be3a1f91e0",
+        "firstName": "Rantavious",
+        "lastName": "Wooten",
+        "displayName": "Rantavious Wooten",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/489145/rantavious-wooten",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "99",
+        "19.8",
+        "1",
+        "41"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "503986",
+        "uid": "s:20~l:23~a:503986",
+        "guid": "07732934-554e-5c07-5a06-8ccd019bba56",
+        "firstName": "Michael",
+        "lastName": "Bennett",
+        "displayName": "Michael Bennett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/503986/michael-bennett",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "7",
+        "89",
+        "12.7",
+        "0",
+        "42"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "534669",
+        "uid": "s:20~l:23~a:534669",
+        "guid": "7241840c-3e99-0a3a-f370-d0faa5033632",
+        "firstName": "Todd",
+        "lastName": "Gurley",
+        "displayName": "Todd Gurley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534669/todd-gurley",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "10",
+        "77",
+        "7.7",
+        "0",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "482783",
+        "uid": "s:20~l:23~a:482783",
+        "guid": "40831590-7d6b-3802-71ec-bcf6be2cecb1",
+        "firstName": "Arthur",
+        "lastName": "Lynch",
+        "displayName": "Arthur Lynch",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482783/arthur-lynch",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "75",
+        "18.8",
+        "1",
+        "24"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "513146",
+        "uid": "s:20~l:23~a:513146",
+        "guid": "aec72901-69ae-7abd-ce0c-fc1a79cbc338",
+        "firstName": "Chris",
+        "lastName": "Conley",
+        "displayName": "Chris Conley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/513146/chris-conley",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "24",
+        "12.0",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "482770",
+        "uid": "s:20~l:23~a:482770",
+        "guid": "7fa73748-3e96-d28e-4054-433e1bbfeb5f",
+        "firstName": "Rhett",
+        "lastName": "McGowan",
+        "displayName": "Rhett McGowan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/482770/rhett-mcgowan",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "21",
+        "10.5",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546329",
+        "uid": "s:20~l:23~a:546329",
+        "guid": "ee686b60-173b-d14f-a6ac-ab87488c590e",
+        "firstName": "Brendan",
+        "lastName": "Douglas",
+        "displayName": "Brendan Douglas",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546329/brendan-douglas",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "16",
+        "16.0",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546347",
+        "uid": "s:20~l:23~a:546347",
+        "guid": "1c1d52a2-ed4d-bb28-0248-5562839d6b31",
+        "firstName": "Jonathon",
+        "lastName": "Rumph",
+        "displayName": "Jonathon Rumph",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546347/jonathon-rumph",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "14",
+        "7.0",
+        "0",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "33",
+      "415",
+      "12.6",
+      "2",
+      "42"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Georgia Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Georgia Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Georgia Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Georgia Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "534677",
+        "uid": "s:20~l:23~a:534677",
+        "guid": "8ed0ca77-8854-968c-b720-4963249454ac",
+        "firstName": "Marshall",
+        "lastName": "Morgan",
+        "displayName": "Marshall Morgan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534677/marshall-morgan",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/1",
+        "100.0",
+        "37",
+        "5/5",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "1/1",
+      "100.0",
+      "37",
+      "5/5",
+      "8"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Georgia Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "535943",
+        "uid": "s:20~l:23~a:535943",
+        "guid": "5dc10f57-39b6-29b6-c9ec-84cbd34b303b",
+        "firstName": "Collin",
+        "lastName": "Barber",
+        "displayName": "Collin Barber",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/535943/collin-barber",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "153",
+        "38.3",
+        "0",
+        "0",
+        "51"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "153",
+      "38.3",
+      "0",
+      "0",
+      "51"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "2",
+    "uid": "s:20~l:23~t:2",
+    "slug": "auburn-tigers",
+    "location": "Auburn",
+    "name": "Tigers",
+    "abbreviation": "AUB",
+    "displayName": "Auburn Tigers",
+    "shortDisplayName": "Auburn",
+    "color": "002b5c",
+    "alternateColor": "f26522",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Auburn Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "550021",
+        "uid": "s:20~l:23~a:550021",
+        "guid": "3dd077e9-625a-625a-d12f-09c561d401da",
+        "firstName": "Nick",
+        "lastName": "Marshall",
+        "displayName": "Nick Marshall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/550021/nick-marshall",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "15/26",
+        "229",
+        "8.8",
+        "1",
+        "0",
+        "77.9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "550019",
+        "uid": "s:20~l:23~a:550019",
+        "guid": "6f679a2d-88a5-26ea-2f7e-78441c73cd33",
+        "firstName": "Jeremy",
+        "lastName": "Johnson",
+        "displayName": "Jeremy Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/550019/jeremy-johnson",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/1",
+        "14",
+        "14.0",
+        "0",
+        "0",
+        "99.9"
+       ]
+      }
+     ],
+     "totals": [
+      "16/27",
+      "243",
+      "9.0",
+      "1",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Auburn Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "511828",
+        "uid": "s:20~l:23~a:511828",
+        "guid": "4d009a6a-b09b-416b-394c-c076542dd0ed",
+        "firstName": "Tre",
+        "lastName": "Mason",
+        "displayName": "Tre Mason",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/511828/tre-mason",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "27",
+        "115",
+        "4.3",
+        "1",
+        "24"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "550021",
+        "uid": "s:20~l:23~a:550021",
+        "guid": "3dd077e9-625a-625a-d12f-09c561d401da",
+        "firstName": "Nick",
+        "lastName": "Marshall",
+        "displayName": "Nick Marshall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/550021/nick-marshall",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "19",
+        "89",
+        "4.7",
+        "2",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "530907",
+        "uid": "s:20~l:23~a:530907",
+        "guid": "50b2f4df-c380-c366-c572-5edbe09f0663",
+        "firstName": "Ricardo",
+        "lastName": "Louis",
+        "displayName": "Ricardo Louis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/530907/ricardo-louis",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "66",
+        "13.2",
+        "0",
+        "32"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "504030",
+        "uid": "s:20~l:23~a:504030",
+        "guid": "ca2703d2-5943-9eff-35eb-5759cec374b7",
+        "firstName": "Corey",
+        "lastName": "Grant",
+        "displayName": "Corey Grant",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504030/corey-grant",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "53",
+        "8.8",
+        "1",
+        "21"
+       ]
+      }
+     ],
+     "totals": [
+      "57",
+      "323",
+      "5.7",
+      "4",
+      "32"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Auburn Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "530907",
+        "uid": "s:20~l:23~a:530907",
+        "guid": "50b2f4df-c380-c366-c572-5edbe09f0663",
+        "firstName": "Ricardo",
+        "lastName": "Louis",
+        "displayName": "Ricardo Louis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/530907/ricardo-louis",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "131",
+        "32.8",
+        "1",
+        "73"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "515949",
+        "uid": "s:20~l:23~a:515949",
+        "guid": "157f098e-563a-00bb-e7fd-a517116c46e7",
+        "firstName": "Sammie",
+        "lastName": "Coates",
+        "displayName": "Sammie Coates",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/515949/sammie-coates",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "39",
+        "9.8",
+        "0",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "550039",
+        "uid": "s:20~l:23~a:550039",
+        "guid": "abda5b81-7c08-a6e5-9249-bd3240478286",
+        "firstName": "Marcus",
+        "lastName": "Davis",
+        "displayName": "Marcus Davis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/550039/marcus-davis",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "29",
+        "9.7",
+        "0",
+        "17"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "511843",
+        "uid": "s:20~l:23~a:511843",
+        "guid": "0822576e-a010-420a-c92b-c0a4cad88072",
+        "firstName": "C.J.",
+        "lastName": "Uzomah",
+        "displayName": "C.J. Uzomah",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/511843/cj-uzomah",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "18",
+        "18.0",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "536270",
+        "uid": "s:20~l:23~a:536270",
+        "guid": "aeacebf9-2f49-98c6-fa32-7e192c25c210",
+        "firstName": "Melvin",
+        "lastName": "Ray",
+        "displayName": "Melvin Ray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/536270/melvin-ray",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "14",
+        "14.0",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "511828",
+        "uid": "s:20~l:23~a:511828",
+        "guid": "4d009a6a-b09b-416b-394c-c076542dd0ed",
+        "firstName": "Tre",
+        "lastName": "Mason",
+        "displayName": "Tre Mason",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/511828/tre-mason",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "515945",
+        "uid": "s:20~l:23~a:515945",
+        "guid": "cf84ddd0-5cc7-f75a-10be-c431043697df",
+        "firstName": "Quan",
+        "lastName": "Bray",
+        "displayName": "Quan Bray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/515945/quan-bray",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "504030",
+        "uid": "s:20~l:23~a:504030",
+        "guid": "ca2703d2-5943-9eff-35eb-5759cec374b7",
+        "firstName": "Corey",
+        "lastName": "Grant",
+        "displayName": "Corey Grant",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504030/corey-grant",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "16",
+      "243",
+      "15.2",
+      "1",
+      "73"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Auburn Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "504125",
+        "uid": "s:20~l:23~a:504125",
+        "guid": "e9c06d33-bfd7-e506-6610-988957c9d260",
+        "firstName": "Ryan",
+        "lastName": "Smith",
+        "displayName": "Ryan Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504125/ryan-smith",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Auburn Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "515945",
+        "uid": "s:20~l:23~a:515945",
+        "guid": "cf84ddd0-5cc7-f75a-10be-c431043697df",
+        "firstName": "Quan",
+        "lastName": "Bray",
+        "displayName": "Quan Bray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/515945/quan-bray",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "53",
+        "17.7",
+        "21",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "504030",
+        "uid": "s:20~l:23~a:504030",
+        "guid": "ca2703d2-5943-9eff-35eb-5759cec374b7",
+        "firstName": "Corey",
+        "lastName": "Grant",
+        "displayName": "Corey Grant",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504030/corey-grant",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "32",
+        "16.0",
+        "19",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "511828",
+        "uid": "s:20~l:23~a:511828",
+        "guid": "4d009a6a-b09b-416b-394c-c076542dd0ed",
+        "firstName": "Tre",
+        "lastName": "Mason",
+        "displayName": "Tre Mason",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/511828/tre-mason",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "23",
+        "23.0",
+        "23",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "108",
+      "18.0",
+      "23",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Auburn Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "504099",
+        "uid": "s:20~l:23~a:504099",
+        "guid": "5c439451-84af-10b7-1b5e-0f197d1cabc4",
+        "firstName": "Chris",
+        "lastName": "Davis",
+        "displayName": "Chris Davis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504099/chris-davis",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "6",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "6",
+      "6.0",
+      "6",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Auburn Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "504119",
+        "uid": "s:20~l:23~a:504119",
+        "guid": "568543fa-122c-7813-1566-9ec7521f1d63",
+        "firstName": "Cody",
+        "lastName": "Parkey",
+        "displayName": "Cody Parkey",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504119/cody-parkey",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3/4",
+        "75.0",
+        "35",
+        "4/4",
+        "13"
+       ]
+      }
+     ],
+     "totals": [
+      "3/4",
+      "75.0",
+      "35",
+      "4/4",
+      "13"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Auburn Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "504097",
+        "uid": "s:20~l:23~a:504097",
+        "guid": "317d5ec4-f7af-9001-9b1d-0f97534ca501",
+        "firstName": "Steven",
+        "lastName": "Clark",
+        "displayName": "Steven Clark",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504097/steven-clark",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "120",
+        "40.0",
+        "0",
+        "0",
+        "48"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "120",
+      "40.0",
+      "0",
+      "0",
+      "48"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "2",
+   "description": "auburn drive: 16 plays 56 yards, 06:45 auburn fg, 6:45",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 39,
+    "text": "AUB 39"
+   },
+   "plays": [
+    {
+     "text": "Nick Marshall rush for 5 yards to the Aub 44.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:48",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Tre Mason rush for 3 yards to the Aub 47.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:29",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Tre Mason rush for 3 yards to the 50 yard line for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Tre Mason rush for 9 yards to the Geo 41.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:32",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Tre Mason rush for 2 yards to the Geo 39 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:12",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Nick Marshall rush for 2 yards to the Geo 37.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:49",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Sammie Coates.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "12:13",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall rush for 7 yards to the Geo 30.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:03",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Tre Mason rush for 1 yard to the Geo 29 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:16",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Nick Marshall rush for 8 yards to the Geo 21.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:56",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "2"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Tre Mason rush for 2 yards to the Geo 19 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:12",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Ricardo Louis rush for 12 yards to the Geo 7 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:48",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "2"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Nick Marshall rush for a loss of 1 yard to the Geo 8.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:34",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "2"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Tre Mason rush for 3 yards to the Geo 5.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:59",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout AUBURN, clock 8:24.",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "8:24",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass incomplete to C.J. Uzomah, broken up by Damian Swann.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "8:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Parkey 22 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "8:15",
+     "home": 3,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "2"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Cody Parkey kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "8:15",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "georgia drive: 3 plays -5 yards, 01:26 georgia punt, 1:26",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "8:15",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Todd Gurley rush for no gain to the Geo 25.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:05",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass incomplete to Todd Gurley.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "7:02",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Collin Barber punt for 43 yards, downed at the Aub 37, AUBURN penalty Running Into Kicker declined.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "6:49",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 6 plays 63 yards, 02:20 auburn td, 2:20",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "6:49",
+    "yardLine": 37,
+    "text": "AUB 37"
+   },
+   "plays": [
+    {
+     "text": "Nick Marshall pass complete to C.J. Uzomah for 18 yards to the Aub 45, AUBURN penalty 10 yard Holding on Quan Bray accepted.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "6:38",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "2"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Nick Marshall pass complete to Marcus Davis for 17 yards to the Geo 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:59",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 2,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "2"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Nick Marshall pass complete to Marcus Davis for 3 yards to the Geo 35.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:46",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Nick Marshall pass complete to Sammie Coates for 14 yards to the Geo 21 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:17",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "2"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Nick Marshall rush for no gain to the Geo 21.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:50",
+     "home": 3,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Corey Grant rush for 21 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:29",
+     "home": 9,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "2"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Cody Parkey extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "4:29",
+     "home": 10,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Parkey kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "4:29",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "georgia drive: 3 plays 4 yards, 01:27 georgia punt, 1:27",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "4:29",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "GEORGIA penalty 5 yard Substitution Infraction accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "4:29",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Todd Gurley rush for 4 yards to the Geo 24.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:22",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "61"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Aaron Murray pass incomplete to Todd Gurley.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "3:52",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray rush for 5 yards to the Geo 29.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:43",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Collin Barber punt for 51 yards, returned by Chris Davis for 6 yards to the Aub 26.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "3:02",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "61"
+     },
+     "yards": 6
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 11 plays 56 yards, 04:55 auburn fg, 4:55",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 1,
+    "clock": "3:02",
+    "yardLine": 26,
+    "text": "AUB 26"
+   },
+   "plays": [
+    {
+     "text": "Tre Mason rush for 4 yards to the Aub 30.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:55",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Tre Mason rush for 2 yards to the Aub 32.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:14",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Marcus Davis.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "1:46",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "GEORGIA penalty 15 yard Personal Foul on John Taylor accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "1:34",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Corey Grant rush for 3 yards to the Geo 41 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:52",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Tre Mason rush for 2 yards to the Geo 39.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:22",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Corey Grant rush for 9 yards to the Geo 44.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:25",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "2"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jeremy Johnson pass complete to Melvin Ray for 14 yards to the Geo 25 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "14:53",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "2"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Tre Mason rush for 5 yards to the Geo 20.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:33",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Timeout GEORGIA, clock 14:17.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "14:17",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall rush for 1 yard to the Geo 19.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:10",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Nick Marshall pass complete to Corey Grant for 1 yard to the Geo 18.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "13:33",
+     "home": 10,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Cody Parkey 35 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "13:07",
+     "home": 13,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "2"
+     },
+     "yards": 35
+    },
+    {
+     "text": "Cody Parkey kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "13:07",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "georgia drive: 8 plays 75 yards, 02:56 georgia td, 2:56",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "13:07",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Aaron Murray pass complete to Michael Bennett for 42 yards to the Aub 33 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:55",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 42
+    },
+    {
+     "text": "Todd Gurley rush for 7 yards to the Aub 26.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:41",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "61"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Aaron Murray pass complete to Todd Gurley for no gain to the Aub 26.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "12:15",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass complete to Jonathon Rumph for 6 yards to the Aub 20 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "11:38",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "61"
+     },
+     "yards": 6
+    },
+    {
+     "text": "GEORGIA penalty 5 yard False Start on Kolton Houston accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "11:25",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass incomplete to Michael Bennett.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "10:57",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Todd Gurley rush for 14 yards to the Aub 11.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:49",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "61"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Aaron Murray rush for 2 yards to the Aub 9 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:31",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "61"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Todd Gurley rush for 9 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:11",
+     "home": 13,
+     "away": 6,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "61"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Marshall Morgan extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "10:11",
+     "home": 13,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Marshall Morgan kickoff for 61 yards returned by Tre Mason for 23 yards to the Aub 27.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "10:11",
+     "home": 13,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 23
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 6 plays 73 yards, 01:39 auburn td, 1:39",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "10:11",
+    "yardLine": 28,
+    "text": "AUB 28"
+   },
+   "plays": [
+    {
+     "text": "Corey Grant rush for 10 yards to the Geo 38 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:35",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "2"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Tre Mason rush for 7 yards to the Geo 31.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:17",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Nick Marshall rush for 11 yards to the Geo 20 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:58",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "2"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Nick Marshall rush for 6 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:32",
+     "home": 19,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "2"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Nick Marshall pass complete to Ricardo Louis for 10 yards, fumbled, forced by Josh Harvey-Clemons, recovered by Aub Ricardo Louis at the Aub 37, GEORGIA penalty 15 yard Unsportsmanlike Conduct accepted for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "10:03",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "2"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Tre Mason rush for 14 yards to the Geo 6 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:44",
+     "home": 13,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "2"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Cody Parkey extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "8:32",
+     "home": 20,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 100,
+      "yardsToEndzone": 0,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Parkey kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "8:32",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "georgia drive: 3 plays 9 yards, 02:32 georgia punt, 2:32",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "8:32",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Todd Gurley rush for no gain to the Geo 25.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:26",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "GEORGIA penalty 5 yard False Start on Kenarious Gates accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "7:56",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Todd Gurley rush for no gain to the Geo 20.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:29",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass complete to Todd Gurley for 14 yards to the Geo 34.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "6:50",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "61"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Collin Barber punt for 23 yards, downed at the Aub 43.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "6:00",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 7 plays 38 yards, 02:50 auburn fga, 2:50",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 2,
+    "clock": "6:00",
+    "yardLine": 43,
+    "text": "AUB 43"
+   },
+   "plays": [
+    {
+     "text": "Tre Mason rush for 2 yards to the Aub 45.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:54",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Ricardo Louis rush for 11 yards to the Geo 44 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:29",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "2"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Tre Mason rush for 5 yards to the Geo 39.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:10",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Nick Marshall rush for 18 yards to the Geo 21 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:43",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "2"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Tre Mason rush for 2 yards to the Geo 19.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:33",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout AUBURN, clock 4:04.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "4:04",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tre Mason rush for no gain to the Geo 19.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:59",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Sammie Coates, broken up by Damian Swann.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "3:15",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Parkey 36 yard field goal BLOCKED.",
+     "type": "Field Goal Missed",
+     "period": 2,
+     "clock": "3:10",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "2"
+     },
+     "yards": 36
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "georgia drive: 2 plays 16 yards, 00:30 georgia int, 0:30",
+   "result": "Interception",
+   "start": {
+    "period": 2,
+    "clock": "3:10",
+    "yardLine": 80,
+    "text": "UGA 20"
+   },
+   "plays": [
+    {
+     "text": "GEORGIA penalty 5 yard False Start on Kolton Houston accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "3:10",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass complete to Arthur Lynch for 21 yards to the Geo 36 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "3:04",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "61"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Aaron Murray pass intercepted by Ryan Smith at the Aub 39, returned for no gain to the Aub 39.",
+     "type": "Pass Interception",
+     "period": 2,
+     "clock": "2:40",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 6 plays 61 yards, 01:33 auburn td, 1:33",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "2:40",
+    "yardLine": 39,
+    "text": "AUB 39"
+   },
+   "plays": [
+    {
+     "text": "Ricardo Louis rush for 11 yards to the 50 yard line for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:33",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "2"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Tre Mason rush for 5 yards to the Geo 45.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:15",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Nick Marshall pass complete to Ricardo Louis for 4 yards to the Geo 41.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:35",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Tre Mason rush for 4 yards to the Geo 37 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:30",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Nick Marshall rush for 13 yards to the Geo 24 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:17",
+     "home": 20,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "2"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Tre Mason rush for 24 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:07",
+     "home": 26,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "2"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Cody Parkey extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "1:07",
+     "home": 27,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Parkey kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "1:07",
+     "home": 27,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "georgia drive: 9 plays 55 yards, 01:07 georgia end half, 1:07",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "1:07",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Aaron Murray pass complete to Todd Gurley for 5 yards to the Geo 30.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "1:01",
+     "home": 27,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Aaron Murray pass complete to Jonathon Rumph for 8 yards to the Geo 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:54",
+     "home": 27,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "61"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Aaron Murray pass complete to Todd Gurley for 8 yards to the Geo 46.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:41",
+     "home": 27,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "61"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Aaron Murray pass complete to Michael Bennett for 7 yards to the Aub 47 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:34",
+     "home": 27,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "61"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Aaron Murray pass complete to Todd Gurley for 3 yards to the Aub 44.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:24",
+     "home": 27,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "61"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout GEORGIA, clock 0:24.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:24",
+     "home": 27,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass complete to Todd Gurley for 9 yards to the Aub 35 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:17",
+     "home": 27,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 44,
+      "yardsToEndzone": 44,
+      "team": "61"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Aaron Murray pass complete to Chris Conley for 15 yards to the Aub 20 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "0:10",
+     "home": 27,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "61"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Aaron Murray pass incomplete to Chris Conley.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:01",
+     "home": 27,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Marshall Morgan 37 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "0:00",
+     "home": 27,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "61"
+     },
+     "yards": 37
+    },
+    {
+     "text": "Cody Parkey kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 27,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "georgia drive: 10 plays 75 yards, 03:59 georgia td, 3:59",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Aaron Murray pass complete to Rantavious Wooten for 14 yards to the Geo 39 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "14:54",
+     "home": 27,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Aaron Murray pass complete to Michael Bennett for 7 yards to the Geo 46.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "14:32",
+     "home": 27,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "61"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Aaron Murray pass complete to Rantavious Wooten for 11 yards to the Aub 43, AUBURN penalty Offside declined for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "14:02",
+     "home": 27,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "61"
+     },
+     "yards": 11
+    },
+    {
+     "text": "GEORGIA penalty 5 yard False Start on Kenarious Gates accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "13:53",
+     "home": 27,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass complete to Michael Bennett for 3 yards to the Aub 45.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "13:37",
+     "home": 27,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "61"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Aaron Murray pass complete to Rhett McGowan for 11 yards to the Aub 34.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "13:05",
+     "home": 27,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "61"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Aaron Murray rush for 1 yard to the Aub 33 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:41",
+     "home": 27,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "61"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Aaron Murray pass complete to Chris Conley for 9 yards to the Aub 24.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "12:12",
+     "home": 27,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "61"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Aaron Murray pass complete to Arthur Lynch for 8 yards to the Aub 16 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "11:32",
+     "home": 27,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "61"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Aaron Murray pass incomplete to Jonathon Rumph.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "11:08",
+     "home": 27,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray rush for 16 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:01",
+     "home": 27,
+     "away": 16,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "61"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Marshall Morgan extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "11:01",
+     "home": 27,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Marshall Morgan kickoff for 61 yards returned by Corey Grant for 19 yards to the Aub 23.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "11:01",
+     "home": 27,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 19
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 7 plays 77 yards, 02:14 auburn td, 2:14",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "11:01",
+    "yardLine": 24,
+    "text": "AUB 24"
+   },
+   "plays": [
+    {
+     "text": "Nick Marshall pass incomplete to Quan Bray.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "10:46",
+     "home": 27,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass complete to Sammie Coates for 20 yards to the Aub 43 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "10:37",
+     "home": 27,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "2"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Tre Mason rush for 5 yards to the Aub 48.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:26",
+     "home": 27,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Nick Marshall rush for 1 yard to the Aub 49.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:59",
+     "home": 27,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Nick Marshall pass complete to Ricardo Louis for 44 yards to the Geo 7 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "9:26",
+     "home": 27,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "2"
+     },
+     "yards": 44
+    },
+    {
+     "text": "Tre Mason rush for 2 yards to the Geo 5.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:04",
+     "home": 27,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Nick Marshall rush for 5 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:47",
+     "home": 33,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Cody Parkey extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 3,
+     "clock": "8:47",
+     "home": 34,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Parkey kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "8:47",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "georgia drive: 4 plays 10 yards, 00:52 georgia punt, 0:52",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "8:47",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Aaron Murray pass complete to Michael Bennett for 10 yards to the Geo 35 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "8:40",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Aaron Murray pass incomplete to Jonathon Rumph, broken up by Chris Davis.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:18",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass incomplete to Jonathon Rumph.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:13",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass incomplete to Michael Bennett, broken up by Jermaine Whitehead.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:08",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Collin Barber punt for 36 yards, downed at the Aub 29.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "7:55",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 5 plays 19 yards, 02:19 auburn punt, 2:19",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "7:55",
+    "yardLine": 29,
+    "text": "AUB 29"
+   },
+   "plays": [
+    {
+     "text": "Tre Mason rush for 2 yards to the Aub 31.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:49",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Nick Marshall rush for 13 yards to the Aub 44 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:19",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "2"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Tre Mason rush for 4 yards to the Aub 48.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:55",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Ricardo Louis rush for no gain to the Aub 48.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:14",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Sammie Coates.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "5:51",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Steven Clark punt for 48 yards, downed at the Geo 4.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "5:36",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "georgia drive: 7 plays 57 yards, 02:31 georgia downs, 2:31",
+   "result": "Turnover on Downs",
+   "start": {
+    "period": 3,
+    "clock": "5:36",
+    "yardLine": 96,
+    "text": "UGA 4"
+   },
+   "plays": [
+    {
+     "text": "Todd Gurley rush for 8 yards to the Geo 12.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:29",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "61"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Todd Gurley rush for no gain to the Geo 12.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:06",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 88,
+      "yardsToEndzone": 88,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AUBURN penalty 5 yard Offside on Robenson Therezie accepted, no play.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "4:33",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 88,
+      "yardsToEndzone": 88,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass complete to Rantavious Wooten for 40 yards to the Aub 43 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "4:24",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "61"
+     },
+     "yards": 40
+    },
+    {
+     "text": "Aaron Murray pass incomplete to Jonathon Rumph, broken up by Jake Holland.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:02",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass complete to Michael Bennett for 3 yards to the Aub 40.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "3:56",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "61"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Brendan Douglas rush for 1 yard to the Aub 39.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:25",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "61"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Aaron Murray pass incomplete to Jonathon Rumph.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "3:05",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 10 plays 46 yards, 05:26 auburn fg, 5:26",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "3:05",
+    "yardLine": 39,
+    "text": "AUB 39"
+   },
+   "plays": [
+    {
+     "text": "Nick Marshall pass complete to Quan Bray for 5 yards to the Aub 44.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "2:57",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "AUBURN penalty 5 yard False Start on Tre Mason accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "2:44",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall rush for 7 yards, fumbled, recovered by Aub Nick Marshall at the Aub 35.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:13",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Nick Marshall pass complete to Sammie Coates for 8 yards to the 50 yard line for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "1:29",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "2"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Tre Mason rush for 2 yards to the Geo 48.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:01",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Ricardo Louis rush for 32 yards to the Geo 16 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:27",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "2"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Tre Mason rush for 4 yards to the Geo 12.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:54",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "AUBURN penalty 5 yard False Start on Ricardo Louis accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "14:15",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Ricardo Louis, broken up by Josh Harvey-Clemons, AUBURN penalty Ineligible Downfield on Pass declined.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "13:50",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Corey Grant rush for 6 yards to the Geo 21, AUBURN penalty 10 yard Holding on Melvin Ray accepted.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:43",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "2"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Nick Marshall pass complete to Tre Mason for 6 yards to the Geo 15.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "13:33",
+     "home": 34,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "2"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Cody Parkey 32 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "12:39",
+     "home": 37,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "2"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Cody Parkey kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "12:39",
+     "home": 37,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "georgia drive: 9 plays 75 yards, 03:04 georgia td, 3:04",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "12:39",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Todd Gurley rush for 2 yards to the Geo 27.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:33",
+     "home": 37,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Aaron Murray pass complete to Todd Gurley for 7 yards to the Geo 34.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "12:04",
+     "home": 37,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "61"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Todd Gurley rush for 2 yards to the Geo 36 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:46",
+     "home": 37,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "61"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Aaron Murray pass complete to Todd Gurley for 4 yards to the Geo 40.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "11:28",
+     "home": 37,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "61"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Todd Gurley rush for 12 yards to the Aub 33, AUBURN penalty 15 yard Face Mask on Jermaine Whitehead accepted for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:59",
+     "home": 37,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "61"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Aaron Murray pass complete to Brendan Douglas for 16 yards to the Aub 17 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "10:44",
+     "home": 37,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "61"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Aaron Murray rush for 2 yards to the Aub 15.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:32",
+     "home": 37,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "61"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Aaron Murray rush for 10 yards to the Aub 5 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:03",
+     "home": 37,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "61"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Aaron Murray pass complete to Rantavious Wooten for 5 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "9:35",
+     "home": 37,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Marshall Morgan extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "9:35",
+     "home": 37,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 0,
+      "yardsToEndzone": 0,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Marshall Morgan kickoff for 65 yards returned by Quan Bray for 21 yards to the Aub 11, AUBURN penalty 10 yard Holding on Cameron Artis-Payne accepted.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "9:35",
+     "home": 37,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 3 plays 4 yards, 02:20 auburn punt, 2:20",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "9:35",
+    "yardLine": 11,
+    "text": "AUB 11"
+   },
+   "plays": [
+    {
+     "text": "Nick Marshall rush for 3 yards to the Aub 14.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:23",
+     "home": 37,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Corey Grant rush for 4 yards to the Aub 18.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:51",
+     "home": 37,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Tre Mason rush for a loss of 3 yards to the Aub 15.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:10",
+     "home": 37,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "2"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Steven Clark punt for 41 yards, punt out-of-bounds at the Geo 44.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "7:15",
+     "home": 37,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "georgia drive: 5 plays 56 yards, 01:16 georgia td, 1:16",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "7:15",
+    "yardLine": 56,
+    "text": "UGA 44"
+   },
+   "plays": [
+    {
+     "text": "Aaron Murray pass complete to Todd Gurley for 22 yards to the Aub 34 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "7:05",
+     "home": 37,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "61"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Aaron Murray pass incomplete to Chris Conley.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:46",
+     "home": 37,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Todd Gurley rush for 9 yards to the Aub 25.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:40",
+     "home": 37,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "61"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Aaron Murray rush for 1 yard to the Aub 24 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:18",
+     "home": 37,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "61"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Aaron Murray pass complete to Arthur Lynch for 24 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "5:59",
+     "home": 37,
+     "away": 30,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "61"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Marshall Morgan extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "5:59",
+     "home": 37,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Marshall Morgan kickoff for 59 yards returned by Corey Grant for 13 yards to the Aub 19.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "5:59",
+     "home": 37,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 3 plays -5 yards, 01:12 auburn punt, 1:12",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "5:59",
+    "yardLine": 19,
+    "text": "AUB 19"
+   },
+   "plays": [
+    {
+     "text": "Nick Marshall pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "5:46",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Sammie Coates, broken up by Damian Swann.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "5:41",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Steven Clark punt for 31 yards, downed at the Aub 45.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "4:47",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "georgia drive: 9 plays 45 yards, 02:58 georgia td, 2:58",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "4:47",
+    "yardLine": 55,
+    "text": "UGA 45"
+   },
+   "plays": [
+    {
+     "text": "Aaron Murray pass complete to Todd Gurley for 5 yards to the Aub 40.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "4:41",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Aaron Murray pass incomplete to Rantavious Wooten, broken up by Chris Davis.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "4:15",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass complete to Rhett McGowan for 10 yards to the Aub 30 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "4:09",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "61"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Todd Gurley rush for 11 yards to the Aub 19 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:41",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "61"
+     },
+     "yards": 11
+    },
+    {
+     "text": "GEORGIA penalty 5 yard Substitution Infraction accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "3:28",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass complete to Michael Bennett for 17 yards to the Aub 7 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "3:06",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "61"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Todd Gurley rush for 2 yards to the Aub 5.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:35",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "61"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Aaron Murray pass incomplete to Jonathon Rumph, broken up by Chris Davis.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "2:01",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass incomplete to Michael Bennett, broken up by Jake Holland.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:56",
+     "home": 37,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray rush for 5 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:49",
+     "home": 37,
+     "away": 37,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Marshall Morgan extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "1:49",
+     "home": 37,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Marshall Morgan kickoff for 58 yards returned by Quan Bray for 15 yards to the Aub 22.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "1:49",
+     "home": 37,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 7 plays 78 yards, 01:24 auburn td, 1:24",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "1:49",
+    "yardLine": 22,
+    "text": "AUB 22"
+   },
+   "plays": [
+    {
+     "text": "Nick Marshall pass incomplete to Quan Bray, broken up by Shaq Wiggins.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:39",
+     "home": 37,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass complete to Marcus Davis for 9 yards to the Aub 31.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:33",
+     "home": 37,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "2"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Nick Marshall rush for 4 yards to the Aub 35 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:14",
+     "home": 37,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Nick Marshall pass complete to Sammie Coates for a loss of 2 yards to the Aub 33.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:54",
+     "home": 37,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Timeout AUBURN, clock 0:54.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:54",
+     "home": 37,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Trovon Reed.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:45",
+     "home": 37,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout AUBURN, clock 0:36.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:36",
+     "home": 37,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 18,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout GEORGIA, clock 0:36.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:36",
+     "home": 37,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 18,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass complete to Ricardo Louis for 73 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:25",
+     "home": 43,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 18,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "2"
+     },
+     "yards": 73
+    },
+    {
+     "text": "Jonathan Wallace pass attempt failed .",
+     "type": "Extra Point Missed",
+     "period": 4,
+     "clock": "0:25",
+     "home": 43,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Parkey kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:25",
+     "home": 43,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "georgia drive: 3 plays 55 yards, 00:25 georgia end half, 0:25",
+   "result": "End of Half",
+   "start": {
+    "period": 4,
+    "clock": "0:25",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Aaron Murray pass complete to Arthur Lynch for 22 yards to the Geo 47 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:18",
+     "home": 43,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Timeout GEORGIA, clock 0:18.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:18",
+     "home": 43,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass complete to Rantavious Wooten for 28 yards to the Aub 25 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:08",
+     "home": 43,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "61"
+     },
+     "yards": 28
+    },
+    {
+     "text": "Timeout GEORGIA, clock 0:08.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:08",
+     "home": 43,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AUBURN penalty 5 yard Offside on Dee Ford accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:03",
+     "home": 43,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout AUBURN, clock 0:03.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:03",
+     "home": 43,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 5,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Aaron Murray pass incomplete.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:00",
+     "home": 43,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 5,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "2": [],
+  "61": []
+ }
+}

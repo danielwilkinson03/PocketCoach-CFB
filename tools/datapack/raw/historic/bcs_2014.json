@@ -1,0 +1,5305 @@
+{
+ "id": "bcs_2014",
+ "event": "340060002",
+ "date": "2014-01-07T01:30Z",
+ "neutral": true,
+ "competitors": [
+  {
+   "id": "2",
+   "homeAway": "home",
+   "score": "31",
+   "team": "Auburn Tigers"
+  },
+  {
+   "id": "52",
+   "homeAway": "away",
+   "score": "34",
+   "team": "Florida State Seminoles"
+  }
+ ],
+ "venue": "Rose Bowl",
+ "attendance": 94208,
+ "boxscore": [
+  {
+   "team": {
+    "id": "52",
+    "uid": "s:20~l:23~t:52",
+    "slug": "florida-state-seminoles",
+    "location": "Florida State",
+    "name": "Seminoles",
+    "abbreviation": "FSU",
+    "displayName": "Florida State Seminoles",
+    "shortDisplayName": "FSU",
+    "color": "782f40",
+    "alternateColor": "ceb888",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/52.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Florida State Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "530308",
+        "uid": "s:20~l:23~a:530308",
+        "guid": "57af2581-cec9-d5a3-2afe-7a719925f78b",
+        "firstName": "Jameis",
+        "lastName": "Winston",
+        "displayName": "Jameis Winston",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/530308/jameis-winston",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "20/35",
+        "237",
+        "6.8",
+        "2",
+        "0",
+        "70.3"
+       ]
+      }
+     ],
+     "totals": [
+      "20/35",
+      "237",
+      "6.8",
+      "2",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Florida State Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "514134",
+        "uid": "s:20~l:23~a:514134",
+        "guid": "36e64fe0-779d-d0c3-42e4-6162591702e1",
+        "firstName": "Devonta",
+        "lastName": "Freeman",
+        "displayName": "Devonta Freeman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/514134/devonta-freeman",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "11",
+        "73",
+        "6.6",
+        "1",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "530308",
+        "uid": "s:20~l:23~a:530308",
+        "guid": "57af2581-cec9-d5a3-2afe-7a719925f78b",
+        "firstName": "Jameis",
+        "lastName": "Winston",
+        "displayName": "Jameis Winston",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/530308/jameis-winston",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "11",
+        "26",
+        "2.4",
+        "0",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "517390",
+        "uid": "s:20~l:23~a:517390",
+        "guid": "6ff250ed-541f-511d-2623-f29587c3d43a",
+        "firstName": "Karlos",
+        "lastName": "Williams",
+        "displayName": "Karlos Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517390/karlos-williams",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "5",
+        "25",
+        "5.0",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "517388",
+        "uid": "s:20~l:23~a:517388",
+        "guid": "6ca59125-12f7-170b-ccd7-92d351afeca5",
+        "firstName": "James",
+        "lastName": "Wilder Jr.",
+        "displayName": "James Wilder Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517388/james-wilder-jr",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "21",
+        "7.0",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "501075",
+        "uid": "s:20~l:23~a:501075",
+        "guid": "c3e3366f-0d2b-db52-f124-9491a4f15880",
+        "firstName": "Chad",
+        "lastName": "Abram",
+        "displayName": "Chad Abram",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501075/chad-abram",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "3",
+        "3.0",
+        "0",
+        "3"
+       ]
+      }
+     ],
+     "totals": [
+      "31",
+      "148",
+      "4.8",
+      "1",
+      "21"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Florida State Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "514136",
+        "uid": "s:20~l:23~a:514136",
+        "guid": "8c79df3c-bff3-99f9-e347-2355c50fa9d8",
+        "firstName": "Rashad",
+        "lastName": "Greene",
+        "displayName": "Rashad Greene",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/514136/rashad-greene",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "9",
+        "147",
+        "16.3",
+        "0",
+        "49"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "514119",
+        "uid": "s:20~l:23~a:514119",
+        "guid": "2bd8ed7f-145b-372a-8e2e-11c09442d5dd",
+        "firstName": "Kelvin",
+        "lastName": "Benjamin",
+        "displayName": "Kelvin Benjamin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/514119/kelvin-benjamin",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "54",
+        "13.5",
+        "1",
+        "24"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "514134",
+        "uid": "s:20~l:23~a:514134",
+        "guid": "36e64fe0-779d-d0c3-42e4-6162591702e1",
+        "firstName": "Devonta",
+        "lastName": "Freeman",
+        "displayName": "Devonta Freeman",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/514134/devonta-freeman",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "21",
+        "7.0",
+        "0",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "501075",
+        "uid": "s:20~l:23~a:501075",
+        "guid": "c3e3366f-0d2b-db52-f124-9491a4f15880",
+        "firstName": "Chad",
+        "lastName": "Abram",
+        "displayName": "Chad Abram",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501075/chad-abram",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "11",
+        "11.0",
+        "1",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "501535",
+        "uid": "s:20~l:23~a:501535",
+        "guid": "d2a779ed-fe71-2250-c5f9-5e960019883a",
+        "firstName": "Kenny",
+        "lastName": "Shaw",
+        "displayName": "Kenny Shaw",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501535/kenny-shaw",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "4",
+        "2.0",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "517390",
+        "uid": "s:20~l:23~a:517390",
+        "guid": "6ff250ed-541f-511d-2623-f29587c3d43a",
+        "firstName": "Karlos",
+        "lastName": "Williams",
+        "displayName": "Karlos Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/517390/karlos-williams",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "20",
+      "237",
+      "11.9",
+      "2",
+      "49"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Florida State Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "534576",
+        "uid": "s:20~l:23~a:534576",
+        "guid": "c2f90b65-e29a-9f63-1d63-a3393e657799",
+        "firstName": "P.J.",
+        "lastName": "Williams",
+        "displayName": "P.J. Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534576/pj-williams",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "4",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "4",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Florida State Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546816",
+        "uid": "s:20~l:23~a:546816",
+        "guid": "cc9595f8-64ec-26dc-640f-7234e5a6d8b2",
+        "firstName": "Kermit",
+        "lastName": "Whitfield",
+        "displayName": "Kermit Whitfield",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546816/kermit-whitfield",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "172",
+        "43.0",
+        "100",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "172",
+      "43.0",
+      "100",
+      "1"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Florida State Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "501535",
+        "uid": "s:20~l:23~a:501535",
+        "guid": "d2a779ed-fe71-2250-c5f9-5e960019883a",
+        "firstName": "Kenny",
+        "lastName": "Shaw",
+        "displayName": "Kenny Shaw",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/501535/kenny-shaw",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "0",
+      "0",
+      "0.0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Florida State Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "535422",
+        "uid": "s:20~l:23~a:535422",
+        "guid": "0a6f0cab-6c69-a83e-3f03-81dd3a5ae829",
+        "firstName": "Roberto",
+        "lastName": "Aguayo",
+        "displayName": "Roberto Aguayo",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/535422/roberto-aguayo",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "41",
+        "4/4",
+        "10"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "41",
+      "4/4",
+      "10"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Florida State Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "530282",
+        "uid": "s:20~l:23~a:530282",
+        "guid": "0e09de68-ac9c-b02c-ec95-d5f9947d50e6",
+        "firstName": "Cason",
+        "lastName": "Beatty",
+        "displayName": "Cason Beatty",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/530282/cason-beatty",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "257",
+        "42.8",
+        "0",
+        "0",
+        "55"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "257",
+      "42.8",
+      "0",
+      "0",
+      "55"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "2",
+    "uid": "s:20~l:23~t:2",
+    "slug": "auburn-tigers",
+    "location": "Auburn",
+    "name": "Tigers",
+    "abbreviation": "AUB",
+    "displayName": "Auburn Tigers",
+    "shortDisplayName": "Auburn",
+    "color": "002b5c",
+    "alternateColor": "f26522",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Auburn Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "550021",
+        "uid": "s:20~l:23~a:550021",
+        "guid": "3dd077e9-625a-625a-d12f-09c561d401da",
+        "firstName": "Nick",
+        "lastName": "Marshall",
+        "displayName": "Nick Marshall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/550021/nick-marshall",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "14/27",
+        "217",
+        "8.0",
+        "2",
+        "1",
+        "83.6"
+       ]
+      }
+     ],
+     "totals": [
+      "14/27",
+      "217",
+      "8.0",
+      "2",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Auburn Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "511828",
+        "uid": "s:20~l:23~a:511828",
+        "guid": "4d009a6a-b09b-416b-394c-c076542dd0ed",
+        "firstName": "Tre",
+        "lastName": "Mason",
+        "displayName": "Tre Mason",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/511828/tre-mason",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "34",
+        "195",
+        "5.7",
+        "1",
+        "37"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "550021",
+        "uid": "s:20~l:23~a:550021",
+        "guid": "3dd077e9-625a-625a-d12f-09c561d401da",
+        "firstName": "Nick",
+        "lastName": "Marshall",
+        "displayName": "Nick Marshall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/550021/nick-marshall",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "16",
+        "45",
+        "2.8",
+        "1",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546383",
+        "uid": "s:20~l:23~a:546383",
+        "guid": "59a39e09-0fc8-fcb8-ea3f-233b919ea3e8",
+        "firstName": "Cameron",
+        "lastName": "Artis-Payne",
+        "displayName": "Cameron Artis-Payne",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546383/cameron-artis-payne",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "504030",
+        "uid": "s:20~l:23~a:504030",
+        "guid": "ca2703d2-5943-9eff-35eb-5759cec374b7",
+        "firstName": "Corey",
+        "lastName": "Grant",
+        "displayName": "Corey Grant",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504030/corey-grant",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "-3",
+        "-3.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "530907",
+        "uid": "s:20~l:23~a:530907",
+        "guid": "50b2f4df-c380-c366-c572-5edbe09f0663",
+        "firstName": "Ricardo",
+        "lastName": "Louis",
+        "displayName": "Ricardo Louis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/530907/ricardo-louis",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "-6",
+        "-6.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "53",
+      "232",
+      "4.4",
+      "2",
+      "37"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Auburn Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "515949",
+        "uid": "s:20~l:23~a:515949",
+        "guid": "157f098e-563a-00bb-e7fd-a517116c46e7",
+        "firstName": "Sammie",
+        "lastName": "Coates",
+        "displayName": "Sammie Coates",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/515949/sammie-coates",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "61",
+        "15.3",
+        "0",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "536270",
+        "uid": "s:20~l:23~a:536270",
+        "guid": "aeacebf9-2f49-98c6-fa32-7e192c25c210",
+        "firstName": "Melvin",
+        "lastName": "Ray",
+        "displayName": "Melvin Ray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/536270/melvin-ray",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "50",
+        "50.0",
+        "1",
+        "50"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "511828",
+        "uid": "s:20~l:23~a:511828",
+        "guid": "4d009a6a-b09b-416b-394c-c076542dd0ed",
+        "firstName": "Tre",
+        "lastName": "Mason",
+        "displayName": "Tre Mason",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/511828/tre-mason",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "42",
+        "42.0",
+        "1",
+        "30"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "530907",
+        "uid": "s:20~l:23~a:530907",
+        "guid": "50b2f4df-c380-c366-c572-5edbe09f0663",
+        "firstName": "Ricardo",
+        "lastName": "Louis",
+        "displayName": "Ricardo Louis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/530907/ricardo-louis",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "28",
+        "14.0",
+        "0",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "550039",
+        "uid": "s:20~l:23~a:550039",
+        "guid": "abda5b81-7c08-a6e5-9249-bd3240478286",
+        "firstName": "Marcus",
+        "lastName": "Davis",
+        "displayName": "Marcus Davis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/550039/marcus-davis",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "26",
+        "26.0",
+        "0",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "511843",
+        "uid": "s:20~l:23~a:511843",
+        "guid": "0822576e-a010-420a-c92b-c0a4cad88072",
+        "firstName": "C.J.",
+        "lastName": "Uzomah",
+        "displayName": "C.J. Uzomah",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/511843/cj-uzomah",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "8",
+        "4.0",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "515945",
+        "uid": "s:20~l:23~a:515945",
+        "guid": "cf84ddd0-5cc7-f75a-10be-c431043697df",
+        "firstName": "Quan",
+        "lastName": "Bray",
+        "displayName": "Quan Bray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/515945/quan-bray",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "3",
+        "4",
+        "1.3",
+        "0",
+        "10"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "550021",
+        "uid": "s:20~l:23~a:550021",
+        "guid": "3dd077e9-625a-625a-d12f-09c561d401da",
+        "firstName": "Nick",
+        "lastName": "Marshall",
+        "displayName": "Nick Marshall",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/550021/nick-marshall",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "0",
+        "-2",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "14",
+      "217",
+      "15.5",
+      "2",
+      "50"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Auburn Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Auburn Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "515945",
+        "uid": "s:20~l:23~a:515945",
+        "guid": "cf84ddd0-5cc7-f75a-10be-c431043697df",
+        "firstName": "Quan",
+        "lastName": "Bray",
+        "displayName": "Quan Bray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/515945/quan-bray",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "2",
+        "50",
+        "25.0",
+        "28",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "504099",
+        "uid": "s:20~l:23~a:504099",
+        "guid": "5c439451-84af-10b7-1b5e-0f197d1cabc4",
+        "firstName": "Chris",
+        "lastName": "Davis",
+        "displayName": "Chris Davis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504099/chris-davis",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "17",
+        "17.0",
+        "17",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "500498",
+        "uid": "s:20~l:23~a:500498",
+        "guid": "515a6adc-489b-3b3b-eb0f-d12ce86d9344",
+        "firstName": "Jay",
+        "lastName": "Prosch",
+        "displayName": "Jay Prosch",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/500498/jay-prosch",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1",
+        "3",
+        "3.0",
+        "3",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "70",
+      "17.5",
+      "28",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Auburn Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "504099",
+        "uid": "s:20~l:23~a:504099",
+        "guid": "5c439451-84af-10b7-1b5e-0f197d1cabc4",
+        "firstName": "Chris",
+        "lastName": "Davis",
+        "displayName": "Chris Davis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504099/chris-davis",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "4",
+        "36",
+        "9.0",
+        "22",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "36",
+      "12.0",
+      "22",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Auburn Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "504119",
+        "uid": "s:20~l:23~a:504119",
+        "guid": "568543fa-122c-7813-1566-9ec7521f1d63",
+        "firstName": "Cody",
+        "lastName": "Parkey",
+        "displayName": "Cody Parkey",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504119/cody-parkey",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "1/2",
+        "50.0",
+        "22",
+        "4/4",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "1/2",
+      "50.0",
+      "22",
+      "4/4",
+      "7"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Auburn Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "504097",
+        "uid": "s:20~l:23~a:504097",
+        "guid": "317d5ec4-f7af-9001-9b1d-0f97534ca501",
+        "firstName": "Steven",
+        "lastName": "Clark",
+        "displayName": "Steven Clark",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/504097/steven-clark",
+          "text": "Player Card"
+         }
+        ]
+       },
+       "stats": [
+        "6",
+        "259",
+        "43.2",
+        "0",
+        "0",
+        "58"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "259",
+      "43.2",
+      "0",
+      "0",
+      "58"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "2",
+   "description": "auburn drive: 4 plays 14 yards, 01:29 auburn punt, 1:29",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 25,
+    "text": "AUB 25"
+   },
+   "plays": [
+    {
+     "text": "Tre Mason rush for 11 yards to the Aub 36 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Tre Mason rush for 2 yards to the Aub 38.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Tre Mason rush for 1 yard to the Aub 39.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout AUBURN, clock 13:44.",
+     "type": "Timeout",
+     "period": 1,
+     "clock": "13:44",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Ricardo Louis.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "13:39",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Steven Clark punt for 38 yards, fair catch by Kenny Shaw at the FlaSt 23.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "13:31",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "52",
+   "description": "floridast drive: 9 plays 59 yards, 03:38 floridast fg, 3:38",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 1,
+    "clock": "13:31",
+    "yardLine": 77,
+    "text": "FSU 23"
+   },
+   "plays": [
+    {
+     "text": "Devonta Freeman rush for 21 yards to the FlaSt 44 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "52"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Jameis Winston pass complete to Rashad Greene for 15 yards to the Aub 41 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "13:06",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "52"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Jameis Winston pass incomplete to Christian Green, broken up by Jonathon Mincy.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "12:42",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jameis Winston pass complete to Kenny Shaw for a loss of 1 yard to the Aub 42.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "12:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "52"
+     },
+     "yards": -1
+    },
+    {
+     "text": "FLORIDA ST penalty 5 yard False Start on Tre' Jackson accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "11:58",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jameis Winston pass complete to Rashad Greene for 29 yards to the Aub 18 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "11:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 16,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "52"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Karlos Williams rush for 2 yards to the Aub 16.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:10",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "52"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jameis Winston pass incomplete to Nick O'Leary.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "10:32",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Roberto Aguayo 35 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 1,
+     "clock": "9:53",
+     "home": 0,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "52"
+     },
+     "yards": 35
+    },
+    {
+     "text": "Roberto Aguayo kickoff for 65 yards returned by Quan Bray for 22 yards to the Aub 22.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "9:53",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "52"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 9 plays 38 yards, 03:32 auburn punt, 3:32",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "9:53",
+    "yardLine": 22,
+    "text": "AUB 22"
+   },
+   "plays": [
+    {
+     "text": "Tre Mason rush for 8 yards to the Aub 30.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:40",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "2"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Tre Mason rush for 1 yard to the Aub 31.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:05",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Tre Mason rush for 1 yard to the Aub 32 for a 1ST down.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:36",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Nick Marshall pass complete to Sammie Coates for 7 yards to the Aub 39.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "8:05",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Nick Marshall pass complete to Marcus Davis for 26 yards to the FlaSt 45 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "7:25",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "2"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Tre Mason rush for 4 yards to the FlaSt 41.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:15",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Marcus Davis.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:30",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall rush for 1 yard to the FlaSt 40.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:50",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Steven Clark punt for 38 yards, downed at the FlaSt 2.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "6:21",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "52",
+   "description": "floridast drive: 3 plays 0 yards, 01:03 floridast punt, 1:03",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "6:21",
+    "yardLine": 98,
+    "text": "FSU 2"
+   },
+   "plays": [
+    {
+     "text": "Jameis Winston pass incomplete to Rashad Greene.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:17",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 98,
+      "yardsToEndzone": 98,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Wilder Jr. rush for no gain to the FlaSt 2.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:50",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 98,
+      "yardsToEndzone": 98,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jameis Winston pass incomplete to Kelvin Benjamin, broken up by Jonathon Mincy.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:30",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 98,
+      "yardsToEndzone": 98,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cason Beatty punt for 45 yards, returned by Chris Davis for 22 yards to the FlaSt 25.",
+     "type": "Punt",
+     "period": 1,
+     "clock": "5:18",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 98,
+      "yardsToEndzone": 98,
+      "team": "52"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 6 plays 25 yards, 02:11 auburn td, 2:11",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "5:18",
+    "yardLine": 25,
+    "text": "AUB 25"
+   },
+   "plays": [
+    {
+     "text": "Nick Marshall pass complete to Ricardo Louis for 2 yards to the FlaSt 23.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "5:12",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Tre Mason rush for 4 yards to the FlaSt 19.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:55",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Nick Marshall pass complete to C.J. Uzomah for 6 yards to the FlaSt 13 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "4:20",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "2"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Nick Marshall rush for 1 yard to the FlaSt 12.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:45",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Sammie Coates, broken up by Ronald Darby.",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "3:13",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass complete to Tre Mason for 12 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "3:07",
+     "home": 6,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "2"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Cody Parkey extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 1,
+     "clock": "3:07",
+     "home": 7,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Parkey kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "3:07",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "52",
+   "description": "floridast drive: 6 plays 18 yards, 03:18 floridast punt, 3:18",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "3:07",
+    "yardLine": 75,
+    "text": "FSU 25"
+   },
+   "plays": [
+    {
+     "text": "Devonta Freeman rush for 4 yards to the FlaSt 29.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:50",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "52"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jameis Winston rush for 4 yards to the FlaSt 33.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:25",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "52"
+     },
+     "yards": 4
+    },
+    {
+     "text": "AUBURN penalty 15 yard Roughing the Kicker on Johnathan Ford accepted.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "1:14",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jameis Winston pass complete to Karlos Williams for no gain to the FlaSt 41.",
+     "type": "Pass Completion",
+     "period": 1,
+     "clock": "1:05",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jameis Winston rush for 2 yards to the FlaSt 43.",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:00",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "52"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jameis Winston pass incomplete to Rashad Greene, broken up by Chris Davis.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "14:56",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cason Beatty punt for 42 yards, fair catch by Chris Davis at the Aub 15.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "14:49",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "52"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 3 plays 85 yards, 01:01 auburn td, 1:01",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "14:49",
+    "yardLine": 15,
+    "text": "AUB 15"
+   },
+   "plays": [
+    {
+     "text": "Tre Mason rush for 23 yards to the Aub 38 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:36",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "2"
+     },
+     "yards": 23
+    },
+    {
+     "text": "Corey Grant rush for a loss of 3 yards to the Aub 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:07",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "2"
+     },
+     "yards": -3
+    },
+    {
+     "text": "FLORIDA ST penalty 15 yard Unsportsmanlike Conduct on Lamarcus Joyner accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "14:07",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass complete to Melvin Ray for 50 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "13:48",
+     "home": 13,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2"
+     },
+     "yards": 50
+    },
+    {
+     "text": "Cody Parkey extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "13:48",
+     "home": 14,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Parkey kickoff for 65 yards returned by Levonte Whitfield for 21 yards to the FlaSt 21.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "13:48",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "52",
+   "description": "floridast drive: 3 plays 6 yards, 01:04 floridast punt, 1:04",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "13:48",
+    "yardLine": 79,
+    "text": "FSU 21"
+   },
+   "plays": [
+    {
+     "text": "Jameis Winston pass incomplete to Kenny Shaw.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "13:38",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jameis Winston pass incomplete to Kelvin Benjamin.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "13:33",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "FLORIDA ST penalty 5 yard False Start on Nick O'Leary accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "13:33",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Devonta Freeman rush for 11 yards to the FlaSt 27.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:20",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "52"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Cason Beatty punt for 34 yards, downed at the Aub 39.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "12:44",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "52"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 11 plays 46 yards, 04:50 auburn fga, 4:50",
+   "result": "Field Goal Missed",
+   "start": {
+    "period": 2,
+    "clock": "12:44",
+    "yardLine": 39,
+    "text": "AUB 39"
+   },
+   "plays": [
+    {
+     "text": "Nick Marshall rush for a loss of 1 yard to the Aub 38.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:30",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "2"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Tre Mason rush for 12 yards to the 50 yard line for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:06",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "2"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Nick Marshall rush for 8 yards to the FlaSt 42.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:50",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Nick Marshall pass incomplete to C.J. Uzomah.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:16",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall rush for 9 yards to the FlaSt 33 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:09",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "2"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Tre Mason rush for 6 yards to the FlaSt 27.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:48",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "2"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Nick Marshall rush for 1 yard to the FlaSt 26.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:15",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Tre Mason rush for 3 yards to the FlaSt 23 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:44",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "AUBURN penalty 5 yard Encroachment on Trovon Reed accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "9:39",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tre Mason rush for 2 yards to the FlaSt 26.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:10",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Sammie Coates.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "8:33",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall rush for 11 yards to the FlaSt 15.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:23",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "2"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Cody Parkey 33 yard field goal MISSED.",
+     "type": "Field Goal Missed",
+     "period": 2,
+     "clock": "7:54",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "2"
+     },
+     "yards": 33
+    }
+   ]
+  },
+  {
+   "team": "52",
+   "description": "floridast drive: 2 plays 4 yards, 00:34 floridast fumb, 0:34",
+   "result": "Fumble",
+   "start": {
+    "period": 2,
+    "clock": "7:54",
+    "yardLine": 80,
+    "text": "FSU 20"
+   },
+   "plays": [
+    {
+     "text": "Devonta Freeman rush for 4 yards to the FlaSt 24.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:45",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "52"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jameis Winston rush for 3 yards, fumbled, forced by Angelo Blackson, recovered by Aub Anthony Swain at the FlaSt 27.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:20",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "52"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 6 plays 27 yards, 02:19 auburn td, 2:19",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "7:20",
+    "yardLine": 27,
+    "text": "AUB 27"
+   },
+   "plays": [
+    {
+     "text": "Tre Mason rush for 2 yards to the FlaSt 25.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:05",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Tre Mason rush for 3 yards to the FlaSt 22.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:45",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Nick Marshall pass complete to Quan Bray for 10 yards to the FlaSt 12 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "6:15",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "2"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Tre Mason rush for 6 yards to the FlaSt 6.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:50",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "2"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Nick Marshall rush for 2 yards to the FlaSt 4.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:30",
+     "home": 14,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Nick Marshall rush for 4 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:01",
+     "home": 20,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Cody Parkey extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "5:01",
+     "home": 21,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Parkey kickoff for 65 yards returned by Levonte Whitfield for 34 yards to the FlaSt 34.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "5:01",
+     "home": 21,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 34
+    }
+   ]
+  },
+  {
+   "team": "52",
+   "description": "floridast drive: 11 plays 66 yards, 03:33 floridast td, 3:33",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "5:01",
+    "yardLine": 66,
+    "text": "FSU 34"
+   },
+   "plays": [
+    {
+     "text": "FLORIDA ST penalty 5 yard False Start on Cameron Erving accepted.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "5:01",
+     "home": 21,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Karlos Williams rush for 6 yards to the FlaSt 35.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:45",
+     "home": 21,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "52"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Karlos Williams rush for 5 yards to the FlaSt 40.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "4:20",
+     "home": 21,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "52"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jameis Winston pass incomplete to Rashad Greene.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "3:52",
+     "home": 21,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Karlos Williams rush for 7 yards to the FlaSt 47 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:46",
+     "home": 21,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "52"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Jameis Winston pass complete to Rashad Greene for 7 yards to the Aub 46.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "3:20",
+     "home": 21,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "52"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Jameis Winston rush for 7 yards to the Aub 39 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:45",
+     "home": 21,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "52"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Jameis Winston pass complete to Rashad Greene for 12 yards to the Aub 27 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 2,
+     "clock": "2:34",
+     "home": 21,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "52"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Devonta Freeman rush for 3 yards to the Aub 24.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:56",
+     "home": 21,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "52"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jameis Winston pass incomplete to Nick O'Leary, broken up by Ryan White.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:43",
+     "home": 21,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jameis Winston rush for 21 yards to the Aub 3 for a 1ST down.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:32",
+     "home": 21,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "52"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Devonta Freeman rush for 3 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:28",
+     "home": 21,
+     "away": 9,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "52"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Roberto Aguayo extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 2,
+     "clock": "1:28",
+     "home": 21,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Roberto Aguayo kickoff for 64 yards returned by Quan Bray for 28 yards to the Aub 29.",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "1:28",
+     "home": 21,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "52"
+     },
+     "yards": 28
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 3 plays 7 yards, 01:28 auburn punt, 1:28",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "1:28",
+    "yardLine": 28,
+    "text": "AUB 28"
+   },
+   "plays": [
+    {
+     "text": "Tre Mason rush for 5 yards to the Aub 34.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:13",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "2"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Tre Mason rush for 2 yards to the Aub 36.",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:45",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout FLORIDA ST, clock 0:12.",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:12",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Sammie Coates.",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:05",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Steven Clark punt for 58 yards, downed at the FlaSt 6.",
+     "type": "Punt",
+     "period": 2,
+     "clock": "0:00",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "52",
+   "description": "floridast drive: 0 plays 0 yards, 00:00 floridast end half, 0:00",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": null,
+    "yardLine": 94,
+    "text": "FSU 6"
+   },
+   "plays": [
+    {
+     "text": "Cody Parkey kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "52",
+   "description": "floridast drive: 3 plays 0 yards, 01:22 floridast punt, 1:22",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "FSU 25"
+   },
+   "plays": [
+    {
+     "text": "Devonta Freeman rush for 5 yards to the FlaSt 30.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:45",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "52"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jameis Winston pass incomplete to Kenny Shaw.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "13:47",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cason Beatty punt for 38 yards, fair catch by Chris Davis at the Aub 37.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "13:38",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "52"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 5 plays 17 yards, 02:03 auburn punt, 2:03",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "13:38",
+    "yardLine": 37,
+    "text": "AUB 37"
+   },
+   "plays": [
+    {
+     "text": "Tre Mason rush for 3 yards to the Aub 40.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:25",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Nick Marshall pass complete to Sammie Coates for 22 yards to the FlaSt 38 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "13:01",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "2"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Nick Marshall pass complete to Quan Bray for 2 yards to the FlaSt 36.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "12:45",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 38,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Sammie Coates.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "12:07",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AUBURN penalty 10 yard Holding on Greg Robinson accepted, no play.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "12:00",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Sammie Coates.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "11:43",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 18,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Steven Clark punt for 37 yards, fair catch by Kenny Shaw at the FlaSt 9.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "11:35",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 18,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "52",
+   "description": "floridast drive: 11 plays 67 yards, 05:30 floridast fg, 5:30",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 3,
+    "clock": "11:35",
+    "yardLine": 91,
+    "text": "FSU 9"
+   },
+   "plays": [
+    {
+     "text": "Karlos Williams rush for 5 yards to the FlaSt 14.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:25",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 91,
+      "yardsToEndzone": 91,
+      "team": "52"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jameis Winston pass complete to Rashad Greene for 11 yards to the FlaSt 25 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "10:55",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "52"
+     },
+     "yards": 11
+    },
+    {
+     "text": "FLORIDA ST penalty 5 yard False Start on Kelvin Benjamin accepted.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "10:38",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jameis Winston pass complete to Kelvin Benjamin for 7 yards to the FlaSt 27.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "10:08",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "52"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Jameis Winston pass complete to Rashad Greene for 9 yards to the FlaSt 36 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "9:38",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "52"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Timeout FLORIDA ST, clock 9:18.",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "9:18",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jameis Winston rush for 8 yards to the FlaSt 44.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:05",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "52"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Chad Abram rush for 3 yards to the FlaSt 47 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:28",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "52"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jameis Winston pass complete to Kelvin Benjamin for 24 yards to the Aub 29 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "7:59",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "52"
+     },
+     "yards": 24
+    },
+    {
+     "text": "Devonta Freeman rush for 2 yards to the Aub 27.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:30",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "52"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jameis Winston pass incomplete to Rashad Greene.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "6:58",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jameis Winston rush for 3 yards to the Aub 24.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:40",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "52"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Roberto Aguayo 41 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 3,
+     "clock": "6:05",
+     "home": 21,
+     "away": 13,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "52"
+     },
+     "yards": 41
+    },
+    {
+     "text": "Roberto Aguayo kickoff for 40 yards returned by Jay Prosch for 3 yards, fumbled, recovered by Aub Jay Prosch at the Aub 28.",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "6:05",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "52"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 3 plays 5 yards, 01:33 auburn punt, 1:33",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "6:05",
+    "yardLine": 28,
+    "text": "AUB 28"
+   },
+   "plays": [
+    {
+     "text": "Tre Mason rush for 4 yards to the Aub 32.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:45",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Cameron Artis-Payne rush for 1 yard to the Aub 33.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:55",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Corey Grant.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:40",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Steven Clark punt for 48 yards, fair catch by Kenny Shaw at the FlaSt 19.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "4:32",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "52",
+   "description": "floridast drive: 3 plays -4 yards, 01:34 floridast fumb, 1:34",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "4:32",
+    "yardLine": 81,
+    "text": "FSU 19"
+   },
+   "plays": [
+    {
+     "text": "Devonta Freeman rush for 4 yards to the FlaSt 23.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:23",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "52"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jameis Winston pass incomplete to Kelvin Benjamin.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "3:54",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cason Beatty punt for 43 yards, returned by Chris Davis for 1 yard, fumbled, recovered by Aub Patrick Lymon at the Aub 43.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "2:58",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 14,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "52"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 4 plays 13 yards, 01:48 auburn punt, 1:48",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "2:58",
+    "yardLine": 43,
+    "text": "AUB 43"
+   },
+   "plays": [
+    {
+     "text": "Nick Marshall rush for 13 yards to the FlaSt 44 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:50",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "2"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Tre Mason rush for a loss of 2 yards to the FlaSt 46.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:35",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "2"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Nick Marshall pass complete to Quan Bray for 2 yards to the FlaSt 44.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "1:50",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Melvin Ray, broken up by Terrence Brooks.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "1:19",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Steven Clark punt for 40 yards, downed at the FlaSt 4.",
+     "type": "Punt",
+     "period": 3,
+     "clock": "1:10",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "2"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "52",
+   "description": "floridast drive: 5 plays 28 yards, 01:25 floridast punt, 1:25",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "1:10",
+    "yardLine": 96,
+    "text": "FSU 4"
+   },
+   "plays": [
+    {
+     "text": "Jameis Winston pass complete to Rashad Greene for 7 yards to the FlaSt 11.",
+     "type": "Pass Completion",
+     "period": 3,
+     "clock": "1:04",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "52"
+     },
+     "yards": 7
+    },
+    {
+     "text": "James Wilder Jr. rush for 18 yards to the FlaSt 29 for a 1ST down.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:40",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 89,
+      "yardsToEndzone": 89,
+      "team": "52"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Jameis Winston pass incomplete to Kenny Shaw, broken up by Cassanova McKinzy.",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "0:15",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Wilder Jr. rush for 3 yards to the FlaSt 32.",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:00",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "52"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jameis Winston pass incomplete to Kelvin Benjamin, broken up by Ryan Smith.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "14:55",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cason Beatty punt for 55 yards, returned by Chris Davis for 13 yards to the Aub 26.",
+     "type": "Punt",
+     "period": 4,
+     "clock": "14:45",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "52"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 4 plays 8 yards, 01:49 auburn fumb, 1:49",
+   "result": "Interception",
+   "start": {
+    "period": 4,
+    "clock": "14:45",
+    "yardLine": 26,
+    "text": "AUB 26"
+   },
+   "plays": [
+    {
+     "text": "Tre Mason rush for 7 yards to the Aub 33.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:35",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Tre Mason rush for 7 yards to the Aub 40 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:08",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Ricardo Louis rush for a loss of 6 yards to the Aub 34.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:22",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "2"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Nick Marshall pass intercepted by P.J. Williams at the FlaSt 40, returned for 4 yards to the FlaSt 44, fumbled, forced by Trovon Reed, recovered by FlaSt Lamarcus Joyner at the FlaSt 44",
+     "type": "Pass Interception",
+     "period": 4,
+     "clock": "12:56",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 16,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "2"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "52",
+   "description": "floridast drive: 5 plays 56 yards, 02:01 floridast td, 2:01",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "12:56",
+    "yardLine": 56,
+    "text": "FSU 44"
+   },
+   "plays": [
+    {
+     "text": "Jameis Winston pass complete to Devonta Freeman for 8 yards to the Aub 48.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "12:30",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "52"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Devonta Freeman rush for 16 yards to the Aub 32 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:05",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "52"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Devonta Freeman rush for no gain to the Aub 32.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:30",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jameis Winston pass complete to Kelvin Benjamin for 21 yards to the Aub 11 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "11:10",
+     "home": 21,
+     "away": 13,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "52"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Jameis Winston pass complete to Chad Abram for 11 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "10:55",
+     "home": 21,
+     "away": 19,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "52"
+     },
+     "yards": 11
+    },
+    {
+     "text": "FLORIDA ST penalty 15 yard Unsportsmanlike Conduct on Devonta Freeman accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "10:55",
+     "home": 21,
+     "away": 19,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Roberto Aguayo extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "10:55",
+     "home": 21,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Roberto Aguayo kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "10:55",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "52"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 13 plays 69 yards, 06:13 auburn fg, 6:13",
+   "result": "Field Goal Good",
+   "start": {
+    "period": 4,
+    "clock": "10:55",
+    "yardLine": 25,
+    "text": "AUB 25"
+   },
+   "plays": [
+    {
+     "text": "Nick Marshall rush for 2 yards to the Aub 27.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:35",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Nick Marshall pass complete to Ricardo Louis for 26 yards to the FlaSt 47 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "10:19",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "2"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Tre Mason rush for 2 yards to the FlaSt 45.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:45",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Tre Mason rush for 11 yards to the FlaSt 34 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:04",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "2"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Tre Mason rush for 3 yards to the FlaSt 31.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:50",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "2"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Nick Marshall rush for 7 yards to the FlaSt 24 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:15",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 69,
+      "yardsToEndzone": 31,
+      "team": "2"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Tre Mason rush for 4 yards to the FlaSt 20.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:55",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Tre Mason rush for 4 yards to the FlaSt 16.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:10",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Tre Mason rush for 4 yards to the FlaSt 12 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:42",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Tre Mason rush for 2 yards to the FlaSt 10.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:05",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "2"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Nick Marshall rush for 4 yards to the FlaSt 6.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:20",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Sammie Coates.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "4:46",
+     "home": 21,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Parkey 22 yard field goal GOOD.",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "4:42",
+     "home": 24,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "2"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "52",
+   "description": "floridast drive: 13 plays 100 yards, 00:11 floridast td, 0:11",
+   "result": "Kickoff Return Touchdown",
+   "start": {
+    "period": 0,
+    "clock": null,
+    "yardLine": 0,
+    "text": "AUB 0"
+   },
+   "plays": [
+    {
+     "text": "Cody Parkey kickoff for 65 yards returned by Levonte Whitfield for 100 yards for a TOUCHDOWN.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "4:31",
+     "home": 24,
+     "away": 26,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 100
+    },
+    {
+     "text": "Roberto Aguayo extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "4:31",
+     "home": 24,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Roberto Aguayo kickoff for 65 yards for a touchback.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "4:31",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "52"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 8 plays 75 yards, 03:12 auburn td, 3:12",
+   "result": "Rushing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "4:31",
+    "yardLine": 25,
+    "text": "AUB 25"
+   },
+   "plays": [
+    {
+     "text": "Nick Marshall rush for a loss of 2 yards to the Aub 23.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:05",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Tre Mason rush for 1 yard to the Aub 24.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:40",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "2"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Nick Marshall pass complete to Sammie Coates for 15 yards to the Aub 39 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "3:02",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "2"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Tre Mason rush for 8 yards to the Aub 47.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:50",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "2"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Tre Mason rush for 4 yards to the FlaSt 49 for a 1ST down.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:31",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "2"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Nick Marshall pass complete to Sammie Coates for 17 yards to the FlaSt 32 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "2:10",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "2"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Tre Mason rush for 37 yards for a TOUCHDOWN.",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:19",
+     "home": 30,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "2"
+     },
+     "yards": 37
+    },
+    {
+     "text": "Cody Parkey extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "1:19",
+     "home": 31,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout AUBURN, clock 1:19.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:19",
+     "home": 31,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cody Parkey kickoff for 62 yards returned by Levonte Whitfield for 17 yards to the FlaSt 20.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "1:19",
+     "home": 31,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2"
+     },
+     "yards": 17
+    }
+   ]
+  },
+  {
+   "team": "52",
+   "description": "floridast drive: 7 plays 80 yards, 01:06 floridast td, 1:06",
+   "result": "Passing Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "1:19",
+    "yardLine": 80,
+    "text": "FSU 20"
+   },
+   "plays": [
+    {
+     "text": "Jameis Winston pass complete to Rashad Greene for 8 yards to the FlaSt 28.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "1:05",
+     "home": 31,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "52"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Jameis Winston pass complete to Rashad Greene for 49 yards to the Aub 23 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:56",
+     "home": 31,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "52"
+     },
+     "yards": 49
+    },
+    {
+     "text": "Jameis Winston pass complete to Devonta Freeman for 6 yards to the Aub 17.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:46",
+     "home": 31,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "52"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout FLORIDA ST, clock 0:46.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:46",
+     "home": 31,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jameis Winston pass complete to Kenny Shaw for 5 yards to the Aub 12 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:43",
+     "home": 31,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "52"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jameis Winston pass incomplete to Rashad Greene.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:27",
+     "home": 31,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jameis Winston pass complete to Devonta Freeman for 7 yards to the Aub 5.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:21",
+     "home": 31,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 12,
+      "yardsToEndzone": 12,
+      "team": "52"
+     },
+     "yards": 7
+    },
+    {
+     "text": "FLORIDA ST penalty 5 yard Delay of Game accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:21",
+     "home": 31,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "AUBURN penalty 8 yard Pass Interference on Chris Davis accepted, no play.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:17",
+     "home": 31,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jameis Winston pass complete to Kelvin Benjamin for 2 yards for a TOUCHDOWN.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:13",
+     "home": 31,
+     "away": 33,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "52"
+     },
+     "yards": 2
+    },
+    {
+     "text": "FLORIDA ST penalty 5 yard False Start on Josue Matias accepted.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:13",
+     "home": 31,
+     "away": 33,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Roberto Aguayo extra point GOOD.",
+     "type": "Extra Point Good",
+     "period": 4,
+     "clock": "0:13",
+     "home": 31,
+     "away": 34,
+     "scoring": true,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "52"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Roberto Aguayo kickoff for 65 yards returned by Chris Davis for 17 yards to the Aub 17.",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:13",
+     "home": 31,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": -1,
+      "distance": -1,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "52"
+     },
+     "yards": 17
+    }
+   ]
+  },
+  {
+   "team": "2",
+   "description": "auburn drive: 2 plays 33 yards, 00:13 auburn end half, 0:13",
+   "result": "End of Half",
+   "start": {
+    "period": 4,
+    "clock": "0:13",
+    "yardLine": 16,
+    "text": "AUB 16"
+   },
+   "plays": [
+    {
+     "text": "Timeout AUBURN, clock 0:09.",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:09",
+     "home": 31,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass incomplete to Ricardo Louis.",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:03",
+     "home": 31,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "2"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Marshall pass complete to C.J. Uzomah for 2 yards, lateral to Quan Bray for a loss of 10 yards, lateral to Nick Marshall for a loss of 2 yards, lateral to Tre Mason for 30 yards, to the Aub 37 for a 1ST down.",
+     "type": "Pass Completion",
+     "period": 4,
+     "clock": "0:00",
+     "home": 31,
+     "away": 34,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "2"
+     },
+     "yards": 5
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "52": [],
+  "2": []
+ }
+}

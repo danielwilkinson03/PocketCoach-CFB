@@ -1,0 +1,5848 @@
+{
+ "id": "rocky_top_2022",
+ "event": "401403921",
+ "date": "2022-10-15T19:30Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "2633",
+   "homeAway": "home",
+   "score": "52",
+   "team": "Tennessee Volunteers"
+  },
+  {
+   "id": "333",
+   "homeAway": "away",
+   "score": "49",
+   "team": "Alabama Crimson Tide"
+  }
+ ],
+ "venue": "Neyland Stadium",
+ "attendance": 101915,
+ "boxscore": [
+  {
+   "team": {
+    "id": "333",
+    "uid": "s:20~l:23~t:333",
+    "slug": "alabama-crimson-tide",
+    "location": "Alabama",
+    "name": "Crimson Tide",
+    "abbreviation": "ALA",
+    "displayName": "Alabama Crimson Tide",
+    "shortDisplayName": "Alabama",
+    "color": "690014",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Alabama Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4685720",
+        "uid": "s:20~l:23~a:4685720",
+        "guid": "975cc6da-01e5-3dcc-8a1a-1c9ecdb27d58",
+        "firstName": "Bryce",
+        "lastName": "Young",
+        "displayName": "Bryce Young",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685720/bryce-young",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685720.png",
+         "alt": "Bryce Young"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "35/52",
+        "455",
+        "8.8",
+        "2",
+        "0",
+        "87.9"
+       ]
+      }
+     ],
+     "totals": [
+      "35/52",
+      "455",
+      "8.8",
+      "2",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Alabama Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4429795",
+        "uid": "s:20~l:23~a:4429795",
+        "guid": "d85aed19-e3b8-3788-935e-55f636ad86e9",
+        "firstName": "Jahmyr",
+        "lastName": "Gibbs",
+        "displayName": "Jahmyr Gibbs",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429795/jahmyr-gibbs",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429795.png",
+         "alt": "Jahmyr Gibbs"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "24",
+        "103",
+        "4.3",
+        "3",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429001",
+        "uid": "s:20~l:23~a:4429001",
+        "guid": "6e9412d1-26ce-3206-ae3d-ba750b6031d7",
+        "firstName": "Jase",
+        "lastName": "McClellan",
+        "displayName": "Jase McClellan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429001/jase-mcclellan",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429001.png",
+         "alt": "Jase McClellan"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "3",
+        "15",
+        "5.0",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685720",
+        "uid": "s:20~l:23~a:4685720",
+        "guid": "975cc6da-01e5-3dcc-8a1a-1c9ecdb27d58",
+        "firstName": "Bryce",
+        "lastName": "Young",
+        "displayName": "Bryce Young",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685720/bryce-young",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685720.png",
+         "alt": "Bryce Young"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "4",
+        "-4",
+        "-1.0",
+        "0",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "31",
+      "114",
+      "3.7",
+      "3",
+      "26"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Alabama Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4372026",
+        "uid": "s:20~l:23~a:4372026",
+        "guid": "dd9918dd-49b6-b271-d4fe-5a188f521f5e",
+        "firstName": "Cameron",
+        "lastName": "Latu",
+        "displayName": "Cameron Latu",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4372026/cameron-latu",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4372026.png",
+         "alt": "Cameron Latu"
+        },
+        "jersey": "81"
+       },
+       "stats": [
+        "6",
+        "90",
+        "15.0",
+        "1",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431506",
+        "uid": "s:20~l:23~a:4431506",
+        "guid": "b358dae2-8c48-3a91-b456-45e743e433c2",
+        "firstName": "Ja'Corey",
+        "lastName": "Brooks",
+        "displayName": "Ja'Corey Brooks",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431506/jacorey-brooks",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431506.png",
+         "alt": "Ja'Corey Brooks"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "6",
+        "79",
+        "13.2",
+        "1",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4869965",
+        "uid": "s:20~l:23~a:4869965",
+        "guid": "56cd778c-fbca-37de-91d3-3d063919dfa7",
+        "firstName": "Kobe",
+        "lastName": "Prentice",
+        "displayName": "Kobe Prentice",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4869965/kobe-prentice",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4869965.png",
+         "alt": "Kobe Prentice"
+        },
+        "jersey": "80"
+       },
+       "stats": [
+        "9",
+        "66",
+        "7.3",
+        "0",
+        "14"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429033",
+        "uid": "s:20~l:23~a:4429033",
+        "guid": "1f749dad-873b-3be5-a269-240754a232a3",
+        "firstName": "Jermaine",
+        "lastName": "Burton",
+        "displayName": "Jermaine Burton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429033/jermaine-burton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429033.png",
+         "alt": "Jermaine Burton"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "2",
+        "49",
+        "24.5",
+        "0",
+        "36"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429795",
+        "uid": "s:20~l:23~a:4429795",
+        "guid": "d85aed19-e3b8-3788-935e-55f636ad86e9",
+        "firstName": "Jahmyr",
+        "lastName": "Gibbs",
+        "displayName": "Jahmyr Gibbs",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429795/jahmyr-gibbs",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429795.png",
+         "alt": "Jahmyr Gibbs"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "5",
+        "48",
+        "9.6",
+        "0",
+        "30"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432694",
+        "uid": "s:20~l:23~a:4432694",
+        "guid": "ae95d8de-d248-31b8-808c-3360b7a42c1c",
+        "firstName": "JoJo",
+        "lastName": "Earle",
+        "displayName": "JoJo Earle",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432694/jojo-earle",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432694.png",
+         "alt": "JoJo Earle"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "1",
+        "42",
+        "42.0",
+        "0",
+        "42"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4808839",
+        "uid": "s:20~l:23~a:4808839",
+        "guid": "5b3ecef9-96f9-36c1-bcba-5f9452c45c81",
+        "firstName": "Isaiah",
+        "lastName": "Bond",
+        "displayName": "Isaiah Bond",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4808839/isaiah-bond",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4808839.png",
+         "alt": "Isaiah Bond"
+        },
+        "jersey": "17"
+       },
+       "stats": [
+        "2",
+        "39",
+        "19.5",
+        "0",
+        "33"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429001",
+        "uid": "s:20~l:23~a:4429001",
+        "guid": "6e9412d1-26ce-3206-ae3d-ba750b6031d7",
+        "firstName": "Jase",
+        "lastName": "McClellan",
+        "displayName": "Jase McClellan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429001/jase-mcclellan",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429001.png",
+         "alt": "Jase McClellan"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "3",
+        "22",
+        "7.3",
+        "0",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429172",
+        "uid": "s:20~l:23~a:4429172",
+        "guid": "159011ba-929a-392b-8208-5e6e650ccbfb",
+        "firstName": "Traeshon",
+        "lastName": "Holden",
+        "displayName": "Traeshon Holden",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429172/traeshon-holden",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429172.png",
+         "alt": "Traeshon Holden"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "1",
+        "20",
+        "20.0",
+        "0",
+        "20"
+       ]
+      }
+     ],
+     "totals": [
+      "35",
+      "455",
+      "13.0",
+      "2",
+      "42"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Alabama Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4692048",
+        "uid": "s:20~l:23~a:4692048",
+        "guid": "1c64793d-b913-3c3a-ab78-96eee44a61dd",
+        "firstName": "Que",
+        "lastName": "Robinson",
+        "displayName": "Que Robinson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4692048/que-robinson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4692048.png",
+         "alt": "Que Robinson"
+        },
+        "jersey": "34"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-5154",
+        "uid": "s:20~l:23~a:-5154",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4565190",
+        "uid": "s:20~l:23~a:4565190",
+        "guid": "ee4eb8c5-cf14-3935-8714-40fdac7f15b5",
+        "firstName": "Dallas",
+        "lastName": "Turner",
+        "displayName": "Dallas Turner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4565190/dallas-turner",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4565190.png",
+         "alt": "Dallas Turner"
+        },
+        "jersey": "15"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "1",
+      "1"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Alabama Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4567111",
+        "uid": "s:20~l:23~a:4567111",
+        "guid": "a4901d84-4eca-fbea-0990-5512b2d373aa",
+        "firstName": "DeMarcco",
+        "lastName": "Hellams",
+        "displayName": "DeMarcco Hellams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567111/demarcco-hellams",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567111.png",
+         "alt": "DeMarcco Hellams"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Alabama Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4429795",
+        "uid": "s:20~l:23~a:4429795",
+        "guid": "d85aed19-e3b8-3788-935e-55f636ad86e9",
+        "firstName": "Jahmyr",
+        "lastName": "Gibbs",
+        "displayName": "Jahmyr Gibbs",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429795/jahmyr-gibbs",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429795.png",
+         "alt": "Jahmyr Gibbs"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "3",
+        "52",
+        "17.3",
+        "28",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431506",
+        "uid": "s:20~l:23~a:4431506",
+        "guid": "b358dae2-8c48-3a91-b456-45e743e433c2",
+        "firstName": "Ja'Corey",
+        "lastName": "Brooks",
+        "displayName": "Ja'Corey Brooks",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431506/jacorey-brooks",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431506.png",
+         "alt": "Ja'Corey Brooks"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "4",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "56",
+      "14.0",
+      "28",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Alabama Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4692048",
+        "uid": "s:20~l:23~a:4692048",
+        "guid": "1c64793d-b913-3c3a-ab78-96eee44a61dd",
+        "firstName": "Que",
+        "lastName": "Robinson",
+        "displayName": "Que Robinson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4692048/que-robinson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4692048.png",
+         "alt": "Que Robinson"
+        },
+        "jersey": "34"
+       },
+       "stats": [
+        "1",
+        "3",
+        "3.0",
+        "3",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "3",
+      "3.0",
+      "3",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Alabama Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4567104",
+        "uid": "s:20~l:23~a:4567104",
+        "guid": "229138f2-77bf-0282-5028-c54609dd6e49",
+        "firstName": "Will",
+        "lastName": "Reichard",
+        "displayName": "Will Reichard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567104/will-reichard",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567104.png",
+         "alt": "Will Reichard"
+        },
+        "jersey": "16"
+       },
+       "stats": [
+        "2/3",
+        "66.7",
+        "43",
+        "5/5",
+        "11"
+       ]
+      }
+     ],
+     "totals": [
+      "2/3",
+      "66.7",
+      "43",
+      "5/5",
+      "11"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Alabama Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4880048",
+        "uid": "s:20~l:23~a:4880048",
+        "guid": "9226c0c7-1466-392e-99a2-fcc5f9a68391",
+        "firstName": "James",
+        "lastName": "Burnip",
+        "displayName": "James Burnip",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4880048/james-burnip",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4880048.png",
+         "alt": "James Burnip"
+        },
+        "jersey": "86"
+       },
+       "stats": [
+        "3",
+        "115",
+        "38.3",
+        "0",
+        "1",
+        "48"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "115",
+      "38.3",
+      "0",
+      "1",
+      "48"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "2633",
+    "uid": "s:20~l:23~t:2633",
+    "slug": "tennessee-volunteers",
+    "location": "Tennessee",
+    "name": "Volunteers",
+    "abbreviation": "TENN",
+    "displayName": "Tennessee Volunteers",
+    "shortDisplayName": "Tennessee",
+    "color": "EE9627",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2633.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Tennessee Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4240858",
+        "uid": "s:20~l:23~a:4240858",
+        "guid": "d1f61296-d207-4931-0513-c2d12b386356",
+        "firstName": "Hendon",
+        "lastName": "Hooker",
+        "displayName": "Hendon Hooker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4240858/hendon-hooker",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4240858.png",
+         "alt": "Hendon Hooker"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "21/30",
+        "385",
+        "12.8",
+        "5",
+        "1",
+        "94.0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4360698",
+        "uid": "s:20~l:23~a:4360698",
+        "guid": "874bf8b4-e29a-45ac-3deb-a36404104c8a",
+        "firstName": "Joe",
+        "lastName": "Milton III",
+        "displayName": "Joe Milton III",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4360698/joe-milton-iii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4360698.png",
+         "alt": "Joe Milton III"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "0/1",
+        "0",
+        "0.0",
+        "0",
+        "0",
+        "61.8"
+       ]
+      }
+     ],
+     "totals": [
+      "21/31",
+      "385",
+      "12.4",
+      "5",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Tennessee Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4682745",
+        "uid": "s:20~l:23~a:4682745",
+        "guid": "3d605ae2-3f59-3250-8fe2-b2df5d9d64c4",
+        "firstName": "Jaylen",
+        "lastName": "Wright",
+        "displayName": "Jaylen Wright",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4682745/jaylen-wright",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4682745.png",
+         "alt": "Jaylen Wright"
+        },
+        "jersey": "20"
+       },
+       "stats": [
+        "12",
+        "71",
+        "5.9",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4240858",
+        "uid": "s:20~l:23~a:4240858",
+        "guid": "d1f61296-d207-4931-0513-c2d12b386356",
+        "firstName": "Hendon",
+        "lastName": "Hooker",
+        "displayName": "Hendon Hooker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4240858/hendon-hooker",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4240858.png",
+         "alt": "Hendon Hooker"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "14",
+        "56",
+        "4.0",
+        "0",
+        "20"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432545",
+        "uid": "s:20~l:23~a:4432545",
+        "guid": "eb42a926-fd44-3800-b3b8-dc821faf76e0",
+        "firstName": "Jabari",
+        "lastName": "Small",
+        "displayName": "Jabari Small",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432545/jabari-small",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432545.png",
+         "alt": "Jabari Small"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "12",
+        "53",
+        "4.4",
+        "1",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4242442",
+        "uid": "s:20~l:23~a:4242442",
+        "guid": "87a03b26-921c-db7a-ed6e-6d27d5a45fcd",
+        "firstName": "Princeton",
+        "lastName": "Fant",
+        "displayName": "Princeton Fant",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4242442/princeton-fant",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4242442.png",
+         "alt": "Princeton Fant"
+        },
+        "jersey": "88"
+       },
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "1",
+        "2"
+       ]
+      }
+     ],
+     "totals": [
+      "39",
+      "182",
+      "4.7",
+      "2",
+      "20"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Tennessee Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4692590",
+        "uid": "s:20~l:23~a:4692590",
+        "guid": "c887c67f-ea67-30a9-970c-f19f22e6670d",
+        "firstName": "Jalin",
+        "lastName": "Hyatt",
+        "displayName": "Jalin Hyatt",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4692590/jalin-hyatt",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4692590.png",
+         "alt": "Jalin Hyatt"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "6",
+        "207",
+        "34.5",
+        "5",
+        "78"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426399",
+        "uid": "s:20~l:23~a:4426399",
+        "guid": "6c15af63-192c-2a4b-b17d-d9b6dfe2a347",
+        "firstName": "Ramel",
+        "lastName": "Keyton",
+        "displayName": "Ramel Keyton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426399/ramel-keyton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426399.png",
+         "alt": "Ramel Keyton"
+        },
+        "jersey": "80"
+       },
+       "stats": [
+        "5",
+        "78",
+        "15.6",
+        "0",
+        "31"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4426337",
+        "uid": "s:20~l:23~a:4426337",
+        "guid": "4070875f-f5ec-c02b-e88f-beba5a9bddb3",
+        "firstName": "Bru",
+        "lastName": "McCoy",
+        "displayName": "Bru McCoy",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4426337/bru-mccoy",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4426337.png",
+         "alt": "Bru McCoy"
+        },
+        "jersey": "15"
+       },
+       "stats": [
+        "2",
+        "38",
+        "19.0",
+        "0",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4242442",
+        "uid": "s:20~l:23~a:4242442",
+        "guid": "87a03b26-921c-db7a-ed6e-6d27d5a45fcd",
+        "firstName": "Princeton",
+        "lastName": "Fant",
+        "displayName": "Princeton Fant",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4242442/princeton-fant",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4242442.png",
+         "alt": "Princeton Fant"
+        },
+        "jersey": "88"
+       },
+       "stats": [
+        "3",
+        "24",
+        "8.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432545",
+        "uid": "s:20~l:23~a:4432545",
+        "guid": "eb42a926-fd44-3800-b3b8-dc821faf76e0",
+        "firstName": "Jabari",
+        "lastName": "Small",
+        "displayName": "Jabari Small",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432545/jabari-small",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432545.png",
+         "alt": "Jabari Small"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "2",
+        "20",
+        "10.0",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4369864",
+        "uid": "s:20~l:23~a:4369864",
+        "guid": "62e32659-209e-b7bb-f49d-370b966a1582",
+        "firstName": "Jacob",
+        "lastName": "Warren",
+        "displayName": "Jacob Warren",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4369864/jacob-warren",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4369864.png",
+         "alt": "Jacob Warren"
+        },
+        "jersey": "87"
+       },
+       "stats": [
+        "2",
+        "13",
+        "6.5",
+        "0",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4682745",
+        "uid": "s:20~l:23~a:4682745",
+        "guid": "3d605ae2-3f59-3250-8fe2-b2df5d9d64c4",
+        "firstName": "Jaylen",
+        "lastName": "Wright",
+        "displayName": "Jaylen Wright",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4682745/jaylen-wright",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4682745.png",
+         "alt": "Jaylen Wright"
+        },
+        "jersey": "20"
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "0",
+        "5"
+       ]
+      }
+     ],
+     "totals": [
+      "21",
+      "385",
+      "18.3",
+      "5",
+      "78"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Tennessee Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4240858",
+        "uid": "s:20~l:23~a:4240858",
+        "guid": "d1f61296-d207-4931-0513-c2d12b386356",
+        "firstName": "Hendon",
+        "lastName": "Hooker",
+        "displayName": "Hendon Hooker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4240858/hendon-hooker",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4240858.png",
+         "alt": "Hendon Hooker"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4698882",
+        "uid": "s:20~l:23~a:4698882",
+        "guid": "cfe9c764-3a0f-370d-9bfe-4726a54bf268",
+        "firstName": "Christian",
+        "lastName": "Charles",
+        "displayName": "Christian Charles",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4698882/christian-charles",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4698882.png",
+         "alt": "Christian Charles"
+        },
+        "jersey": "14"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "1",
+      "1"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Tennessee Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Tennessee Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4431142",
+        "uid": "s:20~l:23~a:4431142",
+        "guid": "8398539e-b945-3a19-84d5-2e2e28353083",
+        "firstName": "Jimmy",
+        "lastName": "Holiday",
+        "displayName": "Jimmy Holiday",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431142/jimmy-holiday",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431142.png",
+         "alt": "Jimmy Holiday"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "1",
+        "10",
+        "10.0",
+        "10",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "10",
+      "10.0",
+      "10",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Tennessee Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "5081362",
+        "uid": "s:20~l:23~a:5081362",
+        "guid": "b72de6b5-02f0-39ba-89e7-a66ddbe98687",
+        "firstName": "Dee",
+        "lastName": "Williams",
+        "displayName": "Dee Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5081362/dee-williams",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5081362.png",
+         "alt": "Dee Williams"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "1",
+        "12",
+        "12.0",
+        "12",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "12",
+      "12.0",
+      "12",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Tennessee Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4259641",
+        "uid": "s:20~l:23~a:4259641",
+        "guid": "5e4ab2e0-c279-c653-ce14-e2a879531474",
+        "firstName": "Chase",
+        "lastName": "McGrath",
+        "displayName": "Chase McGrath",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4259641/chase-mcgrath",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4259641.png",
+         "alt": "Chase McGrath"
+        },
+        "jersey": "40"
+       },
+       "stats": [
+        "1/1",
+        "100.0",
+        "40",
+        "5/6",
+        "8"
+       ]
+      }
+     ],
+     "totals": [
+      "1/1",
+      "100.0",
+      "40",
+      "5/6",
+      "8"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Tennessee Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4369847",
+        "uid": "s:20~l:23~a:4369847",
+        "guid": "5cb265f5-8a75-6a2e-c53f-7622b8350ed0",
+        "firstName": "Paxton",
+        "lastName": "Brooks",
+        "displayName": "Paxton Brooks",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4369847/paxton-brooks",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4369847.png",
+         "alt": "Paxton Brooks"
+        },
+        "jersey": "37"
+       },
+       "stats": [
+        "1",
+        "31",
+        "31.0",
+        "0",
+        "0",
+        "31"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "31",
+      "31.0",
+      "0",
+      "0",
+      "31"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "333",
+   "description": "5 plays, 12 yards, 2:44",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 92,
+    "text": "ALA 8"
+   },
+   "plays": [
+    {
+     "text": "Paxton Brooks kickoff for 54 yds , Ja'Corey Brooks return for 4 yds to the Alab 39 ALABAMA Penalty, Illegal Block (7 Yards) to the Alab 8",
+     "type": "Kickoff Return (Offense)",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 65,
+      "team": "2633"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Bryce Young pass complete to Ja'Corey Brooks for 2 yds to the Alab 10",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:56",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 92,
+      "yardsToEndzone": 92,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Bryce Young pass complete to Cameron Latu for 10 yds to the Alab 20 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:19",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 90,
+      "yardsToEndzone": 90,
+      "team": "333"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Jahmyr Gibbs run for no gain to the Alab 20",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:51",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jahmyr Gibbs run for no gain to the Alab 20",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass incomplete to Cameron Latu",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "12:35",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Burnip punt for 48 yds , Dee Williams returns for 12 yds to the Tenn 44",
+     "type": "Punt",
+     "period": 1,
+     "clock": "12:16",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 12
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "7 plays, 56 yards, 1:58",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "12:16",
+    "yardLine": 44,
+    "text": "TENN 44"
+   },
+   "plays": [
+    {
+     "text": "Hendon Hooker pass complete to Bru McCoy for 11 yds to the Alab 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "12:16",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "2633"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Hendon Hooker run for 20 yds to the Alab 25 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 45,
+      "team": "2633"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Jabari Small run for 5 yds to the Alab 20",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:36",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2633"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jabari Small run for no gain to the Alab 20",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:14",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hendon Hooker pass complete to Jacob Warren for 12 yds to the Alab 8 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "10:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "2633"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Jabari Small run for 7 yds to the Alab 1",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:37",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "2633"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Jabari Small 1 Yd Run (Chase McGrath Kick)",
+     "type": "Rushing Touchdown",
+     "period": 1,
+     "clock": "10:18",
+     "home": 7,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "2633"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "8 plays, 71 yards, 2:19",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "10:18",
+    "yardLine": 71,
+    "text": "ALA 29"
+   },
+   "plays": [
+    {
+     "text": "Paxton Brooks kickoff for 64 yds , Jahmyr Gibbs return for 28 yds to the Alab 29",
+     "type": "Kickoff Return (Offense)",
+     "period": 1,
+     "clock": "10:18",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2633"
+     },
+     "yards": 28
+    },
+    {
+     "text": "Jahmyr Gibbs run for 4 yds to the Alab 33",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:11",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Bryce Young pass incomplete to Ja'Corey Brooks",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "10:06",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass complete to Ja'Corey Brooks for 27 yds to the Tenn 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "10:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "333"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Bryce Young pass complete to Jase McClellan for a loss of 1 yard to the Tenn 41",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "9:40",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jahmyr Gibbs run for 2 yds to the Tenn 39 ALABAMA Penalty, Offensive Holding (Tyler Steen) to the Tenn 49",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:08",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 39,
+      "yardsToEndzone": 41,
+      "team": "333"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Bryce Young pass complete to Isaiah Bond for 33 yds to the Tenn 16 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "8:40",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 19,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "333"
+     },
+     "yards": 33
+    },
+    {
+     "text": "Bryce Young pass complete to Kobe Prentice for 8 yds to the Tenn 8",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "8:16",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Jahmyr Gibbs 8 Yd Run (Will Reichard Kick)",
+     "type": "Rushing Touchdown",
+     "period": 1,
+     "clock": "7:59",
+     "home": 7,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "333"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "5 plays, 75 yards, 1:16",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "7:59",
+    "yardLine": 25,
+    "text": "TENN 25"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "7:59",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hendon Hooker pass incomplete to Jalin Hyatt",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "7:59",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hendon Hooker run for 2 yds to the Tenn 27",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:52",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2633"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Hooker, Hendon pass incomplete to Keyton, Ramel, PENALTY ALABAMA pass interference (Arnold, Terrion) 15 yards to the TENNESSEE42, NO PLAY, 1ST DOWN TENNESSEE.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "7:33",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "2633"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Hendon Hooker pass complete to Ramel Keyton for 11 yds to the Alab 47 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "7:26",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "2633"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Jaylen Wright run for 11 yds to the Alab 36 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:13",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "2633"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Jalin Hyatt 36 Yd pass from Hendon Hooker (Chase McGrath Kick)",
+     "type": "Passing Touchdown",
+     "period": 1,
+     "clock": "6:43",
+     "home": 14,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "2633"
+     },
+     "yards": 36
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, -12 yards, 1:42",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "6:43",
+    "yardLine": 86,
+    "text": "ALA 14"
+   },
+   "plays": [
+    {
+     "text": "Paxton Brooks kickoff for 51 yds , Jahmyr Gibbs return for 10 yds to the Alab 45 ALABAMA Penalty, Offensive Holding (10 Yards) to the Alab 14",
+     "type": "Kickoff Return (Offense)",
+     "period": 1,
+     "clock": "6:43",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 76,
+      "yardsToEndzone": 65,
+      "team": "2633"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Young, Bryce pass complete to Brooks, Ja'Corey for 28 yards to the ALABAMA42, PENALTY ALABAMA holding (McClellan, Jase) 7 yards to the ALABAMA7, NO PLAY.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "6:39",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 86,
+      "yardsToEndzone": 86,
+      "team": "333"
+     },
+     "yards": -7
+    },
+    {
+     "text": "ALABAMA Penalty, False Start (Jahmyr Gibbs) to the Alab 4",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "6:03",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 17,
+      "yardLine": 93,
+      "yardsToEndzone": 93,
+      "team": "333"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Bryce Young pass incomplete to Traeshon Holden",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:43",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 20,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass incomplete to Ja'Corey Brooks",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:39",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 20,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "ALABAMA Penalty, Delay of Game (-2 Yards) to the Alab 2",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "5:30",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 20,
+      "yardLine": 96,
+      "yardsToEndzone": 96,
+      "team": "333"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Bryce Young pass incomplete to Jahmyr Gibbs",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:18",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 22,
+      "yardLine": 98,
+      "yardsToEndzone": 98,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Burnip punt for 33 yds, downed at the Alab 35",
+     "type": "Punt",
+     "period": 1,
+     "clock": "5:01",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 22,
+      "yardLine": 98,
+      "yardsToEndzone": 98,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "4 plays, 35 yards, 1:02",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "5:01",
+    "yardLine": 65,
+    "text": "ALA 35"
+   },
+   "plays": [
+    {
+     "text": "Hendon Hooker pass complete to Ramel Keyton for 16 yds to the Alab 19 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "5:01",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "2633"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Jaylen Wright run for 5 yds to the Alab 14",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:42",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "2633"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jaylen Wright run for 3 yds to the Alab 11",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:24",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 86,
+      "yardsToEndzone": 14,
+      "team": "2633"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jalin Hyatt 11 Yd pass from Hendon Hooker (Chase McGrath Kick)",
+     "type": "Passing Touchdown",
+     "period": 1,
+     "clock": "3:59",
+     "home": 21,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "2633"
+     },
+     "yards": 11
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "12 plays, 73 yards, 4:52",
+   "result": "Field Goal",
+   "start": {
+    "period": 1,
+    "clock": "3:59",
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Paxton Brooks kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "3:59",
+     "home": 21,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jahmyr Gibbs run for 2 yds to the Alab 27",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:59",
+     "home": 21,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Young, Bryce pass incomplete to Prentice, Kobe, PENALTY TENNESSEE holding (McDonald, Tamarion) 10 yards to the ALABAMA37, NO PLAY, 1ST DOWN ALABAMA.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "3:16",
+     "home": 21,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "333"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Jahmyr Gibbs run for 9 yds to the Alab 46",
+     "type": "Rush",
+     "period": 1,
+     "clock": "3:08",
+     "home": 21,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jahmyr Gibbs run for 3 yds to the Alab 49 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:42",
+     "home": 21,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Bryce Young pass incomplete to Jahmyr Gibbs",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "2:07",
+     "home": 21,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass complete to Cameron Latu for 17 yds to the Tenn 34 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "1:51",
+     "home": 21,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "333"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Bryce Young pass complete to Kobe Prentice for 5 yds to the Tenn 29",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "1:19",
+     "home": 21,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 34,
+      "yardsToEndzone": 34,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Bryce Young pass complete to Jahmyr Gibbs for 6 yds to the Tenn 23 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "0:53",
+     "home": 21,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Jahmyr Gibbs run for 15 yds to the Tenn 8 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:33",
+     "home": 21,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "333"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Jahmyr Gibbs run for 5 yds to the Tenn 3",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:07",
+     "home": 21,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 21,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 8,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jahmyr Gibbs run for 1 yd to the Tenn 2",
+     "type": "Rush",
+     "period": 2,
+     "clock": "15:00",
+     "home": 21,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 3,
+      "yardsToEndzone": 3,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Bryce Young pass incomplete to Ja'Corey Brooks",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "14:16",
+     "home": 21,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Reichard 21 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "14:07",
+     "home": 21,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "333"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "3 plays, 7 yards, 1:25",
+   "result": "Fumble",
+   "start": {
+    "period": 2,
+    "clock": "14:07",
+    "yardLine": 25,
+    "text": "TENN 25"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "14:07",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jaylen Wright run for no gain to the Tenn 25",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:07",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hendon Hooker pass incomplete to Bru McCoy",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "13:42",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hendon Hooker pass complete to Princeton Fant for 7 yds to the Tenn 32",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "13:38",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2633"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Paxton Brooks punt for 31 yds , Quandarrius Robinson returns for 3 yds to the Alab 40 Quandarrius Robinson fumbled, recovered by Tenn Christian Charles",
+     "type": "Punt",
+     "period": 2,
+     "clock": "12:42",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "2633"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "3 plays, 40 yards, 1:01",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "12:42",
+    "yardLine": 60,
+    "text": "ALA 40"
+   },
+   "plays": [
+    {
+     "text": "Hendon Hooker pass complete to Ramel Keyton for 31 yds to the Alab 9 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "12:42",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "2633"
+     },
+     "yards": 31
+    },
+    {
+     "text": "Jabari Small run for 7 yds to the Alab 2",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:26",
+     "home": 21,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "2633"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Princeton Fant 2 Yd Run (Chase McGrath Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "11:41",
+     "home": 28,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "2633"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "10 plays, 84 yards, 4:55",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "11:41",
+    "yardLine": 84,
+    "text": "ALA 16"
+   },
+   "plays": [
+    {
+     "text": "Paxton Brooks kickoff for 63 yds , Jahmyr Gibbs return for 14 yds to the Alab 16",
+     "type": "Kickoff Return (Offense)",
+     "period": 2,
+     "clock": "11:41",
+     "home": 28,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2633"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Jahmyr Gibbs run for 4 yds to the Alab 20",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:35",
+     "home": 28,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Bryce Young pass complete to Jase McClellan for 18 yds to the Alab 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "11:00",
+     "home": 28,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Jase McClellan run for 11 yds to the Alab 49 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:38",
+     "home": 28,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "333"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Bryce Young pass complete to Jase McClellan for 5 yds to the Tenn 46",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:17",
+     "home": 28,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "333"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jase McClellan run for 1 yd to the Tenn 45",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:51",
+     "home": 28,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jahmyr Gibbs run for 8 yds to the Tenn 37 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:04",
+     "home": 28,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 45,
+      "yardsToEndzone": 45,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Bryce Young pass complete to Ja'Corey Brooks for 12 yds to the Tenn 25 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "8:38",
+     "home": 28,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "333"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Bryce Young pass complete to Cameron Latu for 12 yds to the Tenn 13 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "8:05",
+     "home": 28,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Jahmyr Gibbs run for 6 yds to the Tenn 7",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:39",
+     "home": 28,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Ja'Corey Brooks 7 Yd pass from Bryce Young (Will Reichard Kick)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "6:46",
+     "home": 28,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "333"
+     },
+     "yards": 7
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "9 plays, 40 yards, 4:02",
+   "result": "Downs",
+   "start": {
+    "period": 2,
+    "clock": "6:46",
+    "yardLine": 25,
+    "text": "TENN 25"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "6:46",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hendon Hooker run for 8 yds to the Tenn 33",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:46",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2633"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Jabari Small run for 4 yds to the Tenn 37 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:26",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "2633"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Hooker, Hendon pass incomplete to McCoy, Bru, PENALTY ALABAMA pass interference (Branch, Brian) 12 yards to the TENNESSEE49, NO PLAY, 1ST DOWN TENNESSEE.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "6:11",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "2633"
+     },
+     "yards": 12
+    },
+    {
+     "text": "TENNESSEE Penalty, False Start (Gerald Mincey) to the Tenn 44",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "6:04",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "2633"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Hendon Hooker pass incomplete to Jabari Small",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "6:04",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hooker, Hendon pass complete to Warren, Jacob for 6 yards to the 50 yardline, PENALTY ALABAMA offside (Young, Byron) 5 yards to the TENNESSEE49, NO PLAY.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "5:57",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "2633"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Hendon Hooker pass complete to Jabari Small for 9 yds to the Alab 42",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "5:38",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "2633"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Hendon Hooker run for 3 yds to the Alab 39 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:24",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "2633"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Hendon Hooker sacked by DJ Dale for a loss of 7 yards to the Alab 46",
+     "type": "Sack",
+     "period": 2,
+     "clock": "4:46",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "2633"
+     },
+     "yards": -7
+    },
+    {
+     "text": "Hendon Hooker pass complete to Jaylen Wright for 5 yds to the Alab 41",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "4:11",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "2633"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Hendon Hooker run for 6 yds to the Alab 35",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:39",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "2633"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout TENNESSEE, clock 02:47",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "2:47",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hendon Hooker pass incomplete to Ramel Keyton",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "2:44",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "2633"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "7 plays, 39 yards, 2:08",
+   "result": "Field Goal",
+   "start": {
+    "period": 2,
+    "clock": "2:44",
+    "yardLine": 65,
+    "text": "ALA 35"
+   },
+   "plays": [
+    {
+     "text": "Bryce Young pass complete to Kobe Prentice for 3 yds to the Alab 39",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:44",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Bryce Young pass complete to Kobe Prentice for 14 yds to the Tenn 47 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:14",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "333"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Bryce Young pass complete to Cameron Latu for 27 yds to the Tenn 20 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:45",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "333"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Bryce Young pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:38",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jahmyr Gibbs run for a loss of 5 yards to the Tenn 25",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:28",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Bryce Young pass incomplete to Jermaine Burton",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:48",
+     "home": 28,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Reichard 43 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "0:36",
+     "home": 28,
+     "away": 20,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "333"
+     },
+     "yards": 43
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "4 plays, 21 yards, 0:36",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:36",
+    "yardLine": 25,
+    "text": "TENN 25"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "0:36",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hendon Hooker pass complete to Princeton Fant for 8 yds to the Tenn 33",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:36",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2633"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Hendon Hooker run for 4 yds to the Tenn 37 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:22",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "2633"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Hendon Hooker pass complete to Princeton Fant for 9 yds to the Tenn 46",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:11",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "2633"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Timeout TENNESSEE, clock 00:03",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:03",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Joe Milton III pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:03",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 54,
+      "team": "2633"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "8 plays, 34 yards, 2:47",
+   "result": "Downs",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 25,
+    "text": "TENN 25"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hendon Hooker pass incomplete to Jacob Warren",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "15:00",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hendon Hooker run for 9 yds to the Tenn 34",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:56",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2633"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Hendon Hooker run for 5 yds to the Tenn 39 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:39",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "2633"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Hendon Hooker pass complete to Jabari Small for 11 yds to the 50 yard line for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "14:18",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "2633"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Hendon Hooker run for a loss of 3 yards to the Tenn 47",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:31",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2633"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Hendon Hooker pass incomplete to Ramel Keyton",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "12:52",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "ALABAMA Penalty, Defensive Offside (Jah-Marien Latham) to the Alab 48",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "12:44",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 47,
+      "yardsToEndzone": 53,
+      "team": "2633"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jaylen Wright run for 6 yds to the Alab 42",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:44",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "2633"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Hendon Hooker pass complete to Jacob Warren for 1 yd to the Alab 41",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "12:13",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 58,
+      "yardsToEndzone": 42,
+      "team": "2633"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "3 plays, 59 yards, 1:02",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "12:13",
+    "yardLine": 59,
+    "text": "ALA 41"
+   },
+   "plays": [
+    {
+     "text": "Jahmyr Gibbs run for a loss of 3 yards to the Alab 38",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:13",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "333"
+     },
+     "yards": -3
+    },
+    {
+     "text": "Bryce Young pass complete to Jermaine Burton for 36 yds to the Tenn 26 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "11:35",
+     "home": 28,
+     "away": 20,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 13,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "333"
+     },
+     "yards": 36
+    },
+    {
+     "text": "Jahmyr Gibbs 26 Yd Run (Bryce Young Pass to Ja'Corey Brooks for Two-Point Conversion)",
+     "type": "Rushing Touchdown",
+     "period": 3,
+     "clock": "11:11",
+     "home": 28,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "333"
+     },
+     "yards": 26
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "3 plays, 75 yards, 0:55",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "11:11",
+    "yardLine": 1,
+    "text": "TENN 1"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 40 yds fair catch by Jimmy Holiday at the Tenn 1",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "11:11",
+     "home": 28,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hendon Hooker run for 3 yds to the Tenn 28",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:11",
+     "home": 28,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2633"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jaylen Wright run for 12 yds to the Tenn 40 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:41",
+     "home": 28,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "2633"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Jalin Hyatt 60 Yd pass from Hendon Hooker (Chase McGrath PAT failed)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "10:16",
+     "home": 34,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "2633"
+     },
+     "yards": 60
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "12 plays, 75 yards, 5:49",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "10:16",
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Paxton Brooks kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "10:16",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jahmyr Gibbs run for 3 yds to the Alab 28",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:16",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Bryce Young pass incomplete to Isaiah Bond",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "9:40",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass complete to Kobe Prentice for 8 yds to the Alab 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "9:30",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "333"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Bryce Young pass complete to Kobe Prentice for 9 yds to the Alab 45",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "9:10",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jahmyr Gibbs run for 3 yds to the Alab 48 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:49",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Bryce Young pass incomplete to Kobe Prentice",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "8:24",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass complete to Jermaine Burton for 13 yds to the Tenn 39 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "8:18",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "333"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Bryce Young pass complete to Isaiah Bond for 6 yds to the Tenn 33",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "7:46",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 39,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Bryce Young pass complete to Cameron Latu for 23 yds to the Tenn 10 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "7:13",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "333"
+     },
+     "yards": 23
+    },
+    {
+     "text": "ALABAMA Penalty, False Start (JC Latham) to the Tenn 15",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "6:51",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Jahmyr Gibbs run for 4 yds to the Tenn 11",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:33",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Bryce Young pass complete to Jahmyr Gibbs for 9 yds to the Tenn 2",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "5:54",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "333"
+     },
+     "yards": 9
+    },
+    {
+     "text": "TENNESSEE Penalty, Defensive Offside (Jeremy Banks) to the Tenn 1",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "5:19",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout ALABAMA, clock 04:52",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "4:52",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "McClellan, Jase rush for 1 yard to the TENNESSEE0, PENALTY ALABAMA holding (Brockermeyer, James) 10 yards to the TENNESSEE11, NO PLAY.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "4:52",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "333"
+     },
+     "yards": -10
+    },
+    {
+     "text": "ALABAMA Penalty, Delay of Game (-5 Yards) to the Tenn 16",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "4:47",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 11,
+      "yardsToEndzone": 11,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Young, Bryce pass incomplete to Brooks, Ja'Corey, PENALTY TENNESSEE pass interference (Rucker, De'Shawn) 14 yards to the TENNESSEE2, NO PLAY, 1ST DOWN ALABAMA.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "4:47",
+     "home": 34,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "333"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Jahmyr Gibbs 2 Yd Run (Will Reichard Kick)",
+     "type": "Rushing Touchdown",
+     "period": 3,
+     "clock": "4:27",
+     "home": 34,
+     "away": 35,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "333"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "5 plays, 16 yards, 1:12",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "4:27",
+    "yardLine": 25,
+    "text": "TENN 25"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "4:27",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jabari Small run for 9 yds to the Tenn 34",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:27",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2633"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jabari Small run for 3 yds to the Tenn 37 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:13",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "2633"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jabari Small run for 4 yds to the Tenn 41",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:55",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "2633"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Hendon Hooker pass incomplete to Ramel Keyton",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "3:30",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hendon Hooker pass intercepted DeMarcco Hellams return for no gain to the Alab 37",
+     "type": "Pass Interception Return",
+     "period": 3,
+     "clock": "3:15",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "2633"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "5 plays, 23 yards, 3:24",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "3:15",
+    "yardLine": 63,
+    "text": "ALA 37"
+   },
+   "plays": [
+    {
+     "text": "Jahmyr Gibbs run for 3 yds to the Alab 40",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:15",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Bryce Young pass complete to Traeshon Holden for 20 yds to the Tenn 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "2:40",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "333"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Bryce Young pass complete to Jahmyr Gibbs for a loss of 1 yard to the Tenn 41",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "2:16",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Bryce Young pass complete to Kobe Prentice for 3 yds to the Tenn 38",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "1:33",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "ALABAMA Penalty, False Start (Cameron Latu) to the Tenn 43",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "0:51",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Bryce Young pass complete to Kobe Prentice for 3 yds to the Tenn 40",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:29",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 13,
+      "yardLine": 0,
+      "yardsToEndzone": 43,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "James Burnip punt for 34 yds, downed at the Tenn 6",
+     "type": "Punt",
+     "period": 4,
+     "clock": "14:51",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "333"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "3 plays, 94 yards, 0:50",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "14:51",
+    "yardLine": 6,
+    "text": "TENN 6"
+   },
+   "plays": [
+    {
+     "text": "Hendon Hooker pass complete to Jalin Hyatt for 9 yds to the Tenn 15",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "14:51",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "2633"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jabari Small run for 7 yds to the Tenn 22 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:33",
+     "home": 34,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "2633"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Jalin Hyatt 78 Yd pass from Hendon Hooker (Hendon Hooker Pass to Princeton Fant for Two-Point Conversion)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "14:01",
+     "home": 42,
+     "away": 35,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "2633"
+     },
+     "yards": 78
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "10 plays, 75 yards, 5:23",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "14:01",
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Paxton Brooks kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "14:01",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jahmyr Gibbs run for 3 yds to the Alab 28",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:01",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Bryce Young run for 6 yds to the Alab 34",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:27",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "333"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Jase McClellan run for 3 yds to the Alab 37 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:53",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Bryce Young pass complete to Jahmyr Gibbs for 30 yds to the Tenn 33 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "12:13",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": 30
+    },
+    {
+     "text": "Bryce Young sacked by Omari Thomas for a loss of 14 yards to the Tenn 47",
+     "type": "Sack",
+     "period": 4,
+     "clock": "11:37",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "333"
+     },
+     "yards": -14
+    },
+    {
+     "text": "Bryce Young pass complete to JoJo Earle for 42 yds to the Tenn 5 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "10:52",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 24,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "333"
+     },
+     "yards": 42
+    },
+    {
+     "text": "Bryce Young run for 1 yd to the Tenn 4",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:23",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "333"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Bryce Young run for 3 yds to the Tenn 1",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:36",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "333"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Bryce Young pass incomplete to Cameron Latu",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "8:49",
+     "home": 42,
+     "away": 35,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Latu 1 Yd pass from Bryce Young (Will Reichard Kick)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "8:38",
+     "home": 42,
+     "away": 42,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "333"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "3 plays, 6 yards, 0:49",
+   "result": "Fumble Return Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "8:38",
+    "yardLine": 5,
+    "text": "TENN 5"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 65 yds , Jimmy Holiday return for 10 yds to the Tenn 45 TENNESSEE Penalty, Illegal Block (5 Yards) to the Tenn 5",
+     "type": "Kickoff Return (Offense)",
+     "period": 4,
+     "clock": "8:38",
+     "home": 42,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 10,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Hendon Hooker run for 10 yds to the Tenn 15 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:32",
+     "home": 42,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "2633"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Hendon Hooker run for 2 yds to the Tenn 17",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:15",
+     "home": 42,
+     "away": 42,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "2633"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Dallas Turner 11 Yd Fumble Return (Will Reichard Kick)",
+     "type": "Fumble Return Touchdown",
+     "period": 4,
+     "clock": "7:49",
+     "home": 42,
+     "away": 49,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "2633"
+     },
+     "yards": 11
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "11 plays, 75 yards, 4:23",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "7:49",
+    "yardLine": 25,
+    "text": "TENN 25"
+   },
+   "plays": [
+    {
+     "text": "Will Reichard kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "7:49",
+     "home": 42,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jaylen Wright run for 9 yds to the Tenn 34",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:49",
+     "home": 42,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2633"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jaylen Wright run for 4 yds to the Tenn 38 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:31",
+     "home": 42,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "2633"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Hendon Hooker pass complete to Ramel Keyton for 2 yds to the Tenn 40",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "7:12",
+     "home": 42,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "2633"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jaylen Wright run for 2 yds to the Tenn 42",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:06",
+     "home": 42,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "2633"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Hooker, Hendon pass incomplete to Fant, Princeton, PENALTY ALABAMA pass interference (Branch, Brian) 9 yards to the ALABAMA49, NO PLAY, 1ST DOWN TENNESSEE.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "6:40",
+     "home": 42,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "2633"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Hendon Hooker pass incomplete to Jalin Hyatt",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:34",
+     "home": 42,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jaylen Wright run for 5 yds to the Alab 44",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:28",
+     "home": 42,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "2633"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jaylen Wright run for 11 yds to the Alab 33 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:05",
+     "home": 42,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 56,
+      "yardsToEndzone": 44,
+      "team": "2633"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Jaylen Wright run for 3 yds to the Alab 30",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:47",
+     "home": 42,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "2633"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jabari Small run for 5 yds to the Alab 25",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:06",
+     "home": 42,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 70,
+      "yardsToEndzone": 30,
+      "team": "2633"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jabari Small run for 1 yd to the Alab 24",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:52",
+     "home": 42,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2633"
+     },
+     "yards": 1
+    },
+    {
+     "text": "TENNESSEE Penalty, False Start (-4 Yards) to the Alab 28",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "4:27",
+     "home": 42,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "2633"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Hooker, Hendon pass pass intended for Fant, Princeton intercepted by McKinstry, Kool-Aid at the ALABAMA0, McKinstry, Kool-Aid return 82 yards to the TENNESSEE18, PENALTY ALABAMA pass interference (Moore, Malachi) 15 yards to the ALABAMA13, NO PLAY, 1ST DOWN TENNESSEE.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "4:08",
+     "home": 42,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "2633"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Jalin Hyatt 13 Yd pass from Hendon Hooker (Chase McGrath Kick)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "3:26",
+     "home": 49,
+     "away": 49,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "2633"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "333",
+   "description": "11 plays, 43 yards, 3:11",
+   "result": "Missed FG",
+   "start": {
+    "period": 4,
+    "clock": "3:26",
+    "yardLine": 75,
+    "text": "ALA 25"
+   },
+   "plays": [
+    {
+     "text": "Paxton Brooks kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "3:26",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jahmyr Gibbs run for no gain to the Alab 25",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:26",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "ALABAMA Penalty, False Start (Traeshon Holden) to the Alab 20",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "2:49",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "333"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Bryce Young pass complete to Ja'Corey Brooks for 13 yds to the Alab 33",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:29",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "333"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Bryce Young pass complete to Jahmyr Gibbs for 4 yds to the Alab 37 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:53",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "333"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Bryce Young pass complete to Kobe Prentice for 13 yds to the 50 yard line for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:26",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "333"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Bryce Young pass incomplete to Isaiah Bond",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:56",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:51",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass complete to Ja'Corey Brooks for 18 yds to the Tenn 32 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:45",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "333"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Bryce Young pass incomplete to Cameron Latu",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:34",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass incomplete to Jahmyr Gibbs",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:30",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout TENNESSEE, clock 00:25",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:25",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Bryce Young pass incomplete to Jermaine Burton",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:25",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "333"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Reichard 50 yd FG MISSED",
+     "type": "Field Goal Missed",
+     "period": 4,
+     "clock": "0:15",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "333"
+     },
+     "yards": 50
+    }
+   ]
+  },
+  {
+   "team": "2633",
+   "description": "3 plays, 45 yards, 0:15",
+   "result": "End of Game",
+   "start": {
+    "period": 4,
+    "clock": "0:15",
+    "yardLine": 32,
+    "text": "TENN 32"
+   },
+   "plays": [
+    {
+     "text": "Hendon Hooker pass complete to Ramel Keyton for 18 yds to the 50 yard line for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:15",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "2633"
+     },
+     "yards": 18
+    },
+    {
+     "text": "Timeout TENNESSEE, clock 00:09",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:09",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Hendon Hooker pass complete to Bru McCoy for 27 yds to the Alab 23 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:09",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2633"
+     },
+     "yards": 27
+    },
+    {
+     "text": "Timeout TENNESSEE, clock 00:02",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:02",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout ALABAMA, clock 00:02",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:02",
+     "home": 49,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "2633"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chase McGrath 40 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "0:00",
+     "home": 52,
+     "away": 49,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 77,
+      "yardsToEndzone": 23,
+      "team": "2633"
+     },
+     "yards": 40
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Game",
+     "period": 4,
+     "clock": "0:00",
+     "home": 52,
+     "away": 49,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 23,
+      "team": "2633"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "2633": [],
+  "333": []
+ }
+}

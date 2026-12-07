@@ -1,0 +1,5696 @@
+{
+ "id": "rose_2018",
+ "event": "400953412",
+ "date": "2018-01-01T22:00Z",
+ "neutral": true,
+ "competitors": [
+  {
+   "id": "201",
+   "homeAway": "home",
+   "score": "48",
+   "team": "Oklahoma Sooners"
+  },
+  {
+   "id": "61",
+   "homeAway": "away",
+   "score": "54",
+   "team": "Georgia Bulldogs"
+  }
+ ],
+ "venue": "Rose Bowl",
+ "attendance": 92844,
+ "boxscore": [
+  {
+   "team": {
+    "id": "61",
+    "uid": "s:20~l:23~t:61",
+    "slug": "georgia-bulldogs",
+    "location": "Georgia",
+    "name": "Bulldogs",
+    "abbreviation": "UGA",
+    "displayName": "Georgia Bulldogs",
+    "shortDisplayName": "Georgia",
+    "color": "CC0000",
+    "alternateColor": "2c2a29",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Georgia Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4240689",
+        "uid": "s:20~l:23~a:4240689",
+        "guid": "b910f6e3-c258-652a-2140-f460878334ff",
+        "firstName": "Jake",
+        "lastName": "Fromm",
+        "displayName": "Jake Fromm",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4240689/jake-fromm",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4240689.png",
+         "alt": "Jake Fromm"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "20/29",
+        "210",
+        "7.2",
+        "2",
+        "0",
+        "63.6"
+       ]
+      }
+     ],
+     "totals": [
+      "20/29",
+      "210",
+      "7.2",
+      "2",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Georgia Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3128721",
+        "uid": "s:20~l:23~a:3128721",
+        "guid": "818a3ae0-b28b-48a3-9c0e-479ed964c78a",
+        "firstName": "Sony",
+        "lastName": "Michel",
+        "displayName": "Sony Michel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3128721/sony-michel",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "1"
+       },
+       "stats": [
+        "11",
+        "181",
+        "16.5",
+        "3",
+        "75"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3128720",
+        "uid": "s:20~l:23~a:3128720",
+        "guid": "42e73a6d-b7df-a3f4-ada3-0ce6de201072",
+        "firstName": "Nick",
+        "lastName": "Chubb",
+        "displayName": "Nick Chubb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3128720/nick-chubb",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "27"
+       },
+       "stats": [
+        "14",
+        "145",
+        "10.4",
+        "2",
+        "50"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4259545",
+        "uid": "s:20~l:23~a:4259545",
+        "guid": "53a49a95-4f5b-fb94-9672-ef5787f431ee",
+        "firstName": "D'Andre",
+        "lastName": "Swift",
+        "displayName": "D'Andre Swift",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4259545/dandre-swift",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4259545.png",
+         "alt": "D'Andre Swift"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "4",
+        "6",
+        "1.5",
+        "0",
+        "3"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-6047",
+        "uid": "s:20~l:23~a:-6047",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "1",
+        "-2",
+        "-2.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4240689",
+        "uid": "s:20~l:23~a:4240689",
+        "guid": "b910f6e3-c258-652a-2140-f460878334ff",
+        "firstName": "Jake",
+        "lastName": "Fromm",
+        "displayName": "Jake Fromm",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4240689/jake-fromm",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4240689.png",
+         "alt": "Jake Fromm"
+        },
+        "jersey": "11"
+       },
+       "stats": [
+        "4",
+        "-13",
+        "-3.3",
+        "0",
+        "5"
+       ]
+      }
+     ],
+     "totals": [
+      "34",
+      "317",
+      "9.3",
+      "5",
+      "75"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Georgia Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4035019",
+        "uid": "s:20~l:23~a:4035019",
+        "guid": "3ae2eea9-cd09-99a1-b148-1c561a8211e3",
+        "firstName": "Javon",
+        "lastName": "Wims",
+        "displayName": "Javon Wims",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035019/javon-wims",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "6"
+       },
+       "stats": [
+        "6",
+        "73",
+        "12.2",
+        "1",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915174",
+        "uid": "s:20~l:23~a:3915174",
+        "guid": "31b46bff-e0a3-e715-71b0-9d6294da1a79",
+        "firstName": "Terry",
+        "lastName": "Godwin",
+        "displayName": "Terry Godwin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915174/terry-godwin",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915174.png",
+         "alt": "Terry Godwin"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "5",
+        "51",
+        "10.2",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3128721",
+        "uid": "s:20~l:23~a:3128721",
+        "guid": "818a3ae0-b28b-48a3-9c0e-479ed964c78a",
+        "firstName": "Sony",
+        "lastName": "Michel",
+        "displayName": "Sony Michel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3128721/sony-michel",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "1"
+       },
+       "stats": [
+        "4",
+        "41",
+        "10.3",
+        "1",
+        "17"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035020",
+        "uid": "s:20~l:23~a:4035020",
+        "guid": "d6503967-e44e-0e70-d99b-4873839c1e0e",
+        "firstName": "Charlie",
+        "lastName": "Woerner",
+        "displayName": "Charlie Woerner",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035020/charlie-woerner",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035020.png",
+         "alt": "Charlie Woerner"
+        },
+        "jersey": "89"
+       },
+       "stats": [
+        "3",
+        "21",
+        "7.0",
+        "0",
+        "11"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035004",
+        "uid": "s:20~l:23~a:4035004",
+        "guid": "6189b3f7-b774-362d-ca5f-9edf211e55f9",
+        "firstName": "Mecole",
+        "lastName": "Hardman Jr.",
+        "displayName": "Mecole Hardman Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035004/mecole-hardman-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035004.png",
+         "alt": "Mecole Hardman Jr."
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "15",
+        "15.0",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4035018",
+        "uid": "s:20~l:23~a:4035018",
+        "guid": "fc097c04-5f80-4e06-9899-cc1d4b97904d",
+        "firstName": "Tyler",
+        "lastName": "Simmons",
+        "displayName": "Tyler Simmons",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035018/tyler-simmons",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035018.png",
+         "alt": "Tyler Simmons"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "1",
+        "9",
+        "9.0",
+        "0",
+        "9"
+       ]
+      }
+     ],
+     "totals": [
+      "20",
+      "210",
+      "10.5",
+      "2",
+      "21"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Georgia Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3128721",
+        "uid": "s:20~l:23~a:3128721",
+        "guid": "818a3ae0-b28b-48a3-9c0e-479ed964c78a",
+        "firstName": "Sony",
+        "lastName": "Michel",
+        "displayName": "Sony Michel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3128721/sony-michel",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "1"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Georgia Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3128706",
+        "uid": "s:20~l:23~a:3128706",
+        "guid": "9d427a03-c65d-ce56-ab21-36171793ff0d",
+        "firstName": "Dominick",
+        "lastName": "Sanders",
+        "displayName": "Dominick Sanders",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3128706/dominick-sanders",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "24"
+       },
+       "stats": [
+        "1",
+        "39",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "39",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Georgia Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4035004",
+        "uid": "s:20~l:23~a:4035004",
+        "guid": "6189b3f7-b774-362d-ca5f-9edf211e55f9",
+        "firstName": "Mecole",
+        "lastName": "Hardman Jr.",
+        "displayName": "Mecole Hardman Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035004/mecole-hardman-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035004.png",
+         "alt": "Mecole Hardman Jr."
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "2",
+        "55",
+        "27.5",
+        "30",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "55",
+      "27.5",
+      "30",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Georgia Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4035004",
+        "uid": "s:20~l:23~a:4035004",
+        "guid": "6189b3f7-b774-362d-ca5f-9edf211e55f9",
+        "firstName": "Mecole",
+        "lastName": "Hardman Jr.",
+        "displayName": "Mecole Hardman Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4035004/mecole-hardman-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4035004.png",
+         "alt": "Mecole Hardman Jr."
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "21",
+        "21.0",
+        "21",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "21",
+      "21.0",
+      "21",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Georgia Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3915165",
+        "uid": "s:20~l:23~a:3915165",
+        "guid": "e440b245-9e92-eb44-8706-6dd6a1f4a857",
+        "firstName": "Rodrigo",
+        "lastName": "Blankenship",
+        "displayName": "Rodrigo Blankenship",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915165/rodrigo-blankenship",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915165.png",
+         "alt": "Rodrigo Blankenship"
+        },
+        "jersey": "98"
+       },
+       "stats": [
+        "2/3",
+        "67.0",
+        "55",
+        "6/6",
+        "12"
+       ]
+      }
+     ],
+     "totals": [
+      "2/3",
+      "66.7",
+      "55",
+      "6/6",
+      "12"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Georgia Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "555930",
+        "uid": "s:20~l:23~a:555930",
+        "guid": "42b5c36e-e408-e0d7-2daf-b8971c4e0538",
+        "firstName": "Cameron",
+        "lastName": "Nizialek",
+        "displayName": "Cameron Nizialek",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/555930/cameron-nizialek",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "92"
+       },
+       "stats": [
+        "6",
+        "288",
+        "48.0",
+        "1",
+        "3",
+        "61"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "288",
+      "48.0",
+      "1",
+      "3",
+      "61"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "201",
+    "uid": "s:20~l:23~t:201",
+    "slug": "oklahoma-sooners",
+    "location": "Oklahoma",
+    "name": "Sooners",
+    "abbreviation": "OKLA",
+    "displayName": "Oklahoma Sooners",
+    "shortDisplayName": "Oklahoma",
+    "color": "7b0000",
+    "alternateColor": "ffffff",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Oklahoma Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "550373",
+        "uid": "s:20~l:23~a:550373",
+        "guid": "5bb4376a-d089-e3e4-e49a-44f1d709a012",
+        "firstName": "Baker",
+        "lastName": "Mayfield",
+        "displayName": "Baker Mayfield",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/550373/baker-mayfield",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "6"
+       },
+       "stats": [
+        "23/35",
+        "287",
+        "8.2",
+        "2",
+        "1",
+        "80.9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241389",
+        "uid": "s:20~l:23~a:4241389",
+        "guid": "2994891b-8927-33cb-6999-e809560d0545",
+        "firstName": "CeeDee",
+        "lastName": "Lamb",
+        "displayName": "CeeDee Lamb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241389/ceedee-lamb",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241389.png",
+         "alt": "CeeDee Lamb"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "1/1",
+        "2",
+        "2.0",
+        "1",
+        "0",
+        "100.0"
+       ]
+      }
+     ],
+     "totals": [
+      "24/36",
+      "289",
+      "8.0",
+      "3",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Oklahoma Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3705353",
+        "uid": "s:20~l:23~a:3705353",
+        "guid": "250951b5-fc69-88da-fb48-6c6d94412e90",
+        "firstName": "Rodney",
+        "lastName": "Anderson",
+        "displayName": "Rodney Anderson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3705353/rodney-anderson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3705353.png",
+         "alt": "Rodney Anderson"
+        },
+        "jersey": "24"
+       },
+       "stats": [
+        "26",
+        "201",
+        "7.7",
+        "2",
+        "45"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241401",
+        "uid": "s:20~l:23~a:4241401",
+        "guid": "463c03c0-95ec-a7b7-6900-71a295abb4a9",
+        "firstName": "Trey",
+        "lastName": "Sermon",
+        "displayName": "Trey Sermon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241401/trey-sermon",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241401.png",
+         "alt": "Trey Sermon"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "2",
+        "34",
+        "17.0",
+        "0",
+        "31"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "551091",
+        "uid": "s:20~l:23~a:551091",
+        "guid": "5dc76e29-874e-030b-0c87-b63e3d30e72e",
+        "firstName": "Jeff",
+        "lastName": "Badet",
+        "displayName": "Jeff Badet",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/551091/jeff-badet",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "9",
+        "9.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "550501",
+        "uid": "s:20~l:23~a:550501",
+        "guid": "9f437d3e-4987-4c88-e769-8a843e4e94bc",
+        "firstName": "Jordan",
+        "lastName": "Smallwood",
+        "displayName": "Jordan Smallwood",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/550501/jordan-smallwood",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "17"
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "550373",
+        "uid": "s:20~l:23~a:550373",
+        "guid": "5bb4376a-d089-e3e4-e49a-44f1d709a012",
+        "firstName": "Baker",
+        "lastName": "Mayfield",
+        "displayName": "Baker Mayfield",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/550373/baker-mayfield",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "6"
+       },
+       "stats": [
+        "12",
+        "1",
+        "0.1",
+        "0",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3917315",
+        "uid": "s:20~l:23~a:3917315",
+        "guid": "9bef707d-d33f-266b-3020-81900d735915",
+        "firstName": "Kyler",
+        "lastName": "Murray",
+        "displayName": "Kyler Murray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3917315/kyler-murray",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3917315.png",
+         "alt": "Kyler Murray"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241372",
+        "uid": "s:20~l:23~a:4241372",
+        "guid": "e69daeb0-d5d8-fa4b-6561-c2a6e2587612",
+        "firstName": "Hollywood",
+        "lastName": "Brown",
+        "displayName": "Hollywood Brown",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241372/hollywood-brown",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241372.png",
+         "alt": "Hollywood Brown"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3116375",
+        "uid": "s:20~l:23~a:3116375",
+        "guid": "13d1b41d-e584-2c74-6272-211c404d6001",
+        "firstName": "Dimitri",
+        "lastName": "Flowers",
+        "displayName": "Dimitri Flowers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3116375/dimitri-flowers",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "36"
+       },
+       "stats": [
+        "1",
+        "-4",
+        "-4.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "45",
+      "242",
+      "5.4",
+      "2",
+      "45"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Oklahoma Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4241372",
+        "uid": "s:20~l:23~a:4241372",
+        "guid": "e69daeb0-d5d8-fa4b-6561-c2a6e2587612",
+        "firstName": "Hollywood",
+        "lastName": "Brown",
+        "displayName": "Hollywood Brown",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241372/hollywood-brown",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241372.png",
+         "alt": "Hollywood Brown"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "8",
+        "114",
+        "14.3",
+        "1",
+        "45"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4241389",
+        "uid": "s:20~l:23~a:4241389",
+        "guid": "2994891b-8927-33cb-6999-e809560d0545",
+        "firstName": "CeeDee",
+        "lastName": "Lamb",
+        "displayName": "CeeDee Lamb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241389/ceedee-lamb",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241389.png",
+         "alt": "CeeDee Lamb"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "6",
+        "66",
+        "11.0",
+        "0",
+        "36"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3116375",
+        "uid": "s:20~l:23~a:3116375",
+        "guid": "13d1b41d-e584-2c74-6272-211c404d6001",
+        "firstName": "Dimitri",
+        "lastName": "Flowers",
+        "displayName": "Dimitri Flowers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3116375/dimitri-flowers",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "36"
+       },
+       "stats": [
+        "3",
+        "53",
+        "17.7",
+        "1",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3116365",
+        "uid": "s:20~l:23~a:3116365",
+        "guid": "eb0163cd-c488-df37-0418-93144048fba1",
+        "firstName": "Mark",
+        "lastName": "Andrews",
+        "displayName": "Mark Andrews",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3116365/mark-andrews",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "81"
+       },
+       "stats": [
+        "4",
+        "52",
+        "13.0",
+        "0",
+        "29"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "551091",
+        "uid": "s:20~l:23~a:551091",
+        "guid": "5dc76e29-874e-030b-0c87-b63e3d30e72e",
+        "firstName": "Jeff",
+        "lastName": "Badet",
+        "displayName": "Jeff Badet",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/551091/jeff-badet",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "0",
+        "4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "550373",
+        "uid": "s:20~l:23~a:550373",
+        "guid": "5bb4376a-d089-e3e4-e49a-44f1d709a012",
+        "firstName": "Baker",
+        "lastName": "Mayfield",
+        "displayName": "Baker Mayfield",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/550373/baker-mayfield",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "6"
+       },
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3705353",
+        "uid": "s:20~l:23~a:3705353",
+        "guid": "250951b5-fc69-88da-fb48-6c6d94412e90",
+        "firstName": "Rodney",
+        "lastName": "Anderson",
+        "displayName": "Rodney Anderson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3705353/rodney-anderson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3705353.png",
+         "alt": "Rodney Anderson"
+        },
+        "jersey": "24"
+       },
+       "stats": [
+        "1",
+        "-2",
+        "-2.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "24",
+      "289",
+      "12.0",
+      "3",
+      "45"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Oklahoma Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3116387",
+        "uid": "s:20~l:23~a:3116387",
+        "guid": "a9b03680-1737-a444-784f-387178db7e6e",
+        "firstName": "Steven",
+        "lastName": "Parker",
+        "displayName": "Steven Parker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3116387/steven-parker",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "10"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "0",
+      "0",
+      "1"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Oklahoma Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Oklahoma Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "551091",
+        "uid": "s:20~l:23~a:551091",
+        "guid": "5dc76e29-874e-030b-0c87-b63e3d30e72e",
+        "firstName": "Jeff",
+        "lastName": "Badet",
+        "displayName": "Jeff Badet",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/551091/jeff-badet",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "2"
+       },
+       "stats": [
+        "3",
+        "44",
+        "14.7",
+        "16",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "44",
+      "14.7",
+      "16",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Oklahoma Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4241389",
+        "uid": "s:20~l:23~a:4241389",
+        "guid": "2994891b-8927-33cb-6999-e809560d0545",
+        "firstName": "CeeDee",
+        "lastName": "Lamb",
+        "displayName": "CeeDee Lamb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4241389/ceedee-lamb",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4241389.png",
+         "alt": "CeeDee Lamb"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "4",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "4",
+      "4.0",
+      "4",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Oklahoma Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3821683",
+        "uid": "s:20~l:23~a:3821683",
+        "guid": "ff1e314f-68e5-f3c4-ea36-aa455dcd75f5",
+        "firstName": "Austin",
+        "lastName": "Seibert",
+        "displayName": "Austin Seibert",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3821683/austin-seibert",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3821683.png",
+         "alt": "Austin Seibert"
+        },
+        "jersey": "43"
+       },
+       "stats": [
+        "2/3",
+        "67.0",
+        "38",
+        "6/6",
+        "12"
+       ]
+      }
+     ],
+     "totals": [
+      "2/3",
+      "66.7",
+      "38",
+      "6/6",
+      "12"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Oklahoma Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3821683",
+        "uid": "s:20~l:23~a:3821683",
+        "guid": "ff1e314f-68e5-f3c4-ea36-aa455dcd75f5",
+        "firstName": "Austin",
+        "lastName": "Seibert",
+        "displayName": "Austin Seibert",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3821683/austin-seibert",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3821683.png",
+         "alt": "Austin Seibert"
+        },
+        "jersey": "43"
+       },
+       "stats": [
+        "7",
+        "288",
+        "41.1",
+        "0",
+        "1",
+        "57"
+       ]
+      }
+     ],
+     "totals": [
+      "7",
+      "288",
+      "41.1",
+      "0",
+      "1",
+      "57"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "61",
+   "description": "4 plays, 24 yards, 1:23",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass complete to Javon Wims for 21 yds to the Geo 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Javon Wims",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "14:26",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Chubb run for 3 yds to the Geo 49",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:20",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "61"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Charlie Woerner",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "13:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Nizialek punt for 51 yds for a touchback",
+     "type": "Punt",
+     "period": 1,
+     "clock": "13:37",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "6 plays, 80 yards, 2:06",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "13:37",
+    "yardLine": 20,
+    "text": "OU 20"
+   },
+   "plays": [
+    {
+     "text": "Rodney Anderson run for no gain to the Okla 20",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:25",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield pass complete to Dimitri Flowers for 16 yds to the Okla 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "13:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "201"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Baker Mayfield pass complete to Dimitri Flowers for 26 yds to the Geo 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "12:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "201"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Baker Mayfield pass complete to Mark Andrews for 8 yds to the Geo 30 for a 1ST down GEORGIA Penalty, Personal Foul (Tyler Clark) to the Geo 15 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "12:25",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 38,
+      "team": "201"
+     },
+     "yards": 23
+    },
+    {
+     "text": "Rodney Anderson run for 2 yds to the Geo 13",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "201"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Marquise Brown 13 Yd pass from Baker Mayfield (Austin Seibert Kick)",
+     "type": "Passing Touchdown",
+     "period": 1,
+     "clock": "11:31",
+     "home": 7,
+     "away": 0,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "201"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "6 plays, 75 yards, 3:04",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "11:31",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "11:31",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Chubb run for 25 yds to the 50 yard line for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:25",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Nick Chubb run for 1 yd to the Okla 49",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "61"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Sony Michel run for 20 yds to the Okla 29 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:40",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "61"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Jake Fromm pass complete to Charlie Woerner for 2 yds to the Okla 27",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "9:40",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "61"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jake Fromm pass complete to Javon Wims for 14 yds to the Okla 13 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "9:00",
+     "home": 7,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "61"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Sony Michel 13 Yd pass from Jake Fromm (Rodrigo Blankenship Kick)",
+     "type": "Passing Touchdown",
+     "period": 1,
+     "clock": "8:27",
+     "home": 7,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 13,
+      "team": "61"
+     },
+     "yards": 13
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "6 plays, 75 yards, 1:31",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "8:27",
+    "yardLine": 25,
+    "text": "OU 25"
+   },
+   "plays": [
+    {
+     "text": "Rodrigo Blankenship kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "8:27",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield pass complete to Marquise Brown for 9 yds to the Okla 34",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "8:20",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "201"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Rodney Anderson run for 3 yds to the Okla 37 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:55",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "201"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Baker Mayfield pass incomplete to Marquise Brown",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "7:39",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Rodney Anderson run for 45 yds to the Geo 18 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:20",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "201"
+     },
+     "yards": 45
+    },
+    {
+     "text": "Rodney Anderson run for 9 yds to the Geo 9",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:05",
+     "home": 7,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "201"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Rodney Anderson 9 Yd Run (Austin Seibert Kick)",
+     "type": "Rushing Touchdown",
+     "period": 1,
+     "clock": "6:56",
+     "home": 14,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "201"
+     },
+     "yards": 9
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "9 plays, 44 yards, 5:08",
+   "result": "Missed FG",
+   "start": {
+    "period": 1,
+    "clock": "6:56",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "6:56",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Nick Chubb run for 11 yds to the Geo 36 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:50",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Nick Chubb run for 4 yds to the Geo 40",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:25",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "61"
+     },
+     "yards": 4
+    },
+    {
+     "text": "D'Andre Swift run for 3 yds to the Geo 43",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:45",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "61"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jake Fromm pass complete to Charlie Woerner for 8 yds to the Okla 49 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "5:16",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "61"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Jake Fromm pass complete to Charlie Woerner for 11 yds to the Okla 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "4:44",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "61"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Jake Fromm pass complete to Tyler Simmons for 9 yds to the Okla 29",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "4:00",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "61"
+     },
+     "yards": 9
+    },
+    {
+     "text": "GEORGIA Penalty, False Start (Kendall Baker) to the Okla 33",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "3:45",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 29,
+      "yardsToEndzone": 29,
+      "team": "61"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Jake Fromm pass complete to Terry Godwin for no gain to the Okla 33",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "3:00",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass complete to Sony Michel for 2 yds to the Okla 31",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "2:40",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 33,
+      "yardsToEndzone": 33,
+      "team": "61"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Rodrigo Blankenship 48 yd FG MISSED",
+     "type": "Field Goal Missed",
+     "period": 1,
+     "clock": "1:48",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "61"
+     },
+     "yards": 48
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "5 plays, 69 yards, 2:36",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "1:48",
+    "yardLine": 31,
+    "text": "OU 31"
+   },
+   "plays": [
+    {
+     "text": "Rodney Anderson run for a loss of 2 yards to the Okla 29",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:37",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 69,
+      "team": "201"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Jeff Badet run for 9 yds to the Okla 38",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:13",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "201"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Baker Mayfield pass complete to CeeDee Lamb for 10 yds to the Okla 48 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "0:45",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "201"
+     },
+     "yards": 10
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 3,
+      "yardLine": 0,
+      "yardsToEndzone": 62,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield pass complete to Mark Andrews for 11 yds to the Geo 41 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "15:00",
+     "home": 14,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "201"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Rodney Anderson 41 Yd Run (Austin Seibert Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "14:12",
+     "home": 21,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "201"
+     },
+     "yards": 41
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "1 play, 75 yards, 0:12",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "14:12",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "14:12",
+     "home": 21,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sony Michel 75 Yd Run (Rodrigo Blankenship Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "14:00",
+     "home": 21,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 75
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "11 plays, 54 yards, 4:48",
+   "result": "Field Goal",
+   "start": {
+    "period": 2,
+    "clock": "14:00",
+    "yardLine": 25,
+    "text": "OU 25"
+   },
+   "plays": [
+    {
+     "text": "Rodrigo Blankenship kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "14:00",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield pass complete to Mark Andrews for 29 yds to the Geo 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "13:40",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "201"
+     },
+     "yards": 29
+    },
+    {
+     "text": "Rodney Anderson run for 5 yds to the Geo 41",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:05",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 46,
+      "team": "201"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Rodney Anderson run for 2 yds to the Geo 39",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:35",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "201"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Baker Mayfield run for 10 yds to the Geo 29 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:45",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 61,
+      "yardsToEndzone": 39,
+      "team": "201"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Baker Mayfield pass incomplete to CeeDee Lamb",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:21",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield pass incomplete to CeeDee Lamb",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:16",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield pass complete to CeeDee Lamb for 14 yds to the Geo 15 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "11:08",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 29,
+      "team": "201"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Trey Sermon run for 3 yds to the Geo 12",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:35",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "201"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Baker Mayfield pass incomplete to CeeDee Lamb, broken up by Aaron Davis",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "9:55",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield sacked by Tyler Clark for a loss of 9 yards to the Geo 21",
+     "type": "Sack",
+     "period": 2,
+     "clock": "9:35",
+     "home": 21,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 88,
+      "yardsToEndzone": 12,
+      "team": "201"
+     },
+     "yards": -9
+    },
+    {
+     "text": "Austin Seibert 38 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "9:12",
+     "home": 24,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 16,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "201"
+     },
+     "yards": 38
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "4 plays, 8 yards, 1:30",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "9:12",
+    "yardLine": 80,
+    "text": "UGA 20"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 65 yds , Mecole Hardman return for 30 yds to the OKLAHOMA 35 GEORGIA Penalty, Illegal Block (Prather Hudson) to the Geo 20",
+     "type": "Kickoff Return (Offense)",
+     "period": 2,
+     "clock": "9:12",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 16,
+      "yardLine": 70,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 30
+    },
+    {
+     "text": "Jake Fromm pass complete to Javon Wims for 11 yds to the Geo 31 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "9:00",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "61"
+     },
+     "yards": 11
+    },
+    {
+     "text": "D'Andre Swift run for 2 yds to the Geo 33",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:40",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "61"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Riley Ridley",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "8:00",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Sony Michel",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "7:52",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "GEORGIA Penalty, Delay of Game (-5 Yards) to the Geo 28",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "7:52",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "61"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Cameron Nizialek punt for 30 yds, punt out-of-bounds at the Okla 42",
+     "type": "Punt",
+     "period": 2,
+     "clock": "7:42",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "3 plays, 7 yards, 2:05",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "7:42",
+    "yardLine": 42,
+    "text": "OU 42"
+   },
+   "plays": [
+    {
+     "text": "Rodney Anderson run for 7 yds to the Okla 49",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:30",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "201"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Baker Mayfield sacked by David Marshall for a loss of 9 yards to the Okla 40",
+     "type": "Sack",
+     "period": 2,
+     "clock": "7:20",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "201"
+     },
+     "yards": -9
+    },
+    {
+     "text": "Baker Mayfield pass complete to Marquise Brown for 9 yds to the Okla 49",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "6:40",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "201"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Austin Seibert punt for 49 yds, punt out-of-bounds at the Geo 2",
+     "type": "Punt",
+     "period": 2,
+     "clock": "5:37",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "201"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "4 plays, 47 yards, 2:09",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "5:37",
+    "yardLine": 98,
+    "text": "UGA 2"
+   },
+   "plays": [
+    {
+     "text": "Nick Chubb run for 45 yds to the Geo 47 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:30",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 98,
+      "yardsToEndzone": 98,
+      "team": "61"
+     },
+     "yards": 45
+    },
+    {
+     "text": "Jake Fromm sacked by Steven Parker for a loss of 7 yards to the Geo 40",
+     "type": "Sack",
+     "period": 2,
+     "clock": "4:35",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "61"
+     },
+     "yards": -7
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Javon Wims",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "4:15",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass complete to Sony Michel for 9 yds to the Geo 49",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "4:00",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 17,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "61"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Cameron Nizialek punt for 41 yds, fair catch by CeeDee Lamb at the Okla 10",
+     "type": "Punt",
+     "period": 2,
+     "clock": "3:28",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "10 plays, 90 yards, 3:22",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "3:28",
+    "yardLine": 10,
+    "text": "OU 10"
+   },
+   "plays": [
+    {
+     "text": "Trey Sermon run for 31 yds to the Okla 41 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:25",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 10,
+      "yardsToEndzone": 90,
+      "team": "201"
+     },
+     "yards": 31
+    },
+    {
+     "text": "Rodney Anderson run for 1 yd to the Okla 42",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:00",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "201"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Baker Mayfield pass incomplete to CeeDee Lamb",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "2:12",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield pass complete to Marquise Brown for 45 yds to the Geo 13 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:00",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "201"
+     },
+     "yards": 45
+    },
+    {
+     "text": "Baker Mayfield pass complete to CeeDee Lamb for 6 yds to the Geo 7",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:48",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "201"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Rodney Anderson run for 3 yds to the Geo 4",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:30",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "201"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Baker Mayfield run for 2 yds to the Geo 2 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:00",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "201"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Timeout GEORGIA, clock 00:25",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:25",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout GEORGIA, clock 00:25",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:25",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dimitri Flowers run for a loss of 4 yards to the Geo 6",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:24",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "201"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 00:20",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:20",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield pass complete to Jeff Badet for 4 yds to the Geo 2",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:18",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "201"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 00:13",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:13",
+     "home": 24,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield 2 Yd pass from CeeDee Lamb (Austin Seibert Kick)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "0:06",
+     "home": 31,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "201"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "2 plays, 9 yards, 0:06",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:06",
+    "yardLine": 47,
+    "text": "OU 47"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 12 yds",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "0:06",
+     "home": 31,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass complete to Terry Godwin for 9 yds to the Okla 38",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:03",
+     "home": 31,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 47,
+      "yardsToEndzone": 47,
+      "team": "61"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Timeout GEORGIA, clock 00:01",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:01",
+     "home": 31,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 00:01",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:01",
+     "home": 31,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Rodrigo Blankenship 55 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "0:00",
+     "home": 31,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "61"
+     },
+     "yards": 55
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 31,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 38,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "3 plays, 9 yards, 2:24",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 14,
+    "text": "OU 14"
+   },
+   "plays": [
+    {
+     "text": "Rodrigo Blankenship kickoff for 64 yds , Jeff Badet return for 13 yds to the Okla 14",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "15:00",
+     "home": 31,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Rodney Anderson run for 3 yds to the Okla 17",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:45",
+     "home": 31,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 14,
+      "yardsToEndzone": 86,
+      "team": "201"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Baker Mayfield run for a loss of 2 yards to the Okla 15",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:00",
+     "home": 31,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "201"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Baker Mayfield pass complete to Marquise Brown for 8 yds to the Okla 23",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "13:25",
+     "home": 31,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "201"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Austin Seibert punt for 48 yds , Mecole Hardman returns for 21 yds to the 50 yard line",
+     "type": "Punt",
+     "period": 3,
+     "clock": "12:36",
+     "home": 31,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "201"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "1 play, 50 yards, 0:11",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "12:36",
+    "yardLine": 50,
+    "text": "50"
+   },
+   "plays": [
+    {
+     "text": "Nick Chubb 50 Yd Run (Rodrigo Blankenship Kick)",
+     "type": "Rushing Touchdown",
+     "period": 3,
+     "clock": "12:25",
+     "home": 31,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "61"
+     },
+     "yards": 50
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "3 plays, -2 yards, 2:15",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "12:25",
+    "yardLine": 17,
+    "text": "OU 17"
+   },
+   "plays": [
+    {
+     "text": "Rodrigo Blankenship kickoff for 64 yds , Jeff Badet return for 16 yds to the Okla 17",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "12:25",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Rodney Anderson run for 1 yd to the Okla 18",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:20",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 17,
+      "yardsToEndzone": 83,
+      "team": "201"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Baker Mayfield pass complete to CeeDee Lamb for 6 yds to the Okla 24",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "11:50",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "201"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Baker Mayfield sacked by Lorenzo Carter and Aaron Davis for a loss of 9 yards to the Okla 15",
+     "type": "Sack",
+     "period": 3,
+     "clock": "11:00",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "201"
+     },
+     "yards": -9
+    },
+    {
+     "text": "Austin Seibert punt for 57 yds, downed at the Geo 28",
+     "type": "Punt",
+     "period": 3,
+     "clock": "10:10",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 12,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "201"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "3 plays, 9 yards, 2:02",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "10:10",
+    "yardLine": 72,
+    "text": "UGA 28"
+   },
+   "plays": [
+    {
+     "text": "Sony Michel run for 2 yds to the Geo 30",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:05",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "61"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Sony Michel run for 4 yds to the Geo 34",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:15",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "61"
+     },
+     "yards": 4
+    },
+    {
+     "text": "D'Andre Swift run for 3 yds to the Geo 37",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:41",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "61"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Cameron Nizialek punt for 61 yds, downed at the Okla 2",
+     "type": "Punt",
+     "period": 3,
+     "clock": "8:08",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "8 plays, 22 yards, 4:52",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "8:08",
+    "yardLine": 2,
+    "text": "OU 2"
+   },
+   "plays": [
+    {
+     "text": "Rodney Anderson run for 3 yds to the Okla 5",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:00",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 2,
+      "yardsToEndzone": 98,
+      "team": "201"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Baker Mayfield run for 8 yds to the Okla 13 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:27",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "201"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Baker Mayfield pass incomplete to Mark Andrews",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "7:03",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield run for 2 yds to the Okla 15",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:55",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 13,
+      "yardsToEndzone": 87,
+      "team": "201"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Rodney Anderson run for 25 yds to the Okla 40 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:05",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "201"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Baker Mayfield sacked by Jonathan Ledbetter for a loss of 8 yards to the Okla 32",
+     "type": "Sack",
+     "period": 3,
+     "clock": "5:15",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "201"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Baker Mayfield sacked by D'Andre Walker for a loss of 8 yards to the Okla 24",
+     "type": "Sack",
+     "period": 3,
+     "clock": "4:30",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 18,
+      "yardLine": 32,
+      "yardsToEndzone": 68,
+      "team": "201"
+     },
+     "yards": -8
+    },
+    {
+     "text": "Rodney Anderson run for no gain to the Okla 24",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:00",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 26,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Austin Seibert punt for 47 yds, fair catch by Mecole Hardman at the Geo 29",
+     "type": "Punt",
+     "period": 3,
+     "clock": "3:16",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 26,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "201"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "6 plays, 71 yards, 2:35",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "3:16",
+    "yardLine": 71,
+    "text": "UGA 29"
+   },
+   "plays": [
+    {
+     "text": "Jake Fromm pass complete to Terry Godwin for 11 yds to the Geo 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "3:10",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "61"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Nick Chubb run for a loss of 1 yard to the Geo 39",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:40",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "61"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Jake Fromm pass complete to Javon Wims for 20 yds to the Okla 41 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "2:15",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "61"
+     },
+     "yards": 20
+    },
+    {
+     "text": "Sony Michel run for 3 yds to the Okla 38",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:30",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "61"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Javon Wims",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "0:48",
+     "home": 31,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sony Michel 38 Yd Run (Rodrigo Blankenship Kick)",
+     "type": "Rushing Touchdown",
+     "period": 3,
+     "clock": "0:41",
+     "home": 31,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "61"
+     },
+     "yards": 38
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "3 plays, 0 yards, 0:53",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "0:41",
+    "yardLine": 18,
+    "text": "OU 18"
+   },
+   "plays": [
+    {
+     "text": "Rodrigo Blankenship kickoff for 62 yds , Jeff Badet return for 15 yds to the Okla 18",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "0:41",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Marquise Brown run for no gain to the Okla 18",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:30",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield pass incomplete to Marquise Brown",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "0:01",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 82,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield pass intercepted Dominick Sanders return for 39 yds to the Okla 4",
+     "type": "Pass Interception Return",
+     "period": 4,
+     "clock": "14:48",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "201"
+     },
+     "yards": 39
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "2 plays, 4 yards, 0:51",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "14:48",
+    "yardLine": 4,
+    "text": "OU 4"
+   },
+   "plays": [
+    {
+     "text": "Nick Chubb run for no gain to the Okla 4",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:35",
+     "home": 31,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Javon Wims 4 Yd pass from Jake Fromm (Rodrigo Blankenship Kick)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "13:57",
+     "home": 31,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "61"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "3 plays, 8 yards, 1:38",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "13:57",
+    "yardLine": 25,
+    "text": "OU 25"
+   },
+   "plays": [
+    {
+     "text": "Rodrigo Blankenship kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "13:57",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield pass complete to CeeDee Lamb for a loss of 6 yards to the Okla 26 lat. to Marquise Brown for 7 yds to the Okla 26",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "13:30",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "201"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Rodney Anderson run for 3 yds to the Okla 29",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:00",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "201"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Baker Mayfield pass complete to Mark Andrews for 4 yds to the Okla 33",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "12:40",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "201"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Austin Seibert punt for 28 yds, downed at the Geo 39",
+     "type": "Punt",
+     "period": 4,
+     "clock": "12:19",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "201"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "3 plays, -5 yards, 1:36",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "12:19",
+    "yardLine": 61,
+    "text": "UGA 39"
+   },
+   "plays": [
+    {
+     "text": "Nick Chubb run for 3 yds to the Geo 42",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:10",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "61"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jake Fromm pass complete to Javon Wims for 3 yds to the Geo 45",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "11:40",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 58,
+      "yardsToEndzone": 58,
+      "team": "61"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jake Fromm sacked by Kenneth Murray for a loss of 11 yards to the Geo 34 GEORGIA Penalty, Intentional Grounding (Jake Fromm) to the Geo 34",
+     "type": "Sack",
+     "period": 4,
+     "clock": "10:55",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 66,
+      "yardsToEndzone": 55,
+      "team": "61"
+     },
+     "yards": -11
+    },
+    {
+     "text": "Cameron Nizialek punt for 58 yds , CeeDee Lamb returns for 4 yds to the Okla 12",
+     "type": "Punt",
+     "period": 4,
+     "clock": "10:43",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "61"
+     },
+     "yards": 4
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "6 plays, 88 yards, 1:56",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "10:43",
+    "yardLine": 12,
+    "text": "OU 12"
+   },
+   "plays": [
+    {
+     "text": "Rodney Anderson run for 15 yds to the Okla 27 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:30",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 12,
+      "yardsToEndzone": 88,
+      "team": "201"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Baker Mayfield pass incomplete to Trey Sermon",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "10:16",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield pass complete to CeeDee Lamb for 36 yds to the Geo 37 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "10:00",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "201"
+     },
+     "yards": 36
+    },
+    {
+     "text": "Baker Mayfield run for 22 yds to the Geo 15 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:40",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 37,
+      "team": "201"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Rodney Anderson run for 4 yds to the Geo 11",
+     "type": "Rush",
+     "period": 4,
+     "clock": "9:20",
+     "home": 31,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "201"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Dimitri Flowers 11 Yd pass from Baker Mayfield (Austin Seibert Kick)",
+     "type": "Passing Touchdown",
+     "period": 4,
+     "clock": "8:47",
+     "home": 38,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 89,
+      "yardsToEndzone": 11,
+      "team": "201"
+     },
+     "yards": 11
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "4 plays, 21 yards, 1:55",
+   "result": "Fumble Return Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "8:47",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "8:47",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Sony Michel run for 5 yds to the Geo 30",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:40",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jake Fromm pass complete to Mecole Hardman for 15 yds to the Geo 45 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "7:54",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "61"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Nick Chubb run for 1 yd to the Geo 46",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:35",
+     "home": 38,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "61"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Steven Parker 46 Yd Fumble Return (Austin Seibert Kick)",
+     "type": "Fumble Return Touchdown",
+     "period": 4,
+     "clock": "6:52",
+     "home": 45,
+     "away": 38,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "61"
+     },
+     "yards": 46
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "3 plays, 5 yards, 1:36",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "6:52",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Austin Seibert kickoff for 65 yds , Mecole Hardman return for 25 yds to the Geo 25",
+     "type": "Kickoff Return (Offense)",
+     "period": 4,
+     "clock": "6:52",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "201"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Nick Chubb run for no gain to the Geo 25",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:40",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm run for 5 yds to the Geo 30",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:00",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Terry Godwin",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "5:24",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Nizialek punt for 47 yds, punt out-of-bounds at the Okla 23",
+     "type": "Punt",
+     "period": 4,
+     "clock": "5:16",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "3 plays, 7 yards, 1:54",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "5:16",
+    "yardLine": 23,
+    "text": "OU 23"
+   },
+   "plays": [
+    {
+     "text": "Rodney Anderson run for 5 yds to the Okla 28",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:00",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "201"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Baker Mayfield run for 2 yds to the Okla 30",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:25",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "201"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Rodney Anderson run for no gain to the Okla 30",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:45",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout GEORGIA, clock 03:32",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "3:32",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Austin Seibert punt for 29 yds, downed at the Geo 41",
+     "type": "Punt",
+     "period": 4,
+     "clock": "3:22",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "201"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "7 plays, 59 yards, 2:27",
+   "result": "Touchdown",
+   "start": {
+    "period": 4,
+    "clock": "3:22",
+    "yardLine": 59,
+    "text": "UGA 41"
+   },
+   "plays": [
+    {
+     "text": "Sony Michel run for 4 yds to the Geo 45",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:15",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "61"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jake Fromm pass complete to Terry Godwin for 15 yds to the Okla 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:49",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "61"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Jake Fromm pass complete to Sony Michel for 17 yds to the Okla 23 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:25",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "61"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Jake Fromm run for no gain to the Okla 23",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:55",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "1:06",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jake Fromm pass complete to Terry Godwin for 16 yds to the Okla 7 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:04",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "61"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Fromm, Jake pass incomplete to Wims, Javon, PENALTY OKLAHOMA pass interference (Norwood, Tre) 5 yards to the OKLAHOMA2, NO PLAY, 1ST DOWN GEORGIA.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "1:00",
+     "home": 45,
+     "away": 38,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "61"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Nick Chubb 2 Yd Run (Rodrigo Blankenship Kick)",
+     "type": "Rushing Touchdown",
+     "period": 4,
+     "clock": "0:55",
+     "home": 45,
+     "away": 45,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 2,
+      "yardsToEndzone": 2,
+      "team": "61"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "4 plays, 20 yards, 0:38",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "0:55",
+    "yardLine": 25,
+    "text": "OU 25"
+   },
+   "plays": [
+    {
+     "text": "Rodrigo Blankenship kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "0:55",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield pass complete to Marquise Brown for 12 yds to the Okla 37 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:45",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "201"
+     },
+     "yards": 12
+    },
+    {
+     "text": "Baker Mayfield pass incomplete to Marquise Brown",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:37",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Rodney Anderson run for 8 yds to the Okla 45",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:34",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "201"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 00:29",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:29",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield pass incomplete to Rodney Anderson",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:24",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Austin Seibert punt for 30 yds, punt out-of-bounds at the Geo 25",
+     "type": "Punt",
+     "period": 4,
+     "clock": "0:17",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "201"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "2 plays, -2 yards, 0:00",
+   "result": "End of Game",
+   "start": {
+    "period": 4,
+    "clock": "0:17",
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "TEAM run for a loss of 2 yards to the Geo 23",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:15",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": -2
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Game",
+     "period": 4,
+     "clock": "0:00",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "4 plays, 4 yards",
+   "result": "Field Goal",
+   "start": {
+    "period": 5,
+    "clock": null,
+    "yardLine": 25,
+    "text": "OU 25"
+   },
+   "plays": [
+    {
+     "text": "Nick Chubb run for 1 yd to the Okla 24",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "61"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Sony Michel run for 3 yds to the Okla 21",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "61"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jake Fromm pass incomplete to Isaac Nauta",
+     "type": "Pass Incompletion",
+     "period": 5,
+     "clock": "0:00",
+     "home": 45,
+     "away": 45,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 21,
+      "yardsToEndzone": 21,
+      "team": "61"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Rodrigo Blankenship 38 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 5,
+     "clock": "0:00",
+     "home": 45,
+     "away": 48,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 21,
+      "yardsToEndzone": 21,
+      "team": "61"
+     },
+     "yards": 38
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "5 plays, 9 yards",
+   "result": "Field Goal",
+   "start": {
+    "period": 5,
+    "clock": null,
+    "yardLine": 21,
+    "text": "OU 21"
+   },
+   "plays": [
+    {
+     "text": "Rodney Anderson run for 4 yds to the Geo 21",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 45,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "201"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Baker Mayfield pass complete to Marquise Brown for 4 yds to the Geo 17",
+     "type": "Pass Reception",
+     "period": 5,
+     "clock": "0:00",
+     "home": 45,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "201"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jordan Smallwood run for 1 yd to the Geo 16",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 45,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "201"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 00:00",
+     "type": "Timeout",
+     "period": 5,
+     "clock": "0:00",
+     "home": 45,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Austin Seibert 33 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 5,
+     "clock": "0:00",
+     "home": 48,
+     "away": 48,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "201"
+     },
+     "yards": 33
+    },
+    {
+     "text": "End of OT",
+     "type": "End Period",
+     "period": 5,
+     "clock": "0:00",
+     "home": 48,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 16,
+      "team": "201"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "201",
+   "description": "6 plays, 15 yards",
+   "result": "Missed FG",
+   "start": {
+    "period": 6,
+    "clock": null,
+    "yardLine": 75,
+    "text": "UGA 25"
+   },
+   "plays": [
+    {
+     "text": "Rodney Anderson run for 5 yds to the Geo 20",
+     "type": "Rush",
+     "period": 6,
+     "clock": "0:00",
+     "home": 48,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "201"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Baker Mayfield pass incomplete to Mark Andrews",
+     "type": "Pass Incompletion",
+     "period": 6,
+     "clock": "0:00",
+     "home": 48,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OKLAHOMA, clock 00:00",
+     "type": "Timeout",
+     "period": 6,
+     "clock": "0:00",
+     "home": 48,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "GEORGIA Penalty, Defensive Offside (5 Yards) to the Geo 15 for a 1ST down",
+     "type": "Penalty",
+     "period": 6,
+     "clock": "0:00",
+     "home": 48,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "201"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Kyler Murray run for no gain to the Geo 15",
+     "type": "Rush",
+     "period": 6,
+     "clock": "0:00",
+     "home": 48,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "201"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Baker Mayfield pass complete to Rodney Anderson for a loss of 2 yards to the Geo 17",
+     "type": "Pass Reception",
+     "period": 6,
+     "clock": "0:00",
+     "home": 48,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "201"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Baker Mayfield pass complete to Marquise Brown for 7 yds to the Geo 10",
+     "type": "Pass Reception",
+     "period": 6,
+     "clock": "0:00",
+     "home": 48,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 12,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "201"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Austin Seibert 27 Yard Field Goal Missed",
+     "type": "Field Goal Missed",
+     "period": 6,
+     "clock": "0:00",
+     "home": 48,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "201"
+     },
+     "yards": 27
+    }
+   ]
+  },
+  {
+   "team": "61",
+   "description": "2 plays, 25 yards",
+   "result": "Touchdown",
+   "start": {
+    "period": 6,
+    "clock": null,
+    "yardLine": 80,
+    "text": "UGA 20"
+   },
+   "plays": [
+    {
+     "text": "D'Andre Swift run for a loss of 2 yards to the Okla 27",
+     "type": "Rush",
+     "period": 6,
+     "clock": "0:00",
+     "home": 48,
+     "away": 48,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "61"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Sony Michel 27 Yd Run ",
+     "type": "Rushing Touchdown",
+     "period": 6,
+     "clock": "0:00",
+     "home": 48,
+     "away": 54,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 27,
+      "yardsToEndzone": 27,
+      "team": "61"
+     },
+     "yards": 27
+    },
+    {
+     "text": "End of Quarter",
+     "type": "End Period",
+     "period": 6,
+     "clock": "0:00",
+     "home": 48,
+     "away": 54,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 12,
+      "yardLine": 0,
+      "yardsToEndzone": 27,
+      "team": "61"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "61": [],
+  "201": []
+ }
+}

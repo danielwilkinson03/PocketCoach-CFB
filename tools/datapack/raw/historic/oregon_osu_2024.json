@@ -1,0 +1,6261 @@
+{
+ "id": "oregon_osu_2024",
+ "event": "401628515",
+ "date": "2024-10-12T23:30Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "2483",
+   "homeAway": "home",
+   "score": "32",
+   "team": "Oregon Ducks"
+  },
+  {
+   "id": "194",
+   "homeAway": "away",
+   "score": "31",
+   "team": "Ohio State Buckeyes"
+  }
+ ],
+ "venue": "Autzen Stadium",
+ "attendance": 60129,
+ "boxscore": [
+  {
+   "team": {
+    "id": "194",
+    "uid": "s:20~l:23~t:194",
+    "slug": "ohio-state-buckeyes",
+    "location": "Ohio State",
+    "name": "Buckeyes",
+    "abbreviation": "OSU",
+    "displayName": "Ohio State Buckeyes",
+    "shortDisplayName": "Ohio State",
+    "color": "ce1141",
+    "alternateColor": "a8adb4",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Ohio State Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4429955",
+        "uid": "s:20~l:23~a:4429955",
+        "guid": "f46a7394-0ed7-3f37-90b8-ad6c8ccc360e",
+        "firstName": "Will",
+        "lastName": "Howard",
+        "displayName": "Will Howard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429955/will-howard",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429955.png",
+         "alt": "Will Howard"
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "28/35",
+        "326",
+        "9.3",
+        "2",
+        "0",
+        "95.0"
+       ]
+      }
+     ],
+     "totals": [
+      "28/35",
+      "326",
+      "9.3",
+      "2",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Ohio State Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4432710",
+        "uid": "s:20~l:23~a:4432710",
+        "guid": "714eed1f-95d7-3242-83da-3b34074b4424",
+        "firstName": "TreVeyon",
+        "lastName": "Henderson",
+        "displayName": "TreVeyon Henderson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432710/treveyon-henderson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432710.png",
+         "alt": "TreVeyon Henderson"
+        },
+        "jersey": "32"
+       },
+       "stats": [
+        "10",
+        "87",
+        "8.7",
+        "0",
+        "53"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685702",
+        "uid": "s:20~l:23~a:4685702",
+        "guid": "d5a1025a-0474-3cc4-90d2-99ebf41df879",
+        "firstName": "Quinshon",
+        "lastName": "Judkins",
+        "displayName": "Quinshon Judkins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685702/quinshon-judkins",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685702.png",
+         "alt": "Quinshon Judkins"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "11",
+        "23",
+        "2.1",
+        "1",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4567750",
+        "uid": "s:20~l:23~a:4567750",
+        "guid": "48fb595b-ecda-3de2-9c05-fcc8090c4b84",
+        "firstName": "Emeka",
+        "lastName": "Egbuka",
+        "displayName": "Emeka Egbuka",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567750/emeka-egbuka",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567750.png",
+         "alt": "Emeka Egbuka"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "2",
+        "20",
+        "10.0",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429955",
+        "uid": "s:20~l:23~a:4429955",
+        "guid": "f46a7394-0ed7-3f37-90b8-ad6c8ccc360e",
+        "firstName": "Will",
+        "lastName": "Howard",
+        "displayName": "Will Howard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429955/will-howard",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429955.png",
+         "alt": "Will Howard"
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "9",
+        "13",
+        "1.4",
+        "1",
+        "12"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-7014",
+        "uid": "s:20~l:23~a:-7014",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "1",
+        "-2",
+        "-2.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "33",
+      "141",
+      "4.3",
+      "2",
+      "53"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Ohio State Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "5079720",
+        "uid": "s:20~l:23~a:5079720",
+        "guid": "d946ce07-3355-3ac6-98b1-ca667acef1d7",
+        "firstName": "Jeremiah",
+        "lastName": "Smith",
+        "displayName": "Jeremiah Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5079720/jeremiah-smith",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5079720.png",
+         "alt": "Jeremiah Smith"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "9",
+        "100",
+        "11.1",
+        "1",
+        "38"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4567750",
+        "uid": "s:20~l:23~a:4567750",
+        "guid": "48fb595b-ecda-3de2-9c05-fcc8090c4b84",
+        "firstName": "Emeka",
+        "lastName": "Egbuka",
+        "displayName": "Emeka Egbuka",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4567750/emeka-egbuka",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4567750.png",
+         "alt": "Emeka Egbuka"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "10",
+        "93",
+        "9.3",
+        "1",
+        "26"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429115",
+        "uid": "s:20~l:23~a:4429115",
+        "guid": "ab1ab249-b69d-3e61-8352-a1496918f168",
+        "firstName": "Gee",
+        "lastName": "Scott Jr.",
+        "displayName": "Gee Scott Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429115/gee-scott-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429115.png",
+         "alt": "Gee Scott Jr."
+        },
+        "jersey": "88"
+       },
+       "stats": [
+        "3",
+        "46",
+        "15.3",
+        "0",
+        "25"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685702",
+        "uid": "s:20~l:23~a:4685702",
+        "guid": "d5a1025a-0474-3cc4-90d2-99ebf41df879",
+        "firstName": "Quinshon",
+        "lastName": "Judkins",
+        "displayName": "Quinshon Judkins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685702/quinshon-judkins",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685702.png",
+         "alt": "Quinshon Judkins"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "2",
+        "38",
+        "19.0",
+        "0",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4880236",
+        "uid": "s:20~l:23~a:4880236",
+        "guid": "67b665e7-83ec-33b0-9d54-a1efd20968d5",
+        "firstName": "Will",
+        "lastName": "Kacmarek",
+        "displayName": "Will Kacmarek",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4880236/will-kacmarek",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4880236.png",
+         "alt": "Will Kacmarek"
+        },
+        "jersey": "89"
+       },
+       "stats": [
+        "1",
+        "32",
+        "32.0",
+        "0",
+        "32"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4871023",
+        "uid": "s:20~l:23~a:4871023",
+        "guid": "58f8add5-078d-3663-9249-0f48f77ce044",
+        "firstName": "Carnell",
+        "lastName": "Tate",
+        "displayName": "Carnell Tate",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4871023/carnell-tate",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4871023.png",
+         "alt": "Carnell Tate"
+        },
+        "jersey": "17"
+       },
+       "stats": [
+        "1",
+        "13",
+        "13.0",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432710",
+        "uid": "s:20~l:23~a:4432710",
+        "guid": "714eed1f-95d7-3242-83da-3b34074b4424",
+        "firstName": "TreVeyon",
+        "lastName": "Henderson",
+        "displayName": "TreVeyon Henderson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432710/treveyon-henderson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432710.png",
+         "alt": "TreVeyon Henderson"
+        },
+        "jersey": "32"
+       },
+       "stats": [
+        "2",
+        "4",
+        "2.0",
+        "0",
+        "3"
+       ]
+      }
+     ],
+     "totals": [
+      "28",
+      "326",
+      "11.6",
+      "2",
+      "38"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Ohio State Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "-7014",
+        "uid": "s:20~l:23~a:-7014",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685702",
+        "uid": "s:20~l:23~a:4685702",
+        "guid": "d5a1025a-0474-3cc4-90d2-99ebf41df879",
+        "firstName": "Quinshon",
+        "lastName": "Judkins",
+        "displayName": "Quinshon Judkins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685702/quinshon-judkins",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685702.png",
+         "alt": "Quinshon Judkins"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429955",
+        "uid": "s:20~l:23~a:4429955",
+        "guid": "f46a7394-0ed7-3f37-90b8-ad6c8ccc360e",
+        "firstName": "Will",
+        "lastName": "Howard",
+        "displayName": "Will Howard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429955/will-howard",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429955.png",
+         "alt": "Will Howard"
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "2",
+      "0"
+     ]
+    },
+    {
+     "name": "defensive",
+     "keys": [
+      "totalTackles",
+      "soloTackles",
+      "sacks",
+      "tacklesForLoss",
+      "passesDefended",
+      "hurries",
+      "defensiveTouchdowns"
+     ],
+     "text": "Ohio State Defense",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HUR",
+      "TD"
+     ],
+     "descriptions": [
+      "Tackles",
+      "Solo Tackles",
+      "Sacks",
+      "Tackles For Loss",
+      "Passes Defended",
+      "Quarterback Hurries",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4429071",
+        "uid": "s:20~l:23~a:4429071",
+        "guid": "cbaf8995-9b74-3ef7-8586-caca75aa6a11",
+        "firstName": "Cody",
+        "lastName": "Simon",
+        "displayName": "Cody Simon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429071/cody-simon",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429071.png",
+         "alt": "Cody Simon"
+        },
+        "jersey": "0"
+       },
+       "stats": [
+        "10",
+        "5",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5081807",
+        "uid": "s:20~l:23~a:5081807",
+        "guid": "34317f06-1e97-3466-9be9-3186599b2d87",
+        "firstName": "Sonny",
+        "lastName": "Styles",
+        "displayName": "Sonny Styles",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5081807/sonny-styles",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5081807.png",
+         "alt": "Sonny Styles"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "9",
+        "6",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4870706",
+        "uid": "s:20~l:23~a:4870706",
+        "guid": "12c8597c-e9ff-36ba-a51a-61c91d87abf7",
+        "firstName": "Caleb",
+        "lastName": "Downs",
+        "displayName": "Caleb Downs",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4870706/caleb-downs",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4870706.png",
+         "alt": "Caleb Downs"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "8",
+        "5",
+        "0",
+        "1",
+        "2",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429110",
+        "uid": "s:20~l:23~a:4429110",
+        "guid": "0146fdf4-405c-3698-97cb-576bb0ef5d81",
+        "firstName": "Lathan",
+        "lastName": "Ransom",
+        "displayName": "Lathan Ransom",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429110/lathan-ransom",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429110.png",
+         "alt": "Lathan Ransom"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "6",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432668",
+        "uid": "s:20~l:23~a:4432668",
+        "guid": "db08bb2d-2af0-3abb-86e1-a411c1460254",
+        "firstName": "Denzel",
+        "lastName": "Burke",
+        "displayName": "Denzel Burke",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432668/denzel-burke",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432668.png",
+         "alt": "Denzel Burke"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "5",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431615",
+        "uid": "s:20~l:23~a:4431615",
+        "guid": "a7b5ffec-364d-37f4-a273-13e9e1a4b591",
+        "firstName": "Tyleik",
+        "lastName": "Williams",
+        "displayName": "Tyleik Williams",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431615/tyleik-williams",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431615.png",
+         "alt": "Tyleik Williams"
+        },
+        "jersey": "91"
+       },
+       "stats": [
+        "5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4566154",
+        "uid": "s:20~l:23~a:4566154",
+        "guid": "421c1bad-a38e-3d5a-a68a-e23787da3957",
+        "firstName": "Jaylahn",
+        "lastName": "Tuimoloau",
+        "displayName": "Jaylahn Tuimoloau",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4566154/jaylahn-tuimoloau",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4566154.png",
+         "alt": "Jaylahn Tuimoloau"
+        },
+        "jersey": "44"
+       },
+       "stats": [
+        "3",
+        "3",
+        "0",
+        "1",
+        "0",
+        "2",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4832035",
+        "uid": "s:20~l:23~a:4832035",
+        "guid": "4118f81d-379a-3c4c-8ce7-a70fe61b5e75",
+        "firstName": "Davison",
+        "lastName": "Igbinosun",
+        "displayName": "Davison Igbinosun",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4832035/davison-igbinosun",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4832035.png",
+         "alt": "Davison Igbinosun"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "3",
+        "2",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431118",
+        "uid": "s:20~l:23~a:4431118",
+        "guid": "62457d84-94c3-3ce1-94cd-e56058d14890",
+        "firstName": "Ty",
+        "lastName": "Hamilton",
+        "displayName": "Ty Hamilton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431118/ty-hamilton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431118.png",
+         "alt": "Ty Hamilton"
+        },
+        "jersey": "58"
+       },
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4596480",
+        "uid": "s:20~l:23~a:4596480",
+        "guid": "24d27cd6-d130-3d69-9399-359b23e1f90c",
+        "firstName": "Jordan",
+        "lastName": "Hancock",
+        "displayName": "Jordan Hancock",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4596480/jordan-hancock",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4596480.png",
+         "alt": "Jordan Hancock"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685324",
+        "uid": "s:20~l:23~a:4685324",
+        "guid": "947e3ce2-e8d9-36c2-b3f2-f184ee7c1746",
+        "firstName": "Caden",
+        "lastName": "Curry",
+        "displayName": "Caden Curry",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685324/caden-curry",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685324.png",
+         "alt": "Caden Curry"
+        },
+        "jersey": "92"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4431590",
+        "uid": "s:20~l:23~a:4431590",
+        "guid": "a810e96c-0c76-30c2-aa9f-16d54b53a1a4",
+        "firstName": "Jack",
+        "lastName": "Sawyer",
+        "displayName": "Jack Sawyer",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431590/jack-sawyer",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431590.png",
+         "alt": "Jack Sawyer"
+        },
+        "jersey": "33"
+       },
+       "stats": [
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "59",
+      "31",
+      "0",
+      "2",
+      "5",
+      "2",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Ohio State Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Ohio State Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Ohio State Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Ohio State Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "5081814",
+        "uid": "s:20~l:23~a:5081814",
+        "guid": "9473e5a2-ef0b-3af2-a6b2-a969e50d750e",
+        "firstName": "Jayden",
+        "lastName": "Fielding",
+        "displayName": "Jayden Fielding",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5081814/jayden-fielding",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5081814.png",
+         "alt": "Jayden Fielding"
+        },
+        "jersey": "38"
+       },
+       "stats": [
+        "1/1",
+        "100.0",
+        "40",
+        "4/4",
+        "7"
+       ]
+      }
+     ],
+     "totals": [
+      "1/1",
+      "100.0",
+      "40",
+      "4/4",
+      "7"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Ohio State Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "5159957",
+        "uid": "s:20~l:23~a:5159957",
+        "guid": "6991962a-d4eb-3924-ac50-239e15fd7428",
+        "firstName": "Joe",
+        "lastName": "McGuire",
+        "displayName": "Joe McGuire",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5159957/joe-mcguire",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5159957.png",
+         "alt": "Joe McGuire"
+        },
+        "jersey": "42"
+       },
+       "stats": [
+        "3",
+        "121",
+        "40.3",
+        "0",
+        "0",
+        "43"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "121",
+      "40.3",
+      "0",
+      "0",
+      "43"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "2483",
+    "uid": "s:20~l:23~t:2483",
+    "slug": "oregon-ducks",
+    "location": "Oregon",
+    "name": "Ducks",
+    "abbreviation": "ORE",
+    "displayName": "Oregon Ducks",
+    "shortDisplayName": "Oregon",
+    "color": "007030",
+    "alternateColor": "fff41b",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Oregon Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4427238",
+        "uid": "s:20~l:23~a:4427238",
+        "guid": "2126efde-bc9b-0168-dd5a-49fe11331807",
+        "firstName": "Dillon",
+        "lastName": "Gabriel",
+        "displayName": "Dillon Gabriel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4427238/dillon-gabriel",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4427238.png",
+         "alt": "Dillon Gabriel"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "23/34",
+        "341",
+        "10.0",
+        "2",
+        "0",
+        "97.1"
+       ]
+      }
+     ],
+     "totals": [
+      "23/34",
+      "341",
+      "10.0",
+      "2",
+      "0",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Oregon Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4685397",
+        "uid": "s:20~l:23~a:4685397",
+        "guid": "137bdd4e-9ddd-38f4-9a0f-d67add6f57f1",
+        "firstName": "Jordan",
+        "lastName": "James",
+        "displayName": "Jordan James",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685397/jordan-james",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685397.png",
+         "alt": "Jordan James"
+        },
+        "jersey": "20"
+       },
+       "stats": [
+        "23",
+        "115",
+        "5.0",
+        "1",
+        "25"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4427238",
+        "uid": "s:20~l:23~a:4427238",
+        "guid": "2126efde-bc9b-0168-dd5a-49fe11331807",
+        "firstName": "Dillon",
+        "lastName": "Gabriel",
+        "displayName": "Dillon Gabriel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4427238/dillon-gabriel",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4427238.png",
+         "alt": "Dillon Gabriel"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "4",
+        "32",
+        "8.0",
+        "1",
+        "27"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432631",
+        "uid": "s:20~l:23~a:4432631",
+        "guid": "61876f86-482f-3de4-b6b3-038a192722be",
+        "firstName": "Noah",
+        "lastName": "Whittington",
+        "displayName": "Noah Whittington",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432631/noah-whittington",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432631.png",
+         "alt": "Noah Whittington"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "3",
+        "7",
+        "2.3",
+        "0",
+        "4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5083315",
+        "uid": "s:20~l:23~a:5083315",
+        "guid": "51be0cd2-da0c-360f-be3e-62ba52957c83",
+        "firstName": "Kenyon",
+        "lastName": "Sadiq",
+        "displayName": "Kenyon Sadiq",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5083315/kenyon-sadiq",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5083315.png",
+         "alt": "Kenyon Sadiq"
+        },
+        "jersey": "18"
+       },
+       "stats": [
+        "1",
+        "1",
+        "1.0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "31",
+      "155",
+      "5.0",
+      "2",
+      "27"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Oregon Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4685565",
+        "uid": "s:20~l:23~a:4685565",
+        "guid": "5063fae6-23c2-3f81-b382-2812437b7c1d",
+        "firstName": "Evan",
+        "lastName": "Stewart",
+        "displayName": "Evan Stewart",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685565/evan-stewart",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685565.png",
+         "alt": "Evan Stewart"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "7",
+        "149",
+        "21.3",
+        "1",
+        "69"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4608810",
+        "uid": "s:20~l:23~a:4608810",
+        "guid": "0fdad52e-2753-33eb-9503-3055cd2d6028",
+        "firstName": "Tez",
+        "lastName": "Johnson",
+        "displayName": "Tez Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4608810/tez-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4608810.png",
+         "alt": "Tez Johnson"
+        },
+        "jersey": "15"
+       },
+       "stats": [
+        "7",
+        "75",
+        "10.7",
+        "1",
+        "48"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4570037",
+        "uid": "s:20~l:23~a:4570037",
+        "guid": "897a7b37-1f13-3f52-b2ed-a45faef85eb1",
+        "firstName": "Terrance",
+        "lastName": "Ferguson",
+        "displayName": "Terrance Ferguson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4570037/terrance-ferguson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4570037.png",
+         "alt": "Terrance Ferguson"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "4",
+        "62",
+        "15.5",
+        "0",
+        "32"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429172",
+        "uid": "s:20~l:23~a:4429172",
+        "guid": "159011ba-929a-392b-8208-5e6e650ccbfb",
+        "firstName": "Traeshon",
+        "lastName": "Holden",
+        "displayName": "Traeshon Holden",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429172/traeshon-holden",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429172.png",
+         "alt": "Traeshon Holden"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "1",
+        "32",
+        "32.0",
+        "0",
+        "32"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4912135",
+        "uid": "s:20~l:23~a:4912135",
+        "guid": "7225d0f3-4fd5-3363-9a9d-615830dd9ade",
+        "firstName": "Justius",
+        "lastName": "Lowe",
+        "displayName": "Justius Lowe",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4912135/justius-lowe",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4912135.png",
+         "alt": "Justius Lowe"
+        },
+        "jersey": "14"
+       },
+       "stats": [
+        "1",
+        "9",
+        "9.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432631",
+        "uid": "s:20~l:23~a:4432631",
+        "guid": "61876f86-482f-3de4-b6b3-038a192722be",
+        "firstName": "Noah",
+        "lastName": "Whittington",
+        "displayName": "Noah Whittington",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432631/noah-whittington",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432631.png",
+         "alt": "Noah Whittington"
+        },
+        "jersey": "6"
+       },
+       "stats": [
+        "2",
+        "8",
+        "4.0",
+        "0",
+        "5"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685397",
+        "uid": "s:20~l:23~a:4685397",
+        "guid": "137bdd4e-9ddd-38f4-9a0f-d67add6f57f1",
+        "firstName": "Jordan",
+        "lastName": "James",
+        "displayName": "Jordan James",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685397/jordan-james",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685397.png",
+         "alt": "Jordan James"
+        },
+        "jersey": "20"
+       },
+       "stats": [
+        "1",
+        "6",
+        "6.0",
+        "0",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "23",
+      "341",
+      "14.8",
+      "2",
+      "69"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Oregon Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4682980",
+        "uid": "s:20~l:23~a:4682980",
+        "guid": "dda3e155-2461-3379-8a26-0218bf5962c7",
+        "firstName": "Derrick",
+        "lastName": "Harmon",
+        "displayName": "Derrick Harmon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4682980/derrick-harmon",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4682980.png",
+         "alt": "Derrick Harmon"
+        },
+        "jersey": "55"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5130407",
+        "uid": "s:20~l:23~a:5130407",
+        "guid": "124cab47-24bc-3873-a3d8-31b7d1908d86",
+        "firstName": "Roger",
+        "lastName": "Saleapaga II",
+        "displayName": "Roger Saleapaga II",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5130407/roger-saleapaga-ii",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5130407.png",
+         "alt": "Roger Saleapaga II"
+        },
+        "jersey": "83"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "0",
+      "0",
+      "2"
+     ]
+    },
+    {
+     "name": "defensive",
+     "keys": [
+      "totalTackles",
+      "soloTackles",
+      "sacks",
+      "tacklesForLoss",
+      "passesDefended",
+      "hurries",
+      "defensiveTouchdowns"
+     ],
+     "text": "Oregon Defense",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HUR",
+      "TD"
+     ],
+     "descriptions": [
+      "Tackles",
+      "Solo Tackles",
+      "Sacks",
+      "Tackles For Loss",
+      "Passes Defended",
+      "Quarterback Hurries",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4431405",
+        "uid": "s:20~l:23~a:4431405",
+        "guid": "d9fd9e9b-b1b8-304b-a6e2-e025e71deceb",
+        "firstName": "Tysheem",
+        "lastName": "Johnson",
+        "displayName": "Tysheem Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4431405/tysheem-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4431405.png",
+         "alt": "Tysheem Johnson"
+        },
+        "jersey": "0"
+       },
+       "stats": [
+        "8",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5081915",
+        "uid": "s:20~l:23~a:5081915",
+        "guid": "37df4916-8b23-3dcf-a451-420cb41baa85",
+        "firstName": "Kobe",
+        "lastName": "Savage",
+        "displayName": "Kobe Savage",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5081915/kobe-savage",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5081915.png",
+         "alt": "Kobe Savage"
+        },
+        "jersey": "5"
+       },
+       "stats": [
+        "8",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4594338",
+        "uid": "s:20~l:23~a:4594338",
+        "guid": "eeed3a9d-3a82-3542-a192-fcde6daea783",
+        "firstName": "Brandon",
+        "lastName": "Johnson",
+        "displayName": "Brandon Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4594338/brandon-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4594338.png",
+         "alt": "Brandon Johnson"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "7",
+        "5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685399",
+        "uid": "s:20~l:23~a:4685399",
+        "guid": "c86f1f9a-c3cf-394e-a05e-1aa7c01a6299",
+        "firstName": "Devon",
+        "lastName": "Jackson",
+        "displayName": "Devon Jackson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685399/devon-jackson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685399.png",
+         "alt": "Devon Jackson"
+        },
+        "jersey": "26"
+       },
+       "stats": [
+        "7",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4871052",
+        "uid": "s:20~l:23~a:4871052",
+        "guid": "63049c1f-181c-3b50-b4fd-f8bbb651f5be",
+        "firstName": "Matayo",
+        "lastName": "Uiagalelei",
+        "displayName": "Matayo Uiagalelei",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4871052/matayo-uiagalelei",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4871052.png",
+         "alt": "Matayo Uiagalelei"
+        },
+        "jersey": "10"
+       },
+       "stats": [
+        "5",
+        "3",
+        "1",
+        "2",
+        "0",
+        "2",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4602389",
+        "uid": "s:20~l:23~a:4602389",
+        "guid": "3aac9221-9c7f-3b55-a13f-5037dafd24a1",
+        "firstName": "Jeffrey",
+        "lastName": "Bassa",
+        "displayName": "Jeffrey Bassa",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4602389/jeffrey-bassa",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4602389.png",
+         "alt": "Jeffrey Bassa"
+        },
+        "jersey": "2"
+       },
+       "stats": [
+        "4",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4691043",
+        "uid": "s:20~l:23~a:4691043",
+        "guid": "d933e369-3349-3987-8f58-cabc729f5a1b",
+        "firstName": "Nikko",
+        "lastName": "Reed",
+        "displayName": "Nikko Reed",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4691043/nikko-reed",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4691043.png",
+         "alt": "Nikko Reed"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "4",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4432440",
+        "uid": "s:20~l:23~a:4432440",
+        "guid": "b736a2e2-b4c7-34c1-89ea-ed8bc8a10074",
+        "firstName": "Jabbar",
+        "lastName": "Muhammad",
+        "displayName": "Jabbar Muhammad",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4432440/jabbar-muhammad",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4432440.png",
+         "alt": "Jabbar Muhammad"
+        },
+        "jersey": "7"
+       },
+       "stats": [
+        "4",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4682980",
+        "uid": "s:20~l:23~a:4682980",
+        "guid": "dda3e155-2461-3379-8a26-0218bf5962c7",
+        "firstName": "Derrick",
+        "lastName": "Harmon",
+        "displayName": "Derrick Harmon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4682980/derrick-harmon",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4682980.png",
+         "alt": "Derrick Harmon"
+        },
+        "jersey": "55"
+       },
+       "stats": [
+        "3",
+        "3",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4429888",
+        "uid": "s:20~l:23~a:4429888",
+        "guid": "438d4eac-e9c6-c97e-1a6d-79efb6388d23",
+        "firstName": "Jestin",
+        "lastName": "Jacobs",
+        "displayName": "Jestin Jacobs",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4429888/jestin-jacobs",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4429888.png",
+         "alt": "Jestin Jacobs"
+        },
+        "jersey": "4"
+       },
+       "stats": [
+        "3",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4871005",
+        "uid": "s:20~l:23~a:4871005",
+        "guid": "8793c3ca-cde3-386e-8494-a54122e8ec13",
+        "firstName": "Teitum",
+        "lastName": "Tuioti",
+        "displayName": "Teitum Tuioti",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4871005/teitum-tuioti",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4871005.png",
+         "alt": "Teitum Tuioti"
+        },
+        "jersey": "44"
+       },
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4685626",
+        "uid": "s:20~l:23~a:4685626",
+        "guid": "5f5f46a6-b00d-3c34-bae3-5a324eb537c3",
+        "firstName": "Emar'rion",
+        "lastName": "Winston",
+        "displayName": "Emar'rion Winston",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4685626/emarrion-winston",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4685626.png",
+         "alt": "Emar'rion Winston"
+        },
+        "jersey": "32"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5089178",
+        "uid": "s:20~l:23~a:5089178",
+        "guid": "247df926-1f6a-3527-852f-9bdd1b22c178",
+        "firstName": "Jamaree",
+        "lastName": "Caldwell",
+        "displayName": "Jamaree Caldwell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5089178/jamaree-caldwell",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5089178.png",
+         "alt": "Jamaree Caldwell"
+        },
+        "jersey": "90"
+       },
+       "stats": [
+        "2",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4428788",
+        "uid": "s:20~l:23~a:4428788",
+        "guid": "ffdb8497-c117-daf2-3080-549844436ff3",
+        "firstName": "Keyon",
+        "lastName": "Ware-Hudson",
+        "displayName": "Keyon Ware-Hudson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4428788/keyon-ware-hudson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4428788.png",
+         "alt": "Keyon Ware-Hudson"
+        },
+        "jersey": "95"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "5088571",
+        "uid": "s:20~l:23~a:5088571",
+        "guid": "5c7de71e-9425-3801-b949-c034b5ffd31b",
+        "firstName": "Bryce",
+        "lastName": "Boettcher",
+        "displayName": "Bryce Boettcher",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5088571/bryce-boettcher",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5088571.png",
+         "alt": "Bryce Boettcher"
+        },
+        "jersey": "28"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4430805",
+        "uid": "s:20~l:23~a:4430805",
+        "guid": "71acca63-7694-30ca-b210-0a4a86c2d0d9",
+        "firstName": "Dontae",
+        "lastName": "Manning",
+        "displayName": "Dontae Manning",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4430805/dontae-manning",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4430805.png",
+         "alt": "Dontae Manning"
+        },
+        "jersey": "8"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4921442",
+        "uid": "s:20~l:23~a:4921442",
+        "guid": "ea0d1bfd-e4f9-3e18-8ccb-8f38c9db5d0b",
+        "firstName": "Jaeden",
+        "lastName": "Moore",
+        "displayName": "Jaeden Moore",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4921442/jaeden-moore",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4921442.png",
+         "alt": "Jaeden Moore"
+        },
+        "jersey": "56"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4899488",
+        "uid": "s:20~l:23~a:4899488",
+        "guid": "0cac60ba-1dfb-3f9b-a69d-ba803c6408d6",
+        "firstName": "A'Mauri",
+        "lastName": "Washington",
+        "displayName": "A'Mauri Washington",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4899488/amauri-washington",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4899488.png",
+         "alt": "A'Mauri Washington"
+        },
+        "jersey": "52"
+       },
+       "stats": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "64",
+      "36",
+      "1",
+      "3",
+      "0",
+      "4",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Oregon Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Oregon Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Oregon Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4608810",
+        "uid": "s:20~l:23~a:4608810",
+        "guid": "0fdad52e-2753-33eb-9503-3055cd2d6028",
+        "firstName": "Tez",
+        "lastName": "Johnson",
+        "displayName": "Tez Johnson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4608810/tez-johnson",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4608810.png",
+         "alt": "Tez Johnson"
+        },
+        "jersey": "15"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "0",
+      "0",
+      "0.0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Oregon Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "4892332",
+        "uid": "s:20~l:23~a:4892332",
+        "guid": "d5c90dda-3853-382a-84b7-dc6ba5597094",
+        "firstName": "Atticus",
+        "lastName": "Sappington",
+        "displayName": "Atticus Sappington",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4892332/atticus-sappington",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4892332.png",
+         "alt": "Atticus Sappington"
+        },
+        "jersey": "36"
+       },
+       "stats": [
+        "2/3",
+        "66.7",
+        "27",
+        "1/1",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4569631",
+        "uid": "s:20~l:23~a:4569631",
+        "guid": "1d25466a-947a-d464-03d9-8367e0c3a995",
+        "firstName": "Andrew",
+        "lastName": "Boyle",
+        "displayName": "Andrew Boyle",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4569631/andrew-boyle",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4569631.png",
+         "alt": "Andrew Boyle"
+        },
+        "jersey": "98"
+       },
+       "stats": [
+        "0/0",
+        "0.0",
+        "0",
+        "1/1",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "2/3",
+      "66.7",
+      "27",
+      "2/2",
+      "8"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Oregon Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "5088579",
+        "uid": "s:20~l:23~a:5088579",
+        "guid": "d2418572-f452-3935-8e86-ddb6f645c117",
+        "firstName": "Ross",
+        "lastName": "James",
+        "displayName": "Ross James",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/5088579/ross-james",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/5088579.png",
+         "alt": "Ross James"
+        },
+        "jersey": "92"
+       },
+       "stats": [
+        "3",
+        "122",
+        "40.7",
+        "0",
+        "1",
+        "45"
+       ]
+      }
+     ],
+     "totals": [
+      "3",
+      "122",
+      "40.7",
+      "0",
+      "1",
+      "45"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "194",
+   "description": "10 plays, 75 yards, 5:00",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Atticus Sappington kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Howard pass complete to Gee Scott Jr. for 6 yds to the OSU 31",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:49",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Will Howard pass complete to Jeremiah Smith for 4 yds to the OSU 35 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "14:18",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Will Howard pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "13:44",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TreVeyon Henderson run for 3 yds to the OSU 38",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:38",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Will Howard pass complete to Jeremiah Smith for 6 yds to the OSU 44",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "12:59",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Will Howard run for 3 yds to the OSU 47 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "12:22",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Will Howard pass complete to Will Kacmarek for 32 yds to the ORE 21 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "11:34",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "194"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Quinshon Judkins run for 3 yds to the ORE 18",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:18",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 21,
+      "yardsToEndzone": 21,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Will Howard pass complete to Quinshon Judkins for 17 yds to the ORE 1 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "10:39",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "194"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Will Howard run for 1 yd for a TD (Jayden Fielding KICK)",
+     "type": "Rushing Touchdown",
+     "period": 1,
+     "clock": "10:00",
+     "home": 0,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 1,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "194"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "6 plays, 18 yards, 2:28",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "10:00",
+    "yardLine": 25,
+    "text": "ORE 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "10:00",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan James run for 5 yds to the ORE 30",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:53",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2483"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Evan Stewart for 4 yds to the ORE 34",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "9:29",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2483"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Dillon Gabriel run for 2 yds to the ORE 36 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:07",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "2483"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Dillon Gabriel pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "8:42",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan James run for 1 yd to the ORE 37",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:35",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "2483"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Jordan James for 6 yds to the ORE 43",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "8:15",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "2483"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Ross James punt for 42 yds, punt out-of-bounds at the OSU 15",
+     "type": "Punt",
+     "period": 1,
+     "clock": "7:32",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 43,
+      "yardsToEndzone": 57,
+      "team": "2483"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "4 plays, 13 yards, 0:58",
+   "result": "Fumble",
+   "start": {
+    "period": 1,
+    "clock": "7:32",
+    "yardLine": 85,
+    "text": "OSU 15"
+   },
+   "plays": [
+    {
+     "text": "Emeka Egbuka run for 13 yds to the OSU 28 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "7:25",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 85,
+      "team": "194"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Will Howard pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "6:49",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinshon Judkins run for no gain to the OSU 28",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:43",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinshon Judkins run for no gain to the OSU 28 Quinshon Judkins fumbled, recovered by ORE Derrick Harmon",
+     "type": "Fumble Recovery (Opponent)",
+     "period": 1,
+     "clock": "6:34",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 72,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "2 plays, 28 yards, 0:43",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "6:34",
+    "yardLine": 72,
+    "text": "OSU 28"
+   },
+   "plays": [
+    {
+     "text": "Jordan James run for 25 yds to the OSU 3 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:30",
+     "home": 0,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "2483"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Jordan James 3 Yd Run (Two-Point Pass Conversion Failed)",
+     "type": "Rushing Touchdown",
+     "period": 1,
+     "clock": "5:51",
+     "home": 6,
+     "away": 7,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 3,
+      "yardLine": 97,
+      "yardsToEndzone": 3,
+      "team": "2483"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, -8 yards, 3:09",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "5:51",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Atticus Sappington kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 1,
+     "clock": "5:51",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Howard pass complete to Emeka Egbuka for a loss of 2 yards to the OSU 23",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "5:42",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": -2
+    },
+    {
+     "text": "(05:11) PENALTY OSU False Start (Simmons,Josh) 5 yards from OSU23 to OSU18. NO PLAY.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "5:12",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Will Howard run for 6 yds to the OSU 24",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:42",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 17,
+      "yardLine": 82,
+      "yardsToEndzone": 82,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "PENALTY OSU False Start (Scott Jr.,Gee) 5 yards from OSU24 to OSU19. NO PLAY.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "2:42",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 11,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Will Howard pass complete to Emeka Egbuka for 3 yds to the OSU 22",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "2:42",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 16,
+      "yardLine": 81,
+      "yardsToEndzone": 81,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "PENALTY OSU Delay Of Game (McGuire,Joe) 5 yards from OSU22 to OSU17. NO PLAY.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "2:42",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Joe McGuire punt for 42 yds, fair catch by Tez Johnson at the ORE 41",
+     "type": "Punt",
+     "period": 1,
+     "clock": "2:42",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 18,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "6 plays, 33 yards, 1:59",
+   "result": "Missed FG",
+   "start": {
+    "period": 1,
+    "clock": "2:42",
+    "yardLine": 41,
+    "text": "ORE 41"
+   },
+   "plays": [
+    {
+     "text": "Dillon Gabriel pass complete to Terrance Ferguson for 3 yds to the ORE 44",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "2:32",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 59,
+      "team": "2483"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Evan Stewart for 28 yds to the OSU 28 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "2:06",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "2483"
+     },
+     "yards": 28
+    },
+    {
+     "text": "(01:55) No Huddle-Shotgun Gabriel,Dillon pass complete short left to Holden,Traeshon caught at OSU32, for 0 yards to the OSU28, out of bounds at OSU28 PENALTY ORE Illegal Shift (Johnson,Tez) 5 yards from OSU28 to OSU33. NO PLAY.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "1:53",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 72,
+      "yardsToEndzone": 28,
+      "team": "2483"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Jordan James run for 7 yds to the OSU 26",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:24",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 67,
+      "yardsToEndzone": 33,
+      "team": "2483"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Dillon Gabriel pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "0:51",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "0:47",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Atticus Sappington 44 yd FG MISSED",
+     "type": "Field Goal Missed",
+     "period": 1,
+     "clock": "0:43",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "2483"
+     },
+     "yards": 44
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "4 plays, 74 yards, 1:21",
+   "result": "Touchdown",
+   "start": {
+    "period": 1,
+    "clock": "0:43",
+    "yardLine": 74,
+    "text": "OSU 26"
+   },
+   "plays": [
+    {
+     "text": "TreVeyon Henderson run for 17 yds to the OSU 43 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:34",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "194"
+     },
+     "yards": 17
+    },
+    {
+     "text": "TreVeyon Henderson run for 53 yds to the ORE 4 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:00",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "194"
+     },
+     "yards": 53
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 4,
+      "yardsToEndzone": 57,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Howard run for 3 yds to the ORE 1",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:51",
+     "home": 6,
+     "away": 7,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 4,
+      "yardLine": 4,
+      "yardsToEndzone": 4,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Quinshon Judkins run for 1 yd for a TD (Jayden Fielding KICK)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "14:22",
+     "home": 6,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "194"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "4 plays, 75 yards, 1:51",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "14:22",
+    "yardLine": 25,
+    "text": "ORE 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "14:22",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Tez Johnson for a loss of 2 yards to the ORE 23",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "14:12",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2483"
+     },
+     "yards": -2
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Evan Stewart for 69 yds to the OSU 8 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "13:32",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 12,
+      "yardLine": 23,
+      "yardsToEndzone": 77,
+      "team": "2483"
+     },
+     "yards": 69
+    },
+    {
+     "text": "Jordan James run for 2 yds to the OSU 10",
+     "type": "Rush",
+     "period": 2,
+     "clock": "12:57",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 8,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "2483"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Evan Stewart for 10 yds for a TD (Two-Point Conversion failed)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "12:31",
+     "home": 12,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "2483"
+     },
+     "yards": 10
+    },
+    {
+     "text": "PENALTY OSU Personal Foul (Hancock,Jordan) 15 yards from ORE35 to ORE50. NO PLAY.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "12:31",
+     "home": 6,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2483"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "5 plays, 32 yards, 2:17",
+   "result": "Field Goal",
+   "start": {
+    "period": 2,
+    "clock": "12:26",
+    "yardLine": 59,
+    "text": "OSU 41"
+   },
+   "plays": [
+    {
+     "text": "Andrew Boyle kickoff for 9 yds",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "12:26",
+     "home": 12,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout Oregon, clock 12:26",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "12:26",
+     "home": 12,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 9,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Traeshon Holden for 32 yds to the OSU 9 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "12:16",
+     "home": 12,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 41,
+      "team": "2483"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Jordan James run for 1 yd to the OSU 10",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:40",
+     "home": 12,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 9,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "2483"
+     },
+     "yards": 1
+    },
+    {
+     "text": "PENALTY ORE UNS: Unsportsmanlike Conduct (Holden,Traeshon) 15 yards from OSU10 to OSU25. NO PLAY.",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "11:31",
+     "home": 12,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 90,
+      "yardsToEndzone": 10,
+      "team": "2483"
+     },
+     "yards": -15
+    },
+    {
+     "text": "Jordan James run for 3 yds to the OSU 22",
+     "type": "Rush",
+     "period": 2,
+     "clock": "11:20",
+     "home": 12,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 25,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "2483"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Evan Stewart for 13 yds to the OSU 9",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:45",
+     "home": 12,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 22,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "2483"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Atticus Sappington 27 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "10:09",
+     "home": 15,
+     "away": 14,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "2483"
+     },
+     "yards": 27
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "12 plays, 75 yards, 6:16",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "10:09",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Atticus Sappington kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "10:09",
+     "home": 15,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TreVeyon Henderson run for 1 yd to the OSU 26",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:03",
+     "home": 15,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "TreVeyon Henderson run for no gain to the OSU 26",
+     "type": "Rush",
+     "period": 2,
+     "clock": "9:38",
+     "home": 15,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Howard pass complete to Gee Scott Jr. for 15 yds to the OSU 41 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "8:54",
+     "home": 15,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "194"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Will Howard pass complete to TreVeyon Henderson for 3 yds to the OSU 44",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "8:15",
+     "home": 15,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Quinshon Judkins run for 6 yds to the 50 yard line",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:42",
+     "home": 15,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 56,
+      "yardsToEndzone": 56,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Quinshon Judkins run for 1 yd to the OSU 49",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:03",
+     "home": 15,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Quinshon Judkins run for 3 yds to the ORE 48 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:28",
+     "home": 15,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout Oregon, clock 05:52",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "5:52",
+     "home": 15,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Emeka Egbuka run for 7 yds to the ORE 41",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:44",
+     "home": 15,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Quinshon Judkins run for 5 yds to the ORE 36 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:07",
+     "home": 15,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Will Howard pass complete to Quinshon Judkins for 21 yds to the ORE 15 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "4:25",
+     "home": 15,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 36,
+      "team": "194"
+     },
+     "yards": 21
+    },
+    {
+     "text": "Will Howard pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "3:58",
+     "home": 15,
+     "away": 14,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Howard pass complete to Emeka Egbuka for 15 yds for a TD (Jayden Fielding KICK)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "3:53",
+     "home": 15,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 15,
+      "team": "194"
+     },
+     "yards": 15
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "7 plays, 75 yards, 2:36",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "3:53",
+    "yardLine": 25,
+    "text": "ORE 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "3:53",
+     "home": 15,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan James run for 9 yds to the ORE 34",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:48",
+     "home": 15,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2483"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Jordan James run for 6 yds to the ORE 40 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:24",
+     "home": 15,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "2483"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Jordan James run for 6 yds to the ORE 46",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:51",
+     "home": 15,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "2483"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Jordan James run for 5 yds to the OSU 49 for a 1ST down",
+     "type": "Rush",
+     "period": 2,
+     "clock": "2:22",
+     "home": 15,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 46,
+      "yardsToEndzone": 54,
+      "team": "2483"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Noah Whittington run for 1 yd to the OSU 48",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:52",
+     "home": 15,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 51,
+      "yardsToEndzone": 49,
+      "team": "2483"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Dillon Gabriel pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "1:25",
+     "home": 15,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Tez Johnson for 48 yds for a TD (Atticus Sappington KICK)",
+     "type": "Passing Touchdown",
+     "period": 2,
+     "clock": "1:17",
+     "home": 22,
+     "away": 21,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 52,
+      "yardsToEndzone": 48,
+      "team": "2483"
+     },
+     "yards": 48
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, 9 yards, 0:33",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "1:17",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Atticus Sappington kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "1:17",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Howard pass complete to Jeremiah Smith for 6 yds to the OSU 31",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:03",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Will Howard pass complete to Jeremiah Smith for 3 yds to the OSU 34",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:55",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 4,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout Oregon, clock 00:49",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:49",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TreVeyon Henderson run for no gain to the OSU 34",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:47",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Joe McGuire punt for 36 yds, fair catch by Tez Johnson at the ORE 30",
+     "type": "Punt",
+     "period": 2,
+     "clock": "0:44",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 66,
+      "yardsToEndzone": 66,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "3 plays, 4 yards, 0:38",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "0:44",
+    "yardLine": 30,
+    "text": "ORE 30"
+   },
+   "plays": [
+    {
+     "text": "Dillon Gabriel run for 3 yds to the ORE 33",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:24",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2483"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Dillon Gabriel pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "0:17",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Terrance Ferguson for 1 yd to the ORE 34",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:12",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "2483"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout Oregon, clock 00:12",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:12",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ross James punt for 45 yds, fair catch by Brandon Inniss at the OSU 21",
+     "type": "Punt",
+     "period": 2,
+     "clock": "0:06",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "2483"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "1 play, -2 yards, 0:06",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:06",
+    "yardLine": 79,
+    "text": "OSU 21"
+   },
+   "plays": [
+    {
+     "text": "W. Howard takes a knee",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:00",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "194"
+     },
+     "yards": -2
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 79,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "6 plays, 19 yards, 2:25",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 25,
+    "text": "ORE 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan James run for no gain to the ORE 25",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:54",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "14:32",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Evan Stewart for 17 yds to the ORE 42 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "14:17",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2483"
+     },
+     "yards": 17
+    },
+    {
+     "text": "Jordan James run for 2 yds to the ORE 44",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:54",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 58,
+      "team": "2483"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Dillon Gabriel pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "13:22",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel run for no gain to the ORE 44",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:08",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Ross James punt for 35 yds, punt out-of-bounds at the OSU 21",
+     "type": "Punt",
+     "period": 3,
+     "clock": "12:35",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 8,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "2483"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "6 plays, 79 yards, 3:08",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "12:35",
+    "yardLine": 79,
+    "text": "OSU 21"
+   },
+   "plays": [
+    {
+     "text": "Quinshon Judkins run for 3 yds to the OSU 24",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:28",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 79,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Will Howard pass complete to Jeremiah Smith for 38 yds to the ORE 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "11:36",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "194"
+     },
+     "yards": 38
+    },
+    {
+     "text": "Quinshon Judkins run for 3 yds to the ORE 35",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:26",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Will Howard pass complete to Gee Scott Jr. for 25 yds to the ORE 10 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "10:46",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 35,
+      "yardsToEndzone": 35,
+      "team": "194"
+     },
+     "yards": 25
+    },
+    {
+     "text": "Will Howard pass complete to Emeka Egbuka for 4 yds to the ORE 6",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "10:08",
+     "home": 22,
+     "away": 21,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Will Howard pass complete to Jeremiah Smith for 6 yds for a TD (Jayden Fielding KICK)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "9:27",
+     "home": 22,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 6,
+      "yardsToEndzone": 6,
+      "team": "194"
+     },
+     "yards": 6
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "13 plays, 73 yards, 5:50",
+   "result": "Downs",
+   "start": {
+    "period": 3,
+    "clock": "9:27",
+    "yardLine": 25,
+    "text": "ORE 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "9:27",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Tez Johnson for 4 yds to the ORE 29",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "9:19",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2483"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Kenyon Sadiq run for 1 yd to the ORE 30",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:57",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "2483"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Tez Johnson for 9 yds to the ORE 39 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "8:20",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2483"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Oregon Penalty, Ineligible Downfield on Pass (Yards) declined",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "8:06",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Justius Lowe for 9 yds to the ORE 48",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "7:52",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "2483"
+     },
+     "yards": 9
+    },
+    {
+     "text": "(07:18) Shotgun Gabriel,Dillon pass incomplete short right to Sadiq,Kenyon thrown to OSU34 PENALTY OSU Pass Interference offsetting ORE Ineligible Downfield on Pass offsetting. NO PLAY.",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "7:16",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan James run for no gain to the ORE 48",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:05",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Terrance Ferguson for 32 yds to the OSU 20 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "6:14",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "2483"
+     },
+     "yards": 32
+    },
+    {
+     "text": "Jordan James run for 2 yds to the OSU 18",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:39",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "2483"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jordan James run for 9 yds to the OSU 9 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:04",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "2483"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Dillon Gabriel pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:29",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 9,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan James run for 7 yds to the OSU 2",
+     "type": "Rush",
+     "period": 3,
+     "clock": "4:21",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "2483"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Dillon Gabriel pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "3:43",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "3:37",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "3:37",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "2483"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "5 plays, 15 yards, 3:26",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "3:37",
+    "yardLine": 98,
+    "text": "OSU 2"
+   },
+   "plays": [
+    {
+     "text": "TreVeyon Henderson run for 3 yds to the OSU 5",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:31",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 98,
+      "yardsToEndzone": 98,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Will Howard pass complete to Emeka Egbuka for 15 yds to the OSU 20 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "2:56",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 95,
+      "yardsToEndzone": 95,
+      "team": "194"
+     },
+     "yards": 15
+    },
+    {
+     "text": "TreVeyon Henderson run for 4 yds to the OSU 24",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:15",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "TreVeyon Henderson run for 3 yds to the OSU 27",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:29",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 76,
+      "yardsToEndzone": 76,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Will Howard run for 10 yds to the OSU 17 Will Howard fumbled, recovered by OSU Will Howard",
+     "type": "Fumble Recovery (Own)",
+     "period": 3,
+     "clock": "0:19",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "194"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Joe McGuire punt for 43 yds, fair catch by Tez Johnson at the ORE 40",
+     "type": "Punt",
+     "period": 3,
+     "clock": "0:11",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "5 plays, 60 yards, 1:51",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "0:11",
+    "yardLine": 40,
+    "text": "ORE 40"
+   },
+   "plays": [
+    {
+     "text": "Dillon Gabriel pass complete to Tez Johnson for 9 yds to the ORE 49",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:00",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "2483"
+     },
+     "yards": 9
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 49,
+      "yardsToEndzone": 60,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jordan James run for 16 yds to the OSU 35 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:54",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 49,
+      "yardsToEndzone": 51,
+      "team": "2483"
+     },
+     "yards": 16
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Evan Stewart for 8 yds to the OSU 27",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "14:14",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 35,
+      "team": "2483"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Jordan James run for no gain to the OSU 27",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:56",
+     "home": 22,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel run for 27 yds for a TD (Andrew Boyle KICK)",
+     "type": "Rushing Touchdown",
+     "period": 4,
+     "clock": "13:20",
+     "home": 29,
+     "away": 28,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 73,
+      "yardsToEndzone": 27,
+      "team": "2483"
+     },
+     "yards": 27
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "13 plays, 53 yards, 7:20",
+   "result": "Field Goal",
+   "start": {
+    "period": 4,
+    "clock": "13:20",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Atticus Sappington kickoff for 65 yds",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "13:20",
+     "home": 29,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Quinshon Judkins run for no gain to the OSU 25",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:14",
+     "home": 29,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Howard run for 6 yds to the OSU 31",
+     "type": "Rush",
+     "period": 4,
+     "clock": "12:30",
+     "home": 29,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Will Howard pass complete to Emeka Egbuka for 5 yds to the OSU 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "11:55",
+     "home": 29,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 69,
+      "yardsToEndzone": 69,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Will Howard pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "11:27",
+     "home": 29,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TreVeyon Henderson run for 3 yds to the OSU 39",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:22",
+     "home": 29,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Will Howard pass complete to Jeremiah Smith for 18 yds to the ORE 43 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "10:32",
+     "home": 29,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "194"
+     },
+     "yards": 18
+    },
+    {
+     "text": "PENALTY OSU False Start (Michalski,Zen) 5 yards from ORE43 to ORE48. NO PLAY.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "10:02",
+     "home": 29,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Will Howard pass complete to Emeka Egbuka for 8 yds to the ORE 40",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "9:39",
+     "home": 29,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 48,
+      "yardsToEndzone": 48,
+      "team": "194"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Will Howard pass complete to Jeremiah Smith for 10 yds to the ORE 30 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "9:01",
+     "home": 29,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "194"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Will Howard pass complete to Emeka Egbuka for 11 yds to the ORE 19 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "8:21",
+     "home": 29,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 30,
+      "yardsToEndzone": 30,
+      "team": "194"
+     },
+     "yards": 11
+    },
+    {
+     "text": "PENALTY OSU False Start (Tshabola,Tegra) 5 yards from ORE19 to ORE24. NO PLAY.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "7:51",
+     "home": 29,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Will Howard run for 1 yd to the ORE 23",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:24",
+     "home": 29,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 15,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Will Howard pass complete to TreVeyon Henderson for 1 yd to the ORE 22",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "6:36",
+     "home": 29,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Will Howard pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "6:05",
+     "home": 29,
+     "away": 28,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 13,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Jayden Fielding 40 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "6:00",
+     "home": 29,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 13,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "194"
+     },
+     "yards": 40
+    }
+   ]
+  },
+  {
+   "team": "2483",
+   "description": "11 plays, 74 yards, 4:13",
+   "result": "Field Goal",
+   "start": {
+    "period": 4,
+    "clock": "6:00",
+    "yardLine": 25,
+    "text": "ORE 25"
+   },
+   "plays": [
+    {
+     "text": "Jayden Fielding kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "6:00",
+     "home": 29,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Noah Whittington for 5 yds to the ORE 30",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "5:44",
+     "home": 29,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "2483"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Tez Johnson for 5 yds to the ORE 35 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "5:31",
+     "home": 29,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 30,
+      "yardsToEndzone": 70,
+      "team": "2483"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Noah Whittington run for 2 yds to the ORE 37",
+     "type": "Rush",
+     "period": 4,
+     "clock": "5:01",
+     "home": 29,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2483"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jordan James run for 2 yds to the ORE 39",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:30",
+     "home": 29,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "2483"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Jordan James run for 9 yds to the ORE 48 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:54",
+     "home": 29,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "2483"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Terrance Ferguson for 26 yds to the OSU 26 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "3:18",
+     "home": 29,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "2483"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Tez Johnson for 2 yds to the OSU 24",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:55",
+     "home": 29,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 74,
+      "yardsToEndzone": 26,
+      "team": "2483"
+     },
+     "yards": 2
+    },
+    {
+     "text": "(02:21) No Huddle-Shotgun Gabriel,Dillon pass incomplete deep left to Stewart,Evan thrown to OSU00 PENALTY OSU Pass Interference (Hancock,Jordan) 15 yards from OSU24 to OSU09, 1ST DOWN. NO PLAY.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "2:18",
+     "home": 29,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "2483"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Noah Whittington run for 4 yds to the OSU 5",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:05",
+     "home": 29,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 9,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "2483"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Timeout Oregon, clock 01:55",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:55",
+     "home": 29,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Dillon Gabriel pass complete to Noah Whittington for 3 yds to the OSU 2",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:54",
+     "home": 29,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "2483"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Jordan James run for 1 yd to the OSU 1",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:51",
+     "home": 29,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "2483"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Timeout Oregon, clock 01:51",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "1:51",
+     "home": 29,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Atticus Sappington 19 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "1:47",
+     "home": 32,
+     "away": 31,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "2483"
+     },
+     "yards": 19
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "8 plays, 49 yards, 1:47",
+   "result": "End of Game",
+   "start": {
+    "period": 4,
+    "clock": "1:47",
+    "yardLine": 75,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Atticus Sappington kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 4,
+     "clock": "1:47",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "2483"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Will Howard sacked by Matayo Uiagalelei for a loss of 9 yards to the OSU 16",
+     "type": "Sack",
+     "period": 4,
+     "clock": "1:36",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": -9
+    },
+    {
+     "text": "Will Howard pass complete to Carnell Tate for 13 yds to the OSU 29",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:11",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 19,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "194"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Will Howard pass complete to Emeka Egbuka for 8 yds to the OSU 37 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "1:00",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 71,
+      "yardsToEndzone": 71,
+      "team": "194"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Will Howard pass complete to Jeremiah Smith for 9 yds to the OSU 46",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:51",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Will Howard pass complete to Emeka Egbuka for 26 yds to the ORE 28 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:34",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "194"
+     },
+     "yards": 26
+    },
+    {
+     "text": "Will Howard pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:28",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "(00:26) No Huddle-Shotgun Howard,Will pass complete short middle to Smith,Jeremiah caught at ORE21, for 0 yards to the ORE28 PENALTY OSU Pass Interference (Smith,Jeremiah) 15 yards from ORE28 to ORE43. NO PLAY.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:22",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 28,
+      "yardsToEndzone": 28,
+      "team": "194"
+     },
+     "yards": -15
+    },
+    {
+     "text": "Will Howard pass incomplete",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "0:10",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 25,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout Oregon, clock 00:10",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:10",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 25,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "(00:09) No Huddle-Shotgun Howard,Will pass incomplete short left to Smith,Jeremiah thrown to ORE30 broken up by Muhammad,Jabbar PENALTY ORE Illegal Substitution (Caldwell,Jamaree) 5 yards from ORE43 to ORE38. NO PLAY.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "0:06",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 25,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Will Howard run for 12 yds to the ORE 26",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:00",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 20,
+      "yardLine": 38,
+      "yardsToEndzone": 38,
+      "team": "194"
+     },
+     "yards": 12
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Game",
+     "period": 4,
+     "clock": "0:00",
+     "home": 32,
+     "away": 31,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 20,
+      "yardLine": 0,
+      "yardsToEndzone": 38,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "2483": [],
+  "194": []
+ }
+}

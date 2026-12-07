@@ -1,0 +1,7283 @@
+{
+ "id": "the_spot_2016",
+ "event": "400869650",
+ "date": "2016-11-26T17:00Z",
+ "neutral": false,
+ "competitors": [
+  {
+   "id": "194",
+   "homeAway": "home",
+   "score": "30",
+   "team": "Ohio State Buckeyes"
+  },
+  {
+   "id": "130",
+   "homeAway": "away",
+   "score": "27",
+   "team": "Michigan Wolverines"
+  }
+ ],
+ "venue": "Ohio Stadium",
+ "attendance": 110045,
+ "boxscore": [
+  {
+   "team": {
+    "id": "130",
+    "uid": "s:20~l:23~t:130",
+    "slug": "michigan-wolverines",
+    "location": "Michigan",
+    "name": "Wolverines",
+    "abbreviation": "MICH",
+    "displayName": "Michigan Wolverines",
+    "shortDisplayName": "Michigan",
+    "color": "00274c",
+    "alternateColor": "ffcb05",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Michigan Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3115966",
+        "uid": "s:20~l:23~a:3115966",
+        "guid": "7990d71f-7f2f-ef1e-a13b-56515cb906c0",
+        "firstName": "Wilton",
+        "lastName": "Speight",
+        "displayName": "Wilton Speight",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3115966/wilton-speight",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "3"
+       },
+       "stats": [
+        "23/36",
+        "219",
+        "6.1",
+        "2",
+        "2",
+        "44.0"
+       ]
+      }
+     ],
+     "totals": [
+      "23/36",
+      "219",
+      "6.1",
+      "2",
+      "2",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Michigan Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546705",
+        "uid": "s:20~l:23~a:546705",
+        "guid": "66192e70-5677-8305-3b6b-df0be3de57c3",
+        "firstName": "De'Veon",
+        "lastName": "Smith",
+        "displayName": "De'Veon Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546705/deveon-smith",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "21",
+        "60",
+        "2.9",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4046530",
+        "uid": "s:20~l:23~a:4046530",
+        "guid": "417a7401-e3e6-9189-bff6-362a8300c087",
+        "firstName": "Chris",
+        "lastName": "Evans",
+        "displayName": "Chris Evans",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4046530/chris-evans",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4046530.png",
+         "alt": "Chris Evans"
+        },
+        "jersey": "12"
+       },
+       "stats": [
+        "6",
+        "18",
+        "3.0",
+        "0",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "535167",
+        "uid": "s:20~l:23~a:535167",
+        "guid": "67b60e25-20d3-9fa3-525e-537fed651175",
+        "firstName": "Jehu",
+        "lastName": "Chesson",
+        "displayName": "Jehu Chesson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/535167/jehu-chesson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "86"
+       },
+       "stats": [
+        "2",
+        "14",
+        "7.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3929927",
+        "uid": "s:20~l:23~a:3929927",
+        "guid": "f1f0cf32-c254-da1f-f528-533126a00d80",
+        "firstName": "Karan",
+        "lastName": "Higdon",
+        "displayName": "Karan Higdon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3929927/karan-higdon",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3929927.png",
+         "alt": "Karan Higdon"
+        },
+        "jersey": "22"
+       },
+       "stats": [
+        "3",
+        "5",
+        "1.7",
+        "0",
+        "3"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546707",
+        "uid": "s:20~l:23~a:546707",
+        "guid": "dcfce595-a8ce-4689-ee79-8c7df51b663b",
+        "firstName": "Henry",
+        "lastName": "Poggi",
+        "displayName": "Henry Poggi",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546707/henry-poggi",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "19"
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "0",
+        "4"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3115962",
+        "uid": "s:20~l:23~a:3115962",
+        "guid": "177d4a43-609b-597a-a57d-7f5261659052",
+        "firstName": "Jabrill",
+        "lastName": "Peppers",
+        "displayName": "Jabrill Peppers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3115962/jabrill-peppers",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "5"
+       },
+       "stats": [
+        "4",
+        "4",
+        "1.0",
+        "0",
+        "6"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546728",
+        "uid": "s:20~l:23~a:546728",
+        "guid": "e3f8f10f-8ed8-dfbc-0f80-f5b505f5ba0e",
+        "firstName": "Khalid",
+        "lastName": "Hill",
+        "displayName": "Khalid Hill",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546728/khalid-hill",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "80"
+       },
+       "stats": [
+        "3",
+        "3",
+        "1.0",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3115966",
+        "uid": "s:20~l:23~a:3115966",
+        "guid": "7990d71f-7f2f-ef1e-a13b-56515cb906c0",
+        "firstName": "Wilton",
+        "lastName": "Speight",
+        "displayName": "Wilton Speight",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3115966/wilton-speight",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "3"
+       },
+       "stats": [
+        "3",
+        "-17",
+        "-5.7",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "43",
+      "91",
+      "2.1",
+      "1",
+      "16"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Michigan Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "535165",
+        "uid": "s:20~l:23~a:535165",
+        "guid": "8364c603-d1d6-1a72-7092-08356b75e9db",
+        "firstName": "Amara",
+        "lastName": "Darboh",
+        "displayName": "Amara Darboh",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/535165/amara-darboh",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "82"
+       },
+       "stats": [
+        "8",
+        "68",
+        "8.5",
+        "1",
+        "19"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546731",
+        "uid": "s:20~l:23~a:546731",
+        "guid": "cbf63bd9-ebe2-038f-32d6-9bfd096ad793",
+        "firstName": "Jake",
+        "lastName": "Butt",
+        "displayName": "Jake Butt",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546731/jake-butt",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "88"
+       },
+       "stats": [
+        "5",
+        "58",
+        "11.6",
+        "0",
+        "22"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3929923",
+        "uid": "s:20~l:23~a:3929923",
+        "guid": "5038fbc5-5d09-8da7-3711-b0172aa12b3c",
+        "firstName": "Grant",
+        "lastName": "Perry",
+        "displayName": "Grant Perry",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3929923/grant-perry",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3929923.png",
+         "alt": "Grant Perry"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "4",
+        "49",
+        "12.3",
+        "0",
+        "21"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546705",
+        "uid": "s:20~l:23~a:546705",
+        "guid": "66192e70-5677-8305-3b6b-df0be3de57c3",
+        "firstName": "De'Veon",
+        "lastName": "Smith",
+        "displayName": "De'Veon Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546705/deveon-smith",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "2",
+        "21",
+        "10.5",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "535167",
+        "uid": "s:20~l:23~a:535167",
+        "guid": "67b60e25-20d3-9fa3-525e-537fed651175",
+        "firstName": "Jehu",
+        "lastName": "Chesson",
+        "displayName": "Jehu Chesson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/535167/jehu-chesson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "86"
+       },
+       "stats": [
+        "2",
+        "11",
+        "5.5",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546728",
+        "uid": "s:20~l:23~a:546728",
+        "guid": "e3f8f10f-8ed8-dfbc-0f80-f5b505f5ba0e",
+        "firstName": "Khalid",
+        "lastName": "Hill",
+        "displayName": "Khalid Hill",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546728/khalid-hill",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "80"
+       },
+       "stats": [
+        "1",
+        "8",
+        "8.0",
+        "1",
+        "8"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4046519",
+        "uid": "s:20~l:23~a:4046519",
+        "guid": "5dc27c21-4270-6225-f4ff-2e7783f12315",
+        "firstName": "Kekoa",
+        "lastName": "Crawford",
+        "displayName": "Kekoa Crawford",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4046519/kekoa-crawford",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4046519.png",
+         "alt": "Kekoa Crawford"
+        },
+        "jersey": "1"
+       },
+       "stats": [
+        "1",
+        "4",
+        "4.0",
+        "0",
+        "4"
+       ]
+      }
+     ],
+     "totals": [
+      "23",
+      "219",
+      "9.5",
+      "2",
+      "22"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Michigan Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3115966",
+        "uid": "s:20~l:23~a:3115966",
+        "guid": "7990d71f-7f2f-ef1e-a13b-56515cb906c0",
+        "firstName": "Wilton",
+        "lastName": "Speight",
+        "displayName": "Wilton Speight",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3115966/wilton-speight",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "3"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "name": "defensive",
+     "keys": [
+      "totalTackles",
+      "soloTackles",
+      "sacks",
+      "tacklesForLoss",
+      "passesDefended",
+      "hurries",
+      "defensiveTouchdowns"
+     ],
+     "text": "Michigan Defense",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HUR",
+      "TD"
+     ],
+     "descriptions": [
+      "Tackles",
+      "Solo Tackles",
+      "Sacks",
+      "Tackles For Loss",
+      "Passes Defended",
+      "Quarterback Hurries",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546718",
+        "uid": "s:20~l:23~a:546718",
+        "guid": "fb1e7e2c-ea13-09cc-b3e4-3fc130b7aef0",
+        "firstName": "Ben",
+        "lastName": "Gedeon",
+        "displayName": "Ben Gedeon",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546718/ben-gedeon",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "42"
+       },
+       "stats": [
+        "10",
+        "6",
+        "1",
+        "2",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546716",
+        "uid": "s:20~l:23~a:546716",
+        "guid": "83664cde-3d67-604e-f885-2078f160c05a",
+        "firstName": "Taco",
+        "lastName": "Charlton",
+        "displayName": "Taco Charlton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546716/taco-charlton",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "33"
+       },
+       "stats": [
+        "9",
+        "6",
+        "2.5",
+        "3",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546709",
+        "uid": "s:20~l:23~a:546709",
+        "guid": "a01d1e38-0166-d7a9-9995-282bf47fd4eb",
+        "firstName": "Mike",
+        "lastName": "McCray",
+        "displayName": "Mike McCray",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546709/mike-mccray",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "9"
+       },
+       "stats": [
+        "9",
+        "6",
+        "1",
+        "1",
+        "2",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546720",
+        "uid": "s:20~l:23~a:546720",
+        "guid": "d5f93bba-1f67-5a41-8bf7-03b8575b5128",
+        "firstName": "Lano",
+        "lastName": "Hill",
+        "displayName": "Lano Hill",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546720/lano-hill",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "44"
+       },
+       "stats": [
+        "8",
+        "6",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3115962",
+        "uid": "s:20~l:23~a:3115962",
+        "guid": "177d4a43-609b-597a-a57d-7f5261659052",
+        "firstName": "Jabrill",
+        "lastName": "Peppers",
+        "displayName": "Jabrill Peppers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3115962/jabrill-peppers",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "5"
+       },
+       "stats": [
+        "7",
+        "4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "535151",
+        "uid": "s:20~l:23~a:535151",
+        "guid": "565662ff-e22f-3b58-c06f-d287d67fbe86",
+        "firstName": "Chris",
+        "lastName": "Wormley",
+        "displayName": "Chris Wormley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/535151/chris-wormley",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "43"
+       },
+       "stats": [
+        "5",
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546708",
+        "uid": "s:20~l:23~a:546708",
+        "guid": "29e4a909-ddbb-93ef-97c5-961451ab302f",
+        "firstName": "Channing",
+        "lastName": "Stribling",
+        "displayName": "Channing Stribling",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546708/channing-stribling",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "8"
+       },
+       "stats": [
+        "4",
+        "4",
+        "1",
+        "2",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546712",
+        "uid": "s:20~l:23~a:546712",
+        "guid": "fd28ee68-7e13-c7b4-72f7-ac8c5440f17b",
+        "firstName": "Dymonte",
+        "lastName": "Thomas",
+        "displayName": "Dymonte Thomas",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546712/dymonte-thomas",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "25"
+       },
+       "stats": [
+        "4",
+        "3",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546713",
+        "uid": "s:20~l:23~a:546713",
+        "guid": "3b6c4e02-f67e-c84f-d950-46505e92a244",
+        "firstName": "Jourdan",
+        "lastName": "Lewis",
+        "displayName": "Jourdan Lewis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546713/jourdan-lewis",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "26"
+       },
+       "stats": [
+        "4",
+        "3",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3115979",
+        "uid": "s:20~l:23~a:3115979",
+        "guid": "f557b520-c9d0-07ca-6e85-f0f633da65ec",
+        "firstName": "Bryan",
+        "lastName": "Mone",
+        "displayName": "Bryan Mone",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3115979/bryan-mone",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3115979.png",
+         "alt": "Bryan Mone"
+        },
+        "jersey": "90"
+       },
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "535171",
+        "uid": "s:20~l:23~a:535171",
+        "guid": "fe264644-3ea9-50a0-c21b-90637987711c",
+        "firstName": "Ryan",
+        "lastName": "Glasgow",
+        "displayName": "Ryan Glasgow",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/535171/ryan-glasgow",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "96"
+       },
+       "stats": [
+        "2",
+        "1",
+        "1",
+        "1.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "535172",
+        "uid": "s:20~l:23~a:535172",
+        "guid": "b7a05437-c321-3116-73b3-ee2897cc2685",
+        "firstName": "Matthew",
+        "lastName": "Godin",
+        "displayName": "Matthew Godin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/535172/matthew-godin",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "99"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3929923",
+        "uid": "s:20~l:23~a:3929923",
+        "guid": "5038fbc5-5d09-8da7-3711-b0172aa12b3c",
+        "firstName": "Grant",
+        "lastName": "Perry",
+        "displayName": "Grant Perry",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3929923/grant-perry",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3929923.png",
+         "alt": "Grant Perry"
+        },
+        "jersey": "9"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3929926",
+        "uid": "s:20~l:23~a:3929926",
+        "guid": "2e76466d-a919-cbf3-806b-23fa0bdb8316",
+        "firstName": "Tyree",
+        "lastName": "Kinnel",
+        "displayName": "Tyree Kinnel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3929926/tyree-kinnel",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3929926.png",
+         "alt": "Tyree Kinnel"
+        },
+        "jersey": "23"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3929928",
+        "uid": "s:20~l:23~a:3929928",
+        "guid": "4f320d1d-bb21-c9f1-53cd-f033752963e3",
+        "firstName": "Jordan",
+        "lastName": "Glasgow",
+        "displayName": "Jordan Glasgow",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3929928/jordan-glasgow",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3929928.png",
+         "alt": "Jordan Glasgow"
+        },
+        "jersey": "29"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4046523",
+        "uid": "s:20~l:23~a:4046523",
+        "guid": "b20731b5-5a7d-b655-f5a2-ceb2c7855b7f",
+        "firstName": "Rashan",
+        "lastName": "Gary",
+        "displayName": "Rashan Gary",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4046523/rashan-gary",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4046523.png",
+         "alt": "Rashan Gary"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "546726",
+        "uid": "s:20~l:23~a:546726",
+        "guid": "550679e7-10cb-7622-dadd-ae450157ef5e",
+        "firstName": "Maurice",
+        "lastName": "Hurst II",
+        "displayName": "Maurice Hurst II",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546726/maurice-hurst-ii",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "73"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.5",
+        "0.5",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3115974",
+        "uid": "s:20~l:23~a:3115974",
+        "guid": "89392a5a-4fa7-0bb5-82a4-e283bcafa387",
+        "firstName": "Chase",
+        "lastName": "Winovich",
+        "displayName": "Chase Winovich",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3115974/chase-winovich",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3115974.png",
+         "alt": "Chase Winovich"
+        },
+        "jersey": "15"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3115975",
+        "uid": "s:20~l:23~a:3115975",
+        "guid": "eb824267-6213-cea6-0579-a796f6db609f",
+        "firstName": "Noah",
+        "lastName": "Furbush",
+        "displayName": "Noah Furbush",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3115975/noah-furbush",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3115975.png",
+         "alt": "Noah Furbush"
+        },
+        "jersey": "59"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4046537",
+        "uid": "s:20~l:23~a:4046537",
+        "guid": "32768bda-3889-4fef-c60e-9c45e254d2fa",
+        "firstName": "Joshua",
+        "lastName": "Metellus",
+        "displayName": "Joshua Metellus",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4046537/joshua-metellus",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4046537.png",
+         "alt": "Joshua Metellus"
+        },
+        "jersey": "14"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "74",
+      "46",
+      "8",
+      "13",
+      "5",
+      "2",
+      "0"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Michigan Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3115962",
+        "uid": "s:20~l:23~a:3115962",
+        "guid": "177d4a43-609b-597a-a57d-7f5261659052",
+        "firstName": "Jabrill",
+        "lastName": "Peppers",
+        "displayName": "Jabrill Peppers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3115962/jabrill-peppers",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "5"
+       },
+       "stats": [
+        "1",
+        "11",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "11",
+      "0"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Michigan Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546713",
+        "uid": "s:20~l:23~a:546713",
+        "guid": "3b6c4e02-f67e-c84f-d950-46505e92a244",
+        "firstName": "Jourdan",
+        "lastName": "Lewis",
+        "displayName": "Jourdan Lewis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546713/jourdan-lewis",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "26"
+       },
+       "stats": [
+        "1",
+        "45",
+        "45.0",
+        "45",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3115962",
+        "uid": "s:20~l:23~a:3115962",
+        "guid": "177d4a43-609b-597a-a57d-7f5261659052",
+        "firstName": "Jabrill",
+        "lastName": "Peppers",
+        "displayName": "Jabrill Peppers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3115962/jabrill-peppers",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "5"
+       },
+       "stats": [
+        "1",
+        "44",
+        "44.0",
+        "44",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "542682",
+        "uid": "s:20~l:23~a:542682",
+        "guid": "6179604c-b301-f6fb-a793-8181e7616428",
+        "firstName": "Bobby",
+        "lastName": "Henderson",
+        "displayName": "Bobby Henderson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/542682/bobby-henderson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "37"
+       },
+       "stats": [
+        "1",
+        "11",
+        "11.0",
+        "11",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3115981",
+        "uid": "s:20~l:23~a:3115981",
+        "guid": "64dc25f0-5c81-eeec-a361-7d341af6eb40",
+        "firstName": "Ian",
+        "lastName": "Bunting",
+        "displayName": "Ian Bunting",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3115981/ian-bunting",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "89"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "4",
+      "100",
+      "25.0",
+      "45",
+      "0"
+     ]
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Michigan Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3115962",
+        "uid": "s:20~l:23~a:3115962",
+        "guid": "177d4a43-609b-597a-a57d-7f5261659052",
+        "firstName": "Jabrill",
+        "lastName": "Peppers",
+        "displayName": "Jabrill Peppers",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3115962/jabrill-peppers",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "5"
+       },
+       "stats": [
+        "1",
+        "5",
+        "5.0",
+        "5",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "5",
+      "5.0",
+      "5",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Michigan Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546732",
+        "uid": "s:20~l:23~a:546732",
+        "guid": "bc4034c5-478f-2847-4f56-a2ac77f4257a",
+        "firstName": "Kenny",
+        "lastName": "Allen",
+        "displayName": "Kenny Allen",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546732/kenny-allen",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "91"
+       },
+       "stats": [
+        "2/2",
+        "100.0",
+        "37",
+        "3/3",
+        "9"
+       ]
+      }
+     ],
+     "totals": [
+      "2/2",
+      "100.0",
+      "37",
+      "3/3",
+      "9"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Michigan Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "546732",
+        "uid": "s:20~l:23~a:546732",
+        "guid": "bc4034c5-478f-2847-4f56-a2ac77f4257a",
+        "firstName": "Kenny",
+        "lastName": "Allen",
+        "displayName": "Kenny Allen",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/546732/kenny-allen",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "91"
+       },
+       "stats": [
+        "7",
+        "332",
+        "47.4",
+        "1",
+        "5",
+        "67"
+       ]
+      }
+     ],
+     "totals": [
+      "7",
+      "332",
+      "47.4",
+      "1",
+      "5",
+      "67"
+     ]
+    }
+   ],
+   "displayOrder": 1
+  },
+  {
+   "team": {
+    "id": "194",
+    "uid": "s:20~l:23~t:194",
+    "slug": "ohio-state-buckeyes",
+    "location": "Ohio State",
+    "name": "Buckeyes",
+    "abbreviation": "OSU",
+    "displayName": "Ohio State Buckeyes",
+    "shortDisplayName": "OSU",
+    "color": "DE3121",
+    "alternateColor": "a8adb4",
+    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png"
+   },
+   "statistics": [
+    {
+     "name": "passing",
+     "keys": [
+      "completions/passingAttempts",
+      "passingYards",
+      "yardsPerPassAttempt",
+      "passingTouchdowns",
+      "interceptions",
+      "adjQBR"
+     ],
+     "text": "Ohio State Passing",
+     "labels": [
+      "C/ATT",
+      "YDS",
+      "AVG",
+      "TD",
+      "INT",
+      "QBR"
+     ],
+     "descriptions": [
+      "Completions/Attempts",
+      "Yards",
+      "Yards Per Pass Attempt",
+      "Touchdowns",
+      "Interceptions",
+      "Adjusted QBR"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "545624",
+        "uid": "s:20~l:23~a:545624",
+        "guid": "9c705b0e-83d7-a16c-083c-d08c359506b0",
+        "firstName": "J.T.",
+        "lastName": "Barrett",
+        "displayName": "J.T. Barrett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/545624/jt-barrett",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "16"
+       },
+       "stats": [
+        "15/32",
+        "124",
+        "3.9",
+        "0",
+        "1",
+        "72.0"
+       ]
+      }
+     ],
+     "totals": [
+      "15/32",
+      "124",
+      "3.9",
+      "0",
+      "1",
+      "--"
+     ]
+    },
+    {
+     "name": "rushing",
+     "keys": [
+      "rushingAttempts",
+      "rushingYards",
+      "yardsPerRushAttempt",
+      "rushingTouchdowns",
+      "longRushing"
+     ],
+     "text": "Ohio State Rushing",
+     "labels": [
+      "CAR",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Rushing Attempts",
+      "Yards",
+      "Yards Per Rushing Attempt",
+      "Touchdowns",
+      "Longest Run"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "545624",
+        "uid": "s:20~l:23~a:545624",
+        "guid": "9c705b0e-83d7-a16c-083c-d08c359506b0",
+        "firstName": "J.T.",
+        "lastName": "Barrett",
+        "displayName": "J.T. Barrett",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/545624/jt-barrett",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "16"
+       },
+       "stats": [
+        "30",
+        "125",
+        "4.2",
+        "1",
+        "41"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3121427",
+        "uid": "s:20~l:23~a:3121427",
+        "guid": "9530e5bc-7253-8404-dcc6-f086968f3f93",
+        "firstName": "Curtis",
+        "lastName": "Samuel",
+        "displayName": "Curtis Samuel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121427/curtis-samuel",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "7",
+        "54",
+        "7.7",
+        "1",
+        "18"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915536",
+        "uid": "s:20~l:23~a:3915536",
+        "guid": "252a907e-ac8a-682c-933c-70e53481ce69",
+        "firstName": "Mike",
+        "lastName": "Weber",
+        "displayName": "Mike Weber",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915536/mike-weber",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915536.png",
+         "alt": "Mike Weber"
+        },
+        "jersey": "25"
+       },
+       "stats": [
+        "11",
+        "26",
+        "2.4",
+        "1",
+        "7"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "549816",
+        "uid": "s:20~l:23~a:549816",
+        "guid": "625afb46-2094-7b6a-55ca-a3171dc77a35",
+        "firstName": "Cameron",
+        "lastName": "Johnston",
+        "displayName": "Cameron Johnston",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/549816/cameron-johnston",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "95"
+       },
+       "stats": [
+        "1",
+        "3",
+        "3.0",
+        "0",
+        "3"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "-7014",
+        "uid": "s:20~l:23~a:-7014",
+        "firstName": "",
+        "lastName": "Team",
+        "displayName": " Team",
+        "links": []
+       },
+       "stats": [
+        "1",
+        "-2",
+        "-2.0",
+        "0",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "50",
+      "206",
+      "4.1",
+      "3",
+      "41"
+     ]
+    },
+    {
+     "name": "receiving",
+     "keys": [
+      "receptions",
+      "receivingYards",
+      "yardsPerReception",
+      "receivingTouchdowns",
+      "longReception"
+     ],
+     "text": "Ohio State Receiving",
+     "labels": [
+      "REC",
+      "YDS",
+      "AVG",
+      "TD",
+      "LONG"
+     ],
+     "descriptions": [
+      "Receptions",
+      "Yards",
+      "Yards Per Reception",
+      "Touchdowns",
+      "Longest Reception"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3121409",
+        "uid": "s:20~l:23~a:3121409",
+        "guid": "03b90b76-cd10-3450-20c9-38815331d6bb",
+        "firstName": "Noah",
+        "lastName": "Brown",
+        "displayName": "Noah Brown",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121409/noah-brown",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "80"
+       },
+       "stats": [
+        "3",
+        "40",
+        "13.3",
+        "0",
+        "15"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3121427",
+        "uid": "s:20~l:23~a:3121427",
+        "guid": "9530e5bc-7253-8404-dcc6-f086968f3f93",
+        "firstName": "Curtis",
+        "lastName": "Samuel",
+        "displayName": "Curtis Samuel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121427/curtis-samuel",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "4",
+        "32",
+        "8.0",
+        "0",
+        "16"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "549806",
+        "uid": "s:20~l:23~a:549806",
+        "guid": "9d9c6bc0-73db-386a-e39e-11e91c75a7ef",
+        "firstName": "Marcus",
+        "lastName": "Baugh",
+        "displayName": "Marcus Baugh",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/549806/marcus-baugh",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "85"
+       },
+       "stats": [
+        "3",
+        "27",
+        "9.0",
+        "0",
+        "13"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915522",
+        "uid": "s:20~l:23~a:3915522",
+        "guid": "52a42d8a-cb64-e2ed-74ce-5ab7ad97786b",
+        "firstName": "KJ",
+        "lastName": "Hill Jr.",
+        "displayName": "KJ Hill Jr.",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915522/kj-hill-jr",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915522.png",
+         "alt": "KJ Hill Jr."
+        },
+        "jersey": "14"
+       },
+       "stats": [
+        "2",
+        "19",
+        "9.5",
+        "0",
+        "10"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "549830",
+        "uid": "s:20~l:23~a:549830",
+        "guid": "ab8cd11f-ba6b-eeea-182f-51ff7b7128bf",
+        "firstName": "Dontre",
+        "lastName": "Wilson",
+        "displayName": "Dontre Wilson",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/549830/dontre-wilson",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "2"
+       },
+       "stats": [
+        "1",
+        "9",
+        "9.0",
+        "0",
+        "9"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915536",
+        "uid": "s:20~l:23~a:3915536",
+        "guid": "252a907e-ac8a-682c-933c-70e53481ce69",
+        "firstName": "Mike",
+        "lastName": "Weber",
+        "displayName": "Mike Weber",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915536/mike-weber",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915536.png",
+         "alt": "Mike Weber"
+        },
+        "jersey": "25"
+       },
+       "stats": [
+        "2",
+        "-3",
+        "-1.5",
+        "0",
+        "3"
+       ]
+      }
+     ],
+     "totals": [
+      "15",
+      "124",
+      "8.3",
+      "0",
+      "16"
+     ]
+    },
+    {
+     "name": "fumbles",
+     "keys": [
+      "fumbles",
+      "fumblesLost",
+      "fumblesRecovered"
+     ],
+     "text": "Ohio State Fumbles",
+     "labels": [
+      "FUM",
+      "LOST",
+      "REC"
+     ],
+     "descriptions": [
+      "Fumbles",
+      "Fumbles Lost",
+      "Fumbles Recovered"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3915520",
+        "uid": "s:20~l:23~a:3915520",
+        "guid": "38baf1ff-4157-d06c-2667-fd69e4a9e79f",
+        "firstName": "DaVon",
+        "lastName": "Hamilton",
+        "displayName": "DaVon Hamilton",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915520/davon-hamilton",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915520.png",
+         "alt": "DaVon Hamilton"
+        },
+        "jersey": "53"
+       },
+       "stats": [
+        "0",
+        "0",
+        "1"
+       ]
+      }
+     ],
+     "totals": [
+      "0",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "name": "defensive",
+     "keys": [
+      "totalTackles",
+      "soloTackles",
+      "sacks",
+      "tacklesForLoss",
+      "passesDefended",
+      "hurries",
+      "defensiveTouchdowns"
+     ],
+     "text": "Ohio State Defense",
+     "labels": [
+      "TOT",
+      "SOLO",
+      "SACKS",
+      "TFL",
+      "PD",
+      "QB HUR",
+      "TD"
+     ],
+     "descriptions": [
+      "Tackles",
+      "Solo Tackles",
+      "Sacks",
+      "Tackles For Loss",
+      "Passes Defended",
+      "Quarterback Hurries",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3121423",
+        "uid": "s:20~l:23~a:3121423",
+        "guid": "ede96645-80b7-02a2-3eda-4a961b39596f",
+        "firstName": "Raekwon",
+        "lastName": "McMillan",
+        "displayName": "Raekwon McMillan",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121423/raekwon-mcmillan",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "5"
+       },
+       "stats": [
+        "16",
+        "7",
+        "0",
+        "0.5",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915507",
+        "uid": "s:20~l:23~a:3915507",
+        "guid": "2f29e8e2-0cf6-943e-9854-492271ebd0aa",
+        "firstName": "Jerome",
+        "lastName": "Baker",
+        "displayName": "Jerome Baker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915507/jerome-baker",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "17"
+       },
+       "stats": [
+        "15",
+        "7",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "549831",
+        "uid": "s:20~l:23~a:549831",
+        "guid": "75dc0592-9cdc-b2c2-49fb-913196097bb8",
+        "firstName": "Chris",
+        "lastName": "Worley",
+        "displayName": "Chris Worley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/549831/chris-worley",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "35"
+       },
+       "stats": [
+        "11",
+        "5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3121415",
+        "uid": "s:20~l:23~a:3121415",
+        "guid": "4dc575d8-61a0-9b1c-943a-386e16d49ffd",
+        "firstName": "Malik",
+        "lastName": "Hooker",
+        "displayName": "Malik Hooker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121415/malik-hooker",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "24"
+       },
+       "stats": [
+        "7",
+        "3",
+        "0",
+        "0.5",
+        "0",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915525",
+        "uid": "s:20~l:23~a:3915525",
+        "guid": "d033ff61-2021-70c9-8241-dee18db8b5b5",
+        "firstName": "Dre'Mont",
+        "lastName": "Jones",
+        "displayName": "Dre'Mont Jones",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915525/dremont-jones",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915525.png",
+         "alt": "Dre'Mont Jones"
+        },
+        "jersey": "86"
+       },
+       "stats": [
+        "7",
+        "3",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3121416",
+        "uid": "s:20~l:23~a:3121416",
+        "guid": "a7e93936-4782-c32e-fa09-6c23a30aad03",
+        "firstName": "Sam",
+        "lastName": "Hubbard",
+        "displayName": "Sam Hubbard",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121416/sam-hubbard",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "6"
+       },
+       "stats": [
+        "6",
+        "1",
+        "0",
+        "0.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3121421",
+        "uid": "s:20~l:23~a:3121421",
+        "guid": "fe828712-b9a1-f628-89e6-2938a6362a4a",
+        "firstName": "Marshon",
+        "lastName": "Lattimore",
+        "displayName": "Marshon Lattimore",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121421/marshon-lattimore",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "2"
+       },
+       "stats": [
+        "5",
+        "5",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3121433",
+        "uid": "s:20~l:23~a:3121433",
+        "guid": "798b9004-6760-d384-563c-e8c3f23c319e",
+        "firstName": "Damon",
+        "lastName": "Webb",
+        "displayName": "Damon Webb",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121433/damon-webb",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "7"
+       },
+       "stats": [
+        "5",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915535",
+        "uid": "s:20~l:23~a:3915535",
+        "guid": "95f2a31d-db2e-076e-b5a9-26005a9bdfd6",
+        "firstName": "Denzel",
+        "lastName": "Ward",
+        "displayName": "Denzel Ward",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915535/denzel-ward",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "12"
+       },
+       "stats": [
+        "3",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "4040605",
+        "uid": "s:20~l:23~a:4040605",
+        "guid": "6a5ec871-ae65-1fde-4664-f513284ad1ba",
+        "firstName": "Nick",
+        "lastName": "Bosa",
+        "displayName": "Nick Bosa",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/4040605/nick-bosa",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/4040605.png",
+         "alt": "Nick Bosa"
+        },
+        "jersey": "97"
+       },
+       "stats": [
+        "2",
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3121414",
+        "uid": "s:20~l:23~a:3121414",
+        "guid": "b56e4301-4e37-b4cf-124a-1e56fe0157b4",
+        "firstName": "Jalyn",
+        "lastName": "Holmes",
+        "displayName": "Jalyn Holmes",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121414/jalyn-holmes",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "11"
+       },
+       "stats": [
+        "2",
+        "0",
+        "0",
+        "0.5",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "549810",
+        "uid": "s:20~l:23~a:549810",
+        "guid": "f7a7e05c-c80f-0963-d80f-8d8303c61aa8",
+        "firstName": "Gareon",
+        "lastName": "Conley",
+        "displayName": "Gareon Conley",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/549810/gareon-conley",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "8"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3121410",
+        "uid": "s:20~l:23~a:3121410",
+        "guid": "dc987983-758f-55d5-1825-1e944cb9c549",
+        "firstName": "Parris",
+        "lastName": "Campbell",
+        "displayName": "Parris Campbell",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121410/parris-campbell",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3121410.png",
+         "alt": "Parris Campbell"
+        },
+        "jersey": "21"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3121422",
+        "uid": "s:20~l:23~a:3121422",
+        "guid": "04454e17-9294-6271-f951-c0339528e97e",
+        "firstName": "Terry",
+        "lastName": "McLaurin",
+        "displayName": "Terry McLaurin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121422/terry-mclaurin",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3121422.png",
+         "alt": "Terry McLaurin"
+        },
+        "jersey": "83"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915506",
+        "uid": "s:20~l:23~a:3915506",
+        "guid": "40119a40-0c2f-5e50-f29f-99c71897a76d",
+        "firstName": "Damon",
+        "lastName": "Arnette",
+        "displayName": "Damon Arnette",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915506/damon-arnette",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915506.png",
+         "alt": "Damon Arnette"
+        },
+        "jersey": "3"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915519",
+        "uid": "s:20~l:23~a:3915519",
+        "guid": "d503e3f7-54bd-687e-46a9-55b86ee2d4ca",
+        "firstName": "Elijaah",
+        "lastName": "Goins",
+        "displayName": "Elijaah Goins",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915519/elijaah-goins",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "32"
+       },
+       "stats": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "534286",
+        "uid": "s:20~l:23~a:534286",
+        "guid": "2a2a7091-d825-77e5-107d-435cea3c7a7b",
+        "firstName": "Joe",
+        "lastName": "Burger",
+        "displayName": "Joe Burger",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/534286/joe-burger",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "48"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3121429",
+        "uid": "s:20~l:23~a:3121429",
+        "guid": "fa00db5c-ed5b-0206-f688-b9a56038e279",
+        "firstName": "Erick",
+        "lastName": "Smith",
+        "displayName": "Erick Smith",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121429/erick-smith",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "34"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915514",
+        "uid": "s:20~l:23~a:3915514",
+        "guid": "5bdedda9-4c53-abff-8133-5af78d748db2",
+        "firstName": "Tyler",
+        "lastName": "Durbin",
+        "displayName": "Tyler Durbin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915514/tyler-durbin",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "92"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915529",
+        "uid": "s:20~l:23~a:3915529",
+        "guid": "99b89bda-74ac-52bb-3ddc-d5b46f7eb01a",
+        "firstName": "Josh",
+        "lastName": "Norwood",
+        "displayName": "Josh Norwood",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915529/josh-norwood",
+          "text": "Player Card"
+         }
+        ],
+        "headshot": {
+         "href": "https://a.espncdn.com/i/headshots/college-football/players/full/3915529.png",
+         "alt": "Josh Norwood"
+        },
+        "jersey": "28"
+       },
+       "stats": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "545630",
+        "uid": "s:20~l:23~a:545630",
+        "guid": "5fe5a9f8-7622-47c3-c6ad-902b88c1e438",
+        "firstName": "Tyquan",
+        "lastName": "Lewis",
+        "displayName": "Tyquan Lewis",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/545630/tyquan-lewis",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "59"
+       },
+       "stats": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "88",
+      "40",
+      "2",
+      "5",
+      "3",
+      "2",
+      "1"
+     ]
+    },
+    {
+     "name": "interceptions",
+     "keys": [
+      "interceptions",
+      "interceptionYards",
+      "interceptionTouchdowns"
+     ],
+     "text": "Ohio State Interceptions",
+     "labels": [
+      "INT",
+      "YDS",
+      "TD"
+     ],
+     "descriptions": [
+      "Interceptions",
+      "Yards",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3121415",
+        "uid": "s:20~l:23~a:3121415",
+        "guid": "4dc575d8-61a0-9b1c-943a-386e16d49ffd",
+        "firstName": "Malik",
+        "lastName": "Hooker",
+        "displayName": "Malik Hooker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121415/malik-hooker",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "24"
+       },
+       "stats": [
+        "1",
+        "16",
+        "1"
+       ]
+      },
+      {
+       "athlete": {
+        "id": "3915507",
+        "uid": "s:20~l:23~a:3915507",
+        "guid": "2f29e8e2-0cf6-943e-9854-492271ebd0aa",
+        "firstName": "Jerome",
+        "lastName": "Baker",
+        "displayName": "Jerome Baker",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915507/jerome-baker",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "17"
+       },
+       "stats": [
+        "1",
+        "22",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "2",
+      "38",
+      "1"
+     ]
+    },
+    {
+     "name": "kickReturns",
+     "keys": [
+      "kickReturns",
+      "kickReturnYards",
+      "yardsPerKickReturn",
+      "longKickReturn",
+      "kickReturnTouchdowns"
+     ],
+     "text": "Ohio State Kick Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Kick Returns",
+      "Yards",
+      "Yards Per Kick Return",
+      "Longest Kick Return",
+      "Touchdowns"
+     ],
+     "athletes": [],
+     "totals": []
+    },
+    {
+     "name": "puntReturns",
+     "keys": [
+      "puntReturns",
+      "puntReturnYards",
+      "yardsPerPuntReturn",
+      "longPuntReturn",
+      "puntReturnTouchdowns"
+     ],
+     "text": "Ohio State Punt Returns",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "LONG",
+      "TD"
+     ],
+     "descriptions": [
+      "Punt Returns",
+      "Yards",
+      "Yards Per Punt Return",
+      "Longest Punt Return",
+      "Touchdowns"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3121427",
+        "uid": "s:20~l:23~a:3121427",
+        "guid": "9530e5bc-7253-8404-dcc6-f086968f3f93",
+        "firstName": "Curtis",
+        "lastName": "Samuel",
+        "displayName": "Curtis Samuel",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3121427/curtis-samuel",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "4"
+       },
+       "stats": [
+        "1",
+        "2",
+        "2.0",
+        "2",
+        "0"
+       ]
+      }
+     ],
+     "totals": [
+      "1",
+      "2",
+      "2.0",
+      "2",
+      "0"
+     ]
+    },
+    {
+     "name": "kicking",
+     "keys": [
+      "fieldGoalsMade/fieldGoalAttempts",
+      "fieldGoalPct",
+      "longFieldGoalMade",
+      "extraPointsMade/extraPointAttempts",
+      "totalKickingPoints"
+     ],
+     "text": "Ohio State Kicking",
+     "labels": [
+      "FG",
+      "PCT",
+      "LONG",
+      "XP",
+      "PTS"
+     ],
+     "descriptions": [
+      "Field Goals Made/Attempts",
+      "Field Goal Percentage",
+      "Longest Field Goal Made",
+      "Extra Points Made/Attempts",
+      "Kicking Points"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "3915514",
+        "uid": "s:20~l:23~a:3915514",
+        "guid": "5bdedda9-4c53-abff-8133-5af78d748db2",
+        "firstName": "Tyler",
+        "lastName": "Durbin",
+        "displayName": "Tyler Durbin",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/3915514/tyler-durbin",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "92"
+       },
+       "stats": [
+        "1/3",
+        "33.0",
+        "23",
+        "3/3",
+        "6"
+       ]
+      }
+     ],
+     "totals": [
+      "1/3",
+      "33.3",
+      "23",
+      "3/3",
+      "6"
+     ]
+    },
+    {
+     "name": "punting",
+     "keys": [
+      "punts",
+      "puntYards",
+      "grossAvgPuntYards",
+      "touchbacks",
+      "puntsInside20",
+      "longPunt"
+     ],
+     "text": "Ohio State Punting",
+     "labels": [
+      "NO",
+      "YDS",
+      "AVG",
+      "TB",
+      "In 20",
+      "LONG"
+     ],
+     "descriptions": [
+      "Punts",
+      "Yards",
+      "Average Punt Yards",
+      "Touchbacks",
+      "Punts Inside 20",
+      "Longest Punt"
+     ],
+     "athletes": [
+      {
+       "athlete": {
+        "id": "549816",
+        "uid": "s:20~l:23~a:549816",
+        "guid": "625afb46-2094-7b6a-55ca-a3171dc77a35",
+        "firstName": "Cameron",
+        "lastName": "Johnston",
+        "displayName": "Cameron Johnston",
+        "links": [
+         {
+          "rel": [
+           "playercard",
+           "desktop",
+           "athlete"
+          ],
+          "href": "https://www.espn.com/college-football/player/_/id/549816/cameron-johnston",
+          "text": "Player Card"
+         }
+        ],
+        "jersey": "95"
+       },
+       "stats": [
+        "6",
+        "276",
+        "46.0",
+        "0",
+        "2",
+        "60"
+       ]
+      }
+     ],
+     "totals": [
+      "6",
+      "276",
+      "46.0",
+      "0",
+      "2",
+      "60"
+     ]
+    }
+   ],
+   "displayOrder": 2
+  }
+ ],
+ "drives": [
+  {
+   "team": "130",
+   "description": "6 plays, 32 yards, 3:24",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "15:00",
+    "yardLine": 22,
+    "text": "OSU 22"
+   },
+   "plays": [
+    {
+     "text": "Tyler Durbin kickoff for 43 yds , Ian Bunting return for no gain to the Mich 22",
+     "type": "Kickoff Return (Offense)",
+     "period": 1,
+     "clock": "15:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "De'Veon Smith run for 5 yds to the Mich 27",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:49",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Jabrill Peppers run for 6 yds to the Mich 33 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "14:19",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 73,
+      "yardsToEndzone": 73,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Wilton Speight pass complete to Jake Butt for 14 yds to the Mich 47 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "13:51",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "130"
+     },
+     "yards": 14
+    },
+    {
+     "text": "De'Veon Smith run for 4 yds to the OhSt 49",
+     "type": "Rush",
+     "period": 1,
+     "clock": "13:40",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "MICHIGAN Penalty, False Start (Jake Butt) to the Mich 46",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "12:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 49,
+      "yardsToEndzone": 49,
+      "team": "130"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Wilton Speight pass complete to Amara Darboh for 8 yds to the OhSt 46",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "12:19",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "130"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Wilton Speight pass incomplete to Jake Butt",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "11:42",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 3,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kenny Allen punt for 38 yds, fair catch by Curtis Samuel at the OhSt 8",
+     "type": "Punt",
+     "period": 1,
+     "clock": "11:36",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 3,
+      "yardLine": 46,
+      "yardsToEndzone": 46,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "10 plays, 72 yards, 3:25",
+   "result": "Missed FG",
+   "start": {
+    "period": 1,
+    "clock": "11:36",
+    "yardLine": 92,
+    "text": "MICH 8"
+   },
+   "plays": [
+    {
+     "text": "Curtis Samuel run for 14 yds to the OhSt 22 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:30",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 8,
+      "yardsToEndzone": 92,
+      "team": "194"
+     },
+     "yards": 14
+    },
+    {
+     "text": "Curtis Samuel run for 2 yds to the OhSt 24",
+     "type": "Rush",
+     "period": 1,
+     "clock": "11:08",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 78,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "J.T. Barrett pass complete to Noah Brown for 15 yds to the OhSt 39 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "10:49",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 24,
+      "yardsToEndzone": 76,
+      "team": "194"
+     },
+     "yards": 15
+    },
+    {
+     "text": "Mike Weber run for 5 yds to the OhSt 44",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:28",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 39,
+      "yardsToEndzone": 61,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "J.T. Barrett run for 6 yds to the 50 yard line for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "10:07",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 44,
+      "yardsToEndzone": 56,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Barrett, J.T. pass incomplete to Brown, Noah, PENALTY MICHIGAN holding (Stribling, Channing) 10 yards to the MICHIGAN40, NO PLAY, 1ST DOWN OHIOST.",
+     "type": "Penalty",
+     "period": 1,
+     "clock": "9:53",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 50,
+      "yardsToEndzone": 50,
+      "team": "194"
+     },
+     "yards": 10
+    },
+    {
+     "text": "J.T. Barrett run for 19 yds to the Mich 21 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:47",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "194"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Mike Weber run for 1 yd to the Mich 20",
+     "type": "Rush",
+     "period": 1,
+     "clock": "9:16",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 79,
+      "yardsToEndzone": 21,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "J.T. Barrett pass complete to Curtis Samuel for 1 yd to the Mich 19",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "8:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "J.T. Barrett sacked by Channing Stribling for a loss of 1 yard to the Mich 20",
+     "type": "Sack",
+     "period": 1,
+     "clock": "8:24",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 81,
+      "yardsToEndzone": 19,
+      "team": "194"
+     },
+     "yards": -1
+    },
+    {
+     "text": "Tyler Durbin 37 yd FG MISSED",
+     "type": "Field Goal Missed",
+     "period": 1,
+     "clock": "8:11",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "194"
+     },
+     "yards": 37
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "6 plays, 29 yards, 3:13",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "8:11",
+    "yardLine": 20,
+    "text": "OSU 20"
+   },
+   "plays": [
+    {
+     "text": "De'Veon Smith run for 3 yds to the Mich 23",
+     "type": "Rush",
+     "period": 1,
+     "clock": "8:03",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "130"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Wilton Speight pass complete to Jake Butt for 2 yds to the Mich 25",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "7:26",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 77,
+      "yardsToEndzone": 77,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Wilton Speight pass complete to Grant Perry for 21 yds to the Mich 46 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "6:49",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "130"
+     },
+     "yards": 21
+    },
+    {
+     "text": "De'Veon Smith run for 1 yd to the Mich 47",
+     "type": "Rush",
+     "period": 1,
+     "clock": "6:17",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Karan Higdon run for 2 yds to the Mich 49",
+     "type": "Rush",
+     "period": 1,
+     "clock": "5:45",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 53,
+      "yardsToEndzone": 53,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Wilton Speight pass incomplete to Amara Darboh",
+     "type": "Pass Incompletion",
+     "period": 1,
+     "clock": "5:12",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kenny Allen punt for 40 yds, downed at the OhSt 11",
+     "type": "Punt",
+     "period": 1,
+     "clock": "4:58",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, 0 yards, 1:30",
+   "result": "Punt",
+   "start": {
+    "period": 1,
+    "clock": "4:58",
+    "yardLine": 89,
+    "text": "MICH 11"
+   },
+   "plays": [
+    {
+     "text": "J.T. Barrett run for no gain to the OhSt 11",
+     "type": "Rush",
+     "period": 1,
+     "clock": "4:50",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett pass complete to Marcus Baugh for 4 yds to the OhSt 15",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "4:27",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "J.T. Barrett sacked by Ryan Glasgow for a loss of 4 yards to the OhSt 11",
+     "type": "Sack",
+     "period": 1,
+     "clock": "4:02",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "194"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Cameron Johnston punt for 52 yds, downed at the Mich 37",
+     "type": "Punt",
+     "period": 1,
+     "clock": "3:28",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 10,
+      "yardLine": 11,
+      "yardsToEndzone": 89,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "12 plays, 53 yards, 4:57",
+   "result": "Field Goal",
+   "start": {
+    "period": 1,
+    "clock": "3:28",
+    "yardLine": 37,
+    "text": "OSU 37"
+   },
+   "plays": [
+    {
+     "text": "Wilton Speight pass complete to Jehu Chesson for 9 yds to the Mich 46",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "3:24",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 63,
+      "yardsToEndzone": 63,
+      "team": "130"
+     },
+     "yards": 9
+    },
+    {
+     "text": "De'Veon Smith run for a loss of 1 yard to the Mich 45",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 54,
+      "yardsToEndzone": 54,
+      "team": "130"
+     },
+     "yards": -1
+    },
+    {
+     "text": "De'Veon Smith run for 3 yds to the Mich 48 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "2:37",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "130"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Wilton Speight pass complete to Grant Perry for 9 yds to the OhSt 43",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "2:14",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 52,
+      "yardsToEndzone": 52,
+      "team": "130"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Khalid Hill run for 2 yds to the OhSt 41 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "1:52",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 43,
+      "yardsToEndzone": 43,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Wilton Speight pass complete to Jake Butt for 22 yds to the OhSt 19 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 1,
+     "clock": "1:21",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 41,
+      "yardsToEndzone": 41,
+      "team": "130"
+     },
+     "yards": 22
+    },
+    {
+     "text": "Jehu Chesson run for 9 yds to the OhSt 10",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:49",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "130"
+     },
+     "yards": 9
+    },
+    {
+     "text": "De'Veon Smith run for 1 yd to the OhSt 9 for a 1ST down",
+     "type": "Rush",
+     "period": 1,
+     "clock": "0:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "End of 1st Quarter",
+     "type": "End Period",
+     "period": 1,
+     "clock": "0:00",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 1,
+      "yardLine": 0,
+      "yardsToEndzone": 10,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wilton Speight pass incomplete to Jake Butt",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "14:55",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chris Evans run for 4 yds to the OhSt 5",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:47",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jabrill Peppers run for a loss of 5 yards to the OhSt 10",
+     "type": "Rush",
+     "period": 2,
+     "clock": "14:05",
+     "home": 0,
+     "away": 0,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "130"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Kenny Allen 28 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 2,
+     "clock": "13:31",
+     "home": 0,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 10,
+      "yardsToEndzone": 10,
+      "team": "130"
+     },
+     "yards": 28
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, -5 yards, 1:04",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "13:31",
+    "yardLine": 75,
+    "text": "MICH 25"
+   },
+   "plays": [
+    {
+     "text": "Kenny Allen kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "13:31",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Curtis Samuel run for a loss of 5 yards to the OhSt 20",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:22",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Mike Weber run for no gain to the OhSt 20",
+     "type": "Rush",
+     "period": 2,
+     "clock": "13:01",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett pass incomplete to Noah Brown",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "12:37",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Johnston punt for 50 yds , Jabrill Peppers returns for 5 yds to the Mich 35",
+     "type": "Punt",
+     "period": 2,
+     "clock": "12:27",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "194"
+     },
+     "yards": 5
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "3 plays, 6 yards, 1:24",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "12:27",
+    "yardLine": 35,
+    "text": "OSU 35"
+   },
+   "plays": [
+    {
+     "text": "Wilton Speight pass complete to Kekoa Crawford for 4 yds to the Mich 39",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "12:17",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Wilton Speight pass complete to Jehu Chesson for 2 yds to the Mich 41",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "11:45",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 61,
+      "yardsToEndzone": 61,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Wilton Speight pass incomplete to Jake Butt",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "11:16",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kenny Allen punt for 55 yds, downed at the OhSt 4",
+     "type": "Punt",
+     "period": 2,
+     "clock": "11:03",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "7 plays, 17 yards, 2:31",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "11:03",
+    "yardLine": 96,
+    "text": "MICH 4"
+   },
+   "plays": [
+    {
+     "text": "J.T. Barrett run for 2 yds to the OhSt 6",
+     "type": "Rush",
+     "period": 2,
+     "clock": "10:55",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 4,
+      "yardsToEndzone": 96,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "J.T. Barrett pass incomplete to Curtis Samuel",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "10:26",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett pass complete to Dontre Wilson for 9 yds to the OhSt 15 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "10:20",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 8,
+      "yardLine": 6,
+      "yardsToEndzone": 94,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "J.T. Barrett pass complete to Noah Brown for 11 yds to the OhSt 26 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "9:43",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "194"
+     },
+     "yards": 11
+    },
+    {
+     "text": "J.T. Barrett sacked by Taco Charlton for a loss of 5 yards to the OhSt 21",
+     "type": "Sack",
+     "period": 2,
+     "clock": "9:35",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 74,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "J.T. Barrett pass incomplete to A.J. Alexander",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "8:43",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 15,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett pass incomplete to Curtis Samuel",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "8:38",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 15,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Johnston punt for 39 yds, fair catch by Jabrill Peppers at the Mich 40",
+     "type": "Punt",
+     "period": 2,
+     "clock": "8:32",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 15,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "3 plays, -7 yards, 1:51",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "8:32",
+    "yardLine": 40,
+    "text": "OSU 40"
+   },
+   "plays": [
+    {
+     "text": "Chris Evans run for 1 yd to the Mich 41",
+     "type": "Rush",
+     "period": 2,
+     "clock": "8:26",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 60,
+      "yardsToEndzone": 60,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Jabrill Peppers run for 2 yds to the Mich 43",
+     "type": "Rush",
+     "period": 2,
+     "clock": "7:50",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Wilton Speight sacked by Jerome Baker for a loss of 10 yards to the Mich 33",
+     "type": "Sack",
+     "period": 2,
+     "clock": "7:10",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 57,
+      "yardsToEndzone": 57,
+      "team": "130"
+     },
+     "yards": -10
+    },
+    {
+     "text": "Timeout OHIO ST, clock 06:51",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "6:51",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kenny Allen punt for 67 yds for a touchback",
+     "type": "Punt",
+     "period": 2,
+     "clock": "6:41",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 17,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "6 plays, 14 yards, 2:31",
+   "result": "Punt",
+   "start": {
+    "period": 2,
+    "clock": "6:41",
+    "yardLine": 80,
+    "text": "MICH 20"
+   },
+   "plays": [
+    {
+     "text": "Mike Weber run for 7 yds to the OhSt 27",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:32",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Mike Weber run for 2 yds to the OhSt 29",
+     "type": "Rush",
+     "period": 2,
+     "clock": "6:13",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 27,
+      "yardsToEndzone": 73,
+      "team": "194"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Mike Weber run for a loss of 1 yard to the OhSt 28",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:41",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 29,
+      "yardsToEndzone": 71,
+      "team": "194"
+     },
+     "yards": -1
+    },
+    {
+     "text": "MICHIGAN Penalty, Running Into Kicker (Mike McCray) to the OhSt 33 for a 1ST down",
+     "type": "Penalty",
+     "period": 2,
+     "clock": "5:08",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 2,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "J.T. Barrett pass incomplete to Marcus Baugh",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "5:05",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Curtis Samuel run for 1 yd to the OhSt 34",
+     "type": "Rush",
+     "period": 2,
+     "clock": "5:00",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 33,
+      "yardsToEndzone": 67,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "J.T. Barrett pass incomplete to Curtis Samuel",
+     "type": "Pass Incompletion",
+     "period": 2,
+     "clock": "4:30",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Johnston punt for 60 yds, downed at the Mich 6",
+     "type": "Punt",
+     "period": 2,
+     "clock": "4:10",
+     "home": 0,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 9,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "1 play, 0 yards, 0:07",
+   "result": "Interception Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "4:10",
+    "yardLine": 6,
+    "text": "OSU 6"
+   },
+   "plays": [
+    {
+     "text": "Malik Hooker 16 Yd Interception Return (Tyler Durbin Kick)",
+     "type": "Interception Return Touchdown",
+     "period": 2,
+     "clock": "4:03",
+     "home": 7,
+     "away": 3,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 94,
+      "yardsToEndzone": 94,
+      "team": "130"
+     },
+     "yards": 16
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "11 plays, 55 yards, 3:57",
+   "result": "Touchdown",
+   "start": {
+    "period": 2,
+    "clock": "4:03",
+    "yardLine": 45,
+    "text": "OSU 45"
+   },
+   "plays": [
+    {
+     "text": "Tyler Durbin kickoff for 64 yds , Jabrill Peppers return for 44 yds to the Mich 45",
+     "type": "Kickoff Return (Offense)",
+     "period": 2,
+     "clock": "4:03",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 44
+    },
+    {
+     "text": "Chris Evans run for no gain to the Mich 45",
+     "type": "Rush",
+     "period": 2,
+     "clock": "3:45",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wilton Speight pass complete to Amara Darboh for 4 yds to the Mich 49",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "3:05",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 55,
+      "yardsToEndzone": 55,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Wilton Speight pass complete to Amara Darboh for 11 yds to the OhSt 40 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "2:29",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 51,
+      "yardsToEndzone": 51,
+      "team": "130"
+     },
+     "yards": 11
+    },
+    {
+     "text": "De'Veon Smith run for 3 yds to the OhSt 37",
+     "type": "Rush",
+     "period": 2,
+     "clock": "1:56",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 40,
+      "team": "130"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Wilton Speight pass complete to De'Veon Smith for 5 yds to the OhSt 32",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:36",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 37,
+      "yardsToEndzone": 37,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Wilton Speight pass complete to Grant Perry for 6 yds to the OhSt 26 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "1:04",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 32,
+      "yardsToEndzone": 32,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Wilton Speight pass complete to Amara Darboh for 19 yds to the OhSt 7 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:58",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 26,
+      "yardsToEndzone": 26,
+      "team": "130"
+     },
+     "yards": 19
+    },
+    {
+     "text": "Timeout MICHIGAN, clock 00:58",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:58",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wilton Speight pass complete to Amara Darboh for 5 yds to the OhSt 2 for a 1ST down OHIO ST Penalty, Illegal Use of Hands (Dre'Mont Jones) to the OhSt 1 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 2,
+     "clock": "0:53",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "De'Veon Smith run for no gain to the OhSt 1",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:40",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Khalid Hill run for no gain to the OhSt 1",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:10",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout MICHIGAN, clock 00:10",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:10",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Timeout OHIO ST, clock 00:10",
+     "type": "Timeout",
+     "period": 2,
+     "clock": "0:10",
+     "home": 7,
+     "away": 3,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Khalid Hill 1 Yd Run (Kenny Allen Kick)",
+     "type": "Rushing Touchdown",
+     "period": 2,
+     "clock": "0:06",
+     "home": 7,
+     "away": 10,
+     "scoring": true,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "130"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "1 play, -2 yards, 0:06",
+   "result": "End of Half",
+   "start": {
+    "period": 2,
+    "clock": "0:06",
+    "yardLine": 75,
+    "text": "MICH 25"
+   },
+   "plays": [
+    {
+     "text": "Kenny Allen kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 2,
+     "clock": "0:06",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "TEAM run for a loss of 2 yards to the OhSt 23",
+     "type": "Rush",
+     "period": 2,
+     "clock": "0:00",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": -2
+    },
+    {
+     "text": "End of 2nd Quarter",
+     "type": "End of Half",
+     "period": 2,
+     "clock": "0:00",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "4 plays, 13 yards, 1:13",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "15:00",
+    "yardLine": 75,
+    "text": "MICH 25"
+   },
+   "plays": [
+    {
+     "text": "Kenny Allen kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "15:00",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett run for 3 yds to the OhSt 28",
+     "type": "Rush",
+     "period": 3,
+     "clock": "14:52",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "J.T. Barrett pass complete to Marcus Baugh for 10 yds to the OhSt 38 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "14:20",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 28,
+      "yardsToEndzone": 72,
+      "team": "194"
+     },
+     "yards": 10
+    },
+    {
+     "text": "J.T. Barrett pass incomplete to Noah Brown",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "13:59",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett pass intercepted Jabrill Peppers return for 11 yds to the OhSt 42",
+     "type": "Pass Interception Return",
+     "period": 3,
+     "clock": "13:47",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 38,
+      "yardsToEndzone": 62,
+      "team": "194"
+     },
+     "yards": 11
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "6 plays, 40 yards, 2:35",
+   "result": "Fumble",
+   "start": {
+    "period": 3,
+    "clock": "13:47",
+    "yardLine": 42,
+    "text": "OSU 42"
+   },
+   "plays": [
+    {
+     "text": "Wilton Speight pass complete to Jake Butt for 11 yds to the OhSt 31 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "13:25",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 42,
+      "yardsToEndzone": 42,
+      "team": "130"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Chris Evans run for 7 yds to the OhSt 24",
+     "type": "Rush",
+     "period": 3,
+     "clock": "13:05",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 31,
+      "yardsToEndzone": 31,
+      "team": "130"
+     },
+     "yards": 7
+    },
+    {
+     "text": "Chris Evans run for 1 yd to the OhSt 23",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:53",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 24,
+      "yardsToEndzone": 24,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "De'Veon Smith run for 16 yds to the OhSt 7 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "12:00",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 2,
+      "yardLine": 23,
+      "yardsToEndzone": 23,
+      "team": "130"
+     },
+     "yards": 16
+    },
+    {
+     "text": "De'Veon Smith run for 6 yds to the OhSt 1",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:25",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "130"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Wilton Speight run for a loss of 1 yard to the OhSt 2 Wilton Speight fumbled, recovered by OhSt Davon Hamilton",
+     "type": "Fumble Recovery (Opponent)",
+     "period": 3,
+     "clock": "11:12",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 1,
+      "yardsToEndzone": 1,
+      "team": "130"
+     },
+     "yards": -1
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "7 plays, 20 yards, 2:06",
+   "result": "Downs",
+   "start": {
+    "period": 3,
+    "clock": "11:12",
+    "yardLine": 98,
+    "text": "MICH 2"
+   },
+   "plays": [
+    {
+     "text": "J.T. Barrett run for 3 yds to the OhSt 5",
+     "type": "Rush",
+     "period": 3,
+     "clock": "11:00",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 2,
+      "yardsToEndzone": 98,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "J.T. Barrett pass incomplete to Curtis Samuel",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "10:48",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett pass complete to K.J. Hill for 10 yds to the OhSt 15 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "10:43",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 5,
+      "yardsToEndzone": 95,
+      "team": "194"
+     },
+     "yards": 10
+    },
+    {
+     "text": "Mike Weber run for 1 yd to the OhSt 16",
+     "type": "Rush",
+     "period": 3,
+     "clock": "10:00",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "J.T. Barrett pass incomplete to Noah Brown",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "9:46",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 16,
+      "yardsToEndzone": 84,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett pass complete to Mike Weber for 3 yds to the OhSt 19",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "9:36",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 16,
+      "yardsToEndzone": 84,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Cameron Johnston run for 3 yds to the OhSt 22",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:06",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 6,
+      "yardLine": 19,
+      "yardsToEndzone": 81,
+      "team": "194"
+     },
+     "yards": 3
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "5 plays, 22 yards, 2:29",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "9:06",
+    "yardLine": 22,
+    "text": "OSU 22"
+   },
+   "plays": [
+    {
+     "text": "De'Veon Smith run for 4 yds to the OhSt 18",
+     "type": "Rush",
+     "period": 3,
+     "clock": "9:00",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 22,
+      "yardsToEndzone": 22,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Jabrill Peppers run for 1 yd to the OhSt 17",
+     "type": "Rush",
+     "period": 3,
+     "clock": "8:00",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 18,
+      "yardsToEndzone": 18,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Wilton Speight pass complete to Amara Darboh for 8 yds to the OhSt 9 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "7:55",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 17,
+      "yardsToEndzone": 17,
+      "team": "130"
+     },
+     "yards": 8
+    },
+    {
+     "text": "De'Veon Smith run for 1 yd to the OhSt 8",
+     "type": "Rush",
+     "period": 3,
+     "clock": "7:13",
+     "home": 7,
+     "away": 10,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 9,
+      "yardsToEndzone": 9,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Khalid Hill 8 Yd pass from Wilton Speight (Kenny Allen Kick)",
+     "type": "Passing Touchdown",
+     "period": 3,
+     "clock": "6:37",
+     "home": 7,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 8,
+      "yardsToEndzone": 8,
+      "team": "130"
+     },
+     "yards": 8
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "9 plays, 35 yards, 2:50",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "6:37",
+    "yardLine": 75,
+    "text": "MICH 25"
+   },
+   "plays": [
+    {
+     "text": "Kenny Allen kickoff for 65 yds for a touchback",
+     "type": "Kickoff",
+     "period": 3,
+     "clock": "6:37",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 9,
+      "yardLine": 65,
+      "yardsToEndzone": 65,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Curtis Samuel run for 9 yds to the OhSt 34",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:27",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 75,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "J.T. Barrett run for 6 yds to the OhSt 40 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "6:00",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 34,
+      "yardsToEndzone": 66,
+      "team": "194"
+     },
+     "yards": 6
+    },
+    {
+     "text": "Timeout OHIO ST, clock 05:42",
+     "type": "Timeout",
+     "period": 3,
+     "clock": "5:42",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett pass incomplete to Marcus Baugh",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "5:38",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett run for 13 yds to the Mich 47 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:32",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 40,
+      "yardsToEndzone": 60,
+      "team": "194"
+     },
+     "yards": 13
+    },
+    {
+     "text": "J.T. Barrett pass incomplete to Curtis Samuel",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "5:12",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett run for 13 yds to the Mich 34 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "5:06",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 53,
+      "yardsToEndzone": 47,
+      "team": "194"
+     },
+     "yards": 13
+    },
+    {
+     "text": "J.T. Barrett pass incomplete to Mike Weber",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "4:47",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett pass complete to Mike Weber for a loss of 6 yards to the Mich 40",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "4:34",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 66,
+      "yardsToEndzone": 34,
+      "team": "194"
+     },
+     "yards": -6
+    },
+    {
+     "text": "J.T. Barrett pass incomplete to Curtis Samuel",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "3:54",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 16,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Cameron Johnston punt for 28 yds, fair catch by Jabrill Peppers at the Mich 12",
+     "type": "Punt",
+     "period": 3,
+     "clock": "3:47",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 16,
+      "yardLine": 60,
+      "yardsToEndzone": 40,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "6 plays, 14 yards, 2:17",
+   "result": "Interception",
+   "start": {
+    "period": 3,
+    "clock": "3:47",
+    "yardLine": 12,
+    "text": "OSU 12"
+   },
+   "plays": [
+    {
+     "text": "Henry Poggi run for 4 yds to the Mich 16",
+     "type": "Rush",
+     "period": 3,
+     "clock": "3:38",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 88,
+      "yardsToEndzone": 88,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Wilton Speight pass incomplete to Amara Darboh",
+     "type": "Pass Incompletion",
+     "period": 3,
+     "clock": "3:06",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wilton Speight pass complete to De'Veon Smith for 16 yds to the Mich 32 MICHIGAN Penalty, Face Mask (15 yards) (Mason Cole) to the Mich 17",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "2:50",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 84,
+      "yardsToEndzone": 84,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Wilton Speight pass complete to Grant Perry for 13 yds to the Mich 30 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "2:34",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 83,
+      "yardsToEndzone": 83,
+      "team": "130"
+     },
+     "yards": 13
+    },
+    {
+     "text": "De'Veon Smith run for a loss of 4 yards to the Mich 26",
+     "type": "Rush",
+     "period": 3,
+     "clock": "2:12",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 70,
+      "yardsToEndzone": 70,
+      "team": "130"
+     },
+     "yards": -4
+    },
+    {
+     "text": "Wilton Speight pass intercepted Jerome Baker return for 22 yds to the Mich 13",
+     "type": "Pass Interception Return",
+     "period": 3,
+     "clock": "1:30",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 14,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "130"
+     },
+     "yards": 22
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "2 plays, 13 yards, 0:24",
+   "result": "Touchdown",
+   "start": {
+    "period": 3,
+    "clock": "1:30",
+    "yardLine": 87,
+    "text": "MICH 13"
+   },
+   "plays": [
+    {
+     "text": "MICHIGAN Penalty, Defensive Offside (Maurice Hurst) to the Mich 8",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "1:30",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "MICHIGAN Penalty, Unsportsmanlike Conduct (4 Yards) to the Mich 4 for a 1ST down",
+     "type": "Penalty",
+     "period": 3,
+     "clock": "1:30",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 5,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "J.T. Barrett run for 3 yds to the Mich 1",
+     "type": "Rush",
+     "period": 3,
+     "clock": "1:25",
+     "home": 7,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 96,
+      "yardsToEndzone": 4,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Mike Weber 1 Yd Run (Tyler Durbin Kick)",
+     "type": "Rushing Touchdown",
+     "period": 3,
+     "clock": "1:06",
+     "home": 14,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 99,
+      "yardsToEndzone": 1,
+      "team": "194"
+     },
+     "yards": 1
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "5 plays, 16 yards, 2:02",
+   "result": "Punt",
+   "start": {
+    "period": 3,
+    "clock": "1:06",
+    "yardLine": 25,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Tyler Durbin kickoff for 51 yds , Bobby Henderson return for 11 yds to the Mich 25",
+     "type": "Kickoff Return (Offense)",
+     "period": 3,
+     "clock": "1:06",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 7,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 11
+    },
+    {
+     "text": "Wilton Speight pass complete to Amara Darboh for 8 yds to the Mich 33",
+     "type": "Pass Reception",
+     "period": 3,
+     "clock": "0:56",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 75,
+      "team": "130"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Karan Higdon run for 3 yds to the Mich 36 for a 1ST down",
+     "type": "Rush",
+     "period": 3,
+     "clock": "0:00",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 2,
+      "yardLine": 67,
+      "yardsToEndzone": 67,
+      "team": "130"
+     },
+     "yards": 3
+    },
+    {
+     "text": "End of 3rd Quarter",
+     "type": "End Period",
+     "period": 3,
+     "clock": "0:00",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 2,
+      "yardLine": 0,
+      "yardsToEndzone": 67,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wilton Speight pass incomplete to Jake Butt",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "14:56",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Chris Evans run for 5 yds to the Mich 41",
+     "type": "Rush",
+     "period": 4,
+     "clock": "14:47",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 64,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "Wilton Speight pass incomplete to Grant Perry",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "14:14",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 5,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kenny Allen punt for 43 yds, downed at the OhSt 16",
+     "type": "Punt",
+     "period": 4,
+     "clock": "14:04",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 5,
+      "yardLine": 59,
+      "yardsToEndzone": 59,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "3 plays, -1 yard, 2:01",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "14:04",
+    "yardLine": 84,
+    "text": "MICH 16"
+   },
+   "plays": [
+    {
+     "text": "J.T. Barrett sacked by Chris Wormley for a loss of 1 yard to the OhSt 15",
+     "type": "Sack",
+     "period": 4,
+     "clock": "13:52",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 16,
+      "yardsToEndzone": 84,
+      "team": "194"
+     },
+     "yards": -1
+    },
+    {
+     "text": "J.T. Barrett run for 5 yds to the OhSt 20",
+     "type": "Rush",
+     "period": 4,
+     "clock": "13:17",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 11,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "J.T. Barrett sacked by Mike McCray for a loss of 5 yards to the OhSt 15",
+     "type": "Sack",
+     "period": 4,
+     "clock": "12:37",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 6,
+      "yardLine": 20,
+      "yardsToEndzone": 80,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "Cameron Johnston punt for 47 yds, fair catch by Jabrill Peppers at the Mich 38",
+     "type": "Punt",
+     "period": 4,
+     "clock": "12:03",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 11,
+      "yardLine": 15,
+      "yardsToEndzone": 85,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "3 plays, -6 yards, 1:31",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "12:03",
+    "yardLine": 38,
+    "text": "OSU 38"
+   },
+   "plays": [
+    {
+     "text": "Wilton Speight pass incomplete to Henry Poggi",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "11:57",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Karan Higdon run for no gain to the Mich 38",
+     "type": "Rush",
+     "period": 4,
+     "clock": "11:49",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wilton Speight sacked by Nick Bosa for a loss of 6 yards to the Mich 32",
+     "type": "Sack",
+     "period": 4,
+     "clock": "11:40",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 10,
+      "yardLine": 62,
+      "yardsToEndzone": 62,
+      "team": "130"
+     },
+     "yards": -6
+    },
+    {
+     "text": "Kenny Allen punt for 33 yds , Curtis Samuel returns for 2 yds to the OhSt 37",
+     "type": "Punt",
+     "period": 4,
+     "clock": "10:32",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 16,
+      "yardLine": 68,
+      "yardsToEndzone": 68,
+      "team": "130"
+     },
+     "yards": 2
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "10 plays, 61 yards, 3:31",
+   "result": "Missed FG",
+   "start": {
+    "period": 4,
+    "clock": "10:32",
+    "yardLine": 63,
+    "text": "MICH 37"
+   },
+   "plays": [
+    {
+     "text": "J.T. Barrett pass incomplete to Parris Campbell",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "10:28",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett run for 41 yds to the Mich 22 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "10:19",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 37,
+      "yardsToEndzone": 63,
+      "team": "194"
+     },
+     "yards": 41
+    },
+    {
+     "text": "J.T. Barrett pass complete to Curtis Samuel for 7 yds to the Mich 15",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "9:50",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "194"
+     },
+     "yards": 7
+    },
+    {
+     "text": "J.T. Barrett sacked by Taco Charlton and Maurice Hurst for a loss of 1 yard to the Mich 16",
+     "type": "Sack",
+     "period": 4,
+     "clock": "9:00",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 3,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "194"
+     },
+     "yards": -1
+    },
+    {
+     "text": "J.T. Barrett run for 3 yds to the Mich 13",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:45",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "Timeout OHIO ST, clock 08:32",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "8:32",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mike Weber run for 4 yds to the Mich 9 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "8:27",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Timeout MICHIGAN, clock 08:07",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "8:07",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Mike Weber run for 3 yds to the Mich 6",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:57",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 91,
+      "yardsToEndzone": 9,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "J.T. Barrett pass incomplete to Noah Brown",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "7:43",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett run for 4 yds to the Mich 2",
+     "type": "Rush",
+     "period": 4,
+     "clock": "7:31",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 94,
+      "yardsToEndzone": 6,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Tyler Durbin 21 yd FG MISSED",
+     "type": "Field Goal Missed",
+     "period": 4,
+     "clock": "7:01",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 98,
+      "yardsToEndzone": 2,
+      "team": "194"
+     },
+     "yards": 21
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "3 plays, 6 yards, 1:25",
+   "result": "Punt",
+   "start": {
+    "period": 4,
+    "clock": "7:01",
+    "yardLine": 20,
+    "text": "OSU 20"
+   },
+   "plays": [
+    {
+     "text": "De'Veon Smith run for 2 yds to the Mich 22",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:50",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 80,
+      "yardsToEndzone": 80,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "De'Veon Smith run for 4 yds to the Mich 26",
+     "type": "Rush",
+     "period": 4,
+     "clock": "6:21",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 8,
+      "yardLine": 78,
+      "yardsToEndzone": 78,
+      "team": "130"
+     },
+     "yards": 4
+    },
+    {
+     "text": "Wilton Speight pass incomplete to Amara Darboh",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "5:46",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kenny Allen punt for 56 yds, punt out-of-bounds at the OhSt 18",
+     "type": "Punt",
+     "period": 4,
+     "clock": "5:36",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 74,
+      "yardsToEndzone": 74,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "13 plays, 77 yards, 5:36",
+   "result": "Downs",
+   "start": {
+    "period": 4,
+    "clock": "5:36",
+    "yardLine": 82,
+    "text": "MICH 18"
+   },
+   "plays": [
+    {
+     "text": "J.T. Barrett sacked by Taco Charlton for a loss of 6 yards to the OhSt 12",
+     "type": "Sack",
+     "period": 4,
+     "clock": "5:30",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 18,
+      "yardsToEndzone": 82,
+      "team": "194"
+     },
+     "yards": -6
+    },
+    {
+     "text": "J.T. Barrett run for 9 yds to the OhSt 21",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:58",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 16,
+      "yardLine": 12,
+      "yardsToEndzone": 88,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Barrett, J.T. pass incomplete to Samuel, Curtis, PENALTY MICHIGAN pass interference (Hill, Delano) 15 yards to the OHIOST36, NO PLAY, 1ST DOWN OHIOST.",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "4:31",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 7,
+      "yardLine": 21,
+      "yardsToEndzone": 79,
+      "team": "194"
+     },
+     "yards": 15
+    },
+    {
+     "text": "J.T. Barrett pass incomplete to Parris Campbell",
+     "type": "Pass Incompletion",
+     "period": 4,
+     "clock": "4:26",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett pass complete to K.J. Hill for 9 yds to the OhSt 45",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "4:11",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 10,
+      "yardLine": 36,
+      "yardsToEndzone": 64,
+      "team": "194"
+     },
+     "yards": 9
+    },
+    {
+     "text": "Mike Weber run for 3 yds to the OhSt 48 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "4:00",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 45,
+      "yardsToEndzone": 55,
+      "team": "194"
+     },
+     "yards": 3
+    },
+    {
+     "text": "J.T. Barrett pass complete to Curtis Samuel for 16 yds to the Mich 36 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "3:31",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 48,
+      "yardsToEndzone": 52,
+      "team": "194"
+     },
+     "yards": 16
+    },
+    {
+     "text": "J.T. Barrett run for 4 yds to the Mich 32",
+     "type": "Rush",
+     "period": 4,
+     "clock": "3:12",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 64,
+      "yardsToEndzone": 36,
+      "team": "194"
+     },
+     "yards": 4
+    },
+    {
+     "text": "J.T. Barrett run for 10 yds to the Mich 22 for a 1ST down",
+     "type": "Rush",
+     "period": 4,
+     "clock": "2:43",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 6,
+      "yardLine": 68,
+      "yardsToEndzone": 32,
+      "team": "194"
+     },
+     "yards": 10
+    },
+    {
+     "text": "J.T. Barrett pass complete to Noah Brown for 14 yds to the Mich 8 for a 1ST down",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "2:27",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 78,
+      "yardsToEndzone": 22,
+      "team": "194"
+     },
+     "yards": 14
+    },
+    {
+     "text": "OHIO ST Penalty, False Start (Isaiah Prince) to the Mich 13",
+     "type": "Penalty",
+     "period": 4,
+     "clock": "2:17",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 92,
+      "yardsToEndzone": 8,
+      "team": "194"
+     },
+     "yards": -5
+    },
+    {
+     "text": "J.T. Barrett run for a loss of 4 yards to the Mich 17",
+     "type": "Rush",
+     "period": 4,
+     "clock": "1:43",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 87,
+      "yardsToEndzone": 13,
+      "team": "194"
+     },
+     "yards": -4
+    },
+    {
+     "text": "J.T. Barrett run for a loss of 1 yard to the Mich 18",
+     "type": "Rush",
+     "period": 4,
+     "clock": "0:58",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 83,
+      "yardsToEndzone": 17,
+      "team": "194"
+     },
+     "yards": -1
+    },
+    {
+     "text": "J.T. Barrett pass complete to Marcus Baugh for 13 yds to the Mich 5",
+     "type": "Pass Reception",
+     "period": 4,
+     "clock": "0:22",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 82,
+      "yardsToEndzone": 18,
+      "team": "194"
+     },
+     "yards": 13
+    },
+    {
+     "text": "Timeout OHIO ST, clock 00:06",
+     "type": "Timeout",
+     "period": 4,
+     "clock": "0:06",
+     "home": 14,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Tyler Durbin 23 Yd Field Goal ",
+     "type": "Field Goal Good",
+     "period": 4,
+     "clock": "0:01",
+     "home": 17,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 95,
+      "yardsToEndzone": 5,
+      "team": "194"
+     },
+     "yards": 23
+    },
+    {
+     "text": "End of 4th Quarter",
+     "type": "End of Game",
+     "period": 4,
+     "clock": "0:00",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 7,
+      "yardLine": 0,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "1 play, 0 yards, 0:00",
+   "result": "End of Game",
+   "start": {
+    "period": 4,
+    "clock": "0:01",
+    "yardLine": 43,
+    "text": "OSU 43"
+   },
+   "plays": [
+    {
+     "text": "Tyler Durbin kickoff for 53 yds , Jourdan Lewis return for 45 yds to the OhSt 43",
+     "type": "Kickoff Return (Offense)",
+     "period": 4,
+     "clock": "0:00",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 7,
+      "yardLine": 35,
+      "yardsToEndzone": 65,
+      "team": "194"
+     },
+     "yards": 45
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "2 plays, 25 yards",
+   "result": "Touchdown",
+   "start": {
+    "period": 5,
+    "clock": null,
+    "yardLine": 75,
+    "text": "MICH 25"
+   },
+   "plays": [
+    {
+     "text": "Curtis Samuel run for 18 yds to the Mich 7 for a 1ST down",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 17,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "194"
+     },
+     "yards": 18
+    },
+    {
+     "text": "J.T. Barrett run for 7 yds for a TD, (Tyler Durbin KICK)",
+     "type": "Rushing Touchdown",
+     "period": 5,
+     "clock": "0:00",
+     "home": 24,
+     "away": 17,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 93,
+      "yardsToEndzone": 7,
+      "team": "194"
+     },
+     "yards": 7
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "7 plays, 25 yards",
+   "result": "Touchdown",
+   "start": {
+    "period": 5,
+    "clock": null,
+    "yardLine": 3,
+    "text": "OSU 3"
+   },
+   "plays": [
+    {
+     "text": "Wilton Speight pass complete to Jake Butt for 9 yds to the OhSt 16",
+     "type": "Pass Reception",
+     "period": 5,
+     "clock": "0:00",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "130"
+     },
+     "yards": 9
+    },
+    {
+     "text": "De'Veon Smith run for no gain to the OhSt 16",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 1,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "De'Veon Smith run for 9 yds to the OhSt 7 for a 1ST down",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 1,
+      "yardLine": 16,
+      "yardsToEndzone": 16,
+      "team": "130"
+     },
+     "yards": 9
+    },
+    {
+     "text": "De'Veon Smith run for 2 yds to the OhSt 5",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 0,
+      "yardLine": 7,
+      "yardsToEndzone": 7,
+      "team": "130"
+     },
+     "yards": 2
+    },
+    {
+     "text": "Wilton Speight pass incomplete to Khalid Hill",
+     "type": "Pass Incompletion",
+     "period": 5,
+     "clock": "0:00",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "De'Veon Smith run for no gain to the OhSt 5",
+     "type": "Rush",
+     "period": 5,
+     "clock": "0:00",
+     "home": 24,
+     "away": 17,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Wilton Speight pass complete to Amara Darboh for 5 yds for a TD, (Kenny Allen KICK)",
+     "type": "Passing Touchdown",
+     "period": 5,
+     "clock": "0:00",
+     "home": 24,
+     "away": 24,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 0,
+      "yardLine": 5,
+      "yardsToEndzone": 5,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "End of OT",
+     "type": "End Period",
+     "period": 5,
+     "clock": "0:00",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 0,
+      "yardLine": 0,
+      "yardsToEndzone": 3,
+      "team": "130"
+     },
+     "yards": 0
+    }
+   ]
+  },
+  {
+   "team": "130",
+   "description": "4 plays, 6 yards",
+   "result": "Field Goal",
+   "start": {
+    "period": 6,
+    "clock": null,
+    "yardLine": 25,
+    "text": "OSU 25"
+   },
+   "plays": [
+    {
+     "text": "Jehu Chesson run for 5 yds to the OhSt 20",
+     "type": "Rush",
+     "period": 6,
+     "clock": "0:00",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 25,
+      "yardsToEndzone": 25,
+      "team": "130"
+     },
+     "yards": 5
+    },
+    {
+     "text": "De'Veon Smith run for 1 yd to the OhSt 19",
+     "type": "Rush",
+     "period": 6,
+     "clock": "0:00",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 20,
+      "yardsToEndzone": 20,
+      "team": "130"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Wilton Speight pass incomplete to Grant Perry",
+     "type": "Pass Incompletion",
+     "period": 6,
+     "clock": "0:00",
+     "home": 24,
+     "away": 24,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 4,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "130"
+     },
+     "yards": 0
+    },
+    {
+     "text": "Kenny Allen 37 yd FG GOOD",
+     "type": "Field Goal Good",
+     "period": 6,
+     "clock": "0:00",
+     "home": 24,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 4,
+      "distance": 4,
+      "yardLine": 19,
+      "yardsToEndzone": 19,
+      "team": "130"
+     },
+     "yards": 37
+    }
+   ]
+  },
+  {
+   "team": "194",
+   "description": "5 plays, 25 yards",
+   "result": "Touchdown",
+   "start": {
+    "period": 6,
+    "clock": null,
+    "yardLine": 81,
+    "text": "MICH 19"
+   },
+   "plays": [
+    {
+     "text": "J.T. Barrett run for 5 yds to the Mich 20",
+     "type": "Rush",
+     "period": 6,
+     "clock": "0:00",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 75,
+      "yardsToEndzone": 25,
+      "team": "194"
+     },
+     "yards": 5
+    },
+    {
+     "text": "J.T. Barrett sacked by Ben Gedeon for a loss of 4 yards to the Mich 24",
+     "type": "Sack",
+     "period": 6,
+     "clock": "0:00",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 2,
+      "distance": 5,
+      "yardLine": 80,
+      "yardsToEndzone": 20,
+      "team": "194"
+     },
+     "yards": -4
+    },
+    {
+     "text": "J.T. Barrett pass complete to Curtis Samuel for 8 yds to the Mich 16",
+     "type": "Pass Reception",
+     "period": 6,
+     "clock": "0:00",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 3,
+      "distance": 9,
+      "yardLine": 76,
+      "yardsToEndzone": 24,
+      "team": "194"
+     },
+     "yards": 8
+    },
+    {
+     "text": "Timeout MICHIGAN, clock 00:00",
+     "type": "Timeout",
+     "period": 6,
+     "clock": "0:00",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "194"
+     },
+     "yards": 0
+    },
+    {
+     "text": "J.T. Barrett run for 1 yd to the Mich 15 for a 1ST down",
+     "type": "Rush",
+     "period": 6,
+     "clock": "0:00",
+     "home": 24,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 4,
+      "distance": 1,
+      "yardLine": 84,
+      "yardsToEndzone": 16,
+      "team": "194"
+     },
+     "yards": 1
+    },
+    {
+     "text": "Curtis Samuel run for 15 yds for a TD",
+     "type": "Rushing Touchdown",
+     "period": 6,
+     "clock": "0:00",
+     "home": 30,
+     "away": 27,
+     "scoring": true,
+     "start": {
+      "down": 1,
+      "distance": 10,
+      "yardLine": 85,
+      "yardsToEndzone": 15,
+      "team": "194"
+     },
+     "yards": 15
+    },
+    {
+     "text": "End of Quarter",
+     "type": "End Period",
+     "period": 6,
+     "clock": "0:00",
+     "home": 30,
+     "away": 27,
+     "scoring": false,
+     "start": {
+      "down": 0,
+      "distance": 10,
+      "yardLine": 0,
+      "yardsToEndzone": 15,
+      "team": "194"
+     },
+     "yards": 0
+    }
+   ]
+  }
+ ],
+ "rosters": {
+  "194": [],
+  "130": []
+ }
+}

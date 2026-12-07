@@ -4,6 +4,7 @@ import com.pocketcoach.engine.model.ClassYear
 import com.pocketcoach.engine.model.DevTrait
 import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.PositionGroup
+import com.pocketcoach.engine.model.personality
 import kotlin.random.Random
 
 /**
@@ -53,7 +54,7 @@ object Development {
     /** This week's chance that [p] gains a point. */
     fun weeklyChance(p: Player, practice: Double, facility: Double = 1.0): Double =
         if (p.potential <= p.overall) 0.0
-        else BASE_WEEKLY * yearFactor(p.year) * traitFactor(p.devTrait) * practice * facility
+        else BASE_WEEKLY * yearFactor(p.year) * traitFactor(p.devTrait) * p.personality.growth * practice * facility
 
     /** One game week of growth for [p]. */
     fun growWeek(p: Player, practice: Double, facility: Double, rng: Random): Player =

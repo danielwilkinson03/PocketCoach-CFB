@@ -45,6 +45,16 @@ Goal: adds story and stakes without pulling focus from football. At most **one e
 - **Chemistry events**, shown in the Locker Room tile as a short card with 2 or 3 choices. Examples: a senior asks for more snaps; two receivers argue over targets; a team captain calls a players-only meeting after a loss; a freshman thinks about transferring. Each choice has a clear small effect.
 - Events are optional. Ignoring one lets staff pick a neutral answer.
 
+### Player personalities
+Every player has one personality, shown on his profile (and on a recruit's page once scouted twice). It is worked out from his name and home state (`model/Personality.kt`), so it never changes, follows a recruit after he signs, and needs nothing in the save. Effects are modest:
+- **Steady** (about 42%): no special effects.
+- **Film junkie** (11%): grows about 15% faster in in-season practice.
+- **Coaster** (10%): grows about 15% slower; slightly likelier to transfer.
+- **Team first** (12%): only upset about playing time when 10+ overall better than the starter (normal is 5), ignores criticism at the podium, rarely transfers.
+- **Leader** (8%): a happy starting leader adds 1 team chemistry after each game (at most 2 a week); leaders call the players-only meeting event; grows a touch faster.
+- **Hothead** (9%): upset when 3+ better than the starter; criticized at the podium, he fires back (-2 team chemistry).
+- **Diva** (8%): upset sitting behind anyone rated lower; praised at the podium, the room loses 1 chemistry; most likely to enter the portal.
+
 ## Role limits
 - **Head coach:** controls all four tiles for the whole team.
 - **OC or DC:** controls practice focus, game plan and depth chart for their side of the ball only. The computer head coach sets practice intensity and handles the other side.

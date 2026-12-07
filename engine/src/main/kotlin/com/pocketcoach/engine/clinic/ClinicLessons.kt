@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
+            week, newsDesk, shortcuts, personalities, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
         )
     }
 
@@ -955,7 +955,7 @@ object ClinicLessons {
                 "Depth chart and locker room",
                 listOf(
                     "Drag players by the handle to set starters. Best lineup sorts by rating and skips injuries.",
-                    "Starting the same group week after week builds chemistry. Benching a star or ignoring playing time hurts morale, and upset players may transfer.",
+                    "Starting the same group week after week builds chemistry. Benching a star or ignoring playing time hurts morale, and upset players may transfer. How much a player minds depends on his personality (see Player personalities).",
                     "The locker room has at most one situation a week, answered in one tap.",
                 ),
             ),
@@ -1006,6 +1006,42 @@ object ClinicLessons {
                 "You press \"Until I'm needed\" and next week is your rivalry game. What happens?",
                 listOf("The rivalry game is quick-simmed", "It stops before the rivalry game so you can play it", "It skips the rest of the season"), 1,
                 "With the big-game stop on, sim ahead stops before rivalry, ranked and postseason games.",
+            ),
+        ),
+    )
+
+    private val personalities = ClinicLesson(
+        id = "personalities", chapter = ClinicChapter.WEEK, title = "Player personalities",
+        summary = "Film junkies, hotheads, divas and leaders: who they are and how to handle them.",
+        pages = listOf(
+            ClinicPage(
+                "Every player has a personality",
+                listOf(
+                    "Tap any player to see his personality on his profile. It never changes. On the recruiting board you learn it once a prospect is scouted twice (transfers show it right away).",
+                    "Most players are Steady. The effects of the rest are small on purpose: they color your locker room, they don't decide games.",
+                ),
+            ),
+            ClinicPage(
+                "What each one does",
+                listOf(
+                    "Film junkie: grows about 15% faster in practice. Coaster: about 15% slower. Leader: a touch faster.",
+                    "Team first: only upset about playing time if he is clearly better (10+ overall) than the starter, shrugs off criticism at the podium, and rarely enters the portal.",
+                    "Leader: when he starts and is happy, team chemistry rises each week (up to 2 leaders count). He is the one who calls players-only meetings.",
+                    "Hothead: upset sooner when benched (3+ overall better than the starter), and if you criticize him in a press conference he fires back, costing a little team chemistry.",
+                    "Diva: upset if he sits behind anyone rated lower, praise in public pulls the room a little toward himself, and he is the most likely to hit the transfer portal.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your backup receiver is 2 overall better than the starter. Who is most likely to be upset about sitting?",
+                listOf("A team-first player", "A diva", "A steady player"), 1,
+                "A diva is upset by any benching behind a lower-rated starter. Steady players need a 5-point gap, team-first players 10.",
+            ),
+            ClinicQuestion(
+                "What does a happy starting leader do for your team?",
+                listOf("Raises team chemistry each week", "Makes everyone grow twice as fast", "Nothing on the field"), 0,
+                "Each happy starting leader adds a point of team chemistry after every game, up to 2 a week.",
             ),
         ),
     )

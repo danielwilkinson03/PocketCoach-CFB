@@ -2,6 +2,8 @@ package com.pocketcoach.engine.season
 
 import com.pocketcoach.engine.data.RosterGen
 import com.pocketcoach.engine.model.Morale
+import com.pocketcoach.engine.model.Personality
+import com.pocketcoach.engine.model.personality
 import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.PositionGroup
@@ -229,7 +231,9 @@ object WeekPlanner {
                 injuries += "${p.name} (${p.position.label}) injured in the game, out $injury week${if (injury > 1) "s" else ""}."
             }
             // Morale: playing time vs talent, and winning.
-            val betterThanStarter = !starter && ordered(c, p.position).take(RosterGen.startersAt(p.position)).any { it.overall + 5 < p.overall }
+            // How far ahead he must be before sitting hurts depends on his personality (a diva minds any benching).
+            val margin = p.personality.benchMargin
+            val betterThanStarter = !starter && ordered(c, p.position).take(RosterGen.startersAt(p.position)).any { it.overall + margin < p.overall }
             val morale = when {
                 betterThanStarter -> Morale.UPSET
                 starter && won -> Morale.HAPPY
@@ -239,12 +243,16 @@ object WeekPlanner {
             p.copy(energy = energy, injuryWeeks = injury, morale = morale, startStreak = if (starter) p.startStreak + 1 else 0)
         }.toMutableList()
         val upsetStars = c.roster.count { it.morale == Morale.UPSET && it.overall >= 75 }
-        c.chemistry = (c.chemistry + (if (won) 3 else -3) - upsetStars).coerceIn(0, 100)
+        c.chemistry = (c.chemistry + (if (won) 3 else -3) - upsetStars + leaderLift(c, starterIds)).coerceIn(0, 100)
         c.news.addAll(0, injuries)
         if (injuries.isNotEmpty()) bestLineupIfStarterHurt(c)
         SeasonEngine.refreshUserRatings(c)
         return hurt
     }
+
+    /** Leaders who started this week and aren't upset lift team chemistry by 1 each, at most 2 a week. */
+    fun leaderLift(c: Career, starterIds: Set<Int>): Int =
+        c.roster.count { it.id in starterIds && it.personality == Personality.LEADER && it.morale != Morale.UPSET }.coerceAtMost(2)
 
     /** Energy a player gets back between weeks (more in a bye week). */
     const val WEEKLY_RECOVERY = 25
@@ -270,7 +278,9 @@ object WeekPlanner {
         c.event = null
         if (rng.nextDouble() > 0.45) return
         val upset = c.roster.filter { it.morale == Morale.UPSET }.maxByOrNull { it.overall }
-        val senior = c.roster.filter { it.year == com.pocketcoach.engine.model.ClassYear.SR }.randomOrNull(rng)
+        // A leader calls the players-only meeting when there is one; otherwise a senior.
+        val senior = c.roster.filter { it.personality == Personality.LEADER && !it.injured }.maxByOrNull { it.overall }
+            ?: c.roster.filter { it.year == com.pocketcoach.engine.model.ClassYear.SR }.randomOrNull(rng)
         val wr = c.roster.filter { it.position == Position.WR }.sortedByDescending { it.overall }
         val options = mutableListOf<ChemistryEvent>()
         if (upset != null) options += ChemistryEvent(
@@ -285,7 +295,7 @@ object WeekPlanner {
         )
         if (senior != null) options += ChemistryEvent(
             "${senior.name} calls a players-only meeting",
-            "The senior ${senior.position.label} wants to rally the team.",
+            "The ${if (senior.personality == Personality.LEADER) "team leader" else "senior"}, a ${senior.position.label}, wants to rally the team.",
             listOf(
                 ChemistryChoice("Back him publicly", "Team chemistry rises.", 4, 1),
                 ChemistryChoice("Stay out of it", "Small boost if it goes well.", 2, 0),

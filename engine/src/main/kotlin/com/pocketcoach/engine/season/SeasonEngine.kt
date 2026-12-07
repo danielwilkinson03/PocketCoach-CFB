@@ -205,8 +205,9 @@ object SeasonEngine {
     /**
      * Version of the rules that build the two teams for your game (computer rosters that age year to year,
      * opponents' game-day energy). A game in progress from older rules would replay differently, so it restarts.
+     * 3: player personalities change how fast computer players grow in season.
      */
-    const val TEAM_RULES = 2
+    const val TEAM_RULES = 3
 
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
     fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {

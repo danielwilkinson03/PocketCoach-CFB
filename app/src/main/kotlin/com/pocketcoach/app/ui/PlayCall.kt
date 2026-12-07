@@ -384,7 +384,7 @@ fun OffensePicker(
     val ghost = remember { PlayArt.defense(Playbook.def("c3_sky")) }
 
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("TEMPO", style = PcType.label.copy(fontSize = 12.sp), modifier = Modifier.padding(end = 2.dp))
+        Text("SNAP", style = PcType.label.copy(fontSize = 12.sp), modifier = Modifier.padding(end = 2.dp))
         Tempo.entries.forEach { t -> MiniChip(t.label, tempo == t, Modifier.weight(1f)) { onTempo(t) } }
     }
 

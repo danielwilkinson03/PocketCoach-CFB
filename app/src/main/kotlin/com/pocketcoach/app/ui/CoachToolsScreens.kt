@@ -64,7 +64,7 @@ private fun <T> ChipRow(items: List<Pair<T, String>>, selected: T, onPick: (T) -
 // ---------------------------------------------------------------- call sheet
 
 /**
- * In-game strip: the plays you pinned for this situation, one tap to call. Sits above the full play carousel.
+ * In-game strip: the plays you pinned for this situation, one tap to call. Sits above the full play picker.
  */
 @Composable
 fun CallSheetStrip(labels: List<Pair<String, String>>, situation: SheetSituation, onCall: (String) -> Unit) {

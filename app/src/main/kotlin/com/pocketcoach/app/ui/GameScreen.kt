@@ -425,7 +425,7 @@ fun GameScreen(vm: AppViewModel) {
                                 }
                             },
                         )
-                        Box(Modifier.crowdShake(p.noise)) { OffenseCarousel(
+                        Box(Modifier.crowdShake(p.noise)) { OffensePicker(
                             nearGoal = sim.ballOn >= 85,
                             custom = sim.customOffense,
                             isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, true, sit, id) } ?: false },
@@ -448,7 +448,7 @@ fun GameScreen(vm: AppViewModel) {
                         if (sheetCareer != null) {
                             CallSheetStrip(sheetDefense(sheetCareer, sit, sim.ballOn >= 90), sit) { id -> callDef(id) }
                         }
-                        DefenseCarousel(
+                        DefensePicker(
                             goalLine = sim.ballOn >= 90,
                             custom = sim.customDefense,
                             isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, false, sit, id) } ?: false },
@@ -560,7 +560,7 @@ fun GameScreen(vm: AppViewModel) {
 }
 
 /**
- * Clock tools above the play carousel: kneel, spike, and (head coach) run the clock down to 0:03 and call timeout.
+ * Clock tools above the play picker: kneel, spike, and (head coach) run the clock down to 0:03 and call timeout.
  * Only the ones that make sense right now are shown. The early field goal button sits just above.
  */
 @Composable

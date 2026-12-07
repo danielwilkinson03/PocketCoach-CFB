@@ -49,8 +49,8 @@ fun NflJanuary(vm: AppViewModel, c: Career) {
         SmallButton("Your players in the NFL", Modifier.fillMaxWidth()) { vm.go(Screen.Pros(Screen.Offseason)) }
     }
     if (juniors.isNotEmpty()) {
-        SectionLabel("Juniors weighing the NFL Draft")
-        Text("The deadline to declare is January 15. Ask a player to come back for his senior year, or let him decide on his own. First-round talents almost always go.", style = FoType.small)
+        SectionLabel("Players weighing the NFL Draft")
+        Text("Juniors and fourth-year seniors can still come back. The deadline to declare is January 15. Ask a player to come back, or let him decide on his own. First-round talents almost always go.", style = FoType.small)
         Gap(6.dp)
         juniors.sortedBy { it.projPick }.forEach { d ->
             PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = d.declared == null) {
@@ -66,7 +66,7 @@ fun NflJanuary(vm: AppViewModel, c: Career) {
                         SmallButton("His decision", Modifier.weight(1f)) { vm.update { Pros.decideOnHisOwn(it, d) } }
                     }
                     true -> Text("Declared for the draft.", style = FoType.small.copy(color = Fo.Bad))
-                    false -> Text("Coming back for his senior year.", style = FoType.small.copy(color = Fo.Good))
+                    false -> Text(if (d.year == com.pocketcoach.engine.model.ClassYear.JR) "Coming back for his senior year." else "Coming back for a fifth season.", style = FoType.small.copy(color = Fo.Good))
                 }
             }
         }

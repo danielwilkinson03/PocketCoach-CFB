@@ -52,7 +52,7 @@ object Mentoring {
     /** How good a mentor [mentor] is for [mentee], 0..1. */
     fun quality(mentor: Player, mentee: Player): Double {
         val skill = ((mentor.overall - 60) / 30.0).coerceIn(0.0, 1.0)
-        val experience = (if (mentor.year == ClassYear.SR) 1.0 else 0.7) + if (mentor.redshirted) 0.1 else 0.0
+        val experience = (if (mentor.year == ClassYear.SR) 1.0 else 0.7) + if (mentor.fifthYear) 0.1 else 0.0
         val smarts = ((mentor.ratings.awareness - 50) / 45.0).coerceIn(0.0, 1.0)
         var q = 0.45 * skill + 0.25 * experience.coerceAtMost(1.0) + 0.30 * smarts
         // A freshman who is already better than the veteran learns little from him.

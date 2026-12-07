@@ -2,6 +2,7 @@ package com.pocketcoach.engine.season
 
 import com.pocketcoach.engine.data.RosterGen
 import com.pocketcoach.engine.model.ClassYear
+import com.pocketcoach.engine.model.Eligibility
 import com.pocketcoach.engine.model.DataPack
 import com.pocketcoach.engine.model.DevTrait
 import com.pocketcoach.engine.model.Morale
@@ -635,7 +636,8 @@ object SeasonEngine {
     fun needAt(c: Career, pos: Position): Int {
         val st = Recruiting.state(c)
         val turningPro = Pros.declaredJuniorIds(c)
-        val staying = c.roster.count { it.position == pos && it.year != ClassYear.SR && it.id !in st.departing && it.id !in turningPro }
+        val gone = FifthYears.movingOn(c)
+        val staying = c.roster.count { it.position == pos && FifthYears.hasYearLeft(it, gone) && it.id !in st.departing && it.id !in turningPro }
         val coming = Recruiting.incoming(c).count { it.position == pos }
         // Kickers and punters: two of each is plenty.
         val want = if (pos == Position.K || pos == Position.P) RosterGen.rosterShape[pos] ?: 2 else (RosterGen.rosterShape[pos] ?: 0) + RosterGen.startersAt(pos)
@@ -679,9 +681,10 @@ object SeasonEngine {
         val leaving = mutableListOf<Player>()
         val staying = mutableListOf<Player>()
         val turningPro = Pros.declaredJuniorIds(c)
+        val gone = FifthYears.movingOn(c)
         for (p in c.roster) {
             when {
-                p.year == ClassYear.SR -> leaving += p
+                !FifthYears.hasYearLeft(p, gone) -> leaving += p
                 p.id in turningPro -> leaving += p
                 p.id in st.departing -> leaving += p
                 else -> staying += p
@@ -758,8 +761,7 @@ object SeasonEngine {
         }
         val gain = min(room, base + rng.nextInt(-1, 3))
         val r = boost(p.ratings, p.position, gain)
-        val next = when (p.year) { ClassYear.FR -> ClassYear.SO; ClassYear.SO -> ClassYear.JR; else -> ClassYear.SR }
-        return p.copy(ratings = r, year = next)
+        return Eligibility.nextClass(p.copy(ratings = r))
     }
 
     /** Raise the ratings that matter for a position by about [gain] overall points. */

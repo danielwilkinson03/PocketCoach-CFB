@@ -339,7 +339,11 @@ object SeasonEngine {
             // Early signing period: the week of the conference title games (early December).
             if (c.phase == SeasonPhase.CONF_CHAMP) {
                 val signed = Recruiting.earlySigning(c)
-                if (signed.isNotEmpty()) c.news.add(0, "Early signing day: ${plural(signed.size, "recruit")} signed with you.")
+                if (signed.isNotEmpty()) {
+                    val early = signed.count { Recruiting.isEarlyEnrollee(c, it) }
+                    c.news.add(0, "Early signing day: ${plural(signed.size, "recruit")} signed with you" +
+                        (if (early > 0) "; $early will enroll in January for spring practice." else "."))
+                }
             }
         }
         c.week++
@@ -634,10 +638,11 @@ object SeasonEngine {
     /** Spring game, roster turnover and growth, then the NFL Draft (late April). */
     fun finishSpring(c: Career, springFocus: Focus) {
         val rng = Random(c.worldSeed + c.season * 37L)
-        advanceRoster(c, rng, springFocus)
+        val early = advanceRoster(c, rng, springFocus)
         c.depth = TeamFactory.bestDepth(c.roster).mapValues { it.value.toMutableList() }.toMutableMap()
-        val star = c.roster.filter { it.year == ClassYear.FR }.maxByOrNull { it.overall }
-        if (star != null) c.news.add(0, "Spring game: freshman ${star.position.label} ${star.name} (${star.overall}) turns heads.")
+        // Only early enrollees are on campus for the spring game; summer arrivals haven't shown up yet.
+        val star = c.roster.filter { it.id in early }.maxByOrNull { it.overall }
+        if (star != null) c.news.add(0, "Spring game: early enrollee ${star.position.label} ${star.name} (${star.overall}) turns heads.")
         Pros.runDraft(c).take(4).forEach { c.news.add(0, it) }
     }
 
@@ -653,7 +658,8 @@ object SeasonEngine {
     }
 
     /** Graduation, early NFL entries, portal departures, growth, then signees and transfers join. */
-    fun advanceRoster(c: Career, rng: Random, springFocus: Focus = Focus.FUNDAMENTALS) {
+    /** Returns the new roster ids of high school early enrollees (they went through spring practice). */
+    fun advanceRoster(c: Career, rng: Random, springFocus: Focus = Focus.FUNDAMENTALS): Set<Int> {
         val st = Recruiting.state(c)
         val leaving = mutableListOf<Player>()
         val staying = mutableListOf<Player>()
@@ -670,8 +676,16 @@ object SeasonEngine {
         val grown = staying.map { val g = grow(it, rng); if (it.position.group in springFocus.groups || dev > 0) boostGrowth(g, it, (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev) else g }.toMutableList()
         // Signed recruits and incoming transfers.
         val newcomers = Recruiting.incoming(c)
+        val earlyIds = mutableSetOf<Int>()
         for (p in newcomers) {
-            grown += p.player.copy(id = c.nextPlayerId++, devTraitRevealed = p.transfer)
+            val joined = p.player.copy(id = c.nextPlayerId++, devTraitRevealed = p.transfer)
+            // January arrivals practice in the spring: early enrollees also get their first college winter of
+            // lifting and learning the playbook; winter transfers get the spring work. Summer arrivals get neither.
+            val early = Recruiting.isEarlyEnrollee(c, p)
+            val focusExtra = if (joined.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0
+            val extra = when { early -> EARLY_ENROLLEE_GROWTH + focusExtra; p.transfer -> focusExtra; else -> 0 }
+            grown += if (extra > 0) boostGrowth(joined, joined, extra) else joined
+            if (early) earlyIds += joined.id
         }
         // Walk-ons fill any position below the minimum.
         val prestige = c.userSeason.prestige
@@ -704,7 +718,12 @@ object SeasonEngine {
         val recruits = newcomers.count { !it.transfer }
         val transfers = newcomers.count { it.transfer }
         c.news.add(0, "${plural(leaving.size, "player")} left (graduation, the NFL, the portal). ${plural(recruits, "recruit")}, ${plural(transfers, "transfer")} and ${plural(walkOns, "walk-on")} joined.")
+        if (earlyIds.isNotEmpty()) c.news.add(0, "${plural(earlyIds.size, "early enrollee")} went through spring practice and arrive ready to compete; the rest of the class reports in the summer.")
+        return earlyIds.filter { id -> c.roster.any { it.id == id } }.toSet()
     }
+
+    /** Extra overall an early enrollee gains from winter workouts and spring practice, on top of the spring focus. */
+    const val EARLY_ENROLLEE_GROWTH = 2
 
     private fun boostGrowth(grown: Player, before: Player, extra: Int): Player {
         val room = (before.potential - grown.overall).coerceAtLeast(0)

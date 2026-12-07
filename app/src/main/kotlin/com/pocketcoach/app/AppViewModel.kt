@@ -81,6 +81,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val haptics = Haptics(app)
     val sound = Sound(app)
     val prefs = AppPrefs(app).also { it.load() }
+    /** Reads the PA or radio call aloud when that setting is on. */
+    val announcer = Announcer(app)
     val clinic = ClinicProgress(app)
 
     /** Switching the launcher icon takes hundreds of system calls: done on one background thread, in tap order. */
@@ -378,6 +380,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // A background simulation still running is left to finish; its result is never half-saved (saves only
         // happen on the main thread once it is done), so the last complete save stays on disk.
         store.flush()
+        announcer.shutdown()
         simWorker.shutdown()
         super.onCleared()
     }

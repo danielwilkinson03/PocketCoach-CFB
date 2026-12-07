@@ -24,11 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-<<<<<<< HEAD
-            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, nilPortal, programsRiseAndFall, facilities, media, career, contracts, nflDraft, honors,
-=======
-            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, nilPortal, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
->>>>>>> origin/main
+            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
         )
     }
 

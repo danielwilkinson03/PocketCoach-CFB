@@ -24,7 +24,7 @@ enum class FourthDownChoice(val label: String) {
 }
 enum class PatChoice(val label: String) { KICK("Kick extra point"), TWO("Go for two") }
 
-enum class GameEvent { FALSE_START, CROWD_SURGE, TOUCHDOWN, FIELD_GOAL, FIELD_GOAL_MISSED, TURNOVER, FIRST_DOWN, SACK, BIG_PLAY, BIG_HIT, SAFETY, PUNT, KICKOFF, END_QUARTER, HALFTIME, GAME_OVER, PENALTY, INCOMPLETE, TIMEOUT, TWO_POINT_GOOD, PAT_GOOD, PAT_MISSED }
+enum class GameEvent { FALSE_START, CROWD_SURGE, TOUCHDOWN, FIELD_GOAL, FIELD_GOAL_MISSED, TURNOVER, FIRST_DOWN, SACK, BIG_PLAY, BIG_HIT, SAFETY, PUNT, KICKOFF, END_QUARTER, HALFTIME, GAME_OVER, PENALTY, INCOMPLETE, TIMEOUT, TWO_POINT_GOOD, PAT_GOOD, PAT_MISSED, REVIEW, OVERTURNED }
 
 /** Who has the ball. */
 enum class TeamSide { HOME, AWAY; fun other() = if (this == HOME) AWAY else HOME }
@@ -109,6 +109,8 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
         const val DEPTH = 18
         /** Who plays: [id] is the side (OFFENSE/DEFENSE), [n] the [SubMode]. */
         const val SUBS = 19
+        /** The user's head coach challenge of the last play: [n] is that snap's number (see [GameSim.challenge]). */
+        const val CHALLENGE = 40
     }
 }
 
@@ -140,6 +142,8 @@ data class SnapOutcome(
      * side, anything after the final whistle). Nothing was recorded; ask [GameSim.pending] again.
      */
     val ignored: Boolean = false,
+    /** The replay booth or a coach's challenge reviewed this snap. */
+    val review: ReviewNote? = null,
 )
 
 class StatLine {
@@ -166,6 +170,8 @@ class GameSim(val setup: GameSetup) {
         /** Rebuild a game from its setup and recorded inputs. Same seed + same inputs = the same game. */
         fun replay(setup: GameSetup, actions: List<GameAction>): GameSim {
             val g = GameSim(setup)
+            // A challenge is settled during the snap it challenges, so the game needs to know about it beforehand.
+            actions.filter { it.kind == GameAction.CHALLENGE }.forEach { g.challengedSnaps += it.n }
             for (a in actions) {
                 g.pending()
                 when (a.kind) {
@@ -192,6 +198,7 @@ class GameSim(val setup: GameSetup) {
                         if (pos != null) g.setDepthOrder(pos, a.id.substringAfter(":").split(",").mapNotNull { it.toIntOrNull() })
                     }
                     GameAction.SUBS -> Side.entries.firstOrNull { it.name == a.id }?.let { g.setSubs(it, SubMode.entries[a.n]) }
+                    GameAction.CHALLENGE -> g.actions += a
                 }
             }
             return g
@@ -1338,7 +1345,11 @@ class GameSim(val setup: GameSetup) {
                 tendencies.repetitionPenalty(true, off.play.id, off.concept, defenseTeam.defenseCoach)
                 else -tendencies.repetitionPenalty(false, def.id, null, offenseTeam.offenseCoach))
         }
-        val r = resolver.resolve(ctx, look)
+        val truth = resolver.resolve(ctx, look)
+        val snapNo = plays.size
+        lastOffer = null
+        val reviewed = reviewSnap(truth, snapNo, user, withAnimation)
+        val r = reviewed.result
         // A pre-snap flag means the defense never saw the trick.
         off.play.trick?.let { t -> if (r.durationSeconds > 0) tricksRun[possession to t] = (tricksRun[possession to t] ?: 0) + 1 }
         if (user) {
@@ -1448,6 +1459,13 @@ class GameSim(val setup: GameSetup) {
                 }
             }
         }
+        reviewed.text?.let { text += " $it" }
+        reviewed.note?.let { events += GameEvent.REVIEW; if (it.overturned) events += GameEvent.OVERTURNED }
+        // A lost challenge costs the timeout it was made with.
+        reviewed.charge?.let { side ->
+            if (side == TeamSide.HOME) homeTimeouts-- else awayTimeouts--
+            clockRunning = false
+        }
         // A flag during a play that ran across 2:00 stops the clock anyway, but the two-minute timeout still happens.
         val ranClock = clockRunning || (r.type == PlayType.PENALTY && r.durationSeconds > 0)
         if (ranClock && phase == Phase.SCRIMMAGE && crossedTwoMinutes(clockBefore)) {
@@ -1470,7 +1488,73 @@ class GameSim(val setup: GameSetup) {
         val end = endOfPeriodIfNeeded(null)
         val allEvents = events + (end?.events ?: emptySet())
         val fullText = if (end != null) "$text ${end.text}" else text
-        return SnapOutcome(fullText, if (withAnimation) r.anim else null, allEvents, beforeBall, beforePoss, user)
+        if (reviewed.offer != null && !isOver && !atHalftime) { lastOffer = reviewed.offer; offerAt = actions.size }
+        return SnapOutcome(fullText, if (withAnimation) r.anim else null, allEvents, beforeBall, beforePoss, user, review = reviewed.note)
+    }
+
+    // ---------- replay review and challenges ----------
+
+    /** Snaps the user challenged (filled in by [Replay.replay] before the game is rebuilt). */
+    internal val challengedSnaps = mutableSetOf<Int>()
+    private val challengesUsed = IntArray(2)
+    private val challengesWon = IntArray(2)
+    private var lastOffer: ChallengeOffer? = null
+    private var offerAt = -1
+
+    /** Challenges this head coach has left: two a game, a third after winning one of the first two. */
+    fun challengesLeft(side: TeamSide): Int =
+        ((if (challengesWon[side.ordinal] > 0) ReplayReview.MAX_CHALLENGES else ReplayReview.CHALLENGES) - challengesUsed[side.ordinal]).coerceAtLeast(0)
+    fun challengesWon(side: TeamSide): Int = challengesWon[side.ordinal]
+
+    private fun canChallenge(side: TeamSide) = phase == Phase.SCRIMMAGE && timeouts(side) > 0 && challengesLeft(side) > 0
+
+    /**
+     * A close call on the last snap that went against the user, which the booth didn't stop for: the user (head
+     * coach) can challenge it until the next snap. Null otherwise.
+     */
+    fun challengeOffer(): ChallengeOffer? = lastOffer?.takeIf { offerAt == actions.size && !isOver && !atHalftime }
+
+    /**
+     * Throw the challenge flag on the last play. Returns the game rebuilt with the challenge (the review is settled
+     * on the challenged snap itself, so the replayed game is exactly this one plus the review), or null if there's
+     * nothing to challenge. The caller swaps its game for the returned one.
+     */
+    fun challenge(): GameSim? {
+        val o = challengeOffer() ?: return null
+        return Replay.replay(setup, actions + GameAction(GameAction.CHALLENGE, n = o.snapNo))
+    }
+
+    private class Reviewed(val result: PlayResult, val note: ReviewNote? = null, val text: String? = null, val charge: TeamSide? = null, val offer: ChallengeOffer? = null)
+
+    /** The ruling that counts for one snap: the booth, a challenge, or the call on the field. */
+    private fun reviewSnap(truth: PlayResult, snapNo: Int, user: Boolean, shown: Boolean): Reviewed {
+        if (truth.type == PlayType.PENALTY || phase != Phase.SCRIMMAGE) return Reviewed(truth)
+        val dice = ReplayReview.dice(setup.seed, snapNo)
+        val cc = ReplayReview.closeCall(truth, ballOn, down, distance, dice, (defenseTeam.cbs.take(2) + defenseTeam.safeties.take(2)).map { it.id }) { id -> id?.let { nameOf(it) } ?: "The ball carrier" } ?: return Reviewed(truth)
+        val ruled = "Ruled ${cc.fieldShort} on the field"
+        if (ReplayReview.boothStops(cc, dice)) {
+            return if (cc.overturns) Reviewed(cc.other, ReviewNote(false, null, true, cc.kind),
+                "REPLAY REVIEW: $ruled. After review, the ruling is overturned: ${cc.otherShort}.")
+            else Reviewed(cc.field, ReviewNote(false, null, false, cc.kind), "REPLAY REVIEW: $ruled. After review, the ruling on the field is upheld.")
+        }
+        val challenger = if (cc.againstOffense) possession else possession.other()
+        if (!canChallenge(challenger)) return Reviewed(cc.field)
+        val userDecides = challenger == setup.userSide && setup.userBigDecisions && mode != PlayMode.QUICK_SIM && !fastForward && (user || shown)
+        val challenged = if (userDecides) snapNo in challengedSnaps
+            else ReplayReview.aiChallenges(cc, dice, timeouts(challenger), quarter >= 4 && abs(homeScore - awayScore) <= 8)
+        if (!challenged) {
+            if (!userDecides) return Reviewed(cc.field)
+            return Reviewed(cc.field, offer = ChallengeOffer(snapNo, cc.kind, cc.fieldShort, cc.otherShort, ReplayReview.hint(cc, dice),
+                challengesLeft(challenger), timeouts(challenger)))
+        }
+        challengesUsed[challenger.ordinal]++
+        val who = "${team(challenger).info.abbr} challenges"
+        return if (cc.overturns) {
+            challengesWon[challenger.ordinal]++
+            Reviewed(cc.other, ReviewNote(true, challenger, true, cc.kind),
+                "CHALLENGE: $who. $ruled. After review, the ruling is overturned: ${cc.otherShort}. No timeout charged.")
+        } else Reviewed(cc.field, ReviewNote(true, challenger, false, cc.kind),
+            "CHALLENGE: $who. $ruled. After review, the ruling on the field is upheld. Timeout charged to ${team(challenger).info.abbr}.", charge = challenger)
     }
 
     /**
@@ -2096,8 +2180,10 @@ class GameSim(val setup: GameSetup) {
          * 10: smarter computer coaches (4th downs by expected points and the scoreboard, the two-point chart,
          *    timeouts to get the ball back, running out the half, situational play calls and defenses).
          * 11: a caught pass only goes out of bounds when the receiver can reach the sideline from the catch.
+         * 12: instant replay: close calls can be ruled wrong on the field; the booth reviews them and head coaches
+         *    challenge (two a game, a third after a win; a lost challenge costs a timeout).
          */
-        const val RULES_VERSION = 11
+        const val RULES_VERSION = 12
         /** Longest field goal the user can try (the 4th-down card's limit). */
         const val MAX_FIELD_GOAL = 65
         /** The early field goal button shows with this many seconds or fewer left in a half. */

@@ -109,19 +109,19 @@ fun BackupToFileButton(vm: AppViewModel, fileName: String) {
     note?.let { Text(it, style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp)) }
 }
 
-/** Title screen: load a backup file into the first empty slot. */
+/** Title screen: load a backup file into the first empty slot (a retired coach's backup goes to the Retired section). */
 @Composable
 fun RestoreFromFileButton(vm: AppViewModel) {
     var note by rememberSaveable { mutableStateOf<String?>(null) }
     val target = vm.slots.indexOfFirst { it == null }.let { if (it < 0) null else it + 1 }
+    val before = vm.retired.size
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null && target != null) {
-            note = vm.importFrom(uri, target) ?: "Restored into slot $target."
+        if (uri != null) {
+            note = vm.importFrom(uri, target) ?: if (vm.retired.size > before) "Restored into the Retired section." else "Restored into slot $target."
         }
     }
     SmallButton("Restore a career from a backup file", Modifier.fillMaxWidth()) {
-        if (target == null) note = "All ${vm.slots.size} slots are full. Delete one first."
-        else launcher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+        launcher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
     }
     note?.let { Text(it, style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp)) }
 }

@@ -100,6 +100,7 @@ class FansTest {
         while (c.phase != SeasonPhase.REVIEW && guard++ < 40) playWeek(c)
         SeasonEngine.reviewSeason(c)
         val offer = c.offers.firstOrNull { it.teamId != "tulane" } ?: return
+        offer.status = com.pocketcoach.engine.season.OfferStatus.OFFERED // as if the interview went well
         SeasonEngine.beginOffseason(c, offer)
         assertEquals(offer.teamId, c.fans.teamId)
         assertTrue(c.fans.posts.all { it.teamId == offer.teamId }, "old school's posts cleared")

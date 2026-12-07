@@ -178,6 +178,7 @@ object SeasonEngine {
         val opp = opponentGameTeam(c, game.opponentOf(c.userTeamId))
         // Bulletin-board material from your press conference fires them up.
         if (Media.opponentFiredUp(c)) opp.chemistry = (opp.chemistry + 1).coerceAtMost(1)
+        me.matchups = WeekPlanner.gameMatchups(c, me, opp)
         val callsOff = when (c.role) { Role.OC -> true; Role.DC -> false; Role.HC -> hcOffense }
         val callsDef = when (c.role) { Role.OC -> false; Role.DC -> true; Role.HC -> hcDefense }
         val wx = GameDay.conditions(c, game)

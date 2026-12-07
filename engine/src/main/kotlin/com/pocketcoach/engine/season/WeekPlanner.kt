@@ -10,6 +10,8 @@ import com.pocketcoach.engine.model.Side
 import com.pocketcoach.engine.sim.DefTendency
 import com.pocketcoach.engine.sim.GamePlanPoint
 import com.pocketcoach.engine.sim.GameSim
+import com.pocketcoach.engine.sim.GameTeam
+import com.pocketcoach.engine.sim.MatchupAdjustment
 import com.pocketcoach.engine.sim.OffTendency
 import com.pocketcoach.engine.sim.TeamFactory
 import kotlin.math.max
@@ -148,6 +150,100 @@ object WeekPlanner {
     fun staffGamePlan(c: Career) {
         val picks = scoutingReport(c).map { it.point }.distinct().take(MAX_PLAN_POINTS)
         c.prep.gamePlan = picks.ifEmpty { planOptions(c.role).take(2) }.toMutableSet()
+        c.prep.planSet = true
+    }
+
+    // ---------- matchup adjustments ----------
+
+    /** Sides of the ball whose matchups this role sets (the staff sets the other side's). */
+    fun matchupSides(role: Role): List<Side> = when (role) {
+        Role.OC -> listOf(Side.OFFENSE)
+        Role.DC -> listOf(Side.DEFENSE)
+        Role.HC -> listOf(Side.OFFENSE, Side.DEFENSE)
+    }
+
+    /** Both teams as they stand for this week's game (null in a week with no game). */
+    fun matchupTeams(c: Career): Pair<GameTeam, GameTeam>? {
+        val game = c.userGameThisWeek() ?: return null
+        return SeasonEngine.userGameTeam(c, emptySet()) to SeasonEngine.opponentGameTeam(c, game.opponentOf(c.userTeamId))
+    }
+
+    /** A key player on film: who he is, what stands out, and the matchup adjustment it suggests. */
+    data class KeyPlayer(val title: String, val text: String, val suggests: MatchupAdjustment?)
+
+    /**
+     * The scouting report's key players: the opponent's stars your side has to plan for, and (as a warning) the
+     * adjustments their staff will likely make against yours.
+     */
+    fun keyPlayers(c: Career, me: GameTeam, opp: GameTeam): List<KeyPlayer> {
+        val out = mutableListOf<KeyPlayer>()
+        val sides = matchupSides(c.role)
+        if (Side.DEFENSE in sides) {
+            MatchupAdjustment.topReceiver(opp)?.let { r ->
+                val corner = MatchupAdjustment.shadowCorner(me)
+                val pick = when {
+                    corner != null && corner.ratings.manCoverage >= r.overall - 6 -> MatchupAdjustment.SHADOW_TOP_RECEIVER
+                    r.overall >= 80 -> MatchupAdjustment.DOUBLE_TOP_RECEIVER
+                    else -> null
+                }
+                out += KeyPlayer("Their top target", "${r.name}, ${r.position.label} ${r.overall} (speed ${r.ratings.speed}, routes ${r.ratings.routeRunning})" +
+                    (corner?.let { ". Your best cover corner: ${it.shortName}, man coverage ${it.ratings.manCoverage}." } ?: "."), pick)
+            }
+            val qb = opp.qb
+            val threat = MatchupAdjustment.qbThreat(qb)
+            out += KeyPlayer("Their quarterback", "${qb.name}, QB ${qb.overall}, speed ${qb.ratings.speed}. " +
+                when {
+                    threat >= 80 -> "A real threat to run: he hurts you when the pocket breaks down."
+                    threat >= 70 -> "Can pick up yards with his legs if you let him."
+                    else -> "A pocket passer: a spy would be wasted on him."
+                }, if (threat >= 70) MatchupAdjustment.SPY_QB else null)
+        }
+        if (Side.OFFENSE in sides) {
+            MatchupAdjustment.topRusher(opp)?.let { r ->
+                out += KeyPlayer("Their best pass rusher", "${r.name}, ${r.position.label} ${r.overall}, pass rush ${r.ratings.passRush}.",
+                    if (r.ratings.passRush >= 78) MatchupAdjustment.DOUBLE_TOP_RUSHER else null)
+            }
+            MatchupAdjustment.topReceiver(me)?.let { r ->
+                out += KeyPlayer("Your top target", "${r.name}, ${r.position.label} ${r.overall}.", if (r.overall >= 84) MatchupAdjustment.FEED_TOP_RECEIVER else null)
+            }
+        }
+        // What their staff will likely do against you (only for the side you run).
+        val theirs = sides.flatMap { side -> MatchupAdjustment.staffPicks(opp, me, if (side == Side.OFFENSE) Side.DEFENSE else Side.OFFENSE) }
+        if (theirs.isNotEmpty()) {
+            out += KeyPlayer("Expect from them", theirs.joinToString(" ") { m -> expectLine(m, opp, me) }, null)
+        }
+        return out
+    }
+
+    private fun expectLine(m: MatchupAdjustment, them: GameTeam, us: GameTeam): String = when (m) {
+        MatchupAdjustment.SHADOW_TOP_RECEIVER -> "${MatchupAdjustment.shadowCorner(them)?.shortName ?: "Their top corner"} will shadow ${MatchupAdjustment.topReceiver(us)?.shortName ?: "your best receiver"}."
+        MatchupAdjustment.DOUBLE_TOP_RECEIVER -> "A safety will roll over ${MatchupAdjustment.topReceiver(us)?.shortName ?: "your best receiver"}: look elsewhere deep."
+        MatchupAdjustment.SPY_QB -> "A linebacker will spy ${us.qb.shortName}."
+        MatchupAdjustment.DOUBLE_TOP_RUSHER -> "They'll slide and chip ${MatchupAdjustment.topRusher(us)?.shortName ?: "your best rusher"}: someone else gets one-on-ones."
+        MatchupAdjustment.FEED_TOP_RECEIVER -> "They'll force the ball to ${MatchupAdjustment.topReceiver(them)?.shortName ?: "their best receiver"}."
+    }
+
+    /** The staff's picks for the sides this role runs (what happens if you don't choose). */
+    fun staffMatchups(c: Career, me: GameTeam, opp: GameTeam): Set<MatchupAdjustment> =
+        matchupSides(c.role).flatMap { MatchupAdjustment.staffPicks(me, opp, it) }.toSet()
+
+    /** What will be in force at kickoff: your picks (or your staff's) for your side(s), the staff's for the rest. */
+    fun gameMatchups(c: Career, me: GameTeam, opp: GameTeam): Set<MatchupAdjustment> {
+        val sides = matchupSides(c.role)
+        val mine = if (c.prep.matchupsSet) c.prep.matchups.filter { it.side in sides } else staffMatchups(c, me, opp).toList()
+        val rest = Side.entries.filter { it != Side.SPECIAL && it !in sides }.flatMap { MatchupAdjustment.staffPicks(me, opp, it) }
+        return MatchupAdjustment.capped(mine + rest)
+    }
+
+    /** Turn one adjustment on or off (at most [MatchupAdjustment.MAX_PER_SIDE] a side). The first change starts from the staff's picks. */
+    fun toggleMatchup(c: Career, m: MatchupAdjustment, staff: Set<MatchupAdjustment>) {
+        if (m.side !in matchupSides(c.role)) return
+        if (!c.prep.matchupsSet) {
+            c.prep.matchups = staff.toMutableSet()
+            c.prep.matchupsSet = true
+        }
+        if (m in c.prep.matchups) c.prep.matchups.remove(m)
+        else if (c.prep.matchups.count { it.side == m.side } < MatchupAdjustment.MAX_PER_SIDE) c.prep.matchups.add(m)
         c.prep.planSet = true
     }
 

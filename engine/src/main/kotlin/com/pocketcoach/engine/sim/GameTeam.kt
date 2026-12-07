@@ -41,7 +41,15 @@ class GameTeam(
     var gamePlan: Set<GamePlanPoint> = emptySet(),
     /** -1 low, 0 OK, 1 high team chemistry (a fired-up opponent plays at +1). */
     var chemistry: Int = 0,
+    /**
+     * MatchupAdjustment adjustments chosen before the game (shadow, spy, double-team). Null means the staff decides at kickoff
+     * ([MatchupAdjustment.staffPicks]). What is in force during the game is [liveMatchups].
+     */
+    var matchups: Set<MatchupAdjustment>? = null,
 ) {
+    /** The matchup adjustments in force right now: set at kickoff from [matchups], changed at halftime. */
+    var liveMatchups: Set<MatchupAdjustment> = emptySet()
+
     private val byId = players.associateBy { it.id }
 
     /** Starters are resting (a blowout, the automatic rule): the next men up on the depth chart play instead. Kickers stay. */
@@ -84,15 +92,17 @@ class GameTeam(
         resting = false
         gameDepth.clear(); gameDepth.putAll(depth)
         subModes.clear()
+        liveMatchups = emptySet()
     }
 
     /**
      * The same team as a separate object, for a what-if game (the call grader): a game changes its teams'
-     * [resting], depth, subs, [gamePlan] and [chemistry], so a what-if must never share them with the live game.
+     * [resting], depth, subs, [gamePlan], [matchups] and [chemistry], so a what-if must never share them with the live game.
      */
     fun copyForSim(): GameTeam =
-        GameTeam(info, players, gameDepth.toMap(), offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry).also {
+        GameTeam(info, players, gameDepth.toMap(), offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry, matchups).also {
             it.resting = resting
+            it.liveMatchups = liveMatchups
             it.subModes.putAll(subModes)
         }
 

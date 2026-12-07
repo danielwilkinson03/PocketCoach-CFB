@@ -179,7 +179,9 @@ class GameSim(val setup: GameSetup) {
                     GameAction.SIM -> g.simNext(a.flag)
                     GameAction.END -> g.simToEnd()
                     GameAction.HALF -> g.halftimeChanges(a.flag, a.n == 1,
-                        a.id.split(",").filter { it.isNotBlank() }.mapNotNull { n -> GamePlanPoint.entries.firstOrNull { it.name == n } }.toSet())
+                        a.id.split(",").filter { it.isNotBlank() }.mapNotNull { n -> GamePlanPoint.entries.firstOrNull { it.name == n } }.toSet(),
+                        // Halftimes recorded before matchup adjustments have no marker: matchups stay as they were.
+                        if (MATCHUP_MARK in a.id.split(",")) MatchupAdjustment.decode(a.id) else null)
                     GameAction.MODE -> g.changeMode(PlayMode.entries[a.n])
                     GameAction.SILENT -> g.setSilentCount(a.flag)
                     GameAction.KICK -> g.decideKickoff(KickoffChoice.entries[a.n])
@@ -359,6 +361,11 @@ class GameSim(val setup: GameSetup) {
         // Teams can be reused (a replay builds the game again from the same setup): everyone starts in.
         setup.home.resetForNewGame()
         setup.away.resetForNewGame()
+        // MatchupAdjustment adjustments: the user's (or staff's) choices from the week, or the computer staff's picks.
+        for ((t, opp) in listOf(setup.home to setup.away, setup.away to setup.home)) {
+            t.liveMatchups = t.matchups?.let { MatchupAdjustment.capped(it) }
+                ?: (MatchupAdjustment.staffPicks(t, opp, Side.OFFENSE) + MatchupAdjustment.staffPicks(t, opp, Side.DEFENSE))
+        }
         // Coin toss: the away team receives first.
         kickingTeam = TeamSide.HOME
         openingReceiver = TeamSide.AWAY
@@ -1052,11 +1059,16 @@ class GameSim(val setup: GameSetup) {
         return SnapOutcome(t, null, emptySet(), ballOn, possession, true)
     }
 
-    /** Head coach halftime: change who calls offense/defense and the game plan. */
-    fun halftimeChanges(callOffense: Boolean, callDefense: Boolean, plan: Set<GamePlanPoint>) {
-        actions += GameAction(GameAction.HALF, plan.joinToString(",") { it.name }, flag = callOffense, n = if (callDefense) 1 else 0)
+    /**
+     * Halftime: the head coach changes who calls offense/defense; the game plan and (when [matchups] is given) the
+     * matchup adjustments change for the second half.
+     */
+    fun halftimeChanges(callOffense: Boolean, callDefense: Boolean, plan: Set<GamePlanPoint>, matchups: Set<MatchupAdjustment>? = null) {
+        val id = (plan.map { it.name } + (if (matchups != null) listOf(MATCHUP_MARK) + matchups.map { it.name } else emptyList())).joinToString(",")
+        actions += GameAction(GameAction.HALF, id, flag = callOffense, n = if (callDefense) 1 else 0)
         if (setup.userBigDecisions) { callsOffense = callOffense; callsDefense = callDefense }
         team(setup.userSide).gamePlan = plan.take(3).toSet()
+        if (matchups != null) team(setup.userSide).liveMatchups = MatchupAdjustment.capped(matchups)
         atHalftime = false
     }
 
@@ -2096,8 +2108,12 @@ class GameSim(val setup: GameSetup) {
          * 10: smarter computer coaches (4th downs by expected points and the scoreboard, the two-point chart,
          *    timeouts to get the ball back, running out the half, situational play calls and defenses).
          * 11: a caught pass only goes out of bounds when the receiver can reach the sideline from the catch.
+         * 12: matchup adjustments (shadow or double their best receiver, spy the quarterback, chip their best
+         *    pass rusher, feed your best receiver); computer staffs pick them too.
          */
-        const val RULES_VERSION = 11
+        const val RULES_VERSION = 12
+        /** Marks a halftime input that carries matchup adjustments (see [halftimeChanges]). */
+        const val MATCHUP_MARK = "MATCHUPS"
         /** Longest field goal the user can try (the 4th-down card's limit). */
         const val MAX_FIELD_GOAL = 65
         /** The early field goal button shows with this many seconds or fewer left in a half. */

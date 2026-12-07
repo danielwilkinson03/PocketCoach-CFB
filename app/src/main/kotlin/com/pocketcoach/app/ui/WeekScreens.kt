@@ -182,11 +182,51 @@ fun GamePlanScreen(vm: AppViewModel) {
                     }
                 }
             }
+            MatchupSection(vm, c)
         }
         Box(Modifier.padding(14.dp)) {
             BigButton("Done", Modifier.fillMaxWidth(), gold = true) { vm.update { it.prep.planSet = true }; vm.go(Screen.Hub()) }
         }
     }
+}
+
+/** Key players on film and the matchup adjustments aimed at them (shadow, double, spy, chip, feed). */
+@Composable
+private fun MatchupSection(vm: AppViewModel, c: com.pocketcoach.engine.season.Career) {
+    val teams = remember(c.week, c.season) { WeekPlanner.matchupTeams(c) } ?: return
+    val (me, opp) = teams
+    val keys = remember(teams) { WeekPlanner.keyPlayers(c, me, opp) }
+    val staff = remember(teams) { WeekPlanner.staffMatchups(c, me, opp) }
+    val chosen = if (c.prep.matchupsSet) c.prep.matchups else staff
+    SectionLabel("Key players on film")
+    PcCard(Modifier.fillMaxWidth()) {
+        keys.forEach { k ->
+            Text(k.title.uppercase(), style = FoType.label.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp))
+            Text(k.text, style = FoType.body, modifier = Modifier.padding(bottom = 2.dp))
+        }
+    }
+    WeekPlanner.matchupSides(c.role).forEach { side ->
+        SectionLabel("MatchupAdjustment adjustments: ${if (side == com.pocketcoach.engine.model.Side.OFFENSE) "offense" else "defense"} (up to ${com.pocketcoach.engine.sim.MatchupAdjustment.MAX_PER_SIDE})")
+        com.pocketcoach.engine.sim.MatchupAdjustment.forSide(side).forEach { m ->
+            val on = m in chosen
+            val suggested = keys.any { it.suggests == m }
+            val target = com.pocketcoach.engine.sim.MatchupAdjustment.target(m, me, opp)
+            PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = on, onClick = {
+                vm.haptics.tick()
+                vm.update { cc -> WeekPlanner.toggleMatchup(cc, m, staff) }
+            }) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(m.label, style = FoType.bodyStrong, modifier = Modifier.weight(1f))
+                    if (suggested) Text("SCOUTED", style = FoType.label.copy(color = Fo.Gold))
+                }
+                if (target != null) Text(target, style = FoType.small)
+                Text("Cost: ${m.cost}", style = FoType.small.copy(color = Fo.Muted))
+            }
+        }
+    }
+    Gap(4.dp)
+    Text(if (c.prep.matchupsSet) "You set these. You can change them again at halftime."
+        else "Your staff's picks are shown. Tap one to take over.", style = FoType.small.copy(color = Fo.Muted))
 }
 
 @Composable

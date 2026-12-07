@@ -1,0 +1,185 @@
+air-force The U.S. Air Force (song) 3 False
+akron None 0 False
+alabama Yea Alabama 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 30s
+appalachian-state Hi Hi Yikas 0 False
+arizona Fight! Wildcats! Fight! 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+arizona-state Maroon & Gold 0 False
+arkansas Arkansas Fight 0 False
+arkansas-state None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 49s
+army On, Brave Old Army Team 2 False
+auburn War Eagle 1 False
+byu The Cougar Song 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 47s
+ball-state None 0 False
+baylor None 0 False
+boise-state None 0 False
+boston-college For Boston 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 49s
+bowling-green None 0 False
+buffalo None 0 False
+california Fight for California 2 True
+central-michigan None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+charlotte None 0 False
+cincinnati None 0 False
+clemson Tiger Rag 2 False
+coastal-carolina None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 47s
+colorado CU Fight Song 0 False
+colorado-state Colorado State University Fight Song 0 False
+delaware None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 49s
+duke None 0 False
+east-carolina None 0 False
+eastern-michigan None 0 False
+florida The Orange and Blue 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 47s
+florida-atlantic None 0 False
+fiu None 0 False
+florida-state FSU Hymns 0 False
+fresno-state None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+georgia Glory, Glory (fight song) 1 False
+georgia-southern None 0 False
+georgia-state Fight Panthers 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+georgia-tech Ramblin' Wreck from Georgia Tech 1 False
+hawaii None 0 False
+houston Cougar Fight Song (University of Houston) 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+illinois Illinois Loyalty 0 False
+indiana Indiana, Our Indiana 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+iowa Iowa Fight Song 0 False
+iowa-state ISU Fights 0 False
+jacksonville-state None 0 False
+james-madison None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+kansas I'm a Jayhawk 0 False
+kansas-state Wildcat Victory 0 False
+kennesaw-state None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+kent-state None 0 False
+kentucky On, On, U of K 0 False
+lsu Louisiana State University Tiger Marching Band 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+liberty Fan the Flames! 0 False
+louisiana None 0 False
+louisiana-tech Traditions of Louisiana Tech University 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+louisville None 0 False
+marshall None 0 False
+maryland None 0 False
+umass Fight Mass 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+memphis None 0 False
+miami None 0 False
+miami-oh None 0 False
+michigan The Victors 1 True
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+michigan-state Victory for MSU 0 False
+middle-tennessee None 0 False
+minnesota Minnesota Rouser 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+mississippi-state None 0 False
+missouri None 0 False
+missouri-state None 0 False
+nc-state None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+navy Anchors Aweigh 5 True
+nebraska Hail Varsity 0 False
+nevada None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+new-mexico Hail, New Mexico 0 False
+new-mexico-state None 0 False
+north-carolina I'm a Tar Heel Born 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+north-dakota-state On Bison 0 False
+north-texas None 0 False
+northern-illinois None 0 False
+northwestern None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+notre-dame Notre Dame Victory March 1 False
+ohio None 0 False
+ohio-state Buckeye Battle Cry 0 True
+  retry 1: HTTP Error 429: Too Many Requests; waiting 49s
+oklahoma Boomer Sooner 0 False
+oklahoma-state Ride 'Em Cowboys 0 False
+old-dominion None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+ole-miss Forward Rebels 0 False
+oregon Mighty Oregon 0 True
+oregon-state Hail to Old OSU 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 47s
+penn-state Fight On, State 0 False
+pittsburgh Hail to Pitt 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+purdue Hail Purdue! 1 True
+rice None 0 False
+rutgers None 0 False
+smu None 0 False
+sacramento-state None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+sam-houston None 0 False
+san-diego-state None 0 False
+san-jose-state None 0 False
+south-alabama None 0 False
+south-carolina None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+south-florida University of South Florida 4 False
+southern-miss None 0 False
+stanford None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+syracuse Down the Field 0 False
+tcu None 0 False
+temple None 0 False
+tennessee Pride of the Southland Band 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+texas Texas Fight 0 False
+texas-a-m Aggie War Hymn 0 False
+texas-state None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+texas-tech Fight Raiders, Fight 0 False
+toledo None 0 False
+troy None 0 False
+tulane None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+tulsa None 0 False
+uab None 0 False
+ucf None 0 False
+ucla Sons of Westwood 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+uconn None 0 False
+ul-monroe None 0 False
+unlv None 0 False
+usc Fight On 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+utep El Paso (song) 0 False
+utsa None 0 False
+utah Utah Man 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+utah-state Hail the Utah Aggies 0 False
+vanderbilt Dynamite (Francis Craig song) 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+virginia The Cavalier Song 0 False
+virginia-tech Tech Triumph 0 True
+wake-forest None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+washington Bow Down to Washington 1 False
+washington-state None 0 False
+west-virginia Take Me Home, Country Roads 0 False
+western-kentucky None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 48s
+western-michigan None 0 False
+wisconsin On, Wisconsin! 0 False
+wyoming None 0 False
+  retry 1: HTTP Error 429: Too Many Requests; waiting 47s
+  retry 1: HTTP Error 429: Too Many Requests; waiting 46s
+  retry 1: HTTP Error 429: Too Many Requests; waiting 46s
+  retry 1: HTTP Error 429: Too Many Requests; waiting 47s
+schools with a fight song article: 66
+schools with audio: 13
+files: 273

@@ -22,7 +22,7 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
 object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
+            welcome, savesSettings, gameDay, callingPlays, atTheLine, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
@@ -120,6 +120,9 @@ object ClinicLessons {
                 listOf(
                     "Under \"Sound and vibration\" on the title screen or the Career tab, turn vibration and the crowd and band on or off, and set the crowd and band volume.",
                     "These belong to your phone, not to one career, so they apply to every career, exhibition, scenario and Historic Moment. Volume is saved when you lift your finger off the slider.",
+                    "The crowd is a real stadium recording that follows the game: it swells on third downs and late in close games, roars for the home team's big plays, boos the visitors and groans when things go wrong. Road games sound different from home games because the crowd is always the home crowd.",
+                    "After a score, the home band plays the school's real fight song when the game has a recording of it, and the visiting band answers with theirs, farther away. A drumline plays between plays when it's calm.",
+                    "Under \"School songs and chants\" you can add your own recordings for any school: its fight song, up to six chants that the home crowd starts when its defense needs a stop, and a crowd recording. They stay on your phone.",
                 ),
             ),
             ClinicPage(
@@ -374,7 +377,7 @@ object ClinicLessons {
                 "Flip, tempo, call",
                 listOf(
                     "Flip mirrors the plays to the other side (every card on the screen at once), for example to attack a corner who cheats inside.",
-                    "Pick a tempo, then tap the gold CALL button, which names the play you selected. The dots you watch are the real result, player by player.",
+                    "Pick a tempo, then tap the gold CALL button, which names the play you selected. Both teams line up, and you snap the ball from the line (see At the line). The dots you watch are the real result, player by player.",
                     "Watch them to learn: how close the cover man is when the ball arrives shows how open your receiver really was, and the defender who makes the tackle took his angle from wherever he really was on the field.",
                 ),
                 OffArt("smash", flipped = true),
@@ -391,6 +394,67 @@ object ClinicLessons {
                 listOf("The red one", "The gold one", "The dashed one"),
                 1, "Gold is the first read. Red is a run path; dashed lines on defense are man coverage.",
                 OffArt("stick"),
+            ),
+        ),
+    )
+
+    private val atTheLine = ClinicLesson(
+        id = "at_the_line", chapter = ClinicChapter.GAME_DAY, title = "At the line: audibles and hot routes",
+        summary = "Change the play before the snap, on offense and defense.", forRole = "Everyone",
+        pages = listOf(
+            ClinicPage(
+                "Line up, then snap",
+                listOf(
+                    "When you call a play, both teams line up in formation on the field and your routes are drawn on the grass. Nothing has happened yet: the play clock keeps running until you tap SNAP.",
+                    "Read the defense one more time. Defenses shift after they see your formation, especially once they've learned what you like to run from it.",
+                ),
+            ),
+            ClinicPage(
+                "Audibles and flips",
+                listOf(
+                    "Audible changes the play but keeps the formation, because everyone is already lined up. Check to a pass when they load the box, or to a run when they show two deep safeties.",
+                    "Flip sends the play to the other side, for example away from a blitzing linebacker or toward a corner who cheats inside.",
+                ),
+                Table(listOf(
+                    "8 in the box" to "Audible to a quick pass or play action",
+                    "Two deep safeties" to "Audible to a run",
+                    "Blitz look" to "Hot route, screen or quick pass",
+                )),
+            ),
+            ClinicPage(
+                "Hot routes",
+                listOf(
+                    "Tap a receiver, then a new route. A quick hot route (slant, hitch, quick out, drag, flat) becomes your quarterback's first read and is thrown on time, before a blitz gets home.",
+                    "Stay in and block keeps a back or tight end in to protect. Fade / go attacks a corner pressing with no safety help.",
+                ),
+                OffArt("four_verts"),
+            ),
+            ClinicPage(
+                "Checks on defense",
+                listOf(
+                    "On defense you line up too, and the offense sees your look. A smart quarterback may check out of his play when he sees it. Then you can check to another coverage, send a linebacker or the safety, back out of a blitz, or flip the pressure. Tap SET and they snap.",
+                    "Showing one thing and checking to another is a disguise, but a quarterback can spot a late shift.",
+                ),
+                DefArt("fire_zone"),
+            ),
+            ClinicPage(
+                "Not everyone hears it",
+                listOf(
+                    "Every change at the line can be missed by a player or two, and the play suffers. It happens more in a loud road stadium and with a young quarterback. Two or three changes are riskier than one.",
+                    "The play clock keeps running while you change things, so don't wait too long.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "They show Cover 0: everyone blitzing, no safety. What helps most at the line?",
+                listOf("A deep drop-back pass as called", "A quick hot route like a slant", "Calling a timeout every time"),
+                1, "A quick hot route is thrown before the extra rushers get home, and with no safety the receiver has room to run.",
+            ),
+            ClinicQuestion(
+                "When is an audible most likely to be missed?",
+                listOf("At home with a veteran QB", "On the road in a deafening stadium", "In the first quarter"),
+                1, "Crowd noise makes calls at the line hard to hear, so audibles and hot routes get missed more on the road.",
             ),
         ),
     )

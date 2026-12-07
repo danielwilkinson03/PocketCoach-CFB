@@ -100,6 +100,8 @@ class WeekPrep(
     var lockerSet: Boolean = false,
     /** This week's practice has been run (growth and injury rolls happen once a week). New in save v12, defaults off. */
     var practiceApplied: Boolean = false,
+    /** Play or sit questionable and doubtful players this week (missing = the trainers decide). New in save v22. */
+    var injuryCalls: MutableMap<Int, com.pocketcoach.engine.model.InjuryCall> = mutableMapOf(),
 ) {
     companion object {
         fun defaultPractice(): MutableMap<PositionGroup, MutableList<Intensity>> =
@@ -183,7 +185,7 @@ class Settings(
     var simStopRecruit: Boolean = true,
     var simStopBigGame: Boolean = true,
     var simStopLocker: Boolean = true,
-    /** Conference realignment over the years (save version 22+): realistic, real moves only, or off. */
+    /** Conference realignment over the years (save version 23+): realistic, real moves only, or off. */
     var realignment: RealignMode = RealignMode.REALISTIC,
 )
 
@@ -286,7 +288,7 @@ class Career(
     var rivalryWeek: RivalryWeekState = RivalryWeekState(),
     /** Your coaching tree: assistants who worked under you, their branches and your mentors (save version 21+). */
     var tree: CoachingTreeState = CoachingTreeState(),
-    /** Conference realignment: moves announced, done and vetoed (save version 22+). */
+    /** Conference realignment: moves announced, done and vetoed (save version 23+). */
     var realignment: RealignmentState = RealignmentState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -301,7 +303,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 22
+        const val CURRENT_SAVE_VERSION = 23
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

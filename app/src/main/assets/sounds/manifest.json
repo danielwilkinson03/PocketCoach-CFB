@@ -1,0 +1,204 @@
+{
+ "band": {
+  "cadence": [
+   "band/cadence_24.ogg",
+   "band/cadence_68.ogg",
+   "band/cadence_a.ogg",
+   "band/cadence_brass.ogg"
+  ]
+ },
+ "credits": [
+  {
+   "author": "jscott@archive.org",
+   "file": "crowd/sporting_event.ogg",
+   "license": "CC0 (public domain)",
+   "source": "https://archive.org/details/Red_Library_Crowds_Sports",
+   "title": "R07-05-Crowd at Sporting Event"
+  },
+  {
+   "author": "jscott@archive.org",
+   "file": "crowd/watching_event.ogg",
+   "license": "CC0 (public domain)",
+   "source": "https://archive.org/details/Red_Library_Crowds_Sports",
+   "title": "R07-09-Crowd Watching Sporting Event"
+  },
+  {
+   "author": "jscott@archive.org",
+   "file": "crowd/ballpark.ogg",
+   "license": "CC0 (public domain)",
+   "source": "https://archive.org/details/SSE_Library_SPORTS",
+   "title": "SPRTField_Big League baseball game crowd; 4 takes_CS_USC"
+  },
+  {
+   "author": "eguobyte",
+   "file": "crowd/large_crowd.ogg",
+   "license": "CC0 (public domain)",
+   "source": "https://commons.wikimedia.org/wiki/File:360703_eguobyte_large-crowd-medium-distance-stereo.wav",
+   "title": "360703 eguobyte large-crowd-medium-distance-stereo"
+  },
+  {
+   "author": "jscott@archive.org",
+   "file": "crowd/sport_cheer.ogg",
+   "license": "CC0 (public domain)",
+   "source": "https://archive.org/details/Red_Library_Crowds_Sports",
+   "title": "R07-01-Crowd Cheering at Sporting Event"
+  },
+  {
+   "author": "jscott@archive.org",
+   "file": "crowd/whistle_cheer.ogg",
+   "license": "CC0 (public domain)",
+   "source": "https://archive.org/details/Red_Library_Crowds_Sports",
+   "title": "R07-03-Whistling and Cheering"
+  },
+  {
+   "author": "DCFan04",
+   "file": "crowd/custom_cheer_1.ogg",
+   "license": "Public domain",
+   "source": "https://archive.org/details/custom-crowd-cheering-applause-sound-effect-1",
+   "title": "Custom Crowd Cheering & Applause Sound Effect 1"
+  },
+  {
+   "author": "DCFan04",
+   "file": "crowd/custom_cheer_2.ogg",
+   "license": "Public domain",
+   "source": "https://archive.org/details/custom-crowd-cheering-applause-sound-effect-1",
+   "title": "Custom Crowd Cheering & Applause Sound Effect 2"
+  },
+  {
+   "author": "jscott@archive.org",
+   "file": "crowd/applause_cheer.ogg",
+   "license": "CC0 (public domain)",
+   "source": "https://archive.org/details/Red_Library_Crowds_Applause",
+   "title": "R02-08-Applause and Cheering"
+  },
+  {
+   "author": "jscott@archive.org",
+   "file": "crowd/sparse_cheers.ogg",
+   "license": "CC0 (public domain)",
+   "source": "https://archive.org/details/Red_Library_Crowds_Sports",
+   "title": "R07-10-Sparse Cheers and Burst"
+  },
+  {
+   "author": "jscott@archive.org",
+   "file": "crowd/men_cheering.ogg",
+   "license": "CC0 (public domain)",
+   "source": "https://archive.org/details/Red_Library_Crowds_Men",
+   "title": "R04-57-Men Cheering"
+  },
+  {
+   "author": "jscott@archive.org",
+   "file": "crowd/applause_cheers.ogg",
+   "license": "CC0 (public domain)",
+   "source": "https://archive.org/details/Red_Library_Crowds_Applause",
+   "title": "R07-07-Applause and Cheers"
+  },
+  {
+   "author": "jscott@archive.org",
+   "file": "crowd/applause_whistles.ogg",
+   "license": "CC0 (public domain)",
+   "source": "https://archive.org/details/Red_Library_Crowds_Applause",
+   "title": "R07-08-Applause and Whistles"
+  },
+  {
+   "author": "jscott@archive.org",
+   "file": "crowd/boo_cheer.ogg",
+   "license": "CC0 (public domain)",
+   "source": "https://archive.org/details/Red_Library_Crowds_Sports",
+   "title": "R07-02-Large Crowd Booing and Cheering"
+  },
+  {
+   "author": "Brendon",
+   "file": "crowd/audience_boo.ogg",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Soundgoats_-_Audience_Booing.wav",
+   "title": "Soundgoats - Audience Booing"
+  },
+  {
+   "author": "jscott@archive.org",
+   "file": "crowd/men_exclaiming.ogg",
+   "license": "CC0 (public domain)",
+   "source": "https://archive.org/details/Red_Library_Crowds_Men",
+   "title": "R07-35-Men Exclaiming"
+  },
+  {
+   "author": "Kj1595",
+   "file": "crowd/arrowhead.ogg",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Arrowhead_Stadium_crowd_noise.wav",
+   "title": "Arrowhead Stadium crowd noise"
+  },
+  {
+   "author": "Unknown",
+   "file": "band/cadence_24.ogg",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Drum_Cadence_(2-4_time)_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
+   "title": "Drum Cadence (2-4 time) - Concert Band - United States Air Force Heritage of America Band"
+  },
+  {
+   "author": "Unknown",
+   "file": "band/cadence_68.ogg",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Drum_Cadence_(6-8_time)_-_Concert_Band_-_United_States_Air_Force_Heritage_of_America_Band.mp3",
+   "title": "Drum Cadence (6-8 time) - Concert Band - United States Air Force Heritage of America Band"
+  },
+  {
+   "author": "Unknown authorUnknown author",
+   "file": "band/cadence_a.ogg",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Drum_-_Cadence_A.ogg",
+   "title": "Drum - Cadence A"
+  },
+  {
+   "author": "Performance: United States Air Force Band, Ceremonial Brass and Concert Band; Recording: United States Air Force",
+   "file": "band/cadence_brass.ogg",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Drum_Cadence_-_Ceremonial_Brass_-_United_States_Air_Force_Band.mp3",
+   "title": "Drum Cadence - Ceremonial Brass - United States Air Force Band"
+  },
+  {
+   "author": "Composition: Forest Ray[3]; Performance: United States Air Force Band of the Rockies, Concert Band; Recording: United St",
+   "file": "fight/air-force.ogg",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Falcon_Fight_-_Concert_Band_-_United_States_Air_Force_Band_of_the_Rockies.mp3",
+   "title": "Falcon Fight"
+  }
+ ],
+ "crowd": {
+  "bed": [
+   "crowd/sporting_event.ogg",
+   "crowd/watching_event.ogg",
+   "crowd/ballpark.ogg",
+   "crowd/large_crowd.ogg"
+  ],
+  "boo": [
+   "crowd/boo_cheer.ogg",
+   "crowd/audience_boo.ogg"
+  ],
+  "chant": [
+   "crowd/arrowhead.ogg"
+  ],
+  "cheer": [
+   "crowd/sparse_cheers.ogg",
+   "crowd/men_cheering.ogg",
+   "crowd/applause_cheers.ogg",
+   "crowd/applause_whistles.ogg"
+  ],
+  "groan": [
+   "crowd/men_exclaiming.ogg"
+  ],
+  "roar": [
+   "crowd/sport_cheer.ogg",
+   "crowd/whistle_cheer.ogg",
+   "crowd/custom_cheer_1.ogg",
+   "crowd/custom_cheer_2.ogg",
+   "crowd/applause_cheer.ogg"
+  ]
+ },
+ "fight": {
+  "air-force": {
+   "file": "fight/air-force.ogg",
+   "performer": "Composition: Forest Ray[3]; Performance: United States Air Force Band of the Rockies, Concert Band; Recording: United St",
+   "title": "Falcon Fight"
+  }
+ }
+}

@@ -270,6 +270,8 @@ class Career(
     var atmosphere: AtmosphereState = AtmosphereState(),
     /** Every computer team's roster, signing class and head coach (save version 16+); built from the data pack when empty. */
     var league: LeagueState = LeagueState(),
+    /** Weekly 0-100 film grades for your players (save version 17+); starts empty. */
+    var film: FilmRoom = FilmRoom(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -283,7 +285,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 16
+        const val CURRENT_SAVE_VERSION = 17
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

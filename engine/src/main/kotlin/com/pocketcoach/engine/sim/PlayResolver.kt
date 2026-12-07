@@ -339,6 +339,9 @@ class PlayResolver(
         if (GamePlanPoint.SNIFF_OUT_SCREENS in dp && c == OffConcept.SCREEN) e -= 0.6
         if (DefTendency.SOFT_VS_RUN in ctx.defense.defTendencies && !c.isPass) e += 0.4
         e += 0.15 * (ctx.offense.chemistry - ctx.defense.chemistry)
+        // Halftime speeches: a team-wide lift (or drop) and the one thing a "fix" talk worked on.
+        e += ctx.offense.liftOff - ctx.defense.liftDef
+        e += ctx.offense.fixEdge(true, c.isPass, dc == DefCall.BLITZ) - ctx.defense.fixEdge(false, c.isPass, dc == DefCall.BLITZ)
         return e
     }
 
@@ -478,7 +481,7 @@ class PlayResolver(
         }
         yards = clampYards(ctx, yards)
 
-        val fumble = chance(0.009 * (1.0 + soft((70 - cr.carrying) / 60.0, 0.35)) * (if (ctx.defCall == DefCall.RUN_STUFF) 1.2 else 1.0) * ctx.conditions.fumbleMult(ctx.offenseIsAway)) || botched
+        val fumble = chance(0.009 * (1.0 + soft((70 - cr.carrying) / 60.0, 0.35)) * (if (ctx.defCall == DefCall.RUN_STUFF) 1.2 else 1.0) * ctx.conditions.fumbleMult(ctx.offenseIsAway) * ctx.offense.fumbleMult) || botched
         val td = ctx.ballOn + yards >= 100
         val outOfBounds = !td && !fumble && abs(holeX) > 5f && yards > 4 && chance(if (ctx.hurryUp) 0.5 else 0.25)
         val bigHit = chance(0.12) || (yards <= 0 && chance(0.3))
@@ -956,7 +959,7 @@ class PlayResolver(
                 }
             }
             total = clampYards(ctx, total)
-            val fumble = chance(0.006 * ctx.conditions.fumbleMult(ctx.offenseIsAway)) || ladderLost
+            val fumble = chance(0.006 * ctx.conditions.fumbleMult(ctx.offenseIsAway) * ctx.offense.fumbleMult) || ladderLost
             val td = ctx.ballOn + total >= 100
             // Out of bounds only when he can actually get there: a catch in the middle with a short gain can't end at the sideline.
             val sidelineReach = (26.6f - abs(catchPt.x)) <= (total - depth).coerceAtLeast(0) * 1.3f + 4f

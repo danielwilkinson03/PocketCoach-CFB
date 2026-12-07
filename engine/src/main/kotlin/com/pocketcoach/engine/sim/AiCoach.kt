@@ -81,6 +81,7 @@ object AiCoach {
         // Two scores down, the urgency starts earlier.
         val late = g.quarter >= 4 && (g.clock < 360 || (diff <= -9 && g.clock < 720))
         val w = baseConceptWeights(down, dist, team.qb.ratings.speed >= 75)
+        Halftime.applyOffStyle(team.offStyle, w)
         val twoMinute = (g.quarter == 2 || g.quarter == 4) && g.clock <= 120
         val driving = drivingForPoints(g)
         if ((late && diff < 0) || (twoMinute && driving) || (g.quarter == 2 && g.clock <= 90 && g.ballOn >= 35)) {
@@ -164,6 +165,7 @@ object AiCoach {
         val dist = g.distance
         val diff = g.score(g.possession.other()) - g.score(g.possession) // defense's lead
         val w = baseDefenseWeights(down, dist, DefTendency.BLITZ_HAPPY_ON_3RD in team.defTendencies)
+        Halftime.applyDefStyle(team.defStyle, w)
         if (g.ballOn >= 95) { w.clear(); w[DefCall.GOAL_LINE] = 2.0; w[DefCall.MAN_PRESS] = 1.0; w[DefCall.BLITZ] = 0.6 }
         if (g.quarter >= 4 && g.clock < 120 && diff in 1..8) w[DefCall.PREVENT] = 2.0
         // Behind late while they milk the clock: sell out to stop the run and get the ball back.
@@ -251,7 +253,7 @@ object AiCoach {
      */
     fun aggressiveness(team: GameTeam): Double {
         val style = ((team.info.id.hashCode() ushr 3) % 1000) / 1000.0 - 0.5 // -0.5..0.5, fixed per school
-        return style * 0.5 + (team.offenseCoach - 60) / 100.0 * 0.25
+        return style * 0.5 + (team.offenseCoach - 60) / 100.0 * 0.25 + Halftime.styleAggressiveness(team.offStyle)
     }
 
     /** Where the other team should start after our punt from [ballOn]: about 36 yards net, pinned inside the 20 from near midfield. */

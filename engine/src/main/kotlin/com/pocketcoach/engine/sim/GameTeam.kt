@@ -44,6 +44,41 @@ class GameTeam(
 ) {
     private val byId = players.associateBy { it.id }
 
+    /** How the staff calls each side when the user isn't calling it. Can change at halftime. */
+    var offStyle: OffStyle = OffStyle.BALANCED
+    var defStyle: DefStyle = DefStyle.BALANCED
+
+    /** Halftime speech lift for the offense and defense right now (fades in the 4th quarter, gone in overtime). */
+    var liftOff: Double = 0.0
+    var liftDef: Double = 0.0
+    /** The one thing a "fix one thing" speech worked on, and how much it helps right now. */
+    var fix: FixTarget? = null
+    var fixLift: Double = 0.0
+
+    /** The 4th quarter: speeches wear off by half. Overtime: gone. */
+    fun fadeHalftime(to: Double) {
+        liftOff *= to; liftDef *= to; fixLift *= to
+    }
+
+    /** Edge from the halftime fix for this play: [offense] is true when this team has the ball. */
+    fun fixEdge(offense: Boolean, isPass: Boolean, blitz: Boolean): Double {
+        val f = fix ?: return 0.0
+        return when (f) {
+            FixTarget.RUN_GAME -> if (offense && !isPass) fixLift else 0.0
+            FixTarget.PROTECTION -> if (offense && isPass) fixLift * (if (blitz) 1.0 else 0.4) else 0.0
+            FixTarget.RUN_DEFENSE -> if (!offense && !isPass) fixLift else 0.0
+            FixTarget.PASS_DEFENSE -> if (!offense && isPass) fixLift else 0.0
+            FixTarget.BALL_SECURITY -> 0.0
+        }
+    }
+
+    /** Fumble odds multiplier: a "hold onto the ball" talk cuts fumbles. */
+    val fumbleMult: Double get() = if (fix == FixTarget.BALL_SECURITY) 1.0 - fixLift else 1.0
+
+    private class Start(val plan: Set<GamePlanPoint>, val off: OffStyle, val def: DefStyle, val liftOff: Double, val liftDef: Double, val fix: FixTarget?, val fixLift: Double)
+    private var start = Start(gamePlan, offStyle, defStyle, 0.0, 0.0, null, 0.0)
+    private fun snapshotStart() { start = Start(gamePlan, offStyle, defStyle, liftOff, liftDef, fix, fixLift) }
+
     /** Starters are resting (a blowout, the automatic rule): the next men up on the depth chart play instead. Kickers stay. */
     var resting: Boolean = false
 
@@ -82,6 +117,8 @@ class GameTeam(
     /** Start the game over from the weekly depth chart with no subs (a replay builds the game again from the same teams). */
     fun resetForNewGame() {
         resting = false
+        gamePlan = start.plan; offStyle = start.off; defStyle = start.def
+        liftOff = start.liftOff; liftDef = start.liftDef; fix = start.fix; fixLift = start.fixLift
         gameDepth.clear(); gameDepth.putAll(depth)
         subModes.clear()
     }
@@ -94,6 +131,9 @@ class GameTeam(
         GameTeam(info, players, gameDepth.toMap(), offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry).also {
             it.resting = resting
             it.subModes.putAll(subModes)
+            it.offStyle = offStyle; it.defStyle = defStyle
+            it.liftOff = liftOff; it.liftDef = liftDef; it.fix = fix; it.fixLift = fixLift
+            it.snapshotStart()
         }
 
     /** Everyone at [pos] in this game's order: the depth chart first, then anyone it leaves out. */

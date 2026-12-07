@@ -2258,7 +2258,7 @@ class GameSim(val setup: GameSetup) {
          *    ball carriers told to get out of or stay in bounds; real college delay rules (clock starts on the ready
          *    signal before the two-minute timeout, on the snap from punt formation; 10-second runoff after 2:00).
          */
-        const val RULES_VERSION = 12
+        const val RULES_VERSION = 13
         /** Longest field goal the user can try (the 4th-down card's limit). */
         const val MAX_FIELD_GOAL = 65
         /** The early field goal button shows with this many seconds or fewer left in a half. */

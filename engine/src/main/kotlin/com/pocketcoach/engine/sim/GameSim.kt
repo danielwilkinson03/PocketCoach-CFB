@@ -2521,10 +2521,11 @@ class GameSim(val setup: GameSetup) {
          *    signal before the two-minute timeout, on the snap from punt formation; 10-second runoff after 2:00).
          * 13: the rulebook is a setting of the game ([GameRules]); the real rule that a touchdown in the 2nd
          *    overtime must be followed by a two-point try (it used to allow a kick).
-         * 14: special teams calls: return side, fair catch, punt block, hands team, pooch and coffin-corner punts,
+         * 14: weather that changes during games.
+         * 15: special teams calls: return side, fair catch, punt block, hands team, pooch and coffin-corner punts,
          *    icing the kicker; blocked and muffed punts, roughing the kicker, return touchdowns by call and returner.
          */
-        const val RULES_VERSION = 14
+        const val RULES_VERSION = 15
         /** Longest field goal the user can try (the 4th-down card's limit). */
         const val MAX_FIELD_GOAL = 65
         /** The early field goal button shows with this many seconds or fewer left in a half. */

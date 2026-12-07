@@ -167,6 +167,32 @@ class FrontOfficeScreenshotTest {
         }
     }
 
+    /** The home screen widget's picture in both looks, from a real career, plus the real widget layout file. */
+    @Test
+    fun homeWidget() {
+        val c = career("georgia")
+        val w = com.pocketcoach.engine.season.HomeWidget.career(c)
+        val save = com.pocketcoach.engine.exhibition.ExhibitionSave()
+        com.pocketcoach.engine.exhibition.Exhibition.recordDaily(save, 20_000, true)
+        com.pocketcoach.engine.exhibition.Exhibition.recordDaily(save, 20_001, true)
+        val daily = com.pocketcoach.engine.season.HomeWidget.standalone(save, 20_001)
+        val all = com.pocketcoach.engine.season.WidgetStat.entries
+        paparazzi.snapshot("looks") {
+            AppTheme.use(TeamTheme.DEFAULT_MENU.colors)
+            PocketCoachTheme {
+                CompositionLocalProvider(LocalStudio provides true, LocalAccent provides Fo.Accent) {
+                    Column(Modifier.fillMaxSize().background(Fo.Navy).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        com.pocketcoach.app.ui.WidgetPreview(w, daily, com.pocketcoach.app.widget.WidgetSetup())
+                        com.pocketcoach.app.ui.WidgetPreview(w, daily, com.pocketcoach.app.widget.WidgetSetup(stats = all.take(5), schoolColors = true))
+                        com.pocketcoach.app.ui.WidgetPreview(w, daily, com.pocketcoach.app.widget.WidgetSetup(stats = all.drop(5).take(5)))
+                    }
+                }
+            }
+        }
+        val view = paparazzi.inflate<android.view.View>(R.layout.widget_home)
+        paparazzi.snapshot(view, "layout")
+    }
+
     /** The coach-headset launcher icon in a spread of school colors. */
     @OptIn(ExperimentalLayoutApi::class)
     @Test

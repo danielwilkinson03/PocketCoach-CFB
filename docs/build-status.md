@@ -6,8 +6,13 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Playoff committee rankings (December 2026)
 - **Weekly CFP rankings**: the selection committee's own top 25, separate from the poll, comes out the Tuesday after each of the last five regular-season weeks (Nov 3 to Dec 1 in 2026), then the final ranking on Selection Sunday (Dec 6) picks the 12-team field under the real 2026 bid rules, sets the seeds and orders the bowls.
 - **The reveal**: a home-screen card when a new ranking is out opens a 25-to-1 reveal (tap by tap or Show all), every team with a short reason (best wins, worst loss, head-to-head, schedule strength), the chair's comments, the bracket "if the season ended today" and the first four out. Every release this season stays on the Rankings tab under Playoff (CFP). The news section and the preview show's playoff picture use it.
-- Conference tiebreaker steps that use the playoff ranking use the committee's ranking once it is out. New coach's clinic lesson "The playoff selection committee". Save format version 19 (older saves start getting rankings at the next release week).
+- Conference tiebreaker steps that use the playoff ranking use the committee's ranking once it is out. New coach's clinic lesson "The playoff selection committee". Save format version 20 (older saves start getting rankings at the next release week).
 - Simplified: the committee's "other factors" (injuries to key players) are not modeled; the eye test uses team strength.
+## Retirement and retired saves (December 2026)
+- Career tab, season review, carousel and offseason: announce a farewell season or retire between seasons (save version 19, `season/Retirement.kt`).
+- Retiring writes a career yearbook and moves the save into the Retired section on the title screen (`RetiredStore`, `retired/` folder). Yearbook tabs: Story, Seasons, Honors, Players, Rivals, Plays; save as a web page or back up the retired career.
+- Not built: per-season yearbooks inside the career yearbook (a separate thread), a coach name or photo, farewell-tour effects on the game itself (crowd, gifts are news only).
+
 ## Guided first week (December 2026)
 - **First-week tour**: opening New career for the first time starts short tips that walk a new player through picking a job, the week screen, practice, game plan, depth chart, locker room, game day (pick Full game), the first offensive or defensive call and the first result, ending after the first game. One tip per screen, shown as a card over the bottom of the screen; "Got it" or "Skip tour". On game day the clocks stop while a tip is open. Never shown in exhibitions, scenarios or Historic Moments.
 - Replay it from the top of the Coach's clinic. Tips are plain data in `FirstWeekGuide`; progress is phone-wide (`GuideProgress`), so no save-format change. The clinic's Welcome lesson mentions it.

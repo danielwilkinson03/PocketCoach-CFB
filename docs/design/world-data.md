@@ -30,7 +30,7 @@ Every player has:
   - DB: man coverage, zone coverage, tackling, ball skills
   - K/P: kick power, kick accuracy
 
-Plus year in school (FR to SR, redshirt) and home state, which recruiting uses.
+Plus year in school (FR, SO, JR, SR, and a fifth season shown as "5th"; see Eligibility in season-and-career.md) and home state, which recruiting uses.
 
 Ratings run 1 to 99. The exact list per position is final once the game engine needs it; keep it near 15 so a player card fits a phone screen.
 

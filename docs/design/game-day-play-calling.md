@@ -70,6 +70,43 @@ replaced the one-play-at-a-time swipe carousel. The call sheet strip and clock
 tools stay above the picker.
 - **Tempo:** a small toggle for Hurry-up / Normal / Milk the clock (offense only).
 
+## At the line: audibles, hot routes and defensive checks (decided, December 2026)
+
+Daniel asked (December 7, 2026): once a play is selected, offense and defense get
+into formation, and audibles, hot routes and defensive checks are available until
+the offense snaps the ball.
+
+- **CALL lines everyone up.** The field shows both teams in formation for the
+  called play (the defense aligns to the real formation), with your routes drawn on
+  the grass. The play and game clocks keep running. Tap **SNAP** to run it.
+- **Offense at the line:** *Audible* to another play from the same formation (no
+  trick plays: everyone is already lined up), *Flip* the play, and *hot routes*:
+  tap a receiver, then Slant, Hitch, Quick out, Drag, Out, Curl, Fade / go, Flat
+  (backs) or Stay in and block. A quick hot route becomes the first read and is
+  thrown on time (1.7 seconds), so it beats a blitz (in tests, two hot slants cut
+  sacks against Cover 0 by more than half). A kept-in blocker adds protection.
+  Changing several routes weakens the play's built-in answer to the coverage.
+- **The computer defense reacts to your formation** at the line (it used to do this
+  invisibly at the snap): when it knows your habits from a formation, you see it
+  shift, and can audible in answer.
+- **Defense at the line:** tap a defensive call and your defense lines up showing
+  that look. A computer quarterback reads it and may check to a better play from
+  the same formation (smarter QBs and better coordinators check more; "QB checks at
+  the line!"). Then you can *check* to any other coverage, *send a linebacker*,
+  *bring the safety*, *back out* to a four-man rush, or *flip the pressure*. Tap
+  **SET** and the offense snaps. The offense reads the look you lined up in, so a
+  late check is a disguise, but the QB gets a second, weaker look at a late shift.
+- **Missed calls:** every change can be missed by someone ("Not everyone heard the
+  audible!", "Busted coverage"), costing that side the play. Offense: about 3% for
+  an audible, 1.5% per hot route, much more on the road in a loud stadium, scaled by
+  the QB's decisions and awareness. Defense: about 3% per change, scaled by the
+  coordinator and linebacker awareness. (Claude's tuning, not yet confirmed by Daniel.)
+- A timeout sends everyone back to the huddle (pick again). Kneel, spike and the
+  early field goal stay on the play picker, before lining up.
+- Saved games: lining up and the changes at the line are recorded inputs
+  (`GameAction.LINEUP`, `PRESNAP`), so a game saved mid-snap resumes lined up.
+  Rules version 16 (games in progress from older builds restart).
+
 ## Create-a-play (decided, December 2026)
 
 Daniel asked for a play editor with standard playbook tools and symbols. Built as **My Playbook** (Team tab):
@@ -387,5 +424,5 @@ Daniel picked this from the December 2026 ideas list. It follows the real 2026 c
 - **Close calls.** A few plays a game are bang-bang: a sideline catch, a runner down at the 1 or in the end zone, a spot right at the line to gain on 3rd or 4th down, fumble or down by contact, an interception or a trap. On those, the officials' ruling on the field can be wrong. The engine decides what really happened first; the dots always show the truth, and the text shows the ruling on the field.
 - **The booth.** The replay booth always checks touchdowns and turnovers ruled on the field, and stops the game for other close calls when it sees a likely mistake. A ruling is overturned only with clear video; otherwise it is upheld (2025 wording: "upheld" or "overturned").
 - **Challenges (head coach only).** Two per game; winning either of the first two earns a third. A challenge needs a timeout: a lost challenge costs it, a won challenge doesn't. It must come before the next snap and can't target a play the booth already reviewed. A CLOSE CALL card shows the ruling, a hint from the booth coaches (right more often than not) and Challenge / Watch replay / Let it go. Computer-run snaps wait about 8 seconds for the decision. As OC or DC, and in quick sims, the computer head coach decides.
-- **How it's built.** `sim/ReplayReview.kt` finds close calls and settles reviews on its own dice per snap, so reviews never shift the field dice. A user challenge is recorded as `GameAction.CHALLENGE` (n = the challenged snap) and the game is rebuilt from its inputs with the challenge settled on that snap (`GameSim.challenge`). Rules version 16.
+- **How it's built.** `sim/ReplayReview.kt` finds close calls and settles reviews on its own dice per snap, so reviews never shift the field dice. A user challenge is recorded as `GameAction.CHALLENGE` (n = the challenged snap) and the game is rebuilt from its inputs with the challenge settled on that snap (`GameSim.challenge`). Rules version 17.
 - **Tuning (Claude's call, not yet confirmed by Daniel).** About 2 reviews a game, about 40% overturned, about 0.25 computer challenges a game (`ReplayReviewTest`).

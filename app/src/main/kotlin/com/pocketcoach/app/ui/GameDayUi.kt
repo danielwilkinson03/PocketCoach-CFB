@@ -163,6 +163,23 @@ internal fun Modifier.crowdShake(noise: Float): Modifier {
 }
 
 /** Silent count switch for a road offense. */
+/** Hard count on the next snap only: the defense may jump offside; your own line may flinch (worse on the road). */
+@Composable
+internal fun HardCountChip(on: Boolean, silentOn: Boolean, onToggle: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        MiniChip(if (on) "📣 Hard count: ON" else "📣 Hard count", on, Modifier) { onToggle() }
+        Text(
+            when {
+                on && silentOn -> "This snap only. Replaces the silent count for this snap."
+                on -> "This snap only. They might jump; your line might too."
+                else -> "Try to draw them offside on this snap."
+            },
+            style = PcType.small.copy(fontSize = 11.sp, color = Pc.Muted),
+            maxLines = 2,
+        )
+    }
+}
+
 @Composable
 internal fun SilentCountChip(on: Boolean, noise: Float, onToggle: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {

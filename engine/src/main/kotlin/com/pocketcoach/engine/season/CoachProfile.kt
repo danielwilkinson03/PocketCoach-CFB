@@ -164,9 +164,9 @@ object CoachProfile {
     fun seasons(c: Career): List<ProfileSeason> {
         val games = games(c)
         val done = c.history.map { h ->
-            val champ = h.confChamp || h.finish == "Conference champion" ||
+            val champ = h.confChampion || h.finish == "Conference champion" ||
                 games.any { it.season == h.season && it.kind == CoachGameKind.CONF_TITLE && it.won }
-            ProfileSeason(h.season, h.teamId, h.role, h.wins, h.losses, h.finish, h.grade, false, champ, h.finalRank)
+            ProfileSeason(h.season, h.teamId, h.role, h.wins, h.losses, h.finish, h.grade, false, champ, h.rank)
         }
         if (c.history.any { it.season == c.season }) return done
         val us = c.ts(c.userTeamId) ?: return done

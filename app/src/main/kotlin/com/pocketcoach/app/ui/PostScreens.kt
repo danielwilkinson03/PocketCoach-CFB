@@ -95,6 +95,7 @@ fun PostGameScreen(vm: AppViewModel) {
                     }
                     Text("Your best plays can make the national Top 5 of the week.", style = FoType.small.copy(color = Fo.Muted))
                 }
+                if (vm.exhibition == null) vm.career?.let { c -> PostGameFilmCard(sim, c) }
                 SectionLabel("Conditions")
                 PcCard(Modifier.fillMaxWidth()) {
                     Text(sim.conditions.summary(), style = FoType.small)

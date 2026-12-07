@@ -659,6 +659,8 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             KeyValue("Your career trophy wins", "${st.trophyCase.size}")
             Text("Tap for the trophy case, rivalry series records, streaks and program history.", style = FoType.small.copy(color = Fo.Muted))
         }
+        SectionLabel("Retirement")
+        RetirementCard(vm, c)
         SectionLabel("Settings")
         PcCard(Modifier.fillMaxWidth()) {
             ToggleRow("Staff advice during games", c.settings.advice) { on -> vm.update { it.settings.advice = on } }

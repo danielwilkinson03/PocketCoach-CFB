@@ -58,7 +58,9 @@ fun CarouselScreen(vm: AppViewModel) {
                 if (!mustLeave && mine.yearsLeft > 0) Text("Buyout to leave: ${Recruiting.money(Contracts.leaveBuyoutK(mine))}", style = FoType.small.copy(color = Fo.Muted))
                 if (deal.lastPayoutK > 0) Text("${c.userTeam.school} pays you ${Recruiting.money(deal.lastPayoutK)} in buyout money.", style = FoType.small.copy(color = Fo.Good))
             }
-            if (c.offers.isEmpty()) PcCard(Modifier.fillMaxWidth()) { Text("No job offers this year.", style = FoType.body) }
+            if (c.offers.isEmpty()) PcCard(Modifier.fillMaxWidth()) {
+                Text(if (c.farewellSeason > c.season) "No job offers: everyone knows ${c.farewellSeason} is your last season." else "No job offers this year.", style = FoType.body)
+            }
             if (!mustLeave) {
                 PcCard(Modifier.fillMaxWidth(), highlight = pick == -1, onClick = { pick = -1 }) {
                     Text("Stay at ${c.userTeam.school}", style = FoType.bodyStrong)
@@ -86,6 +88,8 @@ fun CarouselScreen(vm: AppViewModel) {
                     else "You were fired. Pick a new job to keep your career going.",
                     style = FoType.bodyStrong.copy(color = Fo.Bad),
                 )
+                Text("Or walk away from coaching instead:", style = FoType.small)
+                RetirementCard(vm, c)
             }
             c.offers.toList().forEachIndexed { i, o ->
                 val t = c.info(o.teamId)

@@ -68,7 +68,9 @@ object SaveCodec {
         // Empty in old saves: it is built the first time it is needed from the same rosters the old rules made,
         // so every computer team looks exactly as it did before the update.
         { it },
-        // 16 -> 17: ticket sales and attendance (Career.tickets). Season tickets are sold the first time the save is used;
+        // 16 -> 17: weekly film grades for your players ("film" starts empty and fills in from the next game).
+        { it },
+        // 17 -> 18: ticket sales and attendance (Career.tickets). Season tickets are sold the first time the save is used;
         // a game in progress keeps its old crowd (LiveGameLog.gate = false).
         { it },
     )

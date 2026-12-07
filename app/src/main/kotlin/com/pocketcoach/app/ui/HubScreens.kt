@@ -748,6 +748,7 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
         PcCard(Modifier.fillMaxWidth(), highlight = c.ad?.meeting != null && c.role == com.pocketcoach.engine.model.Role.HC, onClick = { vm.go(Screen.AthleticDirector) }) {
             Text(adLine(c), style = FoType.bodyStrong)
             Text(if (c.ad?.meeting != null && c.role == com.pocketcoach.engine.model.Role.HC) "The AD wants to meet. Tap to go in." else "Tap to see your boss's personality, this season's demand and your standing.", style = FoType.small.copy(color = Fo.Muted))
+        }
         SectionLabel("Coaching tree")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.CoachingTree(Screen.Hub(HubTab.CAREER))) }) {
             Text(coachingTreeLine(c), style = FoType.bodyStrong)

@@ -23,9 +23,10 @@ object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, gameRotation, weather, createPlay, replayAndStats,
+            theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
+            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, nflDraft, honors, retirement,
         )
     }
 
@@ -1542,6 +1543,42 @@ object ClinicLessons {
         ),
     )
 
+    private val theBooth = ClinicLesson(
+        id = "the-booth", chapter = ClinicChapter.GAME_DAY, title = "The PA announcer and the radio call",
+        summary = "Hear every snap the way the stadium and the radio call it.", forRole = "Everyone",
+        pages = listOf(
+            ClinicPage(
+                "The stadium PA",
+                listOf(
+                    "After each snap, the home team's PA announcer reads the result under the field: who carried it, the gain, and the next down.",
+                    "The PA works for the home team. Its first downs, touchdowns, sacks and takeaways get the big call, and the visitors get a flat one. At a neutral site, the PA stays neutral.",
+                    "Many schools have their real traditions: Penn State's \"FIRST DOWN... PENN STATE!\", Utah's \"Third down for what?\", Iowa's wave after the first quarter, Wisconsin's \"Jump Around\" before the fourth, Texas firing Smokey the Cannon after a score.",
+                ),
+            ),
+            ClinicPage(
+                "The radio call",
+                listOf(
+                    "The radio call is your own school's network, so it cheers for you: a big \"TOUCHDOWN!\" for your scores and a groan for theirs. Every few snaps it gives the score and the clock.",
+                    "The booth only talks after a play ends, so it never gives a result away early. It changes nothing in the game.",
+                ),
+            ),
+            ClinicPage(
+                "Settings",
+                listOf(
+                    "Under \"Sound and vibration\" on the title screen or the Career tab, turn the PA and the radio call on or off.",
+                    "\"Read aloud\" has your phone's built-in voice say the PA or the radio call out loud. It works offline. Pick one, since two voices at once would talk over each other.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You're the road team and score a touchdown. How does the stadium PA call it?",
+                listOf("With the big home call and a chant", "Flat: \"Touchdown,\" and your school's name", "It says nothing"), 1,
+                "The PA works for the home team. Your own radio network gives you the big call instead.",
+            ),
+        ),
+    )
+
     private val facilities = ClinicLesson(
         id = "facilities", chapter = ClinicChapter.PROGRAM, title = "Facilities",
         summary = "Five buildings that quietly win games.", forRole = "HC",
@@ -1747,6 +1784,53 @@ object ClinicLessons {
                 "The committee proposes a rule you don't like. What can you do?",
                 listOf("Nothing", "Veto it before the season starts", "Only change it in exhibition games"), 1,
                 "Your veto keeps the old rule for your career.",
+            ),
+        ),
+    )
+
+    private val retirement = ClinicLesson(
+        id = "retirement", chapter = ClinicChapter.PROGRAM, title = "Retirement and your yearbook",
+        summary = "A farewell season, retiring on the spot, and the career yearbook.",
+        pages = listOf(
+            ClinicPage(
+                "Going out on your terms",
+                listOf(
+                    "You decide when your career ends. On the Career tab (also at the season review and in the offseason) you can announce a farewell season or retire on the spot.",
+                    "Retiring is for good: there is no second career. The save leaves your five slots and moves to the Retired section on the title screen.",
+                ),
+                Table(listOf(
+                    "Farewell season" to "Announce during the season (this one is your last) or between seasons (next one is).",
+                    "Retire now" to "Only between seasons: at the season review or in the offseason.",
+                    "Fired" to "Take a new job, or retire instead.",
+                )),
+            ),
+            ClinicPage(
+                "The farewell tour",
+                listOf(
+                    "Your players rally around you: team chemistry goes up when you announce it.",
+                    "Recruits shy away from a coach on his way out. The interest you build counts 30% less as head coach, 15% less as a coordinator.",
+                    "Nobody fires you and nobody offers you a job. Road crowds salute you and your last home game gets a send-off. After the season review, you retire.",
+                ),
+            ),
+            ClinicPage(
+                "Your yearbook",
+                listOf(
+                    "Retiring writes a yearbook: every season and stop, titles, your coaching awards, the players you sent to the NFL, records set on your watch, trophies, rivals and your starred plays.",
+                    "It also gives the College Football Hall of Fame verdict using the real coaching rule: 10 seasons and 100 games as head coach with a .600 winning percentage.",
+                    "Save it as a web page to keep or print, or back up the retired career to a file. Restoring that file puts it back in the Retired section.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "What happens to recruiting during your farewell season?",
+                listOf("Nothing changes", "Recruits shy away from you", "Recruits flock to you"), 1,
+                "Recruits want a coach who'll be there. The interest you build counts less in your farewell season.",
+            ),
+            ClinicQuestion(
+                "Who can the College Football Hall of Fame induct as a coach?",
+                listOf("Any coordinator with a title", "Head coaches with 10 seasons, 100 games and a .600 record", "Anyone with 100 wins"), 1,
+                "That's the real rule. Coordinators make it only through their players.",
             ),
         ),
     )

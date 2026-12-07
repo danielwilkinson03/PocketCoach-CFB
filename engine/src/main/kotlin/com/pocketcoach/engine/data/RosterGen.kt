@@ -235,9 +235,14 @@ object RosterGen {
      * next season's roster always agree.
      */
     private fun leavesEarly(a: Aged, baseSeasonOffset: Int): Boolean {
-        val p = a.p
+        val chance = earlyEntryChance(a.p)
+        return chance > 0 && Random(mix(a.key, baseSeasonOffset * 13L + 977)).nextDouble() < chance
+    }
+
+    /** How likely a junior is to leave early for the NFL draft, from how he grades against the usual draft bar. */
+    fun earlyEntryChance(p: Player): Double {
         val grade = p.overall + (p.potential - p.overall).coerceAtLeast(0) * 0.2 - (NFL_BAR[p.position] ?: 99)
-        val chance = when {
+        return when {
             grade >= 3 -> 0.95
             grade >= 1 -> 0.8
             grade >= -1 -> 0.5
@@ -245,7 +250,6 @@ object RosterGen {
             grade >= -5 -> 0.08
             else -> 0.0
         }
-        return chance > 0 && Random(mix(a.key, baseSeasonOffset * 13L + 977)).nextDouble() < chance
     }
 
     /** Most freshmen a computer program signs in one class. */
@@ -366,7 +370,7 @@ object RosterGen {
         Position.S -> 2
     }
 
-    private fun player(id: Int, pos: Position, t: Int, year: ClassYear, state: String, rng: Random): Player {
+    fun player(id: Int, pos: Position, t: Int, year: ClassYear, state: String, rng: Random): Player {
         fun r(center: Int, spread: Int = 6) = (center + rng.nextInt(-spread, spread + 1)).coerceIn(15, 99)
         val hi = t + 4
         val mid = t - 2

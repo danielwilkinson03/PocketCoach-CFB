@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, rulesCommittee, nflDraft, honors,
+            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, nilPortal, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
         )
     }
 
@@ -164,7 +164,7 @@ object ClinicLessons {
                 listOf(
                     "Both clocks run in real time. The play clock ticks while you choose, and the game clock keeps running when college rules say it would.",
                     "If the play clock hits zero it's a delay of game. Your phone pulses like a heartbeat in the last 5 seconds.",
-                    "Pick fast to save clock when you're behind. Use Milk clock tempo to burn it when you're ahead.",
+                    "Pick fast to save clock when you're behind. Use Snap at :03 to burn it when you're ahead.",
                 ),
             ),
             ClinicPage(
@@ -186,29 +186,59 @@ object ClinicLessons {
         quiz = listOf(
             ClinicQuestion(
                 "You're up 4 with three minutes left. Which tempo helps most?",
-                listOf("Hurry-up", "Normal", "Milk clock"),
-                2, "Milk clock lets the play clock run down before the snap, so the game clock burns while you hold the lead.",
+                listOf("No-huddle", "Huddle", "Snap at :03"),
+                2, "Snap at :03 lets the play clock run down to 3 seconds before the snap, so the game clock burns while you hold the lead.",
             ),
         ),
     )
 
     private val clockManagement = ClinicLesson(
         id = "clock_management", chapter = ClinicChapter.GAME_DAY, title = "Managing the clock",
-        summary = "Kneel, spike, run it down, hurry-up and the college clock rules.",
+        summary = "The clock menu: spikes, timeouts, snap at :03, sideline plans, delays and the college clock rules.",
         pages = listOf(
             ClinicPage(
-                "The clock tools",
+                "The clock menu",
                 listOf(
-                    "Above the play picker you'll see the clock tools that make sense right now.",
+                    "Above the play picker is the CLOCK row. Swipe it sideways: only the tools that are legal right now show up, so it stays short.",
                     "Kneel: the quarterback takes a knee and loses a yard. With the clock running, the play clock runs all the way down first, and the clock keeps running after it.",
                     "Spike: a quick snap thrown into the ground. It stops the clock but costs you a down, so it's never offered on 4th down.",
                 ),
                 Table(listOf(
-                    "Kneel" to "About 40 seconds off a running clock, clock keeps running",
                     "Spike" to "A few seconds, clock stops, lose a down",
-                    "Run to :03 + TO" to "Head coach: burn the clock to 0:03, then timeout",
+                    "Fake spike" to "Look like a spike, then throw. Works best the first time",
+                    "Timeout" to "Head coach: stop the clock now (also saves a delay of game)",
+                    "Play clock :03 + TO" to "Head coach: burn the play clock, then timeout",
+                    "Run to :03 + TO" to "Head coach: burn the game clock to 0:03, then timeout",
+                    "Kneel" to "About 40 seconds off a running clock, clock keeps running",
+                    "Take delay (−5)" to "Burn the whole play clock on purpose for 5 yards",
                     "Kick field goal" to "Head coach: any down, last 40 seconds of a half or overtime",
                 )),
+            ),
+            ClinicPage(
+                "When to snap",
+                listOf(
+                    "The SNAP row in the play picker sets your tempo, and it sticks from play to play until you change it.",
+                    "No-huddle: hurry to the line and snap, so little clock runs. Huddle: the normal pace. Snap at :03: huddle, then let the play clock run down to 3 seconds before the snap. That burns about 37 seconds of a running clock.",
+                    "Snapping at :03 instead of :00 leaves room for a late substitution or a quick timeout without risking a delay of game.",
+                ),
+            ),
+            ClinicPage(
+                "Get out or stay in bounds",
+                listOf(
+                    "The BALL CARRIER row tells runners and receivers what to do at the sideline. Auto does what a smart player would: get out when you're behind late, stay in when you're ahead late.",
+                    "Get out: step out of bounds whenever it's close. In the last two minutes of a half that stops the clock until the snap. Earlier, the clock starts again when the ball is ready, so it saves only a few seconds.",
+                    "Stay in: cut back inside so the clock keeps running. It usually costs a yard.",
+                    "Your choice lasts for the drive and goes back to Auto when your offense next takes the field. Computer coaches make the same choices.",
+                ),
+            ),
+            ClinicPage(
+                "Delay of game on purpose",
+                listOf(
+                    "Ahead late, a coach sometimes lets the play clock run out on purpose. The whole play clock comes off the game clock and you back up 5 yards.",
+                    "Before the two-minute timeout the clock starts again when the ball is ready. On 4th down in punt formation it starts on the snap, so there it's mostly about giving your punter room so the ball doesn't bounce into the end zone.",
+                    "After the two-minute timeout it rarely helps: the defense can take a 10-second runoff, or have the clock start on the snap instead.",
+                    "As head coach, you'll find Take a delay first on the 4th-down card. You can take one delay a down.",
+                ),
             ),
             ClinicPage(
                 "One last play",
@@ -226,10 +256,10 @@ object ClinicLessons {
                 ),
             ),
             ClinicPage(
-                "Hurry-up stays on",
+                "No-huddle stays on",
                 listOf(
-                    "The tempo you pick sticks from snap to snap, even after a change of possession, until you change it. Turn on Hurry-up for a two-minute drill and it stays on.",
-                    "Hurry-up gets you to the line fast, so less clock runs before the snap. Milk clock lets the play clock run down to burn time.",
+                    "The tempo you pick sticks from snap to snap, even after a change of possession, until you change it. Turn on No-huddle for a two-minute drill and it stays on.",
+                    "No-huddle gets you to the line fast, so less clock runs before the snap. Snap at :03 lets the play clock run down to burn time.",
                 ),
             ),
             ClinicPage(
@@ -238,7 +268,7 @@ object ClinicLessons {
                     "The clock stops at 2:00 of each half for the two-minute timeout.",
                     "Before that, a first down doesn't stop the clock. In the last two minutes, the clock stops to move the chains and starts again when the ball is ready, with a 25-second play clock. That's why teams spike after a first down.",
                     "Incompletions stop the clock until the next snap. Running out of bounds does too in the last two minutes; earlier, the clock starts again when the ball is ready.",
-                    "10-second runoff: if the offense jumps early or runs out the play clock with the clock running in the last minute of a half, 10 seconds come off the clock (unless the defense is behind late). A computer offense may burn a timeout to save the time.",
+                    "10-second runoff: if the offense jumps early or runs out the play clock with the clock running after the two-minute timeout, 10 seconds come off the clock (unless the defense is behind late, when it has the clock start on the snap instead). A computer offense may burn a timeout to save the time.",
                 ),
             ),
         ),
@@ -250,8 +280,13 @@ object ClinicLessons {
             ),
             ClinicQuestion(
                 "You just got a first down with 45 seconds left and no timeouts. How do you stop the clock?",
-                listOf("Kneel", "Spike it", "Call Milk clock"), 1,
+                listOf("Kneel", "Spike it", "Call Snap at :03"), 1,
                 "A spike stops the clock for the cost of a down. In the last two minutes the clock restarts on the ready signal after a first down, so you have to stop it yourself.",
+            ),
+            ClinicQuestion(
+                "Up 6 with 4 minutes left, you call a quick out. What should the ball carrier do at the sideline?",
+                listOf("Get out of bounds", "Stay in bounds", "It doesn't matter"), 1,
+                "Ahead late, you want the clock running. Staying in bounds costs about a yard but keeps the clock moving.",
             ),
         ),
     )
@@ -867,6 +902,7 @@ object ClinicLessons {
                 listOf(
                     "Each scenario drops you into a late-game spot: the real score, clock, ball, down and timeouts. You call every snap.",
                     "Win the game to beat it. The list remembers what you've beaten. Watch the clock: timeouts, hurry-up tempo and passes to the sideline stop or save time.",
+                    "Hold the lead is an All-American test: up 3 against a better team with no timeouts of your own. Keep everything in front of you; a field goal only sends it to overtime.",
                 ),
                 Table(listOf(
                     "Rookie / Pro" to "Fair fights you should win with smart calls.",
@@ -894,6 +930,7 @@ object ClinicLessons {
                     "Historic moments drop you into famous college games at the exact real spot: score, clock, ball, down and timeouts, taken from the real play-by-play.",
                     "The players who played that day are on the field. Linemen and others the box score doesn't list are filled in around them.",
                     "After the final whistle you'll see what really happened on that drive, play by play.",
+                    "There are 40 moments, from 2005 to the 2025 title game, listed oldest first. In some you need a score; in others you're on defense and must stop the real drive, or you're ahead and must run out the clock.",
                 ),
             ),
             ClinicPage(
@@ -1148,6 +1185,61 @@ object ClinicLessons {
         ),
     )
 
+    private val bigGames = ClinicLesson(
+        id = "big_game_atmosphere", chapter = ClinicChapter.WEEK, title = "Big games: the show, prime time, blackouts, homecoming",
+        summary = "Some Saturdays the whole stadium shows up early.",
+        pages = listOf(
+            ClinicPage(
+                "Saturday Countdown comes to town",
+                listOf(
+                    "Every week the Saturday Countdown show broadcasts live from the campus of the biggest game: two ranked teams, a rivalry, a playoff game. The pick is announced in the news at the start of the week and never changes.",
+                    "When the show is on a campus, the home crowd is louder. If both teams are ranked (or it's a rivalry) the network moves the kickoff to prime time, and night games are louder still.",
+                    "Win on the show's stage and your hot seat cools a little and the locker room gets a lift.",
+                ),
+            ),
+            ClinicPage(
+                "Blackouts and color-outs",
+                listOf(
+                    "Each school asks its fans to wear one color for one home game a season: a Blackout, a Whiteout, an Orange-out, depending on the school's colors. It's usually the biggest home game on the schedule.",
+                    "As head coach you can move your school's color-out to a different home game once a season, from the week card.",
+                    "A color-out makes the home crowd louder, so on the road expect more false starts and use the silent count.",
+                ),
+            ),
+            ClinicPage(
+                "Homecoming",
+                listOf(
+                    "Every school has one homecoming game, usually a mid-season conference game against a team it expects to beat.",
+                    "The crowd is a little louder. Win your homecoming game and the alumni give to the facilities fund; lose it and your hot seat warms a little.",
+                ),
+            ),
+            ClinicPage(
+                "Recruits notice",
+                listOf(
+                    "An official visit during a home game counts for more when the stadium is rocking: the show on campus, a color-out, prime time and homecoming all help.",
+                    "Stadium upgrades from the Facilities screen make your home crowd louder every week, on top of all of this.",
+                ),
+                Table(listOf(
+                    "Show on campus" to "Louder crowd, visits count about 10% more",
+                    "Color-out" to "Louder crowd, visits about 6% more",
+                    "Prime time" to "Night-game crowd, visits about 4% more",
+                    "Homecoming" to "A bit louder, alumni donation after a win",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You're the head coach. How often can you move your school's blackout to another home game?",
+                listOf("Every week", "Once a season", "Never"), 1,
+                "The athletic department lets the head coach move the color-out once a season.",
+            ),
+            ClinicQuestion(
+                "When is the best week to bring a recruit on an official visit?",
+                listOf("A road game", "A home game with the show on campus", "A bye week"), 1,
+                "A packed, loud home stadium sells the school, and the national show on campus helps most.",
+            ),
+        ),
+    )
+
     private val titleRace = ClinicLesson(
         id = "title_race_tiebreakers", chapter = ClinicChapter.WEEK, title = "Standings, tiebreakers and the playoff",
         summary = "How the title game and the playoff field are picked.",
@@ -1302,6 +1394,53 @@ object ClinicLessons {
                 "What makes job offers better?",
                 listOf("Reputation", "Simming every game", "A bigger NIL budget"), 0,
                 "Schools make offers based on your reputation compared to their prestige.",
+            ),
+        ),
+    )
+
+    private val contracts = ClinicLesson(
+        id = "contracts", chapter = ClinicChapter.PROGRAM, title = "Contracts and buyouts",
+        summary = "Salary, years, extensions, negotiating and buyouts.",
+        pages = listOf(
+            ClinicPage(
+                "Your deal",
+                listOf(
+                    "Every job comes with a contract: a yearly salary, a number of years and two buyouts. Pay follows the real market: a top head coach makes over \$10 million a year, a typical Power 4 head coach \$4 to 7 million, a Group of 5 head coach about \$1 to 2 million. Coordinators make far less.",
+                    "Your reputation raises what schools will pay. See your deal and career earnings on the Career tab.",
+                ),
+                Table(listOf(
+                    "If you're fired" to "The school pays the guaranteed share of what's left on your deal.",
+                    "If you leave" to "You owe your school a buyout. It shrinks as the years run down.",
+                    "Contract runs out" to "The school renews it or lets you go. A hot seat means you go.",
+                )),
+            ),
+            ClinicPage(
+                "Extensions and leverage",
+                listOf(
+                    "After a strong season, or with a deal about to run out, your school may offer an extension with a raise. You choose on the Coaching carousel whether to sign it when you stay.",
+                    "When a bigger school calls, your school may come close to matching the offer to keep you.",
+                    "Years of guaranteed money also buy a little patience: firing a coach with a big buyout is expensive, so the boss waits a bit longer.",
+                ),
+            ),
+            ClinicPage(
+                "Negotiating a new job",
+                listOf(
+                    "You get one try at talks on each job offer: ask for more money, more security (an extra year, more guaranteed) or both.",
+                    "Your leverage is your reputation compared to the job, plus other offers in hand. The school may say yes, meet you halfway or hold firm. Ask for everything with little leverage and it may pull the offer.",
+                    "A school stepping up to hire you pays your old buyout. Take a smaller job and you pay it yourself.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You leave for a bigger school with three years left on your deal. Who usually pays your buyout?",
+                listOf("You do", "The school hiring you", "Nobody"), 1,
+                "A school stepping up to hire you pays the buyout. Only when you take a smaller job do you pay it yourself.",
+            ),
+            ClinicQuestion(
+                "When does asking for everything carry the most risk?",
+                listOf("With several other offers in hand", "When you have little leverage", "Never"), 1,
+                "With little leverage the school may decide you're asking too much and pull the offer.",
             ),
         ),
     )

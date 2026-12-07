@@ -542,6 +542,37 @@ object AiCoach {
     enum class ClockPlay { KNEEL, SPIKE }
 
     /**
+     * What the offense's ball carriers do at the sideline: get out of bounds when behind (or tied) in the last two
+     * minutes of a half, or driving for points before halftime; stay in bounds to keep the clock running when
+     * ahead in the last five minutes of the game. [Sideline.AUTO] (neither) otherwise.
+     */
+    fun sideline(g: GameSim): Sideline {
+        if (g.overtime > 0) return Sideline.AUTO
+        val diff = g.score(g.possession) - g.score(g.possession.other())
+        val twoMin = (g.quarter == 2 || g.quarter == 4) && g.clock <= GameSim.TWO_MINUTE_MARK
+        return when {
+            twoMin && (diff <= 0 || (g.quarter == 2 && drivingForPoints(g))) -> Sideline.GET_OUT
+            g.quarter == 4 && diff > 0 && g.clock <= 300 -> Sideline.STAY_IN
+            else -> Sideline.AUTO
+        }
+    }
+
+    /** A computer offense about to spike sometimes fakes it and throws instead: rarely, and only once a game. */
+    fun wantsFakeSpike(g: GameSim, seen: Int, rng: kotlin.random.Random): Boolean =
+        seen == 0 && g.down == 1 && rng.nextDouble() < 0.12
+
+    /**
+     * Ahead in the 4th quarter and punting from near midfield with the clock running: take a delay of game on
+     * purpose. It runs off the play clock and backs the punter up 5 yards, so the punt is less likely to reach
+     * the end zone for a touchback.
+     */
+    fun delayBeforePunt(g: GameSim): Boolean {
+        if (g.overtime > 0 || g.quarter != 4 || !g.clockRunning || g.down != 4) return false
+        val diff = g.score(g.possession) - g.score(g.possession.other())
+        return diff > 0 && g.ballOn in 45..70 && g.clock > 30
+    }
+
+    /**
      * Game clock that kneeling on every down left can burn: two seconds a kneel, plus the play clock running
      * before each snap ([firstGap] before this one, 0 when the clock is stopped) unless a clock stoppage takes it
      * away. [stops]: the defense's timeouts plus the two-minute timeout; assume they stop the longest waits.

@@ -22,7 +22,7 @@ class HistoricTest {
 
     @Test
     fun everyMomentLoadsWithItsRealSituationAndPlayers() {
-        assertTrue(Historic.games.size >= 10, "games ${Historic.games.size}")
+        assertTrue(Historic.games.size >= 40, "games ${Historic.games.size}")
         for (g in Historic.games) {
             assertTrue(pack.teams.any { it.id == g.homeId } && pack.teams.any { it.id == g.awayId }, "${g.id} teams in pack")
             val sim = Exhibition.start(pack, cfg(g.id))

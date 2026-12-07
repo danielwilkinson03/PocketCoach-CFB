@@ -4,7 +4,7 @@ What the current test build includes, what is simplified or stubbed, and what co
 Update this file whenever a feature lands or a stub is replaced.
 
 ## Special teams calls (December 2026)
-- As head coach you set the return before every punt and kickoff (return left, middle or right, fair catch, punt block on punts, hands team on kickoffs), pick a pooch or coffin-corner punt past midfield, and can ice the other team's kicker before a big kick. Computer coaches do all of these too. Blocked and muffed punts, roughing the kicker and return touchdowns can happen. Rules version 15 (half-finished games restart). Clinic lesson "Special teams calls".
+- As head coach you set the return before every punt and kickoff (return left, middle or right, fair catch, punt block on punts, hands team on kickoffs), pick a pooch or coffin-corner punt past midfield, and can ice the other team's kicker before a big kick. Computer coaches do all of these too. Blocked and muffed punts, roughing the kicker and return touchdowns can happen. Rules version 16 (half-finished games restart). Clinic lesson "Special teams calls".
 
 ## Five seasons to play five (December 2026)
 - **Real 2026 eligibility**: the NCAA's June 2026 rule. Every player gets five seasons; there are no redshirts or hardship waivers. Seniors in their fourth season can turn pro, come back for a fifth season ("5th" on the roster) or move on; starters usually come back. Computer teams follow the same rule, so fifth-year seniors appear nationwide.

@@ -373,7 +373,7 @@ fake or onside kick as a special play.
     the make rate. Computer coaches ice big kicks about half the time.
   - Tuned to real FBS: about 4.3 punts a team a game, 37% returned, 0.7%
     blocked, about 1% of returns for touchdowns, net about 37 yards, kickoff
-    returns to about the 27 (`SpecialTeamsTest`). Rules version 15.
+    returns to about the 27 (`SpecialTeamsTest`). Rules version 16.
 
 ## Trick plays (built, December 2026)
 Daniel approved "multiple fakes and trick plays, also in create-a-play".

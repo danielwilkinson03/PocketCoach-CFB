@@ -68,7 +68,9 @@ object SaveCodec {
         // Empty in old saves: it is built the first time it is needed from the same rosters the old rules made,
         // so every computer team looks exactly as it did before the update.
         { it },
-        // 16 -> 17: the playoff selection committee's weekly rankings ("committee" starts empty; a season in progress
+        // 16 -> 17: weekly film grades for your players ("film" starts empty and fills in from the next game).
+        { it },
+        // 17 -> 18: the playoff selection committee's weekly rankings ("committee" starts empty; a season in progress
         // gets its first committee ranking at the next release week, and the playoff is picked from the final one).
         { it },
     )

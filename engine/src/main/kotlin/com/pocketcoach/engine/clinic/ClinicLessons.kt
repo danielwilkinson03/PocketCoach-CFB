@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, committee, recruiting, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
+            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, committee, recruiting, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
         )
     }
 
@@ -1049,6 +1049,49 @@ object ClinicLessons {
                 "You practice Hard every day all season. How much faster do your players grow than a rival's?",
                 listOf("Twice as fast or more", "Up to about 40% faster", "No faster at all"), 1,
                 "Practice gives a modest edge. Every team grows during the season, and most growth comes in the offseason.",
+            ),
+        ),
+    )
+
+    private val filmGrades = ClinicLesson(
+        id = "film_grades", chapter = ClinicChapter.WEEK, title = "Film grades",
+        summary = "Every player gets a 0-100 grade from the game film. Use it to set your depth chart.",
+        pages = listOf(
+            ClinicPage(
+                "Grading the tape",
+                listOf(
+                    "After every game your staff grade the film snap by snap, like a real college staff. Each player gets credit or blame for his own job on each play: a block that held or got beaten, a route won, a throw on target, a tackle made, a pass broken up, a penalty.",
+                    "A player who barely played (fewer than 6 snaps) isn't graded that week. Kickers and punters are graded on every kick.",
+                ),
+                Table(listOf(
+                    "90+" to "Elite game",
+                    "80s" to "Very good",
+                    "70s" to "Good",
+                    "60s" to "An average day's work",
+                    "50s" to "Below average",
+                    "Under 50" to "A rough day",
+                )),
+            ),
+            ClinicPage(
+                "Season grade and trend",
+                listOf(
+                    "The season grade averages every game, counting each by how many snaps he played. The trend arrow compares his last two games with the rest of the season.",
+                    "Ratings say what a player can do. Film grades say what he actually did. A higher-rated starter can still lose his spot to a backup who keeps winning on tape.",
+                ),
+            ),
+            ClinicPage(
+                "Using it on the depth chart",
+                listOf(
+                    "Open Film grades from the Team tab, or the Film button on the depth chart. The depth chart shows each player's season grade, and the starter-versus-backup comparison adds a Film grade row.",
+                    "Once a backup has been graded in two games and beats a starter by 8 or more, the staff flag it. They also flag a starter in a slump. The call is still yours.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your starting linebacker is rated 78 and grades 58 on the season. His backup is rated 74 and grades 69 over three games. What does the film say?",
+                listOf("Ratings win, keep the starter", "The backup is outplaying him on tape", "Grades only matter for quarterbacks"), 1,
+                "The backup is beating him by 11 on film. Ratings are what a player can do; grades are what he did. You decide whether to make the switch.",
             ),
         ),
     )

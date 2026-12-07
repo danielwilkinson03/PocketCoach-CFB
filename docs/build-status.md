@@ -8,8 +8,14 @@ Update this file whenever a feature lands or a stub is replaced.
 - Fans judge each result against the pregame win chance (upset wins thrill, losses as a big favorite sting; rivalry games count 1.5x; bigger jobs have harsher fans; bowl and playoff losses count half). The poll (ranked, top 10, No. 1, dropping out), podium quotes, coordinator hires and firings, and recruiting commitments and flips move it too. The mood cools 6% of the way back to normal each week, and is harder to push further near the top or bottom.
 - **Hot seat**: below 35 adds +1 a week, below 25 adds +2, 80 and up takes 1 off; at season end the fans' verdict moves it up to 3 more. Small on purpose: it never decides a job on its own.
 - **Fan feed**: posts from each school's eight fictional regulars (the die-hard, the student, the alum, the doomer, the optimist, the stats nerd, the booster, the old-timer), rival fans after rivalry games and upsets, an insider account for hires, and recruits announcing commitments and transfers. Filters: All, Fans, Recruits, Rivals.
-- A new job starts a new fan base. New coach's clinic lesson "Fan pulse". Save format version 17 (older saves start with neutral fans and an empty feed).
+- A new job starts a new fan base. New coach's clinic lesson "Fan pulse". Save format version 18 (older saves start with neutral fans and an empty feed).
 - Not built: fan mood doesn't change crowd size or noise yet (a natural fit for ticket sales and attendance).
+
+## Film grades (December 2026)
+- **Weekly 0-100 film grades** for every player on your team after each game, graded snap by snap from the play itself (blocks, routes, throws, tackles, coverage, penalties). Season grade, trend, and game-by-game grades on the player page.
+- **Film grades screen** (Team tab, or Film on the depth chart): what the film says about the depth chart (a backup outgrading a starter, a starter in a slump), best and worst of the last game, every position's last, season and trend. The depth chart shows each player's season grade and adds a Film grade row to the starter-vs-backup comparison. The final score screen lists the top and bottom grades.
+- New coach's clinic lesson "Film grades". Save format version 17 (older saves start with an empty film room).
+- Simplified: only your own team is graded; two-point tries and kick returns aren't graded; grades advise but don't change the staff's Auto-fill.
 
 ## Early enrollees (December 2026)
 - About half of a big program's high school signees (5-stars and QBs most, small schools least) sign in December and enroll in January. They grow about 2 overall in winter and spring plus the spring practice focus, and star in the spring game news. Summer arrivals get no head start; winter transfers get the spring focus.

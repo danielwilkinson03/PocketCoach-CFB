@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -1403,6 +1403,50 @@ object ClinicLessons {
                 "What happens to your hot seat when you lose a rivalry game?",
                 listOf("Nothing extra", "It heats up more than a normal loss", "It cools down"), 1,
                 "Fans and boosters care most about the rival. A rivalry loss adds extra heat; a win takes some off.",
+            ),
+        ),
+    )
+
+    private val rivalryWeek = ClinicLesson(
+        id = "rivalry_week", chapter = ClinicChapter.WEEK, title = "Rivalry week: the countdown and hate week",
+        summary = "The buildup to the game your fans care about most.",
+        pages = listOf(
+            ClinicPage(
+                "The countdown",
+                listOf(
+                    "All season the Week screen counts down the days to your next rivalry game. Tap it for the series: first meeting, current and longest streaks, the biggest win, your own record against them, and the past meetings.",
+                    "The past meetings are real: the last ten games of each series before 2026 (from ESPN), then every game you play.",
+                ),
+            ),
+            ClinicPage(
+                "Hate week",
+                listOf(
+                    "The week of the game the news runs a hate-week story, the preview show does a rivalry segment with the recent results, and the press conference after your last game always asks about the rival.",
+                    "The talk is built from the real series and this season: who is on a streak, who holds the trophy, last year's score, rankings and the conference race.",
+                ),
+            ),
+            ClinicPage(
+                "How you handle the week",
+                listOf(
+                    "Pick one approach before kickoff on the hate-week card. Once the game starts the choice is locked. If you skip it, it's business as usual.",
+                ),
+                Table(listOf(
+                    "Embrace the hate" to "Your team plays with extra fire. A win cools your seat more; a loss heats it more",
+                    "Business as usual" to "No edge. A loss stings less with fans and boosters",
+                    "Bring back the legends" to "Team chemistry up now, recruits on your board warm up",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You chose \"Embrace the hate\" and lost. What happens?",
+                listOf("Nothing extra", "Your hot seat heats up more than after a normal rivalry loss", "You lose the trophy forever"), 1,
+                "Embracing the hate raises the stakes both ways: more fire on Saturday, more heat if you lose.",
+            ),
+            ClinicQuestion(
+                "When can you change your hate-week approach?",
+                listOf("Any time during the game", "Never; one pick before kickoff", "After the game"), 1,
+                "You pick once during rivalry week, and kickoff locks it in.",
             ),
         ),
     )

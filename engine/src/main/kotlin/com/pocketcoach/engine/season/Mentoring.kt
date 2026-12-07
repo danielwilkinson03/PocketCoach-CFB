@@ -143,7 +143,7 @@ object Mentoring {
             if (best == null || extra > best.third || (extra == best.third && pr.mentee.potential > best.first.potential)) best = Triple(pr.mentee, m, extra)
         }
         best?.let { (fr, m, _) ->
-            c.news.add(0, "Mentoring: ${fr.position.label} ${fr.name} grew up fast learning from ${m.year.label} ${m.name}.")
+            c.news.add(0, endSentence("Mentoring: ${fr.position.label} ${fr.name} grew up fast learning from ${m.year.label} ${m.name}"))
         }
         // Pairs start over each year: last year's freshmen are sophomores now.
         c.mentorPicks.clear()

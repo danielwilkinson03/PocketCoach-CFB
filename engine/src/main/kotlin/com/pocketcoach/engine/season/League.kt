@@ -364,12 +364,13 @@ object League {
         // Stars for players outside the national pool: the pool already holds the country's 5-stars and a share of
         // its 4-stars, so the best of the rest are 4-stars, then 3-stars, then 2-stars.
         val allFill = pending.flatMap { it.fill }.sortedByDescending { grade(it) }
-        val fillFours = (380 - (st?.prospects?.count { !it.transfer && it.stars == 4 } ?: 150)).coerceAtLeast(100)
+        val fillFours = (380 - (st?.prospects?.count { !it.transfer && it.origin == RecruitOrigin.HIGH_SCHOOL && it.stars == 4 } ?: 150)).coerceAtLeast(100)
         val starOf = java.util.IdentityHashMap<Player, Int>()
         allFill.forEachIndexed { i, p -> starOf[p] = when { i < fillFours -> 4; i < fillFours + 1100 -> 3; else -> 2 } }
         for (p in pending) {
             val prog = lg.programs[p.id]!!
-            val poolPlayers = p.pool.map { it.player.copy(year = ClassYear.FR, id = lg.nextId++, devTraitRevealed = false) }
+            // Junior college signees keep their class (most arrive as juniors); everyone else starts as a freshman.
+            val poolPlayers = p.pool.map { it.player.copy(year = if (it.juco) it.player.year else ClassYear.FR, id = lg.nextId++, devTraitRevealed = false) }
             val fillPlayers = p.fill.map { it.copy(id = lg.nextId++) }
             prog.signees = poolPlayers + fillPlayers
             prog.signeeStars = p.pool.map { it.stars } + p.fill.map { starOf[it] ?: 2 }

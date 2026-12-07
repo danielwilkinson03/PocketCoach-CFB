@@ -69,7 +69,9 @@ object SaveCodec {
         // Empty in old saves: it is built the first time it is needed from the same rosters the old rules made,
         // so every computer team looks exactly as it did before the update.
         { it },
-        // 16 -> 17: position coaches (Career.positionCoaches, positionPool). Empty in old saves; [decode] hires a
+        // 16 -> 17: weekly film grades for your players ("film" starts empty and fills in from the next game).
+        { it },
+        // 17 -> 18: position coaches (Career.positionCoaches, positionPool). Empty in old saves; [decode] hires a
         // staff that fits the budget, so the game keeps going with a typical staff.
         { it },
     )

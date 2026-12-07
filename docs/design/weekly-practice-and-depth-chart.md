@@ -73,7 +73,7 @@ Owner's call (December 2026): captains steady chemistry, with no big penalty and
   - talk to the best unhappy teammate once a week so he plays without the upset penalty that week.
 - Captains call the players-only meeting event.
 - **Injuries never cost leadership**: a hurt captain still counts in full. Nothing about captains is random during the season.
-- Old saves hold their vote the first time they load (save version 24).
+- Old saves hold their vote the first time they load (save version 25).
 
 ## Role limits
 - **Head coach:** controls all four tiles for the whole team.

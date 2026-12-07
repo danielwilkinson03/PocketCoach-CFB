@@ -96,7 +96,7 @@ object FirstWeekGuide {
             "offense_call", GuideSpot.OFFENSE_CALL, "Your first call",
             listOf(
                 "The top bar has the score, the game clock and the play clock. The clocks are paused while you read this; after that, call the play before the play clock hits zero.",
-                "The line above the buttons describes the defense (how many safeties, a blitz look). Tap a concept, like Inside run or Quick pass, then a play card, then the gold CALL button.",
+                "The line above the buttons describes the defense (how many safeties, a blitz look). Tap a concept, like Inside run or Quick pass, then a play card, then the gold CALL button. Both teams line up; change anything you like at the line, then tap SNAP.",
                 "On 1st and 10, an inside run or a quick pass is a safe start.",
             ),
         ),
@@ -104,7 +104,7 @@ object FirstWeekGuide {
             "defense_call", GuideSpot.DEFENSE_CALL, "Calling the defense",
             listOf(
                 "The clocks are paused while you read this. Look at the offense's formation and the down and distance.",
-                "Tap a concept (like Base zone or Blitz), then a defense card, then the gold CALL button. Against a long distance, play coverage; on short yardage, Run stuff crowds the line.",
+                "Tap a concept (like Base zone or Blitz), then a defense card, then the gold CALL button, then SET when your defense is ready. Against a long distance, play coverage; on short yardage, Run stuff crowds the line.",
             ),
         ),
         GuideTip(

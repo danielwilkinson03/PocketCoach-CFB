@@ -22,11 +22,11 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
 object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
+            welcome, savesSettings, gameDay, callingPlays, atTheLine, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, tickets, media, career, contracts, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, tickets, media, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -73,7 +73,7 @@ object ClinicLessons {
                     "Head coaches are also judged on the rivalry game. Coordinators are judged on wins and their own unit's points.",
                     "Results move the hot seat meter on the Week screen. Losing as a big favorite hurts most, an upset win helps most, and big jobs react harder.",
                     "Miss your goals two years running and you can be fired (three at a rebuilding job on Normal). Your first season at a new job is a honeymoon unless firing is set to Ruthless.",
-                    "If you're fired you must move on: at least three smaller programs make offers, and if you don't pick one you take the first.",
+                    "If you're fired you must move on: at least three smaller programs call. One offers outright, the rest want an interview first, and if you don't pick a job you take the first offer.",
                 ),
             ),
         ),
@@ -377,7 +377,7 @@ object ClinicLessons {
                 "Flip, tempo, call",
                 listOf(
                     "Flip mirrors the plays to the other side (every card on the screen at once), for example to attack a corner who cheats inside.",
-                    "Pick a tempo, then tap the gold CALL button, which names the play you selected. The dots you watch are the real result, player by player.",
+                    "Pick a tempo, then tap the gold CALL button, which names the play you selected. Both teams line up, and you snap the ball from the line (see At the line). The dots you watch are the real result, player by player.",
                     "Watch them to learn: how close the cover man is when the ball arrives shows how open your receiver really was, and the defender who makes the tackle took his angle from wherever he really was on the field.",
                 ),
                 OffArt("smash", flipped = true),
@@ -394,6 +394,67 @@ object ClinicLessons {
                 listOf("The red one", "The gold one", "The dashed one"),
                 1, "Gold is the first read. Red is a run path; dashed lines on defense are man coverage.",
                 OffArt("stick"),
+            ),
+        ),
+    )
+
+    private val atTheLine = ClinicLesson(
+        id = "at_the_line", chapter = ClinicChapter.GAME_DAY, title = "At the line: audibles and hot routes",
+        summary = "Change the play before the snap, on offense and defense.", forRole = "Everyone",
+        pages = listOf(
+            ClinicPage(
+                "Line up, then snap",
+                listOf(
+                    "When you call a play, both teams line up in formation on the field and your routes are drawn on the grass. Nothing has happened yet: the play clock keeps running until you tap SNAP.",
+                    "Read the defense one more time. Defenses shift after they see your formation, especially once they've learned what you like to run from it.",
+                ),
+            ),
+            ClinicPage(
+                "Audibles and flips",
+                listOf(
+                    "Audible changes the play but keeps the formation, because everyone is already lined up. Check to a pass when they load the box, or to a run when they show two deep safeties.",
+                    "Flip sends the play to the other side, for example away from a blitzing linebacker or toward a corner who cheats inside.",
+                ),
+                Table(listOf(
+                    "8 in the box" to "Audible to a quick pass or play action",
+                    "Two deep safeties" to "Audible to a run",
+                    "Blitz look" to "Hot route, screen or quick pass",
+                )),
+            ),
+            ClinicPage(
+                "Hot routes",
+                listOf(
+                    "Tap a receiver, then a new route. A quick hot route (slant, hitch, quick out, drag, flat) becomes your quarterback's first read and is thrown on time, before a blitz gets home.",
+                    "Stay in and block keeps a back or tight end in to protect. Fade / go attacks a corner pressing with no safety help.",
+                ),
+                OffArt("four_verts"),
+            ),
+            ClinicPage(
+                "Checks on defense",
+                listOf(
+                    "On defense you line up too, and the offense sees your look. A smart quarterback may check out of his play when he sees it. Then you can check to another coverage, send a linebacker or the safety, back out of a blitz, or flip the pressure. Tap SET and they snap.",
+                    "Showing one thing and checking to another is a disguise, but a quarterback can spot a late shift.",
+                ),
+                DefArt("fire_zone"),
+            ),
+            ClinicPage(
+                "Not everyone hears it",
+                listOf(
+                    "Every change at the line can be missed by a player or two, and the play suffers. It happens more in a loud road stadium and with a young quarterback. Two or three changes are riskier than one.",
+                    "The play clock keeps running while you change things, so don't wait too long.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "They show Cover 0: everyone blitzing, no safety. What helps most at the line?",
+                listOf("A deep drop-back pass as called", "A quick hot route like a slant", "Calling a timeout every time"),
+                1, "A quick hot route is thrown before the extra rushers get home, and with no safety the receiver has room to run.",
+            ),
+            ClinicQuestion(
+                "When is an audible most likely to be missed?",
+                listOf("At home with a veteran QB", "On the road in a deafening stadium", "In the first quarter"),
+                1, "Crowd noise makes calls at the line hard to hear, so audibles and hot routes get missed more on the road.",
             ),
         ),
     )
@@ -1283,6 +1344,47 @@ object ClinicLessons {
         ),
     )
 
+    private val jucoInternational = ClinicLesson(
+        id = "juco_international", chapter = ClinicChapter.PROGRAM, title = "JUCO and international recruits",
+        summary = "Ready-now junior college players, Australian punters and raw talent from abroad.",
+        pages = listOf(
+            ClinicPage(
+                "Junior college players",
+                listOf(
+                    "Every class has about 30 junior college (JUCO) prospects. Use the JUCO filter in Find prospects.",
+                    "They are older and more polished than high schoolers with the same stars, so they can fill a hole right away. The catch: less room to grow, and his JUCO seasons count toward the five, so most arrive as juniors with three seasons at most.",
+                    "Every JUCO player wants playing time, and his college film means scouting starts one step in. His NIL deal runs only as long as he can play. If he signs in December, he usually enrolls in January for spring practice.",
+                ),
+            ),
+            ClinicPage(
+                "Australian punters",
+                listOf(
+                    "Many real college punters come from Australia. Each year a punting academy sends about 8 punters and kickers.",
+                    "They are 21 to 26 years old and polished from Australian rules football, but they still arrive as freshmen with all five seasons to play. A cheap way to win the field position battle.",
+                ),
+            ),
+            ClinicPage(
+                "International prospects",
+                listOf(
+                    "About 10 more come from abroad: Canada most often, then NFL academies in Europe, Africa camps and rugby converts. Most are big linemen and tight ends.",
+                    "They are raw today with big upside. With little film against good competition, their rating range is wider until you scout them. Distance from home doesn't matter to them.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "What's the trade-off with a JUCO recruit?",
+                listOf("He can't play his first year", "Ready now, but less growth and fewer seasons", "He never wants NIL money"), 1,
+                "JUCO players help right away, but their JUCO years count toward the five and they have less room to grow.",
+            ),
+            ClinicQuestion(
+                "Why scout an international prospect more?",
+                listOf("His rating range is wider", "He commits faster", "Scouting is free for him"), 0,
+                "Little film means a wider guess until you scout him.",
+            ),
+        ),
+    )
+
     private val earlyEnrollees = ClinicLesson(
         id = "early_enrollees", chapter = ClinicChapter.PROGRAM, title = "Early enrollees",
         summary = "Some signees skip the last semester of high school to start in January.",
@@ -1863,6 +1965,54 @@ object ClinicLessons {
                 "When does asking for everything carry the most risk?",
                 listOf("With several other offers in hand", "When you have little leverage", "Never"), 1,
                 "With little leverage the school may decide you're asking too much and pull the offer.",
+            ),
+        ),
+    )
+
+    private val interviews = ClinicLesson(
+        id = "job_interviews", chapter = ClinicChapter.PROGRAM, title = "Job interviews",
+        summary = "Read the boss, sell your plan and beat the other finalist.",
+        pages = listOf(
+            ClinicPage(
+                "Interview first, offer second",
+                listOf(
+                    "When a school wants you, it brings you in for an interview before it offers. The athletic director runs head coaching interviews; for a coordinator job you sit down with the head coach.",
+                    "Each school has one other finalist. Beat that candidate and the school offers you the job, and contract talks open. Lose and the school hires someone else. There is one interview per school and no retakes.",
+                    "Sometimes a school above your usual range brings you in as a long shot. Only a great interview wins one of those.",
+                    "If you're fired, the smallest school that calls offers outright, so you always have a job to go to.",
+                ),
+            ),
+            ClinicPage(
+                "Your resume and your answers",
+                listOf(
+                    "Before you say a word, your resume counts: your reputation against the job, how your last season went, a firing, and (for a coordinator going for a head job) whether you've ever run a program. The carousel shows where that leaves you, from Front-runner to Long shot.",
+                    "Then you answer four questions: your first year, your staff, recruiting and one more. Each answer sells something: winning now, building for the long run, recruiting, money and donors, or discipline and character.",
+                ),
+                Table(listOf(
+                    "Win-now boss" to "Wants results this year. Hates rebuilding talk.",
+                    "Long-term builder" to "Wants a lasting plan. Hates big promises.",
+                    "Talent first" to "Wants recruiting. Hates talk of money.",
+                    "Business-minded" to "Wants donors and budgets. Hates big NIL spending.",
+                    "Old school" to "Wants discipline and character. Hates talk of money.",
+                )),
+            ),
+            ClinicPage(
+                "Promises follow you",
+                listOf(
+                    "What you promise comes with you. Promise quick wins and you start the new job on a warmer seat. Ask for patience and the boss gives you a little more of it.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "The athletic director is a long-term builder. Which answer helps most?",
+                listOf("\"We win the conference this year.\"", "\"Give me three years and we'll be built to last.\"", "\"Your money goes straight to NIL.\""), 1,
+                "A builder wants a lasting plan and dislikes promises of instant wins.",
+            ),
+            ClinicQuestion(
+                "What happens if you lose an interview?",
+                listOf("You can retake it", "The school hires the other finalist", "You get the job anyway"), 1,
+                "One interview per school: lose it and the school goes with the other finalist.",
             ),
         ),
     )

@@ -7,8 +7,13 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Offseason position changes**: a Position changes button on every offseason step (until spring practice ends) and on player cards. Moves follow real football (corner to safety, safety to linebacker, receiver to corner, tight end to the line, and so on), each a natural move, good fit or big change. The preview shows day-one and fully learned overall, new potential, and where he'd land on the depth chart. Undo until spring ends.
 - **Learning curve**: moved players learn most of the new spot in spring practice (more with a matching spring focus) and the rest in the first weeks of the season. Winning a starting job makes a player happy; losing one makes him upset and likelier to transfer.
 - **Two-way players** (head coach only, one per roster, stars and rare athletes only): on both depth charts, wear down faster, get hurt more often.
-- New coach's clinic lesson "Position changes and two-way players". Save format version 19 (older saves load with nobody moved).
+- New coach's clinic lesson "Position changes and two-way players". Save format version 20 (older saves load with nobody moved).
 - Simplified: computer-run teams don't move players; a two-way player's second position grows at half speed and gets no in-season growth.
+
+## Retirement and retired saves (December 2026)
+- Career tab, season review, carousel and offseason: announce a farewell season or retire between seasons (save version 19, `season/Retirement.kt`).
+- Retiring writes a career yearbook and moves the save into the Retired section on the title screen (`RetiredStore`, `retired/` folder). Yearbook tabs: Story, Seasons, Honors, Players, Rivals, Plays; save as a web page or back up the retired career.
+- Not built: per-season yearbooks inside the career yearbook (a separate thread), a coach name or photo, farewell-tour effects on the game itself (crowd, gifts are news only).
 
 ## Guided first week (December 2026)
 - **First-week tour**: opening New career for the first time starts short tips that walk a new player through picking a job, the week screen, practice, game plan, depth chart, locker room, game day (pick Full game), the first offensive or defensive call and the first result, ending after the first game. One tip per screen, shown as a card over the bottom of the screen; "Got it" or "Skip tour". On game day the clocks stop while a tip is open. Never shown in exhibitions, scenarios or Historic Moments.

@@ -292,6 +292,10 @@ object News {
         post(c, c.week, NewsCategory.RIVALRY, headline, body, listOf(g.homeId, g.awayId).filter { it != "fcs" }, big = g.involves(c.userTeamId))
     }
 
+    /** Rivalry week: the hate-week buildup for your rivalry game (and the heads-up a week before). */
+    fun hateWeek(c: Career, g: ScheduledGame, headline: String, body: String) =
+        post(c, c.week, NewsCategory.RIVALRY, headline, body, listOf(g.homeId, g.awayId).filter { it != "fcs" }, big = true)
+
     /** Saturday Countdown announces where it will broadcast live this week. */
     fun showSite(c: Career, g: ScheduledGame, primeTime: Boolean) {
         if (!once(c, "show:${c.season}:${g.week}")) return
@@ -622,6 +626,19 @@ object News {
 
         // 5. Your game.
         if (userGame != null && userGame !== gotw) segs += gameSegment(c, userGame, ranks, "Spotlight: ${c.userTeam.school}", "YOUR GAME", rng, user = true)
+
+        // 5b. Hate week: your rivalry game's history, past meetings and the week's talk.
+        RivalryWeek.thisWeek(c)?.let { cd -> RivalryWeek.buildup(c, cd) }?.let { b ->
+            val opp = b.countdown.opponentId
+            segs += ShowSegment("Hate week: ${b.name}", "RIVALRY", buildList {
+                add(ShowLine(Analyst.HOST, "It's rivalry week for ${teamName(c, c.userTeamId)}. The ${b.name} against ${teamName(c, opp)}${b.trophy.takeIf { it.isNotEmpty() }?.let { ", with the $it on the line" } ?: ""}."))
+                b.seriesLine?.let { add(ShowLine(Analyst.RACHEL, "The numbers: $it.")) }
+                b.storylines.take(2).forEachIndexed { i, line -> add(ShowLine(if (i == 0) Analyst.TRE else Analyst.LOU, line)) }
+                add(ShowLine(Analyst.LOU, "Throw out the records. I've coached in games like this. The team that keeps its head wins it."))
+            }, table = b.meetings.take(5).map { m ->
+                listOf("${m.season}", c.info(m.winnerId).school, "${m.winnerScore}-${m.loserScore}")
+            }.let { if (it.isEmpty()) it else listOf(listOf("Year", "Winner", "Score")) + it })
+        }
 
         // 6. Upset alert.
         val alerts = games.filter { it !== gotw }.map { matchup(c, it) }

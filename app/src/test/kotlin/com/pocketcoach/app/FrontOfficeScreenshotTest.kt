@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
+import com.pocketcoach.app.ui.CoachingTreeContent
 import com.pocketcoach.app.ui.DepthChartContent
 import com.pocketcoach.app.ui.Fo
 import com.pocketcoach.app.ui.HubActions
@@ -39,6 +40,8 @@ import com.pocketcoach.engine.season.Difficulty
 import com.pocketcoach.engine.season.Recruiting
 import com.pocketcoach.engine.season.SeasonEngine
 import com.pocketcoach.engine.season.WeekPlanner
+import com.pocketcoach.engine.season.CoachingTree
+import com.pocketcoach.engine.season.Staff
 import org.junit.Rule
 import org.junit.Test
 
@@ -93,6 +96,19 @@ class FrontOfficeScreenshotTest {
     fun conferences() {
         val c = SeasonEngine.newCareer(DataPackLoader.load(), CareerMode.PICK_ANY, "james-madison", Role.HC, Difficulty.NORMAL, 42)
         paparazzi.snapshot { Studio(c) { com.pocketcoach.app.ui.ConferencesContent(c, onBack = {}, update = {}) } }
+    }
+
+    /** A coaching tree after twelve seasons: former coordinators, the head coaches they became and their own branches. */
+    @Test
+    fun coachingTree() {
+        val c = career()
+        repeat(5) { Staff.coach(c, Role.OC)?.let { Staff.fire(c, it) }; Staff.coach(c, Role.DC)?.let { Staff.fire(c, it) }; Staff.ensureStaff(c) }
+        repeat(12) { y ->
+            c.teams.forEach { it.wins = (it.id.hashCode() + y * 7).mod(13); it.losses = 12 - it.wins }
+            CoachingTree.endOfSeason(c)
+            c.season++
+        }
+        paparazzi.snapshot { Studio(c) { CoachingTreeContent(c) {} } }
     }
 
     @Test

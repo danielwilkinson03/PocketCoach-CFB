@@ -164,7 +164,7 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
     var result by remember { mutableStateOf<String?>(null) }
     var nilK by remember(p.id) { mutableIntStateOf(if (p.userNil > 0) p.userNil else Recruiting.suggestedNil(p)) }
     val accent = LocalAccent.current
-    val sub = if (p.transfer) "${p.position.label} · transfer from ${c.info(p.fromTeam).school} · ${p.player.year.label}"
+    val sub = if (p.transfer) "${p.position.label} · transfer from ${c.info(p.fromTeam).school} · ${p.player.classLabel}"
     else "${p.position.label} · ${p.player.height / 12}'${p.player.height % 12}\" ${p.player.weight} · ${p.state} · No. ${p.nationalRank} nationally"
     Column(Modifier.fillMaxSize()) {
         ScreenHeader(p.name, onBack = { vm.go(back) }, subtitle = sub)

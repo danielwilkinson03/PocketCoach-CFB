@@ -3,6 +3,12 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Five seasons to play five (December 2026)
+- **Real 2026 eligibility**: the NCAA's June 2026 rule. Every player gets five seasons; there are no redshirts or hardship waivers. Seniors in their fourth season can turn pro, come back for a fifth season ("5th" on the roster) or move on; starters usually come back. Computer teams follow the same rule, so fifth-year seniors appear nationwide.
+- Draft-graded fourth-year seniors join juniors on the January "weighing the NFL Draft" list (ask them back). The rest decide when the portal's keep phase opens, and the news lists who's moving on. The player card has an Eligibility line. New clinic lesson "Five seasons to play five".
+- Save format unchanged (new fields default). In older saves every senior counts as a fourth-year senior, so some get an extra season.
+- Simplified: the free data doesn't say which seniors are already fifth-years, so 40% of the data pack's seniors are (picked by name).
+
 ## Realism tuning (December 2026)
 - Simulated games now match real FBS 2024 averages per team: points, plays, run/pass mix, yards per play, 3rd and 4th downs, punts, field goals, extra points, penalties (more kinds, NCAA yardage), sacks, turnovers and red zone. Sacks count as rushes in box scores. Score-only box scores for other games match too. Checked by `SimRealismTest`. Rules version 9 (half-finished games restart).
 

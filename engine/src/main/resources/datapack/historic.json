@@ -2,6 +2,281 @@
  "note": "Historic Moments: famous games from ESPN play-by-play (see tools/datapack/build_historic.py).",
  "games": [
   {
+   "id": "bush_push_2005",
+   "title": "The Bush Push",
+   "blurb": "No. 1 USC trails in South Bend with about two minutes left.",
+   "season": 2005,
+   "date": "2005-10-15",
+   "venue": "Notre Dame Stadium",
+   "neutral": false,
+   "homeId": "notre-dame",
+   "awayId": "usc",
+   "userId": "usc",
+   "ratings": {
+    "usc": 96,
+    "notre-dame": 88
+   },
+   "start": {
+    "quarter": 4,
+    "clock": 118,
+    "homeScore": 31,
+    "awayScore": 28,
+    "possession": "usc",
+    "ballOn": 24,
+    "down": 1,
+    "distance": 10,
+    "homeTimeouts": 3,
+    "awayTimeouts": 2,
+    "overtime": false,
+    "otSecond": false
+   },
+   "players": {
+    "notre-dame": [
+     {
+      "f": "Brady",
+      "l": "Quinn",
+      "pos": "QB",
+      "no": "",
+      "star": 91
+     },
+     {
+      "f": "Darius",
+      "l": "Walker",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Travis",
+      "l": "Thomas",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "David",
+      "l": "Grimes",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Jeff",
+      "l": "Samardzija",
+      "pos": "WR",
+      "no": "",
+      "star": 88
+     },
+     {
+      "f": "Anthony",
+      "l": "Fasano",
+      "pos": "TE",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Maurice",
+      "l": "Stovall",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Matt",
+      "l": "Shelton",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Asaph",
+      "l": "Schwapp",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Chinedum",
+      "l": "Ndukwe",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Mike",
+      "l": "Richardson",
+      "pos": "S",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "D.J.",
+      "l": "Fitzpatrick",
+      "pos": "PK",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Tom",
+      "l": "Zbikowski",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     }
+    ],
+    "usc": [
+     {
+      "f": "Matt",
+      "l": "Leinart",
+      "pos": "QB",
+      "no": "",
+      "star": 96
+     },
+     {
+      "f": "Reggie",
+      "l": "Bush",
+      "pos": "RB",
+      "no": "",
+      "star": 99
+     },
+     {
+      "f": "LenDale",
+      "l": "White",
+      "pos": "RB",
+      "no": "",
+      "star": 90
+     },
+     {
+      "f": "Dwayne",
+      "l": "Jarrett",
+      "pos": "WR",
+      "no": "",
+      "star": 92
+     },
+     {
+      "f": "Steve",
+      "l": "Smith",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Dominique",
+      "l": "Byrd",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Chris",
+      "l": "McFoy",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Keith",
+      "l": "Rivers",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Mario",
+      "l": "Danelo",
+      "pos": "PK",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Tom",
+      "l": "Malone",
+      "pos": "P",
+      "no": "",
+      "star": 0
+     }
+    ]
+   },
+   "real": {
+    "plays": [
+     {
+      "clock": "1:54",
+      "period": 4,
+      "text": "Matt Leinart pass incomplete to Dwayne Jarrett."
+     },
+     {
+      "clock": "1:44",
+      "period": 4,
+      "text": "Matt Leinart sacked by Trevor Laws at the USC 15 for a loss of 10 yards."
+     },
+     {
+      "clock": "1:44",
+      "period": 4,
+      "text": "Timeout Usc, clock 01:44."
+     },
+     {
+      "clock": "1:32",
+      "period": 4,
+      "text": "Matt Leinart pass complete to Reggie Bush for 12 yards to the USC 27."
+     },
+     {
+      "clock": "1:32",
+      "period": 4,
+      "text": "Timeout Usc, clock 01:32."
+     },
+     {
+      "clock": "1:14",
+      "period": 4,
+      "text": "Matt Leinart pass complete to Dwayne Jarrett for 61 yards to the NDame 13 for a 1ST down."
+     },
+     {
+      "clock": "1:02",
+      "period": 4,
+      "text": "Matt Leinart pass incomplete to Steve Smith."
+     },
+     {
+      "clock": "0:36",
+      "period": 4,
+      "text": "Reggie Bush rush for 6 yards to the NDame 7."
+     },
+     {
+      "clock": "0:23",
+      "period": 4,
+      "text": "Reggie Bush rush for 5 yards to the NDame 2 for a 1ST down."
+     },
+     {
+      "clock": "0:07",
+      "period": 4,
+      "text": "Matt Leinart rush for 1 yard to the NDame 1."
+     },
+     {
+      "clock": "0:03",
+      "period": 4,
+      "text": "Matt Leinart rush for 1 yard for a TOUCHDOWN."
+     },
+     {
+      "clock": "0:03",
+      "period": 4,
+      "text": "Usc penalty 15 yard unsportsmanlike conduct accepted."
+     },
+     {
+      "clock": "0:03",
+      "period": 4,
+      "text": "Mario Danelo extra point MISSED."
+     },
+     {
+      "clock": "0:00",
+      "period": 4,
+      "text": "Troy Van Blarco kickoff for 42 yards returned by Tom Zbikowski for 3 yards to the NDame 18, lateral to Maurice Crum for a loss of 2 yards."
+     }
+    ],
+    "finalHome": 31,
+    "finalAway": 34,
+    "drive": "usc drive: 9 plays 75 yards, 01:55 usc td, 1:55",
+    "result": "Rushing Touchdown"
+   }
+  },
+  {
    "id": "rose_2006",
    "title": "The Rose Bowl comeback",
    "blurb": "National title game. USC's 34-game win streak and two Heisman winners against Vince Young.",
@@ -763,536 +1038,27 @@
    }
   },
   {
-   "id": "kick_six_2013",
-   "title": "Kick Six",
-   "blurb": "Iron Bowl, tied in the final minutes. No. 1 Alabama has the ball. Stop them.",
-   "season": 2013,
-   "date": "2013-11-30",
-   "venue": "Jordan-Hare Stadium",
+   "id": "backyard_brawl_2007",
+   "title": "13-9",
+   "blurb": "No. 2 West Virginia needs a win at Pitt to reach the title game. Pitt, a four-touchdown underdog, leads late.",
+   "season": 2007,
+   "date": "2007-12-02",
+   "venue": "Milan Puskar Stadium",
    "neutral": false,
-   "homeId": "auburn",
-   "awayId": "alabama",
-   "userId": "auburn",
+   "homeId": "west-virginia",
+   "awayId": "pittsburgh",
+   "userId": "pittsburgh",
    "ratings": {
-    "auburn": 88,
-    "alabama": 95
+    "pittsburgh": 76,
+    "west-virginia": 91
    },
    "start": {
     "quarter": 4,
-    "clock": 32,
-    "homeScore": 28,
-    "awayScore": 28,
-    "possession": "alabama",
-    "ballOn": 29,
-    "down": 1,
-    "distance": 10,
-    "homeTimeouts": 3,
-    "awayTimeouts": 2,
-    "overtime": false,
-    "otSecond": false
-   },
-   "players": {
-    "auburn": [
-     {
-      "f": "Nick",
-      "l": "Marshall",
-      "pos": "QB",
-      "no": "",
-      "star": 87
-     },
-     {
-      "f": "Tre",
-      "l": "Mason",
-      "pos": "RB",
-      "no": "",
-      "star": 90
-     },
-     {
-      "f": "Corey",
-      "l": "Grant",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Cameron",
-      "l": "Artis-Payne",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Sammie",
-      "l": "Coates",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "C.J.",
-      "l": "Uzomah",
-      "pos": "TE",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Quan",
-      "l": "Bray",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Ricardo",
-      "l": "Louis",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Cody",
-      "l": "Parkey",
-      "pos": "PK",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Steven",
-      "l": "Clark",
-      "pos": "P",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Chris",
-      "l": "Davis",
-      "pos": "CB",
-      "no": "",
-      "star": 80
-     }
-    ],
-    "alabama": [
-     {
-      "f": "AJ",
-      "l": "McCarron",
-      "pos": "QB",
-      "no": "",
-      "star": 90
-     },
-     {
-      "f": "T.J.",
-      "l": "Yeldon",
-      "pos": "RB",
-      "no": "",
-      "star": 88
-     },
-     {
-      "f": "Kenyan",
-      "l": "Drake",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Amari",
-      "l": "Cooper",
-      "pos": "WR",
-      "no": "",
-      "star": 91
-     },
-     {
-      "f": "Kevin",
-      "l": "Norwood",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "O.J.",
-      "l": "Howard",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "DeAndrew",
-      "l": "White",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Christion",
-      "l": "Jones",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Jalston",
-      "l": "Fowler",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Cade",
-      "l": "Foster",
-      "pos": "PK",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Cody",
-      "l": "Mandell",
-      "pos": "P",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Kenny",
-      "l": "Bell",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "C.J.",
-      "l": "Mosley",
-      "pos": "LB",
-      "no": "",
-      "star": 93
-     }
-    ]
-   },
-   "real": {
-    "plays": [
-     {
-      "clock": "0:15",
-      "period": 4,
-      "text": "AJ McCarron pass incomplete."
-     },
-     {
-      "clock": "0:07",
-      "period": 4,
-      "text": "T.J. Yeldon rush for 9 yards to the Alab 38."
-     },
-     {
-      "clock": "0:07",
-      "period": 4,
-      "text": "Timeout ALABAMA, clock 0:07."
-     },
-     {
-      "clock": "0:01",
-      "period": 4,
-      "text": "T.J. Yeldon rush for 24 yards to the Aub 38 for a 1ST down."
-     },
-     {
-      "clock": "0:01",
-      "period": 4,
-      "text": "Timeout AUBURN, clock 0:01."
-     },
-     {
-      "clock": "0:00",
-      "period": 4,
-      "text": "Adam Griffith 57 yard field goal MISSED returned  by Chris Davis for a TOUCHDOWN."
-     }
-    ],
-    "finalHome": 34,
-    "finalAway": 28,
-    "drive": "",
-    "result": "Touchdown"
-   }
-  },
-  {
-   "id": "prayer_2013",
-   "title": "Prayer at Jordan-Hare",
-   "blurb": "Georgia erased a 20-point deficit and took the lead. Auburn has one last drive.",
-   "season": 2013,
-   "date": "2013-11-16",
-   "venue": "Jordan-Hare Stadium",
-   "neutral": false,
-   "homeId": "auburn",
-   "awayId": "georgia",
-   "userId": "auburn",
-   "ratings": {
-    "auburn": 88,
-    "georgia": 87
-   },
-   "start": {
-    "quarter": 4,
-    "clock": 109,
-    "homeScore": 37,
-    "awayScore": 38,
-    "possession": "auburn",
-    "ballOn": 22,
-    "down": 1,
-    "distance": 10,
-    "homeTimeouts": 3,
-    "awayTimeouts": 3,
-    "overtime": false,
-    "otSecond": false
-   },
-   "players": {
-    "auburn": [
-     {
-      "f": "Nick",
-      "l": "Marshall",
-      "pos": "QB",
-      "no": "",
-      "star": 87
-     },
-     {
-      "f": "Tre",
-      "l": "Mason",
-      "pos": "RB",
-      "no": "",
-      "star": 90
-     },
-     {
-      "f": "Corey",
-      "l": "Grant",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Ricardo",
-      "l": "Louis",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Sammie",
-      "l": "Coates",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Marcus",
-      "l": "Davis",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "C.J.",
-      "l": "Uzomah",
-      "pos": "TE",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Melvin",
-      "l": "Ray",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Quan",
-      "l": "Bray",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Ryan",
-      "l": "Smith",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Cody",
-      "l": "Parkey",
-      "pos": "PK",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Steven",
-      "l": "Clark",
-      "pos": "P",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Chris",
-      "l": "Davis",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     }
-    ],
-    "georgia": [
-     {
-      "f": "Aaron",
-      "l": "Murray",
-      "pos": "QB",
-      "no": "",
-      "star": 89
-     },
-     {
-      "f": "Todd",
-      "l": "Gurley",
-      "pos": "RB",
-      "no": "",
-      "star": 92
-     },
-     {
-      "f": "Rantavious",
-      "l": "Wooten",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Michael",
-      "l": "Bennett",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Arthur",
-      "l": "Lynch",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Chris",
-      "l": "Conley",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Rhett",
-      "l": "McGowan",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Brendan",
-      "l": "Douglas",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Jonathon",
-      "l": "Rumph",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Marshall",
-      "l": "Morgan",
-      "pos": "PK",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Collin",
-      "l": "Barber",
-      "pos": "P",
-      "no": "",
-      "star": 0
-     }
-    ]
-   },
-   "real": {
-    "plays": [
-     {
-      "clock": "1:39",
-      "period": 4,
-      "text": "Nick Marshall pass incomplete to Quan Bray, broken up by Shaq Wiggins."
-     },
-     {
-      "clock": "1:33",
-      "period": 4,
-      "text": "Nick Marshall pass complete to Marcus Davis for 9 yards to the Aub 31."
-     },
-     {
-      "clock": "1:14",
-      "period": 4,
-      "text": "Nick Marshall rush for 4 yards to the Aub 35 for a 1ST down."
-     },
-     {
-      "clock": "0:54",
-      "period": 4,
-      "text": "Nick Marshall pass complete to Sammie Coates for a loss of 2 yards to the Aub 33."
-     },
-     {
-      "clock": "0:54",
-      "period": 4,
-      "text": "Timeout AUBURN, clock 0:54."
-     },
-     {
-      "clock": "0:45",
-      "period": 4,
-      "text": "Nick Marshall pass incomplete to Trovon Reed."
-     },
-     {
-      "clock": "0:36",
-      "period": 4,
-      "text": "Timeout AUBURN, clock 0:36."
-     },
-     {
-      "clock": "0:36",
-      "period": 4,
-      "text": "Timeout GEORGIA, clock 0:36."
-     },
-     {
-      "clock": "0:25",
-      "period": 4,
-      "text": "Nick Marshall pass complete to Ricardo Louis for 73 yards for a TOUCHDOWN."
-     },
-     {
-      "clock": "0:25",
-      "period": 4,
-      "text": "Jonathan Wallace pass attempt failed ."
-     },
-     {
-      "clock": "0:25",
-      "period": 4,
-      "text": "Cody Parkey kickoff for 65 yards for a touchback."
-     }
-    ],
-    "finalHome": 43,
-    "finalAway": 38,
-    "drive": "auburn drive: 7 plays 78 yards, 01:24 auburn td, 1:24",
-    "result": "Passing Touchdown"
-   }
-  },
-  {
-   "id": "renfrow_2017",
-   "title": "Clemson's title drive",
-   "blurb": "National title rematch. Alabama just retook the lead. Deshaun Watson gets the ball with about two minutes left.",
-   "season": 2016,
-   "date": "2017-01-10",
-   "venue": "Raymond James Stadium",
-   "neutral": true,
-   "homeId": "alabama",
-   "awayId": "clemson",
-   "userId": "clemson",
-   "ratings": {
-    "clemson": 94,
-    "alabama": 97
-   },
-   "start": {
-    "quarter": 4,
-    "clock": 127,
-    "homeScore": 31,
-    "awayScore": 28,
-    "possession": "clemson",
-    "ballOn": 32,
+    "clock": 180,
+    "homeScore": 7,
+    "awayScore": 13,
+    "possession": "west-virginia",
+    "ballOn": 46,
     "down": 1,
     "distance": 10,
     "homeTimeouts": 2,
@@ -1301,684 +1067,160 @@
     "otSecond": false
    },
    "players": {
-    "alabama": [
+    "west-virginia": [
      {
-      "f": "Jalen",
-      "l": "Hurts",
-      "pos": "QB",
-      "no": "2",
-      "star": 88
-     },
-     {
-      "f": "Bo",
-      "l": "Scarbrough",
-      "pos": "RB",
-      "no": "9",
-      "star": 0
-     },
-     {
-      "f": "Damien",
-      "l": "Harris",
-      "pos": "RB",
-      "no": "34",
-      "star": 0
-     },
-     {
-      "f": "Josh",
-      "l": "Jacobs",
-      "pos": "RB",
-      "no": "25",
-      "star": 0
-     },
-     {
-      "f": "O.J.",
-      "l": "Howard",
-      "pos": "TE",
-      "no": "88",
-      "star": 0
-     },
-     {
-      "f": "Calvin",
-      "l": "Ridley",
-      "pos": "WR",
-      "no": "3",
-      "star": 0
-     },
-     {
-      "f": "ArDarius",
-      "l": "Stewart",
-      "pos": "WR",
-      "no": "13",
-      "star": 0
-     },
-     {
-      "f": "Adam",
-      "l": "Griffith",
-      "pos": "PK",
-      "no": "99",
-      "star": 0
-     },
-     {
-      "f": "JK",
-      "l": "Scott",
-      "pos": "P",
-      "no": "15",
-      "star": 0
-     },
-     {
-      "f": "Hale",
-      "l": "Hentges",
-      "pos": "TE",
-      "no": "84",
-      "star": 0
-     },
-     {
-      "f": "Gehrig",
-      "l": "Dieter",
-      "pos": "CB",
-      "no": "11",
-      "star": 0
-     },
-     {
-      "f": "Jonathan",
-      "l": "Allen",
-      "pos": "DE",
-      "no": "",
-      "star": 96
-     }
-    ],
-    "clemson": [
-     {
-      "f": "Deshaun",
-      "l": "Watson",
-      "pos": "QB",
-      "no": "4",
-      "star": 97
-     },
-     {
-      "f": "Wayne",
-      "l": "Gallman",
-      "pos": "RB",
-      "no": "9",
-      "star": 86
-     },
-     {
-      "f": "C.J.",
-      "l": "Fuller",
-      "pos": "RB",
-      "no": "27",
-      "star": 0
-     },
-     {
-      "f": "Jordan",
-      "l": "Leggett",
-      "pos": "TE",
-      "no": "16",
-      "star": 0
-     },
-     {
-      "f": "Mike",
-      "l": "Williams",
-      "pos": "WR",
-      "no": "7",
-      "star": 92
-     },
-     {
-      "f": "Deon",
-      "l": "Cain",
-      "pos": "WR",
-      "no": "8",
-      "star": 0
-     },
-     {
-      "f": "Hunter",
-      "l": "Renfrow",
-      "pos": "WR",
-      "no": "13",
-      "star": 85
-     },
-     {
-      "f": "Artavis",
-      "l": "Scott",
-      "pos": "WR",
-      "no": "3",
-      "star": 0
-     },
-     {
-      "f": "Greg",
-      "l": "Huegel",
-      "pos": "PK",
-      "no": "92",
-      "star": 0
-     },
-     {
-      "f": "Andy",
-      "l": "Teasdall",
-      "pos": "P",
-      "no": "32",
-      "star": 0
-     }
-    ]
-   },
-   "real": {
-    "plays": [
-     {
-      "clock": "2:01",
-      "period": 4,
-      "text": "Deshaun Watson pass complete to Jordan Leggett for 5 yds to the Clem 37"
-     },
-     {
-      "clock": "1:56",
-      "period": 4,
-      "text": "Deshaun Watson pass complete to Mike Williams for 24 yds to the Alab 39 for a 1ST down"
-     },
-     {
-      "clock": "1:41",
-      "period": 4,
-      "text": "Deshaun Watson pass complete to Artavis Scott for a loss of 4 yards to the Alab 33 to Wayne Gallman for 10 yds to the Alab 33"
-     },
-     {
-      "clock": "1:01",
-      "period": 4,
-      "text": "Deshaun Watson run for 1 yd to the Alab 32"
-     },
-     {
-      "clock": "0:28",
-      "period": 4,
-      "text": "Deshaun Watson pass complete to Hunter Renfrow for 6 yds to the Alab 26 for a 1ST down"
-     },
-     {
-      "clock": "0:20",
-      "period": 4,
-      "text": "TEAM pass incomplete"
-     },
-     {
-      "clock": "0:19",
-      "period": 4,
-      "text": "Deshaun Watson pass complete to Jordan Leggett for 17 yds to the Alab 9 for a 1ST down"
-     },
-     {
-      "clock": "0:14",
-      "period": 4,
-      "text": "Timeout CLEMSON, clock 00:14"
-     },
-     {
-      "clock": "0:14",
-      "period": 4,
-      "text": "Deshaun Watson pass incomplete to Jordan Leggett"
-     },
-     {
-      "clock": "0:09",
-      "period": 4,
-      "text": "Watson, Deshaun pass incomplete to Williams, Mike, PENALTY ALABAMA pass interference (Averett, Anthony) 7 yards to the ALABAMA2, NO PLAY, 1ST DOWN CLEMSON."
-     },
-     {
-      "clock": "0:01",
-      "period": 4,
-      "text": "Hunter Renfrow 2 Yd pass from Deshaun Watson (Greg Huegel Kick)"
-     }
-    ],
-    "finalHome": 31,
-    "finalAway": 35,
-    "drive": "9 plays, 68 yards, 2:06",
-    "result": "Touchdown"
-   }
-  },
-  {
-   "id": "second_and_26",
-   "title": "2nd and 26",
-   "blurb": "Overtime of the national title game. Georgia kicked a field goal. A freshman QB is in for Alabama.",
-   "season": 2017,
-   "date": "2018-01-09",
-   "venue": "Mercedes-Benz Stadium",
-   "neutral": true,
-   "homeId": "georgia",
-   "awayId": "alabama",
-   "userId": "alabama",
-   "ratings": {
-    "alabama": 96,
-    "georgia": 94
-   },
-   "start": {
-    "quarter": 4,
-    "clock": 0,
-    "homeScore": 23,
-    "awayScore": 20,
-    "possession": "alabama",
-    "ballOn": 75,
-    "down": 1,
-    "distance": 10,
-    "homeTimeouts": 1,
-    "awayTimeouts": 1,
-    "overtime": true,
-    "otSecond": true
-   },
-   "players": {
-    "georgia": [
-     {
-      "f": "Jake",
-      "l": "Fromm",
-      "pos": "QB",
-      "no": "11",
-      "star": 87
-     },
-     {
-      "f": "Nick",
-      "l": "Chubb",
-      "pos": "RB",
-      "no": "27",
-      "star": 92
-     },
-     {
-      "f": "Sony",
-      "l": "Michel",
-      "pos": "RB",
-      "no": "1",
-      "star": 0
-     },
-     {
-      "f": "D'Andre",
-      "l": "Swift",
-      "pos": "RB",
-      "no": "7",
-      "star": 0
-     },
-     {
-      "f": "Riley",
-      "l": "Ridley",
-      "pos": "WR",
-      "no": "8",
-      "star": 0
-     },
-     {
-      "f": "Mecole",
-      "l": "Hardman Jr.",
-      "pos": "WR",
-      "no": "4",
-      "star": 0
-     },
-     {
-      "f": "Terry",
-      "l": "Godwin",
-      "pos": "WR",
-      "no": "5",
-      "star": 0
-     },
-     {
-      "f": "Javon",
-      "l": "Wims",
-      "pos": "WR",
-      "no": "6",
-      "star": 0
-     },
-     {
-      "f": "DeAndre",
-      "l": "Baker",
-      "pos": "CB",
-      "no": "18",
-      "star": 0
-     },
-     {
-      "f": "Rodrigo",
-      "l": "Blankenship",
-      "pos": "PK",
-      "no": "98",
-      "star": 0
-     },
-     {
-      "f": "Cameron",
-      "l": "Nizialek",
-      "pos": "P",
-      "no": "92",
-      "star": 0
-     },
-     {
-      "f": "Roquan",
-      "l": "Smith",
-      "pos": "LB",
-      "no": "",
-      "star": 95
-     }
-    ],
-    "alabama": [
-     {
-      "f": "Tua",
-      "l": "Tagovailoa",
-      "pos": "QB",
-      "no": "13",
-      "star": 92
-     },
-     {
-      "f": "Najee",
-      "l": "Harris",
-      "pos": "RB",
-      "no": "22",
-      "star": 87
-     },
-     {
-      "f": "Jalen",
-      "l": "Hurts",
-      "pos": "QB",
-      "no": "2",
-      "star": 0
-     },
-     {
-      "f": "Damien",
-      "l": "Harris",
-      "pos": "RB",
-      "no": "34",
-      "star": 0
-     },
-     {
-      "f": "DeVonta",
-      "l": "Smith",
-      "pos": "WR",
-      "no": "6",
-      "star": 86
-     },
-     {
-      "f": "Calvin",
-      "l": "Ridley",
-      "pos": "WR",
-      "no": "3",
-      "star": 0
-     },
-     {
-      "f": "Henry",
-      "l": "Ruggs III",
-      "pos": "WR",
-      "no": "11",
-      "star": 0
-     },
-     {
-      "f": "Robert",
-      "l": "Foster",
-      "pos": "WR",
-      "no": "1",
-      "star": 0
-     },
-     {
-      "f": "Jerry",
-      "l": "Jeudy",
-      "pos": "WR",
-      "no": "4",
-      "star": 0
-     },
-     {
-      "f": "Cam",
-      "l": "Sims",
-      "pos": "WR",
-      "no": "17",
-      "star": 0
-     },
-     {
-      "f": "Hale",
-      "l": "Hentges",
-      "pos": "TE",
-      "no": "84",
-      "star": 0
-     },
-     {
-      "f": "Bo",
-      "l": "Scarbrough",
-      "pos": "RB",
-      "no": "9",
-      "star": 0
-     },
-     {
-      "f": "Raekwon",
-      "l": "Davis",
-      "pos": "DT",
-      "no": "99",
-      "star": 0
-     },
-     {
-      "f": "Tony",
-      "l": "Brown II",
-      "pos": "S",
-      "no": "2",
-      "star": 0
-     },
-     {
-      "f": "Andy",
-      "l": "Pappanastos",
-      "pos": "PK",
-      "no": "12",
-      "star": 0
-     },
-     {
-      "f": "JK",
-      "l": "Scott",
-      "pos": "P",
-      "no": "10",
-      "star": 0
-     },
-     {
-      "f": "Josh",
-      "l": "Jacobs",
-      "pos": "CB",
-      "no": "8",
-      "star": 0
-     },
-     {
-      "f": "Trevon",
-      "l": "Diggs",
-      "pos": "CB",
-      "no": "7",
-      "star": 0
-     }
-    ]
-   },
-   "real": {
-    "plays": [
-     {
-      "clock": "0:00",
-      "period": 5,
-      "text": "Tua Tagovailoa sacked by Jonathan Ledbetter and Davin Bellamy for a loss of 16 yards to the Geo 41"
-     },
-     {
-      "clock": "0:00",
-      "period": 5,
-      "text": "DeVonta Smith 41 Yd pass from Tua Tagovailoa"
-     }
-    ],
-    "finalHome": 23,
-    "finalAway": 26,
-    "drive": "2 plays, 25 yards",
-    "result": "Touchdown"
-   }
-  },
-  {
-   "id": "bush_push_2005",
-   "title": "The Bush Push",
-   "blurb": "No. 1 USC trails in South Bend with about two minutes left.",
-   "season": 2005,
-   "date": "2005-10-15",
-   "venue": "Notre Dame Stadium",
-   "neutral": false,
-   "homeId": "notre-dame",
-   "awayId": "usc",
-   "userId": "usc",
-   "ratings": {
-    "usc": 96,
-    "notre-dame": 88
-   },
-   "start": {
-    "quarter": 4,
-    "clock": 118,
-    "homeScore": 31,
-    "awayScore": 28,
-    "possession": "usc",
-    "ballOn": 24,
-    "down": 1,
-    "distance": 10,
-    "homeTimeouts": 3,
-    "awayTimeouts": 2,
-    "overtime": false,
-    "otSecond": false
-   },
-   "players": {
-    "notre-dame": [
-     {
-      "f": "Brady",
-      "l": "Quinn",
-      "pos": "QB",
-      "no": "",
-      "star": 91
-     },
-     {
-      "f": "Darius",
-      "l": "Walker",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Travis",
-      "l": "Thomas",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "David",
-      "l": "Grimes",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Jeff",
-      "l": "Samardzija",
-      "pos": "WR",
-      "no": "",
-      "star": 88
-     },
-     {
-      "f": "Anthony",
-      "l": "Fasano",
-      "pos": "TE",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Maurice",
-      "l": "Stovall",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Matt",
-      "l": "Shelton",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Asaph",
-      "l": "Schwapp",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Chinedum",
-      "l": "Ndukwe",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Mike",
-      "l": "Richardson",
-      "pos": "S",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "D.J.",
-      "l": "Fitzpatrick",
-      "pos": "PK",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Tom",
-      "l": "Zbikowski",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     }
-    ],
-    "usc": [
-     {
-      "f": "Matt",
-      "l": "Leinart",
-      "pos": "QB",
-      "no": "",
-      "star": 96
-     },
-     {
-      "f": "Reggie",
-      "l": "Bush",
-      "pos": "RB",
-      "no": "",
-      "star": 99
-     },
-     {
-      "f": "LenDale",
+      "f": "Pat",
       "l": "White",
+      "pos": "QB",
+      "no": "",
+      "star": 92
+     },
+     {
+      "f": "Jarrett",
+      "l": "Brown",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Steve",
+      "l": "Slaton",
       "pos": "RB",
       "no": "",
       "star": 90
      },
      {
-      "f": "Dwayne",
-      "l": "Jarrett",
-      "pos": "WR",
+      "f": "Noel",
+      "l": "Devine",
+      "pos": "RB",
       "no": "",
-      "star": 92
+      "star": 86
      },
      {
-      "f": "Steve",
-      "l": "Smith",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Dominique",
-      "l": "Byrd",
+      "f": "Darius",
+      "l": "Reynaud",
       "pos": "WR",
       "no": "",
       "star": 0
      },
      {
-      "f": "Chris",
-      "l": "McFoy",
+      "f": "Wes",
+      "l": "Lyons",
       "pos": "WR",
       "no": "",
       "star": 0
      },
      {
-      "f": "Keith",
-      "l": "Rivers",
+      "f": "Dorrell",
+      "l": "Jalloh",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Tito",
+      "l": "Gonzales",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Jock",
+      "l": "Sanders",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Antonio",
+      "l": "Lewis",
       "pos": "CB",
       "no": "",
       "star": 0
      },
      {
-      "f": "Mario",
-      "l": "Danelo",
+      "f": "Vaughn",
+      "l": "Rivers",
+      "pos": "S",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Pat",
+      "l": "McAfee",
+      "pos": "PK",
+      "no": "",
+      "star": 0
+     }
+    ],
+    "pittsburgh": [
+     {
+      "f": "Pat",
+      "l": "Bostick",
+      "pos": "QB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "LeSean",
+      "l": "McCoy",
+      "pos": "RB",
+      "no": "",
+      "star": 88
+     },
+     {
+      "f": "LaRod",
+      "l": "Stephens-Howling",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Conredge",
+      "l": "Collins",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Oderick",
+      "l": "Turner",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Darrell",
+      "l": "Strong",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "T.J.",
+      "l": "Porter",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Conor",
+      "l": "Lee",
       "pos": "PK",
       "no": "",
       "star": 0
      },
      {
-      "f": "Tom",
-      "l": "Malone",
+      "f": "Dave",
+      "l": "Brytus",
       "pos": "P",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Aaron",
+      "l": "Berry",
+      "pos": "CB",
       "no": "",
       "star": 0
      }
@@ -1987,80 +1229,295 @@
    "real": {
     "plays": [
      {
-      "clock": "1:54",
+      "clock": "2:50",
       "period": 4,
-      "text": "Matt Leinart pass incomplete to Dwayne Jarrett."
+      "text": "Pat White rush for 1 yard to the WVirg 47."
      },
      {
-      "clock": "1:44",
+      "clock": "2:24",
       "period": 4,
-      "text": "Matt Leinart sacked by Trevor Laws at the USC 15 for a loss of 10 yards."
+      "text": "Pat White pass complete to Darius Reynaud for 20 yards to the Pitt 33 for a 1ST down."
      },
      {
-      "clock": "1:44",
+      "clock": "2:05",
       "period": 4,
-      "text": "Timeout Usc, clock 01:44."
+      "text": "Pat White rush for 12 yards to the Pitt 21 for a 1ST down."
      },
      {
-      "clock": "1:32",
+      "clock": "1:51",
       "period": 4,
-      "text": "Matt Leinart pass complete to Reggie Bush for 12 yards to the USC 27."
+      "text": "Pat White pass incomplete to Darius Reynaud."
      },
      {
-      "clock": "1:32",
+      "clock": "1:46",
       "period": 4,
-      "text": "Timeout Usc, clock 01:32."
+      "text": "Pat White pass incomplete to Wes Lyons."
      },
      {
-      "clock": "1:14",
+      "clock": "1:40",
       "period": 4,
-      "text": "Matt Leinart pass complete to Dwayne Jarrett for 61 yards to the NDame 13 for a 1ST down."
+      "text": "Pat White rush for a loss of 7 yards, fumbled at the Pitt 28, recovered by Pat White at the Pitt 28."
      },
      {
-      "clock": "1:02",
+      "clock": "1:40",
       "period": 4,
-      "text": "Matt Leinart pass incomplete to Steve Smith."
+      "text": "Timeout WEST VIRGINIA, clock 01:40."
      },
      {
-      "clock": "0:36",
+      "clock": "1:34",
       "period": 4,
-      "text": "Reggie Bush rush for 6 yards to the NDame 7."
-     },
-     {
-      "clock": "0:23",
-      "period": 4,
-      "text": "Reggie Bush rush for 5 yards to the NDame 2 for a 1ST down."
-     },
-     {
-      "clock": "0:07",
-      "period": 4,
-      "text": "Matt Leinart rush for 1 yard to the NDame 1."
-     },
-     {
-      "clock": "0:03",
-      "period": 4,
-      "text": "Matt Leinart rush for 1 yard for a TOUCHDOWN."
-     },
-     {
-      "clock": "0:03",
-      "period": 4,
-      "text": "Usc penalty 15 yard unsportsmanlike conduct accepted."
-     },
-     {
-      "clock": "0:03",
-      "period": 4,
-      "text": "Mario Danelo extra point MISSED."
-     },
-     {
-      "clock": "0:00",
-      "period": 4,
-      "text": "Troy Van Blarco kickoff for 42 yards returned by Tom Zbikowski for 3 yards to the NDame 18, lateral to Maurice Crum for a loss of 2 yards."
+      "text": "Pat White pass incomplete to Wes Lyons."
      }
     ],
-    "finalHome": 31,
-    "finalAway": 34,
-    "drive": "usc drive: 9 plays 75 yards, 01:55 usc td, 1:55",
-    "result": "Rushing Touchdown"
+    "finalHome": 9,
+    "finalAway": 13,
+    "drive": "wvirg drive: 7 plays 26 yards, 01:26 wvirg downs, 1:26",
+    "result": "Turnover on Downs"
+   }
+  },
+  {
+   "id": "ole_miss_2008",
+   "title": "Upset in the Swamp",
+   "blurb": "Unranked Ole Miss leads No. 4 Florida by one. Tim Tebow has one last drive.",
+   "season": 2008,
+   "date": "2008-09-27",
+   "venue": "Ben Hill Griffin Stadium",
+   "neutral": false,
+   "homeId": "florida",
+   "awayId": "ole-miss",
+   "userId": "ole-miss",
+   "ratings": {
+    "ole-miss": 80,
+    "florida": 94
+   },
+   "start": {
+    "quarter": 4,
+    "clock": 125,
+    "homeScore": 30,
+    "awayScore": 31,
+    "possession": "florida",
+    "ballOn": 41,
+    "down": 1,
+    "distance": 10,
+    "homeTimeouts": 1,
+    "awayTimeouts": 2,
+    "overtime": false,
+    "otSecond": false
+   },
+   "players": {
+    "florida": [
+     {
+      "f": "Tim",
+      "l": "Tebow",
+      "pos": "QB",
+      "no": "",
+      "star": 96
+     },
+     {
+      "f": "Percy",
+      "l": "Harvin",
+      "pos": "RB",
+      "no": "",
+      "star": 94
+     },
+     {
+      "f": "Emmanuel",
+      "l": "Moody",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Chris",
+      "l": "Rainey",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Aaron",
+      "l": "Hernandez",
+      "pos": "TE",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Louis",
+      "l": "Murphy",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Riley",
+      "l": "Cooper",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Kestahn",
+      "l": "Moore",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Major",
+      "l": "Wright",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Jonathan",
+      "l": "Phillips",
+      "pos": "PK",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Chas",
+      "l": "Henry",
+      "pos": "P",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Brandon",
+      "l": "James",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     }
+    ],
+    "ole-miss": [
+     {
+      "f": "Jevan",
+      "l": "Snead",
+      "pos": "QB",
+      "no": "",
+      "star": 82
+     },
+     {
+      "f": "Brandon",
+      "l": "Bolden",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Dexter",
+      "l": "McCluster",
+      "pos": "RB",
+      "no": "",
+      "star": 86
+     },
+     {
+      "f": "Cordera",
+      "l": "Eason",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Shay",
+      "l": "Hodge",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Jason",
+      "l": "Cook",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Mike",
+      "l": "Wallace",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Joshua",
+      "l": "Shene",
+      "pos": "PK",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Rob",
+      "l": "Park",
+      "pos": "P",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Marshay",
+      "l": "Green",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Peria",
+      "l": "Jerry",
+      "pos": "DT",
+      "no": "",
+      "star": 88
+     }
+    ]
+   },
+   "real": {
+    "plays": [
+     {
+      "clock": "1:24",
+      "period": 4,
+      "text": "Tim Tebow pass complete to Riley Cooper for 18 yards to the Miss 41 for a 1ST down."
+     },
+     {
+      "clock": "1:22",
+      "period": 4,
+      "text": "Timeout OLE MISS, clock 01:22."
+     },
+     {
+      "clock": "1:17",
+      "period": 4,
+      "text": "Tim Tebow pass incomplete to Louis Murphy."
+     },
+     {
+      "clock": "1:11",
+      "period": 4,
+      "text": "Tim Tebow pass incomplete to Percy Harvin."
+     },
+     {
+      "clock": "0:55",
+      "period": 4,
+      "text": "Brandon James rush for 9 yards to the Miss 32."
+     },
+     {
+      "clock": "1:50",
+      "period": 4,
+      "text": "Tim Tebow pass complete to Percy Harvin for 8 yards to the Fla 30."
+     },
+     {
+      "clock": "1:36",
+      "period": 4,
+      "text": "Tim Tebow pass complete to Percy Harvin for 11 yards to the Fla 41 for a 1ST down."
+     },
+     {
+      "clock": "0:41",
+      "period": 4,
+      "text": "Tim Tebow rush for no gain to the Miss 32."
+     }
+    ],
+    "finalHome": 30,
+    "finalAway": 31,
+    "drive": "fla drive: 7 plays 46 yards, 01:24 fla downs, 1:24",
+    "result": "Turnover on Downs"
    }
   },
   {
@@ -2347,501 +1804,259 @@
    }
   },
   {
-   "id": "bcs_2014",
-   "title": "Jameis to Benjamin",
-   "blurb": "Last BCS title game. Auburn retook the lead with 1:19 left.",
-   "season": 2013,
-   "date": "2014-01-07",
-   "venue": "Rose Bowl",
-   "neutral": true,
-   "homeId": "auburn",
-   "awayId": "florida-state",
-   "userId": "florida-state",
+   "id": "rocky_block_2009",
+   "title": "Rocky Block",
+   "blurb": "Unbeaten No. 1 Alabama leads by two. Tennessee drives for a game-winning field goal.",
+   "season": 2009,
+   "date": "2009-10-24",
+   "venue": "Bryant-Denny Stadium",
+   "neutral": false,
+   "homeId": "alabama",
+   "awayId": "tennessee",
+   "userId": "alabama",
    "ratings": {
-    "florida-state": 97,
-    "auburn": 88
+    "alabama": 95,
+    "tennessee": 82
    },
    "start": {
     "quarter": 4,
     "clock": 79,
-    "homeScore": 31,
-    "awayScore": 27,
-    "possession": "florida-state",
-    "ballOn": 20,
+    "homeScore": 12,
+    "awayScore": 10,
+    "possession": "tennessee",
+    "ballOn": 41,
     "down": 1,
     "distance": 10,
-    "homeTimeouts": 2,
-    "awayTimeouts": 2,
+    "homeTimeouts": 3,
+    "awayTimeouts": 0,
     "overtime": false,
     "otSecond": false
    },
    "players": {
-    "auburn": [
+    "alabama": [
      {
-      "f": "Nick",
-      "l": "Marshall",
+      "f": "Greg",
+      "l": "McElroy",
       "pos": "QB",
       "no": "",
-      "star": 87
+      "star": 83
      },
      {
-      "f": "Tre",
-      "l": "Mason",
-      "pos": "RB",
-      "no": "",
-      "star": 90
-     },
-     {
-      "f": "Cameron",
-      "l": "Artis-Payne",
+      "f": "Mark",
+      "l": "Ingram II",
       "pos": "RB",
       "no": "",
       "star": 0
      },
      {
-      "f": "Sammie",
-      "l": "Coates",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Melvin",
-      "l": "Ray",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Ricardo",
-      "l": "Louis",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Marcus",
-      "l": "Davis",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "C.J.",
-      "l": "Uzomah",
-      "pos": "TE",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Quan",
-      "l": "Bray",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Cody",
-      "l": "Parkey",
-      "pos": "PK",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Steven",
-      "l": "Clark",
-      "pos": "P",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Chris",
-      "l": "Davis",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Jay",
-      "l": "Prosch",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     }
-    ],
-    "florida-state": [
-     {
-      "f": "Jameis",
-      "l": "Winston",
-      "pos": "QB",
-      "no": "",
-      "star": 95
-     },
-     {
-      "f": "Devonta",
-      "l": "Freeman",
-      "pos": "RB",
-      "no": "",
-      "star": 87
-     },
-     {
-      "f": "Karlos",
-      "l": "Williams",
+      "f": "Trent",
+      "l": "Richardson",
       "pos": "RB",
       "no": "",
       "star": 0
      },
      {
-      "f": "James",
-      "l": "Wilder Jr.",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Rashad",
-      "l": "Greene",
+      "f": "Julio",
+      "l": "Jones",
       "pos": "WR",
       "no": "",
       "star": 88
      },
      {
-      "f": "Kelvin",
-      "l": "Benjamin",
-      "pos": "WR",
-      "no": "",
-      "star": 90
-     },
-     {
-      "f": "Chad",
-      "l": "Abram",
+      "f": "Marquis",
+      "l": "Maze",
       "pos": "WR",
       "no": "",
       "star": 0
      },
      {
-      "f": "Kenny",
-      "l": "Shaw",
+      "f": "Darius",
+      "l": "Hanks",
       "pos": "WR",
       "no": "",
       "star": 0
      },
      {
-      "f": "P.J.",
+      "f": "Brad",
+      "l": "Smelley",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Roy",
+      "l": "Upchurch",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Baron",
+      "l": "Huber",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Preston",
+      "l": "Dial",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Michael",
       "l": "Williams",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Mark",
+      "l": "Barron",
       "pos": "CB",
       "no": "",
       "star": 0
      },
      {
-      "f": "Roberto",
-      "l": "Aguayo",
+      "f": "Leigh",
+      "l": "Tiffin",
       "pos": "PK",
       "no": "",
       "star": 0
      },
      {
-      "f": "Cason",
-      "l": "Beatty",
+      "f": "P.J.",
+      "l": "Fitzgerald",
       "pos": "P",
       "no": "",
       "star": 0
      },
      {
-      "f": "Kermit",
-      "l": "Whitfield",
+      "f": "Terry",
+      "l": "Grant",
       "pos": "CB",
       "no": "",
       "star": 0
-     }
-    ]
-   },
-   "real": {
-    "plays": [
-     {
-      "clock": "1:05",
-      "period": 4,
-      "text": "Jameis Winston pass complete to Rashad Greene for 8 yards to the FlaSt 28."
      },
      {
-      "clock": "0:56",
-      "period": 4,
-      "text": "Jameis Winston pass complete to Rashad Greene for 49 yards to the Aub 23 for a 1ST down."
+      "f": "Javier",
+      "l": "Arenas",
+      "pos": "CB",
+      "no": "",
+      "star": 0
      },
      {
-      "clock": "0:46",
-      "period": 4,
-      "text": "Jameis Winston pass complete to Devonta Freeman for 6 yards to the Aub 17."
+      "f": "Rolando",
+      "l": "McClain",
+      "pos": "LB",
+      "no": "",
+      "star": 95
      },
      {
-      "clock": "0:46",
-      "period": 4,
-      "text": "Timeout FLORIDA ST, clock 0:46."
-     },
-     {
-      "clock": "0:43",
-      "period": 4,
-      "text": "Jameis Winston pass complete to Kenny Shaw for 5 yards to the Aub 12 for a 1ST down."
-     },
-     {
-      "clock": "0:27",
-      "period": 4,
-      "text": "Jameis Winston pass incomplete to Rashad Greene."
-     },
-     {
-      "clock": "0:21",
-      "period": 4,
-      "text": "Jameis Winston pass complete to Devonta Freeman for 7 yards to the Aub 5."
-     },
-     {
-      "clock": "0:21",
-      "period": 4,
-      "text": "FLORIDA ST penalty 5 yard Delay of Game accepted."
-     },
-     {
-      "clock": "0:17",
-      "period": 4,
-      "text": "AUBURN penalty 8 yard Pass Interference on Chris Davis accepted, no play."
-     },
-     {
-      "clock": "0:13",
-      "period": 4,
-      "text": "Jameis Winston pass complete to Kelvin Benjamin for 2 yards for a TOUCHDOWN."
-     },
-     {
-      "clock": "0:13",
-      "period": 4,
-      "text": "FLORIDA ST penalty 5 yard False Start on Josue Matias accepted."
-     },
-     {
-      "clock": "0:13",
-      "period": 4,
-      "text": "Roberto Aguayo extra point GOOD."
-     },
-     {
-      "clock": "0:13",
-      "period": 4,
-      "text": "Roberto Aguayo kickoff for 65 yards returned by Chris Davis for 17 yards to the Aub 17."
+      "f": "Terrence",
+      "l": "Cody",
+      "pos": "DT",
+      "no": "",
+      "star": 92
      }
     ],
-    "finalHome": 31,
-    "finalAway": 34,
-    "drive": "floridast drive: 7 plays 80 yards, 01:06 floridast td, 1:06",
-    "result": "Passing Touchdown"
-   }
-  },
-  {
-   "id": "bcs_2011",
-   "title": "Dyer's run",
-   "blurb": "Oregon tied it late. Cam Newton and Auburn get the ball back with the title on the line.",
-   "season": 2010,
-   "date": "2011-01-11",
-   "venue": "",
-   "neutral": true,
-   "homeId": "oregon",
-   "awayId": "auburn",
-   "userId": "auburn",
-   "ratings": {
-    "auburn": 94,
-    "oregon": 94
-   },
-   "start": {
-    "quarter": 4,
-    "clock": 153,
-    "homeScore": 19,
-    "awayScore": 19,
-    "possession": "auburn",
-    "ballOn": 25,
-    "down": 1,
-    "distance": 10,
-    "homeTimeouts": 1,
-    "awayTimeouts": 2,
-    "overtime": false,
-    "otSecond": false
-   },
-   "players": {
-    "oregon": [
+    "tennessee": [
      {
-      "f": "Darron",
-      "l": "Thomas",
+      "f": "Jonathan",
+      "l": "Crompton",
       "pos": "QB",
       "no": "",
-      "star": 87
+      "star": 0
      },
      {
-      "f": "LaMike",
-      "l": "James",
+      "f": "Montario",
+      "l": "Hardesty",
       "pos": "RB",
       "no": "",
-      "star": 0
+      "star": 85
      },
      {
-      "f": "Kenjon",
-      "l": "Barner",
+      "f": "Bryce",
+      "l": "Brown",
       "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Jeff",
-      "l": "Maehl",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Lavasier",
-      "l": "Tuinei",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Drew",
-      "l": "Davis",
-      "pos": "WR",
       "no": "",
       "star": 0
      },
      {
       "f": "David",
-      "l": "Paulson",
+      "l": "Oku",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Denarius",
+      "l": "Moore",
       "pos": "WR",
       "no": "",
       "star": 0
      },
      {
-      "f": "Marvin",
+      "f": "Gerald",
+      "l": "Jones",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Luke",
+      "l": "Stocker",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Marsalis",
+      "l": "Teague",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Austin",
       "l": "Johnson",
       "pos": "WR",
       "no": "",
       "star": 0
      },
      {
-      "f": "Cliff",
-      "l": "Harris",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Rob",
-      "l": "Beard",
+      "f": "Daniel",
+      "l": "Lincoln",
       "pos": "PK",
       "no": "",
       "star": 0
      },
      {
-      "f": "Jackson",
-      "l": "Rice",
+      "f": "Chad",
+      "l": "Cunningham",
       "pos": "P",
       "no": "",
       "star": 0
      },
      {
-      "f": "Josh",
-      "l": "Huff",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     }
-    ],
-    "auburn": [
-     {
-      "f": "Cam",
-      "l": "Newton",
-      "pos": "QB",
-      "no": "",
-      "star": 99
-     },
-     {
-      "f": "Michael",
-      "l": "Dyer",
-      "pos": "RB",
-      "no": "",
-      "star": 85
-     },
-     {
-      "f": "Onterio",
-      "l": "McCalebb",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Emory",
-      "l": "Blake",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Darvin",
-      "l": "Adams",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Philip",
-      "l": "Lutzenkirchen",
-      "pos": "TE",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Terrell",
-      "l": "Zachery",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Kodi",
-      "l": "Burns",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Mario",
-      "l": "Fannin",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Zac",
-      "l": "Etheridge",
+      "f": "Nu'Keese",
+      "l": "Richardson",
       "pos": "CB",
       "no": "",
       "star": 0
      },
      {
-      "f": "Demond",
-      "l": "Washington",
+      "f": "Dennis",
+      "l": "Rogan",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Eric",
+      "l": "Berry",
       "pos": "S",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Wes",
-      "l": "Byrum",
-      "pos": "PK",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Ryan",
-      "l": "Shoemaker",
-      "pos": "P",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Nick",
-      "l": "Fairley",
-      "pos": "DT",
       "no": "",
       "star": 96
      }
@@ -2850,755 +2065,55 @@
    "real": {
     "plays": [
      {
-      "clock": "2:19",
+      "clock": "1:10",
       "period": 4,
-      "text": "Cameron Newton pass complete to Emory Blake for 15 yards to the Aub 40 for a 1ST down."
+      "text": "Jonathan Crompton pass incomplete."
      },
      {
-      "clock": "1:56",
+      "clock": "1:00",
       "period": 4,
-      "text": "Michael Dyer rush for 37 yards to the Oregn 23 for a 1ST down."
+      "text": "Jonathan Crompton pass complete to Gerald Jones for 14 yards to the Alab 45 for a 1ST down."
      },
      {
-      "clock": "1:30",
+      "clock": "1:00",
       "period": 4,
-      "text": "Michael Dyer rush for 4 yards to the Oregn 19."
+      "text": "TENNESSEE penalty 5 yard false start accepted."
      },
      {
-      "clock": "0:42",
+      "clock": "0:55",
       "period": 4,
-      "text": "Cameron Newton rush for 2 yards to the Oregn 17."
+      "text": "Jonathan Crompton pass incomplete."
      },
      {
-      "clock": "0:10",
+      "clock": "0:46",
       "period": 4,
-      "text": "Michael Dyer rush for 16 yards to the Oregn 1 for a 1ST down."
+      "text": "Jonathan Crompton pass complete to Luke Stocker for 23 yards to the Alab 27 for a 1ST down."
      },
      {
-      "clock": "0:10",
+      "clock": "0:25",
       "period": 4,
-      "text": "Timeout OREGON, clock 0:10."
+      "text": "Montario Hardesty rush for a loss of 1 yard to the Alab 28."
+     },
+     {
+      "clock": "0:05",
+      "period": 4,
+      "text": "Team pass incomplete."
      },
      {
       "clock": "0:04",
       "period": 4,
-      "text": "Cameron Newton rush for a loss of 1 yard to the Oregn 2."
-     },
-     {
-      "clock": "0:02",
-      "period": 4,
-      "text": "Timeout AUBURN, clock 0:02."
+      "text": "Timeout ALABAMA, clock 00:04."
      },
      {
       "clock": "0:00",
       "period": 4,
-      "text": "Wes Byrum 19 yard field goal GOOD."
+      "text": "Daniel Lincoln 44 yard field goal BLOCKED, Team for no gain, to the Alab 30."
      }
     ],
-    "finalHome": 19,
-    "finalAway": 22,
-    "drive": "auburn drive: 7 plays 73 yards, 02:33 auburn end half, 2:33",
-    "result": "End of Half"
-   }
-  },
-  {
-   "id": "rose_2024",
-   "title": "Michigan's Rose Bowl drive",
-   "blurb": "Playoff semifinal. Michigan trails Alabama late and needs a touchdown.",
-   "season": 2023,
-   "date": "2024-01-01",
-   "venue": "Rose Bowl",
-   "neutral": true,
-   "homeId": "michigan",
-   "awayId": "alabama",
-   "userId": "michigan",
-   "ratings": {
-    "michigan": 95,
-    "alabama": 93
-   },
-   "start": {
-    "quarter": 4,
-    "clock": 281,
-    "homeScore": 13,
-    "awayScore": 20,
-    "possession": "michigan",
-    "ballOn": 25,
-    "down": 1,
-    "distance": 10,
-    "homeTimeouts": 3,
-    "awayTimeouts": 3,
-    "overtime": false,
-    "otSecond": false
-   },
-   "players": {
-    "michigan": [
-     {
-      "f": "J.J.",
-      "l": "McCarthy",
-      "pos": "QB",
-      "no": "9",
-      "star": 90
-     },
-     {
-      "f": "Blake",
-      "l": "Corum",
-      "pos": "RB",
-      "no": "2",
-      "star": 91
-     },
-     {
-      "f": "Donovan",
-      "l": "Edwards",
-      "pos": "RB",
-      "no": "7",
-      "star": 0
-     },
-     {
-      "f": "Alex",
-      "l": "Orji",
-      "pos": "RB",
-      "no": "10",
-      "star": 0
-     },
-     {
-      "f": "Roman",
-      "l": "Wilson",
-      "pos": "WR",
-      "no": "1",
-      "star": 86
-     },
-     {
-      "f": "Tyler",
-      "l": "Morris",
-      "pos": "WR",
-      "no": "8",
-      "star": 0
-     },
-     {
-      "f": "Semaj",
-      "l": "Morgan",
-      "pos": "WR",
-      "no": "82",
-      "star": 0
-     },
-     {
-      "f": "Kalel",
-      "l": "Mullings",
-      "pos": "RB",
-      "no": "20",
-      "star": 0
-     },
-     {
-      "f": "Colston",
-      "l": "Loveland",
-      "pos": "TE",
-      "no": "18",
-      "star": 0
-     },
-     {
-      "f": "Cornelius",
-      "l": "Johnson",
-      "pos": "WR",
-      "no": "6",
-      "star": 0
-     },
-     {
-      "f": "Junior",
-      "l": "Colson",
-      "pos": "LB",
-      "no": "25",
-      "star": 0
-     },
-     {
-      "f": "Michael",
-      "l": "Barrett",
-      "pos": "DE",
-      "no": "23",
-      "star": 0
-     },
-     {
-      "f": "Josaiah",
-      "l": "Stewart",
-      "pos": "DT",
-      "no": "5",
-      "star": 0
-     },
-     {
-      "f": "Mike",
-      "l": "Sainristil",
-      "pos": "CB",
-      "no": "0",
-      "star": 0
-     },
-     {
-      "f": "Makari",
-      "l": "Paige",
-      "pos": "LB",
-      "no": "7",
-      "star": 0
-     },
-     {
-      "f": "Rod",
-      "l": "Moore Jr.",
-      "pos": "CB",
-      "no": "9",
-      "star": 0
-     },
-     {
-      "f": "Mason",
-      "l": "Graham",
-      "pos": "DT",
-      "no": "55",
-      "star": 0
-     },
-     {
-      "f": "Will",
-      "l": "Johnson",
-      "pos": "LB",
-      "no": "2",
-      "star": 0
-     },
-     {
-      "f": "Braiden",
-      "l": "McGregor",
-      "pos": "S",
-      "no": "17",
-      "star": 0
-     },
-     {
-      "f": "Kris",
-      "l": "Jenkins Jr.",
-      "pos": "CB",
-      "no": "94",
-      "star": 0
-     },
-     {
-      "f": "Derrick",
-      "l": "Moore",
-      "pos": "S",
-      "no": "8",
-      "star": 0
-     },
-     {
-      "f": "Jaylen",
-      "l": "Harrell",
-      "pos": "CB",
-      "no": "32",
-      "star": 0
-     },
-     {
-      "f": "James",
-      "l": "Turner",
-      "pos": "PK",
-      "no": "32",
-      "star": 0
-     },
-     {
-      "f": "Tommy",
-      "l": "Doman Jr.",
-      "pos": "P",
-      "no": "19",
-      "star": 0
-     },
-     {
-      "f": "Jake",
-      "l": "Thaw",
-      "pos": "CB",
-      "no": "26",
-      "star": 0
-     }
-    ],
-    "alabama": [
-     {
-      "f": "Jalen",
-      "l": "Milroe",
-      "pos": "QB",
-      "no": "4",
-      "star": 89
-     },
-     {
-      "f": "Jase",
-      "l": "McClellan",
-      "pos": "RB",
-      "no": "2",
-      "star": 0
-     },
-     {
-      "f": "Justice",
-      "l": "Haynes",
-      "pos": "RB",
-      "no": "22",
-      "star": 0
-     },
-     {
-      "f": "Jam",
-      "l": "Miller",
-      "pos": "RB",
-      "no": "26",
-      "star": 0
-     },
-     {
-      "f": "Isaiah",
-      "l": "Bond",
-      "pos": "WR",
-      "no": "17",
-      "star": 0
-     },
-     {
-      "f": "Jermaine",
-      "l": "Burton",
-      "pos": "WR",
-      "no": "3",
-      "star": 0
-     },
-     {
-      "f": "CJ",
-      "l": "Dippre",
-      "pos": "WR",
-      "no": "81",
-      "star": 0
-     },
-     {
-      "f": "Kobe",
-      "l": "Prentice",
-      "pos": "WR",
-      "no": "6",
-      "star": 0
-     },
-     {
-      "f": "Amari",
-      "l": "Niblack",
-      "pos": "WR",
-      "no": "84",
-      "star": 0
-     },
-     {
-      "f": "Kendrick",
-      "l": "Law",
-      "pos": "WR",
-      "no": "19",
-      "star": 0
-     },
-     {
-      "f": "Caleb",
-      "l": "Downs",
-      "pos": "LB",
-      "no": "2",
-      "star": 0
-     },
-     {
-      "f": "Deontae",
-      "l": "Lawson",
-      "pos": "CB",
-      "no": "32",
-      "star": 0
-     },
-     {
-      "f": "Kool-Aid",
-      "l": "McKinstry",
-      "pos": "LB",
-      "no": "1",
-      "star": 0
-     },
-     {
-      "f": "Jaylen",
-      "l": "Key",
-      "pos": "LB",
-      "no": "6",
-      "star": 0
-     },
-     {
-      "f": "Justin",
-      "l": "Eboigbe",
-      "pos": "DT",
-      "no": "92",
-      "star": 0
-     },
-     {
-      "f": "Dallas",
-      "l": "Turner",
-      "pos": "DE",
-      "no": "15",
-      "star": 93
-     },
-     {
-      "f": "Malachi",
-      "l": "Moore",
-      "pos": "CB",
-      "no": "13",
-      "star": 0
-     },
-     {
-      "f": "Terrion",
-      "l": "Arnold",
-      "pos": "S",
-      "no": "3",
-      "star": 0
-     },
-     {
-      "f": "Tim",
-      "l": "Keenan III",
-      "pos": "CB",
-      "no": "96",
-      "star": 0
-     },
-     {
-      "f": "Jihaad",
-      "l": "Campbell",
-      "pos": "DT",
-      "no": "30",
-      "star": 0
-     },
-     {
-      "f": "Tim",
-      "l": "Smith",
-      "pos": "DT",
-      "no": "50",
-      "star": 0
-     },
-     {
-      "f": "Will",
-      "l": "Reichard",
-      "pos": "PK",
-      "no": "16",
-      "star": 0
-     },
-     {
-      "f": "James",
-      "l": "Burnip",
-      "pos": "P",
-      "no": "86",
-      "star": 0
-     },
-     {
-      "f": "Antonio",
-      "l": "Kite",
-      "pos": "CB",
-      "no": "12",
-      "star": 0
-     }
-    ]
-   },
-   "real": {
-    "plays": [
-     {
-      "clock": "4:35",
-      "period": 4,
-      "text": "Blake Corum run for 4 yds to the MICH 29"
-     },
-     {
-      "clock": "3:54",
-      "period": 4,
-      "text": "Blake Corum run for 4 yds to the MICH 33"
-     },
-     {
-      "clock": "3:19",
-      "period": 4,
-      "text": "J.J. McCarthy pass incomplete to Colston Loveland"
-     },
-     {
-      "clock": "3:19",
-      "period": 4,
-      "text": "J.J. McCarthy pass complete to Blake Corum for 27 yds to the ALA 40 for a 1ST down Michigan Penalty, Illegal Block (-10 Yards) to the 50 yard line for a 1ST down"
-     },
-     {
-      "clock": "2:51",
-      "period": 4,
-      "text": "J.J. McCarthy run for 16 yds to the ALA 34 for a 1ST down"
-     },
-     {
-      "clock": "2:10",
-      "period": 4,
-      "text": "J.J. McCarthy pass complete to Roman Wilson for 29 yds to the ALA 5 for a 1ST down"
-     },
-     {
-      "clock": "1:45",
-      "period": 4,
-      "text": "Timeout Alabama, clock 01:45"
-     },
-     {
-      "clock": "1:39",
-      "period": 4,
-      "text": "Blake Corum run for 1 yd to the ALA 4"
-     },
-     {
-      "clock": "1:38",
-      "period": 4,
-      "text": "Timeout Alabama, clock 01:38"
-     },
-     {
-      "clock": "1:34",
-      "period": 4,
-      "text": "Roman Wilson 4 Yd pass from J.J. McCarthy (James Turner Kick)"
-     }
-    ],
-    "finalHome": 27,
-    "finalAway": 20,
-    "drive": "8 plays, 75 yards, 3:07",
-    "result": "Touchdown"
-   }
-  },
-  {
-   "id": "rocky_top_2022",
-   "title": "Tennessee topples Bama",
-   "blurb": "Tied 49-49 in Neyland Stadium with seconds left. Tennessee has the ball.",
-   "season": 2022,
-   "date": "2022-10-15",
-   "venue": "Neyland Stadium",
-   "neutral": false,
-   "homeId": "tennessee",
-   "awayId": "alabama",
-   "userId": "tennessee",
-   "ratings": {
-    "tennessee": 91,
-    "alabama": 95
-   },
-   "start": {
-    "quarter": 4,
-    "clock": 15,
-    "homeScore": 49,
-    "awayScore": 49,
-    "possession": "tennessee",
-    "ballOn": 32,
-    "down": 1,
-    "distance": 10,
-    "homeTimeouts": 2,
-    "awayTimeouts": 2,
-    "overtime": false,
-    "otSecond": false
-   },
-   "players": {
-    "tennessee": [
-     {
-      "f": "Hendon",
-      "l": "Hooker",
-      "pos": "QB",
-      "no": "5",
-      "star": 93
-     },
-     {
-      "f": "Jaylen",
-      "l": "Wright",
-      "pos": "RB",
-      "no": "20",
-      "star": 0
-     },
-     {
-      "f": "Jabari",
-      "l": "Small",
-      "pos": "RB",
-      "no": "2",
-      "star": 0
-     },
-     {
-      "f": "Jalin",
-      "l": "Hyatt",
-      "pos": "WR",
-      "no": "11",
-      "star": 92
-     },
-     {
-      "f": "Ramel",
-      "l": "Keyton",
-      "pos": "WR",
-      "no": "80",
-      "star": 0
-     },
-     {
-      "f": "Bru",
-      "l": "McCoy",
-      "pos": "WR",
-      "no": "15",
-      "star": 0
-     },
-     {
-      "f": "Princeton",
-      "l": "Fant",
-      "pos": "WR",
-      "no": "88",
-      "star": 0
-     },
-     {
-      "f": "Jacob",
-      "l": "Warren",
-      "pos": "WR",
-      "no": "87",
-      "star": 0
-     },
-     {
-      "f": "Chase",
-      "l": "McGrath",
-      "pos": "PK",
-      "no": "40",
-      "star": 0
-     },
-     {
-      "f": "Paxton",
-      "l": "Brooks",
-      "pos": "P",
-      "no": "37",
-      "star": 0
-     },
-     {
-      "f": "Jimmy",
-      "l": "Holiday",
-      "pos": "CB",
-      "no": "6",
-      "star": 0
-     },
-     {
-      "f": "Dee",
-      "l": "Williams",
-      "pos": "CB",
-      "no": "3",
-      "star": 0
-     }
-    ],
-    "alabama": [
-     {
-      "f": "Bryce",
-      "l": "Young",
-      "pos": "QB",
-      "no": "9",
-      "star": 95
-     },
-     {
-      "f": "Jahmyr",
-      "l": "Gibbs",
-      "pos": "RB",
-      "no": "1",
-      "star": 0
-     },
-     {
-      "f": "Jase",
-      "l": "McClellan",
-      "pos": "RB",
-      "no": "2",
-      "star": 0
-     },
-     {
-      "f": "Cameron",
-      "l": "Latu",
-      "pos": "TE",
-      "no": "81",
-      "star": 0
-     },
-     {
-      "f": "Ja'Corey",
-      "l": "Brooks",
-      "pos": "WR",
-      "no": "7",
-      "star": 0
-     },
-     {
-      "f": "Kobe",
-      "l": "Prentice",
-      "pos": "WR",
-      "no": "80",
-      "star": 0
-     },
-     {
-      "f": "Jermaine",
-      "l": "Burton",
-      "pos": "WR",
-      "no": "3",
-      "star": 0
-     },
-     {
-      "f": "JoJo",
-      "l": "Earle",
-      "pos": "WR",
-      "no": "10",
-      "star": 0
-     },
-     {
-      "f": "Isaiah",
-      "l": "Bond",
-      "pos": "WR",
-      "no": "17",
-      "star": 0
-     },
-     {
-      "f": "Traeshon",
-      "l": "Holden",
-      "pos": "WR",
-      "no": "11",
-      "star": 0
-     },
-     {
-      "f": "DeMarcco",
-      "l": "Hellams",
-      "pos": "CB",
-      "no": "2",
-      "star": 0
-     },
-     {
-      "f": "Will",
-      "l": "Reichard",
-      "pos": "PK",
-      "no": "16",
-      "star": 0
-     },
-     {
-      "f": "James",
-      "l": "Burnip",
-      "pos": "P",
-      "no": "86",
-      "star": 0
-     },
-     {
-      "f": "Que",
-      "l": "Robinson",
-      "pos": "CB",
-      "no": "34",
-      "star": 0
-     },
-     {
-      "f": "Will",
-      "l": "Anderson Jr.",
-      "pos": "DE",
-      "no": "",
-      "star": 98
-     }
-    ]
-   },
-   "real": {
-    "plays": [
-     {
-      "clock": "0:15",
-      "period": 4,
-      "text": "Hendon Hooker pass complete to Ramel Keyton for 18 yds to the 50 yard line for a 1ST down"
-     },
-     {
-      "clock": "0:09",
-      "period": 4,
-      "text": "Timeout TENNESSEE, clock 00:09"
-     },
-     {
-      "clock": "0:09",
-      "period": 4,
-      "text": "Hendon Hooker pass complete to Bru McCoy for 27 yds to the Alab 23 for a 1ST down"
-     },
-     {
-      "clock": "0:02",
-      "period": 4,
-      "text": "Timeout TENNESSEE, clock 00:02"
-     },
-     {
-      "clock": "0:02",
-      "period": 4,
-      "text": "Timeout ALABAMA, clock 00:02"
-     },
-     {
-      "clock": "0:00",
-      "period": 4,
-      "text": "Chase McGrath 40 yd FG GOOD"
-     }
-    ],
-    "finalHome": 52,
-    "finalAway": 49,
-    "drive": "3 plays, 45 yards, 0:15",
-    "result": "End of Game"
+    "finalHome": 12,
+    "finalAway": 10,
+    "drive": "tenn drive: 7 plays 31 yards, 01:19 tenn fga, 1:19",
+    "result": "Field Goal Missed"
    }
   },
   {
@@ -4302,6 +2817,277 @@
     "finalAway": 31,
     "drive": "boisest drive: 1 play 54 yards, 00:13 boisest fga, 0:13",
     "result": "Field Goal Missed"
+   }
+  },
+  {
+   "id": "bcs_2011",
+   "title": "Dyer's run",
+   "blurb": "Oregon tied it late. Cam Newton and Auburn get the ball back with the title on the line.",
+   "season": 2010,
+   "date": "2011-01-11",
+   "venue": "",
+   "neutral": true,
+   "homeId": "oregon",
+   "awayId": "auburn",
+   "userId": "auburn",
+   "ratings": {
+    "auburn": 94,
+    "oregon": 94
+   },
+   "start": {
+    "quarter": 4,
+    "clock": 153,
+    "homeScore": 19,
+    "awayScore": 19,
+    "possession": "auburn",
+    "ballOn": 25,
+    "down": 1,
+    "distance": 10,
+    "homeTimeouts": 1,
+    "awayTimeouts": 2,
+    "overtime": false,
+    "otSecond": false
+   },
+   "players": {
+    "oregon": [
+     {
+      "f": "Darron",
+      "l": "Thomas",
+      "pos": "QB",
+      "no": "",
+      "star": 87
+     },
+     {
+      "f": "LaMike",
+      "l": "James",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Kenjon",
+      "l": "Barner",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Jeff",
+      "l": "Maehl",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Lavasier",
+      "l": "Tuinei",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Drew",
+      "l": "Davis",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "David",
+      "l": "Paulson",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Marvin",
+      "l": "Johnson",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Cliff",
+      "l": "Harris",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Rob",
+      "l": "Beard",
+      "pos": "PK",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Jackson",
+      "l": "Rice",
+      "pos": "P",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Josh",
+      "l": "Huff",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     }
+    ],
+    "auburn": [
+     {
+      "f": "Cam",
+      "l": "Newton",
+      "pos": "QB",
+      "no": "",
+      "star": 99
+     },
+     {
+      "f": "Michael",
+      "l": "Dyer",
+      "pos": "RB",
+      "no": "",
+      "star": 85
+     },
+     {
+      "f": "Onterio",
+      "l": "McCalebb",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Emory",
+      "l": "Blake",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Darvin",
+      "l": "Adams",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Philip",
+      "l": "Lutzenkirchen",
+      "pos": "TE",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Terrell",
+      "l": "Zachery",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Kodi",
+      "l": "Burns",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Mario",
+      "l": "Fannin",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Zac",
+      "l": "Etheridge",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Demond",
+      "l": "Washington",
+      "pos": "S",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Wes",
+      "l": "Byrum",
+      "pos": "PK",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Ryan",
+      "l": "Shoemaker",
+      "pos": "P",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Nick",
+      "l": "Fairley",
+      "pos": "DT",
+      "no": "",
+      "star": 96
+     }
+    ]
+   },
+   "real": {
+    "plays": [
+     {
+      "clock": "2:19",
+      "period": 4,
+      "text": "Cameron Newton pass complete to Emory Blake for 15 yards to the Aub 40 for a 1ST down."
+     },
+     {
+      "clock": "1:56",
+      "period": 4,
+      "text": "Michael Dyer rush for 37 yards to the Oregn 23 for a 1ST down."
+     },
+     {
+      "clock": "1:30",
+      "period": 4,
+      "text": "Michael Dyer rush for 4 yards to the Oregn 19."
+     },
+     {
+      "clock": "0:42",
+      "period": 4,
+      "text": "Cameron Newton rush for 2 yards to the Oregn 17."
+     },
+     {
+      "clock": "0:10",
+      "period": 4,
+      "text": "Michael Dyer rush for 16 yards to the Oregn 1 for a 1ST down."
+     },
+     {
+      "clock": "0:10",
+      "period": 4,
+      "text": "Timeout OREGON, clock 0:10."
+     },
+     {
+      "clock": "0:04",
+      "period": 4,
+      "text": "Cameron Newton rush for a loss of 1 yard to the Oregn 2."
+     },
+     {
+      "clock": "0:02",
+      "period": 4,
+      "text": "Timeout AUBURN, clock 0:02."
+     },
+     {
+      "clock": "0:00",
+      "period": 4,
+      "text": "Wes Byrum 19 yard field goal GOOD."
+     }
+    ],
+    "finalHome": 19,
+    "finalAway": 22,
+    "drive": "auburn drive: 7 plays 73 yards, 02:33 auburn end half, 2:33",
+    "result": "End of Half"
    }
   },
   {
@@ -5375,6 +4161,515 @@
    }
   },
   {
+   "id": "prayer_2013",
+   "title": "Prayer at Jordan-Hare",
+   "blurb": "Georgia erased a 20-point deficit and took the lead. Auburn has one last drive.",
+   "season": 2013,
+   "date": "2013-11-16",
+   "venue": "Jordan-Hare Stadium",
+   "neutral": false,
+   "homeId": "auburn",
+   "awayId": "georgia",
+   "userId": "auburn",
+   "ratings": {
+    "auburn": 88,
+    "georgia": 87
+   },
+   "start": {
+    "quarter": 4,
+    "clock": 109,
+    "homeScore": 37,
+    "awayScore": 38,
+    "possession": "auburn",
+    "ballOn": 22,
+    "down": 1,
+    "distance": 10,
+    "homeTimeouts": 3,
+    "awayTimeouts": 3,
+    "overtime": false,
+    "otSecond": false
+   },
+   "players": {
+    "auburn": [
+     {
+      "f": "Nick",
+      "l": "Marshall",
+      "pos": "QB",
+      "no": "",
+      "star": 87
+     },
+     {
+      "f": "Tre",
+      "l": "Mason",
+      "pos": "RB",
+      "no": "",
+      "star": 90
+     },
+     {
+      "f": "Corey",
+      "l": "Grant",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Ricardo",
+      "l": "Louis",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Sammie",
+      "l": "Coates",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Marcus",
+      "l": "Davis",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "C.J.",
+      "l": "Uzomah",
+      "pos": "TE",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Melvin",
+      "l": "Ray",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Quan",
+      "l": "Bray",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Ryan",
+      "l": "Smith",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Cody",
+      "l": "Parkey",
+      "pos": "PK",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Steven",
+      "l": "Clark",
+      "pos": "P",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Chris",
+      "l": "Davis",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     }
+    ],
+    "georgia": [
+     {
+      "f": "Aaron",
+      "l": "Murray",
+      "pos": "QB",
+      "no": "",
+      "star": 89
+     },
+     {
+      "f": "Todd",
+      "l": "Gurley",
+      "pos": "RB",
+      "no": "",
+      "star": 92
+     },
+     {
+      "f": "Rantavious",
+      "l": "Wooten",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Michael",
+      "l": "Bennett",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Arthur",
+      "l": "Lynch",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Chris",
+      "l": "Conley",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Rhett",
+      "l": "McGowan",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Brendan",
+      "l": "Douglas",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Jonathon",
+      "l": "Rumph",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Marshall",
+      "l": "Morgan",
+      "pos": "PK",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Collin",
+      "l": "Barber",
+      "pos": "P",
+      "no": "",
+      "star": 0
+     }
+    ]
+   },
+   "real": {
+    "plays": [
+     {
+      "clock": "1:39",
+      "period": 4,
+      "text": "Nick Marshall pass incomplete to Quan Bray, broken up by Shaq Wiggins."
+     },
+     {
+      "clock": "1:33",
+      "period": 4,
+      "text": "Nick Marshall pass complete to Marcus Davis for 9 yards to the Aub 31."
+     },
+     {
+      "clock": "1:14",
+      "period": 4,
+      "text": "Nick Marshall rush for 4 yards to the Aub 35 for a 1ST down."
+     },
+     {
+      "clock": "0:54",
+      "period": 4,
+      "text": "Nick Marshall pass complete to Sammie Coates for a loss of 2 yards to the Aub 33."
+     },
+     {
+      "clock": "0:54",
+      "period": 4,
+      "text": "Timeout AUBURN, clock 0:54."
+     },
+     {
+      "clock": "0:45",
+      "period": 4,
+      "text": "Nick Marshall pass incomplete to Trovon Reed."
+     },
+     {
+      "clock": "0:36",
+      "period": 4,
+      "text": "Timeout AUBURN, clock 0:36."
+     },
+     {
+      "clock": "0:36",
+      "period": 4,
+      "text": "Timeout GEORGIA, clock 0:36."
+     },
+     {
+      "clock": "0:25",
+      "period": 4,
+      "text": "Nick Marshall pass complete to Ricardo Louis for 73 yards for a TOUCHDOWN."
+     },
+     {
+      "clock": "0:25",
+      "period": 4,
+      "text": "Jonathan Wallace pass attempt failed ."
+     },
+     {
+      "clock": "0:25",
+      "period": 4,
+      "text": "Cody Parkey kickoff for 65 yards for a touchback."
+     }
+    ],
+    "finalHome": 43,
+    "finalAway": 38,
+    "drive": "auburn drive: 7 plays 78 yards, 01:24 auburn td, 1:24",
+    "result": "Passing Touchdown"
+   }
+  },
+  {
+   "id": "kick_six_2013",
+   "title": "Kick Six",
+   "blurb": "Iron Bowl, tied in the final minutes. No. 1 Alabama has the ball. Stop them.",
+   "season": 2013,
+   "date": "2013-11-30",
+   "venue": "Jordan-Hare Stadium",
+   "neutral": false,
+   "homeId": "auburn",
+   "awayId": "alabama",
+   "userId": "auburn",
+   "ratings": {
+    "auburn": 88,
+    "alabama": 95
+   },
+   "start": {
+    "quarter": 4,
+    "clock": 32,
+    "homeScore": 28,
+    "awayScore": 28,
+    "possession": "alabama",
+    "ballOn": 29,
+    "down": 1,
+    "distance": 10,
+    "homeTimeouts": 3,
+    "awayTimeouts": 2,
+    "overtime": false,
+    "otSecond": false
+   },
+   "players": {
+    "auburn": [
+     {
+      "f": "Nick",
+      "l": "Marshall",
+      "pos": "QB",
+      "no": "",
+      "star": 87
+     },
+     {
+      "f": "Tre",
+      "l": "Mason",
+      "pos": "RB",
+      "no": "",
+      "star": 90
+     },
+     {
+      "f": "Corey",
+      "l": "Grant",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Cameron",
+      "l": "Artis-Payne",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Sammie",
+      "l": "Coates",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "C.J.",
+      "l": "Uzomah",
+      "pos": "TE",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Quan",
+      "l": "Bray",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Ricardo",
+      "l": "Louis",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Cody",
+      "l": "Parkey",
+      "pos": "PK",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Steven",
+      "l": "Clark",
+      "pos": "P",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Chris",
+      "l": "Davis",
+      "pos": "CB",
+      "no": "",
+      "star": 80
+     }
+    ],
+    "alabama": [
+     {
+      "f": "AJ",
+      "l": "McCarron",
+      "pos": "QB",
+      "no": "",
+      "star": 90
+     },
+     {
+      "f": "T.J.",
+      "l": "Yeldon",
+      "pos": "RB",
+      "no": "",
+      "star": 88
+     },
+     {
+      "f": "Kenyan",
+      "l": "Drake",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Amari",
+      "l": "Cooper",
+      "pos": "WR",
+      "no": "",
+      "star": 91
+     },
+     {
+      "f": "Kevin",
+      "l": "Norwood",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "O.J.",
+      "l": "Howard",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "DeAndrew",
+      "l": "White",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Christion",
+      "l": "Jones",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Jalston",
+      "l": "Fowler",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Cade",
+      "l": "Foster",
+      "pos": "PK",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Cody",
+      "l": "Mandell",
+      "pos": "P",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Kenny",
+      "l": "Bell",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "C.J.",
+      "l": "Mosley",
+      "pos": "LB",
+      "no": "",
+      "star": 93
+     }
+    ]
+   },
+   "real": {
+    "plays": [
+     {
+      "clock": "0:15",
+      "period": 4,
+      "text": "AJ McCarron pass incomplete."
+     },
+     {
+      "clock": "0:07",
+      "period": 4,
+      "text": "T.J. Yeldon rush for 9 yards to the Alab 38."
+     },
+     {
+      "clock": "0:07",
+      "period": 4,
+      "text": "Timeout ALABAMA, clock 0:07."
+     },
+     {
+      "clock": "0:01",
+      "period": 4,
+      "text": "T.J. Yeldon rush for 24 yards to the Aub 38 for a 1ST down."
+     },
+     {
+      "clock": "0:01",
+      "period": 4,
+      "text": "Timeout AUBURN, clock 0:01."
+     },
+     {
+      "clock": "0:00",
+      "period": 4,
+      "text": "Adam Griffith 57 yard field goal MISSED returned  by Chris Davis for a TOUCHDOWN."
+     }
+    ],
+    "finalHome": 34,
+    "finalAway": 28,
+    "drive": "",
+    "result": "Touchdown"
+   }
+  },
+  {
    "id": "rose_2014",
    "title": "Fourth and one in Pasadena",
    "blurb": "Rose Bowl. Michigan State leads by four. Stanford drives for the win. Hold the line.",
@@ -5642,6 +4937,290 @@
     "finalAway": 20,
     "drive": "stanford drive: 4 plays 9 yards, 01:23 stanford downs, 1:23",
     "result": "Turnover on Downs"
+   }
+  },
+  {
+   "id": "bcs_2014",
+   "title": "Jameis to Benjamin",
+   "blurb": "Last BCS title game. Auburn retook the lead with 1:19 left.",
+   "season": 2013,
+   "date": "2014-01-07",
+   "venue": "Rose Bowl",
+   "neutral": true,
+   "homeId": "auburn",
+   "awayId": "florida-state",
+   "userId": "florida-state",
+   "ratings": {
+    "florida-state": 97,
+    "auburn": 88
+   },
+   "start": {
+    "quarter": 4,
+    "clock": 79,
+    "homeScore": 31,
+    "awayScore": 27,
+    "possession": "florida-state",
+    "ballOn": 20,
+    "down": 1,
+    "distance": 10,
+    "homeTimeouts": 2,
+    "awayTimeouts": 2,
+    "overtime": false,
+    "otSecond": false
+   },
+   "players": {
+    "auburn": [
+     {
+      "f": "Nick",
+      "l": "Marshall",
+      "pos": "QB",
+      "no": "",
+      "star": 87
+     },
+     {
+      "f": "Tre",
+      "l": "Mason",
+      "pos": "RB",
+      "no": "",
+      "star": 90
+     },
+     {
+      "f": "Cameron",
+      "l": "Artis-Payne",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Sammie",
+      "l": "Coates",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Melvin",
+      "l": "Ray",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Ricardo",
+      "l": "Louis",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Marcus",
+      "l": "Davis",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "C.J.",
+      "l": "Uzomah",
+      "pos": "TE",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Quan",
+      "l": "Bray",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Cody",
+      "l": "Parkey",
+      "pos": "PK",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Steven",
+      "l": "Clark",
+      "pos": "P",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Chris",
+      "l": "Davis",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Jay",
+      "l": "Prosch",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     }
+    ],
+    "florida-state": [
+     {
+      "f": "Jameis",
+      "l": "Winston",
+      "pos": "QB",
+      "no": "",
+      "star": 95
+     },
+     {
+      "f": "Devonta",
+      "l": "Freeman",
+      "pos": "RB",
+      "no": "",
+      "star": 87
+     },
+     {
+      "f": "Karlos",
+      "l": "Williams",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "James",
+      "l": "Wilder Jr.",
+      "pos": "RB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Rashad",
+      "l": "Greene",
+      "pos": "WR",
+      "no": "",
+      "star": 88
+     },
+     {
+      "f": "Kelvin",
+      "l": "Benjamin",
+      "pos": "WR",
+      "no": "",
+      "star": 90
+     },
+     {
+      "f": "Chad",
+      "l": "Abram",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Kenny",
+      "l": "Shaw",
+      "pos": "WR",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "P.J.",
+      "l": "Williams",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Roberto",
+      "l": "Aguayo",
+      "pos": "PK",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Cason",
+      "l": "Beatty",
+      "pos": "P",
+      "no": "",
+      "star": 0
+     },
+     {
+      "f": "Kermit",
+      "l": "Whitfield",
+      "pos": "CB",
+      "no": "",
+      "star": 0
+     }
+    ]
+   },
+   "real": {
+    "plays": [
+     {
+      "clock": "1:05",
+      "period": 4,
+      "text": "Jameis Winston pass complete to Rashad Greene for 8 yards to the FlaSt 28."
+     },
+     {
+      "clock": "0:56",
+      "period": 4,
+      "text": "Jameis Winston pass complete to Rashad Greene for 49 yards to the Aub 23 for a 1ST down."
+     },
+     {
+      "clock": "0:46",
+      "period": 4,
+      "text": "Jameis Winston pass complete to Devonta Freeman for 6 yards to the Aub 17."
+     },
+     {
+      "clock": "0:46",
+      "period": 4,
+      "text": "Timeout FLORIDA ST, clock 0:46."
+     },
+     {
+      "clock": "0:43",
+      "period": 4,
+      "text": "Jameis Winston pass complete to Kenny Shaw for 5 yards to the Aub 12 for a 1ST down."
+     },
+     {
+      "clock": "0:27",
+      "period": 4,
+      "text": "Jameis Winston pass incomplete to Rashad Greene."
+     },
+     {
+      "clock": "0:21",
+      "period": 4,
+      "text": "Jameis Winston pass complete to Devonta Freeman for 7 yards to the Aub 5."
+     },
+     {
+      "clock": "0:21",
+      "period": 4,
+      "text": "FLORIDA ST penalty 5 yard Delay of Game accepted."
+     },
+     {
+      "clock": "0:17",
+      "period": 4,
+      "text": "AUBURN penalty 8 yard Pass Interference on Chris Davis accepted, no play."
+     },
+     {
+      "clock": "0:13",
+      "period": 4,
+      "text": "Jameis Winston pass complete to Kelvin Benjamin for 2 yards for a TOUCHDOWN."
+     },
+     {
+      "clock": "0:13",
+      "period": 4,
+      "text": "FLORIDA ST penalty 5 yard False Start on Josue Matias accepted."
+     },
+     {
+      "clock": "0:13",
+      "period": 4,
+      "text": "Roberto Aguayo extra point GOOD."
+     },
+     {
+      "clock": "0:13",
+      "period": 4,
+      "text": "Roberto Aguayo kickoff for 65 yards returned by Chris Davis for 17 yards to the Aub 17."
+     }
+    ],
+    "finalHome": 31,
+    "finalAway": 34,
+    "drive": "floridast drive: 7 plays 80 yards, 01:06 floridast td, 1:06",
+    "result": "Passing Touchdown"
    }
   },
   {
@@ -6173,6 +5752,286 @@
     "finalAway": 17,
     "drive": "9 plays, 25 yards, 4:07",
     "result": "End of Game"
+   }
+  },
+  {
+   "id": "pitt_clemson_2016",
+   "title": "Pitt shocks Death Valley",
+   "blurb": "Unbeaten No. 2 Clemson leads by two late at home. Pitt gets the ball back with a chance to kick the winner.",
+   "season": 2016,
+   "date": "2016-11-12",
+   "venue": "Memorial Stadium (Clemson, SC)",
+   "neutral": false,
+   "homeId": "clemson",
+   "awayId": "pittsburgh",
+   "userId": "pittsburgh",
+   "ratings": {
+    "pittsburgh": 84,
+    "clemson": 96
+   },
+   "start": {
+    "quarter": 4,
+    "clock": 58,
+    "homeScore": 42,
+    "awayScore": 40,
+    "possession": "pittsburgh",
+    "ballOn": 36,
+    "down": 1,
+    "distance": 10,
+    "homeTimeouts": 1,
+    "awayTimeouts": 1,
+    "overtime": false,
+    "otSecond": false
+   },
+   "players": {
+    "clemson": [
+     {
+      "f": "Deshaun",
+      "l": "Watson",
+      "pos": "QB",
+      "no": "4",
+      "star": 97
+     },
+     {
+      "f": "Wayne",
+      "l": "Gallman",
+      "pos": "RB",
+      "no": "9",
+      "star": 86
+     },
+     {
+      "f": "C.J.",
+      "l": "Fuller",
+      "pos": "RB",
+      "no": "27",
+      "star": 0
+     },
+     {
+      "f": "Mike",
+      "l": "Williams",
+      "pos": "WR",
+      "no": "7",
+      "star": 92
+     },
+     {
+      "f": "Artavis",
+      "l": "Scott",
+      "pos": "WR",
+      "no": "3",
+      "star": 0
+     },
+     {
+      "f": "Jordan",
+      "l": "Leggett",
+      "pos": "TE",
+      "no": "16",
+      "star": 0
+     },
+     {
+      "f": "Hunter",
+      "l": "Renfrow",
+      "pos": "WR",
+      "no": "13",
+      "star": 0
+     },
+     {
+      "f": "Deon",
+      "l": "Cain",
+      "pos": "WR",
+      "no": "8",
+      "star": 0
+     },
+     {
+      "f": "Ray-Ray",
+      "l": "McCloud III",
+      "pos": "WR",
+      "no": "34",
+      "star": 0
+     },
+     {
+      "f": "Greg",
+      "l": "Huegel",
+      "pos": "PK",
+      "no": "92",
+      "star": 0
+     },
+     {
+      "f": "Andy",
+      "l": "Teasdall",
+      "pos": "P",
+      "no": "32",
+      "star": 0
+     },
+     {
+      "f": "Grant",
+      "l": "Radakovich",
+      "pos": "CB",
+      "no": "41",
+      "star": 0
+     }
+    ],
+    "pittsburgh": [
+     {
+      "f": "Nathan",
+      "l": "Peterman",
+      "pos": "QB",
+      "no": "4",
+      "star": 82
+     },
+     {
+      "f": "James",
+      "l": "Conner",
+      "pos": "RB",
+      "no": "24",
+      "star": 90
+     },
+     {
+      "f": "Darrin",
+      "l": "Hall",
+      "pos": "RB",
+      "no": "22",
+      "star": 0
+     },
+     {
+      "f": "Maurice",
+      "l": "Ffrench",
+      "pos": "RB",
+      "no": "2",
+      "star": 0
+     },
+     {
+      "f": "Scott",
+      "l": "Orndoff",
+      "pos": "TE",
+      "no": "83",
+      "star": 0
+     },
+     {
+      "f": "Jaymar",
+      "l": "Parrish",
+      "pos": "WR",
+      "no": "31",
+      "star": 0
+     },
+     {
+      "f": "Jester",
+      "l": "Weah",
+      "pos": "WR",
+      "no": "85",
+      "star": 0
+     },
+     {
+      "f": "George",
+      "l": "Aston",
+      "pos": "WR",
+      "no": "35",
+      "star": 0
+     },
+     {
+      "f": "Dontez",
+      "l": "Ford",
+      "pos": "WR",
+      "no": "19",
+      "star": 0
+     },
+     {
+      "f": "Aaron",
+      "l": "Mathews",
+      "pos": "WR",
+      "no": "6",
+      "star": 0
+     },
+     {
+      "f": "Saleem",
+      "l": "Brightwell",
+      "pos": "CB",
+      "no": "39",
+      "star": 0
+     },
+     {
+      "f": "Ryan",
+      "l": "Lewis",
+      "pos": "S",
+      "no": "38",
+      "star": 0
+     },
+     {
+      "f": "Avonte",
+      "l": "Maddox",
+      "pos": "CB",
+      "no": "14",
+      "star": 0
+     },
+     {
+      "f": "Chris",
+      "l": "Blewitt",
+      "pos": "PK",
+      "no": "12",
+      "star": 0
+     },
+     {
+      "f": "Ryan",
+      "l": "Winslow",
+      "pos": "P",
+      "no": "18",
+      "star": 0
+     },
+     {
+      "f": "Quadree",
+      "l": "Henderson",
+      "pos": "CB",
+      "no": "10",
+      "star": 0
+     }
+    ]
+   },
+   "real": {
+    "plays": [
+     {
+      "clock": "0:52",
+      "period": 4,
+      "text": "Nathan Peterman run for 9 yds to the Pitt 45"
+     },
+     {
+      "clock": "0:51",
+      "period": 4,
+      "text": "Timeout PITTSBURGH, clock 00:51"
+     },
+     {
+      "clock": "0:41",
+      "period": 4,
+      "text": "Nathan Peterman pass complete to Scott Orndoff for 21 yds to the Clem 34 for a 1ST down"
+     },
+     {
+      "clock": "0:28",
+      "period": 4,
+      "text": "Nathan Peterman pass complete to Scott Orndoff for 4 yds to the Clem 30"
+     },
+     {
+      "clock": "0:17",
+      "period": 4,
+      "text": "Nathan Peterman pass incomplete to Jester Weah"
+     },
+     {
+      "clock": "0:12",
+      "period": 4,
+      "text": "Nathan Peterman pass incomplete to Dontez Ford"
+     },
+     {
+      "clock": "0:12",
+      "period": 4,
+      "text": "Timeout CLEMSON, clock 00:12"
+     },
+     {
+      "clock": "0:06",
+      "period": 4,
+      "text": "Chris Blewitt 48 yd FG GOOD"
+     }
+    ],
+    "finalHome": 42,
+    "finalAway": 43,
+    "drive": "6 plays, 34 yards, 0:52",
+    "result": "Downs"
    }
   },
   {
@@ -6818,6 +6677,259 @@
    }
   },
   {
+   "id": "renfrow_2017",
+   "title": "Clemson's title drive",
+   "blurb": "National title rematch. Alabama just retook the lead. Deshaun Watson gets the ball with about two minutes left.",
+   "season": 2016,
+   "date": "2017-01-10",
+   "venue": "Raymond James Stadium",
+   "neutral": true,
+   "homeId": "alabama",
+   "awayId": "clemson",
+   "userId": "clemson",
+   "ratings": {
+    "clemson": 94,
+    "alabama": 97
+   },
+   "start": {
+    "quarter": 4,
+    "clock": 127,
+    "homeScore": 31,
+    "awayScore": 28,
+    "possession": "clemson",
+    "ballOn": 32,
+    "down": 1,
+    "distance": 10,
+    "homeTimeouts": 2,
+    "awayTimeouts": 2,
+    "overtime": false,
+    "otSecond": false
+   },
+   "players": {
+    "alabama": [
+     {
+      "f": "Jalen",
+      "l": "Hurts",
+      "pos": "QB",
+      "no": "2",
+      "star": 88
+     },
+     {
+      "f": "Bo",
+      "l": "Scarbrough",
+      "pos": "RB",
+      "no": "9",
+      "star": 0
+     },
+     {
+      "f": "Damien",
+      "l": "Harris",
+      "pos": "RB",
+      "no": "34",
+      "star": 0
+     },
+     {
+      "f": "Josh",
+      "l": "Jacobs",
+      "pos": "RB",
+      "no": "25",
+      "star": 0
+     },
+     {
+      "f": "O.J.",
+      "l": "Howard",
+      "pos": "TE",
+      "no": "88",
+      "star": 0
+     },
+     {
+      "f": "Calvin",
+      "l": "Ridley",
+      "pos": "WR",
+      "no": "3",
+      "star": 0
+     },
+     {
+      "f": "ArDarius",
+      "l": "Stewart",
+      "pos": "WR",
+      "no": "13",
+      "star": 0
+     },
+     {
+      "f": "Adam",
+      "l": "Griffith",
+      "pos": "PK",
+      "no": "99",
+      "star": 0
+     },
+     {
+      "f": "JK",
+      "l": "Scott",
+      "pos": "P",
+      "no": "15",
+      "star": 0
+     },
+     {
+      "f": "Hale",
+      "l": "Hentges",
+      "pos": "TE",
+      "no": "84",
+      "star": 0
+     },
+     {
+      "f": "Gehrig",
+      "l": "Dieter",
+      "pos": "CB",
+      "no": "11",
+      "star": 0
+     },
+     {
+      "f": "Jonathan",
+      "l": "Allen",
+      "pos": "DE",
+      "no": "",
+      "star": 96
+     }
+    ],
+    "clemson": [
+     {
+      "f": "Deshaun",
+      "l": "Watson",
+      "pos": "QB",
+      "no": "4",
+      "star": 97
+     },
+     {
+      "f": "Wayne",
+      "l": "Gallman",
+      "pos": "RB",
+      "no": "9",
+      "star": 86
+     },
+     {
+      "f": "C.J.",
+      "l": "Fuller",
+      "pos": "RB",
+      "no": "27",
+      "star": 0
+     },
+     {
+      "f": "Jordan",
+      "l": "Leggett",
+      "pos": "TE",
+      "no": "16",
+      "star": 0
+     },
+     {
+      "f": "Mike",
+      "l": "Williams",
+      "pos": "WR",
+      "no": "7",
+      "star": 92
+     },
+     {
+      "f": "Deon",
+      "l": "Cain",
+      "pos": "WR",
+      "no": "8",
+      "star": 0
+     },
+     {
+      "f": "Hunter",
+      "l": "Renfrow",
+      "pos": "WR",
+      "no": "13",
+      "star": 85
+     },
+     {
+      "f": "Artavis",
+      "l": "Scott",
+      "pos": "WR",
+      "no": "3",
+      "star": 0
+     },
+     {
+      "f": "Greg",
+      "l": "Huegel",
+      "pos": "PK",
+      "no": "92",
+      "star": 0
+     },
+     {
+      "f": "Andy",
+      "l": "Teasdall",
+      "pos": "P",
+      "no": "32",
+      "star": 0
+     }
+    ]
+   },
+   "real": {
+    "plays": [
+     {
+      "clock": "2:01",
+      "period": 4,
+      "text": "Deshaun Watson pass complete to Jordan Leggett for 5 yds to the Clem 37"
+     },
+     {
+      "clock": "1:56",
+      "period": 4,
+      "text": "Deshaun Watson pass complete to Mike Williams for 24 yds to the Alab 39 for a 1ST down"
+     },
+     {
+      "clock": "1:41",
+      "period": 4,
+      "text": "Deshaun Watson pass complete to Artavis Scott for a loss of 4 yards to the Alab 33 to Wayne Gallman for 10 yds to the Alab 33"
+     },
+     {
+      "clock": "1:01",
+      "period": 4,
+      "text": "Deshaun Watson run for 1 yd to the Alab 32"
+     },
+     {
+      "clock": "0:28",
+      "period": 4,
+      "text": "Deshaun Watson pass complete to Hunter Renfrow for 6 yds to the Alab 26 for a 1ST down"
+     },
+     {
+      "clock": "0:20",
+      "period": 4,
+      "text": "TEAM pass incomplete"
+     },
+     {
+      "clock": "0:19",
+      "period": 4,
+      "text": "Deshaun Watson pass complete to Jordan Leggett for 17 yds to the Alab 9 for a 1ST down"
+     },
+     {
+      "clock": "0:14",
+      "period": 4,
+      "text": "Timeout CLEMSON, clock 00:14"
+     },
+     {
+      "clock": "0:14",
+      "period": 4,
+      "text": "Deshaun Watson pass incomplete to Jordan Leggett"
+     },
+     {
+      "clock": "0:09",
+      "period": 4,
+      "text": "Watson, Deshaun pass incomplete to Williams, Mike, PENALTY ALABAMA pass interference (Averett, Anthony) 7 yards to the ALABAMA2, NO PLAY, 1ST DOWN CLEMSON."
+     },
+     {
+      "clock": "0:01",
+      "period": 4,
+      "text": "Hunter Renfrow 2 Yd pass from Deshaun Watson (Greg Huegel Kick)"
+     }
+    ],
+    "finalHome": 31,
+    "finalAway": 35,
+    "drive": "9 plays, 68 yards, 2:06",
+    "result": "Touchdown"
+   }
+  },
+  {
    "id": "rose_2018",
    "title": "Sony's walk-off",
    "blurb": "Playoff semifinal, double overtime. Georgia just blocked Oklahoma's kick. Score and you're in the title game.",
@@ -7021,6 +7133,270 @@
     ],
     "finalHome": 48,
     "finalAway": 54,
+    "drive": "2 plays, 25 yards",
+    "result": "Touchdown"
+   }
+  },
+  {
+   "id": "second_and_26",
+   "title": "2nd and 26",
+   "blurb": "Overtime of the national title game. Georgia kicked a field goal. A freshman QB is in for Alabama.",
+   "season": 2017,
+   "date": "2018-01-09",
+   "venue": "Mercedes-Benz Stadium",
+   "neutral": true,
+   "homeId": "georgia",
+   "awayId": "alabama",
+   "userId": "alabama",
+   "ratings": {
+    "alabama": 96,
+    "georgia": 94
+   },
+   "start": {
+    "quarter": 4,
+    "clock": 0,
+    "homeScore": 23,
+    "awayScore": 20,
+    "possession": "alabama",
+    "ballOn": 75,
+    "down": 1,
+    "distance": 10,
+    "homeTimeouts": 1,
+    "awayTimeouts": 1,
+    "overtime": true,
+    "otSecond": true
+   },
+   "players": {
+    "georgia": [
+     {
+      "f": "Jake",
+      "l": "Fromm",
+      "pos": "QB",
+      "no": "11",
+      "star": 87
+     },
+     {
+      "f": "Nick",
+      "l": "Chubb",
+      "pos": "RB",
+      "no": "27",
+      "star": 92
+     },
+     {
+      "f": "Sony",
+      "l": "Michel",
+      "pos": "RB",
+      "no": "1",
+      "star": 0
+     },
+     {
+      "f": "D'Andre",
+      "l": "Swift",
+      "pos": "RB",
+      "no": "7",
+      "star": 0
+     },
+     {
+      "f": "Riley",
+      "l": "Ridley",
+      "pos": "WR",
+      "no": "8",
+      "star": 0
+     },
+     {
+      "f": "Mecole",
+      "l": "Hardman Jr.",
+      "pos": "WR",
+      "no": "4",
+      "star": 0
+     },
+     {
+      "f": "Terry",
+      "l": "Godwin",
+      "pos": "WR",
+      "no": "5",
+      "star": 0
+     },
+     {
+      "f": "Javon",
+      "l": "Wims",
+      "pos": "WR",
+      "no": "6",
+      "star": 0
+     },
+     {
+      "f": "DeAndre",
+      "l": "Baker",
+      "pos": "CB",
+      "no": "18",
+      "star": 0
+     },
+     {
+      "f": "Rodrigo",
+      "l": "Blankenship",
+      "pos": "PK",
+      "no": "98",
+      "star": 0
+     },
+     {
+      "f": "Cameron",
+      "l": "Nizialek",
+      "pos": "P",
+      "no": "92",
+      "star": 0
+     },
+     {
+      "f": "Roquan",
+      "l": "Smith",
+      "pos": "LB",
+      "no": "",
+      "star": 95
+     }
+    ],
+    "alabama": [
+     {
+      "f": "Tua",
+      "l": "Tagovailoa",
+      "pos": "QB",
+      "no": "13",
+      "star": 92
+     },
+     {
+      "f": "Najee",
+      "l": "Harris",
+      "pos": "RB",
+      "no": "22",
+      "star": 87
+     },
+     {
+      "f": "Jalen",
+      "l": "Hurts",
+      "pos": "QB",
+      "no": "2",
+      "star": 0
+     },
+     {
+      "f": "Damien",
+      "l": "Harris",
+      "pos": "RB",
+      "no": "34",
+      "star": 0
+     },
+     {
+      "f": "DeVonta",
+      "l": "Smith",
+      "pos": "WR",
+      "no": "6",
+      "star": 86
+     },
+     {
+      "f": "Calvin",
+      "l": "Ridley",
+      "pos": "WR",
+      "no": "3",
+      "star": 0
+     },
+     {
+      "f": "Henry",
+      "l": "Ruggs III",
+      "pos": "WR",
+      "no": "11",
+      "star": 0
+     },
+     {
+      "f": "Robert",
+      "l": "Foster",
+      "pos": "WR",
+      "no": "1",
+      "star": 0
+     },
+     {
+      "f": "Jerry",
+      "l": "Jeudy",
+      "pos": "WR",
+      "no": "4",
+      "star": 0
+     },
+     {
+      "f": "Cam",
+      "l": "Sims",
+      "pos": "WR",
+      "no": "17",
+      "star": 0
+     },
+     {
+      "f": "Hale",
+      "l": "Hentges",
+      "pos": "TE",
+      "no": "84",
+      "star": 0
+     },
+     {
+      "f": "Bo",
+      "l": "Scarbrough",
+      "pos": "RB",
+      "no": "9",
+      "star": 0
+     },
+     {
+      "f": "Raekwon",
+      "l": "Davis",
+      "pos": "DT",
+      "no": "99",
+      "star": 0
+     },
+     {
+      "f": "Tony",
+      "l": "Brown II",
+      "pos": "S",
+      "no": "2",
+      "star": 0
+     },
+     {
+      "f": "Andy",
+      "l": "Pappanastos",
+      "pos": "PK",
+      "no": "12",
+      "star": 0
+     },
+     {
+      "f": "JK",
+      "l": "Scott",
+      "pos": "P",
+      "no": "10",
+      "star": 0
+     },
+     {
+      "f": "Josh",
+      "l": "Jacobs",
+      "pos": "CB",
+      "no": "8",
+      "star": 0
+     },
+     {
+      "f": "Trevon",
+      "l": "Diggs",
+      "pos": "CB",
+      "no": "7",
+      "star": 0
+     }
+    ]
+   },
+   "real": {
+    "plays": [
+     {
+      "clock": "0:00",
+      "period": 5,
+      "text": "Tua Tagovailoa sacked by Jonathan Ledbetter and Davin Bellamy for a loss of 16 yards to the Geo 41"
+     },
+     {
+      "clock": "0:00",
+      "period": 5,
+      "text": "DeVonta Smith 41 Yd pass from Tua Tagovailoa"
+     }
+    ],
+    "finalHome": 23,
+    "finalAway": 26,
     "drive": "2 plays, 25 yards",
     "result": "Touchdown"
    }
@@ -8386,6 +8762,269 @@
    }
   },
   {
+   "id": "rocky_top_2022",
+   "title": "Tennessee topples Bama",
+   "blurb": "Tied 49-49 in Neyland Stadium with seconds left. Tennessee has the ball.",
+   "season": 2022,
+   "date": "2022-10-15",
+   "venue": "Neyland Stadium",
+   "neutral": false,
+   "homeId": "tennessee",
+   "awayId": "alabama",
+   "userId": "tennessee",
+   "ratings": {
+    "tennessee": 91,
+    "alabama": 95
+   },
+   "start": {
+    "quarter": 4,
+    "clock": 15,
+    "homeScore": 49,
+    "awayScore": 49,
+    "possession": "tennessee",
+    "ballOn": 32,
+    "down": 1,
+    "distance": 10,
+    "homeTimeouts": 2,
+    "awayTimeouts": 2,
+    "overtime": false,
+    "otSecond": false
+   },
+   "players": {
+    "tennessee": [
+     {
+      "f": "Hendon",
+      "l": "Hooker",
+      "pos": "QB",
+      "no": "5",
+      "star": 93
+     },
+     {
+      "f": "Jaylen",
+      "l": "Wright",
+      "pos": "RB",
+      "no": "20",
+      "star": 0
+     },
+     {
+      "f": "Jabari",
+      "l": "Small",
+      "pos": "RB",
+      "no": "2",
+      "star": 0
+     },
+     {
+      "f": "Jalin",
+      "l": "Hyatt",
+      "pos": "WR",
+      "no": "11",
+      "star": 92
+     },
+     {
+      "f": "Ramel",
+      "l": "Keyton",
+      "pos": "WR",
+      "no": "80",
+      "star": 0
+     },
+     {
+      "f": "Bru",
+      "l": "McCoy",
+      "pos": "WR",
+      "no": "15",
+      "star": 0
+     },
+     {
+      "f": "Princeton",
+      "l": "Fant",
+      "pos": "WR",
+      "no": "88",
+      "star": 0
+     },
+     {
+      "f": "Jacob",
+      "l": "Warren",
+      "pos": "WR",
+      "no": "87",
+      "star": 0
+     },
+     {
+      "f": "Chase",
+      "l": "McGrath",
+      "pos": "PK",
+      "no": "40",
+      "star": 0
+     },
+     {
+      "f": "Paxton",
+      "l": "Brooks",
+      "pos": "P",
+      "no": "37",
+      "star": 0
+     },
+     {
+      "f": "Jimmy",
+      "l": "Holiday",
+      "pos": "CB",
+      "no": "6",
+      "star": 0
+     },
+     {
+      "f": "Dee",
+      "l": "Williams",
+      "pos": "CB",
+      "no": "3",
+      "star": 0
+     }
+    ],
+    "alabama": [
+     {
+      "f": "Bryce",
+      "l": "Young",
+      "pos": "QB",
+      "no": "9",
+      "star": 95
+     },
+     {
+      "f": "Jahmyr",
+      "l": "Gibbs",
+      "pos": "RB",
+      "no": "1",
+      "star": 0
+     },
+     {
+      "f": "Jase",
+      "l": "McClellan",
+      "pos": "RB",
+      "no": "2",
+      "star": 0
+     },
+     {
+      "f": "Cameron",
+      "l": "Latu",
+      "pos": "TE",
+      "no": "81",
+      "star": 0
+     },
+     {
+      "f": "Ja'Corey",
+      "l": "Brooks",
+      "pos": "WR",
+      "no": "7",
+      "star": 0
+     },
+     {
+      "f": "Kobe",
+      "l": "Prentice",
+      "pos": "WR",
+      "no": "80",
+      "star": 0
+     },
+     {
+      "f": "Jermaine",
+      "l": "Burton",
+      "pos": "WR",
+      "no": "3",
+      "star": 0
+     },
+     {
+      "f": "JoJo",
+      "l": "Earle",
+      "pos": "WR",
+      "no": "10",
+      "star": 0
+     },
+     {
+      "f": "Isaiah",
+      "l": "Bond",
+      "pos": "WR",
+      "no": "17",
+      "star": 0
+     },
+     {
+      "f": "Traeshon",
+      "l": "Holden",
+      "pos": "WR",
+      "no": "11",
+      "star": 0
+     },
+     {
+      "f": "DeMarcco",
+      "l": "Hellams",
+      "pos": "CB",
+      "no": "2",
+      "star": 0
+     },
+     {
+      "f": "Will",
+      "l": "Reichard",
+      "pos": "PK",
+      "no": "16",
+      "star": 0
+     },
+     {
+      "f": "James",
+      "l": "Burnip",
+      "pos": "P",
+      "no": "86",
+      "star": 0
+     },
+     {
+      "f": "Que",
+      "l": "Robinson",
+      "pos": "CB",
+      "no": "34",
+      "star": 0
+     },
+     {
+      "f": "Will",
+      "l": "Anderson Jr.",
+      "pos": "DE",
+      "no": "",
+      "star": 98
+     }
+    ]
+   },
+   "real": {
+    "plays": [
+     {
+      "clock": "0:15",
+      "period": 4,
+      "text": "Hendon Hooker pass complete to Ramel Keyton for 18 yds to the 50 yard line for a 1ST down"
+     },
+     {
+      "clock": "0:09",
+      "period": 4,
+      "text": "Timeout TENNESSEE, clock 00:09"
+     },
+     {
+      "clock": "0:09",
+      "period": 4,
+      "text": "Hendon Hooker pass complete to Bru McCoy for 27 yds to the Alab 23 for a 1ST down"
+     },
+     {
+      "clock": "0:02",
+      "period": 4,
+      "text": "Timeout TENNESSEE, clock 00:02"
+     },
+     {
+      "clock": "0:02",
+      "period": 4,
+      "text": "Timeout ALABAMA, clock 00:02"
+     },
+     {
+      "clock": "0:00",
+      "period": 4,
+      "text": "Chase McGrath 40 yd FG GOOD"
+     }
+    ],
+    "finalHome": 52,
+    "finalAway": 49,
+    "drive": "3 plays, 45 yards, 0:15",
+    "result": "End of Game"
+   }
+  },
+  {
    "id": "peach_2022",
    "title": "Bennett's answer",
    "blurb": "Playoff semifinal. Ohio State leads by six late. The defending champs need a touchdown.",
@@ -8402,15 +9041,15 @@
    },
    "start": {
     "quarter": 4,
-    "clock": 3,
-    "homeScore": 42,
+    "clock": 163,
+    "homeScore": 35,
     "awayScore": 41,
     "possession": "georgia",
-    "ballOn": 32,
+    "ballOn": 28,
     "down": 1,
     "distance": 10,
-    "homeTimeouts": 0,
-    "awayTimeouts": 1,
+    "homeTimeouts": 2,
+    "awayTimeouts": 2,
     "overtime": false,
     "otSecond": false
    },
@@ -8612,20 +9251,702 @@
    "real": {
     "plays": [
      {
-      "clock": "0:03",
+      "clock": "2:25",
       "period": 4,
-      "text": "GEORGIA Penalty, Unsportsmanlike Conduct (-15 Yards) to the Geo 17"
+      "text": "Stetson Bennett pass complete to Kenny McIntosh for 2 yds to the Geo 30"
      },
      {
-      "clock": "0:00",
+      "clock": "2:00",
       "period": 4,
-      "text": "TEAM run for a loss of 1 yard to the Geo 16"
+      "text": "Stetson Bennett pass complete to Brock Bowers for 15 yds to the Geo 45 for a 1ST down"
+     },
+     {
+      "clock": "1:49",
+      "period": 4,
+      "text": "Bennett, Stetson pass incomplete to McConkey, Ladd, PENALTY OHIOST offside 5 yards to the 50 yardline, NO PLAY."
+     },
+     {
+      "clock": "1:42",
+      "period": 4,
+      "text": "Stetson Bennett pass complete to Kearis Jackson for 35 yds to the OhSt 15 for a 1ST down"
+     },
+     {
+      "clock": "1:28",
+      "period": 4,
+      "text": "Stetson Bennett pass complete to Kenny McIntosh for 5 yds to the OhSt 10"
+     },
+     {
+      "clock": "0:54",
+      "period": 4,
+      "text": "Adonai Mitchell 10 Yd pass from Stetson Bennett (Jack Podlesny Kick)"
      }
     ],
     "finalHome": 42,
     "finalAway": 41,
-    "drive": "1 play, -16 yards, 0:03",
-    "result": "End of Game"
+    "drive": "5 plays, 72 yards, 1:49",
+    "result": "Touchdown"
+   }
+  },
+  {
+   "id": "the_game_2023",
+   "title": "The Game, 2023",
+   "blurb": "Michigan leads Ohio State late. Kyle McCord and Marvin Harrison Jr. get one last drive. Stop them.",
+   "season": 2023,
+   "date": "2023-11-25",
+   "venue": "Michigan Stadium",
+   "neutral": false,
+   "homeId": "michigan",
+   "awayId": "ohio-state",
+   "userId": "michigan",
+   "ratings": {
+    "michigan": 96,
+    "ohio-state": 95
+   },
+   "start": {
+    "quarter": 4,
+    "clock": 60,
+    "homeScore": 30,
+    "awayScore": 24,
+    "possession": "ohio-state",
+    "ballOn": 19,
+    "down": 1,
+    "distance": 10,
+    "homeTimeouts": 2,
+    "awayTimeouts": 1,
+    "overtime": false,
+    "otSecond": false
+   },
+   "players": {
+    "michigan": [
+     {
+      "f": "J.J.",
+      "l": "McCarthy",
+      "pos": "QB",
+      "no": "9",
+      "star": 90
+     },
+     {
+      "f": "Blake",
+      "l": "Corum",
+      "pos": "RB",
+      "no": "2",
+      "star": 92
+     },
+     {
+      "f": "Donovan",
+      "l": "Edwards",
+      "pos": "RB",
+      "no": "7",
+      "star": 0
+     },
+     {
+      "f": "Alex",
+      "l": "Orji",
+      "pos": "RB",
+      "no": "10",
+      "star": 0
+     },
+     {
+      "f": "Colston",
+      "l": "Loveland",
+      "pos": "TE",
+      "no": "18",
+      "star": 0
+     },
+     {
+      "f": "Roman",
+      "l": "Wilson",
+      "pos": "WR",
+      "no": "1",
+      "star": 86
+     },
+     {
+      "f": "Cornelius",
+      "l": "Johnson",
+      "pos": "WR",
+      "no": "6",
+      "star": 0
+     },
+     {
+      "f": "AJ",
+      "l": "Barner",
+      "pos": "WR",
+      "no": "89",
+      "star": 0
+     },
+     {
+      "f": "Semaj",
+      "l": "Morgan",
+      "pos": "WR",
+      "no": "12",
+      "star": 0
+     },
+     {
+      "f": "Will",
+      "l": "Johnson",
+      "pos": "CB",
+      "no": "2",
+      "star": 92
+     },
+     {
+      "f": "Rod",
+      "l": "Moore Jr.",
+      "pos": "S",
+      "no": "9",
+      "star": 0
+     },
+     {
+      "f": "James",
+      "l": "Turner",
+      "pos": "PK",
+      "no": "32",
+      "star": 0
+     },
+     {
+      "f": "Tommy",
+      "l": "Doman Jr.",
+      "pos": "P",
+      "no": "19",
+      "star": 0
+     }
+    ],
+    "ohio-state": [
+     {
+      "f": "Kyle",
+      "l": "McCord",
+      "pos": "QB",
+      "no": "6",
+      "star": 85
+     },
+     {
+      "f": "TreVeyon",
+      "l": "Henderson",
+      "pos": "RB",
+      "no": "32",
+      "star": 88
+     },
+     {
+      "f": "Chip",
+      "l": "Trayanum",
+      "pos": "RB",
+      "no": "19",
+      "star": 0
+     },
+     {
+      "f": "Xavier",
+      "l": "Johnson",
+      "pos": "RB",
+      "no": "0",
+      "star": 0
+     },
+     {
+      "f": "Marvin",
+      "l": "Harrison Jr.",
+      "pos": "WR",
+      "no": "18",
+      "star": 97
+     },
+     {
+      "f": "Julian",
+      "l": "Fleming",
+      "pos": "WR",
+      "no": "4",
+      "star": 0
+     },
+     {
+      "f": "Cade",
+      "l": "Stover",
+      "pos": "TE",
+      "no": "8",
+      "star": 0
+     },
+     {
+      "f": "Emeka",
+      "l": "Egbuka",
+      "pos": "WR",
+      "no": "2",
+      "star": 87
+     },
+     {
+      "f": "Jayden",
+      "l": "Fielding",
+      "pos": "PK",
+      "no": "38",
+      "star": 0
+     },
+     {
+      "f": "Jesse",
+      "l": "Mirco",
+      "pos": "P",
+      "no": "29",
+      "star": 0
+     }
+    ]
+   },
+   "real": {
+    "plays": [
+     {
+      "clock": "1:00",
+      "period": 4,
+      "text": "Kyle McCord pass incomplete"
+     },
+     {
+      "clock": "1:00",
+      "period": 4,
+      "text": "Kyle McCord pass complete to Marvin Harrison Jr. for 22 yds to the OSU 41 for a 1ST down"
+     },
+     {
+      "clock": "1:00",
+      "period": 4,
+      "text": "Kyle McCord pass complete to Julian Fleming for 21 yds Julian Fleming fumbled, recovered by OSU Emeka Egbuka for a 1ST down"
+     },
+     {
+      "clock": "0:25",
+      "period": 4,
+      "text": "Michigan Penalty, Unsportsmanlike Conduct (Jaylen Harrell) to the MICH 11 for a 1ST down"
+     }
+    ],
+    "finalHome": 30,
+    "finalAway": 24,
+    "drive": "4 plays, 44 yards, 0:35",
+    "result": "Interception"
+   }
+  },
+  {
+   "id": "rose_2024",
+   "title": "Michigan's Rose Bowl drive",
+   "blurb": "Playoff semifinal. Michigan trails Alabama late and needs a touchdown.",
+   "season": 2023,
+   "date": "2024-01-01",
+   "venue": "Rose Bowl",
+   "neutral": true,
+   "homeId": "michigan",
+   "awayId": "alabama",
+   "userId": "michigan",
+   "ratings": {
+    "michigan": 95,
+    "alabama": 93
+   },
+   "start": {
+    "quarter": 4,
+    "clock": 281,
+    "homeScore": 13,
+    "awayScore": 20,
+    "possession": "michigan",
+    "ballOn": 25,
+    "down": 1,
+    "distance": 10,
+    "homeTimeouts": 3,
+    "awayTimeouts": 3,
+    "overtime": false,
+    "otSecond": false
+   },
+   "players": {
+    "michigan": [
+     {
+      "f": "J.J.",
+      "l": "McCarthy",
+      "pos": "QB",
+      "no": "9",
+      "star": 90
+     },
+     {
+      "f": "Blake",
+      "l": "Corum",
+      "pos": "RB",
+      "no": "2",
+      "star": 91
+     },
+     {
+      "f": "Donovan",
+      "l": "Edwards",
+      "pos": "RB",
+      "no": "7",
+      "star": 0
+     },
+     {
+      "f": "Alex",
+      "l": "Orji",
+      "pos": "RB",
+      "no": "10",
+      "star": 0
+     },
+     {
+      "f": "Roman",
+      "l": "Wilson",
+      "pos": "WR",
+      "no": "1",
+      "star": 86
+     },
+     {
+      "f": "Tyler",
+      "l": "Morris",
+      "pos": "WR",
+      "no": "8",
+      "star": 0
+     },
+     {
+      "f": "Semaj",
+      "l": "Morgan",
+      "pos": "WR",
+      "no": "82",
+      "star": 0
+     },
+     {
+      "f": "Kalel",
+      "l": "Mullings",
+      "pos": "RB",
+      "no": "20",
+      "star": 0
+     },
+     {
+      "f": "Colston",
+      "l": "Loveland",
+      "pos": "TE",
+      "no": "18",
+      "star": 0
+     },
+     {
+      "f": "Cornelius",
+      "l": "Johnson",
+      "pos": "WR",
+      "no": "6",
+      "star": 0
+     },
+     {
+      "f": "Junior",
+      "l": "Colson",
+      "pos": "LB",
+      "no": "25",
+      "star": 0
+     },
+     {
+      "f": "Michael",
+      "l": "Barrett",
+      "pos": "DE",
+      "no": "23",
+      "star": 0
+     },
+     {
+      "f": "Josaiah",
+      "l": "Stewart",
+      "pos": "DT",
+      "no": "5",
+      "star": 0
+     },
+     {
+      "f": "Mike",
+      "l": "Sainristil",
+      "pos": "CB",
+      "no": "0",
+      "star": 0
+     },
+     {
+      "f": "Makari",
+      "l": "Paige",
+      "pos": "LB",
+      "no": "7",
+      "star": 0
+     },
+     {
+      "f": "Rod",
+      "l": "Moore Jr.",
+      "pos": "CB",
+      "no": "9",
+      "star": 0
+     },
+     {
+      "f": "Mason",
+      "l": "Graham",
+      "pos": "DT",
+      "no": "55",
+      "star": 0
+     },
+     {
+      "f": "Will",
+      "l": "Johnson",
+      "pos": "LB",
+      "no": "2",
+      "star": 0
+     },
+     {
+      "f": "Braiden",
+      "l": "McGregor",
+      "pos": "S",
+      "no": "17",
+      "star": 0
+     },
+     {
+      "f": "Kris",
+      "l": "Jenkins Jr.",
+      "pos": "CB",
+      "no": "94",
+      "star": 0
+     },
+     {
+      "f": "Derrick",
+      "l": "Moore",
+      "pos": "S",
+      "no": "8",
+      "star": 0
+     },
+     {
+      "f": "Jaylen",
+      "l": "Harrell",
+      "pos": "CB",
+      "no": "32",
+      "star": 0
+     },
+     {
+      "f": "James",
+      "l": "Turner",
+      "pos": "PK",
+      "no": "32",
+      "star": 0
+     },
+     {
+      "f": "Tommy",
+      "l": "Doman Jr.",
+      "pos": "P",
+      "no": "19",
+      "star": 0
+     },
+     {
+      "f": "Jake",
+      "l": "Thaw",
+      "pos": "CB",
+      "no": "26",
+      "star": 0
+     }
+    ],
+    "alabama": [
+     {
+      "f": "Jalen",
+      "l": "Milroe",
+      "pos": "QB",
+      "no": "4",
+      "star": 89
+     },
+     {
+      "f": "Jase",
+      "l": "McClellan",
+      "pos": "RB",
+      "no": "2",
+      "star": 0
+     },
+     {
+      "f": "Justice",
+      "l": "Haynes",
+      "pos": "RB",
+      "no": "22",
+      "star": 0
+     },
+     {
+      "f": "Jam",
+      "l": "Miller",
+      "pos": "RB",
+      "no": "26",
+      "star": 0
+     },
+     {
+      "f": "Isaiah",
+      "l": "Bond",
+      "pos": "WR",
+      "no": "17",
+      "star": 0
+     },
+     {
+      "f": "Jermaine",
+      "l": "Burton",
+      "pos": "WR",
+      "no": "3",
+      "star": 0
+     },
+     {
+      "f": "CJ",
+      "l": "Dippre",
+      "pos": "WR",
+      "no": "81",
+      "star": 0
+     },
+     {
+      "f": "Kobe",
+      "l": "Prentice",
+      "pos": "WR",
+      "no": "6",
+      "star": 0
+     },
+     {
+      "f": "Amari",
+      "l": "Niblack",
+      "pos": "WR",
+      "no": "84",
+      "star": 0
+     },
+     {
+      "f": "Kendrick",
+      "l": "Law",
+      "pos": "WR",
+      "no": "19",
+      "star": 0
+     },
+     {
+      "f": "Caleb",
+      "l": "Downs",
+      "pos": "LB",
+      "no": "2",
+      "star": 0
+     },
+     {
+      "f": "Deontae",
+      "l": "Lawson",
+      "pos": "CB",
+      "no": "32",
+      "star": 0
+     },
+     {
+      "f": "Kool-Aid",
+      "l": "McKinstry",
+      "pos": "LB",
+      "no": "1",
+      "star": 0
+     },
+     {
+      "f": "Jaylen",
+      "l": "Key",
+      "pos": "LB",
+      "no": "6",
+      "star": 0
+     },
+     {
+      "f": "Justin",
+      "l": "Eboigbe",
+      "pos": "DT",
+      "no": "92",
+      "star": 0
+     },
+     {
+      "f": "Dallas",
+      "l": "Turner",
+      "pos": "DE",
+      "no": "15",
+      "star": 93
+     },
+     {
+      "f": "Malachi",
+      "l": "Moore",
+      "pos": "CB",
+      "no": "13",
+      "star": 0
+     },
+     {
+      "f": "Terrion",
+      "l": "Arnold",
+      "pos": "S",
+      "no": "3",
+      "star": 0
+     },
+     {
+      "f": "Tim",
+      "l": "Keenan III",
+      "pos": "CB",
+      "no": "96",
+      "star": 0
+     },
+     {
+      "f": "Jihaad",
+      "l": "Campbell",
+      "pos": "DT",
+      "no": "30",
+      "star": 0
+     },
+     {
+      "f": "Tim",
+      "l": "Smith",
+      "pos": "DT",
+      "no": "50",
+      "star": 0
+     },
+     {
+      "f": "Will",
+      "l": "Reichard",
+      "pos": "PK",
+      "no": "16",
+      "star": 0
+     },
+     {
+      "f": "James",
+      "l": "Burnip",
+      "pos": "P",
+      "no": "86",
+      "star": 0
+     },
+     {
+      "f": "Antonio",
+      "l": "Kite",
+      "pos": "CB",
+      "no": "12",
+      "star": 0
+     }
+    ]
+   },
+   "real": {
+    "plays": [
+     {
+      "clock": "4:35",
+      "period": 4,
+      "text": "Blake Corum run for 4 yds to the MICH 29"
+     },
+     {
+      "clock": "3:54",
+      "period": 4,
+      "text": "Blake Corum run for 4 yds to the MICH 33"
+     },
+     {
+      "clock": "3:19",
+      "period": 4,
+      "text": "J.J. McCarthy pass incomplete to Colston Loveland"
+     },
+     {
+      "clock": "3:19",
+      "period": 4,
+      "text": "J.J. McCarthy pass complete to Blake Corum for 27 yds to the ALA 40 for a 1ST down Michigan Penalty, Illegal Block (-10 Yards) to the 50 yard line for a 1ST down"
+     },
+     {
+      "clock": "2:51",
+      "period": 4,
+      "text": "J.J. McCarthy run for 16 yds to the ALA 34 for a 1ST down"
+     },
+     {
+      "clock": "2:10",
+      "period": 4,
+      "text": "J.J. McCarthy pass complete to Roman Wilson for 29 yds to the ALA 5 for a 1ST down"
+     },
+     {
+      "clock": "1:45",
+      "period": 4,
+      "text": "Timeout Alabama, clock 01:45"
+     },
+     {
+      "clock": "1:39",
+      "period": 4,
+      "text": "Blake Corum run for 1 yd to the ALA 4"
+     },
+     {
+      "clock": "1:38",
+      "period": 4,
+      "text": "Timeout Alabama, clock 01:38"
+     },
+     {
+      "clock": "1:34",
+      "period": 4,
+      "text": "Roman Wilson 4 Yd pass from J.J. McCarthy (James Turner Kick)"
+     }
+    ],
+    "finalHome": 27,
+    "finalAway": 20,
+    "drive": "8 plays, 75 yards, 3:07",
+    "result": "Touchdown"
    }
   },
   {
@@ -9047,231 +10368,6 @@
     "finalAway": 31,
     "drive": "9 plays, 56 yards, 0:45",
     "result": "Downs"
-   }
-  },
-  {
-   "id": "the_game_2023",
-   "title": "The Game, 2023",
-   "blurb": "Michigan leads Ohio State late. Kyle McCord and Marvin Harrison Jr. get one last drive. Stop them.",
-   "season": 2023,
-   "date": "2023-11-25",
-   "venue": "Michigan Stadium",
-   "neutral": false,
-   "homeId": "michigan",
-   "awayId": "ohio-state",
-   "userId": "michigan",
-   "ratings": {
-    "michigan": 96,
-    "ohio-state": 95
-   },
-   "start": {
-    "quarter": 4,
-    "clock": 60,
-    "homeScore": 30,
-    "awayScore": 24,
-    "possession": "ohio-state",
-    "ballOn": 19,
-    "down": 1,
-    "distance": 10,
-    "homeTimeouts": 2,
-    "awayTimeouts": 1,
-    "overtime": false,
-    "otSecond": false
-   },
-   "players": {
-    "michigan": [
-     {
-      "f": "J.J.",
-      "l": "McCarthy",
-      "pos": "QB",
-      "no": "9",
-      "star": 90
-     },
-     {
-      "f": "Blake",
-      "l": "Corum",
-      "pos": "RB",
-      "no": "2",
-      "star": 92
-     },
-     {
-      "f": "Donovan",
-      "l": "Edwards",
-      "pos": "RB",
-      "no": "7",
-      "star": 0
-     },
-     {
-      "f": "Alex",
-      "l": "Orji",
-      "pos": "RB",
-      "no": "10",
-      "star": 0
-     },
-     {
-      "f": "Colston",
-      "l": "Loveland",
-      "pos": "TE",
-      "no": "18",
-      "star": 0
-     },
-     {
-      "f": "Roman",
-      "l": "Wilson",
-      "pos": "WR",
-      "no": "1",
-      "star": 86
-     },
-     {
-      "f": "Cornelius",
-      "l": "Johnson",
-      "pos": "WR",
-      "no": "6",
-      "star": 0
-     },
-     {
-      "f": "AJ",
-      "l": "Barner",
-      "pos": "WR",
-      "no": "89",
-      "star": 0
-     },
-     {
-      "f": "Semaj",
-      "l": "Morgan",
-      "pos": "WR",
-      "no": "12",
-      "star": 0
-     },
-     {
-      "f": "Will",
-      "l": "Johnson",
-      "pos": "CB",
-      "no": "2",
-      "star": 92
-     },
-     {
-      "f": "Rod",
-      "l": "Moore Jr.",
-      "pos": "S",
-      "no": "9",
-      "star": 0
-     },
-     {
-      "f": "James",
-      "l": "Turner",
-      "pos": "PK",
-      "no": "32",
-      "star": 0
-     },
-     {
-      "f": "Tommy",
-      "l": "Doman Jr.",
-      "pos": "P",
-      "no": "19",
-      "star": 0
-     }
-    ],
-    "ohio-state": [
-     {
-      "f": "Kyle",
-      "l": "McCord",
-      "pos": "QB",
-      "no": "6",
-      "star": 85
-     },
-     {
-      "f": "TreVeyon",
-      "l": "Henderson",
-      "pos": "RB",
-      "no": "32",
-      "star": 88
-     },
-     {
-      "f": "Chip",
-      "l": "Trayanum",
-      "pos": "RB",
-      "no": "19",
-      "star": 0
-     },
-     {
-      "f": "Xavier",
-      "l": "Johnson",
-      "pos": "RB",
-      "no": "0",
-      "star": 0
-     },
-     {
-      "f": "Marvin",
-      "l": "Harrison Jr.",
-      "pos": "WR",
-      "no": "18",
-      "star": 97
-     },
-     {
-      "f": "Julian",
-      "l": "Fleming",
-      "pos": "WR",
-      "no": "4",
-      "star": 0
-     },
-     {
-      "f": "Cade",
-      "l": "Stover",
-      "pos": "TE",
-      "no": "8",
-      "star": 0
-     },
-     {
-      "f": "Emeka",
-      "l": "Egbuka",
-      "pos": "WR",
-      "no": "2",
-      "star": 87
-     },
-     {
-      "f": "Jayden",
-      "l": "Fielding",
-      "pos": "PK",
-      "no": "38",
-      "star": 0
-     },
-     {
-      "f": "Jesse",
-      "l": "Mirco",
-      "pos": "P",
-      "no": "29",
-      "star": 0
-     }
-    ]
-   },
-   "real": {
-    "plays": [
-     {
-      "clock": "1:00",
-      "period": 4,
-      "text": "Kyle McCord pass incomplete"
-     },
-     {
-      "clock": "1:00",
-      "period": 4,
-      "text": "Kyle McCord pass complete to Marvin Harrison Jr. for 22 yds to the OSU 41 for a 1ST down"
-     },
-     {
-      "clock": "1:00",
-      "period": 4,
-      "text": "Kyle McCord pass complete to Julian Fleming for 21 yds Julian Fleming fumbled, recovered by OSU Emeka Egbuka for a 1ST down"
-     },
-     {
-      "clock": "0:25",
-      "period": 4,
-      "text": "Michigan Penalty, Unsportsmanlike Conduct (Jaylen Harrell) to the MICH 11 for a 1ST down"
-     }
-    ],
-    "finalHome": 30,
-    "finalAway": 24,
-    "drive": "4 plays, 44 yards, 0:35",
-    "result": "Interception"
    }
   },
   {
@@ -10574,802 +11670,6 @@
     "finalAway": 34,
     "drive": "9 plays, 61 yards, 3:49",
     "result": "Field Goal"
-   }
-  },
-  {
-   "id": "backyard_brawl_2007",
-   "title": "13-9",
-   "blurb": "No. 2 West Virginia needs a win at Pitt to reach the title game. Pitt, a four-touchdown underdog, leads late.",
-   "season": 2007,
-   "date": "2007-12-02",
-   "venue": "Milan Puskar Stadium",
-   "neutral": false,
-   "homeId": "west-virginia",
-   "awayId": "pittsburgh",
-   "userId": "pittsburgh",
-   "ratings": {
-    "pittsburgh": 76,
-    "west-virginia": 91
-   },
-   "start": {
-    "quarter": 4,
-    "clock": 180,
-    "homeScore": 7,
-    "awayScore": 13,
-    "possession": "west-virginia",
-    "ballOn": 46,
-    "down": 1,
-    "distance": 10,
-    "homeTimeouts": 2,
-    "awayTimeouts": 2,
-    "overtime": false,
-    "otSecond": false
-   },
-   "players": {
-    "west-virginia": [
-     {
-      "f": "Pat",
-      "l": "White",
-      "pos": "QB",
-      "no": "",
-      "star": 92
-     },
-     {
-      "f": "Jarrett",
-      "l": "Brown",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Steve",
-      "l": "Slaton",
-      "pos": "RB",
-      "no": "",
-      "star": 90
-     },
-     {
-      "f": "Noel",
-      "l": "Devine",
-      "pos": "RB",
-      "no": "",
-      "star": 86
-     },
-     {
-      "f": "Darius",
-      "l": "Reynaud",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Wes",
-      "l": "Lyons",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Dorrell",
-      "l": "Jalloh",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Tito",
-      "l": "Gonzales",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Jock",
-      "l": "Sanders",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Antonio",
-      "l": "Lewis",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Vaughn",
-      "l": "Rivers",
-      "pos": "S",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Pat",
-      "l": "McAfee",
-      "pos": "PK",
-      "no": "",
-      "star": 0
-     }
-    ],
-    "pittsburgh": [
-     {
-      "f": "Pat",
-      "l": "Bostick",
-      "pos": "QB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "LeSean",
-      "l": "McCoy",
-      "pos": "RB",
-      "no": "",
-      "star": 88
-     },
-     {
-      "f": "LaRod",
-      "l": "Stephens-Howling",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Conredge",
-      "l": "Collins",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Oderick",
-      "l": "Turner",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Darrell",
-      "l": "Strong",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "T.J.",
-      "l": "Porter",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Conor",
-      "l": "Lee",
-      "pos": "PK",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Dave",
-      "l": "Brytus",
-      "pos": "P",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Aaron",
-      "l": "Berry",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     }
-    ]
-   },
-   "real": {
-    "plays": [
-     {
-      "clock": "2:50",
-      "period": 4,
-      "text": "Pat White rush for 1 yard to the WVirg 47."
-     },
-     {
-      "clock": "2:24",
-      "period": 4,
-      "text": "Pat White pass complete to Darius Reynaud for 20 yards to the Pitt 33 for a 1ST down."
-     },
-     {
-      "clock": "2:05",
-      "period": 4,
-      "text": "Pat White rush for 12 yards to the Pitt 21 for a 1ST down."
-     },
-     {
-      "clock": "1:51",
-      "period": 4,
-      "text": "Pat White pass incomplete to Darius Reynaud."
-     },
-     {
-      "clock": "1:46",
-      "period": 4,
-      "text": "Pat White pass incomplete to Wes Lyons."
-     },
-     {
-      "clock": "1:40",
-      "period": 4,
-      "text": "Pat White rush for a loss of 7 yards, fumbled at the Pitt 28, recovered by Pat White at the Pitt 28."
-     },
-     {
-      "clock": "1:40",
-      "period": 4,
-      "text": "Timeout WEST VIRGINIA, clock 01:40."
-     },
-     {
-      "clock": "1:34",
-      "period": 4,
-      "text": "Pat White pass incomplete to Wes Lyons."
-     }
-    ],
-    "finalHome": 9,
-    "finalAway": 13,
-    "drive": "wvirg drive: 7 plays 26 yards, 01:26 wvirg downs, 1:26",
-    "result": "Turnover on Downs"
-   }
-  },
-  {
-   "id": "ole_miss_2008",
-   "title": "Upset in the Swamp",
-   "blurb": "Unranked Ole Miss leads No. 4 Florida by one. Tim Tebow has one last drive.",
-   "season": 2008,
-   "date": "2008-09-27",
-   "venue": "Ben Hill Griffin Stadium",
-   "neutral": false,
-   "homeId": "florida",
-   "awayId": "ole-miss",
-   "userId": "ole-miss",
-   "ratings": {
-    "ole-miss": 80,
-    "florida": 94
-   },
-   "start": {
-    "quarter": 4,
-    "clock": 125,
-    "homeScore": 30,
-    "awayScore": 31,
-    "possession": "florida",
-    "ballOn": 41,
-    "down": 1,
-    "distance": 10,
-    "homeTimeouts": 1,
-    "awayTimeouts": 2,
-    "overtime": false,
-    "otSecond": false
-   },
-   "players": {
-    "florida": [
-     {
-      "f": "Tim",
-      "l": "Tebow",
-      "pos": "QB",
-      "no": "",
-      "star": 96
-     },
-     {
-      "f": "Percy",
-      "l": "Harvin",
-      "pos": "RB",
-      "no": "",
-      "star": 94
-     },
-     {
-      "f": "Emmanuel",
-      "l": "Moody",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Chris",
-      "l": "Rainey",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Aaron",
-      "l": "Hernandez",
-      "pos": "TE",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Louis",
-      "l": "Murphy",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Riley",
-      "l": "Cooper",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Kestahn",
-      "l": "Moore",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Major",
-      "l": "Wright",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Jonathan",
-      "l": "Phillips",
-      "pos": "PK",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Chas",
-      "l": "Henry",
-      "pos": "P",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Brandon",
-      "l": "James",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     }
-    ],
-    "ole-miss": [
-     {
-      "f": "Jevan",
-      "l": "Snead",
-      "pos": "QB",
-      "no": "",
-      "star": 82
-     },
-     {
-      "f": "Brandon",
-      "l": "Bolden",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Dexter",
-      "l": "McCluster",
-      "pos": "RB",
-      "no": "",
-      "star": 86
-     },
-     {
-      "f": "Cordera",
-      "l": "Eason",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Shay",
-      "l": "Hodge",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Jason",
-      "l": "Cook",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Mike",
-      "l": "Wallace",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Joshua",
-      "l": "Shene",
-      "pos": "PK",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Rob",
-      "l": "Park",
-      "pos": "P",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Marshay",
-      "l": "Green",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Peria",
-      "l": "Jerry",
-      "pos": "DT",
-      "no": "",
-      "star": 88
-     }
-    ]
-   },
-   "real": {
-    "plays": [
-     {
-      "clock": "1:24",
-      "period": 4,
-      "text": "Tim Tebow pass complete to Riley Cooper for 18 yards to the Miss 41 for a 1ST down."
-     },
-     {
-      "clock": "1:22",
-      "period": 4,
-      "text": "Timeout OLE MISS, clock 01:22."
-     },
-     {
-      "clock": "1:17",
-      "period": 4,
-      "text": "Tim Tebow pass incomplete to Louis Murphy."
-     },
-     {
-      "clock": "1:11",
-      "period": 4,
-      "text": "Tim Tebow pass incomplete to Percy Harvin."
-     },
-     {
-      "clock": "0:55",
-      "period": 4,
-      "text": "Brandon James rush for 9 yards to the Miss 32."
-     },
-     {
-      "clock": "1:50",
-      "period": 4,
-      "text": "Tim Tebow pass complete to Percy Harvin for 8 yards to the Fla 30."
-     },
-     {
-      "clock": "1:36",
-      "period": 4,
-      "text": "Tim Tebow pass complete to Percy Harvin for 11 yards to the Fla 41 for a 1ST down."
-     },
-     {
-      "clock": "0:41",
-      "period": 4,
-      "text": "Tim Tebow rush for no gain to the Miss 32."
-     }
-    ],
-    "finalHome": 30,
-    "finalAway": 31,
-    "drive": "fla drive: 7 plays 46 yards, 01:24 fla downs, 1:24",
-    "result": "Turnover on Downs"
-   }
-  },
-  {
-   "id": "rocky_block_2009",
-   "title": "Rocky Block",
-   "blurb": "Unbeaten No. 1 Alabama leads by two. Tennessee drives for a game-winning field goal.",
-   "season": 2009,
-   "date": "2009-10-24",
-   "venue": "Bryant-Denny Stadium",
-   "neutral": false,
-   "homeId": "alabama",
-   "awayId": "tennessee",
-   "userId": "alabama",
-   "ratings": {
-    "alabama": 95,
-    "tennessee": 82
-   },
-   "start": {
-    "quarter": 4,
-    "clock": 79,
-    "homeScore": 12,
-    "awayScore": 10,
-    "possession": "tennessee",
-    "ballOn": 41,
-    "down": 1,
-    "distance": 10,
-    "homeTimeouts": 3,
-    "awayTimeouts": 0,
-    "overtime": false,
-    "otSecond": false
-   },
-   "players": {
-    "alabama": [
-     {
-      "f": "Greg",
-      "l": "McElroy",
-      "pos": "QB",
-      "no": "",
-      "star": 83
-     },
-     {
-      "f": "Mark",
-      "l": "Ingram II",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Trent",
-      "l": "Richardson",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Julio",
-      "l": "Jones",
-      "pos": "WR",
-      "no": "",
-      "star": 88
-     },
-     {
-      "f": "Marquis",
-      "l": "Maze",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Darius",
-      "l": "Hanks",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Brad",
-      "l": "Smelley",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Roy",
-      "l": "Upchurch",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Baron",
-      "l": "Huber",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Preston",
-      "l": "Dial",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Michael",
-      "l": "Williams",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Mark",
-      "l": "Barron",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Leigh",
-      "l": "Tiffin",
-      "pos": "PK",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "P.J.",
-      "l": "Fitzgerald",
-      "pos": "P",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Terry",
-      "l": "Grant",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Javier",
-      "l": "Arenas",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Rolando",
-      "l": "McClain",
-      "pos": "LB",
-      "no": "",
-      "star": 95
-     },
-     {
-      "f": "Terrence",
-      "l": "Cody",
-      "pos": "DT",
-      "no": "",
-      "star": 92
-     }
-    ],
-    "tennessee": [
-     {
-      "f": "Jonathan",
-      "l": "Crompton",
-      "pos": "QB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Montario",
-      "l": "Hardesty",
-      "pos": "RB",
-      "no": "",
-      "star": 85
-     },
-     {
-      "f": "Bryce",
-      "l": "Brown",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "David",
-      "l": "Oku",
-      "pos": "RB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Denarius",
-      "l": "Moore",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Gerald",
-      "l": "Jones",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Luke",
-      "l": "Stocker",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Marsalis",
-      "l": "Teague",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Austin",
-      "l": "Johnson",
-      "pos": "WR",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Daniel",
-      "l": "Lincoln",
-      "pos": "PK",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Chad",
-      "l": "Cunningham",
-      "pos": "P",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Nu'Keese",
-      "l": "Richardson",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Dennis",
-      "l": "Rogan",
-      "pos": "CB",
-      "no": "",
-      "star": 0
-     },
-     {
-      "f": "Eric",
-      "l": "Berry",
-      "pos": "S",
-      "no": "",
-      "star": 96
-     }
-    ]
-   },
-   "real": {
-    "plays": [
-     {
-      "clock": "1:10",
-      "period": 4,
-      "text": "Jonathan Crompton pass incomplete."
-     },
-     {
-      "clock": "1:00",
-      "period": 4,
-      "text": "Jonathan Crompton pass complete to Gerald Jones for 14 yards to the Alab 45 for a 1ST down."
-     },
-     {
-      "clock": "1:00",
-      "period": 4,
-      "text": "TENNESSEE penalty 5 yard false start accepted."
-     },
-     {
-      "clock": "0:55",
-      "period": 4,
-      "text": "Jonathan Crompton pass incomplete."
-     },
-     {
-      "clock": "0:46",
-      "period": 4,
-      "text": "Jonathan Crompton pass complete to Luke Stocker for 23 yards to the Alab 27 for a 1ST down."
-     },
-     {
-      "clock": "0:25",
-      "period": 4,
-      "text": "Montario Hardesty rush for a loss of 1 yard to the Alab 28."
-     },
-     {
-      "clock": "0:05",
-      "period": 4,
-      "text": "Team pass incomplete."
-     },
-     {
-      "clock": "0:04",
-      "period": 4,
-      "text": "Timeout ALABAMA, clock 00:04."
-     },
-     {
-      "clock": "0:00",
-      "period": 4,
-      "text": "Daniel Lincoln 44 yard field goal BLOCKED, Team for no gain, to the Alab 30."
-     }
-    ],
-    "finalHome": 12,
-    "finalAway": 10,
-    "drive": "tenn drive: 7 plays 31 yards, 01:19 tenn fga, 1:19",
-    "result": "Field Goal Missed"
    }
   }
  ]

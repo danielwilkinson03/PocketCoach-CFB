@@ -867,6 +867,7 @@ object ClinicLessons {
                 listOf(
                     "Each scenario drops you into a late-game spot: the real score, clock, ball, down and timeouts. You call every snap.",
                     "Win the game to beat it. The list remembers what you've beaten. Watch the clock: timeouts, hurry-up tempo and passes to the sideline stop or save time.",
+                    "Hold the lead is an All-American test: up 3 against a better team with no timeouts of your own. Keep everything in front of you; a field goal only sends it to overtime.",
                 ),
                 Table(listOf(
                     "Rookie / Pro" to "Fair fights you should win with smart calls.",
@@ -894,6 +895,7 @@ object ClinicLessons {
                     "Historic moments drop you into famous college games at the exact real spot: score, clock, ball, down and timeouts, taken from the real play-by-play.",
                     "The players who played that day are on the field. Linemen and others the box score doesn't list are filled in around them.",
                     "After the final whistle you'll see what really happened on that drive, play by play.",
+                    "There are 40 moments, from 2005 to the 2025 title game, listed oldest first. In some you need a score; in others you're on defense and must stop the real drive, or you're ahead and must run out the clock.",
                 ),
             ),
             ClinicPage(

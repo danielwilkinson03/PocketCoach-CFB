@@ -65,6 +65,11 @@ object League {
     const val VIEW_ID_BASE = 900_000
     /** Most high schoolers a computer program signs in one class. */
     const val MAX_CLASS = 25
+    /**
+     * Every class signs at least this many, even after a year with few departures, so senior classes stay steady
+     * (real programs sign about 20-25 a year). Without it a small class echoes into a thin senior class 3 years later.
+     */
+    const val MIN_CLASS = 19
     /** A computer roster stays between these sizes. */
     const val MIN_ROSTER = 80
     const val MAX_ROSTER = 100
@@ -310,6 +315,10 @@ object League {
         val leavers = portalLeavers(c)
         data class Pending(val id: String, val pool: List<Prospect>, val fill: MutableList<Player>)
         val pending = mutableListOf<Pending>()
+        // Names are unique across the whole country (not just one roster), so a transfer can never share a name and
+        // position with someone at his new school, and the news and the draft never mix two players up.
+        val nationalNames = (lg.programs.values.flatMap { pr -> pr.players.map { it.name } } + c.roster.map { it.name } +
+            st?.prospects.orEmpty().map { it.name }).toMutableSet()
         for (t in c.teams) {
             if (t.id == c.userTeamId) continue
             val prog = lg.programs[t.id] ?: continue
@@ -330,8 +339,14 @@ object League {
                 val pos = counts.keys.filter { counts[it]!! > 0 }.maxByOrNull { (have[it] ?: 0) + (poolAt[it] ?: 0) + counts[it]!! - RosterGen.rosterTarget[it]!! * 0.8 } ?: break
                 counts[pos] = counts[pos]!! - 1
             }
+            // Keep the class from shrinking below a normal size: add players where the roster is thinnest.
+            while (counts.values.sum() + pool.size < MIN_CLASS) {
+                val pos = RosterGen.rosterTarget.keys.filter { it != Position.K && it != Position.P }
+                    .maxByOrNull { RosterGen.rosterTarget[it]!! * 1.1 - (have[it] ?: 0) - (poolAt[it] ?: 0) - counts[it]!! } ?: break
+                counts[pos] = counts[pos]!! + 1
+            }
             val pull = recruitPull(c, t.id)
-            val taken = (view.players.map { it.name } + pool.map { it.name }).toMutableSet()
+            val taken = nationalNames.apply { addAll(view.players.map { it.name }); addAll(pool.map { it.name }) }
             val fill = mutableListOf<Player>()
             for ((pos, n) in counts) repeat(n) {
                 val talent = (RosterGen.talentForRating(pull.roundToInt()) - FILL_BELOW + ((pull - 76) * FILL_SPREAD + gauss(rng) * 4.5).roundToInt()).coerceIn(30, 90)
@@ -442,12 +457,22 @@ object League {
             next += prog.signees
             // Walk-ons fill any position below its minimum (two kickers, two punters).
             val walkOn = (RosterGen.talentForRating(recruitPull(c, t.id).roundToInt()) - 22).coerceIn(30, 70)
+            // A walk-on never shares a name with anyone on the roster, or with a player who just left (so a departed
+            // player can't seem to come back).
+            val names = (lg.programs.values.flatMap { pr -> pr.players.map { it.name } } + view.players.map { it.name } + next.map { it.name }).toMutableSet()
+            fun walkOnAt(pos: Position): Player {
+                var p = RosterGen.recruit(0, pos, walkOn + rng.nextInt(-5, 6), c.info(t.id).state, rng)
+                var tries = 0
+                while (p.name in names && tries++ < 20) { val f = Names.first[rng.nextInt(Names.first.size)]; p = p.copy(firstName = f, lastName = Names.lastFor(f, rng)) }
+                names += p.name
+                return p
+            }
             for ((pos, min) in RosterGen.rosterShape) repeat(maxOf(0, min - next.count { it.position == pos })) {
-                next += RosterGen.recruit(0, pos, walkOn + rng.nextInt(-5, 6), c.info(t.id).state, rng)
+                next += walkOnAt(pos)
             }
             while (next.size < MIN_ROSTER) {
                 val pos = RosterGen.rosterTarget.keys.maxByOrNull { RosterGen.rosterTarget[it]!! * 1.05 - next.count { p -> p.position == it } } ?: break
-                next += RosterGen.recruit(0, pos, walkOn + rng.nextInt(-5, 6), c.info(t.id).state, rng)
+                next += walkOnAt(pos)
             }
             while (next.size > MAX_ROSTER) {
                 val cut = next.filter { p -> next.count { it.position == p.position } > (RosterGen.rosterTarget[p.position] ?: 0) }.minByOrNull { it.overall }

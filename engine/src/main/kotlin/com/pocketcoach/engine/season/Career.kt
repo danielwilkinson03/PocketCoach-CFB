@@ -139,6 +139,11 @@ class JobOffer(
     var terms: ContractTerms? = null,
     /** The result of contract talks, once you've negotiated (one try per offer). */
     var talks: String = "",
+    /** Save version 24+: an interview comes before the offer ([Interviews]). Older offers were firm offers. */
+    var status: OfferStatus = OfferStatus.OFFERED,
+    var interview: InterviewResult? = null,
+    /** A school above your usual range that will only hire you after a great interview. */
+    val reach: Boolean = false,
 )
 
 @Serializable
@@ -185,7 +190,9 @@ class Settings(
     var simStopRecruit: Boolean = true,
     var simStopBigGame: Boolean = true,
     var simStopLocker: Boolean = true,
-    /** Conference realignment over the years (save version 24+): realistic, real moves only, or off. */
+    /** Sim ahead stops for a discipline or academic decision (save version 20+). */
+    var simStopDiscipline: Boolean = true,
+    /** Conference realignment over the years (save version 26+): realistic, real moves only, or off. */
     var realignment: RealignMode = RealignMode.REALISTIC,
 )
 
@@ -288,7 +295,9 @@ class Career(
     var rivalryWeek: RivalryWeekState = RivalryWeekState(),
     /** Your coaching tree: assistants who worked under you, their branches and your mentors (save version 21+). */
     var tree: CoachingTreeState = CoachingTreeState(),
-    /** Conference realignment: moves announced, done and vetoed (save version 24+). */
+    /** Discipline cases, suspensions and academics (save version 25+). */
+    var discipline: DisciplineState = DisciplineState(),
+    /** Conference realignment: moves announced, done and vetoed (save version 26+). */
     var realignment: RealignmentState = RealignmentState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -303,7 +312,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 24
+        const val CURRENT_SAVE_VERSION = 26
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

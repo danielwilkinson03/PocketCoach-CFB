@@ -46,6 +46,8 @@ sealed interface Screen {
     data object Staff : Screen
     data class CoachingTree(val back: Screen) : Screen
     data object Carousel : Screen
+    /** A job interview in the coaching carousel. */
+    data class Interview(val teamId: String) : Screen
     data object Legacy : Screen
     data object Conferences : Screen
     data object Nil : Screen
@@ -76,6 +78,7 @@ sealed interface Screen {
     data class PlayEditor(val offense: Boolean) : Screen
     /** Pick a school for the home-screen icon's colors. */
     data class AppIcon(val back: Screen) : Screen
+    data class HomeWidget(val back: Screen) : Screen
     /** Add your own fight songs, chants and crowd recordings for any school. */
     data class MySounds(val back: Screen) : Screen
     /** Weekly film grades for your players. */

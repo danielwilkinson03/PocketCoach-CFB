@@ -33,13 +33,13 @@ class GuideProgress(context: Context) {
     fun startIfNew() {
         if (active || finishedOnce) return
         seen = emptySet()
-        setActive(true)
+        storeActive(true)
     }
 
     /** "Replay the first-week tour" in the clinic: every tip shows again. */
     fun restart() {
         seen = emptySet()
-        setActive(true)
+        storeActive(true)
     }
 
     /** "Got it": the tip is done; the last one ends the tour. */
@@ -53,10 +53,10 @@ class GuideProgress(context: Context) {
     fun finish() {
         finishedOnce = true
         prefs.edit().putBoolean(KEY_FINISHED, true).apply()
-        setActive(false)
+        storeActive(false)
     }
 
-    private fun setActive(on: Boolean) {
+    private fun storeActive(on: Boolean) {
         active = on
         prefs.edit().putBoolean(KEY_ACTIVE, on).putStringSet(KEY_SEEN, seen).apply()
     }

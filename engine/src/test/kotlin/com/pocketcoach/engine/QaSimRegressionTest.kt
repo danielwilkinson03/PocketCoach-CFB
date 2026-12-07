@@ -433,12 +433,13 @@ class QaSimRegressionTest {
         d.pending()
         assertEquals("My Zero", CallGrader.gradeDefense(d, CallGrader.snapshot(d), "cd_2", sims = 4).chosen.label)
 
-        // "Giant killer": every concept wins about as often (64-71% in 400 games each), so no call is risky.
+        // "Giant killer": no concept is clearly better here, so no call is risky. (100 what-if games each: with the
+        // screen's 40, one unlucky set of dice can still open a gap on any rules change.)
         val sim = Exhibition.start(pack, ExhibitionConfig(pack.teams[3].id, pack.teams[40].id, Venue.AWAY, scenarioId = "upset", seed = 5L))
         sim.pending()
         val snap = CallGrader.snapshot(sim)
         for (id in listOf("inside_zone", "slants", "mesh", "rb_screen", "pa_post")) {
-            val r = CallGrader.gradeOffense(sim, snap, id, false, Tempo.NORMAL)
+            val r = CallGrader.gradeOffense(sim, snap, id, false, Tempo.NORMAL, sims = 100)
             assertTrue(r.grade == CallGrader.Grade.GREAT || r.grade == CallGrader.Grade.GOOD, "$id: ${r.text}")
         }
         // A clearly worse call is still flagged (a screen on 2nd and goal from the 7, down 4 with 24 seconds left).

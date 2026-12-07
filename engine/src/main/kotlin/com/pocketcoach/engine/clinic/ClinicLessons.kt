@@ -23,7 +23,7 @@ object ClinicLessons {
         listOf(
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
-            callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
+            callingDefense, bigDecisions, specialTeams, otherSideline, quickPlay, historicMoments,
             week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
         )
     }
@@ -668,7 +668,7 @@ object ClinicLessons {
                 listOf(
                     "On 4th down the head coach can fake a punt or field goal. It works best on short yardage when the return team isn't expecting it.",
                     "On kickoffs you can kick deep, squib or onside. Onside kicks work about half the time as a surprise, but only about 1 in 8 when they know it's coming.",
-                    "They know it's coming when you trail late and can't get the ball back otherwise: about two minutes left with three timeouts (a little more for each one used), or two scores down inside five minutes. Earlier than that, coaches kick deep and trust the defense.",
+                    "They know it's coming when you trail late and can't get the ball back otherwise: about two minutes left with three timeouts (a little more for each one used), or two scores down inside five minutes. Earlier than that, coaches kick deep and trust the defense. What matters is whether the hands team is out there: then it's about 1 in 8.",
                 ),
             ),
         ),
@@ -802,6 +802,61 @@ object ClinicLessons {
                 "4th and 1 at their 45, down 6 with four minutes left. What do most good coaches do?",
                 listOf("Punt", "Go for it", "Try a 62-yard field goal"), 1,
                 "One yard, midfield, trailing late: go for it. A punt gives the ball back with little time to get it again.",
+            ),
+        ),
+    )
+
+    private val specialTeams = ClinicLesson(
+        id = "special_teams_calls", chapter = ClinicChapter.DEFENSE, title = "Special teams calls",
+        summary = "Return side, fair catch, punt block, pooch punts, icing the kicker.", forRole = "HC",
+        pages = listOf(
+            ClinicPage(
+                "Setting the return",
+                listOf(
+                    "When the other team punts or kicks off, the head coach sets the return. Return left, middle or right builds a wall of blockers on that side.",
+                    "Guess the side the ball goes and your returner runs behind the wall for a bigger gain, and a much better shot at a long one. Guess wrong and he's cut off. Middle is the steady call.",
+                    "Every punter and kicker has a favourite side, and your staff has seen it on film: listen to the advice line.",
+                ),
+                Table(listOf(
+                    "Return left / right" to "Big gain if they kick it that way, short one if not",
+                    "Return middle" to "Steady whatever side they kick to",
+                    "Fair catch" to "No return, no fumble. On a kickoff the ball comes out to the 25",
+                )),
+            ),
+            ClinicPage(
+                "Punt block and punt safe",
+                listOf(
+                    "Punt block sends ten after the punter. Blocks are rare in real college football (fewer than 1 punt in 100), but an all-out rush gets several times as many, and some are scooped for touchdowns.",
+                    "The price: nobody stays back to block for a return, a fake punt goes for big yards, and hitting the punter is a penalty. Running into him is 5 yards; roughing him is 15 yards and a first down.",
+                    "Fair catch is also punt safe: your regular defense stays on the field, which stops most fake punts. Use it on short yardage near midfield or when they're behind late.",
+                ),
+            ),
+            ClinicPage(
+                "Pooch and coffin-corner punts",
+                listOf(
+                    "Past midfield a full punt usually goes into the end zone for a touchback, and they start at the 20. Two punts pin them deeper.",
+                    "A pooch punt is high and short, aimed at about their 8. Most are fair caught or downed, though some still bounce into the end zone.",
+                    "A coffin-corner punt is aimed out of bounds near their 6. There's no return, but a miss can go out early or into the end zone.",
+                ),
+            ),
+            ClinicPage(
+                "Icing the kicker",
+                listOf(
+                    "When the other team lines up a kick to tie or win late in the 4th quarter, or any overtime kick, you're asked if you want to ice the kicker: a timeout right before the snap.",
+                    "In real football icing barely works. Studies find it takes a couple of points off the make rate at most, and it costs you the timeout. Computer coaches ice your kicker in big moments too.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "They punt on 4th and 2 from midfield, trailing late. What return call?",
+                listOf("Punt block", "Fair catch (punt safe)", "Return left"), 1,
+                "Short yardage, trailing late: a fake is likely. Punt safe keeps your defense on the field.",
+            ),
+            ClinicQuestion(
+                "4th and 9 at their 38. What punt keeps them out of a touchback?",
+                listOf("A full punt", "A pooch punt", "A squib kick"), 1,
+                "From their 38 a full punt usually reaches the end zone. A pooch is aimed to land around their 8.",
             ),
         ),
     )

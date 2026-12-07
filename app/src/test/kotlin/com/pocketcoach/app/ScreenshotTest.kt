@@ -84,6 +84,23 @@ class ScreenshotTest {
     }
 
     @Test
+    fun specialTeamsCalls() {
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
+                    androidx.compose.material3.Text("PUNT RETURN", style = com.pocketcoach.app.ui.PcType.title.copy(color = Pc.Gold))
+                    AdviceLine("ST", "Their punter kicks to our left most of the time on film. Set the wall left.")
+                    com.pocketcoach.app.ui.ReturnButtons(com.pocketcoach.engine.sim.ReturnCall.forPunt) {}
+                    androidx.compose.foundation.layout.Spacer(Modifier.padding(12.dp))
+                    androidx.compose.material3.Text("KICKOFF RETURN", style = com.pocketcoach.app.ui.PcType.title.copy(color = Pc.Gold))
+                    AdviceLine("ST", "They have to try an onside kick here. Get the hands team out there.")
+                    com.pocketcoach.app.ui.ReturnButtons(com.pocketcoach.engine.sim.ReturnCall.forKickoff) {}
+                }
+            }
+        }
+    }
+
+    @Test
     fun callSheetPanel() {
         val sheet = com.pocketcoach.engine.sim.CallSheets.staffSheet()
         val sit = com.pocketcoach.engine.sim.SheetSituation.THIRD_SHORT

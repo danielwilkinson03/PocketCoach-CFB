@@ -119,7 +119,7 @@ object SeasonEngine {
     fun userGameTeam(c: Career, plan: Set<com.pocketcoach.engine.sim.GamePlanPoint>): GameTeam {
         val info = c.userTeam
         val seed = TeamFactory.teamSeed(c.worldSeed, info.id, c.season)
-        val roster = c.roster.map { p ->
+        val roster = Injuries.gameDayRoster(c).map { p ->
             // Upset players play slightly worse; it shows up as lower energy.
             if (p.morale == Morale.UPSET) p.copy(energy = max(40, p.energy - 8)) else p
         }
@@ -138,14 +138,22 @@ object SeasonEngine {
             offTendencies = TeamFactory.offTendencies(seed),
             gamePlan = plan,
             chemistry = chem,
-        )
+        ).also { it.injuryFactor = Facilities.gameInjuryFactor(c) }
     }
 
     fun opponentGameTeam(c: Career, opponentId: String): GameTeam {
         if (opponentId == "fcs") {
             return preparedLikeYou(TeamFactory.aiTeam(Career.FCS_TEAM, c.worldSeed + c.week, c.season, 8))
         }
-        return preparedLikeYou(computerTeam(c, opponentId))
+        val gt = computerTeam(c, opponentId)
+        val report = opponentReport(c, opponentId, gt.players)
+        return preparedLikeYou(GameTeam(gt.info, Injuries.applyReport(gt.players, report), TeamFactory.bestDepth(gt.players), gt.offenseCoach, gt.defenseCoach, gt.defTendencies, gt.offTendencies, gt.gamePlan, gt.chemistry))
+    }
+
+    /** A computer team's availability report this week (empty for an FCS opponent). */
+    fun opponentReport(c: Career, opponentId: String, players: List<com.pocketcoach.engine.model.Player>? = null): List<Injuries.ReportLine> {
+        if (opponentId == "fcs" || c.ts(opponentId) == null) return emptyList()
+        return Injuries.computerReport(c.worldSeed, opponentId, c.season, c.week, players ?: computerTeam(c, opponentId).players)
     }
 
     /** Game-day energy after the staff's standard practice week (the same week your staff would run). */
@@ -207,6 +215,7 @@ object SeasonEngine {
             userFilm = if (scouting) c.userFilm else null,
             customPlays = playbook,
             separateAnimRng = separateAnimRng,
+            injuries = true,
             rules = rules,
         )
     }
@@ -214,10 +223,10 @@ object SeasonEngine {
     /**
      * Version of the rules that build the two teams for your game (computer rosters that age year to year,
      * opponents' game-day energy, big-game crowds and prime-time kickoffs, computer rosters from real classes and their
-     * head coach's game-day rating). A game in progress from older rules would
+     * head coach's game-day rating, 5: opponents' injury report). A game in progress from older rules would
      * replay differently, so it restarts.
      */
-    const val TEAM_RULES = 4
+    const val TEAM_RULES = 5
 
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
     fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {
@@ -744,7 +753,7 @@ object SeasonEngine {
         }
         if (cuts.isNotEmpty()) c.news.add(0, "Roster limit (${Recruiting.ROSTER_LIMIT}): ${cuts.size} player${if (cuts.size == 1) "" else "s"} released: " +
             cuts.take(4).joinToString { "${it.position.label} ${it.name} (${it.overall})" } + (if (cuts.size > 4) " and more." else "."))
-        c.roster = grown.map { it.copy(morale = Morale.NEUTRAL, energy = 100, injuryWeeks = 0, startStreak = 0) }.toMutableList()
+        c.roster = grown.map { it.copy(morale = Morale.NEUTRAL, energy = 100, injuryWeeks = 0, injuryType = null, concussions = 0, knock = false, startStreak = 0) }.toMutableList()
         val recruits = newcomers.count { !it.transfer }
         val transfers = newcomers.count { it.transfer }
         c.news.add(0, "${plural(leaving.size, "player")} left (graduation, the NFL, the portal). ${plural(recruits, "recruit")}, ${plural(transfers, "transfer")} and ${plural(walkOns, "walk-on")} joined.")

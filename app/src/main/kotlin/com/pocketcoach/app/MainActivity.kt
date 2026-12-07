@@ -108,6 +108,7 @@ fun themeFor(vm: AppViewModel, s: Screen): ThemeColors {
         // A standalone game (exhibition, scenario, Historic Moment) and its box score aren't part of a career.
         Screen.Game, Screen.PostGame -> vm.exhibition != null
         is Screen.AppIcon -> s.back == Screen.Title
+        is Screen.MySounds -> s.back == Screen.Title
         is Screen.Clinic -> s.back == Screen.Title
         is Screen.ClinicLesson -> s.back == Screen.Title || s.back == Screen.Clinic(Screen.Title)
         is Screen.ClinicDrill -> s.back == Screen.Title || s.back == Screen.Clinic(Screen.Title)
@@ -155,6 +156,7 @@ fun App(vm: AppViewModel) {
         Screen.Nil -> Screen.Hub(HubTab.RECRUIT)
         is Screen.Pipelines -> s.back
         Screen.Staff -> if (vm.career?.phase == com.pocketcoach.engine.season.SeasonPhase.OFFSEASON) Screen.Offseason else Screen.Hub(HubTab.CAREER)
+        is Screen.CoachingTree -> s.back
         Screen.Carousel -> Screen.Review
         Screen.Scenarios -> Screen.Title
         Screen.HistoricList -> Screen.Title
@@ -177,6 +179,7 @@ fun App(vm: AppViewModel) {
         Screen.Playbook -> Screen.Hub(HubTab.TEAM)
         is Screen.Honors -> Screen.Hub(HubTab.CAREER)
         is Screen.AppIcon -> s.back
+        is Screen.MySounds -> s.back
         is Screen.FilmRoom -> s.back
         is Screen.Yearbook -> Screen.Title
         else -> null
@@ -202,6 +205,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         Screen.GamePlan -> GamePlanScreen(vm)
         Screen.DepthChart -> DepthChartScreen(vm)
         Screen.LockerRoom -> LockerRoomScreen(vm)
+        Screen.InjuryReport -> com.pocketcoach.app.ui.InjuryReportScreen(vm)
         Screen.PreGame -> PreGameScreen(vm)
         Screen.Game -> GameScreen(vm)
         Screen.PostGame -> PostGameScreen(vm)
@@ -212,6 +216,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         Screen.Nil -> com.pocketcoach.app.ui.NilScreen(vm)
         is Screen.Pipelines -> com.pocketcoach.app.ui.PipelinesScreen(vm, s.back)
         Screen.Staff -> com.pocketcoach.app.ui.StaffScreen(vm)
+        is Screen.CoachingTree -> com.pocketcoach.app.ui.CoachingTreeScreen(vm, s.back)
         Screen.Carousel -> com.pocketcoach.app.ui.CarouselScreen(vm)
         Screen.Scenarios -> com.pocketcoach.app.ui.ScenariosScreen(vm)
         Screen.HistoricList -> com.pocketcoach.app.ui.HistoricListScreen(vm)
@@ -236,6 +241,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.PlayEditor -> com.pocketcoach.app.ui.PlayEditorScreen(vm, s.offense)
         is Screen.Honors -> com.pocketcoach.app.ui.HonorsScreen(vm, s.tab)
         is Screen.AppIcon -> com.pocketcoach.app.ui.AppIconScreen(vm, s.back)
+        is Screen.MySounds -> com.pocketcoach.app.ui.MySoundsScreen(vm, s.back)
         is Screen.FilmRoom -> com.pocketcoach.app.ui.FilmRoomScreen(vm, s.back)
         is Screen.Yearbook -> com.pocketcoach.app.ui.YearbookScreen(vm, s.id, s.fresh)
     }

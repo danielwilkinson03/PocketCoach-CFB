@@ -31,7 +31,7 @@ enum class Motive(val label: String, val short: String) {
     PRO_PIPELINE("NFL pipeline", "NFL"),
 }
 
-/** Where a recruit is coming from. Added in save v21; older prospects are high schoolers. */
+/** Where a recruit is coming from. Added in save v23; older prospects are high schoolers. */
 @Serializable
 enum class RecruitOrigin(val label: String) {
     HIGH_SCHOOL("High school"),
@@ -87,7 +87,7 @@ class Prospect(
     @EncodeDefault(EncodeDefault.Mode.NEVER) var signedEarly: Boolean = false,
     /** You asked him to enroll early: 0 not asked, 1 he said yes, 2 he said no. Save v15. */
     @EncodeDefault(EncodeDefault.Mode.NEVER) var earlyAsk: Int = 0,
-    /** Save v21: junior college or international recruits. Left out of the save when default (a high schooler) to keep saves small. */
+    /** Save v23: junior college or international recruits. Left out of the save when default (a high schooler) to keep saves small. */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val origin: RecruitOrigin = RecruitOrigin.HIGH_SCHOOL,
     /** The junior college ("Hutchinson CC (KS)") or the pathway or academy ("ProKick Australia"). */
     @EncodeDefault(EncodeDefault.Mode.NEVER) val fromSchool: String = "",
@@ -213,7 +213,7 @@ class RecruitingState(
     /** Fourth-year seniors who move on instead of using their fifth season, once decided in January ([FifthYears]). */
     val movingOn: MutableList<Int> = mutableListOf(),
     var fifthYearsDecided: Boolean = false,
-    /** Save v21: this cycle's junior college and international prospects have been added. */
+    /** Save v23: this cycle's junior college and international prospects have been added. */
     var extrasAdded: Boolean = false,
 )
 
@@ -233,7 +233,7 @@ object Recruiting {
     fun state(c: Career): RecruitingState {
         val r = c.recruiting
         if (r != null && r.season == c.season) {
-            // A save from before v21: add this cycle's JUCO and international prospects if the class is still open.
+            // A save from before v23: add this cycle's JUCO and international prospects if the class is still open.
             if (!r.extrasAdded) {
                 r.extrasAdded = true
                 if (!r.earlySigningDone && r.portalStage == PortalStage.CLOSED) addExtras(c, r)

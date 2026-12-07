@@ -87,7 +87,9 @@ object SaveCodec {
         // 22 -> 23: junior college and international recruits (Prospect.origin and friends default to a high
         // schooler). If this cycle's class is still open, its JUCO and international prospects are added on first use.
         { it },
-        // 23 -> 24: career yearbook and scrapbook ("yearbook" starts empty; seasons already played get shorter pages
+        // 23 -> 24: job interviews. Offers already in the save have no "status" and default to firm offers.
+        { it },
+        // 24 -> 25: career yearbook and scrapbook ("yearbook" starts empty; seasons already played get shorter pages
         // rebuilt from the season history, awards and trophy case when the scrapbook is opened).
         { it },
     )

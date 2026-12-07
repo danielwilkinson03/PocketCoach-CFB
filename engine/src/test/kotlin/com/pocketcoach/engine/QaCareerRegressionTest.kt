@@ -290,8 +290,8 @@ class QaCareerRegressionTest {
                 val n = c.news.size
                 playWeek(c)
                 if (!had) continue
-                for (line in c.news.take(c.news.size - n).filter { it.contains("injured in the game") }) {
-                    val weeks = Regex("out (\\d+) week").find(line)!!.groupValues[1].toInt()
+                for (line in c.news.take(c.news.size - n).filter { it.contains("hurt in the game:") }) {
+                    val weeks = Regex("out about (\\d+) week").find(line)!!.groupValues[1].toInt()
                     val p = c.roster.first { it.name == line.substringBefore(" (") }
                     assertEquals(weeks, p.injuryWeeks, "$line: still out for the next $weeks games")
                     checked++

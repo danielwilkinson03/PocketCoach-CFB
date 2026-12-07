@@ -111,6 +111,13 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - Unlimited seasons. Players graduate, leave for the pros or transfer; new recruits arrive.
 - Career history screen: record by year, titles, jobs held, players sent to the pros.
 
+## Rule changes over time
+- Daniel's pick (Dec 7 2026): realistic NCAA rule changes every few seasons, with an option to veto.
+- A career starts with the real 2026 rules (`GameRules`). The rules committee (`season/RulesCommittee.kt`) meets every offseason, like the real February meeting, on the real two-year cycle: any change can pass before an even-numbered season (rules-book year, 60% chance); before odd-numbered seasons only player-safety changes can (20%). Right after a change the chance is halved. Over 20 seasons that is about 3 to 8 changes.
+- Proposals are only changes the sport is really discussing, often ones the NFL made: kickoff touchback to the 30 then the 35, the extra point snapped from the 15 (and back), two-point tries from the 2, the overtime shootout from the 2nd overtime, and no late-half clock stop on first downs (and back). Only rules the game actually plays by are proposed.
+- The proposal shows in the news and on the offseason screen (Rules committee button) and the Career tab's Rulebook. The user can veto it until the season starts; otherwise it becomes the rule for every game of the user's career. Computer coaches account for the touchback spot in their 4th-down math. Exhibitions, scenarios and Historic Moments always use the real 2026 rules.
+- A game in progress keeps the rules it kicked off with (`LiveGameLog.gameRules`).
+
 ## Honors and history
 - **National stats for every player in FBS.** Games you coach keep their real snap-by-snap box score (now including tackles, sacks and interceptions). Every other game gets a box score built from its final score and the two real rosters (better players, bigger numbers), the same every time, so nothing extra is saved for it.
 - **Awards night** after the conference title games: the Heisman (top-10 voting from 870 ballots, 3-2-1 points, 3 or 4 finalists), Maxwell, Walter Camp, Davey O'Brien, Johnny Unitas Golden Arm, Doak Walker, Biletnikoff, John Mackey, Outland, Joe Moore (offensive line unit), Bednarik, Nagurski, Lombardi, Ted Hendricks, Butkus, Jim Thorpe, Lou Groza, Ray Guy, Shaun Alexander Freshman of the Year; coaches: AP, Eddie Robinson, Bear Bryant, Walter Camp, and the Broyles Award for assistants (you can win it as OC/DC). Winners come from stats, talent and team success.

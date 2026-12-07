@@ -309,10 +309,24 @@ object GameGrades {
 
     /**
      * The report card for your game this week, kept in [Career.grades]. [calls] = your key calls graded with
-     * [gradeKeyCalls] (empty for a quick-simmed game: then the grades come from the stats alone).
+     * [gradeKeyCalls] (empty for a sim-ahead game: then the grades come from the stats alone).
      * Call before the result is applied (uses the pre-game projection).
      */
     fun forCareer(c: Career, sim: GameSim, game: ScheduledGame, calls: List<KeyCallGrade>, preChance: Double, prePf: Double, prePa: Double): GameReport {
+        val report = build(c, sim, game, calls, preChance, prePf, prePa)
+        c.grades.games.add(0, report)
+        while (c.grades.games.size > GradeBook.MAX_REPORTS) c.grades.games.removeAt(c.grades.games.lastIndex)
+        return report
+    }
+
+    /** The report card for the finished game on the post-game screen, before it is recorded (nothing is changed). */
+    fun preview(c: Career, sim: GameSim, calls: List<KeyCallGrade>): GameReport? {
+        val game = c.userGameThisWeek() ?: return null
+        val (pf, pa) = Analysis.projectedScore(c, game)
+        return build(c, sim, game, calls, Analysis.winChance(c, game), pf, pa)
+    }
+
+    private fun build(c: Career, sim: GameSim, game: ScheduledGame, calls: List<KeyCallGrade>, preChance: Double, prePf: Double, prePa: Double): GameReport {
         val oppId = game.opponentOf(c.userTeamId)
         fun staffName(role: Role) = if (role == c.role) "You" else Staff.coach(c, role)?.name ?: ""
         val userRoles = buildSet {
@@ -328,9 +342,6 @@ object GameGrades {
         val theirs = Sideline("", "", "", emptySet())
         val coaches = grade(sim, calls, prePf, prePa, preChance, mine, theirs)
         val home = game.homeId == c.userTeamId
-        val report = GameReport(c.season, c.week, c.userTeamId, oppId, sim.score(sim.userSide), sim.score(sim.userSide.other()), home, coaches, calls)
-        c.grades.games.add(0, report)
-        while (c.grades.games.size > GradeBook.MAX_REPORTS) c.grades.games.removeAt(c.grades.games.lastIndex)
-        return report
+        return GameReport(c.season, c.week, c.userTeamId, oppId, sim.score(sim.userSide), sim.score(sim.userSide.other()), home, coaches, calls)
     }
 }

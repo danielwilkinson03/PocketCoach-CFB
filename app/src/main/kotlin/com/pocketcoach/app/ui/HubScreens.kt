@@ -634,6 +634,7 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             KeyValue("To leave early", "you owe ${money(com.pocketcoach.engine.season.Contracts.leaveBuyoutK(k))}")
             KeyValue("Career earnings", money(deal.earningsK))
         }
+        GradesEntry(vm, c)
         SectionLabel("Awards & history")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Honors()) }) {
             val last = com.pocketcoach.engine.season.Honors.state(c).seasons.lastOrNull()

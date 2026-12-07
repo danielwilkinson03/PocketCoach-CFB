@@ -181,7 +181,8 @@ object RevenueShare {
         val st = Recruiting.state(c)
         val turningPro = Pros.declaredJuniorIds(c)
         val s = state(c)
-        return c.roster.filter { it.year != ClassYear.SR && it.id !in st.departing && it.id !in turningPro }
+        val gone = FifthYears.movingOn(c)
+        return c.roster.filter { FifthYears.hasYearLeft(it, gone) && it.id !in st.departing && it.id !in turningPro }
             .sumOf { s.nextPay[it.id] ?: s.pay[it.id] ?: 0 }
     }
 

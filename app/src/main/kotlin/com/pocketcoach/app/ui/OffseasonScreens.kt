@@ -202,7 +202,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.KeepStep(vm: AppViewM
         st.raises.forEach { r ->
             val p = c.roster.firstOrNull { it.id == r.playerId } ?: return@forEach
             PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), highlight = r.answer == null) {
-                Text("${p.position.label} ${p.name} (${p.overall}, ${p.year.label})", style = FoType.bodyStrong)
+                Text("${p.position.label} ${p.name} (${p.overall}, ${p.classLabel})", style = FoType.bodyStrong)
                 Text("Earns ${Recruiting.money(com.pocketcoach.engine.season.RevenueShare.payOf(c, p.id))}; wants ${Recruiting.money(r.askK)} more next season. Room: ${Recruiting.money(com.pocketcoach.engine.season.RevenueShare.nextRoomK(c).coerceAtLeast(0))} school pay, ${Recruiting.money(Recruiting.nilLeftK(c).coerceAtLeast(0))} NIL.", style = FoType.small)
                 Gap(4.dp)
                 when (r.answer) {

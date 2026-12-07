@@ -272,6 +272,14 @@ Sound and vibration follow the pulse: the crowd bed swells and rumbles, roars wh
 hisses and wind gusts; the phone gives a rolling buzz when a road crowd is deafening and a sharp
 double buzz on a false start.
 
+## The PA announcer and the radio call (built, December 2026)
+Daniel asked for both. After each snap, two optional lines appear under the result banner (settings on the Sound and vibration card, phone-wide):
+- **Stadium PA**: the home team's PA. Reads the carrier with jersey number, the gain and the next down; big calls for the home team, flat calls for the visitors, neutral at neutral sites. Uses each school's real traditions from `datapack/traditions.json` (first-down call and crowd answer, chants, after-score and between-quarter traditions, postgame). Schools not listed get generic calls.
+- **Radio play-by-play**: the user's own school's network, a homer. Calls each snap with names, gives the score and clock every few snaps.
+- **Read aloud**: Off / PA / Radio, using Android's built-in text-to-speech (free, offline). Only one voice at a time so they never talk over each other.
+- The booth only speaks after the dots finish, so it never spoils a play. It is built from the play-by-play records and never changes the game (no rules or save change).
+- Claude's calls, not yet confirmed by Daniel: both lines default on, voice defaults off; real announcer names are not used.
+
 ## Roles in the game (decided)
 | | Calls offense | Calls defense | Big decisions |
 |---|---|---|---|
@@ -376,7 +384,7 @@ Advice comes from the other coaches on your staff, like a real headset:
 Daniel asked for a full-game grade for the head coach and grades for the
 coordinators "just like the grades for players", plus a report card on key
 calls. After every career game (engine `season/GameGrades.kt`, saved in
-`Career.grades`, save version 19):
+`Career.grades`, save version 20):
 - **Every coach on both sidelines** gets a 0-100 grade on the film-grade
   scale (60s ordinary, 80+ very good, 90+ elite), with two or three reasons.
 - **Coordinators:** their unit against what both teams' talent projected

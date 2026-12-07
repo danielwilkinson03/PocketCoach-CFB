@@ -71,6 +71,8 @@ sealed interface Screen {
     data class PlayEditor(val offense: Boolean) : Screen
     /** Pick a school for the home-screen icon's colors. */
     data class AppIcon(val back: Screen) : Screen
+    /** Weekly film grades for your players. */
+    data class FilmRoom(val back: Screen = Hub(HubTab.TEAM)) : Screen
     data class Honors(val tab: com.pocketcoach.app.ui.HonorsTab = com.pocketcoach.app.ui.HonorsTab.AWARDS) : Screen
 }
 
@@ -398,7 +400,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (s == Screen.DepthChart) {
             val from = screen
             // Coming back from a player's page keeps the earlier choice.
-            if (from is Screen.Hub) depthChartBack = from
+            if (from is Screen.Hub || from is Screen.FilmRoom) depthChartBack = from
             else if (from != Screen.DepthChart && from !is Screen.PlayerDetail) depthChartBack = Screen.Hub()
         }
         screen = s

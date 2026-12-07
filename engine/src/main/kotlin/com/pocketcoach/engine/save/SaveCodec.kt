@@ -64,7 +64,13 @@ object SaveCodec {
         // 14 -> 15: early enrollees. A save made between the early signing period and national signing day marks its
         // signed high school recruits as December signees, so the ones who planned to enroll early join spring practice.
         ::markDecemberSignees,
-        // 15 -> 16: injury types, concussions, knocks (Player.injuryType/concussions/knock) and this week's
+        // 15 -> 16: computer teams keep real rosters that their signing classes and transfers join (Career.league).
+        // Empty in old saves: it is built the first time it is needed from the same rosters the old rules made,
+        // so every computer team looks exactly as it did before the update.
+        { it },
+        // 16 -> 17: weekly film grades for your players ("film" starts empty and fills in from the next game).
+        { it },
+        // 17 -> 18: injury types, concussions, knocks (Player.injuryType/concussions/knock) and this week's
         // play-or-sit calls (WeekPrep.injuryCalls). All default to empty; an old injury shows as "Undisclosed".
         { it },
     )

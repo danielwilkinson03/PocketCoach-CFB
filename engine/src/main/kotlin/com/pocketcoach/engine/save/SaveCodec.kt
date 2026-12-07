@@ -76,7 +76,9 @@ object SaveCodec {
         // 18 -> 19: retirement (farewell season, the career yearbook) and each season's final rank in the history.
         // All new fields default to "not retiring"; older seasons show no rank.
         { it },
-        // 19 -> 20: junior college and international recruits (Prospect.origin and friends default to a high
+        // 19 -> 20: rivalry week buildup (your hate-week approach for the rivalry game). Defaults to no pick.
+        { it },
+        // 20 -> 21: junior college and international recruits (Prospect.origin and friends default to a high
         // schooler). If this cycle's class is still open, its JUCO and international prospects are added on first use.
         { it },
     )

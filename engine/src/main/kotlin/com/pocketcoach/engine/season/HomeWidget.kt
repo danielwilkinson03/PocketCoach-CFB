@@ -11,7 +11,7 @@ import kotlinx.serialization.json.Json
  * [DEFAULTS] is the starting set. Career lines come from one save slot, the Historic Moment lines from the
  * standalone-games file. Text only, so the widget needs no game logic of its own.
  */
-enum class WidgetStat(val label: String, val blurb: String, val career: Boolean = true) {
+enum class WidgetStat(val label: String, val blurb: String, val career: Boolean = true, val short: String = label) {
     RECORD("Season record", "This season's record and poll ranking"),
     NEXT_GAME("Next game", "Who you play next, where and when"),
     LAST_GAME("Last result", "The score of your last game"),
@@ -20,11 +20,11 @@ enum class WidgetStat(val label: String, val blurb: String, val career: Boolean 
     TROPHIES("Trophy case", "National titles, conference titles and rivalry trophies won"),
     HOT_SEAT("Job security", "How safe your job is right now"),
     STAR("Top player", "Your best healthy player"),
-    RECRUITING("Recruiting class", "How many recruits have committed to you"),
+    RECRUITING("Recruiting class", "How many recruits have committed to you", short = "Recruits"),
     DAILY("Daily Moment", "Today's Historic Moment and whether you've played it", career = false),
     STREAK("Daily streak", "Days in a row you've won the Daily Moment, and your best", career = false),
     MOMENTS("Moments won", "How many Historic Moments you've won", career = false),
-    SCENARIOS("Scenarios beaten", "How many late-game scenario challenges you've beaten", career = false),
+    SCENARIOS("Scenarios beaten", "How many late-game scenario challenges you've beaten", career = false, short = "Scenarios"),
     ;
 
     companion object {
@@ -69,10 +69,10 @@ object HomeWidget {
         val id = c.userTeamId
         val us = c.userSeason
         val lines = mutableMapOf<String, WidgetLine>()
-        fun put(s: WidgetStat, value: String, hint: String = "") { lines[s.name] = WidgetLine(s.label, value, hint) }
+        fun put(s: WidgetStat, value: String, hint: String = "") { lines[s.name] = WidgetLine(s.short, value, hint) }
 
         val rank = us.rank.takeIf { it in 1..25 }?.let { " · No. $it" } ?: ""
-        put(WidgetStat.RECORD, "${us.record}$rank", "${c.season}")
+        put(WidgetStat.RECORD, "${us.record}$rank")
 
         val next = when {
             c.fired -> null
@@ -143,7 +143,7 @@ object HomeWidget {
     /** Historic Moment lines for [epochDay] (days since 1970, the phone's local date). */
     fun standalone(save: ExhibitionSave, epochDay: Long, moments: List<com.pocketcoach.engine.exhibition.HistoricGame> = Historic.games): Map<String, WidgetLine> {
         val lines = mutableMapOf<String, WidgetLine>()
-        fun put(s: WidgetStat, value: String, hint: String = "") { lines[s.name] = WidgetLine(s.label, value, hint) }
+        fun put(s: WidgetStat, value: String, hint: String = "") { lines[s.name] = WidgetLine(s.short, value, hint) }
         val today = if (moments.isEmpty()) null else moments[Math.floorMod(epochDay * 7 + 3, moments.size.toLong()).toInt()]
         val status = when {
             save.dailyLastDay == epochDay && save.dailyLastWon -> "Won today"

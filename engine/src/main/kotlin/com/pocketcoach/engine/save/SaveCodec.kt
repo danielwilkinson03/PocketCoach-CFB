@@ -84,7 +84,10 @@ object SaveCodec {
         // 21 -> 22: injury types, concussions, knocks (Player.injuryType/concussions/knock) and this week's
         // play-or-sit calls (WeekPrep.injuryCalls). All default to empty; an old injury shows as "Undisclosed".
         { it },
-        // 22 -> 23: the athletic director (Career.ad). Created from the school on first use, with no demand or
+        // 22 -> 23: junior college and international recruits (Prospect.origin and friends default to a high
+        // schooler). If this cycle's class is still open, its JUCO and international prospects are added on first use.
+        { it },
+        // 23 -> 24: the athletic director (Career.ad). Created from the school on first use, with no demand or
         // meeting until the next season starts.
         { it },
     )

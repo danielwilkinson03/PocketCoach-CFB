@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, injuries, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, nflDraft, honors, retirement,
+            week, injuries, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -1705,6 +1705,41 @@ object ClinicLessons {
         ),
     )
 
+    private val eligibility = ClinicLesson(
+        id = "five_in_five", chapter = ClinicChapter.PROGRAM, title = "Five seasons to play five",
+        summary = "How long players stay: the NCAA's 2026 eligibility rule and fifth-year seniors.",
+        pages = listOf(
+            ClinicPage(
+                "The real rule",
+                listOf(
+                    "In June 2026 the NCAA replaced redshirts with an age-based rule: every player gets five seasons to play five. The clock starts the year after high school.",
+                    "There is no four-game redshirt limit and no medical hardship waiver any more. Every season on the roster counts, whether he plays every snap or none, so play your freshmen whenever they help.",
+                ),
+            ),
+            ClinicPage(
+                "Classes on the roster",
+                listOf(
+                    "Players go FR, SO, JR, SR, then a fifth season shown as 5th. The player card's Eligibility line says how many seasons he has left.",
+                    "After his fourth season a senior chooses: the NFL Draft, a fifth season, or moving on. A draft prospect decides with your juniors by January 15 (you can ask him back). The rest decide when the portal's keep phase opens: starters usually return, deep backups often move on. The news says who.",
+                ),
+            ),
+            ClinicPage(
+                "Planning",
+                listOf(
+                    "A fifth-year senior leaves after the season, no matter what. Plan recruiting around those spots and around fourth-year seniors who may not return.",
+                    "Every other school follows the same rule, so experienced fifth-year starters show up all over the country.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A freshman plays in all 12 games. How many seasons can he still play after this one?",
+                listOf("3", "4", "It depends on a redshirt"), 1,
+                "Five seasons to play five: every season counts, so after his first he has four left. Redshirts no longer exist.",
+            ),
+        ),
+    )
+
     private val contracts = ClinicLesson(
         id = "contracts", chapter = ClinicChapter.PROGRAM, title = "Contracts and buyouts",
         summary = "Salary, years, extensions, negotiating and buyouts.",
@@ -1851,8 +1886,8 @@ object ClinicLessons {
             ClinicPage(
                 "Juniors deciding",
                 listOf(
-                    "In January, NFL scouts grade every senior and junior. Your juniors with a draft grade show where they're projected.",
-                    "Before the January 15 deadline, ask a junior to come back or let him decide. First-round talents almost always go; mid-round players often stay if your team is close and he's happy.",
+                    "In January, NFL scouts grade every senior and junior. Your juniors and fourth-year seniors with a draft grade show where they're projected.",
+                    "Before the January 15 deadline, ask one to come back (for his senior year, or a fifth season) or let him decide. First-round talents almost always go; mid-round players often stay if your team is close and he's happy.",
                     "Every other school's roster works the same way: its freshmen grow into seniors, a new class arrives each year, and juniors who turn pro are gone the next season.",
                 ),
             ),

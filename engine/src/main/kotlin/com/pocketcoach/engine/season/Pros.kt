@@ -3,6 +3,7 @@ package com.pocketcoach.engine.season
 import com.pocketcoach.engine.data.DataPackLoader
 import com.pocketcoach.engine.data.Names
 import com.pocketcoach.engine.model.ClassYear
+import com.pocketcoach.engine.model.Eligibility
 import com.pocketcoach.engine.model.DevTrait
 import com.pocketcoach.engine.model.Morale
 import com.pocketcoach.engine.model.Player
@@ -576,11 +577,14 @@ object Pros {
             max(sorted.getOrElse(q - 1) { sorted.lastOrNull() ?: 70.0 }, CUTOFF_FLOOR[pos] ?: 80.0)
         }
         fun value(cd: Cand) = cd.base - thresholds[cd.p.position]!! + PREMIUM[cd.p.position]!!
-        val ranked = cands.sortedByDescending { value(it) }.take(BOARD_SIZE)
+        // Computer players coming back to school (juniors, and fourth-year seniors using a fifth season) aren't in the
+        // draft, so the board's places go to players who are: the draft fills all 257 picks.
+        val ranked = cands.filter { it.mine || Eligibility.finalSeason(it.p) || (it.school to it.p.id) in earlyEntrants }
+            .sortedByDescending { value(it) }.take(BOARD_SIZE)
         st.board = ranked.mapIndexed { i, cd ->
             val pick = i + 1
             val declared: Boolean? = when {
-                cd.p.year == ClassYear.SR -> true
+                Eligibility.finalSeason(cd.p) -> true
                 cd.mine -> if (effectiveRound(pick, value(cd)) <= 5) null else false
                 else -> (cd.school to cd.p.id) in earlyEntrants
             }
@@ -625,7 +629,7 @@ object Pros {
             val v = baseGrade(p, rng) + honorBonus(leg) - (st.cutoffs[p.position] ?: 84.0) + PREMIUM[p.position]!!
             if (v < floor) continue
             val pick = st.board.count { it.declared != false && it.value > v } + 1
-            st.board += prospect(nextId++, p, c.userTeamId, v, pick, if (p.year == ClassYear.SR) true else if (effectiveRound(pick, v) <= 5) null else false, true,
+            st.board += prospect(nextId++, p, c.userTeamId, v, pick, if (Eligibility.finalSeason(p)) true else if (effectiveRound(pick, v) <= 5) null else false, true,
                 leg?.honors?.takeLast(3)?.joinToString(", ") ?: "")
         }
         rerank(st)
@@ -664,11 +668,17 @@ object Pros {
     /** Your juniors with a draft grade who haven't decided yet. */
     fun undecided(c: Career): List<DraftProspect> = state(c).board.filter { it.declared == null }
 
-    /** Your juniors who are turning pro. */
-    fun declaredJuniorIds(c: Career): Set<Int> = state(c).board.filter { it.declared == true && it.year == ClassYear.JR && it.playerId != null }.mapNotNull { it.playerId }.toSet()
+    /** Your players with eligibility left (juniors and fourth-year seniors) who are turning pro. */
+    fun declaredJuniorIds(c: Career): Set<Int> {
+        val canStay = c.roster.filter { Eligibility.draftChoice(it) }.map { it.id }.toSet()
+        return state(c).board.filter { it.declared == true && it.school == c.userTeamId && it.playerId in canStay }.mapNotNull { it.playerId }.toSet()
+    }
 
-    /** Your juniors on the board (deciding, staying or leaving). */
-    fun yourJuniors(c: Career): List<DraftProspect> = state(c).board.filter { it.playerId != null && it.year == ClassYear.JR && it.school == c.userTeamId }
+    /** Your players on the board who could come back (juniors and fourth-year seniors): deciding, staying or leaving. */
+    fun yourJuniors(c: Career): List<DraftProspect> {
+        val canStay = c.roster.filter { Eligibility.draftChoice(it) }.map { it.id }.toSet()
+        return state(c).board.filter { it.playerId != null && it.school == c.userTeamId && it.playerId in canStay }
+    }
 
     /** Ask a junior to come back for his senior year. Returns what he said. */
     fun askToStay(c: Career, d: DraftProspect): String {
@@ -683,7 +693,8 @@ object Pros {
         val stays = rng.nextDouble() < chance.coerceIn(0.02, 0.95)
         d.declared = !stays
         rerank(state(c))
-        return if (stays) "${d.name} is coming back for his senior year!" else "${d.name} thanked you, but he's entering the NFL Draft."
+        val next = if (d.year == ClassYear.JR) "his senior year" else "a fifth season"
+        return if (stays) "${d.name} is coming back for $next!" else "${d.name} thanked you, but he's entering the NFL Draft."
     }
 
     /** Let a junior go without a pitch (he decides on his own). */
@@ -950,7 +961,7 @@ object Pros {
                 news.drop(1).take(4).joinToString(" "), listOf(c.userTeamId))
         }
         val mine = yourJuniors(c)
-        if (mine.isNotEmpty()) st.recap += "${mine.size} of your juniors have NFL draft grades. They decide by January 15."
+        if (mine.isNotEmpty()) st.recap += "${mine.size} of your players with eligibility left have NFL draft grades. They decide by January 15."
         return news
     }
 

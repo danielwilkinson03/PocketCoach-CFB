@@ -47,6 +47,7 @@ jobs:
         run: |
           mkdir -p tools/datapack/raw/history
           python tools/datapack/fetch_history.py 2>&1 | tee tools/datapack/raw/history/log.txt || true
+          python tools/datapack/fetch_rivalry_games.py 2>&1 | tee tools/datapack/raw/history/rivalry_games_log.txt || true
       # Real future non-conference schedules (Wikipedia). Put "[future-only]" in the commit message to fetch just these.
       - name: Fetch future non-conference schedules (Wikipedia)
         if: "!contains(github.ref_name, 'historic') && !contains(github.event.head_commit.message, '[venues-only]') && !contains(github.event.head_commit.message, '[nfl-only]') && !contains(github.event.head_commit.message, '[history-only]')"

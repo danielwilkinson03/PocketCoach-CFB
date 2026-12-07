@@ -5,7 +5,7 @@ import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.PositionGroup
 
 /** Where a to-do item sends you. */
-enum class TodoTarget { PRACTICE, GAME_PLAN, DEPTH_CHART, LOCKER_ROOM, RECRUITING, CALL_SHEET, PRESS, STORYLINES }
+enum class TodoTarget { PRACTICE, GAME_PLAN, DEPTH_CHART, LOCKER_ROOM, RECRUITING, CALL_SHEET, PRESS, STORYLINES, RIVALRY }
 
 /**
  * One line of the week hub's to-do list. [needsYou] items are real problems (an injured starter, a recruit
@@ -72,6 +72,9 @@ object WeekTodo {
             out += TodoItem("${st.hoursLeft} recruiting hours unused (staff won't spend them).", TodoTarget.RECRUITING, needsYou = true)
         }
 
+        RivalryWeek.thisWeek(c)?.let { cd ->
+            out += TodoItem("Hate week: pick how you handle the ${cd.game.rivalry}", TodoTarget.RIVALRY, needsYou = false, done = RivalryWeek.approach(c) != null)
+        }
         out += TodoItem("Set practice", TodoTarget.PRACTICE, needsYou = false, done = p.practiceSet)
         out += TodoItem("Pick game plan points", TodoTarget.GAME_PLAN, needsYou = false, done = p.planSet)
         if (c.callSheet.isEmpty) out += TodoItem("Build your call sheet (one-tap plays in games)", TodoTarget.CALL_SHEET, needsYou = false)

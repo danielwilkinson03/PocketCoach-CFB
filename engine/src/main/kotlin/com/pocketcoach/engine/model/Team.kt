@@ -219,7 +219,13 @@ data class PackRivalry(
     val bigWinTeam: String = "",
     val bigWinMargin: Int = 0,
     val bigWinText: String = "",
+    /** The last ten real meetings before the game's first season (ESPN), oldest first. */
+    val recent: List<PackMeeting> = emptyList(),
 )
+
+/** One real past meeting of a rivalry: scores of teams[0] ("A") and teams[1], and the home team ("" = neutral site). */
+@Serializable
+data class PackMeeting(val season: Int, val scoreA: Int, val scoreB: Int, val home: String = "")
 
 /** A trophy shared by more than two schools (Commander-in-Chief's Trophy). */
 @Serializable

@@ -1,6 +1,7 @@
 package com.pocketcoach.engine.data
 
 import com.pocketcoach.engine.model.ClassYear
+import com.pocketcoach.engine.model.Eligibility
 import com.pocketcoach.engine.model.DevTrait
 import com.pocketcoach.engine.model.Overall
 import com.pocketcoach.engine.model.Player
@@ -107,11 +108,16 @@ object RosterGen {
                 val star = if (depth < starters && rng.nextInt(8) == 0) rng.nextInt(3, 8) else 0
                 val t = (talent - drop + star + rng.nextInt(-4, 5)).coerceIn(30, 97)
                 val p = player(nextId++, pos, t, pr.year, pr.st, rng)
-                players += p.copy(firstName = pr.first, lastName = pr.last, height = pr.ht, weight = pr.wt, jersey = pr.no)
+                players += p.copy(firstName = pr.first, lastName = pr.last, height = pr.ht, weight = pr.wt, jersey = pr.no,
+                    fifthYear = pr.year == ClassYear.SR && packFifthYear(pr.first, pr.last))
             }
         }
         return players
     }
+
+    /** Is this listed senior already in his fifth season? The free data doesn't say, so a stable share is (by name). */
+    private fun packFifthYear(first: String, last: String) =
+        Math.floorMod("$first $last|fifth".hashCode(), 100) < (Eligibility.PACK_FIFTH_YEAR_SHARE * 100).toInt()
 
     // ---------- real rosters in later seasons ----------
 
@@ -152,13 +158,14 @@ object RosterGen {
         val defShift = shiftFor(Side.DEFENSE)
         val players = mutableListOf<Player>()
         val early = mutableSetOf<Int>()
+        val tiers = depthTiers(now)
         var nextId = idBase
         for (pos in rosterShape.keys) {
             val shift = if (pos.side == Side.DEFENSE) defShift else offShift
             for (a in now.filter { it.p.position == pos }) {
                 val p = shifted(a.p, shift).copy(id = nextId++)
                 players += p
-                if (a.p.year == ClassYear.JR && leavesEarly(a, baseSeasonOffset = years)) early += p.id
+                if (leavesWithEligibility(a, years, tiers)) early += p.id
             }
         }
         return AgedRoster(players, early)
@@ -179,11 +186,12 @@ object RosterGen {
 
     /** From season k-1 to season k: departures, growth, and the new freshman class. */
     private fun nextSeason(last: List<Aged>, baseOff: Int, baseDef: Int, homeState: String, seed: Long, k: Int): List<Aged> {
-        val starters = rosterShape.keys.flatMap { pos -> last.filter { it.p.position == pos }.sortedByDescending { it.p.overall }.take(startersAt(pos)) }.map { it.key }.toSet()
+        val tiers = depthTiers(last)
+        val starters = tiers.filterValues { it == 0 }.keys
         val staying = last.filter { a ->
             when {
-                a.p.year == ClassYear.SR -> false
-                a.p.year == ClassYear.JR && leavesEarly(a, k - 1) -> false
+                Eligibility.finalSeason(a.p) -> false
+                leavesWithEligibility(a, k - 1, tiers) -> false
                 // A few young backups transfer out every year.
                 a.p.year <= ClassYear.SO && a.key !in starters && Random(mix(a.key, k * 31L + 5)).nextDouble() < 0.08 -> false
                 else -> true
@@ -229,6 +237,28 @@ object RosterGen {
         return staying + newcomers
     }
 
+    /** Each player's depth tier at his position (0 = starter, 1 = second string, 2 = deeper), by overall. */
+    private fun depthTiers(roster: List<Aged>): Map<Long, Int> {
+        val tiers = HashMap<Long, Int>()
+        for (pos in rosterShape.keys) {
+            val n = startersAt(pos)
+            roster.filter { it.p.position == pos }.sortedByDescending { it.p.overall }.forEachIndexed { i, a -> tiers[a.key] = if (i < n) 0 else if (i < 2 * n) 1 else 2 }
+        }
+        return tiers
+    }
+
+    /**
+     * Does this player leave after the season [k] years past the pack's season with eligibility left? A junior or a
+     * fourth-year senior turns pro by his draft grade ([leavesEarly]); a fourth-year senior who isn't drafted comes back
+     * for his fifth season or moves on, by his place on the depth chart ([Eligibility.returnChance]).
+     */
+    private fun leavesWithEligibility(a: Aged, k: Int, tiers: Map<Long, Int>): Boolean {
+        if (!Eligibility.draftChoice(a.p)) return false
+        if (leavesEarly(a, k)) return true
+        if (!Eligibility.fourthYearSenior(a.p)) return false
+        return Random(mix(a.key, k * 29L + 401)).nextDouble() >= Eligibility.returnChance(tiers[a.key] ?: 2)
+    }
+
     /**
      * Does this junior leave early for the NFL draft after the season [k] years past the pack's season? Decided by
      * how he grades against the usual draft bar at his position, with his own fixed dice, so the draft board and
@@ -272,7 +302,7 @@ object RosterGen {
             DevTrait.LATE_BLOOMER -> if (p.year >= ClassYear.SO) 6 else 2
         }
         val gain = minOf(room, base + rng.nextInt(-1, 3))
-        return p.copy(ratings = shift(p.ratings, p.position, gain), year = ClassYear.entries[(p.year.ordinal + 1).coerceAtMost(3)])
+        return Eligibility.nextClass(p.copy(ratings = shift(p.ratings, p.position, gain)))
     }
 
     /** A side's rating the way a game team computes it (best players at each spot). */

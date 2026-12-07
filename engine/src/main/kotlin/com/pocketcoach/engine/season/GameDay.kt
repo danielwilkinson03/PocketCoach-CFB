@@ -45,6 +45,7 @@ object GameDay {
             seed = seedFor(c, g),
             awayState = c.info(g.awayId).state,
             awayElevationFt = awayHome?.elevationFt ?: 0,
+            primeTime = Atmosphere.forGame(c, g).primeTime,
         )
     }
 
@@ -62,7 +63,8 @@ object GameDay {
         if (g.homeId == c.userTeamId && !g.neutral) Facilities.stadiumCrowdBonus(c) else 0.0
 
     /**
-     * How loud the home crowd will be: brand, stadium, matchup, then how full the stands are ([Tickets]). [extraBonus] (0..0.15) is added on top for the user's own upgraded stadium.
+     * How loud the home crowd will be: brand, stadium, matchup, then how full the stands are ([Tickets]). [extraBonus] (0..0.15) is added on top for the user's own upgraded stadium,
+     * and big-game events (the pregame show on campus, a color-out, homecoming) add their own noise.
      */
     fun crowd(c: Career, g: ScheduledGame, wx: GameConditions, extraBonus: Double = defaultBonus(c, g), gate: Boolean = true): CrowdSetup {
         val raw = crowdBeforeGate(c, g, wx, extraBonus)
@@ -87,7 +89,10 @@ object GameDay {
             cupcake = g.awayId == "fcs" || gap >= 15,
             lateSeason = g.week >= 9,
         )
-        if (extraBonus <= 0.0) return base
-        return base.copy(base = (base.base + extraBonus * 100).toInt().coerceAtMost(92), reasons = base.reasons + "Upgraded stadium")
+        val (bigPts, bigWhy) = Atmosphere.crowdBoost(Atmosphere.forGame(c, g), home.school)
+        if (extraBonus <= 0.0 && bigPts == 0 && bigWhy.isEmpty()) return base
+        val total = base.base + bigPts + (extraBonus * 100).toInt()
+        val why = bigWhy + base.reasons + (if (extraBonus > 0.0) listOf("Upgraded stadium") else emptyList())
+        return base.copy(base = total.coerceAtMost(95), reasons = why)
     }
 }

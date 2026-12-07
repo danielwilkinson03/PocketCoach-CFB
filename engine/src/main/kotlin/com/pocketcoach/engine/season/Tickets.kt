@@ -166,6 +166,11 @@ object Tickets {
         val fcs = awayId == "fcs"
         if (fcs || ((home?.rating ?: 70) - (away?.rating ?: 70)) >= 15) { demand -= 0.08; reasons += "Weak opponent" }
         if (wx.kickoff == KickoffSlot.NIGHT) demand += 0.03
+        // Big-game events sell tickets too.
+        val big = Atmosphere.forGame(c, g)
+        if (big.showOnCampus) demand += 0.06
+        if (big.homecoming) { demand += 0.05; reasons += "Homecoming" }
+        if (big.colorOut.isNotBlank()) demand += 0.04
         if (g.week >= 9 && !g.neutral) demand += 0.02
         if (!wx.indoor) {
             when (wx.sky) {

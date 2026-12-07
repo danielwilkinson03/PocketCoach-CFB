@@ -390,6 +390,7 @@ fun PreGameScreen(vm: AppViewModel) {
             val gate = remember(c.season, c.week) { com.pocketcoach.engine.season.Tickets.forecast(c, game, wx) }
             Gap(6.dp)
             ConditionsCard(wx, crowd, userHome = game.homeId == c.userTeamId, neutral = game.neutral, gate = gate)
+            BigGameBanner(c, game, vm.version, null)
             RivalryBanner(c, c.userTeamId, opp.id, game.rivalry)
             SectionLabel("How much do you want to play?")
             PlayMode.entries.forEach { m ->

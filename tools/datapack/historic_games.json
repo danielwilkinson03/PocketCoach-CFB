@@ -678,43 +678,6 @@
    }
   },
   {
-   "id": "nd_stanford_2012",
-   "title": "Goal-line stand",
-   "season": 2012,
-   "seasontype": 2,
-   "teams": [
-    "notre-dame",
-    "stanford"
-   ],
-   "user": "notre-dame",
-   "drive": {
-    "team": "stanford",
-    "period": 5
-   },
-   "blurb": "Overtime in the rain. Notre Dame scored a touchdown. Stanford needs seven to answer.",
-   "rating": {
-    "notre-dame": 92,
-    "stanford": 90
-   },
-   "stars": {
-    "Everett Golson": 80,
-    "Theo Riddick": 84,
-    "Tyler Eifert": 90,
-    "Manti Te'o": [
-     96,
-     "LB",
-     "notre-dame"
-    ],
-    "Stepfan Taylor": 88,
-    "Zach Ertz": 87
-   },
-   "pos": {
-    "Tyler Eifert": "TE",
-    "Zach Ertz": "TE",
-    "Levine Toilolo": "TE"
-   }
-  },
-  {
    "id": "rose_2014",
    "title": "Fourth and one in Pasadena",
    "season": 2013,
@@ -1094,7 +1057,8 @@
    "user": "georgia",
    "drive": {
     "team": "georgia",
-    "period": 4
+    "period": 4,
+    "clock": "2:43"
    },
    "blurb": "Playoff semifinal. Ohio State leads by six late. The defending champs need a touchdown.",
    "rating": {
@@ -1410,6 +1374,37 @@
      "S",
      "tennessee"
     ]
+   }
+  },
+  {
+   "id": "pitt_clemson_2016",
+   "title": "Pitt shocks Death Valley",
+   "season": 2016,
+   "seasontype": 2,
+   "teams": [
+    "pittsburgh",
+    "clemson"
+   ],
+   "user": "pittsburgh",
+   "drive": {
+    "team": "pittsburgh",
+    "period": 4
+   },
+   "blurb": "Unbeaten No. 2 Clemson leads by two late at home. Pitt gets the ball back with a chance to kick the winner.",
+   "rating": {
+    "pittsburgh": 84,
+    "clemson": 96
+   },
+   "stars": {
+    "James Conner": 90,
+    "Nathan Peterman": 82,
+    "Deshaun Watson": 97,
+    "Mike Williams": 92,
+    "Wayne Gallman": 86
+   },
+   "pos": {
+    "Jordan Leggett": "TE",
+    "Scott Orndoff": "TE"
    }
   }
  ]

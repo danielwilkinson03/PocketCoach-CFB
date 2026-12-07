@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -37,6 +36,11 @@ import com.pocketcoach.engine.season.Focus
 import com.pocketcoach.engine.season.OffseasonStep
 import com.pocketcoach.engine.season.PortalStage
 import com.pocketcoach.engine.season.Recruiting
+import com.pocketcoach.engine.season.RecruitingTrail
+import com.pocketcoach.engine.season.CampGroup
+import com.pocketcoach.engine.season.CampKind
+import com.pocketcoach.engine.season.CampPlan
+import androidx.compose.foundation.horizontalScroll
 import com.pocketcoach.engine.season.SeasonEngine
 import com.pocketcoach.engine.season.Staff
 import com.pocketcoach.engine.season.SummerFocus
@@ -144,7 +148,7 @@ private fun leverageWord(l: Double) = when {
     else -> "weak"
 }
 
-/** The offseason calendar: keep your players, the portal window, Signing Day, spring practice, the draft, summer conditioning. */
+/** The offseason calendar: keep your players, the portal window, Signing Day, spring practice. */
 @Composable
 fun OffseasonScreen(vm: AppViewModel) {
     val c = vm.career ?: return
@@ -269,7 +273,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.SigningStep(vm: AppVi
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
         c.news.take(3).forEach { Text("• $it", style = FoType.small) }
         SectionLabel("National Signing Day (first Wednesday of February)")
-        Text("Uncommitted prospects pick a school today. You have ${st.hoursLeft} hours for a last push: open a prospect to call or visit.", style = FoType.small)
+        Text("Uncommitted prospects pick a school today. It's a dead period (no visits), but you have ${st.hoursLeft} hours for last calls: open a prospect.", style = FoType.small)
         Gap(6.dp)
         battles.forEach { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Offseason)) }; Gap(4.dp) }
         SectionLabel("Your class so far (${mine.count { !it.transfer }} recruits, ${mine.count { it.transfer }} transfers)")
@@ -311,6 +315,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.SpringStep(vm: AppVie
             SectionLabel("Last call on the rules")
             BigButton("Rules committee", Modifier.fillMaxWidth(), sub = rulebookLine(c)) { vm.go(Screen.Rulebook) }
         }
+        SummerCampPicker(vm, c)
     }
     Box(Modifier.padding(14.dp)) { BigButton("Spring game, then NFL Draft night", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext(focus) } }
 }
@@ -399,6 +404,40 @@ private fun CoachCard(co: Coach, actions: @Composable () -> Unit) {
         }
         Gap(4.dp)
         actions()
+    }
+}
+
+/** Pick next June's summer camp. It runs when the next recruiting class is set up, before the season. */
+@Composable
+private fun SummerCampPicker(vm: AppViewModel, c: com.pocketcoach.engine.season.Career) {
+    val plan = c.trail.campPlan ?: CampPlan()
+    SectionLabel("Summer camp (June)")
+    Text("Prospects who work out for your staff get scouted and warm up to you before the season starts.", style = FoType.small)
+    Gap(6.dp)
+    CampKind.entries.forEach { k ->
+        SmallButton(k.label, Modifier.fillMaxWidth().padding(vertical = 3.dp), selected = plan.kind == k) {
+            vm.update { cc ->
+                val state = plan.state.ifEmpty { RecruitingTrail.campStates(cc).firstOrNull { it != cc.userTeam.state } ?: "TX" }
+                cc.trail.campPlan = CampPlan(k, state, plan.group)
+            }
+        }
+    }
+    Text(plan.kind.blurb, style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 4.dp))
+    when (plan.kind) {
+        CampKind.POSITION -> Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            CampGroup.entries.filter { g -> g.positions.any { Recruiting.ownsPosition(c.role, it) } }.forEach { g ->
+                MiniChip(g.label, plan.group == g, Modifier) { vm.update { it.trail.campPlan = CampPlan(CampKind.POSITION, plan.state, g) } }
+            }
+        }
+        CampKind.SATELLITE -> Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            RecruitingTrail.campStates(c).forEach { s ->
+                val pipe = RecruitingTrail.pipeline(c, s)
+                MiniChip(if (pipe >= 15) "$s · ${RecruitingTrail.pipelineLabel(pipe)}" else s, plan.state == s, Modifier) {
+                    vm.update { it.trail.campPlan = CampPlan(CampKind.SATELLITE, s, plan.group) }
+                }
+            }
+        }
+        CampKind.MEGA -> {}
     }
 }
 

@@ -2,6 +2,7 @@ package com.pocketcoach.engine.clinic
 
 import com.pocketcoach.engine.season.FacilityArea
 import com.pocketcoach.engine.season.RecruitAction
+import com.pocketcoach.engine.season.RecruitPeriod
 import com.pocketcoach.engine.sim.DefCall
 import com.pocketcoach.engine.sim.DefTendency
 import com.pocketcoach.engine.sim.Formation
@@ -24,7 +25,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rivalCoaches, rulesCommittee, nflDraft, honors,
+            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rivalCoaches, rulesCommittee, nflDraft, honors,
         )
     }
 
@@ -60,6 +61,7 @@ object ClinicLessons {
                     "Each week you prepare on the Week screen (practice, game plan, depth chart, locker room), then play the game.",
                     "After the season come job offers, the transfer portal, Signing Day and spring practice, then a new season.",
                     "Every tile has a \"Let staff handle it\" button, so you can spend your time on the parts you enjoy.",
+                    "Your first career starts a short first-week tour: one tip on each screen as you reach it, through your first drive. Skip it any time, or replay it from the top of the clinic.",
                 ),
             ),
             ClinicPage(
@@ -1166,6 +1168,58 @@ object ClinicLessons {
                 "When is an official visit worth the most?",
                 listOf("During a bye week", "On a home-game week", "After Signing Day"), 1,
                 "Game-day visits on a home weekend give the biggest boost.",
+            ),
+        ),
+    )
+
+    private val recruitingTrail = ClinicLesson(
+        id = "recruiting_trail", chapter = ClinicChapter.PROGRAM, title = "The recruiting trail",
+        summary = "The calendar, official and in-home visits, camps and pipelines.",
+        pages = listOf(
+            ClinicPage(
+                "The calendar",
+                listOf(
+                    "Recruiting follows the real NCAA calendar. The banner on the Recruiting tab shows where you are.",
+                    "Evaluation period (most of the season): coaches watch prospects play, so scouting is cheaper. No in-home visits.",
+                    "Contact period (rivalry week to the title games, and again in January): you can visit a prospect's home.",
+                    "Dead period (the bowls and Signing Day): no visits at all, only calls and offers. Quiet period (spring and summer): campus visits only.",
+                ),
+                Table(RecruitPeriod.entries.map { it.label to it.rules }),
+            ),
+            ClinicPage(
+                "Official visits",
+                listOf(
+                    "During the season you pick which home game a prospect visits for. The boost comes after that game.",
+                    "Big games sell: a ranked opponent, a rivalry, or your own top-25 ranking. A win sends him home sold; a loss, worse a blowout, hurts.",
+                    "One official visit per prospect, so save it for the right weekend.",
+                ),
+            ),
+            ClinicPage(
+                "In-home visits",
+                listOf(
+                    "In a contact period you can sit in a prospect's living room. It's a big boost, bigger if he cares about his relationship with the coach, and bigger still when the head coach goes.",
+                ),
+            ),
+            ClinicPage(
+                "Camps and pipelines",
+                listOf(
+                    "During spring practice you pick next June's summer camp: a mega camp for your region, an elite camp at one position group, or a satellite camp in another state.",
+                    "Campers get scouted and warm up to you, and many commit over the summer.",
+                    "Pipelines are the states your school always recruits, starting from where its real roster comes from. Effort there goes further. Every signee makes his state's pipeline stronger.",
+                    "Sign two players from one high school and it becomes a feeder school, which helps even more.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "When can you make an in-home visit?",
+                listOf("Any week of the season", "During a contact period", "On Signing Day"), 1,
+                "In-home visits are only allowed in contact periods: late in the season and in January.",
+            ),
+            ClinicQuestion(
+                "Which game is best for an official visit?",
+                listOf("A home game against a ranked rival", "A road game", "A home game against an FCS team"), 0,
+                "A big home game sells the program, and a win there is the biggest boost of all.",
             ),
         ),
     )

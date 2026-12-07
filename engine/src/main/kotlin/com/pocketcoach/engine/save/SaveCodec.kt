@@ -70,7 +70,10 @@ object SaveCodec {
         { it },
         // 16 -> 17: weekly film grades for your players ("film" starts empty and fills in from the next game).
         { it },
-        // 17 -> 18: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
+        // 17 -> 18: recruiting calendar, official visits picked by game, in-home visits, summer camps, state and
+        // high-school pipelines ("trail", built from the data pack on first use; new prospect fields default to none).
+        { it },
+        // 18 -> 19: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
         // used, following the computer programs' head coaches (Career.league), with his school's old 4th-down habits.
         { it },
     )

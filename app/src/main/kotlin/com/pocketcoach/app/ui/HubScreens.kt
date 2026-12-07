@@ -668,6 +668,11 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             KeyValue("Moves announced", "$coming")
             Text("Tap for realignment: coming moves (veto any of them), every league's lineup and the setting.", style = FoType.small.copy(color = Fo.Muted))
         }
+        SectionLabel("Rulebook")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Rulebook) }) {
+            Text(com.pocketcoach.app.ui.rulebookLine(c), style = FoType.bodyStrong)
+            Text("The rules your games use, the rules committee's proposals and your veto.", style = FoType.small.copy(color = Fo.Muted))
+        }
         SectionLabel("Settings")
         PcCard(Modifier.fillMaxWidth()) {
             ToggleRow("Staff advice during games", c.settings.advice) { on -> vm.update { it.settings.advice = on } }

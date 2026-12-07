@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, matchups, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
+            week, matchups, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, recruitingTrail, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, nflDraft, honors, retirement,
         )
     }
 
@@ -1783,6 +1783,53 @@ object ClinicLessons {
                 "The committee proposes a rule you don't like. What can you do?",
                 listOf("Nothing", "Veto it before the season starts", "Only change it in exhibition games"), 1,
                 "Your veto keeps the old rule for your career.",
+            ),
+        ),
+    )
+
+    private val retirement = ClinicLesson(
+        id = "retirement", chapter = ClinicChapter.PROGRAM, title = "Retirement and your yearbook",
+        summary = "A farewell season, retiring on the spot, and the career yearbook.",
+        pages = listOf(
+            ClinicPage(
+                "Going out on your terms",
+                listOf(
+                    "You decide when your career ends. On the Career tab (also at the season review and in the offseason) you can announce a farewell season or retire on the spot.",
+                    "Retiring is for good: there is no second career. The save leaves your five slots and moves to the Retired section on the title screen.",
+                ),
+                Table(listOf(
+                    "Farewell season" to "Announce during the season (this one is your last) or between seasons (next one is).",
+                    "Retire now" to "Only between seasons: at the season review or in the offseason.",
+                    "Fired" to "Take a new job, or retire instead.",
+                )),
+            ),
+            ClinicPage(
+                "The farewell tour",
+                listOf(
+                    "Your players rally around you: team chemistry goes up when you announce it.",
+                    "Recruits shy away from a coach on his way out. The interest you build counts 30% less as head coach, 15% less as a coordinator.",
+                    "Nobody fires you and nobody offers you a job. Road crowds salute you and your last home game gets a send-off. After the season review, you retire.",
+                ),
+            ),
+            ClinicPage(
+                "Your yearbook",
+                listOf(
+                    "Retiring writes a yearbook: every season and stop, titles, your coaching awards, the players you sent to the NFL, records set on your watch, trophies, rivals and your starred plays.",
+                    "It also gives the College Football Hall of Fame verdict using the real coaching rule: 10 seasons and 100 games as head coach with a .600 winning percentage.",
+                    "Save it as a web page to keep or print, or back up the retired career to a file. Restoring that file puts it back in the Retired section.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "What happens to recruiting during your farewell season?",
+                listOf("Nothing changes", "Recruits shy away from you", "Recruits flock to you"), 1,
+                "Recruits want a coach who'll be there. The interest you build counts less in your farewell season.",
+            ),
+            ClinicQuestion(
+                "Who can the College Football Hall of Fame induct as a coach?",
+                listOf("Any coordinator with a title", "Head coaches with 10 seasons, 100 games and a .600 record", "Anyone with 100 wins"), 1,
+                "That's the real rule. Coordinators make it only through their players.",
             ),
         ),
     )

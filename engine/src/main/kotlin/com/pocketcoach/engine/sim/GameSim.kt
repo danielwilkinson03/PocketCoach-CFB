@@ -2616,11 +2616,12 @@ class GameSim(val setup: GameSetup) {
          *    overtime must be followed by a two-point try (it used to allow a kick).
          * 14: the weather can change during a game.
          * 15: players get hurt during games (when [GameSetup.injuries] is on), and opponents bring their injury report.
-         * 16: personnel packages: plays carry their personnel (10, 11, 12, 21, 22), a fourth receiver or extra tight
+         * 16: at the line: audibles, hot routes and defensive checks before the snap.
+         * 17: personnel packages: plays carry their personnel (10, 11, 12, 21, 22), a fourth receiver or extra tight
          *    end fills the flexible spots, defenses sub base/nickel/dime/rush/goal line to match (or stay put
          *    against no-huddle), and the user's defense can pick its own package.
          */
-        const val RULES_VERSION = 16
+        const val RULES_VERSION = 17
 
         /** Chance per snap that someone gets hurt, before the kind of play (see [injuryOnPlay]). */
         const val BASE_INJURY_CHANCE = 0.015

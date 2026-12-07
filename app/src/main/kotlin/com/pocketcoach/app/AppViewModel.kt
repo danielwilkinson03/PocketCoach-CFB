@@ -46,6 +46,8 @@ sealed interface Screen {
     data object Carousel : Screen
     data object Legacy : Screen
     data object Nil : Screen
+    /** Recruiting calendar, pipelines, feeder high schools and the summer camp report. */
+    data class Pipelines(val back: Screen) : Screen
     /** Standalone game setup; with [scenarioId], a scenario challenge. */
     data class Exhibition(val scenarioId: String? = null) : Screen
     data object Scenarios : Screen

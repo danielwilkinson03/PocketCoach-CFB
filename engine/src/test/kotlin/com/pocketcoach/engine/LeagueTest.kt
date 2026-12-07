@@ -63,7 +63,9 @@ class LeagueTest {
         assertTrue(signed.size >= 150, "most of the national pool signed with computer schools (${signed.size})")
         assertTrue(moved.size >= 20, "transfers moved between computer schools (${moved.size})")
         assertTrue(League.topClasses(c, 10).size == 10, "national class rankings")
-        val seniors = c.teams.filter { it.id != c.userTeamId }.associate { t -> t.id to League.roster(c, t.id).players.filter { it.year == ClassYear.SR }.map { it.name }.toSet() }
+        // Fifth-year seniors always graduate; fourth-year seniors come back only as fifth-years (five seasons to play five).
+        val seniors = c.teams.filter { it.id != c.userTeamId }.associate { t -> t.id to League.roster(c, t.id).players.filter { it.year == ClassYear.SR && it.fifthYear }.map { it.name }.toSet() }
+        val fourthYear = c.teams.filter { it.id != c.userTeamId }.associate { t -> t.id to League.roster(c, t.id).players.filter { it.year == ClassYear.SR && !it.fifthYear }.map { it.name }.toSet() }
         SeasonEngine.advanceOffseason(c) // after the draft: next season
         fun names(id: String) = League.roster(c, id).players.map { it.name + "|" + it.position }.toSet()
         for (p in signed.take(80)) {
@@ -73,6 +75,7 @@ class LeagueTest {
         for (p in moved) assertTrue(p.name + "|" + p.position in names(p.committedTo!!), "${p.name} transferred to ${p.committedTo}")
         for (p in left) assertTrue(p.name + "|" + p.position !in names(p.fromTeam), "${p.name} left ${p.fromTeam}")
         for ((id, srs) in seniors) assertTrue(League.roster(c, id).players.none { it.name in srs && it.year != ClassYear.FR }, "$id seniors graduated")
+        for ((id, srs) in fourthYear) assertTrue(League.roster(c, id).players.filter { it.name in srs && it.year != ClassYear.FR }.all { it.fifthYear }, "$id fourth-year seniors return as fifth-years")
         for (t in c.teams.filter { it.id != c.userTeamId }) {
             val players = League.roster(c, t.id).players
             assertTrue(players.size in League.MIN_ROSTER..League.MAX_ROSTER, "${t.id} roster size ${players.size}")
@@ -92,7 +95,10 @@ class LeagueTest {
         val top5 = r.seasons.map { s -> s.rating.values.sortedDescending().take(5).average() }
         val bottom = r.seasons.map { s -> s.rating.values.sorted().take(10).average() }
         assertTrue(top5.all { it in 86.0..94.5 }, "the best teams stay elite but don't run away: $top5")
-        assertTrue(bottom.all { it in 58.0..67.0 }, "the bottom stays the bottom: $bottom")
+        // Five seasons to play five keeps more experienced players on weak rosters, so the floor sits a point higher.
+        // Year-to-year noise alone moves a single season's floor by about a point (seeds 5-8 on main peak at 66.8-68.0,
+        // with averages of 65.0-66.2), so the bar is set at 69 for any one season.
+        assertTrue(bottom.all { it in 58.0..69.0 }, "the bottom stays the bottom: $bottom")
         assertTrue(r.top25Overlap in 11.0..18.5, "about 14 of each final top 25 repeat (real: about 14): ${r.top25Overlap}")
         assertTrue(r.seasons.flatMap { it.classTop.take(3) }.toSet().size >= 4, "different schools land top classes")
     }

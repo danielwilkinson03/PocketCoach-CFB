@@ -3,6 +3,17 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Five seasons to play five (December 2026)
+- **Real 2026 eligibility**: the NCAA's June 2026 rule. Every player gets five seasons; there are no redshirts or hardship waivers. Seniors in their fourth season can turn pro, come back for a fifth season ("5th" on the roster) or move on; starters usually come back. Computer teams follow the same rule, so fifth-year seniors appear nationwide.
+- Draft-graded fourth-year seniors join juniors on the January "weighing the NFL Draft" list (ask them back). The rest decide when the portal's keep phase opens, and the news lists who's moving on. The player card has an Eligibility line. New clinic lesson "Five seasons to play five".
+- Save format unchanged (new fields default). In older saves every senior counts as a fourth-year senior, so some get an extra season.
+- Simplified: the free data doesn't say which seniors are already fifth-years, so 40% of the data pack's seniors are (picked by name).
+
+## Retirement and retired saves (December 2026)
+- Career tab, season review, carousel and offseason: announce a farewell season or retire between seasons (save version 19, `season/Retirement.kt`).
+- Retiring writes a career yearbook and moves the save into the Retired section on the title screen (`RetiredStore`, `retired/` folder). Yearbook tabs: Story, Seasons, Honors, Players, Rivals, Plays; save as a web page or back up the retired career.
+- Not built: per-season yearbooks inside the career yearbook (a separate thread), a coach name or photo, farewell-tour effects on the game itself (crowd, gifts are news only).
+
 ## Guided first week (December 2026)
 - **First-week tour**: opening New career for the first time starts short tips that walk a new player through picking a job, the week screen, practice, game plan, depth chart, locker room, game day (pick Full game), the first offensive or defensive call and the first result, ending after the first game. One tip per screen, shown as a card over the bottom of the screen; "Got it" or "Skip tour". On game day the clocks stop while a tip is open. Never shown in exhibitions, scenarios or Historic Moments.
 - Replay it from the top of the Coach's clinic. Tips are plain data in `FirstWeekGuide`; progress is phone-wide (`GuideProgress`), so no save-format change. The clinic's Welcome lesson mentions it.
@@ -124,7 +135,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Other teams opt out too**: every computer postseason team's opt-outs are rolled and taken out of its lineup; your opponent's are listed on Bowl prep.
 - **Bowl practices**: every postseason team gets 2 extra weeks of growth. You pick Develop the young players (freshmen and sophomores grow about twice as much, 2 game-plan keys), Balanced, or Game-plan the opponent (fresh legs, 4 keys, little growth).
 - **Bowl trip**: neutral-site bowls and playoff games bring two trip events in the locker room (curfew, team outing, media-day trash talk, the Rose Bowl steak night). A loose curfew can lead to a missed curfew; sending a player home keeps him out of the game.
-- Save version 19 (`Career.bowl`).
+- Save version 20 (`Career.bowl`).
 
 ## NFL draft and pro careers (December 2026)
 - **Juniors weighing the NFL** on the first offseason screen: projected round and board rank, "Ask him to stay" or "His decision" (deadline January 15). The NFL season's Super Bowl and your alumni's honors are shown there too.

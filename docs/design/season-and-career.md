@@ -128,6 +128,12 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - **College Football Hall of Fame**: the real rule that only first-team All-Americans qualify, chosen **3 seasons** after their college careers end (Daniel, Dec 5 2026; the real wait is 10), up to 6 a year. Your own coaching résumé is tracked against the real coaching standard (10 seasons as head coach, 100 games, .600).
 - Real history lives in the data folder (`history.json`: every Heisman winner since 1935 and the official FBS records), so it can be swapped with the rest of the real data.
 
+## Eligibility (five seasons to play five)
+- Follows the NCAA's age-based rule adopted June 23, 2026: every player gets five seasons to play five. No redshirts, no four-game limit, no medical hardship waivers; every season on a roster counts. (Daniel, Dec 7 2026: real 2026 rules only, no classic redshirt option.)
+- Classes run FR, SO, JR, SR, then a fifth season as a senior ("5th"). A fifth-year senior always leaves after the season.
+- After his fourth season a senior chooses: the NFL Draft, a fifth season, or moving on. Those with a draft grade decide with the juniors by January 15 (you can ask them back; passing on the draft means coming back). The rest decide when the portal's keep phase opens: about 85% of starters, 65% of second-stringers and 40% of deeper backups return. Computer teams use the same odds.
+- The free data doesn't say which listed seniors are already fifth-years, so a stable 40% of the data pack's seniors start as fifth-years. About half of senior transfers are graduate transfers in their fifth season.
+
 ## NFL draft and pro careers
 Daniel approved this in the Dec 2026 feature picks: draft night, realistic simulated NFL careers for former players, and retired pros coming back as coaches or donors.
 - **January**: the NFL season ends (Super Bowl, standings that set the draft order). Scouts grade every senior and junior in the country. Computer schools' juniors decide by where they're projected; yours wait for you until the January 15 deadline: ask him to stay (odds depend on his projection, team chemistry, your reputation, his morale and whether you're the head coach) or let him decide.
@@ -144,3 +150,12 @@ Daniel approved this in the Dec 2026 feature picks: draft night, realistic simul
 - [x] Offseason depth: **full calendar from the start** (Daniel, Dec 5 2026).
 - [x] Firing: **on, with a difficulty setting** (Daniel, Dec 5 2026).
 - [x] NFL draft night, simulated pro careers, alumni returning as coaches or donors (Daniel, Dec 5 2026).
+
+## Retirement and the career yearbook (December 2026)
+
+Daniel's call: retire when you choose, with an optional farewell season. No second career: retiring ends the save.
+
+- **Farewell season.** Announce it during the regular season (that season is your last) or at the season review / in the offseason (next season is). Not while fired. The team rallies (chemistry +6); recruits shy away from a lame duck (interest you build x0.7 as head coach, x0.85 as a coordinator); you can't be fired, get no job offers and no extension. Road games and rivalry games add farewell-tour moments; your last home game gets a send-off. After that season's review, the main button is "Retire".
+- **Retire now.** Allowed between seasons (season review or offseason), including instead of taking a new job after being fired.
+- **Yearbook.** Built at retirement (`Retirement.yearbook`): season-by-season, coaching stops, totals, your coaching awards and Rings of Honor, the College Football Hall of Fame verdict by the real coaching rule (10 seasons, 100 games, .600 as head coach), players you coached who were honored or drafted (with their NFL careers), records set on your watch, trophies, head-to-head records, the farewell tour and your starred plays. It is self-contained (copies of the teams it mentions), so data updates never change it.
+- **Retired section.** The save leaves the five slots for `retired/` (full final save + yearbook + summary). The title screen lists retired coaches; the yearbook can be saved as a web page or the whole retired career backed up to a file (restoring it puts it back in the Retired section).

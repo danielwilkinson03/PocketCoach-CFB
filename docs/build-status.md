@@ -7,7 +7,7 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Offseason position changes**: a Position changes button on every offseason step (until spring practice ends) and on player cards. Moves follow real football (corner to safety, safety to linebacker, receiver to corner, tight end to the line, and so on), each a natural move, good fit or big change. The preview shows day-one and fully learned overall, new potential, and where he'd land on the depth chart. Undo until spring ends.
 - **Learning curve**: moved players learn most of the new spot in spring practice (more with a matching spring focus) and the rest in the first weeks of the season. Winning a starting job makes a player happy; losing one makes him upset and likelier to transfer.
 - **Two-way players** (head coach only, one per roster, stars and rare athletes only): on both depth charts, wear down faster, get hurt more often.
-- New coach's clinic lesson "Position changes and two-way players". Save format version 20 (older saves load with nobody moved).
+- New coach's clinic lesson "Position changes and two-way players". Save format version 21 (older saves load with nobody moved).
 - Simplified: computer-run teams don't move players; a two-way player's second position grows at half speed and gets no in-season growth.
 
 ## Five seasons to play five (December 2026)
@@ -52,6 +52,12 @@ Update this file whenever a feature lands or a stub is replaced.
 - Save format version 14 (older saves load). A game left half-finished in an older build restarts from kickoff.
 - Simplified: computer-vs-computer games don't simulate crowd noise (only their scores), so atmosphere only changes your own games.
 
+## Rivalry week (December 2026)
+- **Countdown** on the Week screen all season: days to your next rivalry game, opening a rivalry page with the series (first meeting, streaks, biggest win, your record as a coach) and the **past meetings**: the last ten real games of each series before 2026 (ESPN, `fetch_rivalry_games.py`), then every game you play.
+- **Hate week** (the week of the game): a news story, a rivalry segment on Saturday Countdown with the recent results, and the press conference after your last game always asks about the rival (series streak, trophy). Storylines are built from the real series, last year's score, rankings, the conference race and your players from the rival's state.
+- **Your approach** (pick once, locked at kickoff): Embrace the hate (+1 game-day fire for your team; bigger hot-seat swing either way), Business as usual (no edge; a loss stings less), Bring back the legends (+4 chemistry now, recruits warm up). Save version 20.
+- New coach's clinic lesson "Rivalry week: the countdown and hate week".
+
 ## Coach contracts and buyouts (December 2026)
 - **Contracts** for every job: salary at real 2025 market rates, years, guaranteed money if fired, a buyout to leave. Career tab shows the deal and career earnings.
 - **Coaching carousel**: each offer shows its terms and who pays your buyout; negotiate once per offer (more money, more security, or both). Your school can offer an extension after a good season, before a deal runs out, or to counter a bigger school.
@@ -85,6 +91,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - Pause menu in a standalone game has Quit to menu.
 - **Historic Moments** (inspired by the 2 Minute Drill web game): 40 famous college finishes from 2005 to the January 2025 title game (among them the 2006 Rose Bowl, Statue of Liberty, App State at Michigan, Kick Six, 2nd and 26, Under the Lights, the Camback, the Game of the Century, The Spot, Dicker the Kicker, Rocky Block and the 2025 Orange Bowl), listed oldest first. Some are on offense, some on defense (stop the real drive), and some ask you to run out the clock with a lead. Each starts at the real snap (score, clock, ball, down and distance, timeouts) from ESPN's play-by-play, with the players who appear in the box score (stars hand-rated). After the final: what really happened, play by play.
 - **Call grades** in the last 6 minutes of Historic Moments and scenarios: the rest of the game is simulated 40 times for your call and for one play of every other concept; the grade (Great, Good, Risky, Costly) is the win chance you gave up versus the best option.
+- **Daily reminder** (optional, off by default): one phone notification a day at a time the player picks (15-minute steps or Morning/Noon/Evening/Night), only if today's Historic Moment hasn't been played. Names the live streak ("Keep your 4-day streak alive"). Tapping it opens today's moment. Android 13+ asks for notification permission when it's turned on; the alarm comes back after a restart, app update or time zone change. Settings on the title screen and the Career tab.
 - **Today's moment** on the title screen with a daily win streak (first try of the day counts).
 - Simplified: older box scores have no defensive stats, so most defenders and all offensive linemen are generated names around the real players. Positions are worked out from stats (a few fixed by hand). Team colors and logos are today's.
 - Known: Hold the lead is still the easiest scenario (on autopilot the computer comes back about 1 time in 12).

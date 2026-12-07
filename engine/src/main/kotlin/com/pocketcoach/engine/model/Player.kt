@@ -106,13 +106,13 @@ data class Player(
     val height: Int = 0,
     val weight: Int = 0,
     val jersey: Int = 0,
-    /** Technique points still to learn after an offseason position change (0 = knows his position). Save v20+. */
+    /** Technique points still to learn after an offseason position change (0 = knows his position). Save v21+. */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val learning: Int = 0,
-    /** The position he played before his latest position change, if any. Save v20+. */
+    /** The position he played before his latest position change, if any. Save v21+. */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val movedFrom: Position? = null,
-    /** A rare two-way player also plays this position on the other side of the ball. Save v20+. */
+    /** A rare two-way player also plays this position on the other side of the ball. Save v21+. */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val twoWay: Position? = null,
     /** A senior playing his fifth and last season (NCAA five-in-five rule, see [Eligibility]). */

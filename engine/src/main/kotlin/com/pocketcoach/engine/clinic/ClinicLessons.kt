@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, contracts, nflDraft, honors,
+            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, signingDay, facilities, media, career, contracts, nflDraft, honors,
         )
     }
 
@@ -1115,6 +1115,47 @@ object ClinicLessons {
         ),
     )
 
+    private val signingDay = ClinicLesson(
+        id = "signing_day", chapter = ClinicChapter.PROGRAM, title = "Signing Day",
+        summary = "The December early period, February's Signing Day, hats and flips.",
+        pages = listOf(
+            ClinicPage(
+                "Two signing days",
+                listOf(
+                    "Recruits sign on the real calendar. The early signing period opens the first Wednesday of December, the week of the conference title games. National Signing Day is the first Wednesday of February.",
+                    "Most of a class signs in December. Commits sign that morning. Top recruits with a clear favorite announce live. Anyone still torn waits until February.",
+                    "In February everyone left picks a school. Use the last push on the Signing Day screen (calls and visits) before you start the show.",
+                ),
+                Table(listOf(
+                    "Signed" to "A commit's paperwork comes in. He's yours.",
+                    "Live announcement" to "Hats of his finalists on the table. He puts one on.",
+                    "Flip" to "A commit signs somewhere else on the day.",
+                    "Still undecided" to "He waits for February (December only).",
+                )),
+            ),
+            ClinicPage(
+                "Flips and the ticker",
+                listOf(
+                    "A commitment isn't a signature. If a rival's interest has pulled close to or past yours, he can flip on signing day. Keep calling your commits through the season so their interest stays high.",
+                    "The ticker at the top of the show is the national class rankings, moving with every new commit and flip. Your rank and how far it moved today sit on the left.",
+                    "Watch the December show from the News panel on the week screen or from the Recruit tab. Tap Next for one moment, Next of yours to jump to your recruits, or skip to the end.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your commit's interest in you has slipped below a rival's. What can happen on signing day?",
+                listOf("Nothing, a commit is final", "He can flip and sign with the rival", "He has to wait until February"), 1,
+                "Commitments aren't binding. A rival who has pulled ahead can flip him on the day.",
+            ),
+            ClinicQuestion(
+                "When does the early signing period open?",
+                listOf("First Wednesday of December", "The day after the bowl games", "First Wednesday of February"), 0,
+                "It opens the first Wednesday of December, the week of the conference title games. February's day is for everyone left.",
+            ),
+        ),
+    )
+
     private val newsDesk = ClinicLesson(
         id = "news_desk", chapter = ClinicChapter.WEEK, title = "News and the preview show",
         summary = "Keep up with the rest of college football.",
@@ -1302,7 +1343,7 @@ object ClinicLessons {
                 Table(listOf(
                     "Coaching carousel" to "Firings and job offers. Stay or move.",
                     "Transfer portal" to "Keep your players, add transfers.",
-                    "Signing Day" to "Final recruiting battles, then the class is set.",
+                    "Signing Day" to "A last push, then the live Signing Day show sets the class.",
                     "Spring practice" to "Pick a growth focus and settle position battles.",
                     "NFL Draft" to "Watch your players get picked, then the new season starts.",
                 )),

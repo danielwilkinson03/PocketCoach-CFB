@@ -56,6 +56,9 @@ object SaveCodec {
         // 12 -> 13: coach contracts (salary, years, buyouts, extensions). "contracts" starts empty and the current
         // job's contract is built from the school and your reputation the first time it's used.
         { it },
+        // 13 -> 14: Signing Day shows (RecruitingState.shows). Starts empty; a save past this year's early signing
+        // period simply has no December show to watch, and February's show is built when Signing Day comes.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

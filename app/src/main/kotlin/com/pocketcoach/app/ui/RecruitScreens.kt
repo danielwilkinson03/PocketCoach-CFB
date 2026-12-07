@@ -122,6 +122,13 @@ fun RecruitTab(vm: AppViewModel, c: Career) {
             }
         }
         Hairline()
+        com.pocketcoach.engine.season.SigningDay.show(c, national = false)?.let { sd ->
+            PanelRow(
+                "Early Signing Day show", "${sd.yourSignees} signed with you · ${sd.dateLabel}",
+                status = if (sd.watched) "Replay" else "Watch", statusColor = if (sd.watched) Fo.Text2 else Fo.Gold, first = true,
+            ) { vm.go(Screen.SigningShow(national = false, back = Screen.Hub(com.pocketcoach.app.HubTab.RECRUIT))) }
+            Hairline()
+        }
         SubTabs(listOf(0 to "My board (${st.board.size})", 1 to "Find prospects", 2 to "NIL"), if (showBoard) 0 else 1) {
             when (it) { 0 -> showBoard = true; 1 -> showBoard = false; else -> vm.go(Screen.Nil) }
         }

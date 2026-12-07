@@ -61,6 +61,7 @@ sealed interface Screen {
     data object Facilities : Screen
     data class News(val back: Screen = Hub()) : Screen
     data class PreviewShow(val back: Screen = Hub()) : Screen
+    data class SigningShow(val national: Boolean, val back: Screen = Hub()) : Screen
     data object Press : Screen
     data object Storylines : Screen
     /** Your own drawn plays. */
@@ -224,6 +225,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Draft night: how many picks have been revealed, by draft year (survives a trip to the news). */
     val draftReveal = androidx.compose.runtime.mutableStateMapOf<Int, Int>()
+
+    /** How far into each Signing Day show you've watched ("season-national" -> moments shown). */
+    val signingReveal = androidx.compose.runtime.mutableStateMapOf<String, Int>()
 
     /** Shown on the title screen when a save slot can't be opened. */
     var loadError by mutableStateOf<String?>(null)

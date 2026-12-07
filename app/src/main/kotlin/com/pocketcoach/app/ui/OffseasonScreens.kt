@@ -257,18 +257,30 @@ private fun androidx.compose.foundation.layout.ColumnScope.PortalStep(vm: AppVie
 @Composable
 private fun androidx.compose.foundation.layout.ColumnScope.SigningStep(vm: AppViewModel, c: com.pocketcoach.engine.season.Career) {
     val st = Recruiting.state(c)
+    // Once the show has started, the step is the show; moving on goes to spring practice.
+    val show = com.pocketcoach.engine.season.SigningDay.show(c, national = true)
+    if (show != null) {
+        Text(show.dateLabel, style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(horizontal = 14.dp))
+        SigningShowBody(vm, c, show, doneLabel = "On to spring practice") { vm.offseasonNext() }
+        return
+    }
     val mine = st.prospects.filter { it.committedTo == c.userTeamId }.sortedByDescending { it.stars * 100 + it.trueOverall }
     val battles = st.board.mapNotNull { id -> st.prospects.firstOrNull { it.id == id } }.filter { it.committedTo == null && !it.signed }
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
         c.news.take(3).forEach { Text("• $it", style = FoType.small) }
-        SectionLabel("National Signing Day (first Wednesday of February)")
-        Text("Uncommitted prospects pick a school today. You have ${st.hoursLeft} hours for a last push: open a prospect to call or visit.", style = FoType.small)
+        SectionLabel("National Signing Day: ${com.pocketcoach.engine.season.SigningDay.dateLabel(com.pocketcoach.engine.season.SigningDay.nationalDate(c.season))}")
+        Text("Every uncommitted prospect picks a school today, most of them live on TV with a table of hats. Commits can still flip. You have ${st.hoursLeft} hours for a last push: open a prospect to call or visit.", style = FoType.small)
         Gap(6.dp)
         battles.forEach { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Offseason)) }; Gap(4.dp) }
         SectionLabel("Your class so far (${mine.count { !it.transfer }} recruits, ${mine.count { it.transfer }} transfers)")
         mine.forEach { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Offseason)) }; Gap(4.dp) }
     }
-    Box(Modifier.padding(14.dp)) { BigButton("Signing Day: reveal", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext() } }
+    Box(Modifier.padding(14.dp)) {
+        BigButton("Watch the Signing Day show", Modifier.fillMaxWidth(), gold = true) {
+            vm.update { Recruiting.signingDay(it) }
+            vm.markAction()
+        }
+    }
 }
 
 @Composable

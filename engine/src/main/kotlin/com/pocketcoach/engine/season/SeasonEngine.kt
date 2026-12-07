@@ -334,8 +334,8 @@ object SeasonEngine {
             Recruiting.weekly(c)
             // Early signing period: the week of the conference title games (early December).
             if (c.phase == SeasonPhase.CONF_CHAMP) {
-                val signed = Recruiting.earlySigning(c)
-                if (signed.isNotEmpty()) c.news.add(0, "Early signing day: ${plural(signed.size, "recruit")} signed with you.")
+                Recruiting.earlySigning(c)
+                SigningDay.show(c, national = false)?.let { c.news.add(0, SigningDay.summary(c, it) + " Watch the show from the week screen.") }
             }
         }
         c.week++
@@ -579,8 +579,9 @@ object SeasonEngine {
                 c.offseasonStep = OffseasonStep.SIGNING
             }
             OffseasonStep.SIGNING -> {
-                val signed = Recruiting.signingDay(c)
-                c.news.add(0, "Signing Day: your class has ${plural(Recruiting.incoming(c).count { !it.transfer }, "recruit")} (No. ${Recruiting.classRank(c)} nationally); ${signed.size} signed today.")
+                Recruiting.signingDay(c)
+                val today = SigningDay.show(c, national = true)?.yourSignees ?: 0
+                c.news.add(0, "Signing Day: your class has ${plural(Recruiting.incoming(c).count { !it.transfer }, "recruit")} (No. ${Recruiting.classRank(c)} nationally); $today signed today.")
                 c.offseasonStep = OffseasonStep.SPRING
             }
             OffseasonStep.SPRING -> {

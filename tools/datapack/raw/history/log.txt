@@ -1,5 +1,5 @@
-  retry 1 Oklahoma State Texas Tech football rivalry: HTTP Error 429: Too Many Requests; waiting 41s
-  retry 1 Penn State–Syracuse football rivalry: HTTP Error 429: Too Many Requests; waiting 45s
+  retry 1 Oklahoma State Texas Tech football rivalry: HTTP Error 429: Too Many Requests; waiting 47s
+  retry 1 Boston College–Virginia Tech football rivalry: HTTP Error 429: Too Many Requests; waiting 46s
   MISSING 'BYU–Hawaii football rivalry'
   MISSING 'Oklahoma State–Texas Tech football rivalry'
   MISSING 'Boston College–Syracuse football rivalry'

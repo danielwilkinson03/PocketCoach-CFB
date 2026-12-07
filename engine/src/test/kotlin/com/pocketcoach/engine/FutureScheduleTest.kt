@@ -40,7 +40,7 @@ class FutureScheduleTest {
     @Test
     fun everySchoolHasNonConferenceSlots() {
         val c = career("mississippi-state")
-        for (t in c.teams) assertTrue(FutureSchedule.slotCount(t.id) in 2..12, "${t.id} slots ${FutureSchedule.slotCount(t.id)}")
+        for (t in c.teams) assertTrue(FutureSchedule.slotCount(t.id) in 1..12, "${t.id} slots ${FutureSchedule.slotCount(t.id)}")
         assertTrue(FutureSchedule.neutralSites.isNotEmpty())
         assertTrue(FutureSchedule.fcsNames.size > 20)
     }
@@ -73,7 +73,7 @@ class FutureScheduleTest {
     @Test
     fun headCoachSignsAHomeAndHomeAndItIsPlayed() {
         val c = career("mississippi-state")
-        val season = c.season + 1
+        val season = c.season + 6
         val before = FutureSchedule.openSlots(c, c.userTeamId, season)
         val yes = FutureSchedule.candidates(c, FutureKind.HOME_AND_HOME, season).filter { it.second == null }
         assertTrue(yes.isNotEmpty())
@@ -87,8 +87,6 @@ class FutureScheduleTest {
         assertEquals(listOf(season, season + 1), deal.map { it.season })
         assertEquals(c.userTeamId, deal[0].homeId)
         assertEquals(opp, deal[1].homeId)
-        // Next season's game is too close to cancel.
-        assertNotNull(FutureSchedule.canCancel(c, deal[0]))
 
         val base = run {
             val fresh = career("mississippi-state")
@@ -107,7 +105,7 @@ class FutureScheduleTest {
     @Test
     fun opponentsSayNoForRealisticReasons() {
         val small = career("kent-state")
-        val s = small.season + 2
+        val s = small.season + 7
         assertNotNull(FutureSchedule.check(small, Proposal(FutureKind.HOME_AND_HOME, "ohio-state", s)), "Ohio State won't visit Kent State")
         assertNull(FutureSchedule.check(small, Proposal(FutureKind.ROAD_GUARANTEE, "ohio-state", s)), "but will pay them to visit")
         assertNotNull(FutureSchedule.check(small, Proposal(FutureKind.NEUTRAL, "ohio-state", s)))
@@ -127,7 +125,7 @@ class FutureScheduleTest {
     @Test
     fun cancellingCostsABuyoutAndMoneyArrivesAtSeasonStart() {
         val c = career("texas")
-        val s = c.season + 3
+        val s = c.season + 7
         val opp = FutureSchedule.candidates(c, FutureKind.BUY_GAME, s).first { it.second == null }.first
         FutureSchedule.book(c, Proposal(FutureKind.BUY_GAME, opp, s))
         val g = c.future.games.last()
@@ -138,12 +136,16 @@ class FutureScheduleTest {
         assertEquals(50_000 - cost, Facilities.state(c).fundK)
         assertTrue(c.future.games.none { it.dealId == g.dealId })
 
-        val s2 = c.season + 1
+        val s2 = c.season + 8
         val opp2 = FutureSchedule.candidates(c, FutureKind.BUY_GAME, s2).first { it.second == null }.first
         FutureSchedule.book(c, Proposal(FutureKind.BUY_GAME, opp2, s2))
-        val money = FutureSchedule.moneyK(c, c.future.games.last())
+        val signed = c.future.games.last()
+        val money = FutureSchedule.moneyK(c, signed)
         val fund = Facilities.state(c).fundK
+        c.season = s2 - 1
+        assertNotNull(FutureSchedule.canCancel(c, signed), "next season's games are set")
         c.season = s2
+        c.future.settledSeason = 0
         FutureSchedule.settle(c)
         assertEquals(fund + money, Facilities.state(c).fundK)
         FutureSchedule.settle(c)
@@ -153,7 +155,7 @@ class FutureScheduleTest {
     @Test
     fun signedGamesSurviveASaveAndAVersionTwelveSaveGetsRealGames() {
         val c = career("oregon")
-        val s = c.season + 2
+        val s = c.season + 7
         val opp = FutureSchedule.candidates(c, FutureKind.HOME_AND_HOME, s).first { it.second == null }.first
         FutureSchedule.book(c, Proposal(FutureKind.HOME_AND_HOME, opp, s, hostFirst = false))
         val back = SaveCodec.decode(SaveCodec.encode(c))

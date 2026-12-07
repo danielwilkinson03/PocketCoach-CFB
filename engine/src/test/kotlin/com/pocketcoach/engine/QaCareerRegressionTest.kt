@@ -156,8 +156,10 @@ class QaCareerRegressionTest {
         assertTrue(c.roster.size >= 75, "a full roster (${c.roster.size})")
         assertTrue(c.roster.count { it.year == ClassYear.FR } < c.roster.size / 2, "not a team of freshmen")
         assertEquals(seen.map { it.name to it.overall }, c.roster.map { it.name to it.overall }, "the roster you saw on the field")
-        // The school's legacy pros played the NFL season that just ended.
-        assertTrue(c.pros.players.any { it.legacy && it.school == "michigan" && it.draftYear == c.season && it.games > 0 }, "new school's history is up to date")
+        // The school's legacy pros played the NFL season that just ended: someone has more games than they could have
+        // played without it (17 a season). Any recent class works, since one class can be a single pick who never played.
+        assertTrue(c.pros.players.any { it.legacy && it.school == "michigan" && it.games > 17 * (c.season - it.draftYear) }, "new school's history is up to date: " +
+            c.pros.players.filter { it.legacy && it.school == "michigan" }.groupBy { it.draftYear }.mapValues { (_, v) -> v.map { it.games } } + " season ${c.season}")
         while (c.offseasonStep != OffseasonStep.DRAFT) SeasonEngine.advanceOffseason(c)
         val proIds = Pros.declaredJuniorIds(c)
         assertTrue(c.roster.none { it.id in proIds }, "declared juniors left after spring")

@@ -22,6 +22,7 @@ import com.pocketcoach.app.ui.Panel
 import com.pocketcoach.app.ui.PocketCoachTheme
 import com.pocketcoach.app.ui.RankingsTab
 import com.pocketcoach.app.ui.ScheduleTab
+import com.pocketcoach.app.ui.SummerContent
 import com.pocketcoach.app.ui.TrendChart
 import com.pocketcoach.app.ui.WeekTab
 import com.pocketcoach.app.ui.AppTheme
@@ -80,6 +81,15 @@ class FrontOfficeScreenshotTest {
     fun weekHub() {
         val c = career()
         paparazzi.snapshot { Studio(c) { HubShell(c, HubTab.WEEK, act, 0) { WeekTab(c, act, 0) } } }
+    }
+
+    /** Summer conditioning, with the offensive line pushed on strength work. */
+    @Test
+    fun summerConditioning() {
+        val c = career()
+        com.pocketcoach.engine.season.Conditioning.setChoice(c, com.pocketcoach.engine.model.PositionGroup.OL,
+            com.pocketcoach.engine.season.SummerChoice(com.pocketcoach.engine.season.SummerFocus.STRENGTH, com.pocketcoach.engine.season.SummerLoad.PUSH))
+        paparazzi.snapshot { Studio(c) { Column(Modifier.fillMaxSize()) { SummerContent(c, 0, {}, {}) } } }
     }
 
     @Test

@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, nilPortal, facilities, media, career, contracts, nflDraft, honors,
+            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, nilPortal, facilities, summerConditioning, media, career, contracts, nflDraft, honors,
         )
     }
 
@@ -1281,6 +1281,44 @@ object ClinicLessons {
         ),
     )
 
+    private val summerConditioning = ClinicLesson(
+        id = "summer_conditioning", chapter = ClinicChapter.PROGRAM, title = "Summer conditioning",
+        summary = "Speed, size, endurance or recovery for each position group.",
+        pages = listOf(
+            ClinicPage(
+                "After the draft, before fall camp",
+                listOf(
+                    "In June and July players lift and run with the strength staff. Every school does it, and normal summer growth is already part of each player's yearly development.",
+                    "On the Summer conditioning screen you pick a focus for each position group. Each focus moves real ratings, and most of them cost something too.",
+                    "As head coach you set every group. As OC you set the offense, as DC the defense; the strength staff pick for the rest.",
+                ),
+                Table(com.pocketcoach.engine.season.SummerFocus.entries.map { it.label to it.blurb }),
+            ),
+            ClinicPage(
+                "How big the changes are",
+                listOf(
+                    "Small on purpose: a focus that fits the position adds about 1 overall on average. Speed work for receivers and corners, strength work for linemen. Speed work for linemen can cost overall.",
+                    "Freshmen change the most in their first college weight program, seniors the least. A better weight room makes every change a bit bigger.",
+                    "Summer work never lifts a player past his potential, but stamina and durability can still go up.",
+                    "Stamina matters late in games: tired players lose a step. Durability (the injury rating) lowers the chance of getting hurt in practice and games all season.",
+                    "Push it makes the changes about 50% bigger, but some players get hurt in workouts and miss the first weeks of the season. Recovery never causes injuries.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your offensive line is a step slow but strong. You need them to win at the point of attack. What fits best?",
+                listOf("Speed and agility", "Strength and size", "Recovery and mobility"), 1,
+                "Offensive line ratings lean on blocking and strength. Speed work costs strength, so it can lower a lineman's overall.",
+            ),
+            ClinicQuestion(
+                "What does Push it add?",
+                listOf("Bigger changes with a chance of summer injuries", "Bigger changes with no downside", "Nothing for freshmen"), 0,
+                "Pushing makes changes about 50% bigger, but some players get hurt and miss early-season games.",
+            ),
+        ),
+    )
+
     private val facilities = ClinicLesson(
         id = "facilities", chapter = ClinicChapter.PROGRAM, title = "Facilities",
         summary = "Five buildings that quietly win games.", forRole = "HC",
@@ -1359,7 +1397,8 @@ object ClinicLessons {
                     "Transfer portal" to "Keep your players, add transfers.",
                     "Signing Day" to "Final recruiting battles, then the class is set.",
                     "Spring practice" to "Pick a growth focus and settle position battles.",
-                    "NFL Draft" to "Watch your players get picked, then the new season starts.",
+                    "NFL Draft" to "Watch your players get picked.",
+                    "Summer conditioning" to "Pick a strength focus for each position group, then the new season starts.",
                 )),
             ),
             ClinicPage(

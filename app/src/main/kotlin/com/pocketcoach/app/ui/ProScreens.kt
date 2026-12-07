@@ -80,7 +80,7 @@ fun ColumnScope.DraftStep(vm: AppViewModel, c: Career) {
     val draft = c.pros.drafts.lastOrNull { it.year == c.season + 1 }
     if (draft == null) {
         Box(Modifier.weight(1f).padding(14.dp)) { Text("The draft is being set up.", style = FoType.body) }
-        Box(Modifier.padding(14.dp)) { BigButton("Start the ${c.season + 1} season", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext() } }
+        Box(Modifier.padding(14.dp)) { BigButton("On to summer conditioning", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext() } }
         return
     }
     val picks = draft.picks.sortedBy { it.pick }
@@ -147,8 +147,8 @@ fun ColumnScope.DraftStep(vm: AppViewModel, c: Career) {
         }
     }
     Box(Modifier.padding(14.dp)) {
-        BigButton(if (done) "Start the ${c.season + 1} season" else "Finish the draft", Modifier.fillMaxWidth(), gold = done) {
-            // Revealing the last picks turns this into "Start the season" under the same finger: a quick second tap is dropped.
+        BigButton(if (done) "On to summer conditioning" else "Finish the draft", Modifier.fillMaxWidth(), gold = done) {
+            // Revealing the last picks turns this into "On to summer conditioning" under the same finger: a quick second tap is dropped.
             if (done) vm.offseasonNext() else { reveal(picks.size); vm.markAction() }
         }
     }

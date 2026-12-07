@@ -59,6 +59,9 @@ object SaveCodec {
         // 13 -> 14: big-game atmosphere (homecoming, color-outs, the pregame show's campus each week). Starts empty
         // and is filled in the first time a week is looked at.
         { it },
+        // 14 -> 15: conference realignment ("realignment" starts empty, the setting defaults to Realistic). Real
+        // announced moves are added the first time the save is used; nothing changes until the next season starts.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

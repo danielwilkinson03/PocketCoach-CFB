@@ -659,6 +659,15 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             KeyValue("Your career trophy wins", "${st.trophyCase.size}")
             Text("Tap for the trophy case, rivalry series records, streaks and program history.", style = FoType.small.copy(color = Fo.Muted))
         }
+        SectionLabel("Conferences")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Conferences) }) {
+            val invite = com.pocketcoach.engine.season.Realignment.userInvite(c)
+            val coming = com.pocketcoach.engine.season.Realignment.pending(c).count { it.status == com.pocketcoach.engine.season.MoveStatus.PENDING }
+            if (invite != null) Text("The ${invite.to} wants ${c.userTeam.school} in ${invite.season}", style = FoType.bodyStrong.copy(color = Fo.Gold))
+            KeyValue("Your league", c.userTeam.conference)
+            KeyValue("Moves announced", "$coming")
+            Text("Tap for realignment: coming moves (veto any of them), every league's lineup and the setting.", style = FoType.small.copy(color = Fo.Muted))
+        }
         SectionLabel("Settings")
         PcCard(Modifier.fillMaxWidth()) {
             ToggleRow("Staff advice during games", c.settings.advice) { on -> vm.update { it.settings.advice = on } }

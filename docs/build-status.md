@@ -3,6 +3,13 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Conference realignment (December 2026)
+- **Real moves on time**: James Madison leaves the Sun Belt for the American in 2027 (agreed in real life, `datapack/realignment.json`).
+- **Leagues keep reshaping over long careers**: money-driven invites (league payout, school brand, program standing, recent winning, distance to the league's footprint), backfills from the level below, at most 3 made-up moves a year. Notre Dame and the service academies stay put.
+- **Your veto**: Career > Conferences lists coming moves with Veto / Allow, shows an invite to your own school as Accept / Decline, each league's lineup and payout, past moves, and a Realistic / Real moves only / Off setting.
+- League schedules are redrawn for leagues that changed (rivalries kept as non-conference games), Sun Belt divisions stay even, and a moving school's NIL pool drifts toward its new league. News stories for every announcement and move. Clinic lesson "Conference realignment". Save version 15.
+- Simplified: no new conferences are founded and no FCS schools move up; payouts are fixed rough figures.
+
 ## Big-game atmosphere (December 2026)
 - **Saturday Countdown goes on the road**: every week the show broadcasts live from the biggest game's campus, announced in the news. The preview show opens with a "Live from ..." segment with fan signs and a guest picker (a real Heisman winner from that school).
 - **Prime time**: the show's game is moved to a night kickoff when both teams are ranked or it's a rivalry.

@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, nilPortal, facilities, media, career, contracts, nflDraft, honors,
+            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, nilPortal, facilities, media, career, contracts, realignment, nflDraft, honors,
         )
     }
 
@@ -1507,6 +1507,36 @@ object ClinicLessons {
                 "Who can be voted into the Hall of Fame?",
                 listOf("Any senior", "First-team All-Americans", "Only Heisman winners"), 1,
                 "Like the real Hall, only first-team All-Americans qualify, three seasons after their careers end.",
+            ),
+        ),
+    )
+
+    private val realignment = ClinicLesson(
+        id = "realignment", chapter = ClinicChapter.PROGRAM, title = "Conference realignment",
+        summary = "Schools change leagues over the years, and you can veto any move.",
+        pages = listOf(
+            ClinicPage(
+                "Why schools move",
+                listOf(
+                    "Leagues are not fixed. Moves agreed in real life happen on time: James Madison leaves the Sun Belt for the American in 2027.",
+                    "After that, leagues keep reshaping the way they do in real life. Money drives it: an SEC or Big Ten school gets about $70 million a year from its league, a Sun Belt school about $4 million.",
+                    "A league with room invites the most valuable school it can reach: a big brand, a strong program and recent winning, close to its footprint. The school says yes only when the money is much better. A league that loses a school backfills from the level below.",
+                ),
+            ),
+            ClinicPage(
+                "What changes and your veto",
+                listOf(
+                    "Moves are announced at the end of a season and happen one season later (two when a Power 4 league is involved). The new season's league schedule is redrawn around them, and named rivalries carry on as non-conference games.",
+                    "A school that moves up gets a bigger NIL pool, and recruits who care about playing in a power league notice.",
+                    "Open Career > Conferences to see coming moves, every league's lineup and its payout. Veto any move before it happens, accept or turn down an invite to your own school, or switch realignment to Real moves only or Off.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "What mostly decides whether a school accepts an invite?",
+                listOf("The weather", "Much more league money", "A coin flip"), 1,
+                "Like real life, schools move for money: they only accept when the new league pays a lot more.",
             ),
         ),
     )

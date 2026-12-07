@@ -179,6 +179,8 @@ class Settings(
     var simStopRecruit: Boolean = true,
     var simStopBigGame: Boolean = true,
     var simStopLocker: Boolean = true,
+    /** Conference realignment over the years (save version 15+): realistic, real moves only, or off. */
+    var realignment: RealignMode = RealignMode.REALISTIC,
 )
 
 /** The whole saved game. Mutable; the app bumps a version counter after changes. */
@@ -192,7 +194,8 @@ class Career(
     var role: Role,
     val difficulty: Difficulty,
     /** Copy of the data pack's teams, so later data updates never break a save. */
-    val teamInfo: List<TeamInfo>,
+    /** Conference changes (realignment) update a school's entry here. */
+    var teamInfo: List<TeamInfo>,
     val conferences: List<String>,
     var teams: MutableList<TeamSeason>,
     var schedule: MutableList<ScheduledGame>,
@@ -261,6 +264,8 @@ class Career(
     var contracts: ContractState = ContractState(),
     /** Homecoming, color-out and pregame-show picks for this season (save version 14+). */
     var atmosphere: AtmosphereState = AtmosphereState(),
+    /** Conference realignment: moves announced, done and vetoed (save version 15+). */
+    var realignment: RealignmentState = RealignmentState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -274,7 +279,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 14
+        const val CURRENT_SAVE_VERSION = 15
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

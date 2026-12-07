@@ -94,8 +94,15 @@ object TieBreakers {
     fun rules(conference: String): ConferenceRules = pack.conferences.firstOrNull { it.conference == conference } ?: ConferenceRules(conference)
     fun playoffRules(): PlayoffRules = pack.playoff
 
+    /** A league's rules with its divisions matched to this career's members (after realignment). */
+    fun rules(c: Career, conference: String): ConferenceRules {
+        val r = rules(conference)
+        if (r.divisions.isEmpty()) return r
+        return ConferenceRules(r.conference, r.source, r.twoTeam, r.multiTeam, r.unevenGamesJoinTie, Realignment.divisions(c, conference, r.divisions))
+    }
+
     fun standings(c: Career, conference: String): Standings {
-        val rules = rules(conference)
+        val rules = rules(c, conference)
         val teams = c.teams.filter { c.info(it.id).conference == conference }
         val ctx = Ctx(c, rules, teams)
         if (rules.divisions.isEmpty()) return Standings(ctx.rank(teams), ctx.splits, emptyMap())

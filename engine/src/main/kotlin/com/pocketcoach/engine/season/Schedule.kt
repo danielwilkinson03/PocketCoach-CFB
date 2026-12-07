@@ -1,6 +1,7 @@
 package com.pocketcoach.engine.season
 
 import com.pocketcoach.engine.data.DataPackLoader
+import com.pocketcoach.engine.model.PackSchedule
 import kotlin.random.Random
 
 /**
@@ -39,8 +40,93 @@ object Schedule {
                 venue = venue, city = city, date = date, fcsName = g.fcsName, rivalry = Rivalries.nameFor(h, a),
             )
         }
-        return games
+        return realign(c, games, pack, rng)
     }
+
+    /**
+     * After conference realignment the real schedule's league games no longer fit. For every league that gained or
+     * lost a school, its league games are dropped (named rivalries stay on as non-conference games) and a new
+     * league slate is drawn in the weeks those schools now have open: each school gets its league's number of
+     * conference games where the calendar allows, against teams it has not already played, home and away evened out.
+     * Schools left short of 12 games fill an open early week with an FCS home game, the way real schedules do.
+     */
+    fun realign(c: Career, games: MutableList<ScheduledGame>, pack: PackSchedule, rng: Random): MutableList<ScheduledGame> {
+        val packConf = DataPackLoader.load().teams.associate { it.id to it.conference }
+        val confOf = { id: String -> if (id == "fcs") "" else c.info(id).conference }
+        val changed = c.teams.map { it.id }.filter { packConf[it] != null && packConf[it] != confOf(it) }
+        if (changed.isEmpty()) return games
+        val leagues = (changed.map { confOf(it) } + changed.mapNotNull { packConf[it] }).filter { it != "Independent" }.toSet()
+        val affected = c.teams.map { it.id }.filter { confOf(it) in leagues || it in changed }.toSet()
+        val out = mutableListOf<ScheduledGame>()
+        for (g in games) {
+            val inLeague = g.label.isEmpty() && (g.homeId in affected || g.awayId in affected)
+            val same = g.homeId != "fcs" && g.awayId != "fcs" && confOf(g.homeId) == confOf(g.awayId) && confOf(g.homeId) != "Independent"
+            val mover = g.homeId in changed || g.awayId in changed
+            when {
+                !inLeague -> out += g
+                g.conference && g.rivalry.isEmpty() && g.week <= pack.regularWeeks -> {} // dropped: redrawn below
+                // A mover's non-conference game against its new league becomes a league game; a rivalry kept
+                // across leagues becomes non-conference; other non-conference games (Army-Navy) stay as they were.
+                else -> out += copyAs(g, conference = if (mover) same else g.conference && same)
+            }
+        }
+        val confGames = DataPackLoader.load().conferences.associate { it.name to it.confGames }
+        val busy = mutableMapOf<String, MutableSet<Int>>()
+        val met = mutableMapOf<String, MutableSet<String>>()
+        val homes = mutableMapOf<String, Int>()
+        val need = mutableMapOf<String, Int>()
+        for (g in out) for (id in listOf(g.homeId, g.awayId)) {
+            busy.getOrPut(id) { mutableSetOf() } += g.week
+            met.getOrPut(id) { mutableSetOf() } += g.opponentOf(id)
+        }
+        out.forEach { homes[it.homeId] = (homes[it.homeId] ?: 0) + 1 }
+        for (id in affected) {
+            val league = (confGames[confOf(id)] ?: 8) - out.count { it.conference && it.involves(id) }
+            val room = FULL_SEASON_GAMES - out.count { it.involves(id) && it.label.isEmpty() && it.week <= pack.regularWeeks }
+            need[id] = minOf(league, room)
+        }
+        // League games fill the calendar from the last week back, so the races are decided late.
+        for (week in pack.regularWeeks downTo 1) {
+            for (league in leagues.sorted()) {
+                val open = affected.filter { confOf(it) == league && week !in busy[it].orEmpty() && (need[it] ?: 0) > 0 }
+                    .shuffled(rng).sortedByDescending { need[it] ?: 0 }.toMutableList()
+                while (open.size >= 2) {
+                    val a = open.removeAt(0)
+                    val b = open.firstOrNull { it !in met[a].orEmpty() } ?: continue
+                    open.remove(b)
+                    val aHome = (homes[a] ?: 0) <= (homes[b] ?: 0)
+                    val home = if (aHome) a else b
+                    val away = if (aHome) b else a
+                    out += ScheduledGame(week, home, away, conference = true, date = dateFor(games, week), rivalry = Rivalries.nameFor(home, away))
+                    homes[home] = (homes[home] ?: 0) + 1
+                    for (id in listOf(a, b)) { busy.getOrPut(id) { mutableSetOf() } += week; need[id] = (need[id] ?: 0) - 1 }
+                    met.getOrPut(a) { mutableSetOf() } += b; met.getOrPut(b) { mutableSetOf() } += a
+                }
+            }
+        }
+        for (id in affected) {
+            var count = out.count { it.involves(id) && it.label.isEmpty() }
+            for (week in 1..pack.regularWeeks) {
+                if (count >= FULL_SEASON_GAMES) break
+                if (week in busy[id].orEmpty()) continue
+                out += ScheduledGame(week, id, "fcs", conference = false, date = dateFor(games, week))
+                busy.getOrPut(id) { mutableSetOf() } += week
+                count++
+            }
+        }
+        return out.sortedWith(compareBy({ it.week }, { it.homeId })).toMutableList()
+    }
+
+    /** Regular-season games a school plays (12 in the real calendar). */
+    const val FULL_SEASON_GAMES = 12
+
+    private fun copyAs(g: ScheduledGame, conference: Boolean) = ScheduledGame(
+        g.week, g.homeId, g.awayId, conference, g.label, g.neutral, g.homeScore, g.awayScore, g.venue, g.city, g.date, g.fcsName, g.rivalry,
+    )
+
+    /** The Saturday of a week, from any real game that week. */
+    private fun dateFor(games: List<ScheduledGame>, week: Int): String =
+        games.filter { it.week == week && it.date.length >= 10 }.groupingBy { it.date.substring(0, 10) }.eachCount().maxByOrNull { it.value }?.key ?: ""
 
     /** Same week of the calendar in a later year (football Saturdays drift about a day per year). */
     fun shiftDate(date: String, years: Int): String {

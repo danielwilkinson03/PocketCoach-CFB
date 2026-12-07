@@ -88,6 +88,13 @@ class FrontOfficeScreenshotTest {
         paparazzi.snapshot { Studio(c) { DepthChartContent(c, act, Position.OL) } }
     }
 
+    /** Conferences: James Madison's real move to the American waiting, with Accept / Veto. */
+    @Test
+    fun conferences() {
+        val c = SeasonEngine.newCareer(DataPackLoader.load(), CareerMode.PICK_ANY, "james-madison", Role.HC, Difficulty.NORMAL, 42)
+        paparazzi.snapshot { Studio(c) { com.pocketcoach.app.ui.ConferencesContent(c, onBack = {}, update = {}) } }
+    }
+
     @Test
     fun schedule() {
         val c = career()

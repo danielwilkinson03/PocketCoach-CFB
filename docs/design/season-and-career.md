@@ -107,6 +107,15 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - **2026 playoff bids**: Power 4 champions, the highest-ranked Group of Six team (champion or not), Notre Dame if top 12, then at-large; straight seeding.
 - Teams that miss the playoff but have 6+ wins go to bowls.
 
+## Conference realignment
+Daniel (Dec 7 2026): "keep it realistic, allow option to veto realignment."
+- **Real moves first**: moves agreed in real life (`datapack/realignment.json`) happen on time. Today that is James Madison, Sun Belt to the American, in 2027.
+- **Simulated moves after that, driven by money, value and geography**. Each league has a rough yearly payout per school (SEC/Big Ten about $70M, Big 12/ACC about $44M, the rest $1.5M-$9M) and a size it grows to and backfills up to. Each year a league with room may invite the most valuable school it can reach (brand, program standing, this season's winning) within its footprint (power leagues reach 2,000 miles, others 1,100). The school accepts only for at least 1.4 times the money. A league below its size backfills from the level below (60% a year). At most 3 made-up moves a year, one departure per league per year, a league never drops below 8 (or one under its size), and Notre Dame and the service academies never move. Over 30-year test careers that is about one move every 2 years, with a few schools reaching the Power 4.
+- **Timing**: announced at the end of a season, effective the next season (two seasons ahead when a Power 4 league is involved). A school that moves gets its NIL pool moved halfway toward its new league's.
+- **Veto**: Career > Conferences lists every coming move with a Veto / Allow button; an invite to your own school shows as Accept / Decline. A setting picks Realistic, Real moves only, or Off.
+- **Schedules**: for every league that gained or lost a school, the real schedule's league games are dropped and a new league slate is drawn in the open weeks (latest weeks first, no rematches, home/away evened). Named rivalries carry on as non-conference games; schools left short of 12 games add an FCS home game.
+- **Divisions** (Sun Belt): schools that left drop out, newcomers join the nearest division, and the two sides are evened to within one school.
+
 ## Dynasty
 - Unlimited seasons. Players graduate, leave for the pros or transfer; new recruits arrive.
 - Career history screen: record by year, titles, jobs held, players sent to the pros.

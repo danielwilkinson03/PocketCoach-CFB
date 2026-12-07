@@ -257,6 +257,8 @@ class Career(
     var topPlaysLabel: String = "",
     /** Awards, record books, Rings of Honor and the Hall of Fame (save version 12+). */
     var honors: HonorsState = HonorsState(),
+    /** The rulebook games are played under, the rules committee's proposal and past changes. Older saves: the real 2026 rules. */
+    var rulebook: Rulebook = Rulebook(),
     /** Your contract, career earnings and any extension on the table (save version 13+; built on first use). */
     var contracts: ContractState = ContractState(),
     /** Homecoming, color-out and pregame-show picks for this season (save version 14+). */
@@ -311,4 +313,6 @@ class LiveGameLog(
     val teams: Int = 1,
     /** Your uniform set for this game (index into the school's sets; -1 = the usual one). Save version 15+. */
     val uniform: Int = -1,
+    /** The rulebook at kickoff, so a rule change can never alter a saved game's replay. Null in older saves: the real 2026 rules. */
+    val gameRules: com.pocketcoach.engine.sim.GameRules? = null,
 )

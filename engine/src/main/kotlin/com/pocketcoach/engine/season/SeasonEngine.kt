@@ -173,7 +173,7 @@ object SeasonEngine {
     }
 
     /** Build the setup for this week's game for the user. */
-    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays, separateAnimRng: Boolean = true, uniform: Int = -1): GameSetup {
+    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays, separateAnimRng: Boolean = true, rules: com.pocketcoach.engine.sim.GameRules = c.rulebook.rules, uniform: Int = -1): GameSetup {
         val game = c.userGameThisWeek() ?: error("No game this week")
         val userHome = game.homeId == c.userTeamId
         val me = userGameTeam(c, c.prep.gamePlan)
@@ -202,6 +202,7 @@ object SeasonEngine {
             customPlays = playbook,
             separateAnimRng = separateAnimRng,
             uniforms = UniformDay.matchup(c, game, uniform),
+            rules = rules,
         )
     }
 
@@ -219,7 +220,7 @@ object SeasonEngine {
         val game = c.userGameThisWeek()!!
         val mine = if (game.homeId == c.userTeamId) setup.uniforms!!.home else setup.uniforms!!.away
         UniformDay.recordWorn(c, game, mine)
-        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION, playbook = c.customPlays, separateAnimRng = true, teams = TEAM_RULES, uniform = mine.index)
+        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION, playbook = c.customPlays, separateAnimRng = true, teams = TEAM_RULES, uniform = mine.index, gameRules = c.rulebook.rules)
         return sim
     }
 
@@ -228,7 +229,7 @@ object SeasonEngine {
         val log = c.liveGame ?: return null
         if (log.season != c.season || log.week != c.week || c.userGameThisWeek() == null) { c.liveGame = null; return null }
         if (log.rules != GameSim.RULES_VERSION || log.teams != TEAM_RULES) { c.liveGame = null; return null }
-        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays, log.separateAnimRng, log.uniform), log.actions) }.getOrNull()
+        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays, log.separateAnimRng, log.gameRules ?: com.pocketcoach.engine.sim.GameRules(), log.uniform), log.actions) }.getOrNull()
     }
 
     /** Copy the game's inputs into the save (call after each snap, before autosaving). */
@@ -560,6 +561,8 @@ object SeasonEngine {
         c.phase = SeasonPhase.OFFSEASON
         c.offseasonStep = OffseasonStep.PORTAL_KEEP
         Recruiting.openKeepPhase(c)
+        // The rules committee meets in February: maybe a rule change for next season, which you can veto.
+        RulesCommittee.meet(c)
     }
 
     /** Move to the next offseason step, letting staff make any decision you skipped. */
@@ -647,6 +650,8 @@ object SeasonEngine {
         Pros.finishDraft(c)
         // New season, new roster: last year's film still counts, but less.
         c.userFilm = c.userFilm?.faded(0.5)
+        // The committee's proposal becomes a rule (unless you vetoed it).
+        RulesCommittee.enact(c)
         c.season++
         startSeason(c)
     }

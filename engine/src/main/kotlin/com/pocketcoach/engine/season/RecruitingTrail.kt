@@ -236,7 +236,7 @@ object RecruitingTrail {
     fun pipeline(c: Career, state: String): Int = ensure(c).pipelines[state] ?: 0
 
     fun isFeeder(c: Career, p: Prospect): Boolean =
-        !p.transfer && (ensure(c).feeders[feederKey(highSchool(c, p), p.state)] ?: 0) >= FEEDER_MIN
+        p.origin == RecruitOrigin.HIGH_SCHOOL && !p.transfer && (ensure(c).feeders[feederKey(highSchool(c, p), p.state)] ?: 0) >= FEEDER_MIN
 
     /** Effort on a prospect from a pipeline state or a feeder school goes further (up to +55%). */
     fun pipelineFactor(c: Career, p: Prospect): Double {
@@ -252,8 +252,10 @@ object RecruitingTrail {
     /** Signees grow the pipeline in their state and at their high school. */
     fun recordSignees(c: Career, signees: List<Prospect>) {
         val t = ensure(c)
-        for (p in signees.filter { !it.transfer }) {
+        // International signees don't build a state pipeline, and only high schools become feeder schools.
+        for (p in signees.filter { !it.transfer && !it.international }) {
             t.pipelines[p.state] = ((t.pipelines[p.state] ?: 0) + (if (p.stars >= 5) 12 else if (p.stars == 4) 9 else 6)).coerceAtMost(100)
+            if (p.juco) continue
             val key = feederKey(highSchool(c, p), p.state)
             t.feeders[key] = (t.feeders[key] ?: 0) + 1
         }

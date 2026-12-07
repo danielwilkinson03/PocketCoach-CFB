@@ -8,8 +8,12 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Pick your look** on the Game day screen (and in exhibitions). The home team picks first (NCAA rule): on the road, your sets that clash with the home jerseys are off limits; at home the visitors change to fit you. LSU wears white at home. Computer teams break out alternates now and then, more for night, rivalry and big games, and dress for their Blackout.
 - **On the field** every dot wears its uniform: jersey fill, helmet-color ring and stripe, real number color. Instant replays too.
 - **Recruits** get a small interest bump (mostly on your board) from a fresh alternate worn at home.
-- New coach's clinic lesson "Uniforms". Save version 18 (older saves load with no uniform history).
+- New coach's clinic lesson "Uniforms". Save version 19 (older saves load with no uniform history).
 - Simplified: uniform sets were compiled by hand from public photos of the 2025 sets; smaller schools are approximate. Saved highlights and Historic Moments use each school's usual sets. Sim-ahead games wear the usual sets.
+
+## Guided first week (December 2026)
+- **First-week tour**: opening New career for the first time starts short tips that walk a new player through picking a job, the week screen, practice, game plan, depth chart, locker room, game day (pick Full game), the first offensive or defensive call and the first result, ending after the first game. One tip per screen, shown as a card over the bottom of the screen; "Got it" or "Skip tour". On game day the clocks stop while a tip is open. Never shown in exhibitions, scenarios or Historic Moments.
+- Replay it from the top of the Coach's clinic. Tips are plain data in `FirstWeekGuide`; progress is phone-wide (`GuideProgress`), so no save-format change. The clinic's Welcome lesson mentions it.
 
 ## Film grades (December 2026)
 - **Weekly 0-100 film grades** for every player on your team after each game, graded snap by snap from the play itself (blocks, routes, throws, tackles, coverage, penalties). Season grade, trend, and game-by-game grades on the player page.

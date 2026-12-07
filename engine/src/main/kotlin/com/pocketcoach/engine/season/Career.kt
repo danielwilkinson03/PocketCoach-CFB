@@ -225,6 +225,8 @@ class Career(
     var regularWeeks: Int = 12,
     /** Recruiting, portal and NIL for the current cycle (save version 2+). */
     var recruiting: RecruitingState? = null,
+    /** Recruiting pipelines, feeder high schools and the summer camp plan (save version 18+). Built on first use. */
+    var trail: TrailState = TrailState(),
     var offseasonStep: OffseasonStep = OffseasonStep.NONE,
     /** Your coaching staff (save version 2+); empty in older saves until the next season starts. */
     var staff: MutableList<Coach> = mutableListOf(),
@@ -261,13 +263,13 @@ class Career(
     var rulebook: Rulebook = Rulebook(),
     /** Your contract, career earnings and any extension on the table (save version 13+; built on first use). */
     var contracts: ContractState = ContractState(),
-    /** Homecoming, color-out and pregame-show picks for this season (save version 14+). */
+    /** Homecoming, color-out and pregame-show picks for this season (save version 18+). */
     var atmosphere: AtmosphereState = AtmosphereState(),
-    /** Every computer team's roster, signing class and head coach (save version 16+); built from the data pack when empty. */
+    /** Every computer team's roster, signing class and head coach (save version 18+); built from the data pack when empty. */
     var league: LeagueState = LeagueState(),
-    /** Weekly 0-100 film grades for your players (save version 17+); starts empty. */
+    /** Weekly 0-100 film grades for your players (save version 18+); starts empty. */
     var film: FilmRoom = FilmRoom(),
-    /** Which uniform sets you wore in recent games (save version 18+). */
+    /** Which uniform sets you wore in recent games (save version 19+). */
     var uniforms: UniformState = UniformState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -282,7 +284,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 18
+        const val CURRENT_SAVE_VERSION = 19
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)
@@ -315,7 +317,7 @@ class LiveGameLog(
      * ([com.pocketcoach.engine.season.SeasonEngine.TEAM_RULES]). Older games are set aside like a rules change. Old saves read as 1.
      */
     val teams: Int = 1,
-    /** Your uniform set for this game (index into the school's sets; -1 = the usual one). Save version 18+. */
+    /** Your uniform set for this game (index into the school's sets; -1 = the usual one). Save version 19+. */
     val uniform: Int = -1,
     /** The rulebook at kickoff, so a rule change can never alter a saved game's replay. Null in older saves: the real 2026 rules. */
     val gameRules: com.pocketcoach.engine.sim.GameRules? = null,

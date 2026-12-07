@@ -7,8 +7,13 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Real moves on time**: James Madison leaves the Sun Belt for the American in 2027 (agreed in real life, `datapack/realignment.json`).
 - **Leagues keep reshaping over long careers**: money-driven invites (league payout, school brand, program standing, recent winning, distance to the league's footprint), backfills from the level below, at most 3 made-up moves a year. Notre Dame and the service academies stay put.
 - **Your veto**: Career > Conferences lists coming moves with Veto / Allow, shows an invite to your own school as Accept / Decline, each league's lineup and payout, past moves, and a Realistic / Real moves only / Off setting.
-- League schedules are redrawn for leagues that changed (rivalries kept as non-conference games), Sun Belt divisions stay even, and a moving school's NIL pool drifts toward its new league. News stories for every announcement and move. Clinic lesson "Conference realignment". Save version 19.
+- League schedules are redrawn for leagues that changed (rivalries kept as non-conference games), Sun Belt divisions stay even, and a moving school's NIL pool drifts toward its new league. News stories for every announcement and move. Clinic lesson "Conference realignment". Save version 20.
 - Simplified: no new conferences are founded and no FCS schools move up; payouts are fixed rough figures.
+
+## Retirement and retired saves (December 2026)
+- Career tab, season review, carousel and offseason: announce a farewell season or retire between seasons (save version 19, `season/Retirement.kt`).
+- Retiring writes a career yearbook and moves the save into the Retired section on the title screen (`RetiredStore`, `retired/` folder). Yearbook tabs: Story, Seasons, Honors, Players, Rivals, Plays; save as a web page or back up the retired career.
+- Not built: per-season yearbooks inside the career yearbook (a separate thread), a coach name or photo, farewell-tour effects on the game itself (crowd, gifts are news only).
 
 ## Guided first week (December 2026)
 - **First-week tour**: opening New career for the first time starts short tips that walk a new player through picking a job, the week screen, practice, game plan, depth chart, locker room, game day (pick Full game), the first offensive or defensive call and the first result, ending after the first game. One tip per screen, shown as a card over the bottom of the screen; "Got it" or "Skip tour". On game day the clocks stop while a tip is open. Never shown in exhibitions, scenarios or Historic Moments.

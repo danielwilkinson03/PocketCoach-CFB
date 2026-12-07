@@ -37,6 +37,8 @@ jobs:
           fi
       - name: Download, trim and compress the picked recordings
         if: "hashFiles('tools/audio/build_sounds.py') != '' && !contains(github.event.head_commit.message, '[survey-only]')"
+        env:
+          MSG: ${{ github.event.head_commit.message }}
         run: |
           python tools/audio/build_sounds.py 2>&1 | tee tools/audio/raw/build_log.txt || true
       - name: Commit results back to this branch

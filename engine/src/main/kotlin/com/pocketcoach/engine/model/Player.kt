@@ -80,6 +80,10 @@ data class Ratings(
 )
 
 @Serializable
+/**
+ * Fields at their usual value (full energy, healthy, no suspension...) are left out of the save file, which keeps
+ * the thousands of recruits and prospects in a save small; they read back as the same defaults.
+ */
 data class Player(
     val id: Int,
     val firstName: String,
@@ -87,25 +91,41 @@ data class Player(
     val position: Position,
     val year: ClassYear,
     /** Unused since the NCAA's 2026 five-in-five rule ended redshirts; kept so old saves load. */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val redshirted: Boolean = false,
     val homeState: String,
     val ratings: Ratings,
     val potential: Int,
     val devTrait: DevTrait,
     /** 0..100, game-day energy. */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val energy: Int = 100,
     /** Weeks left injured; 0 = healthy. */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val injuryWeeks: Int = 0,
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val morale: Morale = Morale.NEUTRAL,
     /** Hidden until revealed in a season review. */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val devTraitRevealed: Boolean = false,
     /** Weeks in a row this player has started (feeds group chemistry). */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val startStreak: Int = 0,
     /** Inches and pounds (0 = unknown) and jersey number. */
     val height: Int = 0,
     val weight: Int = 0,
     val jersey: Int = 0,
+    /** Games left to sit out for a suspension (team, conference or NCAA). [Discipline.INDEFINITE] = until further notice. Save v25+. */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
+    val suspendedGames: Int = 0,
+    /** Academically ineligible right now (grades). Save v25+. */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
+    val academicHold: Boolean = false,
+    /** Cumulative GPA x100 (e.g. 285 = 2.85); 0 = not set yet (filled in on first use). Save v25+. */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
+    val gpa: Int = 0,
     /** A senior playing his fifth and last season (NCAA five-in-five rule, see [Eligibility]). */
+    @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val fifthYear: Boolean = false,
     /** What the injury is (null with [injuryWeeks] > 0 = an injury from before injury types existed). */
     // Left out of the save while at the default: every roster in the country carries these fields.
@@ -124,6 +144,18 @@ data class Player(
     val shortName: String get() = "${firstName.first()}. $lastName"
     val overall: Int get() = Overall.of(position, ratings)
     val injured: Boolean get() = injuryWeeks > 0
+    val suspended: Boolean get() = suspendedGames > 0
+    /** Can play this week: healthy, not suspended and academically eligible. */
+    val available: Boolean get() = !injured && !suspended && !academicHold
+    /** Why he can't play, or null when he can ("Injured, 2 wk", "Suspended, 1 game", "Academically ineligible"). */
+    val outReason: String?
+        get() = when {
+            injured -> "Injured, $injuryWeeks wk"
+            suspendedGames >= 99 -> "Suspended indefinitely"
+            suspended -> "Suspended, $suspendedGames game${if (suspendedGames == 1) "" else "s"}"
+            academicHold -> "Academically ineligible"
+            else -> null
+        }
     /** "SR", or "5th" for a senior in his fifth season. */
     val classLabel: String get() = if (fifthYear && year == ClassYear.SR) "5th" else year.label
 }

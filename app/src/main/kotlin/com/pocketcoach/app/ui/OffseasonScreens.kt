@@ -174,6 +174,8 @@ private fun androidx.compose.foundation.layout.ColumnScope.KeepStep(vm: AppViewM
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
         c.news.take(4).forEach { Text("• $it", style = FoType.small) }
         NflJanuary(vm, c)
+        Gap()
+        BigButton("Rules committee", Modifier.fillMaxWidth(), sub = rulebookLine(c)) { vm.go(Screen.Rulebook) }
         if (c.role == Role.HC) {
             Gap()
             BigButton("Coaching staff", Modifier.fillMaxWidth(), sub = staffLine(c)) { vm.go(Screen.Staff) }
@@ -298,6 +300,10 @@ private fun androidx.compose.foundation.layout.ColumnScope.SpringStep(vm: AppVie
             Text("They finished high school in December and practice this spring: they grow extra and play in the spring game.", style = FoType.small)
             Gap(6.dp)
             early.forEach { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Offseason)) }; Gap(4.dp) }
+        }
+        if (com.pocketcoach.engine.season.RulesCommittee.pending(c) != null) {
+            SectionLabel("Last call on the rules")
+            BigButton("Rules committee", Modifier.fillMaxWidth(), sub = rulebookLine(c)) { vm.go(Screen.Rulebook) }
         }
     }
     Box(Modifier.padding(14.dp)) { BigButton("Spring game, then NFL Draft night", Modifier.fillMaxWidth(), gold = true) { vm.offseasonNext(focus) } }

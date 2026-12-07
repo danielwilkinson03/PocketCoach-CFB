@@ -326,7 +326,7 @@ object SpringGame {
         for (b in s.battles) {
             val w = byId[b.winnerId] ?: continue
             val other = byId[if (b.winnerId == b.incumbentId) b.challengerId else b.incumbentId] ?: continue
-            c.news.add(0, if (w.id == b.challengerId) "Spring game: ${w.position.label} ${w.name} wins the job over ${other.lastName}."
+            c.news.add(0, if (w.id == b.challengerId) "Spring game: ${w.position.label} ${w.name} wins the job over ${other.lastName.removeSuffix(".")}."
                 else "Spring game: ${w.position.label} ${w.name} holds off ${other.lastName} and keeps the job.")
         }
     }

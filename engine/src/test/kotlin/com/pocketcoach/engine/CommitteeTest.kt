@@ -121,6 +121,17 @@ class CommitteeTest {
         assertEquals(Committee.latest(c)!!.entries.map { it.teamId + it.reason }, Committee.latest(back)!!.entries.map { it.teamId + it.reason })
         assertTrue(back.committee.unseen)
 
+        // A version 14 save (the version just before the committee): same career, no "committee" field.
+        val v14 = kotlinx.serialization.json.Json.parseToJsonElement(SaveCodec.encode(c)).let { el ->
+            val o = el as kotlinx.serialization.json.JsonObject
+            kotlinx.serialization.json.JsonObject(o - "committee" + ("saveVersion" to kotlinx.serialization.json.JsonPrimitive(14)))
+        }.toString()
+        val mid = SaveCodec.decode(v14)
+        assertEquals(Career.CURRENT_SAVE_VERSION, mid.saveVersion)
+        assertTrue(mid.committee.releases.isEmpty())
+        playWeek(mid)
+        assertEquals(1, Committee.releases(mid).size, "picks up at the next release week")
+
         // A version 12 save (before the committee) loads and gets rankings for the rest of its season.
         val text = javaClass.classLoader!!.getResource("saves/v12-before-roster-ageing.json")!!.readText()
         assertTrue(text.contains("\"saveVersion\":12"))

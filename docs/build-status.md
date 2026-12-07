@@ -6,8 +6,23 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Playoff committee rankings (December 2026)
 - **Weekly CFP rankings**: the selection committee's own top 25, separate from the poll, comes out the Tuesday after each of the last five regular-season weeks (Nov 3 to Dec 1 in 2026), then the final ranking on Selection Sunday (Dec 6) picks the 12-team field under the real 2026 bid rules, sets the seeds and orders the bowls.
 - **The reveal**: a home-screen card when a new ranking is out opens a 25-to-1 reveal (tap by tap or Show all), every team with a short reason (best wins, worst loss, head-to-head, schedule strength), the chair's comments, the bracket "if the season ended today" and the first four out. Every release this season stays on the Rankings tab under Playoff (CFP). The news section and the preview show's playoff picture use it.
-- Conference tiebreaker steps that use the playoff ranking use the committee's ranking once it is out. New coach's clinic lesson "The playoff selection committee". Save format version 13 (older saves start getting rankings at the next release week).
+- Conference tiebreaker steps that use the playoff ranking use the committee's ranking once it is out. New coach's clinic lesson "The playoff selection committee". Save format version 15 (older saves start getting rankings at the next release week).
 - Simplified: the committee's "other factors" (injuries to key players) are not modeled; the eye test uses team strength.
+
+## Big-game atmosphere (December 2026)
+- **Saturday Countdown goes on the road**: every week the show broadcasts live from the biggest game's campus, announced in the news. The preview show opens with a "Live from ..." segment with fan signs and a guest picker (a real Heisman winner from that school).
+- **Prime time**: the show's game is moved to a night kickoff when both teams are ranked or it's a rivalry.
+- **Blackouts, whiteouts and color-outs**: one home game a season per school, named from its colors. The head coach can move it once a season from the week card.
+- **Homecoming**: one mid-season home game per school.
+- All of them make the home crowd louder (shown under Stadium pulse and on the week card and schedule), lift official visits that week, and a few results carry small rewards (homecoming donation, a win on national TV).
+- Stadium upgrades were already feeding crowd noise and still do.
+- Save format version 14 (older saves load). A game left half-finished in an older build restarts from kickoff.
+- Simplified: computer-vs-computer games don't simulate crowd noise (only their scores), so atmosphere only changes your own games.
+
+## Coach contracts and buyouts (December 2026)
+- **Contracts** for every job: salary at real 2025 market rates, years, guaranteed money if fired, a buyout to leave. Career tab shows the deal and career earnings.
+- **Coaching carousel**: each offer shows its terms and who pays your buyout; negotiate once per offer (more money, more security, or both). Your school can offer an extension after a good season, before a deal runs out, or to counter a bigger school.
+- Fired coaches collect their guaranteed money; deals that run out on a hot seat aren't renewed. Big guaranteed deals buy a little hot-seat patience. Save version 13.
 
 ## Realism tuning (December 2026)
 - Simulated games now match real FBS 2024 averages per team: points, plays, run/pass mix, yards per play, 3rd and 4th downs, punts, field goals, extra points, penalties (more kinds, NCAA yardage), sacks, turnovers and red zone. Sacks count as rushes in box scores. Score-only box scores for other games match too. Checked by `SimRealismTest`. Rules version 9 (half-finished games restart).
@@ -16,6 +31,7 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Clock tools above the play picker**: Kneel (victory formation; lights up when kneeling runs out the clock), Spike, and Run to :03 + timeout (head coach), next to the early Kick field goal button. Tempo now sticks between snaps until you change it.
 - **College clock rules**: two-minute timeout at 2:00 of each half; late first downs restart the clock on the ready signal (25-second play clock), so spikes matter; 10-second runoff for offensive pre-snap fouls in the last minute; a delay of game runs the play clock off the game clock.
 - **Computer coaches** kneel out wins and the end of a half, spike after late first downs, and play for a sure winning kick (run the ball, save the timeout, run it to 0:03, timeout, kick).
+- **Bigger clock menu (Dec 7 2026)**: a swipeable CLOCK row with Spike, Fake spike, Timeout, Play clock :03 + TO, Run to :03 + TO, Kneel and Take delay (-5); a Ball carrier row (Auto / Get out / Stay in bounds); tempo renamed No-huddle / Huddle / Snap at :03 (snaps with exactly 3 seconds on the play clock); "Take a delay first" on the 4th-down card. Real NCAA delay rules (clock restarts on the ready signal before 2:00, on the snap from punt formation; 10-second runoff after the two-minute timeout). Computer coaches use them. Sim rules version 12.
 - New coach's clinic lesson "Managing the clock". Sim rules version 8: a game saved halfway through in an older build restarts from kickoff. Save format unchanged.
 - Simplified: the user's own offense never burns a timeout to avoid a 10-second runoff (computer offenses can); kneels and spikes have no dot animation.
 
@@ -34,7 +50,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Exhibition**: pick any two FBS teams (conference chips or Top 25, no typing), home / away / neutral site, who you call (offense, defense, both, or neither as head coach), and Full game / Key moments / Quick sim. Swap and Random matchup buttons. Both teams use their real ratings and rosters. Rematch or Done after the final.
 - **Scenarios**: 10 late-game challenges (two-minute drill, goal-line stand, 4th and the season, 17-point comeback, ice the game, last-play touchdown, hold the lead, red zone last shot, overtime, giant killer). Each starts on the exact snap (score, clock, ball, down, timeouts) and you call everything as head coach. Teams are suggested (evenly matched, or you as the underdog for Giant killer) and can be changed. The list tracks which you have beaten and how many tries. Try again after a loss.
 - Pause menu in a standalone game has Quit to menu.
-- **Historic Moments** (inspired by the 2 Minute Drill web game): 13 famous college finishes (2006 Rose Bowl, Boise State's Statue of Liberty, App State at Michigan, Kick Six, Prayer at Jordan-Hare, Clemson-Alabama 2017, 2nd and 26, the Bush Push, Crabtree's catch, Jameis to Benjamin, Auburn-Oregon, Michigan's 2024 Rose Bowl, Tennessee over Alabama 2022). Each starts at the real snap (score, clock, ball, down and distance, timeouts) from ESPN's play-by-play, with the players who appear in the box score (stars hand-rated). After the final: what really happened, play by play.
+- **Historic Moments** (inspired by the 2 Minute Drill web game): 40 famous college finishes from 2005 to the January 2025 title game (among them the 2006 Rose Bowl, Statue of Liberty, App State at Michigan, Kick Six, 2nd and 26, Under the Lights, the Camback, the Game of the Century, The Spot, Dicker the Kicker, Rocky Block and the 2025 Orange Bowl), listed oldest first. Some are on offense, some on defense (stop the real drive), and some ask you to run out the clock with a lead. Each starts at the real snap (score, clock, ball, down and distance, timeouts) from ESPN's play-by-play, with the players who appear in the box score (stars hand-rated). After the final: what really happened, play by play.
 - **Call grades** in the last 6 minutes of Historic Moments and scenarios: the rest of the game is simulated 40 times for your call and for one play of every other concept; the grade (Great, Good, Risky, Costly) is the win chance you gave up versus the best option.
 - **Today's moment** on the title screen with a daily win streak (first try of the day counts).
 - Simplified: older box scores have no defensive stats, so most defenders and all offensive linemen are generated names around the real players. Positions are worked out from stats (a few fixed by hand). Team colors and logos are today's.

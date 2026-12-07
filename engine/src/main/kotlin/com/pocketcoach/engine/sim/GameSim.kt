@@ -109,6 +109,8 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
         const val DEPTH = 18
         /** Who plays: [id] is the side (OFFENSE/DEFENSE), [n] the [SubMode]. */
         const val SUBS = 19
+        /** Let the play clock run to :03, then timeout; take a delay of game on purpose; fake spike. */
+        const val LATE_TO = 20; const val BURN_DELAY = 21; const val FAKE_SPIKE = 22
         /** The user's side lines up in its called play ([id], [flag] = flipped, [n] = tempo), before any changes at the line. */
         const val LINEUP = 30
         /** Hot routes or defensive changes made at the line, just before the snap ([id] = [PreSnap.encodeOffense] / [PreSnap.encodeDefense]). */
@@ -173,7 +175,7 @@ class GameSim(val setup: GameSetup) {
             for (a in actions) {
                 g.pending()
                 when (a.kind) {
-                    GameAction.OFF -> g.submitOffense(a.id, a.flag, Tempo.entries[a.n], a.elapsed)
+                    GameAction.OFF -> g.submitOffense(a.id, a.flag, Tempo.entries[a.n % 10], a.elapsed, Sideline.entries[a.n / 10])
                     GameAction.DEF -> g.submitDefense(a.id, a.elapsed)
                     GameAction.FOURTH -> g.decideFourth(FourthDownChoice.entries[a.n])
                     GameAction.PAT -> g.decidePat(PatChoice.entries[a.n])
@@ -196,6 +198,9 @@ class GameSim(val setup: GameSetup) {
                         if (pos != null) g.setDepthOrder(pos, a.id.substringAfter(":").split(",").mapNotNull { it.toIntOrNull() })
                     }
                     GameAction.SUBS -> Side.entries.firstOrNull { it.name == a.id }?.let { g.setSubs(it, SubMode.entries[a.n]) }
+                    GameAction.LATE_TO -> g.timeoutAtThree()
+                    GameAction.BURN_DELAY -> g.takeDelay()
+                    GameAction.FAKE_SPIKE -> g.submitFakeSpike(a.elapsed)
                     GameAction.LINEUP -> g.lineUp(a.id, a.flag, Tempo.entries[a.n])
                     GameAction.PRESNAP -> if (a.id.startsWith("O|")) g.adjustOffense(PreSnap.decodeOffense(a.id)) else g.adjustDefense(PreSnap.decodeDefense(a.id))
                 }
@@ -789,10 +794,11 @@ class GameSim(val setup: GameSetup) {
     // ---------- user actions ----------
 
     /** User called an offensive play from the playbook. [elapsed] = real seconds spent choosing. */
-    fun submitOffense(playId: String, flipped: Boolean, tempo: Tempo, elapsed: Int): SnapOutcome {
+    fun submitOffense(playId: String, flipped: Boolean, tempo: Tempo, elapsed: Int, sideline: Sideline = Sideline.AUTO): SnapOutcome {
         if (awaiting !is Pending.OffenseCall) return ignoredInput()
         awaiting = null
-        actions += GameAction(GameAction.OFF, playId, elapsed, flipped, tempo.ordinal)
+        actions += GameAction(GameAction.OFF, playId, elapsed, flipped, tempo.ordinal + 10 * sideline.ordinal)
+        userSideline = sideline
         val lineNote = offenseLineCheck(playId, flipped)
         val call = OffenseCall(PreSnap.withHotRoutes(offPlay(playId), offAdjust), flipped)
         if (phase == Phase.PAT) {
@@ -823,6 +829,7 @@ class GameSim(val setup: GameSetup) {
             }
         }
         val out = runScrimmage(call, def, shownLook!!, true)
+        userSideline = Sideline.AUTO
         return if (note == null) out else out.copy(text = "$note ${out.text}")
     }
 
@@ -1046,6 +1053,72 @@ class GameSim(val setup: GameSetup) {
         if (clockRunning) timeoutInner(side)
     }
 
+    /**
+     * Let the play clock run down to :03, then call timeout: burns clock now and still leaves time to set up the
+     * next play. Head coach only, with a timeout left and the clock running far enough from 0:00 (closer in, use
+     * [bleedAndTimeout]). If the clock reaches the two-minute timeout first, that stops it and the timeout is saved.
+     */
+    val canTimeoutAtThree get() = userOffenseSnap() && setup.userBigDecisions && overtime == 0 && clockRunning &&
+        timeouts(possession) > 0 && clock - clockFloor() > (if (clockFloor() > 0) 0 else playClockSeconds - SNAP_AT)
+
+    fun timeoutAtThree(): Boolean {
+        if (!canTimeoutAtThree) return false
+        actions += GameAction(GameAction.LATE_TO)
+        awaiting = null
+        val from = clock
+        runOffPreSnap(playClockSeconds - SNAP_AT)
+        val t = "${offenseTeam.info.abbr} lets the play clock run to :03 (game clock ${fmtClock(from)} to ${fmtClock(clock)})."
+        log += t
+        if (clockRunning) timeoutInner(possession)
+        return true
+    }
+
+    /**
+     * Fake spike: the quarterback signals the spike, the offense hurries to the line, and he throws instead. If the
+     * defense relaxes it's a big edge; the second time in a game they rarely fall for it. Offered whenever a spike is.
+     */
+    fun submitFakeSpike(elapsed: Int): SnapOutcome {
+        if (!userOffenseSnap() || !canSpike) return ignoredInput()
+        awaiting = null
+        actions += GameAction(GameAction.FAKE_SPIKE, elapsed = elapsed)
+        prepareSnap()
+        runOffPreSnap(max(elapsed, SPIKE_SETUP_SECONDS))
+        expiredBeforeSnap()?.let { return it }
+        return fakeSpike(user = true, def = aiDefCall!!, look = shownLook!!)
+    }
+
+    private val fakeSpikesRun = mutableMapOf<TeamSide, Int>()
+    /** Added to the next snap's familiarity (negative helps the offense): set by a fake spike. */
+    private var familiarityShift = 0.0
+    /** Put in front of the next snap's play-by-play line (a fake spike). */
+    private var playNote: String? = null
+
+    /** The quick throw off a fake spike: a fade near the goal line, quick outs to the sideline elsewhere. */
+    private fun fakeSpikePlay(): OffPlay = Playbook.off(if (ballOn >= 80) "fades" else "quick_outs")
+
+    private fun fakeSpike(user: Boolean, def: DefPlay, look: DefLook, withAnimation: Boolean = true): SnapOutcome {
+        val side = possession
+        val seen = fakeSpikesRun[side] ?: 0
+        val fooled = trickRng.nextDouble() < (0.7 - 0.35 * seen).coerceAtLeast(0.1)
+        familiarityShift = if (fooled) -FAKE_SPIKE_EDGE else 0.3
+        val lead = if (fooled) "Fake spike! The defense relaxes." else "Fake spike, but the defense doesn't bite."
+        playNote = lead
+        val before = plays.size
+        val out = runScrimmage(OffenseCall(fakeSpikePlay(), false), def, look, user, withAnimation)
+        // A flag before the snap (a false start) means the defense never saw the fake.
+        val snapped = plays.drop(before).any { it.kind == PlayKind.SCRIMMAGE }
+        playNote = null
+        familiarityShift = 0.0
+        if (!snapped) return out
+        fakeSpikesRun[side] = seen + 1
+        return if (out.text.startsWith("Fake spike")) out else out.copy(text = "$lead ${out.text}")
+    }
+
+    /** The ball carrier's sideline plan for this snap: the user's own call, else what a smart player does. */
+    private var userSideline = Sideline.AUTO
+    private fun sidelineNow(): Sideline =
+        if (userOnOffense && userSideline != Sideline.AUTO) userSideline else AiCoach.sideline(this)
+
     /** One snap that isn't a called play (kneel or spike): the shared bookkeeping. */
     private fun clockSnap(user: Boolean, kneel: Boolean): SnapOutcome {
         if (drive == null) openDrive()
@@ -1250,8 +1323,39 @@ class GameSim(val setup: GameSetup) {
         if (!awaitingCall()) return ignoredInput()
         awaiting = null
         actions += GameAction(GameAction.DELAY)
-        // The whole play clock ran off the game clock (stopping at the two-minute timeout).
+        return delayPenalty(deliberate = false)
+    }
+
+    /**
+     * Take a delay of game on purpose: the whole play clock runs off and the offense backs up 5 yards. Real coaches
+     * do it to burn clock when ahead, or on 4th down to give the punter room. Offered on the play-call screen and
+     * on the head coach's 4th-down card while the clock is running, once a down.
+     */
+    val canTakeDelay: Boolean get() {
+        if (phase != Phase.SCRIMMAGE || twoPointTry || overtime > 0 || !clockRunning || !userOnOffense || plays.size == delayKey) return false
+        val a = awaiting
+        return a is Pending.OffenseCall || (a is Pending.FourthDown && !a.suggestOnly)
+    }
+
+    fun takeDelay(): SnapOutcome {
+        if (!canTakeDelay) return ignoredInput()
+        awaiting = null
+        actions += GameAction(GameAction.BURN_DELAY)
+        return delayPenalty(deliberate = true)
+    }
+
+    /** [plays] size right after the last delay taken on purpose (one a down). */
+    internal var delayKey = -1; private set
+
+    /**
+     * Delay of game, with the real college clock rules. The play clock runs off the game clock first (stopping at
+     * the two-minute timeout). Then, if the clock was running: after the two-minute timeout the defense may take a
+     * 10-second runoff (if it doesn't, the clock starts on the snap); before it, the clock starts again when the
+     * ball is ready, except from punt formation on 4th down, where it starts on the snap.
+     */
+    private fun delayPenalty(deliberate: Boolean): SnapOutcome {
         val wasRunning = clockRunning
+        val puntFormation = down == 4
         runOffPreSnap(playClockSeconds)
         expiredBeforeSnap()?.let { return it }
         val running = wasRunning && clockRunning
@@ -1261,18 +1365,22 @@ class GameSim(val setup: GameSetup) {
         ballOn = if (ballOn - 5 < 1) max(1, ballOn / 2) else ballOn - 5
         distance += before - ballOn
         clockRunning = false
-        var t = "Delay of game, 5 yards."
+        var t = if (deliberate) "${offenseTeam.info.abbr} takes a delay of game on purpose to burn the play clock. 5 yards." else "Delay of game, 5 yards."
         stats(possession).let { it.penalties++; it.penaltyYds += before - ballOn }
-        if (running) tenSecondRunoff()?.let { t += " $it" }
+        if (running) {
+            if (inTwoMinute()) tenSecondRunoff()?.let { t += " $it" }
+            else if (!puntFormation) { clockRunning = true; readyClock = true }
+        }
         log += t
         record(b, PlayKind.PENALTY, t, setOf(GameEvent.PENALTY))
+        if (deliberate) delayKey = plays.size
         val end = endOfPeriodIfNeeded(null)
         if (end != null) clearPrepared()
         return SnapOutcome(listOfNotNull(t, end?.text).joinToString(" "), null, setOf(GameEvent.PENALTY) + (end?.events ?: emptySet()), before, possession, true)
     }
 
     private fun applyPreSnapRunoff(tempo: Tempo, elapsed: Int) {
-        val min = when (tempo) { Tempo.HURRY -> 6; Tempo.NORMAL -> 12; Tempo.MILK -> 36 }
+        val min = when (tempo) { Tempo.HURRY -> 6; Tempo.NORMAL -> 12; Tempo.MILK -> playClockSeconds - SNAP_AT }
         runOffPreSnap(max(elapsed, min))
     }
 
@@ -1318,7 +1426,7 @@ class GameSim(val setup: GameSetup) {
      * starts on the ready signal. Returns the line for the play-by-play, or null when the rule didn't apply.
      */
     private fun tenSecondRunoff(): String? {
-        if (overtime > 0 || (quarter != 2 && quarter != 4) || clock !in 1..60) return null
+        if (overtime > 0 || !inTwoMinute() || clock <= 0) return null
         val offense = possession
         val lead = score(offense) - score(offense.other())
         if (quarter == 4 && lead > 0) return null
@@ -1379,12 +1487,24 @@ class GameSim(val setup: GameSetup) {
                     if (choice != FourthDownChoice.GO && AiCoach.wantsFake(this, choice, fakesRun[possession] ?: 0, trickRng)) {
                         return fakeKick(punt = choice == FourthDownChoice.PUNT)
                     }
-                    if (choice == FourthDownChoice.PUNT) return punt()
+                    if (choice == FourthDownChoice.PUNT) {
+                        // Ahead late: take a delay on purpose first, to burn the play clock and give the punter room.
+                        if (plays.size != delayKey && AiCoach.delayBeforePunt(this)) return delayPenalty(deliberate = true)
+                        return punt()
+                    }
                     if (choice == FourthDownChoice.FIELD_GOAL) return fieldGoal()
                 }
                 forcedGo = false
                 // Victory formation or a spike.
                 aiClockPlay()?.let { play ->
+                    if (play == AiCoach.ClockPlay.SPIKE && AiCoach.wantsFakeSpike(this, fakeSpikesRun[possession] ?: 0, trickRng)) {
+                        runOffPreSnap(AI_SPIKE_SECONDS)
+                        expiredBeforeSnap()?.let { return it }
+                        prepareSnap()
+                        val def = aiDefCall ?: AiCoach.defPlayFor(AiCoach.defenseCall(this, rng), defenseTeam, rng)
+                        val look = shownLook ?: AiCoach.disguise(def.category, defenseTeam, rng)
+                        return fakeSpike(user = false, def = def, look = look, withAnimation = withAnimation)
+                    }
                     if (play == AiCoach.ClockPlay.KNEEL) {
                         AiCoach.maybeTimeout(this)?.let { side -> timeoutInner(side) }
                         runOffPreSnap(playClockSeconds - 1)
@@ -1397,7 +1517,7 @@ class GameSim(val setup: GameSetup) {
                 prepareSnap()
                 val tempo = AiCoach.tempo(this)
                 if (clockRunning && overtime == 0) {
-                    runOffPreSnap(when (tempo) { Tempo.HURRY -> 13; Tempo.NORMAL -> 31; Tempo.MILK -> 39 })
+                    runOffPreSnap(when (tempo) { Tempo.HURRY -> 13; Tempo.NORMAL -> 31; Tempo.MILK -> playClockSeconds - SNAP_AT })
                     if (clock <= 0) {
                         clockRunning = false
                         clearPrepared()
@@ -1436,7 +1556,8 @@ class GameSim(val setup: GameSetup) {
         offense = offenseTeam, defense = defenseTeam, call = off, defPlay = def, ballOn = ballOn, down = down,
         distance = distance, hostileCrowd = crowdNoise(),
         offenseFatigue = if (possession == TeamSide.HOME) homeFatigue * 0.5 else awayFatigue * 0.5,
-        hurryUp = inTwoMinute() && score(possession) <= score(possession.other()),
+        hurryUp = sidelineNow() == Sideline.GET_OUT,
+        stayInBounds = sidelineNow() == Sideline.STAY_IN,
         defenseFatigue = if (possession == TeamSide.HOME) awayFatigue else homeFatigue,
         withAnimation = anim,
         trickSeen = off.play.trick?.let { tricksRun[possession to it] } ?: 0,
@@ -1489,6 +1610,10 @@ class GameSim(val setup: GameSetup) {
                 tendencies.repetitionPenalty(true, off.play.id, off.concept, defenseTeam.defenseCoach)
                 else -tendencies.repetitionPenalty(false, def.id, null, offenseTeam.offenseCoach))
         }
+        if (familiarityShift != 0.0) {
+            ctx = ctx.copy(familiarity = ctx.familiarity + familiarityShift)
+            familiarityShift = 0.0
+        }
         val r = resolver.resolve(ctx, look)
         // A pre-snap flag means the defense never saw the trick.
         off.play.trick?.let { t -> if (r.durationSeconds > 0) tricksRun[possession to t] = (tricksRun[possession to t] ?: 0) + 1 }
@@ -1525,7 +1650,9 @@ class GameSim(val setup: GameSetup) {
         if (possession == TeamSide.HOME) awayFatigue = min(1.0, awayFatigue + tire) else homeFatigue = min(1.0, homeFatigue + tire)
 
         clock = max(0, clock - r.durationSeconds)
-        var text = r.text
+        // A fake spike that got the snap off says so in the play-by-play.
+        var text = playNote?.takeIf { r.durationSeconds > 0 }?.let { "$it ${r.text}" } ?: r.text
+        playNote = null
         recordStats(r, offStats)
 
         when (r.type) {
@@ -2247,8 +2374,11 @@ class GameSim(val setup: GameSetup) {
          * 10: smarter computer coaches (4th downs by expected points and the scoreboard, the two-point chart,
          *    timeouts to get the ball back, running out the half, situational play calls and defenses).
          * 11: a caught pass only goes out of bounds when the receiver can reach the sideline from the catch.
+         * 12: more clock tools: snap at :03 on the play clock, timeout at :03, fake spike, a delay of game on purpose,
+         *    ball carriers told to get out of or stay in bounds; real college delay rules (clock starts on the ready
+         *    signal before the two-minute timeout, on the snap from punt formation; 10-second runoff after 2:00).
          */
-        const val RULES_VERSION = 12
+        const val RULES_VERSION = 13
         /** Longest field goal the user can try (the 4th-down card's limit). */
         const val MAX_FIELD_GOAL = 65
         /** The early field goal button shows with this many seconds or fewer left in a half. */
@@ -2265,6 +2395,12 @@ class GameSim(val setup: GameSetup) {
 
         /** Least time a spike takes to set up when the clock is running (the user's own thinking time counts too). */
         const val SPIKE_SETUP_SECONDS = 5
+
+        /** Snap at :03 and timeout at :03: seconds left on the play clock. */
+        const val SNAP_AT = 3
+
+        /** How much a fake spike that fools the defense helps the throw (taken off the defense's familiarity). */
+        const val FAKE_SPIKE_EDGE = 0.8
 
         /** Time a computer offense takes to line up and spike. */
         const val AI_SPIKE_SECONDS = 7

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -72,6 +73,7 @@ import com.pocketcoach.engine.sim.CallSheets
 import com.pocketcoach.engine.sim.SheetSituation
 import com.pocketcoach.engine.sim.SnapOutcome
 import com.pocketcoach.engine.sim.Tempo
+import com.pocketcoach.engine.sim.Sideline
 import com.pocketcoach.engine.sim.TeamSide
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -111,6 +113,9 @@ fun GameScreen(vm: AppViewModel) {
     var playClock by remember { mutableIntStateOf(40) }
     /** Tempo sticks between snaps (hurry-up stays on until you turn it off). */
     var tempo by remember { mutableStateOf(Tempo.NORMAL) }
+    /** Get out / stay in bounds: sticks for the drive, back to Auto when your offense next takes the field. */
+    var sideline by remember { mutableStateOf(Sideline.AUTO) }
+    var sidelineDrive by remember { mutableIntStateOf(-1) }
     var shownClock by remember { mutableIntStateOf(sim.clock) }
     var showRead by remember { mutableStateOf(true) }
     // Follows the game itself, so halftime also shows after a 4th-down kick ends the half or when a saved game resumes there.
@@ -391,7 +396,7 @@ fun GameScreen(vm: AppViewModel) {
                                 gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeOffense(sim, snap, id, flipped, t) }
                                 doSnap {
                                     sim.adjustOffense(lineUi.hot)
-                                    sim.submitOffense(id, flipped, t, elapsed)
+                                    sim.submitOffense(id, flipped, t, elapsed, sideline)
                                 }
                             }
                         } }
@@ -424,6 +429,7 @@ fun GameScreen(vm: AppViewModel) {
                                 doSnap { sim.kickFieldGoalEarly(elapsedNow()) }
                             }
                         }
+                        if (sidelineDrive != sim.drives.size) { sidelineDrive = sim.drives.size; sideline = Sideline.AUTO }
                         // Calling a play lines everyone up; the snap comes from the line (audibles, hot routes, SNAP).
                         val callOff = { id: String, flipped: Boolean, t: Tempo ->
                             tempo = t
@@ -440,19 +446,27 @@ fun GameScreen(vm: AppViewModel) {
                                 callOff(id, false, if (sit == SheetSituation.TWO_MINUTE) Tempo.HURRY else tempo)
                             }
                         }
+                        /** A clock tool that stops the clock without a snap: show what happened and wait for the call. */
+                        fun clockStop(done: Boolean) {
+                            if (!done) return
+                            lastText = sim.log.takeLast(2).joinToString(" ")
+                            vm.haptics.tick()
+                            vm.recordGame()
+                            refreshPending()
+                            lastUserSnapEnd = android.os.SystemClock.elapsedRealtime()
+                        }
                         ClockTools(
                             sim = sim,
+                            hc = isHc,
+                            sideline = sideline,
+                            onSideline = { sideline = it; vm.haptics.tick() },
                             onKneel = { doSnap { sim.submitKneel(elapsedNow()) } },
                             onSpike = { doSnap { sim.submitSpike(elapsedNow()) } },
-                            onBleed = {
-                                if (!tapBlocked() && sim.bleedAndTimeout()) {
-                                    lastText = sim.log.takeLast(2).joinToString(" ")
-                                    vm.haptics.tick()
-                                    vm.recordGame()
-                                    refreshPending()
-                                    lastUserSnapEnd = android.os.SystemClock.elapsedRealtime()
-                                }
-                            },
+                            onFakeSpike = { doSnap { sim.submitFakeSpike(elapsedNow()) } },
+                            onTimeout = { if (!tapBlocked()) clockStop(sim.callTimeout(sim.userSide)) },
+                            onTimeoutAtThree = { if (!tapBlocked()) clockStop(sim.timeoutAtThree()) },
+                            onBleed = { if (!tapBlocked()) clockStop(sim.bleedAndTimeout()) },
+                            onDelay = { doSnap { sim.takeDelay() } },
                         )
                         Box(Modifier.crowdShake(p.noise)) { OffensePicker(
                             nearGoal = sim.ballOn >= 85,
@@ -525,6 +539,12 @@ fun GameScreen(vm: AppViewModel) {
                         BigButton("Field goal", Modifier.fillMaxWidth(), enabled = p.fieldGoalDistance <= GameSim.MAX_FIELD_GOAL, sub = "${p.fieldGoalDistance} yards · about ${(sim.fgProbability() * 100).toInt()}%") {
                             fourth(FourthDownChoice.FIELD_GOAL)
                         }
+                        if (sim.canTakeDelay && !p.suggestOnly) {
+                            Gap(8.dp)
+                            BigButton("Take a delay first", Modifier.fillMaxWidth(), sub = "Burns the play clock and backs you up 5 yards: room for the punter. Then you decide again.") {
+                                doSnap { sim.takeDelay() }
+                            }
+                        }
                         Gap(8.dp)
                         Text("OR FAKE IT", style = PcType.label)
                         Gap(4.dp)
@@ -563,12 +583,13 @@ fun GameScreen(vm: AppViewModel) {
                         BigButton("Final: see box score", Modifier.fillMaxWidth(), gold = true) { vm.go(Screen.PostGame) }
                     }
                 }
-                if (isHc && !sim.isOver) {
+                // On offense the timeout sits in the clock tools instead.
+                if (isHc && !sim.isOver && pending !is Pending.OffenseCall) {
                     val left = sim.timeouts(sim.userSide)
                     Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
                         MiniChip("Timeout ($left left)", false, Modifier) {
                             // Not while a play is running: the clock is only stopped between snaps.
-                            if (!busy && anim == null && left > 0 && sim.clockRunning && sim.callTimeout(sim.userSide)) {
+                            if (!busy && anim == null && left > 0 && (sim.clockRunning || calling) && sim.callTimeout(sim.userSide)) {
                                 lastText = "Timeout, ${sim.team(sim.userSide).info.abbr}. Clock stopped."
                                 vm.haptics.tick()
                                 vm.recordGame()
@@ -612,20 +633,34 @@ fun GameScreen(vm: AppViewModel) {
 }
 
 /**
- * Clock tools above the play picker: kneel, spike, and (head coach) run the clock down to 0:03 and call timeout.
- * Only the ones that make sense right now are shown. The early field goal button sits just above.
+ * The clock menu above the play picker, one row you can swipe sideways: only the tools that are legal and make
+ * sense right now show. Below it, the ball carrier's sideline plan (sticks for the drive). Snap timing (no-huddle,
+ * huddle, snap at :03) is the tempo row in the picker. The early field goal button sits just above.
  */
 @Composable
-private fun ClockTools(sim: GameSim, onKneel: () -> Unit, onSpike: () -> Unit, onBleed: () -> Unit) {
+private fun ClockTools(
+    sim: GameSim, hc: Boolean, sideline: Sideline, onSideline: (Sideline) -> Unit,
+    onKneel: () -> Unit, onSpike: () -> Unit, onFakeSpike: () -> Unit, onTimeout: () -> Unit,
+    onTimeoutAtThree: () -> Unit, onBleed: () -> Unit, onDelay: () -> Unit,
+) {
     if (!sim.atScrimmage) return
     val victory = sim.kneelEndsIt && sim.score(sim.possession) > sim.score(sim.possession.other())
     if (victory) {
         Text("Victory formation: kneeling on every down runs out the clock.", style = PcType.small.copy(color = Pc.Gold), modifier = Modifier.padding(bottom = 2.dp))
     }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        MiniChip(if (victory) "🏁 Kneel" else "Kneel", victory, Modifier.weight(1f)) { onKneel() }
-        if (sim.canSpike) MiniChip("Spike", false, Modifier.weight(1f)) { onSpike() }
-        if (sim.canBleed) MiniChip("Run to :03 + TO", false, Modifier.weight(1.4f)) { onBleed() }
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text("CLOCK", style = PcType.label.copy(fontSize = 12.sp), modifier = Modifier.padding(end = 2.dp))
+        if (sim.canSpike) MiniChip("Spike", false, Modifier) { onSpike() }
+        if (sim.canBleed) MiniChip("Run to :03 + TO", false, Modifier) { onBleed() }
+        if (hc && sim.timeouts(sim.userSide) > 0) MiniChip("Timeout (${sim.timeouts(sim.userSide)})", false, Modifier) { onTimeout() }
+        if (sim.canTimeoutAtThree) MiniChip("Play clock :03 + TO", false, Modifier) { onTimeoutAtThree() }
+        if (sim.canSpike) MiniChip("Fake spike", false, Modifier) { onFakeSpike() }
+        MiniChip(if (victory) "🏁 Kneel" else "Kneel", victory, Modifier) { onKneel() }
+        if (sim.canTakeDelay) MiniChip("Take delay (−5)", false, Modifier) { onDelay() }
+    }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text("BALL CARRIER", style = PcType.label.copy(fontSize = 12.sp), modifier = Modifier.padding(end = 2.dp))
+        Sideline.entries.forEach { s -> MiniChip(s.label, sideline == s, Modifier.weight(1f)) { onSideline(s) } }
     }
 }
 

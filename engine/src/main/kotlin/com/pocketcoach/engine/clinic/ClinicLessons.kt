@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, facilities, media, career, nflDraft, honors,
+            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, boosters, facilities, media, career, nflDraft, honors,
         )
     }
 
@@ -1058,7 +1058,7 @@ object ClinicLessons {
                     "Your school has a yearly NIL pool. Deals last several years, so overspending on one class leaves less for the next.",
                     "\"NIL left\" is what you can still promise: open offers count against it until the player commits or goes elsewhere. You can't offer or raise past it, and a recruit who flips away takes his deal with him.",
                     "Scholarships work the same way: open offers count against your 105 roster spots, so a class can't overfill.",
-                    "Rival schools bid too. You see their offers as a range, not exact numbers. Boosters can add money if you pitch them.",
+                    "Rival schools bid too. You see their offers as a range, not exact numbers. Boosters can add money if you pitch them, and their wishes matter (see Keeping boosters happy).",
                     "Breakout players may ask for a raise. Saying no makes them more likely to enter the portal.",
                 ),
             ),
@@ -1074,6 +1074,41 @@ object ClinicLessons {
                 "Why be careful with huge NIL deals?",
                 listOf("They only last one season", "They take money from future years too", "Recruits don't care about NIL"), 1,
                 "Deals are multi-year, so they eat into next year's budget.",
+            ),
+        ),
+    )
+
+    private val boosters = ClinicLesson(
+        id = "booster_wishes", chapter = ClinicChapter.PROGRAM, title = "Keeping boosters happy",
+        summary = "Donor wishes that pay off or bite back.",
+        pages = listOf(
+            ClinicPage(
+                "Wishes",
+                listOf(
+                    "Boosters fund your NIL collective. Pitch one (5 recruiting hours on the NIL screen) and he gives every year after that, as long as he stays happy.",
+                    "Each season every booster names one wish, sized to the job: a rebuilding school's donors want a bowl trip, a blue blood's want a conference title or five-star recruits.",
+                    "A wish is decided as soon as it can be: a rivalry game on the day it's played, a win total when you reach it or the season ends, a recruiting wish when your class signs.",
+                ),
+                Table(listOf(
+                    "Wish met" to "One-time bonus to the NIL pool, a bigger yearly gift, hot seat cools a little",
+                    "Wish missed" to "Smaller gift and a call to the athletic director (hot seat up)",
+                    "Missed while angry" to "He pulls his money; winning him back takes 10 hours",
+                )),
+            ),
+            ClinicPage(
+                "Reading the room",
+                listOf(
+                    "A booster's mood runs from Angry to Thrilled. Met wishes and seasons that beat the projection lift it; missed wishes and bad seasons sink it. Grudges fade a little each summer.",
+                    "Rivalry wishes hit hardest both ways. Head coaches feel booster heat most; coordinators feel some of it, and bigger jobs feel more.",
+                    "Boosters you haven't pitched still watch. Meeting their wish makes them willing to give more when you do ask.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A booster already unhappy with you sees his wish missed. What can happen?",
+                listOf("Nothing, boosters never leave", "He pulls his money from the NIL pool", "He fires you himself"), 1,
+                "An angry booster walks away and takes his yearly gift with him. You can win him back, but it costs twice the hours.",
             ),
         ),
     )

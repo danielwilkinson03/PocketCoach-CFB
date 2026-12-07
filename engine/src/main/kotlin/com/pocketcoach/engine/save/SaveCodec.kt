@@ -53,6 +53,9 @@ object SaveCodec {
         // 11 -> 12: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
+        // 12 -> 13: booster wishes count (Booster.mood, wishResult, target, walkedAway, yearsGiving and
+        // RecruitingState.bonusNextK). All default to a neutral booster with this season's wish still open.
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

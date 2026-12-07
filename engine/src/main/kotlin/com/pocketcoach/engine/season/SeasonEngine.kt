@@ -337,6 +337,8 @@ object SeasonEngine {
                 if (signed.isNotEmpty()) c.news.add(0, "Early signing day: ${plural(signed.size, "recruit")} signed with you.")
             }
         }
+        // Booster wishes decided this week (a rivalry result, a win total reached, early signees).
+        Boosters.check(c, Boosters.Moment.WEEK)
         c.week++
         c.prep = WeekPrep(practice = c.prep.practice, focus = c.prep.focus)
         WeekPlanner.maybeEvent(c, rng)
@@ -461,6 +463,8 @@ object SeasonEngine {
         val missedMajority = met * 2 < total
         if (missedMajority) c.missedGoalSeasons++ else c.missedGoalSeasons = 0
         c.hotSeat = (c.hotSeat + Goals.hotSeatAtSeasonEnd(c, met, total)).coerceIn(0, 100)
+        // Boosters judge the season before the boss decides your future.
+        Boosters.check(c, Boosters.Moment.SEASON_OVER)
         val us = c.userSeason
         c.fired = Goals.firedAtSeasonEnd(c)
         val finish = when {
@@ -575,6 +579,7 @@ object SeasonEngine {
             OffseasonStep.SIGNING -> {
                 val signed = Recruiting.signingDay(c)
                 c.news.add(0, "Signing Day: your class has ${plural(Recruiting.incoming(c).count { !it.transfer }, "recruit")} (No. ${Recruiting.classRank(c)} nationally); ${signed.size} signed today.")
+                Boosters.check(c, Boosters.Moment.SIGNING_DONE)
                 c.offseasonStep = OffseasonStep.SPRING
             }
             OffseasonStep.SPRING -> {

@@ -84,9 +84,11 @@ def archive_info(item, path):
     if not any(f.get("name") == path for f in m.get("files", [])):
         print(f"  {item}: no file {path}", file=sys.stderr)
         return None
-    author = meta.get("creator") or meta.get("uploader") or "Unknown"
+    author = meta.get("creator") or "Unknown"
     if isinstance(author, list):
         author = ", ".join(author)
+    if "@" in str(author):  # an uploader's address, not a credit line
+        author = meta.get("title") or item
     return {"url": f"https://archive.org/download/{item}/{urllib.parse.quote(path)}", "license": lic,
             "author": str(author)[:120], "source": f"https://archive.org/details/{item}"}
 

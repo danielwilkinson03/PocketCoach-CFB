@@ -43,6 +43,7 @@ sealed interface Screen {
     data class PlayerDetail(val id: Int, val back: Screen) : Screen
     data class Prospect(val id: Int, val back: Screen) : Screen
     data object Staff : Screen
+    data class CoachingTree(val back: Screen) : Screen
     data object Carousel : Screen
     data object Legacy : Screen
     data object CoachProfile : Screen

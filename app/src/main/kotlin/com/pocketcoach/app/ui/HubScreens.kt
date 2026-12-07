@@ -733,6 +733,11 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             c.staff.sortedBy { it.role.ordinal }.forEach { co -> KeyValue("${co.role.label}: ${co.name}", "calling ${co.calling}") }
             Text("Tap to see your staff${if (c.role == com.pocketcoach.engine.model.Role.HC) " and hire coordinators" else ""}.", style = FoType.small.copy(color = Fo.Muted))
         }
+        SectionLabel("Coaching tree")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.CoachingTree(Screen.Hub(HubTab.CAREER))) }) {
+            Text(coachingTreeLine(c), style = FoType.bodyStrong)
+            Text("Tap to follow the assistants who worked under you, the head coaches they became, and the coaches you worked for.", style = FoType.small.copy(color = Fo.Muted))
+        }
         SectionLabel("Facilities")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Facilities) }) {
             Text(facilitiesLine(c), style = FoType.bodyStrong)

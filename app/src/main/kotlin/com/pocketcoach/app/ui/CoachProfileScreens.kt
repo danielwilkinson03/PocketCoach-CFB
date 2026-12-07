@@ -35,11 +35,11 @@ enum class ProfileTab(val label: String) { OVERVIEW("Overview"), SEASONS("Season
 fun CoachProfileScreen(vm: AppViewModel) {
     val c = vm.career ?: return
     @Suppress("UNUSED_VARIABLE") val v = vm.version
-    CoachProfileContent(c, onBack = { vm.go(Screen.Hub(HubTab.CAREER)) })
+    CoachProfileContent(c, onBack = { vm.go(Screen.Hub(HubTab.CAREER)) }, onTree = { vm.go(Screen.CoachingTree(Screen.CoachProfile)) })
 }
 
 @Composable
-fun CoachProfileContent(c: Career, start: ProfileTab = ProfileTab.OVERVIEW, onBack: () -> Unit) {
+fun CoachProfileContent(c: Career, start: ProfileTab = ProfileTab.OVERVIEW, onTree: () -> Unit = {}, onBack: () -> Unit) {
     var tab by rememberSaveable { mutableStateOf(start) }
     Column(Modifier.fillMaxSize()) {
         ScreenHeader("Coach profile", onBack = onBack, subtitle = "${c.role.longLabel}, ${c.userTeam.school}")
@@ -50,7 +50,7 @@ fun CoachProfileContent(c: Career, start: ProfileTab = ProfileTab.OVERVIEW, onBa
                 ProfileTab.OVERVIEW -> ProfileOverview(c)
                 ProfileTab.SEASONS -> ProfileSeasons(c)
                 ProfileTab.OPPONENTS -> ProfileOpponents(c)
-                ProfileTab.PRODUCED -> ProfileProduced(c)
+                ProfileTab.PRODUCED -> ProfileProduced(c, onTree)
             }
             Gap(20.dp)
         }
@@ -200,8 +200,17 @@ private fun ProfileOpponents(c: Career) {
 }
 
 @Composable
-private fun ProfileProduced(c: Career) {
+private fun ProfileProduced(c: Career, onTree: () -> Unit) {
     val p = CoachProfile.produced(c)
+    val tree = com.pocketcoach.engine.season.CoachingTree.summary(c)
+    Panel("Coaches produced", trailing = "Coaching tree", onTrailing = onTree) {
+        Cells("Coaches in your tree" to 2f, "${tree.coaches}" to 1f, end = setOf(1), first = true)
+        Cells("Became head coaches" to 2f, "${tree.headCoaches}" to 1f, end = setOf(1))
+        Cells("Head coaches right now" to 2f, "${tree.activeHeadCoaches}" to 1f, end = setOf(1))
+        Cells("Their record as head coaches" to 2f, "${tree.hcWins}-${tree.hcLosses}" to 1f, end = setOf(1))
+        Cells("Their conference / national titles" to 2f, "${tree.confTitles} / ${tree.natTitles}" to 1f, end = setOf(1))
+    }
+    Gap(12.dp)
     Panel("College honors") {
         Cells("Heisman winners" to 2f, "${p.heismans.size}" to 1f, end = setOf(1), first = true)
         Cells("National award winners" to 2f, "${p.nationalAwards.size + p.heismans.size}" to 1f, end = setOf(1))

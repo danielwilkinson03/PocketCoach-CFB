@@ -21,10 +21,10 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
 object ClinicLessons {
     val all: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, gameRotation, createPlay, replayAndStats,
+            welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, gameRotation, weather, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, nilPortal, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
+            week, filmGrades, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
         )
     }
 
@@ -490,7 +490,7 @@ object ClinicLessons {
             ClinicPage(
                 "Change the lineup mid-game",
                 listOf(
-                    "Pause the game and tap \"Depth chart, rotation & subs\". Pick a position, tap a player, then tap the one he swaps with. The change starts with the next snap.",
+                    "Pause the game and tap \"Depth chart & subs\". Pick a position, tap a player, then tap the one he swaps with. The change starts with the next snap.",
                     "It lasts for this game only. Your weekly depth chart stays as you set it, so next week starts from there again.",
                     "This works in career games, exhibitions, scenarios and Historic Moments.",
                 ),
@@ -563,6 +563,48 @@ object ClinicLessons {
                 "Which group rotates the most under the staff's default?",
                 listOf("Quarterbacks", "Offensive line", "Defensive line"), 2,
                 "Defensive linemen tire fastest, so real staffs roll them in waves. Quarterbacks and the offensive line play nearly every snap.",
+            ),
+        ),
+    )
+
+    private val weather = ClinicLesson(
+        id = "weather_changes", chapter = ClinicChapter.GAME_DAY, title = "Weather and how it changes",
+        summary = "Rain, wind, cold and heat change how plays go, and the weather can turn during the game.",
+        pages = listOf(
+            ClinicPage(
+                "What the weather does",
+                listOf(
+                    "Every outdoor game gets weather from that stadium's real local climate for the month, and the kickoff time sets how warm it is.",
+                    "Rain and snow make the ball slick (more fumbles and drops) and the footing bad (fewer long runs). Wind knocks down deep balls and pushes kicks: it helps whoever has it at their back, and teams switch ends each quarter. Cold shortens kicks. Heat and altitude tire players faster.",
+                    "Domes have no weather at all.",
+                ),
+            ),
+            ClinicPage(
+                "It can change mid-game",
+                listOf(
+                    "Like a real Saturday, the sky doesn't stay put for three and a half hours. Rain can move in, a shower can pass, a downpour can ease, rain can turn to snow, the wind can pick up, die down or switch directions, and it cools off as the sun goes down.",
+                    "The odds follow the local climate: a wet November in the Northwest turns far more often than October in the desert. The pre-game card gives a forecast, such as \"about 30% chance of rain moving in\", but never says what will happen.",
+                    "When it changes, a WEATHER note shows at the bottom of the field and in the play-by-play, and the strip under the score always shows the weather right now. The new weather counts from the next snap.",
+                ),
+            ),
+            ClinicPage(
+                "Adjust your plan",
+                listOf(
+                    "When the rain starts, lean on the run and short, safe throws, and protect the ball. When the wind picks up, take your deep shots and long kicks with it at your back.",
+                    "The computer coaches see the same weather and adjust too.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A dry game turns rainy in the 3rd quarter. What changes?",
+                listOf("Nothing until next week", "From the next snap: a slicker ball and worse footing", "Only the kickers notice"), 1,
+                "The new weather counts from the next snap: more fumbles and drops, shorter runs after contact and catch.",
+            ),
+            ClinicQuestion(
+                "The forecast says about 30% chance of rain moving in. What does that mean?",
+                listOf("It will rain in the 2nd half", "It might rain, about 3 games in 10 like this", "It won't rain"), 1,
+                "The forecast is odds, not a promise. Watch the field and adjust when it turns.",
             ),
         ),
     )
@@ -1054,6 +1096,49 @@ object ClinicLessons {
         ),
     )
 
+    private val filmGrades = ClinicLesson(
+        id = "film_grades", chapter = ClinicChapter.WEEK, title = "Film grades",
+        summary = "Every player gets a 0-100 grade from the game film. Use it to set your depth chart.",
+        pages = listOf(
+            ClinicPage(
+                "Grading the tape",
+                listOf(
+                    "After every game your staff grade the film snap by snap, like a real college staff. Each player gets credit or blame for his own job on each play: a block that held or got beaten, a route won, a throw on target, a tackle made, a pass broken up, a penalty.",
+                    "A player who barely played (fewer than 6 snaps) isn't graded that week. Kickers and punters are graded on every kick.",
+                ),
+                Table(listOf(
+                    "90+" to "Elite game",
+                    "80s" to "Very good",
+                    "70s" to "Good",
+                    "60s" to "An average day's work",
+                    "50s" to "Below average",
+                    "Under 50" to "A rough day",
+                )),
+            ),
+            ClinicPage(
+                "Season grade and trend",
+                listOf(
+                    "The season grade averages every game, counting each by how many snaps he played. The trend arrow compares his last two games with the rest of the season.",
+                    "Ratings say what a player can do. Film grades say what he actually did. A higher-rated starter can still lose his spot to a backup who keeps winning on tape.",
+                ),
+            ),
+            ClinicPage(
+                "Using it on the depth chart",
+                listOf(
+                    "Open Film grades from the Team tab, or the Film button on the depth chart. The depth chart shows each player's season grade, and the starter-versus-backup comparison adds a Film grade row.",
+                    "Once a backup has been graded in two games and beats a starter by 8 or more, the staff flag it. They also flag a starter in a slump. The call is still yours.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your starting linebacker is rated 78 and grades 58 on the season. His backup is rated 74 and grades 69 over three games. What does the film say?",
+                listOf("Ratings win, keep the starter", "The backup is outplaying him on tape", "Grades only matter for quarterbacks"), 1,
+                "The backup is beating him by 11 on film. Ratings are what a player can do; grades are what he did. You decide whether to make the switch.",
+            ),
+        ),
+    )
+
     private val shortcuts = ClinicLesson(
         id = "week_shortcuts", chapter = ClinicChapter.WEEK, title = "To-do list, plans and sim ahead",
         summary = "Spend your time on what matters and skip ahead safely.",
@@ -1128,6 +1213,54 @@ object ClinicLessons {
         ),
     )
 
+    private val earlyEnrollees = ClinicLesson(
+        id = "early_enrollees", chapter = ClinicChapter.PROGRAM, title = "Early enrollees",
+        summary = "Some signees skip the last semester of high school to start in January.",
+        pages = listOf(
+            ClinicPage(
+                "January or summer",
+                listOf(
+                    "In real college football about half of a big program's high school signees finish high school in December and enroll in January. They lift with the team all winter, learn the playbook and practice in the spring. The rest of the class reports in the summer.",
+                    "Only recruits who sign in the December early signing period can enroll early. A recruit who waits until National Signing Day in February arrives in the summer.",
+                    "Five-stars and quarterbacks enroll early most often. Signees of small programs do it less.",
+                ),
+            ),
+            ClinicPage(
+                "Why it matters",
+                listOf(
+                    "Early enrollees grow about 2 overall points from winter workouts and spring practice before their first season, plus your spring practice focus if it covers their position group. Summer arrivals start at their recruit rating.",
+                    "Only early enrollees are on campus for the spring game, so a freshman who turns heads there is one of them.",
+                    "Transfers from the January portal window also practice in the spring and get the spring focus growth.",
+                ),
+                Table(listOf(
+                    "Early enrollee" to "Winter + spring: about +2, plus the spring focus",
+                    "Winter transfer" to "Spring focus only",
+                    "Summer arrival" to "No head start",
+                )),
+            ),
+            ClinicPage(
+                "Asking a commit to come early",
+                listOf(
+                    "A recruit's page shows when he plans to enroll once he's committed to you, and the board marks early enrollees with EE.",
+                    "If a commit plans to arrive in the summer, you can ask him to enroll early for 1 recruiting hour. You get one ask per recruit. Players who want early playing time or a close bond with the coach say yes most; homebodies want to finish their senior year at home.",
+                    "Ask before he signs: once he signs, his plans are set.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A recruit signs on National Signing Day in February. When does he join the team?",
+                listOf("January, for spring practice", "The summer", "Right away"), 1,
+                "Only December signees can enroll early; February signees arrive in the summer.",
+            ),
+            ClinicQuestion(
+                "Your QB commit plans to arrive in the summer. What can you do?",
+                listOf("Nothing", "Ask him to enroll early before he signs", "Ask him after Signing Day"), 1,
+                "You get one ask per commit, and only before he signs.",
+            ),
+        ),
+    )
+
     private val nilPortal = ClinicLesson(
         id = "nil_portal", chapter = ClinicChapter.PROGRAM, title = "NIL and the transfer portal",
         summary = "Budgets, bidding wars and keeping your players.",
@@ -1154,6 +1287,37 @@ object ClinicLessons {
                 "Why be careful with huge NIL deals?",
                 listOf("They only last one season", "They take money from future years too", "Recruits don't care about NIL"), 1,
                 "Deals are multi-year, so they eat into next year's budget.",
+            ),
+        ),
+    )
+
+    private val programsRiseAndFall = ClinicLesson(
+        id = "programs_rise_fall", chapter = ClinicChapter.PROGRAM, title = "How other programs rise and fall",
+        summary = "Every school builds its roster from real classes and transfers.",
+        pages = listOf(
+            ClinicPage(
+                "Real rosters everywhere",
+                listOf(
+                    "Every other school keeps its actual players from year to year. Seniors graduate, stars leave early for the NFL, and backups transfer out.",
+                    "The recruits you battle for don't vanish when they pick someone else: on Signing Day they join that school, and you'll face them for the next four years.",
+                    "Transfers in the portal come off real rosters too. Wherever they sign is where they play next season.",
+                ),
+            ),
+            ClinicPage(
+                "Dynasties and slides",
+                listOf(
+                    "A school recruits on its prestige, how good the team is now, its brand, how it has finished lately, its head coach and its NIL money.",
+                    "Winning brings better classes, which bring more winning. That's how dynasties form.",
+                    "Programs fall too: great coaches retire or get hired away, a bad hire gets fired after a few rough years, and a slipping team recruits worse until it turns things around.",
+                    "Watch the national top classes after Signing Day to see who is loading up for the years ahead.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A 5-star you recruited signs with your rival. What happens?",
+                listOf("He disappears from the game", "He joins your rival's roster next season", "He enters the NFL draft"), 1,
+                "Every school's signees join its roster, so you'll see him across the field.",
             ),
         ),
     )

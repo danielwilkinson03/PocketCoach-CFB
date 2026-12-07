@@ -269,7 +269,7 @@ object Media {
         val qbEntry = ctx.stats.filter { (id, s) -> byId[id]?.position == Position.QB && s.passAtt >= 10 }.maxByOrNull { it.value.passAtt }
         if (qbEntry != null && !ctx.won && qbEntry.value.ints >= 2 && c.role != Role.DC) {
             val qb = byId[qbEntry.key]!!
-            val backup = WeekPlanner.ordered(c, Position.QB).firstOrNull { it.id != qb.id && !it.injured }
+            val backup = WeekPlanner.ordered(c, Position.QB).firstOrNull { it.id != qb.id && it.available }
             return PressQuestion(
                 BEAT, "${qb.name} threw ${qbEntry.value.ints} interceptions. Is his job safe?",
                 listOf(
@@ -418,7 +418,7 @@ object Media {
         }
         // A starting job promised earlier this season stays his (the weekly automatic lineup would otherwise undo it).
         m.pinned.retainAll { id -> c.roster.any { it.id == id } }
-        for (id in m.pinned) c.roster.firstOrNull { it.id == id && !it.injured }?.let { moveToTop(c, it) }
+        for (id in m.pinned) c.roster.firstOrNull { it.id == id && it.available }?.let { moveToTop(c, it) }
         // Players who left the roster end their stories.
         val ids = c.roster.map { it.id }.toSet()
         m.storylines.filter { it.active && it.playerId !in ids }.forEach { it.active = false }
@@ -612,7 +612,7 @@ object Media {
     }
 
     private fun starterIds(c: Career): Set<Int> = Position.entries.flatMap { pos ->
-        WeekPlanner.ordered(c, pos).filter { !it.injured }.take(RosterGen.startersAt(pos))
+        WeekPlanner.ordered(c, pos).filter { it.available }.take(RosterGen.startersAt(pos))
     }.map { it.id }.toSet()
 
     private fun topPerformer(c: Career, ctx: GameContext): Player? {

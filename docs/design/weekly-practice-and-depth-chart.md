@@ -36,6 +36,13 @@ Each tile shows a one-line status (for example "Plan set: Normal / Hard / Normal
 - **Best lineup** button auto-sorts by rating, skipping injured players.
 - Warnings when a starter is injured or very tired.
 
+## Film grades (December 2026)
+- After every game the staff grade the film: every player on your team gets a 0-100 grade (60s average, 70s good, 80s very good, 90+ elite, under 50 a rough day). Graded snap by snap from what happened on each play (blocks held or beaten, routes won, throws on target, tackles, pass breakups, penalties), with better players winning more reps. Grading uses its own dice, so it never changes a game.
+- Players need 6 snaps to be graded; kickers and punters are graded on every kick.
+- Season grade = the games averaged by snaps; trend = last two games against the rest of the season.
+- Where it shows: Film grades screen (Team tab, the depth chart's Film button), a Film column on the depth chart, a Film grade row in the starter-versus-backup comparison, the player page (game by game), and the top and bottom grades on the final score screen.
+- The staff flag a backup who outgrades a starter by 8+ (both graded in 2+ games) and a starter in a slump. They only advise; grades don't move the depth chart by themselves.
+
 ## Player morale and chemistry
 Goal: adds story and stakes without pulling focus from football. At most **one event per week** to respond to, and every event can be answered in one tap.
 - Each player shows a happy / neutral / upset face. Upset players play slightly worse and may transfer after the season.

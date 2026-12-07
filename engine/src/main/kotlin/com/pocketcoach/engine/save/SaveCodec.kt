@@ -68,7 +68,9 @@ object SaveCodec {
         // Empty in old saves: it is built the first time it is needed from the same rosters the old rules made,
         // so every computer team looks exactly as it did before the update.
         { it },
-        // 16 -> 17: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
+        // 16 -> 17: weekly film grades for your players ("film" starts empty and fills in from the next game).
+        { it },
+        // 17 -> 18: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
         // used, following the computer programs' head coaches (Career.league), with his school's old 4th-down habits.
         { it },
     )

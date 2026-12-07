@@ -487,6 +487,7 @@ object SeasonEngine {
         c.phase = SeasonPhase.REVIEW
         Rivalries.closeSeason(c)
         Honors.closeSeason(c)
+        Committee.closeSeason(c)
         Goals.evaluate(c)
         val met = c.goals.count { it.met == true }
         val total = c.goals.size

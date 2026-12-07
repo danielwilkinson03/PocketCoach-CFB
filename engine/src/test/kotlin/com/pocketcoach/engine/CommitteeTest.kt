@@ -88,6 +88,11 @@ class CommitteeTest {
         // Every at-large team is ranked ahead of every team left out.
         val lastAtLarge = final.field.indices.filter { final.bids[it].isEmpty() }.maxOfOrNull { ranks[it] } ?: 0
         final.out.forEach { id -> assertTrue((final.entries.firstOrNull { it.teamId == id }?.rank ?: 99) > lastAtLarge) }
+        // After the season only the Selection Sunday ranking is kept.
+        var guard = 0
+        while (c.phase != SeasonPhase.REVIEW && guard++ < 10) playWeek(c)
+        SeasonEngine.reviewSeason(c)
+        assertEquals(listOf(final.number), Committee.releases(c).map { it.number })
     }
 
     @Test

@@ -77,6 +77,17 @@ object Committee {
     /** "No. 7 in the CFP rankings" style text for a team, or null before the first release or when unranked. */
     fun rankText(c: Career, id: String): String? = rankOf(c, id)?.takeIf { it > 0 }?.let { "No. $it" }
 
+    /** The season is over: keep only the Selection Sunday ranking (the weekly ones are history; saves stay small). */
+    fun closeSeason(c: Career) {
+        val st = c.committee
+        if (st.releases.size > 1) {
+            val last = st.releases.last()
+            st.releases.clear()
+            st.releases += last
+        }
+        st.unseen = false
+    }
+
     /** After each game week: publish this week's ranking when it's a release week. */
     fun weekly(c: Career) {
         if (c.phase != SeasonPhase.REGULAR) return

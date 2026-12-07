@@ -98,7 +98,8 @@ class SigningDayTest {
             val c = SeasonEngine.newCareer(pack, CareerMode.PICK_ANY, listOf("texas", "lsu", "kansas")[seed - 1], Role.HC, Difficulty.NORMAL, seed * 7L)
             simSeason(c)
             val early = SigningDay.show(c, national = false)!!
-            flips += early.events.count { it.kind == SigningKind.FLIP }
+            flips += early.flips
+            assertTrue(early.events.count { it.kind == SigningKind.FLIP } <= early.flips)
             signings += Recruiting.state(c).prospects.count { it.signed && !it.transfer }
         }
         println("Signing day flips: $flips of $signings")

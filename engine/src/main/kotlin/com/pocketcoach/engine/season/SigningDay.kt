@@ -64,6 +64,8 @@ class SigningShow(
     /** Everyone who signed with you today (shown or not). */
     val yourSignees: Int,
     var watched: Boolean = false,
+    /** Every flip on the day, shown or not. */
+    val flips: Int = 0,
 )
 
 /**
@@ -145,8 +147,8 @@ object SigningDay {
                     margin > FLIP_MARGIN * 2 -> 55
                     margin > FLIP_MARGIN -> 35
                     margin > 0 -> 20
-                    margin > -FLIP_MARGIN -> 10
-                    margin > -FLIP_MARGIN * 2 -> 3
+                    margin > -FLIP_MARGIN -> 15
+                    margin > -FLIP_MARGIN * 2 -> 6
                     else -> 0
                 }
                 if (rng.nextInt(100) < flipOdds) {
@@ -215,6 +217,7 @@ object SigningDay {
             season = c.season, national = national, dateLabel = dateLabel(date), events = kept,
             startRank = startRank, startTop = startTop,
             yourSignees = outcomes.count { it.school == you },
+            flips = outcomes.count { it.kind == SigningKind.FLIP },
         )
         st.shows += result
         return result

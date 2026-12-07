@@ -150,6 +150,7 @@ fun App(vm: AppViewModel) {
         is Screen.ClinicLesson -> s.back
         is Screen.ClinicDrill -> s.back
         Screen.Facilities -> vm.career?.let { com.pocketcoach.app.ui.facilitiesBack(it) }
+        Screen.Rulebook -> vm.career?.let { com.pocketcoach.app.ui.rulebookBack(it) }
         is Screen.News -> s.back
         is Screen.PreviewShow -> s.back
         is Screen.SigningShow -> s.back
@@ -199,6 +200,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.ClinicLesson -> com.pocketcoach.app.ui.ClinicLessonScreen(vm, s.id, s.back)
         is Screen.ClinicDrill -> com.pocketcoach.app.ui.ClinicDrillScreen(vm, s.kind, s.back)
         Screen.Facilities -> com.pocketcoach.app.ui.FacilitiesScreen(vm)
+        Screen.Rulebook -> com.pocketcoach.app.ui.RulebookScreen(vm)
         is Screen.News -> com.pocketcoach.app.ui.NewsScreen(vm, s.back)
         is Screen.PreviewShow -> com.pocketcoach.app.ui.PreviewShowScreen(vm, s.back)
         is Screen.SigningShow -> com.pocketcoach.app.ui.SigningShowScreen(vm, s.national, s.back)

@@ -59,6 +59,8 @@ sealed interface Screen {
     data class ClinicLesson(val id: String, val back: Screen) : Screen
     data class ClinicDrill(val kind: com.pocketcoach.engine.clinic.DrillKind, val back: Screen) : Screen
     data object Facilities : Screen
+    /** The rules committee's proposal and veto, and the rules your career's games use. */
+    data object Rulebook : Screen
     data class News(val back: Screen = Hub()) : Screen
     data class PreviewShow(val back: Screen = Hub()) : Screen
     data class SigningShow(val national: Boolean, val back: Screen = Hub()) : Screen
@@ -373,6 +375,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         // Keep the chosen home-screen icon after an update that changes the icon set (off the main thread).
         prefs.iconTeam?.let { team -> applyIcon(team) }
         career = store.load(slot)
+        career?.let { com.pocketcoach.engine.season.Atmosphere.announce(it) }
         // Sound and vibration are phone-wide now: the first run after the update copies them from the last career.
         prefs.seedAudio(career?.settings)
         applyAudio()
@@ -424,6 +427,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         slot = s
         store.lastSlot = s
         career = c
+        com.pocketcoach.engine.season.Atmosphere.announce(c)
         version++
         val resumed = SeasonEngine.resumeLiveGame(c)
         if (resumed != null) {

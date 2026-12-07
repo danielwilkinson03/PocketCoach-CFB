@@ -24,7 +24,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, clockManagement, callSheet, gameSubs, createPlay, replayAndStats,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, newsDesk, shortcuts, rivalries, titleRace, recruiting, nilPortal, signingDay, facilities, media, career, contracts, nflDraft, honors,
+            week, newsDesk, shortcuts, rivalries, bigGames, titleRace, recruiting, nilPortal, signingDay, facilities, media, career, contracts, rulesCommittee, nflDraft, honors,
         )
     }
 
@@ -826,7 +826,7 @@ object ClinicLessons {
             ClinicPage(
                 "Overtime",
                 listOf(
-                    "College overtime: each team gets the ball at the 25, with one timeout per period. From the third overtime, teams alternate two-point tries, and whoever calls that side calls the play.",
+                    "College overtime: each team gets the ball at the 25, with one timeout per period. From the second overtime a touchdown must be followed by a two-point try (no kick). From the third overtime, teams alternate two-point tries, and whoever calls that side calls the play. (These are the 2026 rules: the rules committee can change them in a long career.)",
                     "A turnover returned for a touchdown in overtime ends the game. A safety gives the defense 2 points and ends the possession.",
                     "Going for two in regulation works the same way: you call the snap from the 3. A defensive foul on the try moves the ball half the distance and the try is run again. An offensive foul is walked off the other way (5 yards for a false start, 10 for holding) and the try is run again from there.",
                 ),
@@ -1226,6 +1226,61 @@ object ClinicLessons {
         ),
     )
 
+    private val bigGames = ClinicLesson(
+        id = "big_game_atmosphere", chapter = ClinicChapter.WEEK, title = "Big games: the show, prime time, blackouts, homecoming",
+        summary = "Some Saturdays the whole stadium shows up early.",
+        pages = listOf(
+            ClinicPage(
+                "Saturday Countdown comes to town",
+                listOf(
+                    "Every week the Saturday Countdown show broadcasts live from the campus of the biggest game: two ranked teams, a rivalry, a playoff game. The pick is announced in the news at the start of the week and never changes.",
+                    "When the show is on a campus, the home crowd is louder. If both teams are ranked (or it's a rivalry) the network moves the kickoff to prime time, and night games are louder still.",
+                    "Win on the show's stage and your hot seat cools a little and the locker room gets a lift.",
+                ),
+            ),
+            ClinicPage(
+                "Blackouts and color-outs",
+                listOf(
+                    "Each school asks its fans to wear one color for one home game a season: a Blackout, a Whiteout, an Orange-out, depending on the school's colors. It's usually the biggest home game on the schedule.",
+                    "As head coach you can move your school's color-out to a different home game once a season, from the week card.",
+                    "A color-out makes the home crowd louder, so on the road expect more false starts and use the silent count.",
+                ),
+            ),
+            ClinicPage(
+                "Homecoming",
+                listOf(
+                    "Every school has one homecoming game, usually a mid-season conference game against a team it expects to beat.",
+                    "The crowd is a little louder. Win your homecoming game and the alumni give to the facilities fund; lose it and your hot seat warms a little.",
+                ),
+            ),
+            ClinicPage(
+                "Recruits notice",
+                listOf(
+                    "An official visit during a home game counts for more when the stadium is rocking: the show on campus, a color-out, prime time and homecoming all help.",
+                    "Stadium upgrades from the Facilities screen make your home crowd louder every week, on top of all of this.",
+                ),
+                Table(listOf(
+                    "Show on campus" to "Louder crowd, visits count about 10% more",
+                    "Color-out" to "Louder crowd, visits about 6% more",
+                    "Prime time" to "Night-game crowd, visits about 4% more",
+                    "Homecoming" to "A bit louder, alumni donation after a win",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You're the head coach. How often can you move your school's blackout to another home game?",
+                listOf("Every week", "Once a season", "Never"), 1,
+                "The athletic department lets the head coach move the color-out once a season.",
+            ),
+            ClinicQuestion(
+                "When is the best week to bring a recruit on an official visit?",
+                listOf("A road game", "A home game with the show on campus", "A bye week"), 1,
+                "A packed, loud home stadium sells the school, and the national show on campus helps most.",
+            ),
+        ),
+    )
+
     private val titleRace = ClinicLesson(
         id = "title_race_tiebreakers", chapter = ClinicChapter.WEEK, title = "Standings, tiebreakers and the playoff",
         summary = "How the title game and the playoff field are picked.",
@@ -1427,6 +1482,51 @@ object ClinicLessons {
                 "When does asking for everything carry the most risk?",
                 listOf("With several other offers in hand", "When you have little leverage", "Never"), 1,
                 "With little leverage the school may decide you're asking too much and pull the offer.",
+            ),
+        ),
+    )
+
+    private val rulesCommittee = ClinicLesson(
+        id = "rules_committee", chapter = ClinicChapter.PROGRAM, title = "The rules committee",
+        summary = "How the rulebook changes over a long career, and your veto.",
+        pages = listOf(
+            ClinicPage(
+                "Rules change over time",
+                listOf(
+                    "Your career starts with the real 2026 college rules. Like the real NCAA, a rules committee meets every February and can change them.",
+                    "It works on a two-year cycle: big changes only pass in rules-book years (even-numbered seasons, like 2028). In between, only player-safety changes can pass. So expect a new rule every few seasons, not every year.",
+                ),
+            ),
+            ClinicPage(
+                "What can change",
+                listOf("Every proposal is a change the sport is really talking about, often one the NFL already made."),
+                Table(listOf(
+                    "Kickoffs" to "Touchbacks move from the 25 to the 30, then the 35",
+                    "Extra point" to "Snapped from the 15: a 32-yard kick, more misses",
+                    "Two-point try" to "From the 2 instead of the 3",
+                    "Overtime" to "The two-point shootout starts a period sooner",
+                    "Clock" to "No brief stop for first downs, even late in a half",
+                )),
+            ),
+            ClinicPage(
+                "Your veto",
+                listOf(
+                    "When the committee proposes something, it shows up in the news and on the offseason screen. Tap Rules committee to read what changes and why.",
+                    "Don't like it? Veto it before the season starts and the old rule stays. Otherwise it becomes the rule for every game from the next season on. The Rulebook (Career tab) shows the rules you play by and every past proposal.",
+                    "Computer coaches know the rules too: a touchback at the 35 changes their 4th-down math, and a longer extra point makes the kick less sure.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "In which offseason can a big, non-safety rule change pass?",
+                listOf("Every offseason", "Before an even-numbered season, like 2028", "Never"), 1,
+                "Like the real NCAA, big changes wait for a rules-book year (even-numbered seasons). Safety changes can pass any year.",
+            ),
+            ClinicQuestion(
+                "The committee proposes a rule you don't like. What can you do?",
+                listOf("Nothing", "Veto it before the season starts", "Only change it in exhibition games"), 1,
+                "Your veto keeps the old rule for your career.",
             ),
         ),
     )

@@ -53,6 +53,9 @@ object SaveCodec {
         // 11 -> 12: awards, record books, Rings of Honor and the Hall of Fame ("honors" starts empty; the season in
         // progress fills in the user's games from here on and simulates box scores for the rest).
         { it },
+        // 12 -> 13: career yearbook and scrapbook ("yearbook" starts empty; seasons already played get shorter pages
+        // rebuilt from the season history, awards and trophy case when the scrapbook is opened).
+        { it },
     )
 
     fun encode(c: Career): String = json.encodeToString(Career.serializer(), c)

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -127,6 +128,29 @@ class FrontOfficeScreenshotTest {
 
     /** The coach-headset launcher icon in a spread of school colors. */
     @OptIn(ExperimentalLayoutApi::class)
+    /** A finished season's yearbook page (Georgia, quick-simmed). */
+    @Test
+    fun yearbookPage() {
+        val c = SeasonEngine.newCareer(DataPackLoader.load(), CareerMode.PICK_ANY, "georgia", Role.HC, Difficulty.NO_FIRING, 21)
+        var guard = 0
+        while (c.phase != com.pocketcoach.engine.season.SeasonPhase.REVIEW && guard++ < 40) {
+            if (c.userGameThisWeek() == null) { SeasonEngine.endWeek(c); continue }
+            SeasonEngine.prepareForGame(c)
+            val sim = com.pocketcoach.engine.sim.GameSim(SeasonEngine.gameSetup(c, com.pocketcoach.engine.sim.PlayMode.QUICK_SIM, true, true))
+            sim.simToEnd()
+            SeasonEngine.finishUserGame(c, sim)
+        }
+        SeasonEngine.reviewSeason(c)
+        val page = com.pocketcoach.engine.season.Yearbook.page(c, c.season)!!
+        paparazzi.snapshot {
+            Studio(c) {
+                Column(Modifier.fillMaxSize().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(14.dp)) {
+                    com.pocketcoach.app.ui.YearbookPageBody(c, page) {}
+                }
+            }
+        }
+    }
+
     @Test
     fun appIcons() {
         val teams = DataPackLoader.load().teams.sortedByDescending { it.overall }.take(30)

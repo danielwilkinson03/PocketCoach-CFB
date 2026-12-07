@@ -275,6 +275,7 @@ object SeasonEngine {
             c.chemistry = (c.chemistry + if (won) 3 else -2).coerceIn(0, 100)
         }
         val line = TopPlays.gameLine(c, game)
+        Yearbook.noteGame(c, sim, game) { clipId(c, it) }
         val userClips = sim.highlights(3).mapNotNull { r -> Clip.of(r, sim, c.season, c.week, line, userGame = true, id = clipId(c, r.index)) }
         endWeek(c, userClips, hurtToday)
         Media.pressAfterGame(c, media)
@@ -477,6 +478,7 @@ object SeasonEngine {
         Reputation.closeSeason(c)
         c.history[c.history.lastIndex] = SeasonRecord(c.season, c.userTeamId, c.role, us.wins, us.losses, finish, met, total, grade, before, c.reputation)
         Honors.coachRing(c)
+        Yearbook.writePage(c)
         c.offers = Jobs.offers(c).toMutableList()
         // Players reveal their development traits at season end.
         c.roster = c.roster.map { it.copy(devTraitRevealed = true) }.toMutableList()

@@ -8,6 +8,8 @@ import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.Role
 import com.pocketcoach.engine.model.Side
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlin.math.abs
 import kotlin.math.max
@@ -29,49 +31,72 @@ enum class Motive(val label: String, val short: String) {
     PRO_PIPELINE("NFL pipeline", "NFL"),
 }
 
+/** Where a recruit is coming from. Added in save v23; older prospects are high schoolers. */
+@Serializable
+enum class RecruitOrigin(val label: String) {
+    HIGH_SCHOOL("High school"),
+    /** Junior college: older, polished, ready to play now, two or three seasons left. */
+    JUCO("Junior college"),
+    /** From outside the US: raw prospects with upside, plus older Australian punters from a punting academy. */
+    INTERNATIONAL("International"),
+}
+
 @Serializable
 enum class RecruitAction(val label: String, val hours: Int) {
     CALL("Call", 1), SCOUT("Scout", 3), OFFER("Offer", 2), VISIT("Official visit", 8), IN_HOME("In-home visit", 6), RAISE_NIL("Raise NIL", 1)
 }
 
 /** A high school prospect or transfer. True ratings are in [player]; the user sees ranges until scouted. */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 class Prospect(
+    // Fields marked EncodeDefault NEVER are left out of the save while they hold their default (most of the 470
+    // prospects are untouched), which keeps save files small; loading fills the defaults back in.
     val id: Int,
     val player: Player,
     val stars: Int,
     val motives: List<Motive>,
     /** 0..3 scouting depth. Transfers are fully visible. */
-    var scouted: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var scouted: Int = 0,
     /** Yearly NIL asking price in $K. */
     val nilAsk: Int,
     /** School id -> interest 0..1000. */
     val interest: MutableMap<String, Int> = mutableMapOf(),
     val offers: MutableSet<String> = mutableSetOf(),
-    var committedTo: String? = null,
-    var signed: Boolean = false,
-    var visited: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var committedTo: String? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var signed: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var visited: Boolean = false,
     /** The user's yearly NIL offer in $K and the best rival offer. */
-    var userNil: Int = 0,
-    var topRivalNil: Int = 0,
-    val transfer: Boolean = false,
-    val fromTeam: String = "",
-    var calls: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var userNil: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var topRivalNil: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val transfer: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val fromTeam: String = "",
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var calls: Int = 0,
     /** National ranking among all prospects (1 = best). */
     var nationalRank: Int = 0,
     /** Weekly interest (0..100) in the user's school and in the best rival, oldest first. Added in save v1 without a format change. */
-    val trendYou: MutableList<Int> = mutableListOf(),
-    val trendTop: MutableList<Int> = mutableListOf(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val trendYou: MutableList<Int> = mutableListOf(),
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val trendTop: MutableList<Int> = mutableListOf(),
     /** Week of the home game picked for his official visit (0 = none set). Save v18. */
-    var visitWeek: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var visitWeek: Int = 0,
     /** You visited his home during a contact period. */
-    var inHome: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var inHome: Boolean = false,
     /** He worked out at your summer camp. */
-    var campAttended: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var campAttended: Boolean = false,
     /** Signed in the December early signing period (only December signees can enroll in January). Save v15. */
-    var signedEarly: Boolean = false,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var signedEarly: Boolean = false,
     /** You asked him to enroll early: 0 not asked, 1 he said yes, 2 he said no. Save v15. */
-    var earlyAsk: Int = 0,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var earlyAsk: Int = 0,
+    /** Save v23: junior college or international recruits. Left out of the save when default (a high schooler) to keep saves small. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val origin: RecruitOrigin = RecruitOrigin.HIGH_SCHOOL,
+    /** The junior college ("Hutchinson CC (KS)") or the pathway or academy ("ProKick Australia"). */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val fromSchool: String = "",
+    /** Country for international recruits ("Australia"), else empty. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val country: String = "",
+    /** Age when he would enroll, shown for older recruits (0 = a normal high school senior). */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val age: Int = 0,
+    /** Rank among junior college prospects (JUCO only). */
+    @EncodeDefault(EncodeDefault.Mode.NEVER) var originRank: Int = 0,
 ) {
     val position get() = player.position
     val name get() = player.name
@@ -81,12 +106,55 @@ class Prospect(
     /** What the user can see of his overall: a range that narrows with scouting. */
     fun overallRange(): IntRange {
         if (transfer || scouted >= 3) return trueOverall..trueOverall
-        val spread = when (scouted) { 0 -> 9; 1 -> 5; else -> 2 }
+        // International prospects have little film against good competition, so the guess is wider.
+        val spread = if (international) when (scouted) { 0 -> 13; 1 -> 8; else -> 4 } else when (scouted) { 0 -> 9; 1 -> 5; else -> 2 }
         val center = trueOverall + ((id * 7919) % (spread * 2 + 1)) - spread // a fixed, honest offset
         return (center - spread).coerceAtLeast(30)..(center + spread).coerceAtMost(99)
     }
 
     fun potentialKnown() = transfer || scouted >= 3
+
+    val juco get() = origin == RecruitOrigin.JUCO
+    val international get() = origin == RecruitOrigin.INTERNATIONAL
+
+    /** A short tag for lists: "JUCO", the country code, or nothing for a high schooler. */
+    fun originTag(): String = when (origin) {
+        RecruitOrigin.JUCO -> "JUCO"
+        RecruitOrigin.INTERNATIONAL -> player.homeState
+        RecruitOrigin.HIGH_SCHOOL -> ""
+    }
+
+    /** Where he's from, in words. */
+    fun fromText(): String = when (origin) {
+        RecruitOrigin.JUCO -> "JUCO · $fromSchool"
+        RecruitOrigin.INTERNATIONAL -> "$country · $fromSchool"
+        RecruitOrigin.HIGH_SCHOOL -> state
+    }
+
+    /** A plain-English line on what kind of recruit he is, or null for a normal high schooler. */
+    fun background(): String? {
+        val seasons = when (seasonsLeft()) { 1 -> "one season"; 2 -> "two seasons"; 3 -> "three seasons"; 4 -> "four seasons"; else -> "five seasons" }
+        return when {
+            juco -> "Junior college ${if (player.year == ClassYear.JR) "junior" else "sophomore"} from $fromSchool, age $age. Ready to play now with up to $seasons left (his JUCO years count toward the five), but less room to grow than a high schooler. His college film means scouting starts one step in."
+            international && (position == Position.P || position == Position.K) ->
+                "From $country via $fromSchool, age $age. Years of Australian rules football make him polished right away, and he still has $seasons to play."
+            international -> "From $country ($fromSchool), age $age. Raw today with big upside. There's little film against good competition, so his ratings are harder to scout."
+            else -> null
+        }
+    }
+
+    /** Sort key for lists: national rank for high schoolers, then JUCO rank, then everyone else. */
+    fun listRank(): Int = when {
+        nationalRank > 0 -> nationalRank
+        juco -> 1000 + originRank
+        else -> 2000 + (100 - stars * 10) * 10 + (99 - trueOverall).coerceAtLeast(0)
+    }
+
+    /** Seasons he can play once he arrives, under five-in-five (a junior college junior used two, so he has three). */
+    fun seasonsLeft(): Int = com.pocketcoach.engine.model.Eligibility.seasonsLeftAfter(player) + 1
+
+    /** How long a new NIL deal for him runs: transfers sign 1-year deals, everyone else up to 3 (never past his eligibility). */
+    fun dealYears(): Int = if (transfer) 1 else min(3, seasonsLeft())
 
     fun leader(): String? = interest.maxByOrNull { it.value }?.key
 
@@ -145,6 +213,8 @@ class RecruitingState(
     /** Fourth-year seniors who move on instead of using their fifth season, once decided in January ([FifthYears]). */
     val movingOn: MutableList<Int> = mutableListOf(),
     var fifthYearsDecided: Boolean = false,
+    /** Save v23: this cycle's junior college and international prospects have been added. */
+    var extrasAdded: Boolean = false,
 )
 
 /**
@@ -162,7 +232,14 @@ object Recruiting {
 
     fun state(c: Career): RecruitingState {
         val r = c.recruiting
-        if (r != null && r.season == c.season) return r
+        if (r != null && r.season == c.season) {
+            // A save from before v23: add this cycle's JUCO and international prospects if the class is still open.
+            if (!r.extrasAdded) {
+                r.extrasAdded = true
+                if (!r.earlySigningDone && r.portalStage == PortalStage.CLOSED) addExtras(c, r)
+            }
+            return r
+        }
         val fresh = newCycle(c)
         c.recruiting = fresh
         return fresh
@@ -187,6 +264,8 @@ object Recruiting {
         // Old deals carry over from the previous cycle.
         c.recruiting?.deals?.filter { it.covers(c.season) || it.startSeason > c.season }?.let { st.deals += it }
         generatePool(c, st, rng)
+        addExtras(c, st)
+        st.extrasAdded = true
         return st
     }
 
@@ -230,7 +309,7 @@ object Recruiting {
         for (p in mine) {
             val i = st.deals.indexOfFirst { it.playerId == null && it.playerName == p.name && it.startSeason == next }
             if (p.userNil <= 0) { if (i >= 0) st.deals.removeAt(i); continue }
-            val deal = NilDeal(p.name, p.userNil, next, if (p.transfer) 1 else 3)
+            val deal = NilDeal(p.name, p.userNil, next, p.dealYears())
             if (i < 0) st.deals += deal else if (st.deals[i].perYearK != p.userNil) st.deals[i] = deal
         }
     }
@@ -318,6 +397,111 @@ object Recruiting {
         return Prospect(id, player, stars, motives, scouted = if (transfer) 3 else 0, nilAsk = ask, transfer = transfer, fromTeam = fromTeam)
     }
 
+    // ---------- junior college and international prospects ----------
+
+    /**
+     * Adds the cycle's junior college transfers, Australian punters and other international prospects
+     * (counts and places from datapack/recruit_origins.json). Uses its own dice, so the high school class
+     * is exactly the same as before this feature.
+     */
+    fun addExtras(c: Career, st: RecruitingState) {
+        val pack = DataPackLoader.recruitOrigins()
+        val rng = Random(c.worldSeed * 29 + c.season * 7 + 3)
+        val made = mutableListOf<Prospect>()
+        if (pack.jucos.isNotEmpty()) repeat(pack.jucoPerCycle) { made += makeJuco(st, rng, pack.jucos) }
+        pack.kickingAcademy?.let { a -> repeat(pack.kickingPerCycle) { made += makeKicker(st, rng, a) } }
+        if (pack.countries.isNotEmpty()) repeat(pack.internationalPerCycle) { made += makeInternational(st, rng, pack.countries) }
+        made.filter { it.juco }.sortedByDescending { it.stars * 100 + it.trueOverall }.forEachIndexed { i, p -> p.originRank = i + 1 }
+        for (p in made) seedRivals(c, p, rng)
+        st.prospects += made
+    }
+
+    private fun <T> weighted(rng: Random, items: List<T>, weight: (T) -> Int): T {
+        var r = rng.nextInt(items.sumOf { weight(it).coerceAtLeast(1) })
+        for (it in items) { r -= weight(it).coerceAtLeast(1); if (r < 0) return it }
+        return items.last()
+    }
+
+    /** NIL asks for older recruits run lower than for high schoolers of the same stars (fewer bidders). */
+    private fun askFor(stars: Int, pos: Position, motives: List<Motive>, rng: Random, factor: Double): Int =
+        (when (stars) { 5 -> rng.nextInt(500, 1000); 4 -> rng.nextInt(150, 400); 3 -> rng.nextInt(30, 120); else -> rng.nextInt(6, 30) } *
+            (if (pos == Position.QB) 1.5 else 1.0) * (if (Motive.NIL in motives) 1.3 else 0.9) * factor).roundToInt().coerceAtLeast(5)
+
+    /**
+     * A junior college player: two to four stars (a five-star is rare), already better than a high schooler of the same
+     * stars, but with less growth left. Most arrive as juniors with two seasons to play; some as sophomores with three.
+     * His college film means scouting starts one step in. He always wants to play right away.
+     */
+    private fun makeJuco(st: RecruitingState, rng: Random, jucos: List<com.pocketcoach.engine.model.PackJuco>): Prospect {
+        val school = weighted(rng, jucos) { it.weight }
+        val stars = when (rng.nextInt(100)) { in 0..1 -> 5; in 2..19 -> 4; in 20..69 -> 3; else -> 2 }
+        val pos = pickPos(rng).let { if (it == Position.K || it == Position.P) Position.DL else it }
+        val talent = when (stars) {
+            5 -> rng.nextInt(74, 81); 4 -> rng.nextInt(68, 75); 3 -> rng.nextInt(62, 69); else -> rng.nextInt(55, 62)
+        }
+        // Many JUCO players are from the junior college's own region; the rest came from anywhere.
+        val home = if (rng.nextInt(100) < 45) school.state else pickState(rng)
+        val base = RosterGen.recruit(0, pos, talent, home, rng)
+        val year = if (rng.nextInt(100) < 75) ClassYear.JR else ClassYear.SO
+        val id = st.nextId++
+        val player = base.copy(
+            id = -id, firstName = Names.first[rng.nextInt(Names.first.size)], lastName = Names.last[rng.nextInt(Names.last.size)],
+            potential = (base.overall + rng.nextInt(2, 11)).coerceAtMost(99), year = year,
+            height = heightFor(pos, rng), weight = weightFor(pos, rng),
+        )
+        val motives = (listOf(Motive.PLAYING_TIME) + Motive.entries.filter { it != Motive.PLAYING_TIME }.shuffled(rng).take(1 + rng.nextInt(2)))
+        return Prospect(id, player, stars, motives, scouted = 1, nilAsk = askFor(stars, pos, motives, rng, 0.8),
+            origin = RecruitOrigin.JUCO, fromSchool = "${school.name} (${school.state})", age = if (year == ClassYear.JR) rng.nextInt(20, 22) else rng.nextInt(19, 21))
+    }
+
+    /**
+     * An Australian punter (sometimes a kicker) from a punting academy: older (21 to 26) and polished from years of
+     * Australian rules football, so he can start right away, yet still a freshman with four seasons to play.
+     * The academy sends film, so scouting starts two steps in.
+     */
+    private fun makeKicker(st: RecruitingState, rng: Random, a: com.pocketcoach.engine.model.PackCountry): Prospect {
+        val pos = if (rng.nextInt(100) < 85) Position.P else Position.K
+        val stars = if (rng.nextInt(100) < 25) 3 else 2
+        val talent = rng.nextInt(64, 79)
+        val base = RosterGen.recruit(0, pos, talent, a.code, rng)
+        val id = st.nextId++
+        val first = a.first.ifEmpty { Names.first }
+        val last = a.last.ifEmpty { Names.last }
+        val player = base.copy(
+            id = -id, firstName = first[rng.nextInt(first.size)], lastName = last[rng.nextInt(last.size)],
+            potential = (base.overall + rng.nextInt(3, 11)).coerceAtMost(99), year = ClassYear.FR,
+            height = rng.nextInt(72, 78), weight = rng.nextInt(195, 225),
+        )
+        val motives = Motive.entries.filter { it != Motive.PROXIMITY }.shuffled(rng).take(2 + rng.nextInt(2))
+        return Prospect(id, player, stars, motives, scouted = 2, nilAsk = askFor(stars, pos, motives, rng, 0.7),
+            origin = RecruitOrigin.INTERNATIONAL, fromSchool = a.name, country = a.country, age = rng.nextInt(21, 27))
+    }
+
+    /**
+     * Other international prospects (Canada most often, then Europe's NFL academies, Nigeria and rugby converts):
+     * mostly big linemen and tight ends, raw today with plenty of upside, and hard to scout.
+     */
+    private fun makeInternational(st: RecruitingState, rng: Random, countries: List<com.pocketcoach.engine.model.PackCountry>): Prospect {
+        val country = weighted(rng, countries) { it.weight }
+        val pos = country.positions.mapNotNull { n -> Position.entries.firstOrNull { it.name == n } }.ifEmpty { listOf(Position.OL) }
+            .let { it[rng.nextInt(it.size)] }
+        val stars = when (rng.nextInt(100)) { in 0..9 -> 4; in 10..54 -> 3; else -> 2 }
+        val talent = when (stars) { 4 -> rng.nextInt(58, 66); 3 -> rng.nextInt(51, 59); else -> rng.nextInt(44, 52) }
+        val base = RosterGen.recruit(0, pos, talent, country.code, rng)
+        val id = st.nextId++
+        val first = country.first.ifEmpty { Names.first }
+        val last = country.last.ifEmpty { Names.last }
+        val big = pos == Position.OL || pos == Position.DL || pos == Position.TE
+        val player = base.copy(
+            id = -id, firstName = first[rng.nextInt(first.size)], lastName = last[rng.nextInt(last.size)],
+            potential = (base.overall + rng.nextInt(16, 31)).coerceAtMost(99), year = ClassYear.FR,
+            height = heightFor(pos, rng) + (if (big) rng.nextInt(0, 3) else 0), weight = weightFor(pos, rng) + (if (big) rng.nextInt(0, 15) else 0),
+        )
+        val motives = Motive.entries.filter { it != Motive.PROXIMITY }.shuffled(rng).take(2 + rng.nextInt(2))
+        return Prospect(id, player, stars, motives, scouted = 0, nilAsk = askFor(stars, pos, motives, rng, 0.7),
+            origin = RecruitOrigin.INTERNATIONAL, fromSchool = country.pathway, country = country.name, age = rng.nextInt(18, 21))
+    }
+
     private fun heightFor(pos: Position, rng: Random) = when (pos) {
         Position.OL, Position.DL -> rng.nextInt(74, 79); Position.QB, Position.TE -> rng.nextInt(73, 78)
         Position.WR, Position.LB, Position.S -> rng.nextInt(70, 76); else -> rng.nextInt(68, 74)
@@ -393,7 +577,7 @@ object Recruiting {
                 p.userNil = (p.nilAsk * 0.9).roundToInt()
                 budget -= p.userNil
                 st.board += p.id
-                if (st.deals.none { it.playerName == p.name }) st.deals += NilDeal(p.name, p.userNil, c.season + 1, 3)
+                if (st.deals.none { it.playerName == p.name }) st.deals += NilDeal(p.name, p.userNil, c.season + 1, p.dealYears())
             }
             p.committedTo = pick
             p.interest[pick] = 700
@@ -760,7 +944,11 @@ object Recruiting {
      */
     fun earlyPlanChance(c: Career, p: Prospect, schoolId: String): Int {
         if (p.transfer) return 0
-        val base = when (p.stars) { 5 -> 72; 4 -> 58; 3 -> 38; else -> 18 } + (if (p.position == Position.QB) 20 else 0)
+        // Junior college players often finish their JUCO degree in December and arrive midyear; academy punters often
+        // come in January too. Other international prospects usually finish school at home first.
+        if (p.juco) return 65
+        if (p.international && (p.position == Position.P || p.position == Position.K)) return 50
+        val base = (if (p.international) 0.6 else 1.0) * when (p.stars) { 5 -> 72; 4 -> 58; 3 -> 38; else -> 18 } + (if (p.position == Position.QB) 20 else 0)
         val school = 0.55 + c.info(schoolId).prestige.coerceIn(0, 100) / 200.0
         return (base * school).roundToInt().coerceIn(5, 92)
     }

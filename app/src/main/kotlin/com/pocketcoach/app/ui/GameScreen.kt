@@ -375,6 +375,8 @@ fun GameScreen(vm: AppViewModel) {
     }
 
     @Suppress("UNUSED_VARIABLE") val r = refresh
+    // Lined up at the line (a play is called, the snap hasn't happened): changes stay here until the snap.
+    val lineUi = if (calling && anim == null) rememberLineUpUi(sim) else null
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
@@ -397,7 +399,7 @@ fun GameScreen(vm: AppViewModel) {
                 ballOn = animBallOn
                 firstDown = a.firstDownY
             } else {
-                dots = if (calling) lastPicture else emptyList()
+                dots = if (calling) (lineUi?.dots(sim) ?: lastPicture) else emptyList()
                 ball = Pt(0f, -0.7f)
                 ballOn = sim.ballOn
                 firstDown = if (sim.goalToGo) null else sim.distance.toFloat()
@@ -407,6 +409,7 @@ fun GameScreen(vm: AppViewModel) {
                 FieldView(
                     dots, ball, ballOn, firstDown, teamColor(offInfo.primaryColor), teamColor(defInfo.primaryColor), sim.setup.home.info, offSide == TeamSide.HOME,
                     offKit = sim.kit(offSide), defKit = sim.kit(offSide.other()),
+                    art = if (a == null) lineUi?.art(sim) ?: emptyList() else emptyList(),
                 )
                 WeatherOverlay(sim.conditions)
                 weatherBanner?.let { WeatherBanner(it, Modifier.align(Alignment.BottomCenter)) }
@@ -454,7 +457,19 @@ fun GameScreen(vm: AppViewModel) {
             // Bottom panel
             Column(Modifier.fillMaxWidth().heightIn(min = 200.dp).background(Pc.Navy).verticalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 6.dp)) {
                 if (a != null) Text("…", style = PcType.body) else when (val p = pending) {
-                    is Pending.OffenseCall -> {
+                    is Pending.OffenseCall -> if (lineUi != null && lineUi.lineUp.offense) {
+                        Box(Modifier.crowdShake(p.noise)) { Column {
+                            OffenseLineUpPanel(sim, lineUi, p.look.describe().joinToString(" · "), onChanged = { vm.haptics.tick() }) {
+                                val elapsed = sim.playClockSeconds - playClock
+                                val id = lineUi.playId; val flipped = lineUi.flipped; val t = lineUi.lineUp.tempo
+                                gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeOffense(sim, snap, id, flipped, t) }
+                                doSnap {
+                                    sim.adjustOffense(lineUi.hot)
+                                    sim.submitOffense(id, flipped, t, elapsed, sideline)
+                                }
+                            }
+                        } }
+                    } else {
                         p.advice?.let { AdviceLine(if (isHc) "OC" else "HC", it) }
                         BackupsChip(sim) {
                             sim.toggleBackups()
@@ -484,9 +499,15 @@ fun GameScreen(vm: AppViewModel) {
                             }
                         }
                         if (sidelineDrive != sim.drives.size) { sidelineDrive = sim.drives.size; sideline = Sideline.AUTO }
-                        val callOff = { id: String, flipped: Boolean, tempo: Tempo ->
-                            gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeOffense(sim, snap, id, flipped, tempo) }
-                            doSnap { sim.submitOffense(id, flipped, tempo, elapsedNow(), sideline) }
+                        // Calling a play lines everyone up; the snap comes from the line (audibles, hot routes, SNAP).
+                        val callOff = { id: String, flipped: Boolean, t: Tempo ->
+                            tempo = t
+                            if (!tapBlocked() && sim.lineUp(id, flipped, t)) {
+                                vm.recordGame()
+                                vm.haptics.tick()
+                                sim.lineUp?.note?.let { lastText = it }
+                                refreshPending()
+                            }
                         }
                         if (sheetCareer != null) {
                             CallSheetStrip(sheetOffense(sheetCareer, sit, sim.ballOn >= 85), sit) { id ->
@@ -527,7 +548,17 @@ fun GameScreen(vm: AppViewModel) {
                             callOff(play.id, flipped, t)
                         } }
                     }
-                    is Pending.DefenseCall -> {
+                    is Pending.DefenseCall -> if (lineUi != null && !lineUi.lineUp.offense) {
+                        DefenseLineUpPanel(sim, lineUi, p.formation.label + if (p.flipped) " (strength left)" else "", onChanged = { vm.haptics.tick() }) {
+                            val elapsed = sim.playClockSeconds - playClock
+                            val id = lineUi.playId
+                            gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeDefense(sim, snap, id) }
+                            doSnap {
+                                sim.adjustDefense(lineUi.adjust)
+                                sim.submitDefense(id, elapsed)
+                            }
+                        }
+                    } else {
                         p.advice?.let { AdviceLine(if (isHc) "DC" else "HC", it) }
                         BackupsChip(sim) {
                             sim.toggleBackups()
@@ -537,10 +568,13 @@ fun GameScreen(vm: AppViewModel) {
                         }
                         ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""}") {}
                         val sit = CallSheets.situation(sim)
-                        val elapsedNow = { sim.playClockSeconds - playClock }
                         val callDef = { id: String ->
-                            gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeDefense(sim, snap, id) }
-                            doSnap { sim.submitDefense(id, elapsedNow()) }
+                            if (!tapBlocked() && sim.lineUp(id)) {
+                                vm.recordGame()
+                                vm.haptics.tick()
+                                sim.lineUp?.note?.let { lastText = it }
+                                refreshPending()
+                            }
                         }
                         if (sheetCareer != null) {
                             CallSheetStrip(sheetDefense(sheetCareer, sit, sim.ballOn >= 90), sit) { id -> callDef(id) }
@@ -759,6 +793,8 @@ internal fun FieldView(
     /** What each side wears; null draws the plain team-color dots (clinic pictures, older saved highlights). */
     offKit: Uniform? = null,
     defKit: Uniform? = null,
+    /** Play art drawn on the field under the dots (your routes while lined up at the line). */
+    art: List<com.pocketcoach.engine.sim.ArtLine> = emptyList(),
 ) {
     val measurer = rememberTextMeasurer()
     val logo = remember(home.id) { Logos.forTeam(home, onDark = false) ?: Logos.forTeam(home) }
@@ -819,6 +855,7 @@ internal fun FieldView(
         firstDown?.let { fd -> drawLine(Pc.Gold, Offset(0f, sy(fd)), Offset(size.width, sy(fd)), strokeWidth = 5f) }
 
         val r = 0.95f * scale
+        if (art.isNotEmpty()) drawPlayArt(art, emptyList(), { pt -> Offset(sx(pt.x), sy(pt.y)) }, r * 0.7f)
         val labelStyle = TextStyle(fontSize = 8.sp, fontWeight = FontWeight.Bold, fontFamily = Inter)
         for (d in dots) {
             val c = Offset(sx(d.p.x), sy(d.p.y))

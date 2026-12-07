@@ -44,7 +44,7 @@ class FutureGame(
     fun opponentOf(id: String) = if (homeId == id) awayId else homeId
 }
 
-/** Future non-conference games (save version 18+). */
+/** Future non-conference games (save version 19+). */
 @Serializable
 class FutureState(
     /** Games head coaches signed in this career (saved). */

@@ -70,7 +70,10 @@ object SaveCodec {
         { it },
         // 16 -> 17: weekly film grades for your players ("film" starts empty and fills in from the next game).
         { it },
-        // 17 -> 18: booster wishes count (Booster.mood, wishResult, target, walkedAway, yearsGiving and
+        // 17 -> 18: recruiting calendar, official visits picked by game, in-home visits, summer camps, state and
+        // high-school pipelines ("trail", built from the data pack on first use; new prospect fields default to none).
+        { it },
+        // 18 -> 19: booster wishes count (Booster.mood, wishResult, target, walkedAway, yearsGiving and
         // RecruitingState.bonusNextK). All default to a neutral booster with this season's wish still open.
         { it },
     )

@@ -31,7 +31,7 @@ enum class Motive(val label: String, val short: String) {
 
 @Serializable
 enum class RecruitAction(val label: String, val hours: Int) {
-    CALL("Call", 1), SCOUT("Scout", 3), OFFER("Offer", 2), VISIT("Visit", 8), RAISE_NIL("Raise NIL", 1)
+    CALL("Call", 1), SCOUT("Scout", 3), OFFER("Offer", 2), VISIT("Official visit", 8), IN_HOME("In-home visit", 6), RAISE_NIL("Raise NIL", 1)
 }
 
 /** A high school prospect or transfer. True ratings are in [player]; the user sees ranges until scouted. */
@@ -62,6 +62,12 @@ class Prospect(
     /** Weekly interest (0..100) in the user's school and in the best rival, oldest first. Added in save v1 without a format change. */
     val trendYou: MutableList<Int> = mutableListOf(),
     val trendTop: MutableList<Int> = mutableListOf(),
+    /** Week of the home game picked for his official visit (0 = none set). Save v18. */
+    var visitWeek: Int = 0,
+    /** You visited his home during a contact period. */
+    var inHome: Boolean = false,
+    /** He worked out at your summer camp. */
+    var campAttended: Boolean = false,
     /** Signed in the December early signing period (only December signees can enroll in January). Save v15. */
     var signedEarly: Boolean = false,
     /** You asked him to enroll early: 0 not asked, 1 he said yes, 2 he said no. Save v15. */
@@ -309,6 +315,8 @@ object Recruiting {
         st.prospects.forEachIndexed { i, p -> p.nationalRank = i + 1 }
         // Computer schools show interest: elite prospects draw elite programs, everyone draws nearby schools.
         for (p in st.prospects) seedRivals(c, p, rng)
+        // June: your summer camp, then the summer commitments it helps produce.
+        RecruitingTrail.summerCamp(c, st)
         summerCommits(c, st, rng)
     }
 
@@ -369,7 +377,7 @@ object Recruiting {
             p.interest[id] = rng.nextInt(60, 260)
             if (rng.nextInt(100) < 55 + p.stars * 5) p.offers += id
         }
-        p.interest.putIfAbsent(c.userTeamId, if (c.info(c.userTeamId).state == p.state) rng.nextInt(80, 200) else rng.nextInt(0, 90))
+        p.interest.putIfAbsent(c.userTeamId, (if (c.info(c.userTeamId).state == p.state) rng.nextInt(80, 200) else rng.nextInt(0, 90)) + RecruitingTrail.startBonus(c, p))
     }
 
     /** How likely a school is to chase a prospect: talent tier match, more for in-state kids. */
@@ -385,7 +393,9 @@ object Recruiting {
             else -> ((80 - strength) / 10).coerceAtLeast(0.1)
         }.coerceAtLeast(0.02)
         val near = if (info.state == p.state) 3.0 else 1.0
-        return tierFit * near
+        // Pipelines: where the school's real roster comes from (your own pipelines for your school).
+        val pipe = if (id == c.userTeamId) 1.0 + RecruitingTrail.pipeline(c, p.state) / 100.0 else RecruitingTrail.aiPipelineFactor(id, p.state)
+        return tierFit * near * pipe
     }
 
     /**
@@ -399,7 +409,7 @@ object Recruiting {
         var budget = st.nilPoolK / 2
         for (p in st.prospects) {
             if (rng.nextInt(100) >= 22 + p.stars * 4) continue
-            val userW = schoolWeight(c, c.userTeamId, p) * 0.8
+            val userW = schoolWeight(c, c.userTeamId, p) * 0.8 * (if (p.campAttended) 1.6 else 1.0)
             val affordable = (p.nilAsk * 0.9).roundToInt() <= budget && classRoom(c, st) > 0
             val options = p.interest.keys.filter { it in p.offers }.map { it to schoolWeight(c, it, p) } +
                 (if (userCount < userCap && affordable) listOf(c.userTeamId to userW) else emptyList())
@@ -463,7 +473,7 @@ object Recruiting {
         setOf("NY", "NJ", "CT", "MA", "PA", "DE"), setOf("IA", "NE", "KS", "MO", "MN", "WI", "ND", "SD"), setOf("CO", "WY", "ID", "MT", "UT"),
     )
 
-    private fun neighbors(a: String, b: String) = regions.any { a in it && b in it }
+    internal fun neighbors(a: String, b: String) = regions.any { a in it && b in it }
 
     /** How well a school fits a prospect overall (0.2..1.0). */
     fun fit(c: Career, schoolId: String, p: Prospect): Double =
@@ -476,12 +486,26 @@ object Recruiting {
         if (p.signed) return "Already signed"
         if (p.fromTeam == c.userTeamId) return "He's leaving your program"
         if (p.committedTo != null && p.committedTo != c.userTeamId && a != RecruitAction.SCOUT && a != RecruitAction.CALL && a != RecruitAction.OFFER) return "Committed elsewhere"
-        if (st.hoursLeft < a.hours) return "Not enough hours"
+        if (st.hoursLeft < RecruitingTrail.hoursFor(c, a)) return "Not enough hours"
         if (!ownsPosition(c.role, p.position)) return "Not your side of the ball"
+        val period = RecruitingTrail.period(c)
         return when (a) {
             RecruitAction.SCOUT -> if (p.scouted >= 3) "Fully scouted" else null
             RecruitAction.OFFER -> if (c.userTeamId in p.offers) "Already offered" else if (openSpots(c) <= 0) "No roster spots left" else null
-            RecruitAction.VISIT -> if (p.visited) "Already visited" else if (c.userTeamId !in p.offers) "Offer him first" else null
+            RecruitAction.VISIT -> when {
+                p.visited -> "Already visited"
+                p.visitWeek > 0 -> "Visit set for week ${p.visitWeek}"
+                c.userTeamId !in p.offers -> "Offer him first"
+                period == RecruitPeriod.DEAD -> "Dead period: no visits"
+                else -> null
+            }
+            RecruitAction.IN_HOME -> when {
+                p.inHome -> "Already visited his home"
+                p.transfer -> "Transfers don't get in-home visits"
+                c.userTeamId !in p.offers -> "Offer him first"
+                period != RecruitPeriod.CONTACT -> "Only in a contact period"
+                else -> null
+            }
             RecruitAction.RAISE_NIL -> if (c.userTeamId !in p.offers) "Offer him first" else if (nilLeftK(c) <= 0) "No NIL money left" else null
             RecruitAction.CALL -> null
         }
@@ -517,7 +541,11 @@ object Recruiting {
     }
 
     /** Do an action. Returns a short result line for the screen. */
-    fun act(c: Career, p: Prospect, a: RecruitAction, nilOfferK: Int? = null): String {
+    /**
+     * [visitWeek]: for an official visit during the season, the week of the home game he visits for (the boost comes
+     * after that game, bigger after a big win). Null = a campus visit right now, with no game.
+     */
+    fun act(c: Career, p: Prospect, a: RecruitAction, nilOfferK: Int? = null, visitWeek: Int? = null): String {
         canAct(c, p, a)?.let { return it }
         val st = state(c)
         // The money has to be there: a new offer or a raise can't spend more than is left.
@@ -535,9 +563,9 @@ object Recruiting {
                 return "The head coach turned it down: not in the budget right now."
             }
         }
-        st.hoursLeft -= a.hours
-        val home = c.userGameThisWeek()?.homeId == c.userTeamId
+        st.hoursLeft -= RecruitingTrail.hoursFor(c, a)
         val fit = fit(c, c.userTeamId, p)
+        val visitGame = if (a == RecruitAction.VISIT && visitWeek != null) RecruitingTrail.visitGames(c).firstOrNull { it.week == visitWeek } else null
         val add = when (a) {
             RecruitAction.CALL -> { p.calls++; 30 }
             RecruitAction.SCOUT -> { p.scouted++; 8 }
@@ -547,10 +575,13 @@ object Recruiting {
                 p.userNil = newNil!!.coerceAtLeast(0)
                 90
             }
-            RecruitAction.VISIT -> { p.visited = true; ((if (home) 230 else 160) * Facilities.visitFactor(c, home) * Atmosphere.visitLift(c)).roundToInt() }
+            RecruitAction.VISIT -> if (visitGame != null) { p.visitWeek = visitGame.week; 15 } else {
+                p.visited = true; (160 * Facilities.visitFactor(c, false)).roundToInt()
+            }
+            RecruitAction.IN_HOME -> { p.inHome = true; p.calls += 2; RecruitingTrail.inHomeGain(c, p) }
             RecruitAction.RAISE_NIL -> { p.userNil = newNil!!.coerceAtLeast(0); 25 }
         }
-        val gain = (add * (0.45 + fit)).roundToInt()
+        val gain = (add * (0.45 + fit) * RecruitingTrail.pipelineFactor(c, p)).roundToInt()
         p.interest[c.userTeamId] = ((p.interest[c.userTeamId] ?: 0) + gain).coerceAtMost(1000)
         checkCommit(c, p)
         // A raise for a player who already committed changes his deal on the books.
@@ -558,7 +589,8 @@ object Recruiting {
         return when (a) {
             RecruitAction.SCOUT -> "Scouted: overall ${rangeText(p)}${if (p.potentialKnown()) ", potential ${p.player.potential}" else ""}."
             RecruitAction.OFFER -> "Offer made with NIL of ${money(p.userNil)} a year. Interest +$gain."
-            RecruitAction.VISIT -> "Visit done${if (home) " on a home game day" else ""}. Interest +$gain."
+            RecruitAction.VISIT -> if (visitGame != null) "Official visit set for week ${visitGame.week} vs ${c.info(visitGame.opponentOf(c.userTeamId)).school}. The big boost comes after the game." else "Campus visit done. Interest +$gain."
+            RecruitAction.IN_HOME -> "You sat in his family's living room. Interest +$gain."
             else -> "Interest +$gain."
         } + (if (p.committedTo == c.userTeamId) " HE COMMITS!" else "")
     }
@@ -632,8 +664,10 @@ object Recruiting {
     fun weekly(c: Career) {
         val st = state(c)
         val rng = Random(c.worldSeed + c.season * 53L + c.week)
-        if (st.staffHandlesRecruiting) staffWork(c, st)
         val log = mutableListOf<String>()
+        // Official visits for this week's game happen first (the game was just played).
+        RecruitingTrail.hostVisits(c, st, log)
+        if (st.staffHandlesRecruiting) staffWork(c, st)
         val won = c.schedule.lastOrNull { it.played && it.involves(c.userTeamId) }?.winnerId() == c.userTeamId
         for (p in st.prospects) {
             if (p.signed) continue
@@ -701,13 +735,16 @@ object Recruiting {
             if (st.hoursLeft <= 0) break
             val action = when {
                 c.userTeamId !in t.offers -> RecruitAction.OFFER
-                !t.visited && (t.interest[c.userTeamId] ?: 0) >= 200 -> RecruitAction.VISIT
+                !t.visited && t.visitWeek == 0 && (t.interest[c.userTeamId] ?: 0) >= 200 -> RecruitAction.VISIT
+                !t.inHome && (t.interest[c.userTeamId] ?: 0) >= 300 && RecruitingTrail.period(c) == RecruitPeriod.CONTACT -> RecruitAction.IN_HOME
                 t.scouted < 1 -> RecruitAction.SCOUT
                 else -> RecruitAction.CALL
             }
             if (canAct(c, t, action) != null) continue
             val nil = if (action == RecruitAction.OFFER) staffNil(c, t) ?: continue else null
-            act(c, t, action, nil)
+            // Staff book official visits for the biggest home game left.
+            val week = if (action == RecruitAction.VISIT) RecruitingTrail.visitGames(c).maxByOrNull { RecruitingTrail.gameAppeal(c, it) - it.week * 0.01 }?.week else null
+            act(c, t, action, nil, week)
         }
         var guard = 0
         while (st.hoursLeft > 0 && guard++ < 30) {
@@ -740,7 +777,7 @@ object Recruiting {
         st.earlySigningDone = true
         val signed = st.prospects.filter { it.committedTo != null && !it.transfer && !it.signed }
         signed.forEach { it.signed = true; it.signedEarly = true }
-        return signed.filter { it.committedTo == c.userTeamId }
+        return signed.filter { it.committedTo == c.userTeamId }.also { RecruitingTrail.recordSignees(c, it) }
     }
 
     /**
@@ -804,6 +841,7 @@ object Recruiting {
         val st = state(c)
         if (st.signingDayDone) return emptyList()
         st.signingDayDone = true
+        val earlyIds = st.prospects.filter { it.signed }.map { it.id }.toSet()
         val rng = Random(c.worldSeed + c.season * 71L)
         if (st.staffHandlesRecruiting) staffWork(c, st)
         for (p in st.prospects.filter { !it.signed && !it.transfer }) {
@@ -815,7 +853,9 @@ object Recruiting {
             if (p.committedTo != null) p.signed = true
         }
         syncDeals(c, st)
-        return st.prospects.filter { it.committedTo == c.userTeamId && it.signed && !it.transfer }
+        val before = st.prospects.filter { it.committedTo == c.userTeamId && it.signed && !it.transfer }
+        RecruitingTrail.recordSignees(c, before.filter { it.id !in earlyIds })
+        return before
     }
 
     // ---------- transfer portal (January window) ----------

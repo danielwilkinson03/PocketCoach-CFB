@@ -109,7 +109,11 @@ fun PostGameScreen(vm: AppViewModel) {
                 }
                 SectionLabel("Conditions")
                 PcCard(Modifier.fillMaxWidth()) {
-                    Text(sim.conditions.summary(), style = FoType.small)
+                    val kickoffWx = sim.setup.conditions.summary()
+                    val finalWx = sim.conditions.summary()
+                    Text(if (kickoffWx == finalWx) finalWx else "Kickoff: $kickoffWx. Final whistle: $finalWx.", style = FoType.small)
+                    val changes = sim.plays.count { com.pocketcoach.engine.sim.GameEvent.WEATHER in it.events }
+                    if (changes > 0) Text("The weather changed $changes time${if (changes == 1) "" else "s"} during the game (see the play-by-play).", style = FoType.small)
                     if (!sim.setup.neutralSite) Text("Crowd at the final whistle: ${sim.pulse.level.label.lowercase()}.", style = FoType.small)
                     val crowdFlags = sim.awayCrowdPenalties + sim.homeCrowdPenalties
                     if (crowdFlags > 0) Text("Crowd-noise penalties: ${sim.setup.away.info.abbr} ${sim.awayCrowdPenalties}, ${sim.setup.home.info.abbr} ${sim.homeCrowdPenalties}.", style = FoType.small)

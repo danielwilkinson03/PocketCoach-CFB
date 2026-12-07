@@ -7,7 +7,12 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Playable spring game** on the Spring practice step: the returning roster (no seniors, early NFL entries or departing transfers) plus early enrollees and winter transfers splits into two squads named for the school colors (Team Crimson vs Team White). Call the plays for one squad (your usual side), play key moments, watch the staff call it, or quick sim. Skipping it lets the staff run it.
 - **Position battles**: up to 4 close races for the last starting spot (QB first, then the closest of RB, WR, TE, DL, LB, CB, S, within 5 overall). The two players start for opposite squads; the winner is decided mostly by his spring game stats, a little by overall, a little by luck. Winners get +1 overall and start ahead of the player they beat next season (the staff's lineup honors it while both are healthy and the winner isn't 3+ points worse).
 - Spring game MVPs and battle results make the news. A spring game left halfway resumes where it was. It doesn't count toward stats, records, film or highlights.
-- New coach's clinic lesson "The spring game". Save format version 19 (old saves load with no spring game yet).
+- New coach's clinic lesson "The spring game". Save format version 20 (old saves load with no spring game yet).
+## Retirement and retired saves (December 2026)
+- Career tab, season review, carousel and offseason: announce a farewell season or retire between seasons (save version 19, `season/Retirement.kt`).
+- Retiring writes a career yearbook and moves the save into the Retired section on the title screen (`RetiredStore`, `retired/` folder). Yearbook tabs: Story, Seasons, Honors, Players, Rivals, Plays; save as a web page or back up the retired career.
+- Not built: per-season yearbooks inside the career yearbook (a separate thread), a coach name or photo, farewell-tour effects on the game itself (crowd, gifts are news only).
+
 ## Guided first week (December 2026)
 - **First-week tour**: opening New career for the first time starts short tips that walk a new player through picking a job, the week screen, practice, game plan, depth chart, locker room, game day (pick Full game), the first offensive or defensive call and the first result, ending after the first game. One tip per screen, shown as a card over the bottom of the screen; "Got it" or "Skip tour". On game day the clocks stop while a tip is open. Never shown in exhibitions, scenarios or Historic Moments.
 - Replay it from the top of the Coach's clinic. Tips are plain data in `FirstWeekGuide`; progress is phone-wide (`GuideProgress`), so no save-format change. The clinic's Welcome lesson mentions it.

@@ -66,7 +66,9 @@ fun CarouselScreen(vm: AppViewModel) {
                 if (!mustLeave && mine.yearsLeft > 0) Text("Buyout to leave: ${Recruiting.money(Contracts.leaveBuyoutK(mine))}", style = FoType.small.copy(color = Fo.Muted))
                 if (deal.lastPayoutK > 0) Text("${c.userTeam.school} pays you ${Recruiting.money(deal.lastPayoutK)} in buyout money.", style = FoType.small.copy(color = Fo.Good))
             }
-            if (c.offers.isEmpty()) PcCard(Modifier.fillMaxWidth()) { Text("No job offers this year.", style = FoType.body) }
+            if (c.offers.isEmpty()) PcCard(Modifier.fillMaxWidth()) {
+                Text(if (c.farewellSeason > c.season) "No job offers: everyone knows ${c.farewellSeason} is your last season." else "No job offers this year.", style = FoType.body)
+            }
             if (!mustLeave) {
                 PcCard(Modifier.fillMaxWidth(), highlight = pick == -1, onClick = { pick = -1 }) {
                     Text("Stay at ${c.userTeam.school}", style = FoType.bodyStrong)
@@ -94,6 +96,8 @@ fun CarouselScreen(vm: AppViewModel) {
                     else "You were fired. Pick a new job to keep your career going.",
                     style = FoType.bodyStrong.copy(color = Fo.Bad),
                 )
+                Text("Or walk away from coaching instead:", style = FoType.small)
+                RetirementCard(vm, c)
             }
             c.offers.toList().forEachIndexed { i, o ->
                 val t = c.info(o.teamId)
@@ -184,6 +188,10 @@ private fun androidx.compose.foundation.layout.ColumnScope.KeepStep(vm: AppViewM
         NflJanuary(vm, c)
         Gap()
         BigButton("Rules committee", Modifier.fillMaxWidth(), sub = rulebookLine(c)) { vm.go(Screen.Rulebook) }
+        if (c.farewellSeason == 0) {
+            SectionLabel("Retirement")
+            RetirementCard(vm, c)
+        }
         if (c.role == Role.HC) {
             Gap()
             BigButton("Coaching staff", Modifier.fillMaxWidth(), sub = staffLine(c)) { vm.go(Screen.Staff) }
@@ -339,6 +347,8 @@ private fun androidx.compose.foundation.layout.ColumnScope.SpringStep(vm: AppVie
             BigButton("Rules committee", Modifier.fillMaxWidth(), sub = rulebookLine(c)) { vm.go(Screen.Rulebook) }
         }
         SummerCampPicker(vm, c)
+        SectionLabel("Retirement")
+        RetirementCard(vm, c)
         SectionLabel("Next")
         Text("Summer signees join after spring; set the depth chart in week 1. Battle winners start ahead of the player they beat.", style = FoType.small.copy(color = Fo.Muted))
     }

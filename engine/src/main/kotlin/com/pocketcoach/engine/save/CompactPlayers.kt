@@ -17,7 +17,7 @@ import kotlinx.serialization.encoding.Encoder
  * computer team's roster (about 11,000 players) without growing past a megabyte or so. Game-day state (energy,
  * injuries, morale, start streaks) is not kept: computer players start every season fresh.
  *
- * Line format: first|last|position|year|redshirted|state|potential|devTrait initial|height|weight|jersey|29 ratings, one character each.
+ * Line format: first|last|position|year|flags (1 = old redshirt mark, 2 = fifth-year senior)|state|potential|devTrait initial|height|weight|jersey|29 ratings, one character each.
  * Players get fresh ids when a roster is built, so none are kept.
  */
 object CompactPlayers : KSerializer<List<Player>> {
@@ -57,7 +57,7 @@ object CompactPlayers : KSerializer<List<Player>> {
             r.manCoverage, r.zoneCoverage, r.ballSkills, r.kickPower, r.kickAccuracy,
         ).map(::ch).joinToString("")
         return listOf(
-            clean(p.firstName), clean(p.lastName), p.position.name, p.year.name, if (p.redshirted) 1 else 0,
+            clean(p.firstName), clean(p.lastName), p.position.name, p.year.name, (if (p.redshirted) 1 else 0) + (if (p.fifthYear) 2 else 0),
             clean(p.homeState), p.potential, p.devTrait.name.first(), p.height, p.weight, p.jersey, ratings,
         ).joinToString("|")
     }
@@ -74,7 +74,7 @@ object CompactPlayers : KSerializer<List<Player>> {
         )
         Player(
             id = 0, firstName = f[0], lastName = f[1], position = Position.valueOf(f[2]),
-            year = ClassYear.valueOf(f[3]), redshirted = f[4] == "1", homeState = f[5], ratings = r, potential = f[6].toInt(),
+            year = ClassYear.valueOf(f[3]), redshirted = (f[4].toIntOrNull() ?: 0) and 1 != 0, fifthYear = (f[4].toIntOrNull() ?: 0) and 2 != 0, homeState = f[5], ratings = r, potential = f[6].toInt(),
             devTrait = DevTrait.entries.firstOrNull { it.name.first() == f[7].firstOrNull() } ?: DevTrait.NORMAL,
             height = f[8].toInt(), weight = f[9].toInt(), jersey = f[10].toInt(),
         )

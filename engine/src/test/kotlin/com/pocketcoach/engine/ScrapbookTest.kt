@@ -8,7 +8,7 @@ import com.pocketcoach.engine.season.CareerMode
 import com.pocketcoach.engine.season.Difficulty
 import com.pocketcoach.engine.season.SeasonEngine
 import com.pocketcoach.engine.season.SeasonPhase
-import com.pocketcoach.engine.season.Yearbook
+import com.pocketcoach.engine.season.Scrapbook
 import com.pocketcoach.engine.sim.GameSim
 import com.pocketcoach.engine.sim.FourthDownChoice
 import com.pocketcoach.engine.sim.PatChoice
@@ -26,7 +26,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-class YearbookTest {
+class ScrapbookTest {
     private val pack = DataPackLoader.load()
 
     /** Plays a game snap by snap like the screen does (so plays keep their dots). */
@@ -62,7 +62,7 @@ class YearbookTest {
     fun aSeasonWritesAYearbookPage() {
         val c = SeasonEngine.newCareer(pack, CareerMode.PICK_ANY, "georgia", Role.HC, Difficulty.NO_FIRING, 21)
         playSeason(c, fullGames = 3)
-        val page = Yearbook.page(c, c.season)
+        val page = Scrapbook.page(c, c.season)
         assertNotNull(page)
         assertFalse(page.partial)
         assertEquals(c.userSeason.record, page.record)
@@ -86,11 +86,15 @@ class YearbookTest {
 
         // The page survives a save and load, and the scrapbook adds it up.
         val loaded = SaveCodec.decode(SaveCodec.encode(c))
-        assertEquals(page.signature!!.paths, Yearbook.page(loaded, c.season)!!.signature!!.paths)
-        val cover = Yearbook.cover(loaded)
+        assertEquals(page.signature!!.paths, Scrapbook.page(loaded, c.season)!!.signature!!.paths)
+        val back = Scrapbook.page(loaded, c.season)!!
+        assertEquals(page.games.map { "${it.week} ${it.opponent} ${it.score} ${it.label} ${it.oppRank} ${it.oppRecord} ${it.rivalry} ${it.home} ${it.neutral}" },
+            back.games.map { "${it.week} ${it.opponent} ${it.score} ${it.label} ${it.oppRank} ${it.oppRecord} ${it.rivalry} ${it.home} ${it.neutral}" })
+        assertEquals(page.stars.map { "${it.name} ${it.pos} ${it.year} ${it.line} ${it.honors}" }, back.stars.map { "${it.name} ${it.pos} ${it.year} ${it.line} ${it.honors}" })
+        val cover = Scrapbook.cover(loaded)
         assertEquals(1, cover.seasons)
         assertEquals(page.wins, cover.wins)
-        val ms = Yearbook.milestones(loaded)
+        val ms = Scrapbook.milestones(loaded)
         assertTrue(ms.any { it.title.startsWith("First season at") }, ms.joinToString { it.title })
         if (page.wins > 0) assertTrue(ms.any { it.title == "First win" })
     }
@@ -100,7 +104,7 @@ class YearbookTest {
         // Quick-simmed games keep no dots, so there is no signature play, but the page is complete otherwise.
         val c = SeasonEngine.newCareer(pack, CareerMode.PICK_ANY, "tulane", Role.OC, Difficulty.NO_FIRING, 5)
         playSeason(c)
-        val page = assertNotNull(Yearbook.page(c, c.season))
+        val page = assertNotNull(Scrapbook.page(c, c.season))
         assertEquals(c.userSeason.record, page.record)
         assertNull(page.signature)
         assertTrue(page.stars.isNotEmpty())
@@ -108,24 +112,24 @@ class YearbookTest {
 
     @Test
     fun oldSavesGetPagesForSeasonsAlreadyPlayed() {
-        // A save from version 18 (before the yearbook) with one finished season in its history.
+        // A save from version 19 (before the yearbook) with one finished season in its history.
         val c = SeasonEngine.newCareer(pack, CareerMode.PICK_ANY, "oregon", Role.HC, Difficulty.NO_FIRING, 9)
         playSeason(c)
         val obj = Json.parseToJsonElement(SaveCodec.encode(c)).jsonObject
-        val v18 = JsonObject(obj - "yearbook" + ("saveVersion" to JsonPrimitive(18))).toString()
-        val old = SaveCodec.decode(v18)
+        val v19 = JsonObject(obj - "yearbook" + ("saveVersion" to JsonPrimitive(19))).toString()
+        val old = SaveCodec.decode(v19)
         assertEquals(Career.CURRENT_SAVE_VERSION, old.saveVersion)
         assertTrue(old.yearbook.pages.isEmpty())
-        val page = assertNotNull(Yearbook.page(old, c.season))
+        val page = assertNotNull(Scrapbook.page(old, c.season))
         assertTrue(page.partial)
         assertEquals(c.userSeason.record, page.record)
-        assertEquals(Yearbook.page(c, c.season)!!.awards, page.awards)
+        assertEquals(Scrapbook.page(c, c.season)!!.awards, page.awards)
 
         // The real version 12 save fixture loads and writes a full page at its next season review.
         val text = javaClass.classLoader!!.getResource("saves/v12-before-roster-ageing.json")!!.readText()
         val f = SaveCodec.decode(text)
-        assertTrue(Yearbook.pages(f).isEmpty())
+        assertTrue(Scrapbook.pages(f).isEmpty())
         playSeason(f)
-        assertFalse(Yearbook.page(f, f.season)!!.partial)
+        assertFalse(Scrapbook.page(f, f.season)!!.partial)
     }
 }

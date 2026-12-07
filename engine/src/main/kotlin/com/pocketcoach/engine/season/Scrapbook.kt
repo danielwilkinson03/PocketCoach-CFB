@@ -6,12 +6,17 @@ import com.pocketcoach.engine.sim.GameSim
 import com.pocketcoach.engine.sim.PlayRecord
 import com.pocketcoach.engine.sim.PlayType
 import com.pocketcoach.engine.sim.TeamSide
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
 
 // ---------- saved data ----------
 
-/** One game on a yearbook page. */
-@Serializable
+/** One game on a yearbook page. Saved as one short string (see [YearbookGamePacked]). */
+@Serializable(with = YearbookGamePacked::class)
 class YearbookGame(
     val week: Int,
     val oppId: String,
@@ -36,8 +41,8 @@ class YearbookGame(
     val confTitleGame get() = label.endsWith("Championship") && label != "National Championship"
 }
 
-/** A standout player on a yearbook page. */
-@Serializable
+/** A standout player on a yearbook page. Saved as one short string (see [YearbookStarPacked]). */
+@Serializable(with = YearbookStarPacked::class)
 class YearbookStar(
     val name: String,
     val pos: String,
@@ -69,8 +74,6 @@ class YearbookPage(
     val story: String = "",
     val grade: Int = -1,
     val games: List<YearbookGame> = emptyList(),
-    /** The season's best wins, best first ("31-24 over No. 4 Georgia (11-2)"). */
-    val bestWins: List<String> = emptyList(),
     val stars: List<YearbookStar> = emptyList(),
     /** Awards and honors for the team and its coaches. */
     val awards: List<String> = emptyList(),
@@ -84,6 +87,8 @@ class YearbookPage(
     val partial: Boolean = false,
 ) {
     val record get() = "$wins-$losses"
+    /** The season's best wins, best first ("31-24 over No. 4 Georgia (11-2)"), worked out from [games] (not saved). */
+    val bestWins: List<String> get() = Scrapbook.bestWins(games)
 }
 
 /** A first in your coaching career ("First bowl win"). */
@@ -118,7 +123,7 @@ class ScrapbookCover(
  * The yearly yearbook and the career scrapbook: after every season a page is written with the record, every
  * result, the best wins, the team's stars, awards, trophies and records, and the season's signature play.
  */
-object Yearbook {
+object Scrapbook {
     fun state(c: Career): YearbookState = c.yearbook
 
     // ---------- during the season ----------
@@ -179,7 +184,7 @@ object Yearbook {
             confWins = ts.confWins, confLosses = ts.confLosses, finalRank = ts.rank.takeIf { it in 1..25 } ?: 0,
             pointsFor = ts.pointsFor, pointsAgainst = ts.pointsAgainst, finish = finish,
             headline = headline, story = story, grade = rec?.grade ?: -1, games = games,
-            bestWins = bestWins(c, games), stars = stars(c, teamId), awards = awards(c, c.season, teamId),
+            stars = stars(c, teamId), awards = awards(c, c.season, teamId),
             trophies = trophies(c, c.season, teamId), records = records(c, c.season, teamId),
             signature = state(c).bestPlay?.takeIf { it.season == c.season },
         )
@@ -220,7 +225,7 @@ object Yearbook {
 
     private fun rankName(g: YearbookGame) = (if (g.oppRank > 0) "No. ${g.oppRank} " else "") + g.opponent
 
-    private fun bestWins(c: Career, games: List<YearbookGame>): List<String> =
+    fun bestWins(games: List<YearbookGame>): List<String> =
         games.filter { it.won && it.oppId != "fcs" }.sortedByDescending { winValue(it) }.take(3).map { g ->
             buildString {
                 append("${g.us}-${g.them} ${if (g.where == "at") "at" else "over"} ${rankName(g)}")
@@ -381,5 +386,38 @@ object Yearbook {
             p.awards.firstOrNull { it.startsWith("Heisman Trophy") }?.let { first("heisman", p.season, "First Heisman winner", it.substringAfter(": ")) }
         }
         return out
+    }
+}
+
+// ---------- compact saving ----------
+// A page lists every game and a few stars; saved as delimited strings they take about a third of the room.
+
+private fun ybClean(s: String) = s.replace('|', '/').replace('~', '-')
+
+object YearbookGamePacked : KSerializer<YearbookGame> {
+    override val descriptor = PrimitiveSerialDescriptor("YearbookGame", PrimitiveKind.STRING)
+    override fun serialize(encoder: Encoder, value: YearbookGame) = with(value) {
+        encoder.encodeString(
+            listOf("$week", oppId, ybClean(opponent), if (home) "1" else "", if (neutral) "1" else "", "$us", "$them",
+                ybClean(label), if (oppRank > 0) "$oppRank" else "", oppRecord, ybClean(rivalry)).joinToString("|").trimEnd('|'),
+        )
+    }
+    override fun deserialize(decoder: Decoder): YearbookGame {
+        val f = decoder.decodeString().split('|')
+        fun at(i: Int) = f.getOrElse(i) { "" }
+        return YearbookGame(at(0).toInt(), at(1), at(2), at(3) == "1", at(4) == "1", at(5).toInt(), at(6).toInt(),
+            at(7), at(8).toIntOrNull() ?: 0, at(9), at(10))
+    }
+}
+
+object YearbookStarPacked : KSerializer<YearbookStar> {
+    override val descriptor = PrimitiveSerialDescriptor("YearbookStar", PrimitiveKind.STRING)
+    override fun serialize(encoder: Encoder, value: YearbookStar) = with(value) {
+        encoder.encodeString((listOf(ybClean(name), pos, year, ybClean(line)) + honors.map { ybClean(it) }).joinToString("|"))
+    }
+    override fun deserialize(decoder: Decoder): YearbookStar {
+        val f = decoder.decodeString().split('|')
+        fun at(i: Int) = f.getOrElse(i) { "" }
+        return YearbookStar(at(0), at(1), at(2), at(3), f.drop(4))
     }
 }

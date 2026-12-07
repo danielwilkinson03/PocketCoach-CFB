@@ -98,6 +98,8 @@ fun themeFor(vm: AppViewModel, s: Screen): ThemeColors {
         is Screen.ClinicDrill -> s.back == Screen.Title || s.back == Screen.Clinic(Screen.Title)
         else -> false
     }
+    // A retired coach's yearbook wears the colors of the last school he coached.
+    if (s is Screen.Yearbook) vm.openYearbook?.let { return TeamTheme.of(it.info(it.finalTeamId)) }
     val team = vm.career?.userTeam
     return if (menu || team == null) TeamTheme.DEFAULT_MENU.colors else TeamTheme.of(team)
 }
@@ -162,6 +164,7 @@ fun App(vm: AppViewModel) {
         is Screen.YearbookPage -> s.back
         is Screen.AppIcon -> s.back
         is Screen.FilmRoom -> s.back
+        is Screen.Yearbook -> Screen.Title
         else -> null
     }
     if (parent != null) BackHandler { vm.go(parent) }
@@ -219,6 +222,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.Honors -> com.pocketcoach.app.ui.HonorsScreen(vm, s.tab)
         is Screen.AppIcon -> com.pocketcoach.app.ui.AppIconScreen(vm, s.back)
         is Screen.FilmRoom -> com.pocketcoach.app.ui.FilmRoomScreen(vm, s.back)
+        is Screen.Yearbook -> com.pocketcoach.app.ui.YearbookScreen(vm, s.id, s.fresh)
         is Screen.Scrapbook -> com.pocketcoach.app.ui.ScrapbookScreen(vm, s.back)
         is Screen.YearbookPage -> com.pocketcoach.app.ui.YearbookPageScreen(vm, s.season, s.back)
     }

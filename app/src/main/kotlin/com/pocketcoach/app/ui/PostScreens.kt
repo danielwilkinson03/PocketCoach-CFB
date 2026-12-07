@@ -143,7 +143,7 @@ fun ReviewScreen(vm: AppViewModel) {
                 h?.let { Text(it.finish, style = FoType.bodyStrong.copy(color = Fo.Gold)) }
                 c.champion?.let { Text("National champion: ${c.info(it).school}", style = FoType.small) }
             }
-            if (com.pocketcoach.engine.season.Yearbook.state(c).pages.any { it.season == c.season }) {
+            if (com.pocketcoach.engine.season.Scrapbook.state(c).pages.any { it.season == c.season }) {
                 Gap(8.dp)
                 PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.YearbookPage(c.season, Screen.Review)) }) {
                     Text("Your ${c.season} yearbook page is ready ›", style = FoType.bodyStrong)
@@ -185,13 +185,16 @@ fun ReviewScreen(vm: AppViewModel) {
                 if (deal.lastPayoutK > 0) KeyValue("Buyout paid to you", com.pocketcoach.engine.season.Recruiting.money(deal.lastPayoutK))
                 deal.extension?.let { KeyValue("Extension offered", com.pocketcoach.engine.season.Contracts.termsLine(it)) }
             }
+            SectionLabel("Retirement")
+            RetirementCard(vm, c)
             SectionLabel("Final top 10")
             PcCard(Modifier.fillMaxWidth()) {
                 com.pocketcoach.engine.season.SeasonEngine.top25(c).take(10).forEach { t -> KeyValue("${t.rank}. ${c.info(t.id).school}", t.record) }
             }
         }
         Box(Modifier.padding(14.dp)) {
-            BigButton("Coaching carousel", Modifier.fillMaxWidth(), gold = true) { vm.go(Screen.Carousel) }
+            if (com.pocketcoach.engine.season.Retirement.finalReview(c)) BigButton("Retire and open your yearbook", Modifier.fillMaxWidth(), gold = true) { vm.retireNow() }
+            else BigButton("Coaching carousel", Modifier.fillMaxWidth(), gold = true) { vm.go(Screen.Carousel) }
         }
     }
 }

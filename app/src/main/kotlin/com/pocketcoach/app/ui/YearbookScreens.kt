@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.Screen
 import com.pocketcoach.engine.season.Career
-import com.pocketcoach.engine.season.Yearbook
+import com.pocketcoach.engine.season.Scrapbook
 import com.pocketcoach.engine.season.YearbookPage
 import com.pocketcoach.engine.sim.Clip
 
@@ -33,7 +33,7 @@ import com.pocketcoach.engine.sim.Clip
 fun ScrapbookScreen(vm: AppViewModel, back: Screen) {
     val c = vm.career ?: return
     @Suppress("UNUSED_VARIABLE") val v = vm.version
-    val pages = remember(c, vm.version) { Yearbook.pages(c) }
+    val pages = remember(c, vm.version) { Scrapbook.pages(c) }
     val here = Screen.Scrapbook(back)
     Column(Modifier.fillMaxSize()) {
         ScreenHeader("Career scrapbook", onBack = { vm.go(back) })
@@ -50,7 +50,7 @@ fun ScrapbookScreen(vm: AppViewModel, back: Screen) {
                 Gap(24.dp)
                 return@Column
             }
-            val cover = remember(c, vm.version) { Yearbook.cover(c) }
+            val cover = remember(c, vm.version) { Scrapbook.cover(c) }
             PcCard(Modifier.fillMaxWidth(), highlight = true) {
                 Text("COACHING CAREER", style = FoType.label)
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -68,7 +68,7 @@ fun ScrapbookScreen(vm: AppViewModel, back: Screen) {
                 KeyValue("Rivalry trophies won or kept", "${cover.trophies}")
                 KeyValue("Award winners coached", "${cover.awardWinners}")
             }
-            val firsts = remember(c, vm.version) { Yearbook.milestones(c) }
+            val firsts = remember(c, vm.version) { Scrapbook.milestones(c) }
             if (firsts.isNotEmpty()) {
                 Gap(12.dp)
                 Panel("Career firsts", trailing = "${firsts.size}") {
@@ -96,7 +96,7 @@ fun ScrapbookScreen(vm: AppViewModel, back: Screen) {
 fun YearbookPageScreen(vm: AppViewModel, season: Int, back: Screen) {
     val c = vm.career ?: return
     @Suppress("UNUSED_VARIABLE") val v = vm.version
-    val pages = remember(c, vm.version) { Yearbook.pages(c) }
+    val pages = remember(c, vm.version) { Scrapbook.pages(c) }
     val page = pages.firstOrNull { it.season == season } ?: pages.firstOrNull()
     var open by remember { mutableStateOf<Clip?>(null) }
     Box(Modifier.fillMaxSize()) {
@@ -235,6 +235,6 @@ private fun Line(mark: String, text: String) {
 
 /** "Record: 11-2 · Playoff bound" one-liner for a card that links to the scrapbook. */
 fun yearbookTeaser(c: Career): String {
-    val last = Yearbook.pages(c).firstOrNull() ?: return "A page for every season: results, best wins, stars, awards and the signature play."
+    val last = Scrapbook.pages(c).firstOrNull() ?: return "A page for every season: results, best wins, stars, awards and the signature play."
     return "${last.season}: ${last.headline} (${last.record})"
 }

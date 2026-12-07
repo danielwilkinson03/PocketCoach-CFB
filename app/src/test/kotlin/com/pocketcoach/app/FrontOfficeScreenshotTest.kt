@@ -139,7 +139,7 @@ class FrontOfficeScreenshotTest {
             SeasonEngine.finishUserGame(c, sim)
         }
         SeasonEngine.reviewSeason(c)
-        val page = com.pocketcoach.engine.season.Yearbook.page(c, c.season)!!
+        val page = com.pocketcoach.engine.season.Scrapbook.page(c, c.season)!!
         paparazzi.snapshot {
             Studio(c) {
                 Column(Modifier.fillMaxSize().verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(14.dp)) {

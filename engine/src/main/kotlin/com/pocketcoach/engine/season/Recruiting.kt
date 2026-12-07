@@ -147,7 +147,7 @@ object Recruiting {
     const val ROSTER_LIMIT = 105
     const val BOARD_LIMIT = 35
     private const val POOL_SIZE = 420
-    private const val PORTAL_SIZE = 70
+    private const val PORTAL_SIZE = 90
     const val COMMIT_LEVEL = 620
     private const val COMMIT_LEAD = 110
 
@@ -341,7 +341,8 @@ object Recruiting {
     private fun schoolWeight(c: Career, id: String, p: Prospect): Double {
         val info = c.info(id)
         val t = c.ts(id)
-        val strength = (t?.rating?.takeIf { it > 0 } ?: info.overall).toDouble()
+        // Computer schools recruit at their pull (prestige, current team, brand, recent finishes, head coach, NIL).
+        val strength = if (id != c.userTeamId && t != null) League.recruitPull(c, id) else (t?.rating?.takeIf { it > 0 } ?: info.overall).toDouble()
         val tierFit = when (p.stars) {
             5 -> ((strength - 80) / 4).coerceAtLeast(0.05)
             4 -> ((strength - 72) / 6).coerceAtLeast(0.1)
@@ -683,6 +684,8 @@ object Recruiting {
     /** Class score for ranking: stars and overall of signees/commits. */
     fun classScore(c: Career, schoolId: String): Double {
         val st = state(c)
+        // After Signing Day a computer school's whole class is known (its pool signees and the rest of its class).
+        if (schoolId != c.userTeamId && c.league.classSeason == c.season) c.league.programs[schoolId]?.let { return it.classPoints }
         val mine = st.prospects.filter { it.committedTo == schoolId && !it.transfer }
         val baseline = if (schoolId == c.userTeamId) 0.0 else (c.ts(schoolId)?.prestige ?: 30) * 1.4
         return mine.sumOf { it.stars * it.stars * 4.0 + it.trueOverall * 0.3 } + baseline
@@ -841,12 +844,16 @@ object Recruiting {
         }
         st.departing.clear()
         st.departing += leaving.map { it.id }
-        // National portal: players from other schools, fully visible.
-        repeat(PORTAL_SIZE) {
-            val stars = when (rng.nextInt(100)) { in 0..6 -> 5; in 7..30 -> 4; in 31..80 -> 3; else -> 2 }
-            val from = c.teams[rng.nextInt(c.teams.size)].id.takeIf { it != c.userTeamId } ?: "fcs"
-            val p = makeProspect(c, st, rng, stars, transfer = true, fromTeam = from)
+        // National portal: real players from other schools' rosters, fully visible. Wherever they sign is where they
+        // play next season.
+        for ((from, pl) in League.portalEntrants(c, PORTAL_SIZE)) {
+            val next = ClassYear.entries[(pl.year.ordinal + 1).coerceAtMost(3)]
+            val motives = (listOf(Motive.PLAYING_TIME) + Motive.entries.filter { it != Motive.PLAYING_TIME }.shuffled(rng).take(1 + rng.nextInt(2)))
+            val p = Prospect(st.nextId++, pl.copy(id = -st.nextId, year = next, energy = 100, injuryWeeks = 0), stars = starsFor(pl.overall), motives = motives,
+                scouted = 3, nilAsk = ((pl.overall - 50).coerceAtLeast(5) * 12 * (if (pl.position == Position.QB) 1.6 else 1.0)).roundToInt(), transfer = true, fromTeam = from)
             seedRivals(c, p, rng)
+            p.interest.remove(from)
+            p.offers.remove(from)
             st.prospects += p
         }
         // Your own departures show up in the portal too (rivals chase them).

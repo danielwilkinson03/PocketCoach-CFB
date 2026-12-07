@@ -3,6 +3,11 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Retirement and retired saves (December 2026)
+- Career tab, season review, carousel and offseason: announce a farewell season or retire between seasons (save version 19, `season/Retirement.kt`).
+- Retiring writes a career yearbook and moves the save into the Retired section on the title screen (`RetiredStore`, `retired/` folder). Yearbook tabs: Story, Seasons, Honors, Players, Rivals, Plays; save as a web page or back up the retired career.
+- Not built: per-season yearbooks inside the career yearbook (a separate thread), a coach name or photo, farewell-tour effects on the game itself (crowd, gifts are news only).
+
 ## Guided first week (December 2026)
 - **First-week tour**: opening New career for the first time starts short tips that walk a new player through picking a job, the week screen, practice, game plan, depth chart, locker room, game day (pick Full game), the first offensive or defensive call and the first result, ending after the first game. One tip per screen, shown as a card over the bottom of the screen; "Got it" or "Skip tour". On game day the clocks stop while a tip is open. Never shown in exhibitions, scenarios or Historic Moments.
 - Replay it from the top of the Coach's clinic. Tips are plain data in `FirstWeekGuide`; progress is phone-wide (`GuideProgress`), so no save-format change. The clinic's Welcome lesson mentions it.
@@ -121,7 +126,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 ## NFL draft and pro careers (December 2026)
 - **Juniors weighing the NFL** on the first offseason screen: projected round and board rank, "Ask him to stay" or "His decision" (deadline January 15). The NFL season's Super Bowl and your alumni's honors are shown there too.
 - **Draft night** after spring practice: 257 picks revealed one by one (Next pick, Next of yours, End of round, Skip to the end), team-colored "on the clock" card, your players highlighted with a vibration, then your class and undrafted signings.
-- **Signing Day show** (save v19): the early signing period (first Wednesday of December, title game week) and National Signing Day (first Wednesday of February) play out as a live show like draft night. Commits sign in the morning, top uncommitted recruits announce live with their finalists' hats on the table (sometimes a surprise pick), commits whose interest has slipped can flip on the day, and recruits without a clear favorite wait for February. A class ranking ticker crawls along the top, with your rank and how far it moved. Next, Next of yours, Skip to the end; your signees vibrate. The December show opens from the News panel on the week screen and the Recruit tab; February's show is the Signing Day step of the offseason, after a last push.
+- **Signing Day show** (save v20): the early signing period (first Wednesday of December, title game week) and National Signing Day (first Wednesday of February) play out as a live show like draft night. Commits sign in the morning, top uncommitted recruits announce live with their finalists' hats on the table (sometimes a surprise pick), commits whose interest has slipped can flip on the day, and recruits without a clear favorite wait for February. A class ranking ticker crawls along the top, with your rank and how far it moved. Next, Next of yours, Skip to the end; your signees vibrate. The December show opens from the News panel on the week screen and the Recruit tab; February's show is the Signing Day step of the offseason, after a last push.
 - **Your players in the NFL** (Career tab): active and retired alumni, coached-by-you filter, draft history (your schools or first round), Super Bowl champions, and a career page per player with season-by-season stats and honors.
 - **Alumni coming home**: retired pros in the coordinator hiring pool and as NIL donors.
 - **NFL pipeline** recruiting motive, and draft projections on the player screen.

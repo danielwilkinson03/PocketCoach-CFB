@@ -142,7 +142,7 @@ class RecruitingState(
     val raises: MutableList<RaiseRequest> = mutableListOf(),
     val departing: MutableList<Int> = mutableListOf(),
     var nextId: Int = 1,
-    /** This cycle's Signing Day shows (early period in December, National Signing Day in February). Added in save v19. */
+    /** This cycle's Signing Day shows (early period in December, National Signing Day in February). Added in save v20. */
     val shows: MutableList<SigningShow> = mutableListOf(),
 )
 
@@ -548,7 +548,8 @@ object Recruiting {
             RecruitAction.IN_HOME -> { p.inHome = true; p.calls += 2; RecruitingTrail.inHomeGain(c, p) }
             RecruitAction.RAISE_NIL -> { p.userNil = newNil!!.coerceAtLeast(0); 25 }
         }
-        val gain = (add * (0.45 + fit) * RecruitingTrail.pipelineFactor(c, p)).roundToInt()
+        // Pipelines help; a coach on his way out (farewell season) recruits with less pull.
+        val gain = (add * (0.45 + fit) * RecruitingTrail.pipelineFactor(c, p) * Retirement.recruitingFactor(c)).roundToInt()
         p.interest[c.userTeamId] = ((p.interest[c.userTeamId] ?: 0) + gain).coerceAtMost(1000)
         checkCommit(c, p)
         // A raise for a player who already committed changes his deal on the books.

@@ -173,6 +173,10 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
         const val SUBS = 19
         /** Let the play clock run to :03, then timeout; take a delay of game on purpose; fake spike. */
         const val LATE_TO = 20; const val BURN_DELAY = 21; const val FAKE_SPIKE = 22
+        /** The user's side lines up in its called play ([id], [flag] = flipped, [n] = tempo), before any changes at the line. */
+        const val LINEUP = 30
+        /** Hot routes or defensive changes made at the line, just before the snap ([id] = [PreSnap.encodeOffense] / [PreSnap.encodeDefense]). */
+        const val PRESNAP = 31
     }
 }
 
@@ -259,6 +263,8 @@ class GameSim(val setup: GameSetup) {
                     GameAction.LATE_TO -> g.timeoutAtThree()
                     GameAction.BURN_DELAY -> g.takeDelay()
                     GameAction.FAKE_SPIKE -> g.submitFakeSpike(a.elapsed)
+                    GameAction.LINEUP -> g.lineUp(a.id, a.flag, Tempo.entries[a.n])
+                    GameAction.PRESNAP -> if (a.id.startsWith("O|")) g.adjustOffense(PreSnap.decodeOffense(a.id)) else g.adjustDefense(PreSnap.decodeDefense(a.id))
                 }
             }
             g.clearWeatherNews()
@@ -297,6 +303,8 @@ class GameSim(val setup: GameSetup) {
         film.results(setOf(setup.home, setup.away).flatMap { t -> t.players.filter { it.position == com.pocketcoach.engine.model.Position.K || it.position == com.pocketcoach.engine.model.Position.P }.map { it.id } }.toSet())
     /** Dice for pre-snap checks, kept apart so they never shift the field dice. */
     private val scoutRng = SwappableRandom(Random(setup.seed xor 0x7E4DE4C1L))
+    /** Dice for what happens at the line (a quarterback's check, a missed audible), kept apart from the field dice. */
+    private val lineRng = SwappableRandom(Random(setup.seed xor 0x11E5CA7L))
 
     /**
      * A what-if game (the call grader) starts at the snap being graded, after any 4th-down call to go for it.
@@ -317,6 +325,7 @@ class GameSim(val setup: GameSetup) {
         rng.inner = Random(seed)
         trickRng.inner = Random(seed xor 0x7A1C4F00L)
         scoutRng.inner = Random(seed xor 0x7E4DE4C1L)
+        lineRng.inner = Random(seed xor 0x11E5CA7L)
     }
 
     /** The user's calls so far this game, as the other sideline sees them. */
@@ -745,13 +754,16 @@ class GameSim(val setup: GameSetup) {
 
     /** The play-call screen for the prepared snap (scrimmage down or two-point try). */
     private fun callPending(): Pending {
-        val ctx = context(aiOffCall ?: OffenseCall(Playbook.off("inside_zone")), aiDefCall ?: Playbook.def("c3_sky"), false)
+        val lu = lineUp
+        val userOff = lu?.takeIf { it.offense }?.let { OffenseCall(offPlay(it.playId), it.flipped) }
+        val ctx = context(userOff ?: aiOffCall ?: OffenseCall(Playbook.off("inside_zone")), aiDefCall ?: Playbook.def("c3_sky"), false)
         return if (userOnOffense) {
             if (cachedAdvice == null) cachedAdvice = offenseAdvice(shownLook!!) ?: ""
             Pending.OffenseCall(shownLook!!, resolver.preSnapPicture(ctx, shownLook!!), cachedAdvice!!.ifEmpty { null }, crowdNoise().toFloat())
         } else {
             val f = aiOffCall!!.formation
-            val picture = resolver.preSnapPicture(ctx.copy(call = aiOffCall!!), DefLook.of(DefCall.BASE_ZONE, emptySet()))
+            val shown = lu?.takeIf { !it.offense }?.let { DefLook.of(defPlay(it.playId).category, defenseTeam.defTendencies) }
+            val picture = resolver.preSnapPicture(ctx.copy(call = aiOffCall!!), shown ?: DefLook.of(DefCall.BASE_ZONE, emptySet()))
             if (cachedAdvice == null) cachedAdvice = defenseAdvice(f) ?: ""
             Pending.DefenseCall(f, picture, cachedAdvice!!.ifEmpty { null }, aiOffCall!!.flipped)
         }
@@ -811,6 +823,7 @@ class GameSim(val setup: GameSetup) {
 
     private fun clearPrepared() {
         aiDefCall = null; shownLook = null; aiOffCall = null; cachedAdvice = null
+        lineUp = null; offAdjust = emptyMap(); defAdjust = DefAdjust(); lineEdge = 0.0
     }
 
     fun fgDistance() = 100 - ballOn + 17
@@ -925,29 +938,33 @@ class GameSim(val setup: GameSetup) {
         awaiting = null
         actions += GameAction(GameAction.OFF, playId, elapsed, flipped, tempo.ordinal + 10 * sideline.ordinal)
         userSideline = sideline
+        val lineNote = offenseLineCheck(playId, flipped)
+        val call = OffenseCall(PreSnap.withHotRoutes(offPlay(playId), offAdjust), flipped)
         if (phase == Phase.PAT) {
             prepareTry()
-            return twoPointSnap(OffenseCall(offPlay(playId), flipped), aiDefCall!!, shownLook!!, user = true)
+            val out = twoPointSnap(call, aiDefCall!!, shownLook!!, user = true)
+            return if (lineNote == null) out else out.copy(text = "$lineNote ${out.text}")
         }
+        val checkedAtLine = lineUp?.formationChecked == true
         prepareSnap()
         // The other sideline (or your own computer head coach) can still stop the clock before the snap.
         AiCoach.maybeTimeout(this)?.let { side -> timeoutInner(side) }
         applyPreSnapRunoff(tempo, elapsed)
-        val call = OffenseCall(offPlay(playId), flipped)
         var def = aiDefCall!!
-        var note: String? = null
-        if (learningAgainstUser()) {
+        var note: String? = lineNote
+        if (!checkedAtLine && learningAgainstUser()) {
             val roll = scoutRng.nextDouble()
             val sit = Situation.of(down, distance)
             TendencyLearning.formationCheck(tendencies, call.formation, def.category, sit, tempo, defenseTeam.defenseCoach, roll)?.let { newCall ->
                 def = AiCoach.defPlayFor(newCall, defenseTeam, scoutRng)
                 val (runs, passes) = tendencies.formationRunPass(call.formation)
                 val what = if (runs >= passes) "run" else "throw"
-                note = "They check to ${newCall.label.lowercase()} after seeing ${call.formation.label}: they know you $what from it."
+                val checkNote = "They check to ${newCall.label.lowercase()} after seeing ${call.formation.label}: they know you $what from it."
+                note = listOfNotNull(lineNote, checkNote).joinToString(" ")
                 tendencies.checks++
                 tendencies.checkQuarters += quarter
-                tendencies.checkNotes += note!!
-                log += note!!
+                tendencies.checkNotes += checkNote
+                log += checkNote
             }
         }
         val out = runScrimmage(call, def, shownLook!!, true)
@@ -969,16 +986,147 @@ class GameSim(val setup: GameSetup) {
         if (awaiting !is Pending.DefenseCall) return ignoredInput()
         awaiting = null
         actions += GameAction(GameAction.DEF, defPlayId, elapsed)
-        val play = defPlay(defPlayId)
-        val look = DefLook.of(play.category, defenseTeam.defTendencies)
-        if (phase == Phase.PAT) {
-            prepareTry()
-            return twoPointSnap(aiOffCall!!, play, look, user = true)
-        }
-        prepareSnap()
+        val play = PreSnap.adjust(defPlay(defPlayId), defAdjust)
+        // The offense reads the look the defense showed when it lined up; a later check is a disguise.
+        val look = DefLook.of(lineUp?.takeIf { !it.offense }?.let { defPlay(it.playId).category } ?: play.category, defenseTeam.defTendencies)
+        if (phase == Phase.PAT) prepareTry() else prepareSnap()
+        val lineNote = defenseLineCheck(play)
+        fun noted(o: SnapOutcome) = if (lineNote == null) o else o.copy(text = "$lineNote ${o.text}")
+        if (phase == Phase.PAT) return noted(twoPointSnap(aiOffCall!!, play, look, user = true))
         AiCoach.maybeTimeout(this)?.let { side -> timeoutInner(side) }
         applyPreSnapRunoff(AiCoach.tempo(this), elapsed)
-        return runScrimmage(aiOffCall!!, play, look, true)
+        return noted(runScrimmage(aiOffCall!!, play, look, true))
+    }
+
+    // ---------- at the line ----------
+
+    /** The user's side lined up in its call, waiting for the snap. Null until a play is called. */
+    var lineUp: LineUp? = null
+        private set
+    /** Hot routes set at the line for the coming snap. */
+    private var offAdjust: Map<String, HotRoute> = emptyMap()
+    private var defAdjust = DefAdjust()
+    /** Added to the offense's edge on the coming snap by what happened at the line. */
+    private var lineEdge = 0.0
+
+    /**
+     * Line up in the called play: on offense [id] is the play, on defense the defensive call. Both teams then
+     * stand in formation until the snap. The computer defense may shift against the formation (when it knows
+     * your habits from it), and a computer quarterback may check to a better play against your look.
+     * Returns false when the game isn't waiting for a call, or the user is already lined up.
+     */
+    fun lineUp(id: String, flipped: Boolean = false, tempo: Tempo = Tempo.NORMAL): Boolean {
+        if (lineUp != null) return false
+        val a = awaiting
+        if (a !is Pending.OffenseCall && a !is Pending.DefenseCall) return false
+        actions += GameAction(GameAction.LINEUP, id, flag = flipped, n = tempo.ordinal)
+        if (phase == Phase.PAT) prepareTry() else prepareSnap()
+        if (a is Pending.OffenseCall) {
+            val play = offPlay(id)
+            var note: String? = null
+            var checked = false
+            if (phase == Phase.SCRIMMAGE && !twoPointTry && learningAgainstUser()) {
+                checked = true
+                val sit = Situation.of(down, distance)
+                TendencyLearning.formationCheck(tendencies, play.formation, aiDefCall!!.category, sit, tempo, defenseTeam.defenseCoach, scoutRng.nextDouble())?.let { newCall ->
+                    aiDefCall = AiCoach.defPlayFor(newCall, defenseTeam, scoutRng)
+                    shownLook = DefLook.of(newCall, defenseTeam.defTendencies)
+                    cachedAdvice = null
+                    val (runs, passes) = tendencies.formationRunPass(play.formation)
+                    val what = if (runs >= passes) "run" else "throw"
+                    note = "The defense shifts after seeing ${play.formation.label}: they know you $what from it."
+                    tendencies.checks++
+                    tendencies.checkQuarters += quarter
+                    tendencies.checkNotes += note!!
+                    log += note!!
+                }
+            }
+            lineUp = LineUp(true, id, flipped, tempo, note, checked)
+        } else {
+            val shown = defPlay(id).category
+            val before = aiOffCall
+            aiOffCall = qbReads(shown, 1.0) ?: aiOffCall
+            val note = if (aiOffCall !== before) "${offenseTeam.qb.shortName} sees your look and checks at the line!" else null
+            note?.let { log += it }
+            lineUp = LineUp(false, id, note = note)
+        }
+        return true
+    }
+
+    /** Hot routes for the coming snap (recorded just before it). Ignored unless lined up on offense. */
+    fun adjustOffense(hot: Map<String, HotRoute>) {
+        if (lineUp?.offense != true || hot.isEmpty()) return
+        actions += GameAction(GameAction.PRESNAP, PreSnap.encodeOffense(hot))
+        offAdjust = hot
+    }
+
+    /** Blitz changes for the coming snap (recorded just before it). Ignored unless lined up on defense. */
+    fun adjustDefense(adj: DefAdjust) {
+        if (lineUp?.offense != false || !adj.any) return
+        actions += GameAction(GameAction.PRESNAP, PreSnap.encodeDefense(adj))
+        defAdjust = adj
+    }
+
+    /** The field before the snap if the user's offense ran [play] ([flipped]) from here: both teams in their spots. */
+    fun linePicture(play: OffPlay, flipped: Boolean): List<Triple<String, Boolean, Pt>> {
+        val d = aiDefCall ?: Playbook.def("c3_sky")
+        val look = shownLook ?: DefLook.of(d.category, emptySet())
+        return resolver.preSnapPicture(context(OffenseCall(play, flipped), d, false), look)
+    }
+
+    /** The field before the snap with the user's defense in [play]. */
+    fun linePicture(play: DefPlay): List<Triple<String, Boolean, Pt>> {
+        val off = aiOffCall ?: return emptyList()
+        return resolver.preSnapPicture(context(off, play, false), DefLook.of(play.category, defenseTeam.defTendencies))
+    }
+
+    /** Who stands in each skill spot of [play] for the user's offense: slot to "WR Smith". */
+    fun lineNames(play: OffPlay, flipped: Boolean): Map<String, String> {
+        val d = aiDefCall ?: Playbook.def("c3_sky")
+        return resolver.offenseSlots(context(OffenseCall(play, flipped), d, false)).associate { it.key to "${it.label} ${it.player.shortName}" }
+    }
+
+    /** The computer offense's quarterback reads the user's defensive look. */
+    private fun qbReads(shown: DefCall, scale: Double): OffenseCall? {
+        val call = aiOffCall ?: return null
+        val qb = offenseTeam.qb.ratings
+        return PreSnap.qbCheck(call, shown, qb.decisions, offenseTeam.offenseCoach, ballOn >= 90, lineRng.nextDouble(), scale)
+    }
+
+    /** At the snap of a lined-up offense: did an audible or a hot route get lost in the noise? Sets [lineEdge]. */
+    private fun offenseLineCheck(playId: String, flipped: Boolean): String? {
+        val lu = lineUp?.takeIf { it.offense } ?: return null
+        val audible = playId != lu.playId || flipped != lu.flipped
+        val noise = if (possession == TeamSide.AWAY && !setup.neutralSite) crowdNoise() else 0.0
+        val qb = offenseTeam.qb.ratings
+        val p = PreSnap.bustChance(audible, offAdjust.size, noise, (qb.decisions + qb.awareness) / 2)
+        if (p <= 0.0 || lineRng.nextDouble() >= p) return null
+        lineEdge = -PreSnap.BUST_EDGE
+        return if (audible) "Not everyone heard the audible!" else "A receiver missed the hot route!"
+    }
+
+    /**
+     * At the snap of a lined-up defense: a check at the line can be missed by a defender, and the quarterback may
+     * spot the new look and check again. Sets [lineEdge].
+     */
+    private fun defenseLineCheck(play: DefPlay): String? {
+        val lu = lineUp?.takeIf { !it.offense } ?: return null
+        val shown = defPlay(lu.playId)
+        val changes = (if (play.id != shown.id) 1 else 0) + (if (defAdjust.blitz != BlitzAdjust.NONE) 1 else 0) + (if (defAdjust.flip) 1 else 0)
+        if (changes == 0) return null
+        val notes = mutableListOf<String>()
+        if (play.category != shown.category) {
+            val before = aiOffCall
+            aiOffCall = qbReads(play.category, 0.5) ?: aiOffCall
+            if (aiOffCall !== before) notes += "${offenseTeam.qb.shortName} sees the late shift and checks again!"
+        }
+        val smarts = (defenseTeam.defenseCoach + defenseTeam.lbs.first().ratings.awareness) / 2
+        if (lineRng.nextDouble() < PreSnap.bustChance(false, changes, 0.0, smarts)) {
+            lineEdge = PreSnap.BUST_EDGE
+            notes += "Busted coverage: not everyone got the check!"
+        }
+        notes.forEach { log += it }
+        return notes.joinToString(" ").ifEmpty { null }
     }
 
     // ---------- clock management ----------
@@ -1285,6 +1433,8 @@ class GameSim(val setup: GameSetup) {
     fun callTimeout(side: TeamSide): Boolean {
         if (timeouts(side) <= 0 || phase == Phase.OVER) return false
         actions += GameAction(GameAction.TIMEOUT, n = side.ordinal)
+        // A timeout sends everyone back to the huddle: the next call lines up again.
+        lineUp = null
         return timeoutInner(side)
     }
 
@@ -1556,6 +1706,7 @@ class GameSim(val setup: GameSetup) {
         conditions = conditions,
         offenseIsAway = possession == TeamSide.AWAY && !setup.neutralSite,
         silentCount = offenseSilent(),
+        preSnapEdge = lineEdge,
     )
 
     /**
@@ -2485,7 +2636,7 @@ class GameSim(val setup: GameSetup) {
          * 14: the weather can change during a game.
          * 15: players get hurt during games (when [GameSetup.injuries] is on), and opponents bring their injury report.
          */
-        const val RULES_VERSION = 15
+        const val RULES_VERSION = 16
 
         /** Chance per snap that someone gets hurt, before the kind of play (see [injuryOnPlay]). */
         const val BASE_INJURY_CHANCE = 0.015

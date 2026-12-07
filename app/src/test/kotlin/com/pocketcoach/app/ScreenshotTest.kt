@@ -84,6 +84,66 @@ class ScreenshotTest {
         }
     }
 
+    /** At the line on offense: lined up in Four Verticals with a hot slant set and the route menu open. */
+    @Test
+    fun atTheLineOffense() {
+        val g = newGame()
+        g.lineUp("four_verts", false, com.pocketcoach.engine.sim.Tempo.NORMAL)
+        val p = g.pending() as Pending.OffenseCall
+        val ui = com.pocketcoach.app.ui.LineUpUi(g.lineUp!!, g)
+        ui.hot = mapOf(com.pocketcoach.engine.sim.Slots.SL to com.pocketcoach.engine.sim.HotRoute.SLANT)
+        ui.hotSlot = com.pocketcoach.engine.sim.Slots.TE
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy)) {
+                    ScoreBar(g, g.clock, 21, onPause = {})
+                    Box(Modifier.fillMaxWidth().weight(1f).padding(8.dp).clip(RoundedCornerShape(10.dp))) {
+                        FieldView(
+                            ui.dots(g), Pt(0f, -0.7f), g.ballOn, g.distance.toFloat(),
+                            teamColor(g.offenseTeam.info.primaryColor), teamColor(g.defenseTeam.info.primaryColor), g.setup.home.info, false,
+                            art = ui.art(g),
+                        )
+                    }
+                    Column(Modifier.padding(10.dp)) {
+                        com.pocketcoach.app.ui.OffenseLineUpPanel(g, ui, p.look.describe().joinToString(" · "), {}) {}
+                    }
+                }
+            }
+        }
+    }
+
+    /** At the line on defense: lined up in Cover 3 with a linebacker blitz added and the coverage list open. */
+    @Test
+    fun atTheLineDefense() {
+        val pack = DataPackLoader.load()
+        val home = TeamFactory.aiTeam(pack.teams.first { it.id == "alabama" }, 1L, 2026, idBase = 100_000)
+        val away = TeamFactory.aiTeam(pack.teams.first { it.id == "tennessee" }, 1L, 2026, idBase = 200_000)
+        val g = GameSim(GameSetup(home, away, TeamSide.HOME, true, true, false, PlayMode.FULL, 11L))
+        var guard = 0
+        while (g.pending() !is Pending.DefenseCall && guard++ < 50) g.simNext()
+        val p = g.pending() as Pending.DefenseCall
+        g.lineUp("c3_sky")
+        g.pending()
+        val ui = com.pocketcoach.app.ui.LineUpUi(g.lineUp!!, g)
+        ui.adjust = com.pocketcoach.engine.sim.DefAdjust(com.pocketcoach.engine.sim.BlitzAdjust.SEND_LB)
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Column(Modifier.fillMaxSize().background(Pc.Navy)) {
+                    ScoreBar(g, g.clock, 18, onPause = {})
+                    Box(Modifier.fillMaxWidth().weight(1f).padding(8.dp).clip(RoundedCornerShape(10.dp))) {
+                        FieldView(
+                            ui.dots(g), Pt(0f, -0.7f), g.ballOn, g.distance.toFloat(),
+                            teamColor(g.offenseTeam.info.primaryColor), teamColor(g.defenseTeam.info.primaryColor), g.setup.home.info, true,
+                        )
+                    }
+                    Column(Modifier.padding(10.dp)) {
+                        com.pocketcoach.app.ui.DefenseLineUpPanel(g, ui, p.formation.label, {}) {}
+                    }
+                }
+            }
+        }
+    }
+
     @Test
     fun callSheetPanel() {
         val sheet = com.pocketcoach.engine.sim.CallSheets.staffSheet()

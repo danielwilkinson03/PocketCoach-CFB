@@ -654,9 +654,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Leave the season review: take a job (or stay) and start the offseason calendar. */
-    fun beginOffseason(offer: JobOffer?) = guarded {
+    fun beginOffseason(offer: JobOffer?, signExtension: Boolean = true) = guarded {
         val c = career ?: return@guarded
-        runSlow("Starting the offseason", work = { SeasonEngine.beginOffseason(c, offer) }, then = {
+        runSlow("Starting the offseason", work = { SeasonEngine.beginOffseason(c, offer, signExtension) }, then = {
             savedAfterSlow()
             screen = Screen.Offseason
         })

@@ -30,7 +30,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
-            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, positionChanges, signingDay, boosters, revenueSharing, programsRiseAndFall, facilities, tickets, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, bowlSeason, rulesCommittee, realignment, eligibility, positionCoaches, nflDraft, honors, yearbook, coachProfile, retirement,
+            week, captains, filmRoom, injuries, matchups, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, positionChanges, signingDay, boosters, revenueSharing, programsRiseAndFall, facilities, tickets, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, bowlSeason, rulesCommittee, realignment, eligibility, positionCoaches, nflDraft, honors, yearbook, coachProfile, retirement,
         )
     }
 
@@ -1581,6 +1581,48 @@ object ClinicLessons {
                 listOf("Gun Empty", "I-Form", "Gun Trips"), 1,
                 "Two backs stacked behind a QB under center is the I-formation, a running look.",
                 Field(look(DefCall.BASE_ZONE), Formation.I_FORM),
+            ),
+        ),
+    )
+
+    private val matchups = ClinicLesson(
+        id = "matchup_adjustments", chapter = ClinicChapter.WEEK, title = "Matchup adjustments",
+        summary = "Game-plan against one great player, and pay for it somewhere else.",
+        pages = listOf(
+            ClinicPage(
+                "Plan for their best player",
+                listOf(
+                    "The game plan screen lists the key players on film: their top target, their quarterback's legs and their best pass rusher. Under them, pick up to 2 matchup adjustments for each side of the ball you run.",
+                    "Leave them alone and your staff picks for you, only against a player good enough to worry about. The other team's staff does the same against you, and the report warns you what to expect.",
+                ),
+            ),
+            ClinicPage(
+                "On defense",
+                listOf(
+                    "Shadow: your best cover corner lines up over their best receiver wherever he goes. Great when your corner can run with him, but your other corners now face their other receivers.",
+                    "Double: a safety rolls over the top of their best receiver. He is blanketed, but there is less help deep elsewhere and one fewer man against the run.",
+                    "Spy: a linebacker mirrors the quarterback. Scrambles and keepers are cut short, but you rush one fewer man or leave a hole in the zone. Wasted on a pocket passer.",
+                ),
+            ),
+            ClinicPage(
+                "On offense",
+                listOf(
+                    "Slide and chip: the line slides toward their best pass rusher and your back or tight end hits him on the way out. He gets home far less, but those players release late on their routes.",
+                    "Feed your best receiver: the quarterback looks to him first. He gets more chances, but the defense sees it coming.",
+                    "At halftime you can change your matchup adjustments for the second half.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Their quarterback has a speed of 62 and never runs. Should you spy him?",
+                listOf("Yes, always spy", "No, the spy is wasted and costs you a rusher or a zone defender", "Only on 3rd down"), 1,
+                "A spy only pays off against a quarterback who can hurt you with his legs.",
+            ),
+            ClinicQuestion(
+                "You double their star receiver with a safety. Where are you weaker?",
+                listOf("Deep elsewhere and against the run", "Nowhere", "Only on special teams"), 0,
+                "The safety over the top is no longer helping deep on the other side or filling against the run.",
             ),
         ),
     )

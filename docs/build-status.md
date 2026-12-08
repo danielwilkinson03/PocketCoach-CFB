@@ -71,6 +71,11 @@ Update this file whenever a feature lands or a stub is replaced.
 - Conference tiebreaker steps that use the playoff ranking use the committee's ranking once it is out. New coach's clinic lesson "The playoff selection committee". Save format version 27 (older saves start getting rankings at the next release week).
 - Simplified: the committee's "other factors" (injuries to key players) are not modeled; the eye test uses team strength.
 
+## Matchup adjustments (December 2026)
+- **Game plan screen**: "Key players on film" names their top target, their quarterback's running threat, their best pass rusher and your own top target, plus what their staff will likely do against you. Below it, up to 2 matchup adjustments per side you run: shadow their best receiver (your best cover corner travels with him), double him (safety over the top), spy the quarterback, slide and chip their best pass rusher, feed your best receiver. Each shows the player it targets and its cost. Untouched, your staff picks; computer staffs pick by the same rules.
+- **In the game**: decided player by player (the shadow corner lines up over him, a spy stops rushing or leaves his zone, a chipped rusher loses about 9 pass rush). Measured over 40 games: doubling a star receiver cuts his yards about a third, a spy cuts scramble yards about 60%, chipping cuts the top rusher's sacks about half (the staff only chips a 90+ pass rusher on its own).
+- **Halftime**: change your matchup adjustments for the second half. New coach's clinic lesson "Matchup adjustments". Sim rules version 21 (half-finished games restart). Save format unchanged (new week-prep fields default to "staff decides").
+
 ## Home screen widget (December 2026)
 - **Android home screen widget** (4 x 2, resizable). When placed, pick the career save it follows (a slot, or "Last played"), up to five lines in tap order, and the look (black and metallic gold, or the career school's colors). Change it later from the widget's pencil (Android 12+). Tap it to open the game.
 - Lines: season record and ranking, next game (with rivalry name and date), last result, conference record and place, career record, trophy case, job security, top player, recruiting class, today's Daily Moment and whether it's played, the daily streak (with best), Historic Moments won, scenarios beaten.

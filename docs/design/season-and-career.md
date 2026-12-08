@@ -13,6 +13,7 @@ Status: **AGREED** (Daniel, Dec 5 2026). Details not listed under Decisions were
 3. **National Signing Day**: recruiting classes are finalized (recruiting design lives in its own doc).
 4. **Spring practice / summer**: player progression, set starting depth chart.
 4b. **NFL Draft night** (late April, after spring practice): 7 rounds, 257 picks, revealed one at a time.
+4c. **Summer conditioning** (June-July, after the draft): a strength focus and load per position group with real rating tradeoffs and, when pushed, summer injury risk. Then the new season starts.
 5. **Regular season**: 12 games, one per week, plus bye weeks.
 6. **Conference championship games** (when the playoff setting keeps them).
 7. **Playoff and bowls.**

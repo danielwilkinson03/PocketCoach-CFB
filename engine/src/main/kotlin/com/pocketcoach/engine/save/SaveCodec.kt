@@ -115,7 +115,13 @@ object SaveCodec {
         // 33 -> 34: revenue sharing (Career.payroll; Prospect.userRev). Both default to empty/zero; the staff split
         // the school's budget across the roster the first time the save is used.
         { it },
-        // 34 -> 35: ticket sales and attendance (Career.tickets). Season tickets are sold the first time the save is used;
+        // 34 -> 35: post-game report cards for coaches and key calls ("grades"). Starts empty; games played from
+        // here on are graded.
+        { it },
+        // 35 -> 36: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
+        // "summer" defaults to an empty plan (the strength staff's picks); a save sitting on draft night moves on to it.
+        { it },
+        // 36 -> 37: ticket sales and attendance (Career.tickets). Season tickets are sold the first time the save is used;
         // a game in progress keeps its old crowd (LiveGameLog.gate = false).
         { it },
     )

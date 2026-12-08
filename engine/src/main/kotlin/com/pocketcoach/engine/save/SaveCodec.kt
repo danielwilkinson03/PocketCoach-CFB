@@ -97,7 +97,9 @@ object SaveCodec {
         // 26 -> 27: the playoff selection committee's weekly rankings ("committee" starts empty; a season in progress
         // gets its first committee ranking at the next release week, and the playoff is picked from the final one).
         { it },
-        // 27 -> 28: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
+        // 27 -> 28: veteran mentors for freshmen. "mentorPicks" starts empty, so the staff pairs every freshman.
+        { it },
+        // 28 -> 29: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
         // data pack are placed from the data pack each time the save is opened (not stored) (seasons after the one being played).
         { it },
     )

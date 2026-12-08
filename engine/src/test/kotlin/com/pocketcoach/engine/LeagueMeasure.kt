@@ -59,7 +59,7 @@ object LeagueMeasure {
             var guard = 0
             while (c.offseasonStep != OffseasonStep.DRAFT && guard++ < 20) SeasonEngine.advanceOffseason(c)
             val classes = League.topClasses(c, 5).map { it.first }
-            SeasonEngine.advanceOffseason(c)
+            while (c.offseasonStep != OffseasonStep.NONE && guard++ < 25) SeasonEngine.advanceOffseason(c) // summer, then the next season
             out += Season(c.season - 1, top, champ, rating, prestige, classes)
         }
         return Result(out, pack.teams.associate { it.id to it.brand })

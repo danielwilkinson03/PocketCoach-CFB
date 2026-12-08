@@ -75,6 +75,7 @@ class ProsTest {
         // The draft turned your drafted players into pros.
         val mine = full.filter { it.coached }
         assertTrue(mine.all { it.proId > 0 })
+        SeasonEngine.advanceOffseason(c) // summer conditioning
         SeasonEngine.advanceOffseason(c)
         assertEquals(SeasonPhase.REGULAR, c.phase)
         assertTrue(st.board.isEmpty())
@@ -131,6 +132,7 @@ class ProsTest {
         assertTrue(Pros.alumni(c).isNotEmpty(), "school history filled in at the first offseason")
         while (c.offseasonStep != OffseasonStep.DRAFT) SeasonEngine.advanceOffseason(c)
         assertEquals(Pros.TOTAL_PICKS, c.pros.drafts.last().picks.size)
+        SeasonEngine.advanceOffseason(c) // summer conditioning
         SeasonEngine.advanceOffseason(c)
         assertEquals(SeasonPhase.REGULAR, c.phase)
     }

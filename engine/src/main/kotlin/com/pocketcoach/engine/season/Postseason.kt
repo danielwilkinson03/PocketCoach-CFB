@@ -77,30 +77,17 @@ object Postseason {
     }
 
     /** Teams with a first-round bye (they enter in round two). */
+    fun byeCount(size: Int) = byes(size)
+
     private fun byes(size: Int) = when (size) { 24 -> 8; 12 -> 4; else -> 0 }
 
     fun selectPlayoffAndBowls(c: Career) {
         markChampions(c)
         SeasonEngine.updateRankings(c)
-        val ranked = c.teams.sortedWith(compareBy { if (it.rank == 0) 999 else it.rank }).let { list ->
-            list.filter { it.rank > 0 } + list.filter { it.rank == 0 }.sortedByDescending { it.wins - it.losses }
-        }
+        // The committee's final ranking on Selection Sunday sets the field, the seeds and the bowl order.
+        val ranked = Committee.selectionSunday(c)
         val size = playoffSize(c)
-        val auto = when (size) {
-            // 2027 format: the four Power 4 champions plus the best Group of 6 team.
-            24 -> ranked.filter { it.confChampion && c.info(it.id).conference in POWER4 }.take(4) +
-                listOfNotNull(ranked.firstOrNull { c.info(it.id).conference !in POWER4 && c.info(it.id).conference != "Independent" })
-            // 2026 format: the four Power 4 champions, the highest-ranked team from the other six leagues
-            // (champion or not), and Notre Dame if it finishes in the top 12. Earlier years: five best champions.
-            12 -> if (c.season < 2026) ranked.filter { it.confChampion }.take(5) else (
-                ranked.filter { it.confChampion && c.info(it.id).conference in POWER4 }.take(4) +
-                    listOfNotNull(ranked.firstOrNull { c.info(it.id).conference !in POWER4 && c.info(it.id).conference != "Independent" }) +
-                    ranked.take(12).filter { it.id in TieBreakers.playoffRules().autoBidIfTop12 }
-                ).distinct()
-            else -> emptyList()
-        }
-        val atLarge = ranked.filter { it !in auto }.take(size - auto.size)
-        val field = (auto + atLarge).sortedWith(compareBy { ranked.indexOf(it) })
+        val field = Committee.pickField(c, ranked, size, final = true).map { it.first }
         c.playoffSeeds = field.map { it.id }.toMutableList()
         scheduleRound(c, c.firstPostseasonWeek, field.map { it.id }.drop(byes(size)), size, roundNames(size).first())
 

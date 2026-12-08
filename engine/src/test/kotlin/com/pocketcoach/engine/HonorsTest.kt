@@ -104,7 +104,7 @@ class HonorsTest {
         // Main sits at about 2.49 MB here; any rule change shifts the simulated results (and so the honors and
         // records kept) by roughly 1%, so the cap leaves that much room. A real size problem is far bigger.
         // The fan feed adds about 13 KB (60 posts).
-        // Every computer head coach's resume and feud (about 25 KB) joined in version 31.
+        // Every computer head coach's resume and feud (about 25 KB) joined in version 32.
         assertTrue(text.length < 2_600_000, "save ${text.length}")
         val back = SaveCodec.decode(text)
         assertEquals(c.honors.seasons.size, back.honors.seasons.size)

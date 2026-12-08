@@ -96,6 +96,7 @@ object SimAhead {
                     break
                 }
             }
+            if (s.simStopDiscipline && c.discipline.case != null && c.role == com.pocketcoach.engine.model.Role.HC) { reason = "${c.discipline.case!!.kind.label}: ${c.discipline.case!!.title}. Your call."; break }
             if (s.simStopLocker && c.event != null) { reason = "Locker room: ${c.event!!.title}"; break }
             if (s.simStopLocker) {
                 WeekTodo.storyDecisions(c).firstOrNull { it.id !in storiesBefore }?.let { reason = "${it.headline} needs a decision."; return SimReport(weeks, results, reason) }

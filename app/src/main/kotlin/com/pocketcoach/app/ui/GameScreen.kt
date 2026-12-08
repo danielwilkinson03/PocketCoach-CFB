@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import com.pocketcoach.engine.sim.GameEvent
 import com.pocketcoach.engine.sim.GameSim
+import com.pocketcoach.engine.sim.HardCountThen
 import com.pocketcoach.engine.sim.KickoffChoice
 import com.pocketcoach.engine.sim.ReturnCall
 import com.pocketcoach.engine.sim.PatChoice
@@ -78,6 +79,7 @@ import com.pocketcoach.engine.sim.SnapOutcome
 import com.pocketcoach.engine.sim.Tempo
 import com.pocketcoach.engine.sim.Sideline
 import com.pocketcoach.engine.sim.TeamSide
+import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.max
@@ -465,6 +467,13 @@ fun GameScreen(vm: AppViewModel) {
                                     sim.submitOffense(id, flipped, t, elapsed, sideline)
                                 }
                             }
+                            // The quarterback's cadence: a hard count on this snap can still be called at the line.
+                            HardCountChip(sim.hardCountNext, sim.silentCount && sim.userSide == TeamSide.AWAY && !sim.setup.neutralSite) {
+                                sim.setHardCount(!sim.hardCountNext)
+                                vm.recordGame()
+                                vm.haptics.tick()
+                                refresh++
+                            }
                         } }
                     } else {
                         p.advice?.let { AdviceLine(if (isHc) "OC" else "HC", it) }
@@ -481,6 +490,12 @@ fun GameScreen(vm: AppViewModel) {
                                 vm.haptics.tick()
                                 refresh++
                             }
+                        }
+                        HardCountChip(sim.hardCountNext, sim.silentCount && sim.userSide == TeamSide.AWAY && !sim.setup.neutralSite) {
+                            sim.setHardCount(!sim.hardCountNext)
+                            vm.recordGame()
+                            vm.haptics.tick()
+                            refresh++
                         }
                         if (showRead) ReadLine(p.look.describe().joinToString(" · ")) { showRead = false } else ReadToggle { showRead = true }
                         val sit = CallSheets.situation(sim)
@@ -533,6 +548,7 @@ fun GameScreen(vm: AppViewModel) {
                             onTimeoutAtThree = { if (!tapBlocked()) clockStop(sim.timeoutAtThree()) },
                             onBleed = { if (!tapBlocked()) clockStop(sim.bleedAndTimeout()) },
                             onDelay = { doSnap { sim.takeDelay() } },
+                            onHardCount = { then -> doSnap { sim.hardCountThen(then) } },
                         )
                         Box(Modifier.crowdShake(p.noise)) { OffensePicker(
                             nearGoal = sim.ballOn >= 85,
@@ -617,6 +633,19 @@ fun GameScreen(vm: AppViewModel) {
                             Gap(8.dp)
                             BigButton("Take a delay first", Modifier.fillMaxWidth(), sub = "Burns the play clock and backs you up 5 yards: room for the punter. Then you decide again.") {
                                 doSnap { sim.takeDelay() }
+                            }
+                        }
+                        if (!p.suggestOnly && (sim.canHardCountTimeout || sim.canHardCountDelay)) {
+                            Gap(8.dp)
+                            Text("TRY TO DRAW THEM OFFSIDE (ABOUT ${(sim.hardCountOdds() * 100).roundToInt().coerceAtLeast(1)}% THEY JUMP)", style = PcType.label)
+                            Gap(4.dp)
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                if (sim.canHardCountTimeout) BigButton("Hard count, then timeout", Modifier.weight(1f), sub = "Keeps the yards if they don't bite") {
+                                    doSnap { sim.hardCountThen(HardCountThen.TIMEOUT) }
+                                }
+                                BigButton("Hard count, then delay", Modifier.weight(1f), sub = "Back 5 yards if they don't bite") {
+                                    doSnap { sim.hardCountThen(HardCountThen.DELAY) }
+                                }
                             }
                         }
                         Gap(8.dp)
@@ -738,7 +767,7 @@ fun GameScreen(vm: AppViewModel) {
 private fun ClockTools(
     sim: GameSim, hc: Boolean, sideline: Sideline, onSideline: (Sideline) -> Unit,
     onKneel: () -> Unit, onSpike: () -> Unit, onFakeSpike: () -> Unit, onTimeout: () -> Unit,
-    onTimeoutAtThree: () -> Unit, onBleed: () -> Unit, onDelay: () -> Unit,
+    onTimeoutAtThree: () -> Unit, onBleed: () -> Unit, onDelay: () -> Unit, onHardCount: (HardCountThen) -> Unit,
 ) {
     if (!sim.atScrimmage) return
     val victory = sim.kneelEndsIt && sim.score(sim.possession) > sim.score(sim.possession.other())
@@ -754,6 +783,8 @@ private fun ClockTools(
         if (sim.canSpike) MiniChip("Fake spike", false, Modifier) { onFakeSpike() }
         MiniChip(if (victory) "🏁 Kneel" else "Kneel", victory, Modifier) { onKneel() }
         if (sim.canTakeDelay) MiniChip("Take delay (−5)", false, Modifier) { onDelay() }
+        if (sim.canHardCountTimeout) MiniChip("Hard count + TO", false, Modifier) { onHardCount(HardCountThen.TIMEOUT) }
+        if (sim.canHardCountDelay) MiniChip("Hard count + delay", false, Modifier) { onHardCount(HardCountThen.DELAY) }
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text("BALL CARRIER", style = PcType.label.copy(fontSize = 12.sp), modifier = Modifier.padding(end = 2.dp))

@@ -216,13 +216,16 @@ object Tickets {
         if (t.games.any { it.week == g.week }) return
         val gate = forecast(c, g, GameDay.conditions(c, g))
         val revenueK = (gate.attendance * ticketPrice(c, c.userTeamId, t.price) / 1000).roundToInt()
-        val toFund = (revenueK * FUND_SHARE).roundToInt()
+        // A non-conference home game you signed yourself already paid its gate share into the fund when the season began.
+        val prepaid = FutureSchedule.state(c).games.any { it.season == c.season && it.kind != FutureKind.REAL && it.homeId == c.userTeamId && it.week == g.week }
+        val toFund = if (prepaid) 0 else (revenueK * FUND_SHARE).roundToInt()
         Facilities.state(c).fundK += toFund
         val opp = c.info(g.awayId).let { if (g.awayId == "fcs" && g.fcsName.isNotBlank()) g.fcsName else it.school }
         t.games += GateGame(g.week, g.awayId, opp, gate.attendance, gate.capacity, revenueK, toFund)
         val crowd = "%,d".format(gate.attendance)
-        c.news.add(0, if (gate.sellout) "Sellout: $crowd fans packed the stadium vs $opp. ${Recruiting.money(toFund)} of ticket money went to the facilities fund."
-            else "Crowd of $crowd vs $opp (${(gate.fill * 100).roundToInt()}% full). ${Recruiting.money(toFund)} of ticket money went to the facilities fund.")
+        val fund = if (toFund > 0) " ${Recruiting.money(toFund)} of ticket money went to the facilities fund." else ""
+        c.news.add(0, if (gate.sellout) "Sellout: $crowd fans packed the stadium vs $opp.$fund"
+            else "Crowd of $crowd vs $opp (${(gate.fill * 100).roundToInt()}% full).$fund")
     }
 
     fun seasonRevenueK(c: Career) = state(c).games.sumOf { it.revenueK }

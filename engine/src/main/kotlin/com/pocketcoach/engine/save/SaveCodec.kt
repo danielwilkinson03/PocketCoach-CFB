@@ -107,7 +107,10 @@ object SaveCodec {
         // 30 -> 31: coach profile game log ("coachLog"). The log
         // starts empty and fills in the season in progress the first time it's used; older seasons keep their totals.
         { it },
-        // 31 -> 32: the athletic director (Career.ad). Created from the school on first use, with no demand or
+        // 31 -> 32: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
+        // used, following the computer programs' head coaches (Career.league), with his school's old 4th-down habits.
+        { it },
+        // 32 -> 33: the athletic director (Career.ad). Created from the school on first use, with no demand or
         // meeting until the next season starts.
         { it },
     )

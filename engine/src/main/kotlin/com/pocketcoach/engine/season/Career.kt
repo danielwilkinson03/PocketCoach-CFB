@@ -298,7 +298,9 @@ class Career(
     var captains: CaptainState = CaptainState(),
     /** The playoff selection committee's weekly rankings this season (save version 27+). */
     var committee: CommitteeState = CommitteeState(),
-    /** Every computer school's head coach: personalities, careers and feuds with you (save version 28+; built on first use). */
+    /** Mentors you picked for freshmen: freshman id to veteran id (save version 28+). The staff pairs everyone else. */
+    var mentorPicks: MutableMap<Int, Int> = mutableMapOf(),
+    /** Every computer school's head coach: personalities, careers and feuds with you (save version 29+; built on first use). */
     var coaches: CoachLeagueState = CoachLeagueState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -313,7 +315,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 28
+        const val CURRENT_SAVE_VERSION = 29
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

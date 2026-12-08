@@ -134,7 +134,10 @@ object SaveCodec {
         // 40 -> 41: the athletic director (Career.ad). Created from the school on first use, with no demand or
         // meeting until the next season starts.
         { it },
-        // 41 -> 42: career yearbook and scrapbook ("yearbook" starts empty; seasons already played get shorter pages
+        // 41 -> 42: ticket sales and attendance (Career.tickets). Season tickets are sold the first time the save is used;
+        // a game in progress keeps its old crowd (LiveGameLog.gate = false).
+        { it },
+        // 42 -> 43: career yearbook and scrapbook ("yearbook" starts empty; seasons already played get shorter pages
         // rebuilt from the season history, awards and trophy case when the scrapbook is opened).
         { it },
     )

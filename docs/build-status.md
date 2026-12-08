@@ -7,7 +7,7 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Yearbook page every season**, written at the season review: headline and one-line story, record, conference record, final ranking, season grade, points per game, every result (ranked opponents, bowls, playoff rounds, rivalries), the 3 best wins, up to 5 team stars with stat lines and honors (award winners and All-Americans first, so linemen and kickers show up), team awards and coaching awards, rivalry trophies won or kept, and school or national records set.
 - **Signature play**: the biggest play your team made in a game played snap by snap (bowls, playoffs, rivalries and wins count extra), kept with its dots so it can be watched again with slow motion, and starred into your highlights.
 - **Career scrapbook** (Career tab > Yearbook & scrapbook): a cover with career record, national and conference titles, playoff trips, bowl record, trophies, award winners coached and every school's logo; career firsts (first win, ranked and top-5 wins, bowl win, 10-win season, trophy, conference title, playoff trip, national title, Heisman winner); and every page, newest first. The review screen links to the new page.
-- New coach's clinic lesson "Your yearbook and scrapbook". Save format version 42 (older saves load; seasons already played get a shorter page from the season history, awards and trophy case).
+- New coach's clinic lesson "Your yearbook and scrapbook". Save format version 43 (older saves load; seasons already played get a shorter page from the season history, awards and trophy case).
 - Simplified: quick-simmed games keep no dots, so a fully simmed season has no signature play.
 
 ## Real team uniforms (December 2026)
@@ -242,6 +242,9 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Film room**: endless drills. Read the defense (real looks and disguise rates), Disguise school (half the looks are fakes; spot the late tell) and Read the offense (for DCs: run or pass from the formation). Best streaks are saved.
 - Open it from the title screen, the Career tab, or the new-coach tip on the Week screen. Progress is kept outside save slots.
 - New features add their own lesson in `ClinicLessons.kt` (rule in CLAUDE.md); finished players see them tagged NEW.
+
+## Ticket sales and attendance (December 2026)
+- Real stadium sizes, season tickets, walk-up crowds by record, opponent, rivalry, kickoff and weather; expected crowd on the week hub and game-day card; fuller stadiums are louder; 15% of ticket money goes into the facilities fund; ticket price choice for head coaches in the Ticket office (Facilities screen); non-conference home games you signed yourself pay their gate share up front instead. Save format version 42.
 
 ## Facility upgrades (December 2026)
 - **Facilities screen** (Career tab, and in the offseason for head coaches): weight room, training room, indoor practice facility, football building and stadium, each 1-5 stars with a condition meter. Grade and national rank, facilities fund, yearly donations, a once-a-year donor campaign, upgrade and renovate buttons, "let the athletic director decide".

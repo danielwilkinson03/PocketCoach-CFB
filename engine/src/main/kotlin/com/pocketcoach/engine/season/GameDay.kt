@@ -63,10 +63,16 @@ object GameDay {
         if (g.homeId == c.userTeamId && !g.neutral) Facilities.stadiumCrowdBonus(c) else 0.0
 
     /**
-     * How loud the home crowd will be. [extraBonus] (0..0.15) is added on top for the user's own upgraded stadium,
+     * How loud the home crowd will be: brand, stadium, matchup, then how full the stands are ([Tickets]). [extraBonus] (0..0.15) is added on top for the user's own upgraded stadium,
      * and big-game events (the pregame show on campus, a color-out, homecoming) add their own noise.
      */
-    fun crowd(c: Career, g: ScheduledGame, wx: GameConditions, extraBonus: Double = defaultBonus(c, g)): CrowdSetup {
+    fun crowd(c: Career, g: ScheduledGame, wx: GameConditions, extraBonus: Double = defaultBonus(c, g), gate: Boolean = true): CrowdSetup {
+        val raw = crowdBeforeGate(c, g, wx, extraBonus)
+        return if (gate) Tickets.applyToCrowd(raw, Tickets.forecast(c, g, wx)) else raw
+    }
+
+    /** The crowd from brand, stadium size and matchup alone (games started before ticket sales existed). */
+    private fun crowdBeforeGate(c: Career, g: ScheduledGame, wx: GameConditions, extraBonus: Double): CrowdSetup {
         val home = c.info(g.homeId)
         val venue = venueFor(c, g)
         val homeTs = c.ts(g.homeId)

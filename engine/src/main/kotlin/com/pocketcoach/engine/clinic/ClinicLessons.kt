@@ -30,7 +30,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
-            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, yearbook, coachProfile, retirement,
+            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, tickets, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, yearbook, coachProfile, retirement,
         )
     }
 
@@ -2340,6 +2340,36 @@ object ClinicLessons {
                 "Which building matters most to recruits judging your facilities?",
                 listOf("Training room", "Football building", "Indoor practice facility"), 1,
                 "The football building weighs most in the facilities grade recruits see, and it makes official visits go better.",
+            ),
+        ),
+    )
+
+    private val tickets = ClinicLesson(
+        id = "tickets_attendance", chapter = ClinicChapter.PROGRAM, title = "Ticket sales and crowds",
+        summary = "Fill the stadium and it fights for you.",
+        pages = listOf(
+            ClinicPage(
+                "Who shows up",
+                listOf(
+                    "Every stadium is its real size. Before the season fans buy season tickets: more for a big-name program, after a winning year, and with a good stadium.",
+                    "Each home game then sells walk-up tickets. Winning, rivalries, ranked visitors and night games fill seats. Rain, bitter cold, a losing streak and a weak opponent empty them.",
+                    "The week hub and the game-day card show the expected crowd before kickoff.",
+                ),
+            ),
+            ClinicPage(
+                "Why it matters",
+                listOf(
+                    "A sellout makes your stadium louder, which means more false starts and rattled quarterbacks for the visitors. A half-empty stadium is much quieter.",
+                    "Ticket money goes to the athletic department, and ${(com.pocketcoach.engine.season.Tickets.FUND_SHARE * 100).toInt()}% of it goes into your facilities fund after every home game.",
+                    "As head coach you set ticket prices in the Ticket office on the Facilities screen. Fan friendly prices fill the stadium; Premium prices make more money per seat but leave seats empty. As a coordinator the athletic director sets them.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "What does a half-empty stadium do on game day?",
+                listOf("Nothing", "Makes your home crowd quieter", "Makes the visitors play better on defense"), 1,
+                "Empty seats take noise out of the stadium, so the visitors' offense has an easier time hearing the snap count.",
             ),
         ),
     )

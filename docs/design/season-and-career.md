@@ -128,6 +128,15 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - **Effects**: home crowd starting energy +6 (show), +6 (color-out), +4 (homecoming), plus night and stadium upgrades as before (cap 95). Official visits in a home week: +10% show, +6% color-out, +4% prime time, +2% homecoming. Win on the show's stage: hot seat -2, chemistry +2. Homecoming win: alumni give 3% of yearly income (at least $25K) to the facilities fund; loss: hot seat +1. Color-out win: chemistry +1.
 - Saved in `Career.atmosphere` (save version 14). Changing these rules alters a game's crowd, so `SeasonEngine.TEAM_RULES` went to 3 (an unfinished game from older builds restarts from kickoff).
 
+## Ticket sales and attendance
+
+Approved December 2026 (`season/Tickets.kt`). Every stadium is its real size (the data pack's biggest crowd at that venue).
+- Season tickets are sold when the season starts: program brand, last season's record, your reputation, stadium facility level and the ticket price. They are the floor for every home crowd.
+- Each home game sells walk-up tickets: brand, how the team is doing (after two games), home and visitor rankings, rivalry games, the visitor's brand, night kickoffs, late-season games and weather (rain, downpour, snow, bitter cold, extreme heat). Weak or FCS opponents draw fewer fans. Neutral sites and bowls draw on both fan bases.
+- The crowd changes stadium pulse: a sellout adds a little noise, a stadium under 85% full gets quieter (about 4 points of pulse per 10% empty). Games in progress from before this feature keep their old crowd (`LiveGameLog.gate`).
+- Money: attendance x the average ticket price (about $22 + 0.7 x brand, 60% of that outside the Power 4). The athletic department puts 15% of each home gate into the facilities fund, with a news line after the game.
+- Price: Fan friendly (0.8x price, fuller stadium), Standard, Premium (1.25x price, emptier). Only the head coach sets it (Ticket office on the Facilities screen); coordinators get the AD's standard price. Changing it before the first home game also changes season-ticket sales. Locked during a game in progress.
+
 ## Conferences, rankings, postseason
 - Conferences and schedules come from the data folder (real 2026 alignments now, swappable for fictional data if licensing requires).
 - **Top 25 poll** each week that behaves like the real AP poll (preseason hype, big drops after losses).

@@ -123,10 +123,13 @@ object Staff {
         val rng = Random(c.worldSeed + c.season * 223L)
         if (c.role == Role.HC) {
             val good = c.userSeason.wins >= 9
+            // Two coordinators leaving in one offseason never take the same head coaching job.
+            val picked = mutableSetOf<String>()
             for (co in c.staff.filter { it.role != Role.HC }.toList()) {
                 val chance = (co.calling - 60).coerceAtLeast(0) + (if (good) 12 else 0)
                 if (rng.nextInt(100) < chance) {
-                    val dest = c.teams.filter { it.id != c.userTeamId && c.info(it.id).conference !in Postseason.POWER4 }.randomOrNull(rng)
+                    val dest = c.teams.filter { it.id != c.userTeamId && it.id !in picked && !CoachingTree.taken(c, it.id, Role.HC) && c.info(it.id).conference !in Postseason.POWER4 }.randomOrNull(rng)
+                    dest?.let { picked += it.id }
                     c.staff.remove(co)
                     news += "Your ${co.role.label} ${co.name} left to become head coach at ${dest?.let { c.info(it.id).school } ?: "another school"}."
                     if (dest != null) CoachingTree.leftStaff(c, co, dest.id, Role.HC)?.let { news += "${co.name} joins your coaching tree." }
@@ -154,10 +157,32 @@ object Staff {
         return news + PositionCoaches.carousel(c)
     }
 
+    /**
+     * Once a year, at the start of the offseason: everyone on your staff is a year older, and an old coordinator
+     * (not the head coach you work for; his exit is in [League.carousel]) may retire. Returns news lines.
+     */
+    fun ageStaff(c: Career): List<String> {
+        val news = mutableListOf<String>()
+        val rng = Random(c.worldSeed + c.season * 227L)
+        val aged = c.staff.map { it.withAge(it.age + 1) }
+        c.staff.clear()
+        c.staff += aged
+        for (co in aged) {
+            if (co.role == Role.HC || co.role == c.role) continue
+            if (co.age >= 72 || co.age >= 66 && rng.nextInt(100) < 25) {
+                c.staff.remove(co)
+                news += "Your ${co.role.label} ${co.name} retired."
+                CoachingTree.leftStaff(c, co, "", co.role)?.let { it.retired = true }
+            }
+        }
+        return news
+    }
+
     /** Lowest coordinator salary, in $K. */
     const val MIN_SALARY_K = 100
 
     private fun Coach.withSalary(k: Int) = Coach(name, role, calling, recruiting, development, scheme, k, age, proId, alumNote, since, treeId)
+    private fun Coach.withAge(a: Int) = Coach(name, role, calling, recruiting, development, scheme, salaryK, a, proId, alumNote, since, treeId)
 
     /** Hire a coach from the pool. Returns a problem, or null when hired. A hire that lowers the payroll is always allowed. */
     fun hire(c: Career, coach: Coach): String? {

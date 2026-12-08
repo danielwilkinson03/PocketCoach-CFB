@@ -579,7 +579,6 @@ object SeasonEngine {
         Fans.seasonEnd(c, finish)
         AthleticDirectors.closeSeason(c, met, total).forEach { c.news.add(0, it) }
         c.fired = AthleticDirectors.decideFiring(c, Goals.firedAtSeasonEnd(c))
-        AthleticDirectors.reviewMeeting(c)
         // Reputation follows your resume (graded seasons), not a running total.
         val grade = Reputation.seasonGrade(c, met, total)
         val before = c.reputation
@@ -589,6 +588,8 @@ object SeasonEngine {
         Honors.coachRing(c)
         // Paid for the season; a deal that ran out is renewed or not (which can put you on the market).
         Contracts.closeSeason(c, grade)
+        // The AD's season review, once it's settled whether you're coming back (a deal not renewed means no meeting).
+        AthleticDirectors.reviewMeeting(c)
         c.news.addAll(0, Realignment.announce(c))
         News.trimFeed(c)
         Scrapbook.writePage(c)
@@ -630,9 +631,11 @@ object SeasonEngine {
         // drifts toward what the program can sustain.
         // Your coaching tree's careers move on, using this season's records (before any of your staff leaves).
         val treeNews = CoachingTree.endOfSeason(c)
+        // Your staff are a year older (an old coordinator may retire).
+        val staffAgeNews = Staff.ageStaff(c)
         Reputation.updatePrestige(c, rng)
         // Computer head coaches retire, get fired or get hired away (their teams' strength comes from their rosters).
-        c.news.addAll(0, League.carousel(c))
+        c.news.addAll(0, League.carousel(c, userLeaving = accept != null))
         for (t in c.teams) {
             if (t.id != c.userTeamId && c.league.programs[t.id]?.players?.isNotEmpty() == true) continue
             val info = c.info(t.id)
@@ -643,13 +646,14 @@ object SeasonEngine {
         if (accept != null) Contracts.takeJob(c, accept) else Contracts.stay(c, signExtension)
         if (accept != null) {
             val oldTeam = c.userTeamId
+            val oldRole = c.role
             // Your coordinators stay behind at the old school and join your coaching tree.
             CoachingTree.leavingSchool(c)
             c.userTeamId = accept.teamId
             c.role = accept.role
             val info = c.info(accept.teamId)
             // The roster you built stays at your old school, which hires a new head coach.
-            League.userLeft(c, oldTeam, c.roster)
+            League.userLeft(c, oldTeam, c.roster, newHeadCoach = oldRole == Role.HC)
             League.userArrived(c, accept.teamId)
             // The new school's current roster: graduation and growth happen at the end of the offseason.
             c.roster = inherited!!.mapIndexed { i, p -> p.copy(id = c.nextPlayerId + i) }.toMutableList()
@@ -671,15 +675,40 @@ object SeasonEngine {
                 st.board.clear()
                 st.board += st.prospects.filter { it.committedTo == c.userTeamId }.map { it.id }
                 st.boosters.clear()
+                // The new school's NIL money and recruiting hours; your old offers stay with the old school.
+                st.nilPoolK = Recruiting.nilPool(c)
+                st.bonusNextK = 0
+                st.hoursPerWeek = (if (c.role == Role.HC) 50 else 25) + Staff.recruitingHours(c)
+                st.hoursLeft = st.hoursLeft.coerceAtMost(st.hoursPerWeek)
+                st.prospects.forEach { it.userNil = 0; it.userRev = 0 }
             }
+            // Old-school leftovers: ticket office, film room, storylines, captains and the pay sheet start over here.
+            c.tickets.games.clear()
+            c.tickets.lastSeasonRevenueK = 0
+            c.tickets.lastSeasonAverage = 0
+            c.tickets.seasonTickets = 0
+            c.tickets.price = TicketPrice.NORMAL
+            c.film.games.clear()
+            c.media.storylines.clear()
+            c.media.pinned.clear()
+            c.media.press = null
+            c.media.pledge = null
+            c.captains.captains.clear()
+            c.captains.votes.clear()
+            RevenueShare.state(c)
             Pros.changedSchool(c, oldTeam)
             Fans.newJob(c, oldTeam)
+            // The new school's existing commits are not fresh news for its fans.
+            c.recruiting?.prospects?.filter { it.committedTo == c.userTeamId }?.forEach { c.fans.commits += it.id }
             c.news.add(0, "You are the new ${c.role.longLabel} at ${info.school} (leaving ${c.info(oldTeam).school}).")
         }
         if (accept == null) AthleticDirectors.offseason(c).reversed().forEach { c.news.add(0, it) }
         else AthleticDirectors.state(c).let { s -> c.news.add(0, "Your new boss: athletic director ${s.ad.name} (${s.ad.style.label.lowercase()}).") }
         c.fired = false
+        // A locker-room event left over from the season does not carry into the offseason (or to a new school).
+        c.event = null
         c.news.addAll(0, treeNews)
+        if (accept == null) c.news.addAll(0, staffAgeNews)
         c.news.addAll(0, Staff.carousel(c))
         RivalCoaches.coolDown(c)
         c.news.addAll(0, RivalCoaches.afterCarousel(c))
@@ -689,6 +718,8 @@ object SeasonEngine {
         Recruiting.openKeepPhase(c)
         // The rules committee meets in February: maybe a rule change for next season, which you can veto.
         RulesCommittee.meet(c)
+        // A new school's roster gets its GPAs now, not when the save is next loaded.
+        Discipline.ensure(c)
     }
 
     /** Move to the next offseason step, letting staff make any decision you skipped. */
@@ -700,7 +731,7 @@ object SeasonEngine {
                 st.raises.filter { it.answer == null }.forEach { r ->
                     val p = c.roster.firstOrNull { it.id == r.playerId }
                     // Staff pay a deserving player when the money is there.
-                    val pay = p != null && Recruiting.raiseProblem(c, r) == null && p.overall >= c.userTeam.overall - 4
+                    val pay = p != null && Recruiting.raiseProblem(c, r) == null && p.overall >= League.userOverall(c) - 4
                     Recruiting.answerRaise(c, r, pay)
                 }
                 Pros.decideAll(c)
@@ -740,6 +771,9 @@ object SeasonEngine {
                 startNextSeason(c)
             }
         }
+        // Players who just joined (signees, early enrollees, transfers, walk-ons) get their GPA now, so loading a
+        // save never has to hand them out (a save must load unchanged).
+        Discipline.ensure(c)
     }
 
     /** Staff chase the best transfers at open spots during the portal window. */
@@ -748,7 +782,7 @@ object SeasonEngine {
         var guard = 0
         while (st.hoursLeft > 0 && guard++ < 20) {
             val target = Recruiting.portalPlayers(c).filter { it.committedTo == null && it.fromTeam != c.userTeamId && Recruiting.ownsPosition(c.role, it.position) }
-                .filter { p -> needAt(c, p.position) > 0 || p.trueOverall >= c.userTeam.overall }
+                .filter { p -> needAt(c, p.position) > 0 || p.trueOverall >= League.userOverall(c) }
                 .maxByOrNull { it.trueOverall + (it.interest[c.userTeamId] ?: 0) / 20 } ?: break
             val action = if (c.userTeamId !in target.offers) RecruitAction.OFFER else RecruitAction.CALL
             if (Recruiting.canAct(c, target, action) != null) break
@@ -781,7 +815,8 @@ object SeasonEngine {
         // Players who changed positions learn most of the new spot in spring ball.
         PositionChanges.springLearning(c, springFocus).take(4).forEach { c.news.add(0, it) }
         // The spring game settles the position battles (the staff run it if you didn't).
-        SpringGame.simByStaff(c)
+        // A spring game that cannot be played must never block the offseason: it is called off instead.
+        try { SpringGame.simByStaff(c) } catch (e: Exception) { SpringGame.callOff(c) }
         SpringGame.applyBoosts(c)
         val early = advanceRoster(c, rng, springFocus)
         c.depth = TeamFactory.bestDepth(c.roster).mapValues { it.value.toMutableList() }.toMutableMap()

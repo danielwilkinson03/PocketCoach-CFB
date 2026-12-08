@@ -149,6 +149,7 @@ object Boosters {
             c.news.add(0, "Booster ${b.name} is thrilled you ${pastTense(wish)}: ${Recruiting.money(bonus)} bonus to the NIL pool" +
                 (if (st.signingDayDone) " next year" else "") + ", and he'll give ${Recruiting.money(b.yearlyK)} a year.")
         } else {
+            val leftBefore = Recruiting.nilLeftK(c, st)
             b.mood = (b.mood - if (rival) 20 else 15).coerceIn(0, 100)
             b.yearlyK = (b.yearlyK * 0.9).roundToInt().coerceAtLeast(10)
             var heat = heat(c, false, b)
@@ -159,6 +160,13 @@ object Boosters {
                 c.news.add(0, "Booster ${b.name} has pulled his money from the NIL collective after you failed to ${wish.lowercase()}. He's telling anyone who'll listen.")
             } else {
                 c.news.add(0, "Booster ${b.name} is unhappy you didn't ${wish.lowercase()}. He's cutting his gift to ${Recruiting.money(b.yearlyK)} and has called the athletic director.")
+            }
+            // Money already promised this cycle is still paid: the collective covers the gap now and takes it out
+            // of next year's pool, so the NIL left never drops below zero.
+            val leftAfter = Recruiting.nilLeftK(c, st)
+            if (leftAfter < 0) {
+                val gap = minOf(-leftAfter, leftBefore - leftAfter)
+                if (gap > 0) { st.nilPoolK += gap; st.bonusNextK -= gap }
             }
             c.hotSeat = (c.hotSeat + heat).coerceIn(0, 100)
         }

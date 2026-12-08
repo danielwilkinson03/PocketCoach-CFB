@@ -127,7 +127,15 @@ object CoachingTree {
      */
     fun leftStaff(c: Career, co: Coach, teamId: String, role: Role): TreeCoach? {
         if (co.role == Role.HC || c.role != Role.HC) return null
-        if (co.since != 0 && co.since > c.season) return null
+        if (co.since != 0 && co.since > c.season) {
+            // Hired for next season and gone before coaching a game: no stint with you, but a tree coach's entry
+            // still follows him (else he stays listed at your school and two tree coaches hold one job).
+            co.treeId.takeIf { it != 0 }?.let { byId(c, it) }?.let { t ->
+                t.stops.lastOrNull()?.takeIf { it.to == 0 && it.teamId == c.userTeamId && it.from > c.season }?.let { t.stops.remove(it) }
+                moveTo(c, t, teamId, role)
+            }
+            return null
+        }
         // Coaches from saves before this feature have no start year: count from when you took this job.
         val firstYear = if (co.since != 0) co.since else
             c.history.takeLastWhile { it.teamId == c.userTeamId && it.role == Role.HC }.firstOrNull()?.season ?: c.season
@@ -159,6 +167,23 @@ object CoachingTree {
     fun leavingSchool(c: Career) {
         if (c.role != Role.HC) return
         for (co in c.staff.filter { it.role != Role.HC }) leftStaff(c, co, c.userTeamId, co.role)
+    }
+
+    /**
+     * As a coordinator, the head coach you work for retired or was fired: his entry at the top of your tree leaves
+     * your school (retired, or looking for work as a coordinator).
+     */
+    fun bossLeft(c: Career, name: String, retired: Boolean) {
+        for (t in c.tree.coaches.filter { it.mentor && it.active && it.teamId == c.userTeamId && it.role == Role.HC && it.name == name }) {
+            if (retired) {
+                t.stops.lastOrNull()?.takeIf { it.to == 0 }?.let { it.to = c.season }
+                t.retired = true
+                t.teamId = ""
+            } else {
+                moveTo(c, t, "", if (t.scheme.offense) Role.OC else Role.DC)
+                t.idleYears = 0
+            }
+        }
     }
 
     /** As a coordinator, the head coach you work under joins the top of your tree. */
@@ -251,7 +276,7 @@ object CoachingTree {
         t.calling = (t.calling + d).coerceIn(30, 97)
     }
 
-    private fun taken(c: Career, teamId: String, role: Role) =
+    internal fun taken(c: Career, teamId: String, role: Role) =
         teamId == c.userTeamId || c.tree.coaches.any { it.active && it.teamId == teamId && it.role == role && it.current != null }
 
     private fun moveCareer(c: Career, t: TreeCoach, ts: TeamSeason?, rng: Random, news: MutableList<String>) {

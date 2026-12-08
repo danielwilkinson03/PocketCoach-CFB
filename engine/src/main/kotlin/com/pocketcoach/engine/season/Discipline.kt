@@ -523,6 +523,8 @@ object Discipline {
             News.yourTeam(c, "${plural(ineligible.size, "player")} academically ineligible this season", text, big = ineligible.any { it.overall >= 78 })
         } else log(c, "Summer eligibility check: everyone meets the NCAA's progress-toward-degree rules.")
         c.depth = com.pocketcoach.engine.sim.TeamFactory.bestDepth(c.roster).mapValues { it.value.toMutableList() }.toMutableMap()
+        // Spring game battle winners keep the job they won.
+        SpringGame.honorBattles(c, c.depth)
     }
 
     // ---------- tuning (per week, team-wide) ----------

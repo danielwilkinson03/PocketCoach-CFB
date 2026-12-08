@@ -305,7 +305,8 @@ object Recruiting {
         val kept = previous?.boosters.orEmpty()
         st.boosters += kept.ifEmpty { fresh }
         st.boosters += alumni.filter { a -> st.boosters.none { it.proId == a.proId || it.name == a.name } }
-        st.nilPoolK += previous?.bonusNextK ?: 0
+        // Last year's booster bonuses (or a gift cut after it was promised, taken out of this pool; never below zero).
+        st.nilPoolK = (st.nilPoolK + (previous?.bonusNextK ?: 0)).coerceAtLeast(0)
         Boosters.newSeasonWishes(c, st)
         // Old deals carry over from the previous cycle.
         c.recruiting?.deals?.filter { it.covers(c.season) || it.startSeason > c.season }?.let { st.deals += it }
@@ -329,8 +330,10 @@ object Recruiting {
      * Money left for new deals this cycle: the pool plus pitched boosters, minus deals already signed for next
      * season and NIL promised in open offers that could still turn into commitments.
      */
-    fun nilLeftK(c: Career): Int {
-        val st = state(c)
+    fun nilLeftK(c: Career): Int = nilLeftK(c, state(c))
+
+    /** [nilLeftK] for a given cycle (does not start a new one). */
+    internal fun nilLeftK(c: Career, st: RecruitingState): Int {
         val boosters = st.boosters.filter { it.pitched }.sumOf { it.yearlyK }
         val newThisCycle = st.deals.filter { it.startSeason == c.season + 1 }.sumOf { it.perYearK }
         return st.nilPoolK + boosters - newThisCycle - openOfferNilK(c, st)
@@ -395,6 +398,7 @@ object Recruiting {
     }
 
     private fun generatePool(c: Career, st: RecruitingState, rng: Random) {
+        val taken = st.prospects.mapTo(HashSet()) { it.name }
         repeat(POOL_SIZE) { i ->
             val stars = when {
                 i < 32 -> 5
@@ -402,7 +406,7 @@ object Recruiting {
                 i < 32 + 150 + 190 -> 3
                 else -> 2
             }
-            st.prospects += makeProspect(c, st, rng, stars, transfer = false)
+            st.prospects += makeProspect(c, st, rng, stars, transfer = false, taken = taken)
         }
         st.prospects.sortByDescending { it.stars * 100 + it.trueOverall }
         st.prospects.forEachIndexed { i, p -> p.nationalRank = i + 1 }
@@ -413,7 +417,20 @@ object Recruiting {
         summerCommits(c, st, rng)
     }
 
-    private fun makeProspect(c: Career, st: RecruitingState, rng: Random, stars: Int, transfer: Boolean, fromTeam: String = ""): Prospect {
+    /** A name no other prospect this cycle has (NIL deals are kept by name): re-rolled with the same dice on a clash. */
+    private fun freshName(rng: Random, first: List<String>, last: List<String>, taken: MutableSet<String>): Pair<String, String> {
+        var f = first[rng.nextInt(first.size)]
+        var l = last[rng.nextInt(last.size)]
+        var guard = 0
+        while ("$f $l" in taken && guard++ < 30) {
+            f = first[rng.nextInt(first.size)]
+            l = last[rng.nextInt(last.size)]
+        }
+        taken += "$f $l"
+        return f to l
+    }
+
+    private fun makeProspect(c: Career, st: RecruitingState, rng: Random, stars: Int, transfer: Boolean, fromTeam: String = "", taken: MutableSet<String> = HashSet()): Prospect {
         val pos = pickPos(rng)
         val talent = when (stars) {
             5 -> rng.nextInt(70, 79); 4 -> rng.nextInt(63, 72); 3 -> rng.nextInt(55, 65); else -> rng.nextInt(47, 57)
@@ -428,8 +445,9 @@ object Recruiting {
         }
         val year = if (transfer) listOf(ClassYear.SO, ClassYear.JR, ClassYear.SR)[rng.nextInt(3)] else ClassYear.FR
         val id = st.nextId++
+        val (fn, ln) = freshName(rng, Names.first, Names.last, taken)
         val player = base.copy(
-            id = -id, firstName = Names.first[rng.nextInt(Names.first.size)], lastName = Names.last[rng.nextInt(Names.last.size)],
+            id = -id, firstName = fn, lastName = ln,
             potential = max(potential, base.overall), year = year,
             // Many senior transfers are graduate transfers in their fifth and last season.
             fifthYear = year == ClassYear.SR && id % 2 == 0,
@@ -454,9 +472,10 @@ object Recruiting {
         val pack = DataPackLoader.recruitOrigins()
         val rng = Random(c.worldSeed * 29 + c.season * 7 + 3)
         val made = mutableListOf<Prospect>()
-        if (pack.jucos.isNotEmpty()) repeat(pack.jucoPerCycle) { made += makeJuco(st, rng, pack.jucos) }
-        pack.kickingAcademy?.let { a -> repeat(pack.kickingPerCycle) { made += makeKicker(st, rng, a) } }
-        if (pack.countries.isNotEmpty()) repeat(pack.internationalPerCycle) { made += makeInternational(st, rng, pack.countries) }
+        val taken = st.prospects.mapTo(HashSet()) { it.name }
+        if (pack.jucos.isNotEmpty()) repeat(pack.jucoPerCycle) { made += makeJuco(st, rng, pack.jucos, taken) }
+        pack.kickingAcademy?.let { a -> repeat(pack.kickingPerCycle) { made += makeKicker(st, rng, a, taken) } }
+        if (pack.countries.isNotEmpty()) repeat(pack.internationalPerCycle) { made += makeInternational(st, rng, pack.countries, taken) }
         made.filter { it.juco }.sortedByDescending { it.stars * 100 + it.trueOverall }.forEachIndexed { i, p -> p.originRank = i + 1 }
         for (p in made) seedRivals(c, p, rng)
         st.prospects += made
@@ -478,7 +497,7 @@ object Recruiting {
      * stars, but with less growth left. Most arrive as juniors with two seasons to play; some as sophomores with three.
      * His college film means scouting starts one step in. He always wants to play right away.
      */
-    private fun makeJuco(st: RecruitingState, rng: Random, jucos: List<com.pocketcoach.engine.model.PackJuco>): Prospect {
+    private fun makeJuco(st: RecruitingState, rng: Random, jucos: List<com.pocketcoach.engine.model.PackJuco>, taken: MutableSet<String>): Prospect {
         val school = weighted(rng, jucos) { it.weight }
         val stars = when (rng.nextInt(100)) { in 0..1 -> 5; in 2..19 -> 4; in 20..69 -> 3; else -> 2 }
         val pos = pickPos(rng).let { if (it == Position.K || it == Position.P) Position.DL else it }
@@ -490,8 +509,9 @@ object Recruiting {
         val base = RosterGen.recruit(0, pos, talent, home, rng)
         val year = if (rng.nextInt(100) < 75) ClassYear.JR else ClassYear.SO
         val id = st.nextId++
+        val (fn, ln) = freshName(rng, Names.first, Names.last, taken)
         val player = base.copy(
-            id = -id, firstName = Names.first[rng.nextInt(Names.first.size)], lastName = Names.last[rng.nextInt(Names.last.size)],
+            id = -id, firstName = fn, lastName = ln,
             potential = (base.overall + rng.nextInt(2, 11)).coerceAtMost(99), year = year,
             height = heightFor(pos, rng), weight = weightFor(pos, rng),
         )
@@ -505,7 +525,7 @@ object Recruiting {
      * Australian rules football, so he can start right away, yet still a freshman with four seasons to play.
      * The academy sends film, so scouting starts two steps in.
      */
-    private fun makeKicker(st: RecruitingState, rng: Random, a: com.pocketcoach.engine.model.PackCountry): Prospect {
+    private fun makeKicker(st: RecruitingState, rng: Random, a: com.pocketcoach.engine.model.PackCountry, taken: MutableSet<String>): Prospect {
         val pos = if (rng.nextInt(100) < 85) Position.P else Position.K
         val stars = if (rng.nextInt(100) < 25) 3 else 2
         val talent = rng.nextInt(64, 79)
@@ -513,8 +533,9 @@ object Recruiting {
         val id = st.nextId++
         val first = a.first.ifEmpty { Names.first }
         val last = a.last.ifEmpty { Names.last }
+        val (fn, ln) = freshName(rng, first, last, taken)
         val player = base.copy(
-            id = -id, firstName = first[rng.nextInt(first.size)], lastName = last[rng.nextInt(last.size)],
+            id = -id, firstName = fn, lastName = ln,
             potential = (base.overall + rng.nextInt(3, 11)).coerceAtMost(99), year = ClassYear.FR,
             height = rng.nextInt(72, 78), weight = rng.nextInt(195, 225),
         )
@@ -527,7 +548,7 @@ object Recruiting {
      * Other international prospects (Canada most often, then Europe's NFL academies, Nigeria and rugby converts):
      * mostly big linemen and tight ends, raw today with plenty of upside, and hard to scout.
      */
-    private fun makeInternational(st: RecruitingState, rng: Random, countries: List<com.pocketcoach.engine.model.PackCountry>): Prospect {
+    private fun makeInternational(st: RecruitingState, rng: Random, countries: List<com.pocketcoach.engine.model.PackCountry>, taken: MutableSet<String>): Prospect {
         val country = weighted(rng, countries) { it.weight }
         val pos = country.positions.mapNotNull { n -> Position.entries.firstOrNull { it.name == n } }.ifEmpty { listOf(Position.OL) }
             .let { it[rng.nextInt(it.size)] }
@@ -538,8 +559,9 @@ object Recruiting {
         val first = country.first.ifEmpty { Names.first }
         val last = country.last.ifEmpty { Names.last }
         val big = pos == Position.OL || pos == Position.DL || pos == Position.TE
+        val (fn, ln) = freshName(rng, first, last, taken)
         val player = base.copy(
-            id = -id, firstName = first[rng.nextInt(first.size)], lastName = last[rng.nextInt(last.size)],
+            id = -id, firstName = fn, lastName = ln,
             potential = (base.overall + rng.nextInt(16, 31)).coerceAtMost(99), year = ClassYear.FR,
             height = heightFor(pos, rng) + (if (big) rng.nextInt(0, 3) else 0), weight = weightFor(pos, rng) + (if (big) rng.nextInt(0, 15) else 0),
         )
@@ -969,7 +991,7 @@ object Recruiting {
         val want = (classLeft * 2).coerceIn(6, BOARD_LIMIT)
         if (live < want && st.board.size < BOARD_LIMIT) {
             st.prospects.filter { it.committedTo == null && !it.transfer && ownsPosition(c.role, it.position) && it.id !in st.board }
-                .sortedByDescending { fit(c, c.userTeamId, it) * 100 + it.stars * 20 - abs(it.trueOverall - c.userTeam.overall + 15) }
+                .sortedByDescending { fit(c, c.userTeamId, it) * 100 + it.stars * 20 - abs(it.trueOverall - League.userOverall(c) + 15) }
                 .take(min(want - live, BOARD_LIMIT - st.board.size)).forEach { st.board += it.id }
         }
         // Drop prospects who committed elsewhere so the board stays useful.
@@ -1116,7 +1138,7 @@ object Recruiting {
         FifthYears.decide(c).forEach { c.news.add(0, it) }
         val gone = FifthYears.movingOn(c)
         for (p in c.roster.filter { FifthYears.hasYearLeft(it, gone) }) {
-            val good = p.overall >= c.userTeam.overall - 8
+            val good = p.overall >= League.userOverall(c) - 8
             if (good && p.year != ClassYear.FR && rng.nextInt(100) < 18) {
                 // He asks for more toward his market value (a raise on top of his school pay).
                 val gap = RevenueShare.marketK(p) - RevenueShare.payOf(c, p.id)
@@ -1169,7 +1191,7 @@ object Recruiting {
             val refused = st.raises.any { it.playerId == p.id && it.answer == false }
             val paid = st.raises.any { it.playerId == p.id && it.answer == true }
             var chance = 4
-            if (p.id !in starterIds && p.overall >= c.userTeam.overall - 12) chance += 14 // wants to play
+            if (p.id !in starterIds && p.overall >= League.userOverall(c) - 12) chance += 14 // wants to play
             if (p.morale == com.pocketcoach.engine.model.Morale.UPSET) chance += 25
             if (refused) chance += 45
             chance += RevenueShare.transferRisk(c, p)

@@ -77,7 +77,8 @@ object Contracts {
     private fun fresh(c: Career, t: ContractTerms, seasonsDone: Int = 0) =
         Contract(c.userTeamId, c.role, t.salaryK, t.years, (t.years - seasonsDone).coerceAtLeast(2), c.season - seasonsDone, t.guarantee, t.leaveShare)
 
-    private fun isP4(c: Career, teamId: String) = c.info(teamId).conference in Postseason.POWER4 || teamId == "notre-dame"
+    /** Power 4 pay: a Power 4 school, or a big-brand independent (the same line revenue sharing uses). */
+    private fun isP4(c: Career, teamId: String) = c.info(teamId).let { it.conference in Postseason.POWER4 || (it.conference == "Independent" && it.brand >= 60) }
 
     /** The going rate for a job at a school, from the school's prestige and league, adjusted by your reputation. */
     fun marketSalaryK(c: Career, teamId: String, role: Role): Int {

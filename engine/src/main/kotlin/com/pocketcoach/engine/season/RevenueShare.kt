@@ -219,7 +219,7 @@ object RevenueShare {
         val fair = fairK(c, p)
         if (fair < 50) return 0
         val short = (1.0 - pay.toDouble() / fair).coerceIn(0.0, 1.0)
-        val star = p.overall >= c.userTeam.overall
+        val star = p.overall >= League.userOverall(c)
         var risk = (short * (if (star) 40 else 22)).roundToInt()
         if (star) risk += ((1.0 - pay.toDouble() / marketK(p).coerceAtLeast(1)).coerceIn(0.0, 1.0) * 8).roundToInt()
         return risk
@@ -242,7 +242,7 @@ object RevenueShare {
         s.season = c.season
         if (!pays(c.userTeam)) return null
         val given = if (s.staffTopUp) topUp(c) else 0
-        val under = c.roster.count { it.overall >= c.userTeam.overall && status(c, it) == PayStatus.UNDERPAID }
+        val under = c.roster.count { it.overall >= League.userOverall(c) && status(c, it) == PayStatus.UNDERPAID }
         return "Revenue sharing: ${Recruiting.money(budgetK(c))} for football this year (national cap ${Recruiting.money(capK(c.season))}). " +
             "${Recruiting.money(spentK(c))} paid out" + (if (given > 0) ", including ${Recruiting.money(given)} your staff gave to underpaid players" else "") + "." +
             (if (under > 0) " $under of your best players feel underpaid." else "")

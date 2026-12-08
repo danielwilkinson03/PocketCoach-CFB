@@ -487,6 +487,7 @@ object AthleticDirectors {
         val s = state(c)
         return when {
             c.role != Role.HC -> "Only head coaches have the president's ear"
+            c.fired -> "You've already been let go"
             c.phase != SeasonPhase.REVIEW && c.phase != SeasonPhase.OFFSEASON -> "Only after the season"
             s.presidentSeason != 0 -> "You already went over the AD's head at this school"
             s.confidence > 40 -> "Things with the AD aren't bad enough to risk it"

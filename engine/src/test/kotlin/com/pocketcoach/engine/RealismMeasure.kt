@@ -47,8 +47,8 @@ object RealismMeasure {
                 for (d in 1..3) { val sn = mine.filter { it.kind == PlayKind.SCRIMMAGE && it.down == d && it.quarterNumber <= 4 && it.overtime == 0 }
                     add("d${d}snaps", sn.size); add("d${d}runs", sn.count { it.type == PlayType.RUN || (it.type == PlayType.FUMBLE_LOST && it.text.contains("fumbles!") && !it.text.contains("catches")) }) }
                 add("fgAtt", fgs.size); add("fgMade", fgs.count { GameEvent.FIELD_GOAL in it.events })
-                // Kicked extra points only (two-point tries are PAT records with a play type).
-                val pats = mine.filter { it.kind == PlayKind.PAT && it.type == null }
+                // Kicked extra points only: two-point tries and re-snaps after a penalty are PAT plays too, but not kicks.
+                val pats = mine.filter { it.kind == PlayKind.PAT && (GameEvent.PAT_GOOD in it.events || GameEvent.PAT_MISSED in it.events) }
                 add("patAtt", pats.size); add("patMade", pats.count { GameEvent.PAT_GOOD in it.events })
                 add("tds", mine.count { GameEvent.TOUCHDOWN in it.events })
                 add("ints", mine.count { it.type == PlayType.INTERCEPTION })

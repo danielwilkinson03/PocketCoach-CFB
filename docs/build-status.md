@@ -4,7 +4,7 @@ What the current test build includes, what is simplified or stubbed, and what co
 Update this file whenever a feature lands or a stub is replaced.
 
 ## Special teams calls (December 2026)
-- As head coach you set the return before every punt and kickoff (return left, middle or right, fair catch, punt block on punts, hands team on kickoffs), pick a pooch or coffin-corner punt past midfield, and can ice the other team's kicker before a big kick. Computer coaches do all of these too. Blocked and muffed punts, roughing the kicker and return touchdowns can happen. Rules version 18 (half-finished games restart). Clinic lesson "Special teams calls".
+- As head coach you set the return before every punt and kickoff (return left, middle or right, fair catch, punt block on punts, hands team on kickoffs), pick a pooch or coffin-corner punt past midfield, and can ice the other team's kicker before a big kick. Computer coaches do all of these too. Blocked and muffed punts, roughing the kicker and return touchdowns can happen. Rules version 19 (half-finished games restart). Clinic lesson "Special teams calls".
 ## Summer conditioning (December 2026)
 - **New offseason step after the NFL Draft**: Summer conditioning. Pick a focus for each position group (Balanced, Speed and agility, Strength and size, Endurance, Recovery and mobility) and a load (Standard or Push it). Head coaches set every group, OC the offense, DC the defense; the strength staff pick the rest (speed for RB/WR/DB, strength for OL/DL/TE, balanced elsewhere).
 - Real rating changes with tradeoffs: speed work costs a little strength and a few pounds, strength work adds pounds and costs a step, endurance raises stamina (less late-game fatigue), recovery raises durability (fewer injuries all season). Freshmen change most, seniors least, a better weight room a bit more. A fitting focus is worth about +1 overall; gains never pass a player's potential.
@@ -144,6 +144,9 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - Player cards show honors and career totals. Defensive stats (tackles, sacks, interceptions) are now tracked in games. New coach's clinic lesson: "Awards, records and legacy".
 - Save format version 12 (version 11 saves load and keep playing).
 - Simplified: computer-vs-computer games get box scores built from the final score, not snap by snap. School record books start empty at the start of a career (real school record books aren't in the free data); real national records held by a school's player are shown in its book.
+
+## Replay review and coach challenges (December 2026)
+- Close calls (sideline catches, goal-line and first-down spots, fumbles, interceptions) can be ruled wrong on the field. The replay booth checks scoring plays and turnovers and stops the game for some other close calls. The head coach gets two challenges a game (a third after winning one); a lost challenge costs a timeout. A CLOSE CALL card under the field offers Challenge, Watch replay and Let it go. Coach's clinic lesson "Replay review and challenges".
 
 ## Instant replay, highlights and live box score (December 2026)
 - **Instant replay**: every play's dots are recorded; REPLAY on the field shows the last play, and any play in the play-by-play can be watched again with slow motion and a scrubber. Clocks stop during a replay.

@@ -421,6 +421,8 @@ fun GameScreen(vm: AppViewModel) {
     @Suppress("UNUSED_VARIABLE") val r = refresh
     // Lined up at the line (a play is called, the snap hasn't happened): changes stay here until the snap.
     val lineUi = if (calling && anim == null) rememberLineUpUi(sim) else null
+    // The package the user picked for the defense they lined up in (null = staff matches).
+    var linePkg by remember { mutableStateOf<com.pocketcoach.engine.sim.DefPackage?>(null) }
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
@@ -614,6 +616,9 @@ fun GameScreen(vm: AppViewModel) {
                             onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, true, sit, id) { lastText = it } },
                             tempo = tempo,
                             onTempo = { tempo = it },
+                            byPersonnel = vm.prefs.pickByPersonnel,
+                            onByPersonnel = { vm.prefs.savePickByPersonnel(it) },
+                            answer = { pers, t -> sim.expectedPackage(pers, t) },
                         ) { play, flipped, t ->
                             callOff(play.id, flipped, t)
                         } }
@@ -625,7 +630,9 @@ fun GameScreen(vm: AppViewModel) {
                             gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeDefense(sim, snap, id) }
                             doSnap {
                                 sim.adjustDefense(lineUi.adjust)
-                                sim.submitDefense(id, elapsed)
+                                val pkg = linePkg
+                                linePkg = null
+                                sim.submitDefense(id, elapsed, pkg)
                             }
                         }
                     } else {
@@ -636,10 +643,11 @@ fun GameScreen(vm: AppViewModel) {
                             vm.haptics.tick()
                             refresh++
                         }
-                        ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""}") {}
+                        ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""} · ${p.personnel.code} personnel (${p.personnel.label})") {}
                         val sit = CallSheets.situation(sim)
-                        val callDef = { id: String ->
+                        val callDef = { id: String, pkg: com.pocketcoach.engine.sim.DefPackage? ->
                             if (!tapBlocked() && sim.lineUp(id)) {
+                                linePkg = pkg
                                 vm.recordGame()
                                 vm.haptics.tick()
                                 sim.lineUp?.note?.let { lastText = it }
@@ -647,15 +655,19 @@ fun GameScreen(vm: AppViewModel) {
                             }
                         }
                         if (sheetCareer != null) {
-                            CallSheetStrip(sheetDefense(sheetCareer, sit, sim.ballOn >= 90), sit) { id -> callDef(id) }
+                            CallSheetStrip(sheetDefense(sheetCareer, sit, sim.ballOn >= 90), sit) { id -> callDef(id, null) }
                         }
                         DefensePicker(
                             goalLine = sim.ballOn >= 90,
                             custom = sim.customDefense,
                             isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, false, sit, id) } ?: false },
                             onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, false, sit, id) { lastText = it } },
-                        ) { def ->
-                            callDef(def.id)
+                            byPersonnel = vm.prefs.pickByPersonnel,
+                            onByPersonnel = { vm.prefs.savePickByPersonnel(it) },
+                            match = p.match,
+                            locked = p.locked,
+                        ) { def, pkg ->
+                            callDef(def.id, pkg)
                         }
                     }
                     is Pending.FourthDown -> {

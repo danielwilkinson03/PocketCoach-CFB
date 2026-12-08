@@ -25,7 +25,7 @@ object ClinicLessons {
 
     private val lessons: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, atTheLine, clockManagement, hardCount, callSheet, gameSubs, weather, replayChallenges, createPlay, replayAndStats,
+            welcome, savesSettings, gameDay, callingPlays, atTheLine, personnel, clockManagement, hardCount, callSheet, gameSubs, weather, replayChallenges, createPlay, replayAndStats,
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
@@ -632,6 +632,60 @@ object ClinicLessons {
                 "It's 3rd and 2 at midfield in the 1st quarter. Which box of the sheet does the game show?",
                 listOf("1st and 2nd down", "3rd and short", "Two-minute drill"), 1,
                 "3rd (or 4th) down with 1 to 3 yards to go is 3rd and short. The two-minute box only shows in the last two minutes of each half.",
+            ),
+        ),
+    )
+
+    private val personnel = ClinicLesson(
+        id = "personnel_packages", chapter = ClinicChapter.GAME_DAY, title = "Personnel packages",
+        summary = "Who you send on the field: four receivers, two tight ends, a fullback, and how the defense answers.",
+        pages = listOf(
+            ClinicPage(
+                "Reading the numbers",
+                listOf(
+                    "Coaches name a group of players with two digits: running backs first, then tight ends. Whoever is left of the five eligible players is a receiver.",
+                    "Every play you call comes with its personnel, so picking a play also picks who runs onto the field.",
+                ),
+                Table(listOf(
+                    "10" to "1 back, 4 receivers. Spread them out.",
+                    "11" to "1 back, 1 tight end, 3 receivers. The everyday package.",
+                    "12" to "1 back, 2 tight ends. Run or throw from the same look.",
+                    "21" to "Fullback and tailback. Downhill runs and play action.",
+                    "22" to "2 backs, 2 tight ends. Goal line and short yardage.",
+                )),
+            ),
+            ClinicPage(
+                "The defense subs to match",
+                listOf(
+                    "Defenses answer with their own groups: Base (3 linebackers) against tight ends and fullbacks, Nickel (a fifth DB) against 3 receivers, Dime (a sixth DB) against 4, Goal line (a fifth lineman) in tight, and a third-down rush package that puts the best pass rushers up front on passing downs.",
+                    "Win the matchup: four receivers against base personnel leaves a linebacker covering a receiver in space. Power runs and play action against dime run at smaller defenders.",
+                    "No-huddle: if you snap again right away with the same players (Hurry tempo), the defense has no time to sub and stays in what it had. The same works against you when you call defense.",
+                ),
+            ),
+            ClinicPage(
+                "Picking plays by personnel",
+                listOf(
+                    "At the top of the play picker, switch between By concept and By personnel. By personnel shows a button for each package; tap one to see every play you can call from it, then narrow it down by concept.",
+                    "On defense, By personnel lets you choose the package yourself (Base, Nickel, Dime, 3rd-down rush or Goal line) and shows only the defenses that work from it. By concept leaves the subs to your staff, who match the offense.",
+                    "Your depth chart decides who plays: the fourth receiver, the second and third tight ends, the nickel and dime backs, and your fifth lineman come from it. In the play editor you can pick the personnel for any play you draw.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "The offense comes out with 1 back, 1 tight end and 3 receivers. What personnel is that?",
+                listOf("10", "11", "21"), 1,
+                "Backs first, then tight ends: 1 back and 1 tight end is 11 personnel, and 3 receivers fill the rest.",
+            ),
+            ClinicQuestion(
+                "You're the DC and the offense sends out 22 personnel at the 2-yard line. Which package fits best?",
+                listOf("Dime", "Nickel", "Goal line"), 2,
+                "Two backs and two tight ends means they want to run it in. Goal line adds a fifth lineman. Dime would put small defenders against big blockers.",
+            ),
+            ClinicQuestion(
+                "You keep 10 personnel on the field and snap on Hurry tempo. What can the defense do?",
+                listOf("Sub to dime", "Nothing: no time to sub", "Call a timeout to sub for free"), 1,
+                "When the offense goes no-huddle with the same players, the defense has to stay with the players it has out there.",
             ),
         ),
     )

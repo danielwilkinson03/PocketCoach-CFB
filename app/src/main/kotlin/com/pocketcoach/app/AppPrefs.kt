@@ -28,6 +28,9 @@ class AppPrefs(context: Context) {
         private set
     var bandVolume by mutableIntStateOf(70)
         private set
+    /** The play picker opens on personnel packages instead of concepts. */
+    var pickByPersonnel by mutableStateOf(false)
+        private set
 
     /** The stadium PA announcer and the radio play-by-play under the field (written lines). */
     var paAnnouncer by mutableStateOf(true)
@@ -55,6 +58,12 @@ class AppPrefs(context: Context) {
         radioCall = prefs.getBoolean(KEY_RADIO, true)
         boothVoice = prefs.getInt(KEY_VOICE, VOICE_OFF).coerceIn(0, 2)
         loadReminder()
+        pickByPersonnel = prefs.getBoolean(KEY_PICK_PERSONNEL, false)
+    }
+
+    fun savePickByPersonnel(on: Boolean) {
+        pickByPersonnel = on
+        prefs.edit().putBoolean(KEY_PICK_PERSONNEL, on).apply()
     }
 
     /** True once sound and vibration live here (first run after the update copies them from the last career). */
@@ -156,6 +165,7 @@ class AppPrefs(context: Context) {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(KEY_REMINDER_MIN, StreakReminder.DEFAULT_MINUTE_OF_DAY)
 
         private const val KEY_ICON = "icon_team"
+        private const val KEY_PICK_PERSONNEL = "pick_by_personnel"
         private const val KEY_TEXT = "text_scale"
         private const val KEY_CB = "colorblind"
         private const val KEY_VIBRATION = "vibration"

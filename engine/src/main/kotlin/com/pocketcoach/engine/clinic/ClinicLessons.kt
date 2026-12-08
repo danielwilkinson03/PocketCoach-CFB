@@ -29,7 +29,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
-            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, summerConditioning, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, springGame, rulesCommittee, eligibility, nflDraft, honors, coachProfile, retirement,
+            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, summerConditioning, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, springGame, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, coachProfile, retirement,
         )
     }
 
@@ -2837,6 +2837,52 @@ object ClinicLessons {
                 "You beat the No. 4 team, and they finish the year unranked. How does your profile count it?",
                 listOf("As a win over an unranked team", "As a top-5 win", "It isn't counted"), 1,
                 "The profile uses each team's ranking going into the game.",
+            ),
+        ),
+    )
+
+    private val positionCoaches = ClinicLesson(
+        id = "position_coaches", chapter = ClinicChapter.PROGRAM, title = "Position coaches",
+        summary = "The QB coach, the O-line coach and the rest: who they help and who hires them.",
+        pages = listOf(
+            ClinicPage(
+                "Nine coaches, nine groups",
+                listOf(
+                    "Under the coordinators, every group has its own coach: quarterbacks, running backs, receivers, tight ends, offensive line, defensive line, linebackers, defensive backs, and a special teams coordinator for the kickers and punters.",
+                    "Each one has two ratings. Development speeds up how fast his players grow. Recruiting helps every call, visit and offer you make to prospects at his positions.",
+                ),
+            ),
+            ClinicPage(
+                "How much they matter",
+                listOf(
+                    "The edge is measured against the staff a school like yours usually has. A coach at that level is even; better is a plus, worse is a minus. The staff screen shows each coach's edge.",
+                    "It is a modest edge, like a good practice plan: at most about 15% faster in-season growth for his group, plus 1 extra point in the offseason for a coach well above the usual level, and up to 20% more recruiting interest at his positions.",
+                ),
+                Table(listOf(
+                    "Development" to "Growth for his group",
+                    "Recruiting" to "Interest from prospects at his positions",
+                    "Open spot" to "A graduate assistant fills in (weak)",
+                )),
+            ),
+            ClinicPage(
+                "Hiring and firing",
+                listOf(
+                    "The head coach hires all of them. As OC you run the offensive position coaches; as DC the defensive ones. The special teams coordinator answers to the head coach.",
+                    "Position coaches have their own budget. You can always hire someone cheaper than the coach he replaces. Fire a coach and a graduate assistant fills in until you hire someone or the next season starts.",
+                    "Good position coaches get hired away as coordinators after the season, more often after a winning year, and older ones retire. A fresh set of candidates shows up every offseason.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your WR coach has a high recruiting rating. Who does it help?",
+                listOf("Every recruit", "Receiver prospects", "Only transfers"), 1,
+                "A position coach recruits his own position. Your WR coach helps with receivers.",
+            ),
+            ClinicQuestion(
+                "As DC, which coach can you hire?",
+                listOf("The quarterbacks coach", "The linebackers coach", "The special teams coordinator"), 1,
+                "Coordinators run their own side's position coaches. The head coach picks the rest.",
             ),
         ),
     )

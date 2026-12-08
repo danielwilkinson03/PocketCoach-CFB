@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, captains, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -2080,6 +2080,46 @@ object ClinicLessons {
             ),
         ),
     )
+
+    private val mentors = ClinicLesson(
+        id = "freshman_mentors", chapter = ClinicChapter.WEEK, title = "Freshman mentors",
+        summary = "Veterans help freshmen at their position grow up faster.",
+        pages = listOf(
+            ClinicPage(
+                "How it works",
+                listOf(
+                    "Every freshman is paired with a junior or senior at his own position. A freshman quarterback learns from a veteran quarterback, a freshman corner from a veteran corner.",
+                    "The staff makes the pairs for you. The only thing you can do is swap a freshman to a different veteran: open the freshman's player page and tap Change under Mentor. As a coordinator you pair players on your side of the ball.",
+                    "See every pair in the Locker room. Pairs start over each year, when last year's freshmen become sophomores.",
+                ),
+                Table(listOf(
+                    "Great mentor" to "Strong, experienced (a senior), smart and happy. Grows a freshman a little faster.",
+                    "Poor mentor" to "Low rated, unhappy, or no better than the freshman. A bit slower than normal.",
+                    "No veteran" to "Nobody at his position to learn from. A bit slower than normal.",
+                )),
+            ),
+            ClinicPage(
+                "How much it matters",
+                listOf(
+                    "In season, a freshman's weekly growth runs from about 15% slower under a poor mentor to 20% faster under a great one. An average pairing is about normal.",
+                    "In the offseason, a freshman with a good mentor can add an extra point or two of overall, never past his potential.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Which veteran makes the best mentor for a freshman quarterback?",
+                listOf("An unhappy senior linebacker", "A happy, high-rated senior quarterback", "A junior quarterback rated lower than the freshman"), 1,
+                "Mentors work at the same position, and strong, smart, happy, experienced veterans help most.",
+            ),
+            ClinicQuestion(
+                "What do you have to do each week to keep mentoring working?",
+                listOf("Nothing: it happens on its own", "Schedule mentoring practices", "Pay the veterans NIL"), 0,
+                "The staff pairs everyone and mentoring runs on its own. You can only swap a freshman's mentor.",
+            ),
+        ),
+    )
+
 
     private val contracts = ClinicLesson(
         id = "contracts", chapter = ClinicChapter.PROGRAM, title = "Contracts and buyouts",

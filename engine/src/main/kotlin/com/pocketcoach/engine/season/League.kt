@@ -73,13 +73,23 @@ object League {
     /** A computer roster stays between these sizes. */
     const val MIN_ROSTER = 80
     const val MAX_ROSTER = 100
-    /** A class's typical recruit starts this far below the school's starters (they grow into the lineup by year 3-4). */
-    const val FILL_BELOW = 15
+    /**
+     * A class's typical recruit starts this far below the school's starters (they grow into the lineup by year 3-4).
+     * Set so a program recruiting at its own level stays at its level: with five seasons to play five, a recruit grows
+     * for four or five years before he leaves, so he has to arrive further below the starters than in a four-year world.
+     */
+    const val FILL_BELOW = 18
     /**
      * Stronger schools also land relatively better classes than the plain scale gives (the national pool's 3-stars
      * lift weaker schools more than its 4-stars lift elite ones); without this the country slowly squeezes to the middle.
      */
-    const val FILL_SPREAD = 0.15
+    const val FILL_SPREAD = 0.2
+    /**
+     * Below the national middle the gap is wider: weak programs keep their starters (nobody drafts them early and few
+     * get poached), so their rosters gain more experience each year than elite ones that lose juniors to the NFL, and
+     * their unseen recruits come in further down to balance it. Without this the bottom of the country climbs.
+     */
+    const val FILL_SPREAD_LOW = 0.35
 
     // ---------- building and reading the league ----------
 
@@ -413,7 +423,7 @@ object League {
             val taken = nationalNames.apply { addAll(view.players.map { it.name }); addAll(pool.map { it.name }) }
             val fill = mutableListOf<Player>()
             for ((pos, n) in counts) repeat(n) {
-                val talent = (RosterGen.talentForRating(pull.roundToInt()) - FILL_BELOW + ((pull - 76) * FILL_SPREAD + gauss(rng) * 4.5).roundToInt()).coerceIn(30, 90)
+                val talent = (RosterGen.talentForRating(pull.roundToInt()) - FILL_BELOW + ((pull - 76) * (if (pull < 76) FILL_SPREAD_LOW else FILL_SPREAD) + gauss(rng) * 4.5).roundToInt()).coerceIn(30, 90)
                 val home = if (rng.nextInt(100) < 55) c.info(t.id).state else c.info(c.teams[rng.nextInt(c.teams.size)].id).state
                 val base = RosterGen.player(0, pos, talent, ClassYear.FR, home, rng)
                 var first = base.firstName; var last = base.lastName; var tries = 0

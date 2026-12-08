@@ -189,6 +189,9 @@ def main():
     }
 
     # Real 2026 regular season. Week numbers follow ESPN (week 1 includes "week zero").
+    # ESPN gives kickoff in UTC; a game's date is the local date at the stadium (a Saturday night game in the West
+    # or in Hawaii is already Sunday in UTC).
+    stadium_tz = venue_time_zones()
     games = {}
     champs = []
     for tid, sched in schedules.items():
@@ -219,18 +222,19 @@ def main():
                 label = notes[0]
             if "Championship" in label:
                 champs.append({"conference": conf_of.get(home["id"], ""), "venue": g.get("venue") or "", "city": g.get("city") or "",
-                               "date": (g.get("date") or "")[:10], "neutral": bool(g.get("neutral"))})
+                               "date": local_date(g.get("date"), g.get("venue"), stadium_tz), "neutral": bool(g.get("neutral"))})
                 continue
             if hid in ("army", "navy") and aid in ("army", "navy"):
                 label = "Army-Navy Game"
             games[g["id"]] = {
                 "week": week, "home": hid, "away": aid, "neutral": bool(g.get("neutral")),
                 "conference": bool(g.get("conf")) or (hid != "fcs" and aid != "fcs" and conf_of.get(home["id"]) == conf_of.get(away["id"]) and conf_of.get(home["id"]) not in (None, "FBS Independents")),
-                "venue": g.get("venue") or "", "city": g.get("city") or "", "date": (g.get("date") or "")[:10],
+                "venue": g.get("venue") or "", "city": g.get("city") or "", "date": local_date(g.get("date"), g.get("venue"), stadium_tz),
                 "label": label, "fcsName": fcs_name, "kickoff": g.get("date") or "",
             }
     champs = list({c["conference"]: c for c in champs}.values())
-    sched_list = sorted(games.values(), key=lambda x: (x["week"], x["date"], x["home"]))
+    # Ordered by the UTC kickoff date, as before local dates, so the pack's game order stays the same.
+    sched_list = sorted(games.values(), key=lambda x: (x["week"], x["kickoff"][:10], x["home"]))
     # Army-Navy and other games after the conference title weekend: keep them in the last regular week slot.
     max_regular = max(x["week"] for x in sched_list if x["label"] != "Army-Navy Game")
 
@@ -297,6 +301,36 @@ def main():
         import build_nfl
         build_nfl.build(RAW)
     print(f"{len(teams)} teams, {len(sched_list)} games (weeks 1-{max_regular}), {sum(len(v) for v in roster_out.values())} players, {len(bowls)} bowl/playoff games")
+
+
+def venue_time_zones():
+    """Each stadium's time zone, from the snapshot's venues.json (or the data pack's, when the snapshot has none)."""
+    path = os.path.join(RAW, "venues.json")
+    if os.path.exists(path):
+        return {name: v.get("timezone") or "" for name, v in load("venues.json").items()}
+    path = os.path.join(OUT, "venues.json")
+    if os.path.exists(path):
+        with open(path) as f:
+            return {v["name"]: v.get("timezone") or "" for v in json.load(f).get("venues", [])}
+    return {}
+
+
+def local_date(kickoff, venue, stadium_tz):
+    """The calendar date of a kickoff at the stadium (yyyy-mm-dd); US Eastern when the stadium's zone is unknown."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    kickoff = kickoff or ""
+    try:
+        when = datetime.fromisoformat(kickoff.replace("Z", "+00:00"))
+    except ValueError:
+        return kickoff[:10]
+    if when.tzinfo is None:
+        return kickoff[:10]
+    try:
+        zone = ZoneInfo(stadium_tz.get(venue or "") or "America/New_York")
+    except Exception:
+        zone = ZoneInfo("America/New_York")
+    return when.astimezone(zone).date().isoformat()
 
 
 def build_venues(schedules):

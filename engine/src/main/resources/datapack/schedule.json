@@ -101,7 +101,7 @@
    "conference": false,
    "venue": "Allegiant Stadium",
    "city": "Las Vegas",
-   "date": "2026-08-30",
+   "date": "2026-08-29",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-08-30T02:00Z"
@@ -218,7 +218,7 @@
    "conference": false,
    "venue": "Bobby Dodd Stadium",
    "city": "Atlanta",
-   "date": "2026-09-04",
+   "date": "2026-09-03",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-04T00:00Z"
@@ -231,7 +231,7 @@
    "conference": false,
    "venue": "Gies Memorial Stadium",
    "city": "Champaign",
-   "date": "2026-09-04",
+   "date": "2026-09-03",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-04T01:00Z"
@@ -244,7 +244,7 @@
    "conference": false,
    "venue": "Huntington Bank Stadium",
    "city": "Minneapolis",
-   "date": "2026-09-04",
+   "date": "2026-09-03",
    "label": "",
    "fcsName": "Eastern Illinois Panthers",
    "kickoff": "2026-09-04T00:00Z"
@@ -257,7 +257,7 @@
    "conference": false,
    "venue": "Memorial Stadium",
    "city": "Columbia",
-   "date": "2026-09-04",
+   "date": "2026-09-03",
    "label": "",
    "fcsName": "Arkansas-Pine Bluff Golden Lions",
    "kickoff": "2026-09-04T00:00Z"
@@ -283,7 +283,7 @@
    "conference": false,
    "venue": "Rice-Eccles Stadium",
    "city": "Salt Lake City",
-   "date": "2026-09-04",
+   "date": "2026-09-03",
    "label": "",
    "fcsName": "Idaho Vandals",
    "kickoff": "2026-09-04T01:00Z"
@@ -556,7 +556,7 @@
    "conference": false,
    "venue": "David Booth Kansas Memorial Stadium",
    "city": "Lawrence",
-   "date": "2026-09-05",
+   "date": "2026-09-04",
    "label": "",
    "fcsName": "Long Island University Sharks",
    "kickoff": "2026-09-05T00:00Z"
@@ -634,7 +634,7 @@
    "conference": false,
    "venue": "Spartan Stadium",
    "city": "East Lansing",
-   "date": "2026-09-05",
+   "date": "2026-09-04",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-05T00:00Z"
@@ -725,7 +725,7 @@
    "conference": false,
    "venue": "Memorial Stadium (Norman, OK)",
    "city": "Norman",
-   "date": "2026-09-05",
+   "date": "2026-09-04",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-05T00:00Z"
@@ -855,7 +855,7 @@
    "conference": true,
    "venue": "Stanford Stadium",
    "city": "Stanford",
-   "date": "2026-09-05",
+   "date": "2026-09-04",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-05T01:00Z"
@@ -985,7 +985,7 @@
    "conference": false,
    "venue": "Los Angeles Memorial Coliseum",
    "city": "Los Angeles",
-   "date": "2026-09-05",
+   "date": "2026-09-04",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-05T01:00Z"
@@ -1063,7 +1063,7 @@
    "conference": false,
    "venue": "Casino Del Sol Stadium",
    "city": "Tucson",
-   "date": "2026-09-06",
+   "date": "2026-09-05",
    "label": "",
    "fcsName": "Northern Arizona Lumberjacks",
    "kickoff": "2026-09-06T01:30Z"
@@ -1076,7 +1076,7 @@
    "conference": false,
    "venue": "Mountain America Stadium",
    "city": "Tempe",
-   "date": "2026-09-06",
+   "date": "2026-09-05",
    "label": "",
    "fcsName": "Morgan State Bears",
    "kickoff": "2026-09-06T02:00Z"
@@ -1089,7 +1089,7 @@
    "conference": false,
    "venue": "LaVell Edwards Stadium",
    "city": "Provo",
-   "date": "2026-09-06",
+   "date": "2026-09-05",
    "label": "",
    "fcsName": "Utah Tech Trailblazers",
    "kickoff": "2026-09-06T00:00Z"
@@ -1102,7 +1102,7 @@
    "conference": false,
    "venue": "California Memorial Stadium",
    "city": "Berkeley",
-   "date": "2026-09-06",
+   "date": "2026-09-05",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-06T02:30Z"
@@ -1115,7 +1115,7 @@
    "conference": true,
    "venue": "Clarence T.C. Ching Athletics Complex",
    "city": "Honolulu",
-   "date": "2026-09-06",
+   "date": "2026-09-05",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-06T02:00Z"
@@ -1128,7 +1128,7 @@
    "conference": false,
    "venue": "Our Lady of Lourdes Stadium",
    "city": "Lafayette",
-   "date": "2026-09-06",
+   "date": "2026-09-05",
    "label": "",
    "fcsName": "Lamar Cardinals",
    "kickoff": "2026-09-06T00:00Z"
@@ -1141,7 +1141,7 @@
    "conference": false,
    "venue": "Tiger Stadium (LA)",
    "city": "Baton Rouge",
-   "date": "2026-09-06",
+   "date": "2026-09-05",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-06T01:40Z"
@@ -1154,7 +1154,7 @@
    "conference": false,
    "venue": "SECU Stadium",
    "city": "College Park",
-   "date": "2026-09-06",
+   "date": "2026-09-05",
    "label": "",
    "fcsName": "Hampton Pirates",
    "kickoff": "2026-09-06T00:00Z"
@@ -1167,7 +1167,7 @@
    "conference": false,
    "venue": "Mackay Stadium",
    "city": "Reno",
-   "date": "2026-09-06",
+   "date": "2026-09-05",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-06T02:30Z"
@@ -1180,7 +1180,7 @@
    "conference": false,
    "venue": "University Stadium (NM)",
    "city": "Albuquerque",
-   "date": "2026-09-06",
+   "date": "2026-09-05",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-06T02:00Z"
@@ -1193,7 +1193,7 @@
    "conference": false,
    "venue": "Aggie Memorial Stadium",
    "city": "Las Cruces",
-   "date": "2026-09-06",
+   "date": "2026-09-05",
    "label": "",
    "fcsName": "Mercyhurst Lakers",
    "kickoff": "2026-09-06T01:00Z"
@@ -1206,7 +1206,7 @@
    "conference": false,
    "venue": "Northwestern Medicine Field at Martin Stadium",
    "city": "Evanston",
-   "date": "2026-09-06",
+   "date": "2026-09-05",
    "label": "",
    "fcsName": "South Dakota State Jackrabbits",
    "kickoff": "2026-09-06T00:00Z"
@@ -1245,7 +1245,7 @@
    "conference": false,
    "venue": "Hornet Stadium",
    "city": "Sacramento",
-   "date": "2026-09-06",
+   "date": "2026-09-05",
    "label": "",
    "fcsName": "Mississippi Valley State Delta Devils",
    "kickoff": "2026-09-06T02:00Z"
@@ -1258,7 +1258,7 @@
    "conference": false,
    "venue": "Snapdragon Stadium",
    "city": "San Diego",
-   "date": "2026-09-06",
+   "date": "2026-09-05",
    "label": "",
    "fcsName": "Portland State Vikings",
    "kickoff": "2026-09-06T01:30Z"
@@ -1323,7 +1323,7 @@
    "conference": false,
    "venue": "Hard Rock Stadium",
    "city": "Miami Gardens",
-   "date": "2026-09-11",
+   "date": "2026-09-10",
    "label": "",
    "fcsName": "Florida A&M Rattlers",
    "kickoff": "2026-09-11T00:00Z"
@@ -1648,7 +1648,7 @@
    "conference": false,
    "venue": "David Booth Kansas Memorial Stadium",
    "city": "Lawrence",
-   "date": "2026-09-12",
+   "date": "2026-09-11",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-12T00:00Z"
@@ -2259,7 +2259,7 @@
    "conference": true,
    "venue": "Falcon Stadium",
    "city": "USAF Academy",
-   "date": "2026-09-13",
+   "date": "2026-09-12",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-13T02:00Z"
@@ -2272,7 +2272,7 @@
    "conference": false,
    "venue": "Jordan-Hare Stadium",
    "city": "Auburn",
-   "date": "2026-09-13",
+   "date": "2026-09-12",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-13T00:50Z"
@@ -2285,7 +2285,7 @@
    "conference": false,
    "venue": "McLane Stadium",
    "city": "Waco",
-   "date": "2026-09-13",
+   "date": "2026-09-12",
    "label": "",
    "fcsName": "Prairie View A&M Panthers",
    "kickoff": "2026-09-13T00:08Z"
@@ -2298,7 +2298,7 @@
    "conference": false,
    "venue": "Memorial Stadium (Clemson, SC)",
    "city": "Clemson",
-   "date": "2026-09-13",
+   "date": "2026-09-12",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-13T01:30Z"
@@ -2311,7 +2311,7 @@
    "conference": false,
    "venue": "Valley Children's Stadium",
    "city": "Fresno",
-   "date": "2026-09-13",
+   "date": "2026-09-12",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-13T02:30Z"
@@ -2324,7 +2324,7 @@
    "conference": false,
    "venue": "Clarence T.C. Ching Athletics Complex",
    "city": "Honolulu",
-   "date": "2026-09-13",
+   "date": "2026-09-12",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-13T03:59Z"
@@ -2337,7 +2337,7 @@
    "conference": false,
    "venue": "Mackay Stadium",
    "city": "Reno",
-   "date": "2026-09-13",
+   "date": "2026-09-12",
    "label": "",
    "fcsName": "Montana State Bobcats",
    "kickoff": "2026-09-13T02:30Z"
@@ -2350,7 +2350,7 @@
    "conference": false,
    "venue": "CEFCU Stadium",
    "city": "San Jose",
-   "date": "2026-09-13",
+   "date": "2026-09-12",
    "label": "",
    "fcsName": "Cal Poly Mustangs",
    "kickoff": "2026-09-13T01:00Z"
@@ -2363,7 +2363,7 @@
    "conference": false,
    "venue": "Amon G. Carter Stadium",
    "city": "Fort Worth",
-   "date": "2026-09-13",
+   "date": "2026-09-12",
    "label": "",
    "fcsName": "Grambling Tigers",
    "kickoff": "2026-09-13T00:00Z"
@@ -2376,7 +2376,7 @@
    "conference": false,
    "venue": "Los Angeles Memorial Coliseum",
    "city": "Los Angeles",
-   "date": "2026-09-13",
+   "date": "2026-09-12",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-13T03:00Z"
@@ -2389,7 +2389,7 @@
    "conference": false,
    "venue": "Rice-Eccles Stadium",
    "city": "Salt Lake City",
-   "date": "2026-09-13",
+   "date": "2026-09-12",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-13T02:30Z"
@@ -2402,7 +2402,7 @@
    "conference": false,
    "venue": "Sun Bowl",
    "city": "El Paso",
-   "date": "2026-09-13",
+   "date": "2026-09-12",
    "label": "",
    "fcsName": "Texas Southern Tigers",
    "kickoff": "2026-09-13T01:00Z"
@@ -2922,7 +2922,7 @@
    "conference": false,
    "venue": "Autzen Stadium",
    "city": "Eugene",
-   "date": "2026-09-19",
+   "date": "2026-09-18",
    "label": "",
    "fcsName": "Portland State Vikings",
    "kickoff": "2026-09-19T02:30Z"
@@ -3078,7 +3078,7 @@
    "conference": true,
    "venue": "Galaxy Stadium",
    "city": "Lubbock",
-   "date": "2026-09-19",
+   "date": "2026-09-18",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-19T00:00Z"
@@ -3221,7 +3221,7 @@
    "conference": false,
    "venue": "Kidd Brewer Stadium",
    "city": "Boone",
-   "date": "2026-09-20",
+   "date": "2026-09-19",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-20T01:30Z"
@@ -3234,7 +3234,7 @@
    "conference": false,
    "venue": "Casino Del Sol Stadium",
    "city": "Tucson",
-   "date": "2026-09-20",
+   "date": "2026-09-19",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-20T02:30Z"
@@ -3247,7 +3247,7 @@
    "conference": false,
    "venue": "Albertsons Stadium",
    "city": "Boise",
-   "date": "2026-09-20",
+   "date": "2026-09-19",
    "label": "",
    "fcsName": "South Dakota Coyotes",
    "kickoff": "2026-09-20T02:00Z"
@@ -3260,7 +3260,7 @@
    "conference": false,
    "venue": "Canvas Stadium",
    "city": "Fort Collins",
-   "date": "2026-09-20",
+   "date": "2026-09-19",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-20T00:15Z"
@@ -3273,7 +3273,7 @@
    "conference": false,
    "venue": "Our Lady of Lourdes Stadium",
    "city": "Lafayette",
-   "date": "2026-09-20",
+   "date": "2026-09-19",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-20T00:00Z"
@@ -3286,7 +3286,7 @@
    "conference": false,
    "venue": "Reser Stadium",
    "city": "Corvallis",
-   "date": "2026-09-20",
+   "date": "2026-09-19",
    "label": "",
    "fcsName": "Montana Grizzlies",
    "kickoff": "2026-09-20T03:00Z"
@@ -3299,7 +3299,7 @@
    "conference": false,
    "venue": "Hornet Stadium",
    "city": "Sacramento",
-   "date": "2026-09-20",
+   "date": "2026-09-19",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-20T02:30Z"
@@ -3312,7 +3312,7 @@
    "conference": false,
    "venue": "Snapdragon Stadium",
    "city": "San Diego",
-   "date": "2026-09-20",
+   "date": "2026-09-19",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-20T02:00Z"
@@ -3325,7 +3325,7 @@
    "conference": false,
    "venue": "CEFCU Stadium",
    "city": "San Jose",
-   "date": "2026-09-20",
+   "date": "2026-09-19",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-20T03:00Z"
@@ -3338,7 +3338,7 @@
    "conference": false,
    "venue": "Amon G. Carter Stadium",
    "city": "Fort Worth",
-   "date": "2026-09-20",
+   "date": "2026-09-19",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-20T00:00Z"
@@ -3351,7 +3351,7 @@
    "conference": false,
    "venue": "DKR-Texas Memorial Stadium",
    "city": "Austin",
-   "date": "2026-09-20",
+   "date": "2026-09-19",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-20T00:00Z"
@@ -3364,7 +3364,7 @@
    "conference": false,
    "venue": "H. A. Chapman Stadium",
    "city": "Tulsa",
-   "date": "2026-09-20",
+   "date": "2026-09-19",
    "label": "",
    "fcsName": "East Texas A&M Lions",
    "kickoff": "2026-09-20T00:00Z"
@@ -3377,7 +3377,7 @@
    "conference": true,
    "venue": "Rose Bowl",
    "city": "Pasadena",
-   "date": "2026-09-20",
+   "date": "2026-09-19",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-20T03:00Z"
@@ -3546,7 +3546,7 @@
    "conference": true,
    "venue": "California Memorial Stadium",
    "city": "Berkeley",
-   "date": "2026-09-26",
+   "date": "2026-09-25",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-26T02:30Z"
@@ -3702,7 +3702,7 @@
    "conference": true,
    "venue": "Memorial Stadium (Bloomington, IN)",
    "city": "Bloomington",
-   "date": "2026-09-26",
+   "date": "2026-09-25",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-26T00:00Z"
@@ -4196,7 +4196,7 @@
    "conference": false,
    "venue": "Donald W. Reynolds Razorback Stadium",
    "city": "Fayetteville",
-   "date": "2026-09-27",
+   "date": "2026-09-26",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-27T00:00Z"
@@ -4209,7 +4209,7 @@
    "conference": false,
    "venue": "Valley Children's Stadium",
    "city": "Fresno",
-   "date": "2026-09-27",
+   "date": "2026-09-26",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-27T02:00Z"
@@ -4222,7 +4222,7 @@
    "conference": true,
    "venue": "Mackay Stadium",
    "city": "Reno",
-   "date": "2026-09-27",
+   "date": "2026-09-26",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-27T02:30Z"
@@ -4235,7 +4235,7 @@
    "conference": true,
    "venue": "Hornet Stadium",
    "city": "Sacramento",
-   "date": "2026-09-27",
+   "date": "2026-09-26",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-27T01:00Z"
@@ -4248,7 +4248,7 @@
    "conference": false,
    "venue": "Gerald J. Ford Stadium",
    "city": "Dallas",
-   "date": "2026-09-27",
+   "date": "2026-09-26",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-27T01:00Z"
@@ -4261,7 +4261,7 @@
    "conference": true,
    "venue": "Stanford Stadium",
    "city": "Stanford",
-   "date": "2026-09-27",
+   "date": "2026-09-26",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-27T02:30Z"
@@ -4274,7 +4274,7 @@
    "conference": false,
    "venue": "Malone Stadium",
    "city": "Monroe",
-   "date": "2026-09-27",
+   "date": "2026-09-26",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-27T00:00Z"
@@ -4287,7 +4287,7 @@
    "conference": false,
    "venue": "Sun Bowl",
    "city": "El Paso",
-   "date": "2026-09-27",
+   "date": "2026-09-26",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-27T01:00Z"
@@ -4300,7 +4300,7 @@
    "conference": true,
    "venue": "Husky Stadium",
    "city": "Seattle",
-   "date": "2026-09-27",
+   "date": "2026-09-26",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-09-27T03:00Z"
@@ -4326,7 +4326,7 @@
    "conference": true,
    "venue": "Aggie Memorial Stadium",
    "city": "Las Cruces",
-   "date": "2026-10-02",
+   "date": "2026-10-01",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-02T00:00Z"
@@ -4339,7 +4339,7 @@
    "conference": true,
    "venue": "H. A. Chapman Stadium",
    "city": "Tulsa",
-   "date": "2026-10-02",
+   "date": "2026-10-01",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-02T01:00Z"
@@ -4781,7 +4781,7 @@
    "conference": true,
    "venue": "Ryan Field",
    "city": "Evanston",
-   "date": "2026-10-03",
+   "date": "2026-10-02",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-03T00:00Z"
@@ -4989,7 +4989,7 @@
    "conference": true,
    "venue": "Casino Del Sol Stadium",
    "city": "Tucson",
-   "date": "2026-10-04",
+   "date": "2026-10-03",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-04T03:00Z"
@@ -5002,7 +5002,7 @@
    "conference": true,
    "venue": "Mountain America Stadium",
    "city": "Tempe",
-   "date": "2026-10-04",
+   "date": "2026-10-03",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-04T02:30Z"
@@ -5015,7 +5015,7 @@
    "conference": true,
    "venue": "Clarence T.C. Ching Athletics Complex",
    "city": "Honolulu",
-   "date": "2026-10-04",
+   "date": "2026-10-03",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-04T03:59Z"
@@ -5028,7 +5028,7 @@
    "conference": true,
    "venue": "Our Lady of Lourdes Stadium",
    "city": "Lafayette",
-   "date": "2026-10-04",
+   "date": "2026-10-03",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-04T00:00Z"
@@ -5041,7 +5041,7 @@
    "conference": true,
    "venue": "SHI Stadium",
    "city": "Piscataway",
-   "date": "2026-10-04",
+   "date": "2026-10-03",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-04T00:00Z"
@@ -5054,7 +5054,7 @@
    "conference": true,
    "venue": "Snapdragon Stadium",
    "city": "San Diego",
-   "date": "2026-10-04",
+   "date": "2026-10-03",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-04T02:30Z"
@@ -5067,7 +5067,7 @@
    "conference": true,
    "venue": "Martin Stadium",
    "city": "Pullman",
-   "date": "2026-10-04",
+   "date": "2026-10-03",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-04T01:30Z"
@@ -5093,7 +5093,7 @@
    "conference": true,
    "venue": "Veterans Memorial Stadium (AL)",
    "city": "Troy",
-   "date": "2026-10-07",
+   "date": "2026-10-06",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-07T00:00Z"
@@ -5119,7 +5119,7 @@
    "conference": true,
    "venue": "Pitbull Stadium",
    "city": "Miami",
-   "date": "2026-10-08",
+   "date": "2026-10-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-08T00:04Z"
@@ -5262,7 +5262,7 @@
    "conference": true,
    "venue": "LaVell Edwards Stadium",
    "city": "Provo",
-   "date": "2026-10-10",
+   "date": "2026-10-09",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-10T02:30Z"
@@ -5613,7 +5613,7 @@
    "conference": true,
    "venue": "CEFCU Stadium",
    "city": "San Jose",
-   "date": "2026-10-10",
+   "date": "2026-10-09",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-10T01:00Z"
@@ -5678,7 +5678,7 @@
    "conference": true,
    "venue": "Maverik Stadium",
    "city": "Logan",
-   "date": "2026-10-10",
+   "date": "2026-10-09",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-10T01:00Z"
@@ -5730,7 +5730,7 @@
    "conference": true,
    "venue": "Husky Stadium",
    "city": "Seattle",
-   "date": "2026-10-10",
+   "date": "2026-10-09",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-10T01:00Z"
@@ -5769,7 +5769,7 @@
    "conference": false,
    "venue": "Mountain America Stadium",
    "city": "Tempe",
-   "date": "2026-10-11",
+   "date": "2026-10-10",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-11T02:30Z"
@@ -5782,7 +5782,7 @@
    "conference": true,
    "venue": "Valley Children's Stadium",
    "city": "Fresno",
-   "date": "2026-10-11",
+   "date": "2026-10-10",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-11T02:30Z"
@@ -5795,7 +5795,7 @@
    "conference": true,
    "venue": "Allen E. Paulson Stadium",
    "city": "Statesboro",
-   "date": "2026-10-11",
+   "date": "2026-10-10",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-11T00:10Z"
@@ -5808,7 +5808,7 @@
    "conference": true,
    "venue": "Ross-Ade Stadium",
    "city": "West Lafayette",
-   "date": "2026-10-11",
+   "date": "2026-10-10",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-11T00:00Z"
@@ -5821,7 +5821,7 @@
    "conference": true,
    "venue": "Rice-Eccles Stadium",
    "city": "Salt Lake City",
-   "date": "2026-10-11",
+   "date": "2026-10-10",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-11T00:00Z"
@@ -5847,7 +5847,7 @@
    "conference": true,
    "venue": "AmFirst Stadium",
    "city": "Jacksonville",
-   "date": "2026-10-14",
+   "date": "2026-10-13",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-14T00:00Z"
@@ -5886,7 +5886,7 @@
    "conference": true,
    "venue": "Elliott T. Bowers Stadium",
    "city": "Huntsville",
-   "date": "2026-10-15",
+   "date": "2026-10-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-15T00:00Z"
@@ -5912,7 +5912,7 @@
    "conference": true,
    "venue": "UFCU Stadium",
    "city": "San Marcos",
-   "date": "2026-10-16",
+   "date": "2026-10-15",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-16T00:00Z"
@@ -6055,7 +6055,7 @@
    "conference": true,
    "venue": "Brooks Stadium (SC)",
    "city": "Conway",
-   "date": "2026-10-17",
+   "date": "2026-10-16",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-17T00:00Z"
@@ -6302,7 +6302,7 @@
    "conference": true,
    "venue": "Ross-Ade Stadium",
    "city": "West Lafayette",
-   "date": "2026-10-17",
+   "date": "2026-10-16",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-17T00:00Z"
@@ -6523,7 +6523,7 @@
    "conference": true,
    "venue": "California Memorial Stadium",
    "city": "Berkeley",
-   "date": "2026-10-18",
+   "date": "2026-10-17",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-18T02:30Z"
@@ -6536,7 +6536,7 @@
    "conference": true,
    "venue": "Folsom Field",
    "city": "Boulder",
-   "date": "2026-10-18",
+   "date": "2026-10-17",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-18T02:15Z"
@@ -6549,7 +6549,7 @@
    "conference": true,
    "venue": "Clarence T.C. Ching Athletics Complex",
    "city": "Honolulu",
-   "date": "2026-10-18",
+   "date": "2026-10-17",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-18T02:30Z"
@@ -6562,7 +6562,7 @@
    "conference": true,
    "venue": "Autzen Stadium",
    "city": "Eugene",
-   "date": "2026-10-18",
+   "date": "2026-10-17",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-18T03:00Z"
@@ -6575,7 +6575,7 @@
    "conference": true,
    "venue": "Hornet Stadium",
    "city": "Sacramento",
-   "date": "2026-10-18",
+   "date": "2026-10-17",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-18T02:00Z"
@@ -6588,7 +6588,7 @@
    "conference": true,
    "venue": "Snapdragon Stadium",
    "city": "San Diego",
-   "date": "2026-10-18",
+   "date": "2026-10-17",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-18T02:30Z"
@@ -6601,7 +6601,7 @@
    "conference": true,
    "venue": "Malone Stadium",
    "city": "Monroe",
-   "date": "2026-10-18",
+   "date": "2026-10-17",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-18T00:00Z"
@@ -6614,7 +6614,7 @@
    "conference": true,
    "venue": "Sun Bowl",
    "city": "El Paso",
-   "date": "2026-10-18",
+   "date": "2026-10-17",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-18T01:00Z"
@@ -6627,7 +6627,7 @@
    "conference": true,
    "venue": "Alamodome",
    "city": "San Antonio",
-   "date": "2026-10-18",
+   "date": "2026-10-17",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-18T00:00Z"
@@ -6718,7 +6718,7 @@
    "conference": true,
    "venue": "Elliott T. Bowers Stadium",
    "city": "Huntsville",
-   "date": "2026-10-22",
+   "date": "2026-10-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-22T00:00Z"
@@ -7173,7 +7173,7 @@
    "conference": true,
    "venue": "Stanford Stadium",
    "city": "Stanford",
-   "date": "2026-10-24",
+   "date": "2026-10-23",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-24T02:30Z"
@@ -7251,7 +7251,7 @@
    "conference": true,
    "venue": "H. A. Chapman Stadium",
    "city": "Tulsa",
-   "date": "2026-10-24",
+   "date": "2026-10-23",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-24T00:30Z"
@@ -7316,7 +7316,7 @@
    "conference": true,
    "venue": "War Memorial Stadium",
    "city": "Laramie",
-   "date": "2026-10-24",
+   "date": "2026-10-23",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-24T01:00Z"
@@ -7329,7 +7329,7 @@
    "conference": true,
    "venue": "University Stadium (NM)",
    "city": "Albuquerque",
-   "date": "2026-10-25",
+   "date": "2026-10-24",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-25T02:20Z"
@@ -7342,7 +7342,7 @@
    "conference": true,
    "venue": "Yulman Stadium",
    "city": "New Orleans",
-   "date": "2026-10-25",
+   "date": "2026-10-24",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-25T00:00Z"
@@ -7355,7 +7355,7 @@
    "conference": true,
    "venue": "Rice-Eccles Stadium",
    "city": "Salt Lake City",
-   "date": "2026-10-25",
+   "date": "2026-10-24",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-25T02:15Z"
@@ -7394,7 +7394,7 @@
    "conference": true,
    "venue": "Robert W. Plaster Stadium",
    "city": "Springfield",
-   "date": "2026-10-28",
+   "date": "2026-10-27",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-28T00:00Z"
@@ -7420,7 +7420,7 @@
    "conference": true,
    "venue": "Aggie Memorial Stadium",
    "city": "Las Cruces",
-   "date": "2026-10-29",
+   "date": "2026-10-28",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-29T00:00Z"
@@ -7836,7 +7836,7 @@
    "conference": true,
    "venue": "Hornet Stadium",
    "city": "Sacramento",
-   "date": "2026-10-31",
+   "date": "2026-10-30",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-10-31T02:30Z"
@@ -8031,7 +8031,7 @@
    "conference": true,
    "venue": "Albertsons Stadium",
    "city": "Boise",
-   "date": "2026-11-01",
+   "date": "2026-10-31",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-01T02:00Z"
@@ -8044,7 +8044,7 @@
    "conference": true,
    "venue": "Valley Children's Stadium",
    "city": "Fresno",
-   "date": "2026-11-01",
+   "date": "2026-10-31",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-01T03:00Z"
@@ -8057,7 +8057,7 @@
    "conference": true,
    "venue": "Simmons Bank Liberty Stadium",
    "city": "Memphis",
-   "date": "2026-11-01",
+   "date": "2026-10-31",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-01T00:00Z"
@@ -8070,7 +8070,7 @@
    "conference": true,
    "venue": "Memorial Stadium (Lincoln, NE)",
    "city": "Lincoln",
-   "date": "2026-11-01",
+   "date": "2026-10-31",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-01T00:00Z"
@@ -8083,7 +8083,7 @@
    "conference": true,
    "venue": "Allegiant Stadium",
    "city": "Las Vegas",
-   "date": "2026-11-01",
+   "date": "2026-10-31",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-01T02:30Z"
@@ -8096,7 +8096,7 @@
    "conference": true,
    "venue": "InfoCision Stadium",
    "city": "Akron",
-   "date": "2026-11-04",
+   "date": "2026-11-03",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-04T00:00Z"
@@ -8109,7 +8109,7 @@
    "conference": true,
    "venue": "Yager Stadium",
    "city": "Oxford",
-   "date": "2026-11-04",
+   "date": "2026-11-03",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-04T01:00Z"
@@ -8122,7 +8122,7 @@
    "conference": true,
    "venue": "Ford Field",
    "city": "Detroit",
-   "date": "2026-11-05",
+   "date": "2026-11-04",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-05T00:30Z"
@@ -8135,7 +8135,7 @@
    "conference": true,
    "venue": "Hornet Stadium",
    "city": "Sacramento",
-   "date": "2026-11-05",
+   "date": "2026-11-04",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-05T00:00Z"
@@ -8148,7 +8148,7 @@
    "conference": true,
    "venue": "Warren McGuirk Alumni Stadium",
    "city": "Amherst",
-   "date": "2026-11-05",
+   "date": "2026-11-04",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-05T00:00Z"
@@ -8161,7 +8161,7 @@
    "conference": true,
    "venue": "Flagler Credit Union Stadium",
    "city": "Boca Raton",
-   "date": "2026-11-06",
+   "date": "2026-11-05",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-06T00:30Z"
@@ -8174,7 +8174,7 @@
    "conference": true,
    "venue": "M. M. Roberts Stadium",
    "city": "Hattiesburg",
-   "date": "2026-11-06",
+   "date": "2026-11-05",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-06T01:00Z"
@@ -8200,7 +8200,7 @@
    "conference": true,
    "venue": "Casino Del Sol Stadium",
    "city": "Tucson",
-   "date": "2026-11-07",
+   "date": "2026-11-06",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-07T03:15Z"
@@ -8291,7 +8291,7 @@
    "conference": true,
    "venue": "Dowdy-Ficklen Stadium",
    "city": "Greenville",
-   "date": "2026-11-07",
+   "date": "2026-11-06",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-07T00:30Z"
@@ -8343,7 +8343,7 @@
    "conference": true,
    "venue": "Gies Memorial Stadium",
    "city": "Champaign",
-   "date": "2026-11-07",
+   "date": "2026-11-06",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-07T01:00Z"
@@ -8499,7 +8499,7 @@
    "conference": true,
    "venue": "Mackay Stadium",
    "city": "Reno",
-   "date": "2026-11-07",
+   "date": "2026-11-06",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-07T02:00Z"
@@ -8564,7 +8564,7 @@
    "conference": true,
    "venue": "Gerald J. Ford Stadium",
    "city": "Dallas",
-   "date": "2026-11-07",
+   "date": "2026-11-06",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-07T00:00Z"
@@ -8720,7 +8720,7 @@
    "conference": true,
    "venue": "Mountain America Stadium",
    "city": "Tempe",
-   "date": "2026-11-08",
+   "date": "2026-11-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-08T00:30Z"
@@ -8733,7 +8733,7 @@
    "conference": false,
    "venue": "Michie Stadium",
    "city": "West Point",
-   "date": "2026-11-08",
+   "date": "2026-11-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-08T00:30Z"
@@ -8746,7 +8746,7 @@
    "conference": true,
    "venue": "Ben Hill Griffin Stadium",
    "city": "Gainesville",
-   "date": "2026-11-08",
+   "date": "2026-11-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-08T00:45Z"
@@ -8759,7 +8759,7 @@
    "conference": true,
    "venue": "Bobby Dodd Stadium",
    "city": "Atlanta",
-   "date": "2026-11-08",
+   "date": "2026-11-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-08T00:30Z"
@@ -8772,7 +8772,7 @@
    "conference": true,
    "venue": "AmFirst Stadium",
    "city": "Jacksonville",
-   "date": "2026-11-08",
+   "date": "2026-11-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-08T00:00Z"
@@ -8785,7 +8785,7 @@
    "conference": true,
    "venue": "Michigan Stadium",
    "city": "Ann Arbor",
-   "date": "2026-11-08",
+   "date": "2026-11-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-08T00:30Z"
@@ -8798,7 +8798,7 @@
    "conference": true,
    "venue": "Aggie Memorial Stadium",
    "city": "Las Cruces",
-   "date": "2026-11-08",
+   "date": "2026-11-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-08T01:00Z"
@@ -8811,7 +8811,7 @@
    "conference": true,
    "venue": "Ryan Field",
    "city": "Evanston",
-   "date": "2026-11-08",
+   "date": "2026-11-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-08T00:30Z"
@@ -8824,7 +8824,7 @@
    "conference": false,
    "venue": "Notre Dame Stadium",
    "city": "Notre Dame",
-   "date": "2026-11-08",
+   "date": "2026-11-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-08T00:30Z"
@@ -8837,7 +8837,7 @@
    "conference": true,
    "venue": "Vaught-Hemingway Stadium",
    "city": "Oxford",
-   "date": "2026-11-08",
+   "date": "2026-11-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-08T00:30Z"
@@ -8850,7 +8850,7 @@
    "conference": true,
    "venue": "Reser Stadium",
    "city": "Corvallis",
-   "date": "2026-11-08",
+   "date": "2026-11-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-08T03:30Z"
@@ -8863,7 +8863,7 @@
    "conference": true,
    "venue": "Galaxy Stadium",
    "city": "Lubbock",
-   "date": "2026-11-08",
+   "date": "2026-11-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-08T02:30Z"
@@ -8876,7 +8876,7 @@
    "conference": true,
    "venue": "Allegiant Stadium",
    "city": "Las Vegas",
-   "date": "2026-11-08",
+   "date": "2026-11-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-08T03:30Z"
@@ -8889,7 +8889,7 @@
    "conference": true,
    "venue": "Maverik Stadium",
    "city": "Logan",
-   "date": "2026-11-08",
+   "date": "2026-11-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-08T02:30Z"
@@ -8902,7 +8902,7 @@
    "conference": true,
    "venue": "Sun Bowl",
    "city": "El Paso",
-   "date": "2026-11-08",
+   "date": "2026-11-07",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-08T02:30Z"
@@ -8915,7 +8915,7 @@
    "conference": true,
    "venue": "InfoCision Stadium",
    "city": "Akron",
-   "date": "2026-11-11",
+   "date": "2026-11-10",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-11T00:00Z"
@@ -8928,7 +8928,7 @@
    "conference": true,
    "venue": "Doyt L. Perry Stadium",
    "city": "Bowling Green",
-   "date": "2026-11-11",
+   "date": "2026-11-10",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-11T00:00Z"
@@ -8941,7 +8941,7 @@
    "conference": true,
    "venue": "Yager Stadium",
    "city": "Oxford",
-   "date": "2026-11-11",
+   "date": "2026-11-10",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-11T01:00Z"
@@ -8954,7 +8954,7 @@
    "conference": true,
    "venue": "Scheumann Stadium",
    "city": "Muncie",
-   "date": "2026-11-12",
+   "date": "2026-11-11",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-12T00:30Z"
@@ -8967,7 +8967,7 @@
    "conference": true,
    "venue": "Kelly/Shorts Stadium",
    "city": "Mount Pleasant",
-   "date": "2026-11-12",
+   "date": "2026-11-11",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-12T00:30Z"
@@ -8980,7 +8980,7 @@
    "conference": true,
    "venue": "Glass Bowl",
    "city": "Toledo",
-   "date": "2026-11-12",
+   "date": "2026-11-11",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-12T00:30Z"
@@ -8993,7 +8993,7 @@
    "conference": true,
    "venue": "Raymond James Stadium",
    "city": "Tampa",
-   "date": "2026-11-13",
+   "date": "2026-11-12",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-13T01:00Z"
@@ -9006,7 +9006,7 @@
    "conference": true,
    "venue": "Malone Stadium",
    "city": "Monroe",
-   "date": "2026-11-13",
+   "date": "2026-11-12",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-13T02:00Z"
@@ -9071,7 +9071,7 @@
    "conference": true,
    "venue": "Folsom Field",
    "city": "Boulder",
-   "date": "2026-11-14",
+   "date": "2026-11-13",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-14T03:15Z"
@@ -9331,7 +9331,7 @@
    "conference": true,
    "venue": "Acrisure Stadium",
    "city": "Pittsburgh",
-   "date": "2026-11-14",
+   "date": "2026-11-13",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-14T00:00Z"
@@ -9461,7 +9461,7 @@
    "conference": true,
    "venue": "Rose Bowl",
    "city": "Pasadena",
-   "date": "2026-11-14",
+   "date": "2026-11-13",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-14T02:00Z"
@@ -9539,7 +9539,7 @@
    "conference": true,
    "venue": "Falcon Stadium",
    "city": "USAF Academy",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T00:00Z"
@@ -9552,7 +9552,7 @@
    "conference": true,
    "venue": "Casino Del Sol Stadium",
    "city": "Tucson",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T03:30Z"
@@ -9565,7 +9565,7 @@
    "conference": true,
    "venue": "Donald W. Reynolds Razorback Stadium",
    "city": "Fayetteville",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T00:45Z"
@@ -9578,7 +9578,7 @@
    "conference": true,
    "venue": "LaVell Edwards Stadium",
    "city": "Provo",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T00:00Z"
@@ -9591,7 +9591,7 @@
    "conference": true,
    "venue": "Clarence T.C. Ching Athletics Complex",
    "city": "Honolulu",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T04:00Z"
@@ -9604,7 +9604,7 @@
    "conference": true,
    "venue": "Kinnick Stadium",
    "city": "Iowa City",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T00:30Z"
@@ -9617,7 +9617,7 @@
    "conference": true,
    "venue": "Tiger Stadium (LA)",
    "city": "Baton Rouge",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T00:30Z"
@@ -9630,7 +9630,7 @@
    "conference": true,
    "venue": "University Stadium (NM)",
    "city": "Albuquerque",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T00:30Z"
@@ -9643,7 +9643,7 @@
    "conference": true,
    "venue": "Kenan Stadium",
    "city": "Chapel Hill",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T00:00Z"
@@ -9669,7 +9669,7 @@
    "conference": true,
    "venue": "Boone Pickens Stadium",
    "city": "Stillwater",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T02:30Z"
@@ -9682,7 +9682,7 @@
    "conference": true,
    "venue": "Beaver Stadium",
    "city": "University Park",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T00:00Z"
@@ -9695,7 +9695,7 @@
    "conference": true,
    "venue": "Snapdragon Stadium",
    "city": "San Diego",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T02:30Z"
@@ -9708,7 +9708,7 @@
    "conference": true,
    "venue": "Hancock Whitney Stadium",
    "city": "Mobile",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T00:00Z"
@@ -9721,7 +9721,7 @@
    "conference": true,
    "venue": "H. A. Chapman Stadium",
    "city": "Tulsa",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T00:15Z"
@@ -9734,7 +9734,7 @@
    "conference": true,
    "venue": "Sun Bowl",
    "city": "El Paso",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T03:00Z"
@@ -9747,7 +9747,7 @@
    "conference": true,
    "venue": "Alamodome",
    "city": "San Antonio",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T02:00Z"
@@ -9760,7 +9760,7 @@
    "conference": true,
    "venue": "Lane Stadium",
    "city": "Blacksburg",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T00:30Z"
@@ -9773,7 +9773,7 @@
    "conference": true,
    "venue": "Martin Stadium",
    "city": "Pullman",
-   "date": "2026-11-15",
+   "date": "2026-11-14",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-15T03:45Z"
@@ -9799,7 +9799,7 @@
    "conference": true,
    "venue": "Zoeller Field at Dix Stadium",
    "city": "Kent",
-   "date": "2026-11-18",
+   "date": "2026-11-17",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-18T00:00Z"
@@ -9812,7 +9812,7 @@
    "conference": true,
    "venue": "Peden Stadium",
    "city": "Athens",
-   "date": "2026-11-18",
+   "date": "2026-11-17",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-18T00:00Z"
@@ -9825,7 +9825,7 @@
    "conference": true,
    "venue": "Broadview Stadium",
    "city": "Buffalo",
-   "date": "2026-11-19",
+   "date": "2026-11-18",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-19T00:30Z"
@@ -9838,7 +9838,7 @@
    "conference": true,
    "venue": "Warren McGuirk Alumni Stadium",
    "city": "Amherst",
-   "date": "2026-11-19",
+   "date": "2026-11-18",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-19T00:00Z"
@@ -9851,7 +9851,7 @@
    "conference": true,
    "venue": "Lincoln Financial Field",
    "city": "Philadelphia",
-   "date": "2026-11-20",
+   "date": "2026-11-19",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-20T00:30Z"
@@ -9877,7 +9877,7 @@
    "conference": true,
    "venue": "Falcon Stadium",
    "city": "USAF Academy",
-   "date": "2026-11-21",
+   "date": "2026-11-20",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-21T01:00Z"
@@ -9981,7 +9981,7 @@
    "conference": true,
    "venue": "Wallace Wade Stadium",
    "city": "Durham",
-   "date": "2026-11-21",
+   "date": "2026-11-20",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-21T00:30Z"
@@ -10150,7 +10150,7 @@
    "conference": true,
    "venue": "Spartan Stadium",
    "city": "East Lansing",
-   "date": "2026-11-21",
+   "date": "2026-11-20",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-21T01:00Z"
@@ -10358,7 +10358,7 @@
    "conference": true,
    "venue": "Glass Bowl",
    "city": "Toledo",
-   "date": "2026-11-21",
+   "date": "2026-11-20",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-21T00:30Z"
@@ -10475,7 +10475,7 @@
    "conference": true,
    "venue": "War Memorial Stadium",
    "city": "Laramie",
-   "date": "2026-11-21",
+   "date": "2026-11-20",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-21T02:00Z"
@@ -10488,7 +10488,7 @@
    "conference": true,
    "venue": "Mountain America Stadium",
    "city": "Tempe",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T03:30Z"
@@ -10501,7 +10501,7 @@
    "conference": true,
    "venue": "Albertsons Stadium",
    "city": "Boise",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T02:30Z"
@@ -10514,7 +10514,7 @@
    "conference": true,
    "venue": "California Memorial Stadium",
    "city": "Berkeley",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T00:30Z"
@@ -10527,7 +10527,7 @@
    "conference": true,
    "venue": "Valley Children's Stadium",
    "city": "Fresno",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T00:30Z"
@@ -10540,7 +10540,7 @@
    "conference": true,
    "venue": "Bill Snyder Family Stadium",
    "city": "Manhattan",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T00:00Z"
@@ -10553,7 +10553,7 @@
    "conference": true,
    "venue": "Joe Aillet Stadium",
    "city": "Ruston",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T00:00Z"
@@ -10566,7 +10566,7 @@
    "conference": true,
    "venue": "L&N Federal Credit Union Stadium",
    "city": "Louisville",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T00:30Z"
@@ -10579,7 +10579,7 @@
    "conference": true,
    "venue": "Hard Rock Stadium",
    "city": "Miami Gardens",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T00:00Z"
@@ -10592,7 +10592,7 @@
    "conference": true,
    "venue": "Memorial Stadium",
    "city": "Columbia",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T00:30Z"
@@ -10605,7 +10605,7 @@
    "conference": true,
    "venue": "Mackay Stadium",
    "city": "Reno",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T03:30Z"
@@ -10618,7 +10618,7 @@
    "conference": false,
    "venue": "Notre Dame Stadium",
    "city": "Notre Dame",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T00:30Z"
@@ -10631,7 +10631,7 @@
    "conference": true,
    "venue": "Reser Stadium",
    "city": "Corvallis",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T03:30Z"
@@ -10644,7 +10644,7 @@
    "conference": true,
    "venue": "CEFCU Stadium",
    "city": "San Jose",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T00:00Z"
@@ -10657,7 +10657,7 @@
    "conference": true,
    "venue": "Williams-Brice Stadium",
    "city": "Columbia",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T00:30Z"
@@ -10670,7 +10670,7 @@
    "conference": true,
    "venue": "Amon G. Carter Stadium",
    "city": "Fort Worth",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T02:00Z"
@@ -10683,7 +10683,7 @@
    "conference": true,
    "venue": "Protective Stadium",
    "city": "Birmingham",
-   "date": "2026-11-22",
+   "date": "2026-11-21",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-22T01:00Z"
@@ -10696,7 +10696,7 @@
    "conference": true,
    "venue": "Rynearson Stadium",
    "city": "Ypsilanti",
-   "date": "2026-11-25",
+   "date": "2026-11-24",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-25T00:00Z"
@@ -10709,7 +10709,7 @@
    "conference": true,
    "venue": "Waldo Stadium",
    "city": "Kalamazoo",
-   "date": "2026-11-25",
+   "date": "2026-11-24",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-25T00:00Z"
@@ -10839,7 +10839,7 @@
    "conference": true,
    "venue": "Galaxy Stadium",
    "city": "Lubbock",
-   "date": "2026-11-27",
+   "date": "2026-11-26",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-27T01:00Z"
@@ -11320,7 +11320,7 @@
    "conference": true,
    "venue": "Kyle Field",
    "city": "College Station",
-   "date": "2026-11-28",
+   "date": "2026-11-27",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-28T00:30Z"
@@ -11359,7 +11359,7 @@
    "conference": true,
    "venue": "Rice-Eccles Stadium",
    "city": "Salt Lake City",
-   "date": "2026-11-28",
+   "date": "2026-11-27",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-28T02:00Z"
@@ -11424,7 +11424,7 @@
    "conference": true,
    "venue": "Camp Randall Stadium",
    "city": "Madison",
-   "date": "2026-11-28",
+   "date": "2026-11-27",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-28T00:30Z"
@@ -11450,7 +11450,7 @@
    "conference": true,
    "venue": "Bryant-Denny Stadium",
    "city": "Tuscaloosa",
-   "date": "2026-11-29",
+   "date": "2026-11-28",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-29T00:30Z"
@@ -11463,7 +11463,7 @@
    "conference": true,
    "venue": "Casino Del Sol Stadium",
    "city": "Tucson",
-   "date": "2026-11-29",
+   "date": "2026-11-28",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-29T02:00Z"
@@ -11476,7 +11476,7 @@
    "conference": true,
    "venue": "California Memorial Stadium",
    "city": "Berkeley",
-   "date": "2026-11-29",
+   "date": "2026-11-28",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-29T00:30Z"
@@ -11489,7 +11489,7 @@
    "conference": true,
    "venue": "Valley Children's Stadium",
    "city": "Fresno",
-   "date": "2026-11-29",
+   "date": "2026-11-28",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-29T03:00Z"
@@ -11502,7 +11502,7 @@
    "conference": false,
    "venue": "Clarence T.C. Ching Athletics Complex",
    "city": "Honolulu",
-   "date": "2026-11-29",
+   "date": "2026-11-28",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-29T04:00Z"
@@ -11515,7 +11515,7 @@
    "conference": true,
    "venue": "TDECU Stadium",
    "city": "Houston",
-   "date": "2026-11-29",
+   "date": "2026-11-28",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-29T02:30Z"
@@ -11528,7 +11528,7 @@
    "conference": true,
    "venue": "Memorial Stadium (Bloomington, IN)",
    "city": "Bloomington",
-   "date": "2026-11-29",
+   "date": "2026-11-28",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-29T00:00Z"
@@ -11541,7 +11541,7 @@
    "conference": true,
    "venue": "Autzen Stadium",
    "city": "Eugene",
-   "date": "2026-11-29",
+   "date": "2026-11-28",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-29T00:30Z"
@@ -11554,7 +11554,7 @@
    "conference": true,
    "venue": "Allegiant Stadium",
    "city": "Las Vegas",
-   "date": "2026-11-29",
+   "date": "2026-11-28",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-29T02:00Z"
@@ -11567,7 +11567,7 @@
    "conference": true,
    "venue": "Maverik Stadium",
    "city": "Logan",
-   "date": "2026-11-29",
+   "date": "2026-11-28",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-29T02:30Z"
@@ -11580,7 +11580,7 @@
    "conference": true,
    "venue": "FirstBank Stadium",
    "city": "Nashville",
-   "date": "2026-11-29",
+   "date": "2026-11-28",
    "label": "",
    "fcsName": "",
    "kickoff": "2026-11-29T00:00Z"
@@ -11618,28 +11618,28 @@
    "conference": "Big Ten",
    "venue": "Lucas Oil Stadium",
    "city": "Indianapolis",
-   "date": "2026-12-06",
+   "date": "2026-12-05",
    "neutral": true
   },
   {
    "conference": "Big 12",
    "venue": "AT&T Stadium",
    "city": "Arlington",
-   "date": "2026-12-05",
+   "date": "2026-12-04",
    "neutral": true
   },
   {
    "conference": "Pac-12",
    "venue": "Albertsons Stadium",
    "city": "Boise",
-   "date": "2026-12-05",
+   "date": "2026-12-04",
    "neutral": false
   },
   {
    "conference": "Mountain West",
    "venue": "University Stadium (NM)",
    "city": "Albuquerque",
-   "date": "2026-12-05",
+   "date": "2026-12-04",
    "neutral": false
   },
   {
@@ -11653,14 +11653,14 @@
    "conference": "Sun Belt",
    "venue": "Allen E. Paulson Stadium",
    "city": "Statesboro",
-   "date": "2026-12-05",
+   "date": "2026-12-04",
    "neutral": false
   },
   {
    "conference": "American",
    "venue": "Alamodome",
    "city": "San Antonio",
-   "date": "2026-12-06",
+   "date": "2026-12-05",
    "neutral": false
   },
   {

@@ -103,7 +103,9 @@ object RosterGen {
             val ordered = group.sortedByDescending { classWeight(it.year) + it.bonus + rng.nextInt(-3, 4) }
             val starters = startersAt(pos)
             ordered.forEachIndexed { depth, pr ->
-                val drop = if (depth < starters) 0 else ((5 + (depth - starters) * 2.2) * depthScale(talent)).toInt().coerceAtMost(28)
+                // An elite program's near-starter depth is its young blue-chips; an upperclassman still on the bench is a backup for a reason.
+                val scale = depthScale(talent).let { if (it < 1.0 && pr.year > ClassYear.SO) 1.0 else it }
+                val drop = if (depth < starters) 0 else ((5 + (depth - starters) * 2.2) * scale).toInt().coerceAtMost(28)
                 // One in eight starters is a genuine star for his team.
                 val star = if (depth < starters && rng.nextInt(8) == 0) rng.nextInt(3, 8) else 0
                 val t = (talent - drop + star + rng.nextInt(-4, 5)).coerceIn(30, 97)
@@ -118,8 +120,8 @@ object RosterGen {
 
     /**
      * How far a team's backups sit below its starters, by the team's talent level: an elite program's two-deep is
-     * full of four- and five-star recruits nearly as good as the starters (so losing juniors to the NFL draft doesn't
-     * empty the lineup), while a weak program's backups are a big step down. Without it the best teams sagged for
+     * full of young four- and five-star recruits nearly as good as the starters (so losing juniors to the NFL draft
+     * doesn't empty the lineup), while a weak program's backups are a big step down. Without it the best teams sagged for
      * three seasons after the career started while the weakest crept up, squeezing the country toward the middle.
      */
     fun depthScale(talent: Int): Double = (1.0 - (talent - 74) * 0.03).coerceIn(0.5, 1.4)

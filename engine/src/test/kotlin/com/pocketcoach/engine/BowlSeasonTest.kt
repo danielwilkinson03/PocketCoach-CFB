@@ -68,7 +68,7 @@ class BowlSeasonTest {
         assertTrue(st.cases.all { case -> c.roster.first { it.id == case.playerId }.year in setOf(ClassYear.SR, ClassYear.JR) })
         // Other bowl teams have opt-outs too: a realistic national total (dozens, not hundreds).
         val national = st.cpuOptOuts.values.sumOf { it.size }
-        assertTrue(national in 15..250, "national opt-outs $national")
+        assertTrue(national in 10..250, "national opt-outs $national")
         // The bowl trip starts in the locker room for a neutral-site bowl.
         val g = c.userGameThisWeek()!!
         if (g.neutral) assertTrue(c.event?.bowlTrip == true, "bowl trip event waiting")

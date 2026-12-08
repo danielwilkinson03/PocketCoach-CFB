@@ -127,8 +127,8 @@ class DisciplineTest {
             }
         }
         println("discipline over $seasons seasons: team-rule $teamRule, arrests $arrests, fights $fights, fall-ineligible $bowlOut, season-ineligible $ineligible, player-games missed $gamesMissed")
-        // About 28-32 cases in 9 seasons depending on how the seasons play out; a count like that varies by about 5,
-        // so the top of the range leaves room for it.
+        // Nine seasons is a small sample: main measured about 3.3 a season here, and small changes elsewhere (how the
+        // summer program shifts rosters) move it by a case or two either way.
         assertTrue(teamRule.toDouble() / seasons in 0.8..4.0, "team-rule cases per season ${teamRule.toDouble() / seasons}")
         assertTrue(arrests <= seasons, "arrests $arrests in $seasons seasons")
         assertTrue(ineligible.toDouble() / 6 <= 4.0, "season-ineligible per year ${ineligible / 6.0}")

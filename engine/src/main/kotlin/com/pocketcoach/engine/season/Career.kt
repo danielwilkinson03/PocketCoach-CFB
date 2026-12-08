@@ -23,7 +23,7 @@ enum class SeasonPhase { REGULAR, CONF_CHAMP, POSTSEASON, REVIEW, OFFSEASON }
 
 /** Offseason calendar after the season review: portal (keep, then 3 days), signing day, spring practice. */
 @Serializable
-enum class OffseasonStep(val label: String) { NONE("Season"), PORTAL_KEEP("Keep your players"), PORTAL("Transfer portal"), SIGNING("Signing Day"), SPRING("Spring practice"), DRAFT("NFL Draft") }
+enum class OffseasonStep(val label: String) { NONE("Season"), PORTAL_KEEP("Keep your players"), PORTAL("Transfer portal"), SIGNING("Signing Day"), SPRING("Spring practice"), DRAFT("NFL Draft"), SUMMER("Summer conditioning") }
 
 @Serializable
 enum class Intensity(val label: String, val load: Int, val dev: Int, val injury: Double) {
@@ -314,7 +314,9 @@ class Career(
     var payroll: PayrollState = PayrollState(),
     /** Post-game report cards: grades for both sidelines' coaches and your key calls (save version 35+). */
     var grades: GradeBook = GradeBook(),
-    /** This offseason's spring game and its position battles (save version 36+); last spring's winners start next season. */
+    /** Summer strength and conditioning plan per position group and last summer's results (save version 36+). */
+    var summer: SummerState = SummerState(),
+    /** This offseason's spring game and its position battles (save version 37+); last spring's winners start next season. */
     var spring: SpringGameState? = null,
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -329,7 +331,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 36
+        const val CURRENT_SAVE_VERSION = 37
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

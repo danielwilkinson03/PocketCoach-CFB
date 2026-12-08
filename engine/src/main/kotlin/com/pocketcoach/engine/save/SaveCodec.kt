@@ -99,7 +99,9 @@ object SaveCodec {
         { it },
         // 27 -> 28: veteran mentors for freshmen. "mentorPicks" starts empty, so the staff pairs every freshman.
         { it },
-        // 28 -> 29: revenue sharing (Career.payroll; Prospect.userRev). Both default to empty/zero; the staff split
+        // 28 -> 29: fan reactions feed and fan mood meter ("fans" starts at a neutral mood with an empty feed).
+        { it },
+        // 29 -> 30: revenue sharing (Career.payroll; Prospect.userRev). Both default to empty/zero; the staff split
         // the school's budget across the roster the first time the save is used.
         { it },
     )

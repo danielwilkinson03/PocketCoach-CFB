@@ -107,6 +107,7 @@ object SeasonEngine {
         Captains.holdVote(c)
         News.seasonStart(c)
         Atmosphere.announce(c)
+        Fans.seasonStart(c)
         Media.mediaDays(c)
         RivalryWeek.weekStart(c)
         c.news.add(0, "${c.season} season begins. ${c.userTeam.school} is ${rankText(c, c.userTeamId)} in the preseason poll.")
@@ -298,6 +299,7 @@ object SeasonEngine {
         c.hotSeat = (c.hotSeat + Goals.hotSeatAfterGame(c, won, us, them, preChance, prePf, prePa)).coerceIn(0, 100)
         val media = Media.context(c, game, sim)
         Media.afterGame(c, media)
+        Fans.afterGame(c, game, media, preChance)
         // Rivalry games matter more to fans, boosters and the locker room.
         if (game.rivalry.isNotEmpty() || Rivalries.series(c, game.homeId, game.awayId)?.trophy?.isNotEmpty() == true) {
             // Your hate-week approach makes the swing bigger (embrace the hate) or softer (business as usual).
@@ -380,6 +382,7 @@ object SeasonEngine {
                 }
             }
         }
+        Fans.weekEnd(c)
         c.week++
         c.prep = WeekPrep(practice = c.prep.practice, focus = c.prep.focus)
         WeekPlanner.maybeEvent(c, rng)
@@ -510,7 +513,6 @@ object SeasonEngine {
         if (missedMajority) c.missedGoalSeasons++ else c.missedGoalSeasons = 0
         c.hotSeat = (c.hotSeat + Goals.hotSeatAtSeasonEnd(c, met, total)).coerceIn(0, 100)
         val us = c.userSeason
-        c.fired = Goals.firedAtSeasonEnd(c)
         val finish = when {
             c.champion == c.userTeamId -> "National champion"
             c.userTeamId in c.playoffSeeds -> "Playoff (seed ${c.playoffSeeds.indexOf(c.userTeamId) + 1})"
@@ -518,6 +520,8 @@ object SeasonEngine {
             us.wins >= 6 -> "Bowl team"
             else -> "No postseason"
         }
+        Fans.seasonEnd(c, finish)
+        c.fired = Goals.firedAtSeasonEnd(c)
         // Reputation follows your resume (graded seasons), not a running total.
         val grade = Reputation.seasonGrade(c, met, total)
         val before = c.reputation
@@ -602,6 +606,7 @@ object SeasonEngine {
                 st.boosters.clear()
             }
             Pros.changedSchool(c, oldTeam)
+            Fans.newJob(c, oldTeam)
             c.news.add(0, "You are the new ${c.role.longLabel} at ${info.school} (leaving ${c.info(oldTeam).school}).")
         }
         c.fired = false
@@ -637,6 +642,7 @@ object SeasonEngine {
                     if (st.staffHandlesRecruiting) portalStaffWork(c)
                     Recruiting.portalNextRound(c).forEach { c.news.add(0, it) }
                 }
+                Fans.recruitPosts(c)
                 c.offseasonStep = OffseasonStep.SIGNING
             }
             OffseasonStep.SIGNING -> {
@@ -647,6 +653,7 @@ object SeasonEngine {
                     c.news.add(0, "${c.info(id).school} signed the $place class in the country (${prog.signeeStars.count { it >= 4 }} four- and five-star recruits).")
                 }
                 c.news.add(0, "Signing Day: your class has ${plural(Recruiting.incoming(c).count { !it.transfer }, "recruit")} (No. ${Recruiting.classRank(c)} nationally); ${signed.size} signed today.")
+                Fans.recruitPosts(c)
                 c.offseasonStep = OffseasonStep.SPRING
             }
             OffseasonStep.SPRING -> {

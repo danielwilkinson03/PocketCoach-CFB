@@ -97,7 +97,9 @@ object SaveCodec {
         // 26 -> 27: the playoff selection committee's weekly rankings ("committee" starts empty; a season in progress
         // gets its first committee ranking at the next release week, and the playoff is picked from the final one).
         { it },
-        // 27 -> 28: in-game rotation by position group ("rotation" starts empty: every group uses the staff's default).
+        // 27 -> 28: veteran mentors for freshmen. "mentorPicks" starts empty, so the staff pairs every freshman.
+        { it },
+        // 28 -> 29: in-game rotation by position group ("rotation" starts empty: every group uses the staff's default).
         { it },
     )
 

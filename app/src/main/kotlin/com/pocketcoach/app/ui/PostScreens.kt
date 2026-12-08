@@ -74,6 +74,18 @@ fun PostGameScreen(vm: AppViewModel) {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
                 if (hg != null) RealOutcomeCard(vm.pack, hg, userWon, vm.gameGrades)
                 else if (vm.exhibition != null) GradesCard(vm.gameGrades)
+                else vm.career?.let { c ->
+                    // The report card: coach grades right away, key calls graded in the background.
+                    androidx.compose.runtime.LaunchedEffect(sim) { vm.startKeyCallGrading() }
+                    val calls = vm.keyCalls
+                    val report = remember(sim, calls) { com.pocketcoach.engine.season.GameGrades.preview(c, sim, calls ?: emptyList()) }
+                    if (report != null) {
+                        ReportCard(c, report, if (calls == null) vm.keyCallProgress else null,
+                            canReplay = { idx -> sim.plays.getOrNull(idx)?.canReplay == true },
+                            onReplay = { idx -> sim.plays.getOrNull(idx)?.let { replay = it } })
+                        Gap(6.dp)
+                    }
+                }
                 val hl = sim.highlights(5)
                 if (hl.isNotEmpty()) {
                     SectionLabel("Game highlights")

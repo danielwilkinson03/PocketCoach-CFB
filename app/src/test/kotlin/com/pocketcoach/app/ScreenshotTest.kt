@@ -1,6 +1,7 @@
 package com.pocketcoach.app
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -504,6 +505,38 @@ class ScreenshotTest {
         val item = com.pocketcoach.app.ui.replayItemOf(r, g, null, 1L)!!
         paparazzi.snapshot {
             PocketCoachTheme { com.pocketcoach.app.ui.ReplayViewer(item, starred = false, onStar = {}, onClose = {}, handleBack = false) }
+        }
+    }
+
+    /** The post-game report card: coach grades and graded key calls, from a real game. */
+    @Test
+    fun reportCard() {
+        val pack = DataPackLoader.load()
+        val c = com.pocketcoach.engine.season.SeasonEngine.newCareer(pack, com.pocketcoach.engine.season.CareerMode.PICK_ANY, "kansas",
+            com.pocketcoach.engine.model.Role.HC, com.pocketcoach.engine.season.Difficulty.NORMAL, 21L)
+        while (c.userGameThisWeek() == null) com.pocketcoach.engine.season.SeasonEngine.endWeek(c)
+        com.pocketcoach.engine.season.SeasonEngine.prepareForGame(c)
+        val sim = GameSim(com.pocketcoach.engine.season.SeasonEngine.gameSetup(c, PlayMode.QUICK_SIM, true, true).copy(seed = 502L))
+        sim.simToEnd()
+        val calls = com.pocketcoach.engine.season.GameGrades.gradeKeyCalls(sim, sims = 12)
+        val report = com.pocketcoach.engine.season.GameGrades.preview(c, sim, calls)!!
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                androidx.compose.runtime.CompositionLocalProvider(com.pocketcoach.app.ui.LocalStudio provides true) {
+                    Column(Modifier.fillMaxSize().background(com.pocketcoach.app.ui.Fo.Navy).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(14.dp)) {
+                        com.pocketcoach.app.ui.ReportCard(c, report, canReplay = { true })
+                    }
+                }
+            }
+        }
+        paparazzi.snapshot(name = "grading") {
+            PocketCoachTheme {
+                androidx.compose.runtime.CompositionLocalProvider(com.pocketcoach.app.ui.LocalStudio provides true) {
+                    Column(Modifier.fillMaxSize().background(com.pocketcoach.app.ui.Fo.Navy).padding(14.dp)) {
+                        com.pocketcoach.app.ui.ReportCard(c, report, progress = 3 to 8)
+                    }
+                }
+            }
         }
     }
 }

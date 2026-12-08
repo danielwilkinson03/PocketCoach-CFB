@@ -401,9 +401,11 @@ strategies and play styles to be adjustable at half. All of it lives in
   user isn't calling that side; aggressive and ball control also move 4th-down
   boldness. The staff preselects a suggestion from the first half.
 - **Computer coaches adjust too**: fiery when down a touchdown or more with a
-  locker room that listens, otherwise calm or a fix; pass first when down 14+,
-  ball control when up 17+; stop the run or take away the pass when that is
-  what hurt them.
+  locker room that listens, otherwise calm or a fix; pass first when down 14+;
+  stop the run or take away the pass when that is what hurt them. A computer
+  team that leads stays balanced (its normal late-game clock sense already
+  runs clock): leaders also going ball control and bend-don't-break handed
+  trailing teams too many comebacks and threw off the live win-chance chart.
 - Claude's calibration, not yet confirmed by Daniel.
 
 ## How computer coaches decide (built, December 2026)

@@ -104,15 +104,13 @@ object Halftime {
     /** The computer staff's second-half offense: chase points when behind, shorten the game when ahead. */
     fun aiOffStyle(diff: Int): OffStyle = when {
         diff <= -14 -> OffStyle.PASS_FIRST
-        diff >= 17 -> OffStyle.BALL_CONTROL
-        else -> OffStyle.BALANCED
+        else -> OffStyle.BALANCED // a team ahead already runs clock through its normal late-game sense
     }
 
     /** The computer staff's second-half defense: take away what hurt them in the first half. */
     fun aiDefStyle(diff: Int, oppStats: TeamStats): DefStyle = when {
         oppStats.rushYds >= 140 && oppStats.rushYds > oppStats.passYds -> DefStyle.STOP_THE_RUN
         oppStats.passYds >= 200 && oppStats.passYds > oppStats.rushYds * 2 -> DefStyle.TAKE_AWAY_PASS
-        diff >= 17 -> DefStyle.BEND_DONT_BREAK
         else -> DefStyle.BALANCED
     }
 

@@ -339,13 +339,14 @@ private fun NewsPanel(c: Career, act: HubActions) {
 
 private val extraTodos = setOf(
     com.pocketcoach.engine.season.TodoTarget.RECRUITING, com.pocketcoach.engine.season.TodoTarget.PRESS,
-    com.pocketcoach.engine.season.TodoTarget.STORYLINES, com.pocketcoach.engine.season.TodoTarget.RIVALRY,
+    com.pocketcoach.engine.season.TodoTarget.STORYLINES, com.pocketcoach.engine.season.TodoTarget.RIVALRY, com.pocketcoach.engine.season.TodoTarget.ATHLETIC_DIRECTOR,
 )
 
 private fun todoTarget(t: com.pocketcoach.engine.season.TodoTarget): Screen = when (t) {
     com.pocketcoach.engine.season.TodoTarget.RECRUITING -> Screen.Hub(HubTab.RECRUIT)
     com.pocketcoach.engine.season.TodoTarget.PRESS -> Screen.Press
     com.pocketcoach.engine.season.TodoTarget.STORYLINES -> Screen.Storylines
+    com.pocketcoach.engine.season.TodoTarget.ATHLETIC_DIRECTOR -> Screen.AthleticDirector
     com.pocketcoach.engine.season.TodoTarget.RIVALRY -> Screen.RivalryWeek()
     com.pocketcoach.engine.season.TodoTarget.CALL_SHEET -> Screen.CallSheet(Screen.Hub())
     com.pocketcoach.engine.season.TodoTarget.PRACTICE -> Screen.Practice
@@ -843,6 +844,11 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Staff) }) {
             c.staff.sortedBy { it.role.ordinal }.forEach { co -> KeyValue("${co.role.label}: ${co.name}", "calling ${co.calling}") }
             Text("Tap to see your staff${if (c.role == com.pocketcoach.engine.model.Role.HC) " and hire coordinators" else ""}.", style = FoType.small.copy(color = Fo.Muted))
+        }
+        SectionLabel("Athletic director")
+        PcCard(Modifier.fillMaxWidth(), highlight = c.ad?.meeting != null && c.role == com.pocketcoach.engine.model.Role.HC, onClick = { vm.go(Screen.AthleticDirector) }) {
+            Text(adLine(c), style = FoType.bodyStrong)
+            Text(if (c.ad?.meeting != null && c.role == com.pocketcoach.engine.model.Role.HC) "The AD wants to meet. Tap to go in." else "Tap to see your boss's personality, this season's demand and your standing.", style = FoType.small.copy(color = Fo.Muted))
         }
         SectionLabel("Coaching tree")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.CoachingTree(Screen.Hub(HubTab.CAREER))) }) {

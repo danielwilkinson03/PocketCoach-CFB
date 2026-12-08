@@ -426,6 +426,11 @@ fun PreGameScreen(vm: AppViewModel) {
     var mode by rememberSaveable { mutableStateOf(c.settings.defaultMode) }
     var callOff by rememberSaveable { mutableStateOf(c.settings.hcCallsOffense) }
     var callDef by rememberSaveable { mutableStateOf(c.settings.hcCallsDefense) }
+    val uniformOptions = remember(c.season, c.week) { com.pocketcoach.engine.season.UniformDay.options(c, game) }
+    val homeLook = remember(c.season, c.week) { com.pocketcoach.engine.season.UniformDay.homeOpponentPick(c, game) }
+    var uniform by rememberSaveable(c.season, c.week) {
+        mutableStateOf(com.pocketcoach.engine.season.UniformDay.defaultPick(c, game).index)
+    }
     Column(Modifier.fillMaxSize()) {
         ScreenHeader("Game day", onBack = { vm.go(Screen.Hub()) })
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
@@ -445,6 +450,22 @@ fun PreGameScreen(vm: AppViewModel) {
             RivalryBanner(c, c.userTeamId, opp.id, game.rivalry)
             CoachMatchupLine(c, opp.id) { vm.go(Screen.RivalCoach(it, Screen.PreGame)) }
             FeudEdgeCard(c, opp.id)
+            SectionLabel("Uniforms")
+            if (homeLook != null) {
+                UniformLine(opp.school, homeLook)
+                Text("The home team picks first. Sets too close to their jerseys are off limits.", style = FoType.small)
+            } else {
+                Text("You're the home team, so you pick first. ${opp.school} will wear whatever contrasts with you.", style = FoType.small)
+                val colorOut = remember(c.season, c.week) { com.pocketcoach.engine.season.Atmosphere.forGame(c, game).colorOut }
+                if (colorOut.isNotBlank()) Text("It's your $colorOut: the fans are all wearing one color today.", style = FoType.small.copy(color = Fo.Gold))
+            }
+            Gap(6.dp)
+            UniformPicker(uniformOptions, uniform) { uniform = it; vm.haptics.tick() }
+            uniformOptions.getOrNull(uniform)?.uniform?.let { u ->
+                Gap(4.dp)
+                UniformLine(c.userTeam.school, u)
+                if (u.alternate && homeLook == null) Text("Recruits on campus love a fresh alternate.", style = FoType.small.copy(color = Fo.Gold))
+            }
             InjuryLine(vm, c, opp.id)
             SectionLabel("How much do you want to play?")
             PlayMode.entries.forEach { m ->
@@ -480,7 +501,7 @@ fun PreGameScreen(vm: AppViewModel) {
             }
         }
         Box(Modifier.padding(14.dp)) {
-            BigButton("Kick off", Modifier.fillMaxWidth(), gold = true) { vm.startGame(mode, callOff, callDef) }
+            BigButton("Kick off", Modifier.fillMaxWidth(), gold = true) { vm.startGame(mode, callOff, callDef, uniform) }
         }
     }
 }

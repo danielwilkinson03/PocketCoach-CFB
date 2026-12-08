@@ -1,6 +1,7 @@
 package com.pocketcoach.engine.save
 
 import com.pocketcoach.engine.season.Career
+import com.pocketcoach.engine.season.PositionCoaches
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.booleanOrNull
@@ -121,7 +122,19 @@ object SaveCodec {
         // 35 -> 36: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
         // "summer" defaults to an empty plan (the strength staff's picks); a save sitting on draft night moves on to it.
         { it },
-        // 36 -> 37: ticket sales and attendance (Career.tickets). Season tickets are sold the first time the save is used;
+        // 36 -> 37: position coaches (Career.positionCoaches, positionPool). Empty in old saves; [decode] hires a
+        // staff that fits the budget, so the game keeps going with a typical staff.
+        { it },
+        // 37 -> 38: the spring game ("spring" starts empty; it is set up when spring practice opens).
+        { it },
+        // 38 -> 39: in-game rotation by position group ("rotation" starts empty: every group uses the staff's default).
+        { it },
+        // 39 -> 40: real team uniforms. Career.uniforms starts empty and a game in progress wears the usual sets.
+        { it },
+        // 40 -> 41: the athletic director (Career.ad). Created from the school on first use, with no demand or
+        // meeting until the next season starts.
+        { it },
+        // 41 -> 42: ticket sales and attendance (Career.tickets). Season tickets are sold the first time the save is used;
         // a game in progress keeps its old crowd (LiveGameLog.gate = false).
         { it },
     )
@@ -156,6 +169,7 @@ object SaveCodec {
         // from before captains hold their vote now, so screens only ever read them.
         return json.decodeFromJsonElement(Career.serializer(), obj).also {
             com.pocketcoach.engine.season.Discipline.ensure(it)
+            if (it.positionCoaches.isEmpty()) PositionCoaches.ensure(it)
             if (it.roster.isNotEmpty()) com.pocketcoach.engine.season.Captains.state(it)
         }
     }

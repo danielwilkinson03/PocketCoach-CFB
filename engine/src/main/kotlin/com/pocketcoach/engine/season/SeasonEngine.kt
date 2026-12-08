@@ -100,6 +100,7 @@ object SeasonEngine {
         Staff.ensureStaff(c)
         Contracts.state(c)
         Facilities.startOfSeason(c)
+        AthleticDirectors.seasonStart(c)
         FutureSchedule.settle(c)
         Tickets.startOfSeason(c)
         RevenueShare.startSeason(c)?.let { c.news.add(0, it) }
@@ -148,6 +149,7 @@ object SeasonEngine {
             gamePlan = plan,
             chemistry = chem,
             film = film,
+            rotation = c.rotation,
         ).also { it.injuryFactor = Facilities.gameInjuryFactor(c) }
     }
 
@@ -195,7 +197,7 @@ object SeasonEngine {
     }
 
     /** Build the setup for this week's game for the user. */
-    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays, separateAnimRng: Boolean = true, rules: com.pocketcoach.engine.sim.GameRules = c.rulebook.rules, gate: Boolean = true): GameSetup {
+    fun gameSetup(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, scouting: Boolean = true, playbook: com.pocketcoach.engine.sim.CustomPlaybook = c.customPlays, separateAnimRng: Boolean = true, rules: com.pocketcoach.engine.sim.GameRules = c.rulebook.rules, uniform: Int = -1, gate: Boolean = true): GameSetup {
         val game = c.userGameThisWeek() ?: error("No game this week")
         val userHome = game.homeId == c.userTeamId
         val me = userGameTeam(c, c.prep.gamePlan, OpponentFilm.reads(c))
@@ -230,6 +232,7 @@ object SeasonEngine {
             userFilm = if (scouting) c.userFilm else null,
             customPlays = playbook,
             separateAnimRng = separateAnimRng,
+            uniforms = UniformDay.matchup(c, game, uniform),
             injuries = true,
             rules = rules,
         )
@@ -244,9 +247,13 @@ object SeasonEngine {
     const val TEAM_RULES = 6
 
     /** Start (or restart) this week's game and remember it so it can be resumed after the app closes. */
-    fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean): GameSim {
-        val sim = GameSim(gameSetup(c, mode, hcOffense, hcDefense))
-        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION, playbook = c.customPlays, separateAnimRng = true, teams = TEAM_RULES, gameRules = c.rulebook.rules, gate = true)
+    fun startLiveGame(c: Career, mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, uniform: Int = -1): GameSim {
+        val setup = gameSetup(c, mode, hcOffense, hcDefense, uniform = uniform)
+        val sim = GameSim(setup)
+        val game = c.userGameThisWeek()!!
+        val mine = if (game.homeId == c.userTeamId) setup.uniforms!!.home else setup.uniforms!!.away
+        UniformDay.recordWorn(c, game, mine)
+        c.liveGame = LiveGameLog(c.season, c.week, mode, hcOffense, hcDefense, scouting = true, rules = GameSim.RULES_VERSION, playbook = c.customPlays, separateAnimRng = true, teams = TEAM_RULES, uniform = mine.index, gameRules = c.rulebook.rules, gate = true)
         return sim
     }
 
@@ -255,7 +262,7 @@ object SeasonEngine {
         val log = c.liveGame ?: return null
         if (log.season != c.season || log.week != c.week || c.userGameThisWeek() == null) { c.liveGame = null; return null }
         if (log.rules != GameSim.RULES_VERSION || log.teams != TEAM_RULES) { c.liveGame = null; return null }
-        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays, log.separateAnimRng, log.gameRules ?: com.pocketcoach.engine.sim.GameRules(), log.gate), log.actions) }.getOrNull()
+        return runCatching { GameSim.replay(gameSetup(c, log.mode, log.hcOffense, log.hcDefense, log.scouting, log.playbook ?: c.customPlays, log.separateAnimRng, log.gameRules ?: com.pocketcoach.engine.sim.GameRules(), log.uniform, log.gate), log.actions) }.getOrNull()
     }
 
     /** Copy the game's inputs into the save (call after each snap, before autosaving). */
@@ -285,6 +292,12 @@ object SeasonEngine {
     /** Record the user's finished game, simulate the rest of the week, and move on. */
     fun finishUserGame(c: Career, sim: GameSim, keyCalls: List<KeyCallGrade> = emptyList()) {
         c.liveGame = null
+        // Rotation changes you made during the game carry into the next one (only for the groups you run).
+        val mine = sim.team(sim.setup.userSide)
+        for (pos in com.pocketcoach.engine.sim.Rotation.groups) if (sim.userControlsDepth(pos)) {
+            val plan = mine.rotation(pos)
+            if (plan == com.pocketcoach.engine.sim.Rotation.default(pos)) c.rotation.remove(pos) else c.rotation[pos] = plan
+        }
         val game = c.userGameThisWeek() ?: return
         // Opponents get this game's film.
         if (sim.setup.scouting && sim.tendencies.snaps.isNotEmpty()) c.userFilm = sim.tendencies.mergedFilm(c.userFilm)
@@ -307,7 +320,8 @@ object SeasonEngine {
         val us = if (game.homeId == c.userTeamId) sim.homeScore else sim.awayScore
         val them = if (game.homeId == c.userTeamId) sim.awayScore else sim.homeScore
         c.news.add(0, "${if (won) "W" else "L"} $us-$them ${if (game.homeId == c.userTeamId) "vs" else "at"} ${opp.school}")
-        c.hotSeat = (c.hotSeat + Goals.hotSeatAfterGame(c, won, us, them, preChance, prePf, prePa)).coerceIn(0, 100)
+        c.hotSeat = (c.hotSeat + AthleticDirectors.scaleHotSeat(c, Goals.hotSeatAfterGame(c, won, us, them, preChance, prePf, prePa))).coerceIn(0, 100)
+        AthleticDirectors.afterGame(c, game, won, preChance)
         val media = Media.context(c, game, sim)
         RivalCoaches.afterUserGame(c, game, sim, preChance, Media.opponentFiredUp(c)).forEach { c.news.add(0, it) }
         News.trimFeed(c)
@@ -401,6 +415,7 @@ object SeasonEngine {
         WeekPlanner.maybeEvent(c, rng)
         Media.weekStart(c)
         RivalryWeek.weekStart(c)
+        AthleticDirectors.weekStart(c)
         when {
             c.phase == SeasonPhase.REGULAR && c.week > c.regularWeeks -> {
                 c.phase = SeasonPhase.CONF_CHAMP
@@ -527,7 +542,7 @@ object SeasonEngine {
         val total = c.goals.size
         val missedMajority = met * 2 < total
         if (missedMajority) c.missedGoalSeasons++ else c.missedGoalSeasons = 0
-        c.hotSeat = (c.hotSeat + Goals.hotSeatAtSeasonEnd(c, met, total)).coerceIn(0, 100)
+        c.hotSeat = (c.hotSeat + AthleticDirectors.scaleHotSeat(c, Goals.hotSeatAtSeasonEnd(c, met, total))).coerceIn(0, 100)
         val us = c.userSeason
         val finish = when {
             c.champion == c.userTeamId -> "National champion"
@@ -537,7 +552,9 @@ object SeasonEngine {
             else -> "No postseason"
         }
         Fans.seasonEnd(c, finish)
-        c.fired = Goals.firedAtSeasonEnd(c)
+        AthleticDirectors.closeSeason(c, met, total).forEach { c.news.add(0, it) }
+        c.fired = AthleticDirectors.decideFiring(c, Goals.firedAtSeasonEnd(c))
+        AthleticDirectors.reviewMeeting(c)
         // Reputation follows your resume (graded seasons), not a running total.
         val grade = Reputation.seasonGrade(c, met, total)
         val before = c.reputation
@@ -614,6 +631,8 @@ object SeasonEngine {
             c.chemistry = 55
             c.discipline = DisciplineState(log = c.discipline.log)
             c.staff.clear()
+            c.positionCoaches.clear()
+            c.positionPool.clear()
             CoachingTree.arrived(c)
             Staff.ensureStaff(c)
             RivalCoaches.syncBoss(c)
@@ -628,6 +647,8 @@ object SeasonEngine {
             Fans.newJob(c, oldTeam)
             c.news.add(0, "You are the new ${c.role.longLabel} at ${info.school} (leaving ${c.info(oldTeam).school}).")
         }
+        if (accept == null) AthleticDirectors.offseason(c).reversed().forEach { c.news.add(0, it) }
+        else AthleticDirectors.state(c).let { s -> c.news.add(0, "Your new boss: athletic director ${s.ad.name} (${s.ad.style.label.lowercase()}).") }
         c.fired = false
         c.news.addAll(0, treeNews)
         c.news.addAll(0, Staff.carousel(c))
@@ -677,6 +698,7 @@ object SeasonEngine {
                 c.news.add(0, "Signing Day: your class has ${plural(Recruiting.incoming(c).count { !it.transfer }, "recruit")} (No. ${Recruiting.classRank(c)} nationally); ${signed.size} signed today.")
                 Fans.recruitPosts(c)
                 c.offseasonStep = OffseasonStep.SPRING
+                SpringGame.state(c)
             }
             OffseasonStep.SPRING -> {
                 finishSpring(c, springFocus ?: Focus.FUNDAMENTALS)
@@ -726,8 +748,12 @@ object SeasonEngine {
     /** Spring game, roster turnover and growth, then the NFL Draft (late April). */
     fun finishSpring(c: Career, springFocus: Focus) {
         val rng = Random(c.worldSeed + c.season * 37L)
+        // The spring game settles the position battles (the staff run it if you didn't).
+        SpringGame.simByStaff(c)
+        SpringGame.applyBoosts(c)
         val early = advanceRoster(c, rng, springFocus)
         c.depth = TeamFactory.bestDepth(c.roster).mapValues { it.value.toMutableList() }.toMutableMap()
+        SpringGame.honorBattles(c, c.depth)
         // Only early enrollees are on campus for the spring game; summer arrivals haven't shown up yet.
         val star = c.roster.filter { it.id in early }.maxByOrNull { it.overall }
         if (star != null) c.news.add(0, "Spring game: early enrollee ${star.position.label} ${star.name} (${star.overall}) turns heads.")
@@ -767,7 +793,7 @@ object SeasonEngine {
         // Mentoring rolls on its own seed so it never changes the rest of the offseason's dice.
         val mentored = Mentoring.offseasonBonus(c, Random(c.worldSeed + c.season * 53L + 7))
         val grown = staying.map {
-            val extra = (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev + (mentored[it.id] ?: 0)
+            val extra = (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev + (mentored[it.id] ?: 0) + PositionCoaches.offseasonBonus(c, it.position.group)
             val g = grow(it, rng); if (extra > 0) boostGrowth(g, it, extra) else g
         }.toMutableList()
         // Signed recruits and incoming transfers.

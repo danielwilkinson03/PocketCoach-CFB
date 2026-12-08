@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
-            week, captains, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, captains, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -1801,7 +1801,7 @@ object ClinicLessons {
                 "The 12-team playoff",
                 listOf(
                     "The SEC, Big Ten, Big 12 and ACC champions get automatic bids, plus the highest-ranked team from the other six leagues, champion or not. Notre Dame gets in if it finishes in the top 12. The rest are at-large picks.",
-                    "Seeds go straight by the final ranking: the top four get byes, and seeds 5 to 8 host the first round.",
+                    "Seeds go straight by the selection committee's final ranking on Selection Sunday: the top four get byes, and seeds 5 to 8 host the first round.",
                 ),
             ),
         ),
@@ -1815,6 +1815,49 @@ object ClinicLessons {
                 "Which Group of Six team gets the automatic playoff bid in 2026?",
                 listOf("The best-ranked conference champion", "The highest-ranked team from those leagues, champion or not", "None, they need an at-large spot"), 1,
                 "From 2026 the bid goes to the highest-ranked team from the American, C-USA, MAC, Mountain West, Pac-12 or Sun Belt, even if it lost its title game.",
+            ),
+        ),
+    )
+
+    private val committee = ClinicLesson(
+        id = "playoff_committee", chapter = ClinicChapter.WEEK, title = "The playoff selection committee",
+        summary = "The weekly playoff rankings, and what the committee rewards.",
+        pages = listOf(
+            ClinicPage(
+                "A ranking of its own",
+                listOf(
+                    "The polls are not what picks the playoff. A selection committee releases its own top 25 every Tuesday for the last five weeks of the regular season (from Nov 3 in 2026), then a final ranking on Selection Sunday that sets the field and the seeds.",
+                    "When a new ranking is out, a card on the home screen opens the reveal: No. 25 up to No. 1, one tap at a time, with the committee's reason for every spot. Older releases stay on the Rankings tab under Playoff (CFP).",
+                    "Some conference tiebreakers use the playoff ranking. Once the committee's ranking is out, those steps use it instead of the poll.",
+                ),
+            ),
+            ClinicPage(
+                "What the committee rewards",
+                listOf(
+                    "It starts from a clean slate every week: no preseason ranking, no brand names. Only what you have done this season counts.",
+                    "Wins over good teams count most. A loss to a strong team, on the road or by a few points, costs much less than a loss to a weak one. Strength of schedule is shown for every team (No. 1 is the toughest).",
+                    "Head-to-head matters: if you beat a team with a similar résumé, you stay ahead of it. Conference titles count too, and a Power 4 title more than a Group of 6 one.",
+                    "Running up the score earns nothing. Margin only helps up to about three touchdowns.",
+                ),
+            ),
+            ClinicPage(
+                "If the season ended today",
+                listOf(
+                    "Each release shows the projected bracket under the real rules: the highest-ranked team in each league stands in as its champion until the title games are played, so you can see where you sit against the playoff line.",
+                    "The first four teams out are listed too. On Selection Sunday the real conference champions take the automatic bids.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your team is 9-1 and ranked No. 9 in the poll. What decides whether you make the playoff?",
+                listOf("The final poll", "The committee's final ranking on Selection Sunday", "Your preseason ranking"), 1,
+                "The polls are separate. The committee's final ranking picks the at-large teams and sets every seed.",
+            ),
+            ClinicQuestion(
+                "Which loss hurts your playoff ranking the most?",
+                listOf("By 3 on the road at the No. 2 team", "By 10 at home to an unranked team with a losing record", "By 6 on a neutral field to the No. 8 team"), 1,
+                "The committee weighs who you lost to. A loss to a weak team is the most damaging; a close loss to a top team barely moves you.",
             ),
         ),
     )

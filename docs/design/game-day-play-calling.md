@@ -70,6 +70,31 @@ replaced the one-play-at-a-time swipe carousel. The call sheet strip and clock
 tools stay above the picker.
 - **Tempo:** a small toggle for Hurry-up / Normal / Milk the clock (offense only).
 
+## Personnel packages (Daniel asked, December 2026)
+
+- **Offense personnel** uses real two-digit names (backs, then tight ends): 10 (4 WR), 11 (3 WR), 12 (2 TE),
+  13 (3 TE), 21 (fullback), 22 (heavy / goal line). Every play carries its personnel, worked out from who lines up
+  in it; the formation stays the same and only who stands in the flexible spots (tight end, slot, split end,
+  fullback) changes. Six playbook plays run from 10 personnel (Slants, Spacing, Four Verticals, Fade Away, HB Draw,
+  QB Draw). The fourth receiver, extra tight ends, nickel and dime backs and fifth lineman come off the depth chart.
+- **Defense packages:** Base 4-3, Nickel, Dime, 3rd-down rush (the four best pass rushers up front, even a
+  linebacker) and Goal line (a fifth lineman). The 11 jobs (rush, zone, man) stay the same; the players in them
+  change.
+- **Subbing to match:** computer defenses (and yours, by default) answer 10 with dime, 11 with nickel (rush package
+  on 3rd and 7+), tight ends and fullbacks with base, and heavy sets in tight or on 3rd and 1 with goal line.
+  **No-huddle:** when the offense snaps again right away on Hurry tempo with the same personnel, the defense can't
+  sub and stays in its last package (both ways, user and computer).
+- **Mismatches:** too few DBs (a linebacker on a receiver) helps passes; too many (dime against a fullback) helps
+  runs and play action; a linebacker at tackle in the rush package softens it against draws. Matched personnel is
+  even, so league averages are unchanged.
+- **Picking plays:** the first step of both pickers has a "By concept / By personnel" switch (remembered on the
+  phone). By personnel shows a button per package, then its plays with concept (or call type) chips to narrow
+  down. On defense, picking by personnel sends out that package; picking by concept lets the staff match. The
+  offense picker says which package the defense will likely answer with; the defense sees the offense's personnel.
+- **Play editor:** offense plays pick their personnel from what the formation allows (Gun sets 11/10/12,
+  Singleback 12/11/13, I-form 21, Goal line 22/13). Drawn defenses can be tied to a package or "Match the offense".
+- Rules version 19 (games in progress from older builds restart). No save format change: drawn plays gained an
+  optional field that old saves don't have.
 ## At the line: audibles, hot routes and defensive checks (decided, December 2026)
 
 Daniel asked (December 7, 2026): once a play is selected, offense and defense get

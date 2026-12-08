@@ -74,7 +74,7 @@ class GameGradesTest {
         val kinds = mutableSetOf<MomentKind>()
         var graded = 0
         var worstMs = 0L
-        repeat(4) { i ->
+        repeat(8) { i -> // Kansas is usually outmatched here, so play enough games to see close ones
             val sim = GameSim(SeasonEngine.gameSetup(c, PlayMode.QUICK_SIM, true, true).copy(seed = 500L + i))
             sim.simToEnd()
             val moments = GameGrades.keyMoments(sim)

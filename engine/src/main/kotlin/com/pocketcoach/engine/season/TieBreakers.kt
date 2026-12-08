@@ -292,8 +292,10 @@ object TieBreakers {
             val v = group.associateWith { id ->
                 val t = byId[id]!!
                 val last = c.schedule.filter { it.played && it.label.isEmpty() && it.week <= c.regularWeeks && it.involves(id) }.maxByOrNull { it.week }
-                val ok = t.rank in 1..25 && (!needWin || last == null || last.winnerId() == id)
-                if (ok) (100 - t.rank).toDouble() else 0.0
+                // The committee's latest ranking once it is out; the poll before that.
+                val rank = Committee.rankOf(c, id) ?: t.rank
+                val ok = rank in 1..25 && (!needWin || last == null || last.winnerId() == id)
+                if (ok) (100 - rank).toDouble() else 0.0
             }
             return v.takeIf { m -> m.values.any { it > 0 } }
         }

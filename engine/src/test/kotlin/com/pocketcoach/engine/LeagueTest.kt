@@ -66,7 +66,8 @@ class LeagueTest {
         // Fifth-year seniors always graduate; fourth-year seniors come back only as fifth-years (five seasons to play five).
         val seniors = c.teams.filter { it.id != c.userTeamId }.associate { t -> t.id to League.roster(c, t.id).players.filter { it.year == ClassYear.SR && it.fifthYear }.map { it.name }.toSet() }
         val fourthYear = c.teams.filter { it.id != c.userTeamId }.associate { t -> t.id to League.roster(c, t.id).players.filter { it.year == ClassYear.SR && !it.fifthYear }.map { it.name }.toSet() }
-        SeasonEngine.advanceOffseason(c) // after the draft: next season
+        SeasonEngine.advanceOffseason(c) // after the draft: summer conditioning
+        SeasonEngine.advanceOffseason(c) // next season
         fun names(id: String) = League.roster(c, id).players.map { it.name + "|" + it.position }.toSet()
         for (p in signed.take(80) + signed.filter { it.juco }.take(10)) {
             val r = League.roster(c, p.committedTo!!).players.firstOrNull { it.name == p.name && it.position == p.position }

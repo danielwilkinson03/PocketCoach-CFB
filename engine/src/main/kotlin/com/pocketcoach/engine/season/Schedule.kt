@@ -10,15 +10,15 @@ import kotlin.random.Random
  * generated games.
  */
 object Schedule {
-    fun forSeason(c: Career, rng: Random): List<ScheduledGame> {
+    fun forSeason(c: Career, rng: Random, season: Int = c.season, preview: Boolean = false): List<ScheduledGame> {
         val pack = DataPackLoader.schedule()
         if (pack == null) {
-            c.regularWeeks = REGULAR_WEEKS_GENERATED
+            if (!preview) c.regularWeeks = REGULAR_WEEKS_GENERATED
             return generate(c, rng)
         }
-        c.regularWeeks = pack.regularWeeks
+        if (!preview) c.regularWeeks = pack.regularWeeks
         val known = c.teams.map { it.id }.toSet()
-        val flip = (c.season - pack.season) % 2 != 0
+        val flip = (season - pack.season) % 2 != 0
         val games = mutableListOf<ScheduledGame>()
         for (g in pack.games) {
             val home = if (g.home == "fcs" || g.home in known) g.home else "fcs"
@@ -33,13 +33,78 @@ object Schedule {
             val week = if (g.label == "Army-Navy Game") pack.regularWeeks + 2 else g.week
             val venue = if (swap) "" else g.venue
             val city = if (swap) "" else g.city
-            val date = if (c.season == pack.season) g.date else shiftDate(g.date, c.season - pack.season)
+            val date = if (season == pack.season) g.date else shiftDate(g.date, season - pack.season)
             games += ScheduledGame(
                 week, h, a, g.conference, label = if (g.label == "Army-Navy Game") "" else g.label, neutral = g.neutral,
                 venue = venue, city = city, date = date, fcsName = g.fcsName, rivalry = Rivalries.nameFor(h, a),
             )
         }
+        if (season > pack.season) applyFuture(c, games, season, rng)
         return games
+    }
+
+    /**
+     * Put the season's signed non-conference games ([FutureSchedule]) on the calendar. Each one replaces the
+     * placeholder non-conference game its schools had that week; a school that would end up with too many games
+     * drops a placeholder; schools left without a game that week are paired up (or host an FCS team).
+     */
+    private fun applyFuture(c: Career, games: MutableList<ScheduledGame>, season: Int, rng: Random) {
+        val fixed = FutureSchedule.gamesIn(c, season)
+        if (fixed.isEmpty()) return
+        val known = c.teams.map { it.id }.toSet()
+        val regular = FutureSchedule.regularWeeks()
+        fun replaceable(g: ScheduledGame) = !g.conference && g.week <= regular && !FutureSchedule.isAnnual(g.homeId, g.awayId)
+        fun nonConf(t: String) = games.count { it.involves(t) && it.week <= regular && !it.conference }
+        val baseCount = mutableMapOf<String, Int>()
+        val placed = mutableSetOf<ScheduledGame>()
+        val open = mutableListOf<Pair<Int, String>>()
+        fun drop(g: ScheduledGame, keep: Collection<String>) {
+            games.remove(g)
+            for (o in listOf(g.homeId, g.awayId)) if (o != "fcs" && o !in keep) open += g.week to o
+        }
+        for (f in fixed.sortedBy { it.week }) {
+            val teams = listOf(f.homeId, f.awayId).filter { it != "fcs" }
+            if (teams.any { it !in known }) continue
+            teams.forEach { t -> baseCount.getOrPut(t) { nonConf(t) } }
+            val same = games.filter { it.week == f.week && teams.any(it::involves) }
+            if (same.any { !replaceable(it) || it in placed }) continue
+            same.forEach { drop(it, teams) }
+            val g = ScheduledGame(
+                f.week, f.homeId, f.awayId, conference = false, label = f.label, neutral = f.neutral, venue = f.venue, city = f.city,
+                date = FutureSchedule.weekDate(f.week, season), fcsName = f.fcsName, rivalry = Rivalries.nameFor(f.homeId, f.awayId),
+            )
+            games += g
+            placed += g
+        }
+        // Keep every school at its usual number of games.
+        for ((t, n) in baseCount) {
+            while (nonConf(t) > n) {
+                val extra = games.filter { it.involves(t) && replaceable(it) && it !in placed }
+                    .maxWithOrNull(compareBy({ if (it.opponentOf(t) == "fcs") 1 else 0 }, { it.week })) ?: break
+                drop(extra, listOf(t))
+            }
+        }
+        // Fill the open dates the signed games left behind.
+        val fcs = FutureSchedule.fcsNames
+        for ((week, list) in open.groupBy({ it.first }, { it.second })) {
+            val free = list.distinct().filter { t -> games.none { it.week == week && it.involves(t) } }.shuffled(rng).toMutableList()
+            while (free.isNotEmpty()) {
+                val t = free.removeAt(0)
+                val opp = free.firstOrNull { o ->
+                    (c.info(o).conference != c.info(t).conference || c.info(t).conference == "Independent") && games.none { it.involves(t) && it.involves(o) }
+                }
+                if (opp != null) {
+                    free.remove(opp)
+                    val tHome = rng.nextBoolean()
+                    val h = if (tHome) t else opp
+                    val a = if (tHome) opp else t
+                    games += ScheduledGame(week, h, a, conference = false, date = FutureSchedule.weekDate(week, season), rivalry = Rivalries.nameFor(h, a))
+                } else {
+                    games += ScheduledGame(week, t, "fcs", conference = false, date = FutureSchedule.weekDate(week, season),
+                        fcsName = if (fcs.isEmpty()) "" else fcs[rng.nextInt(fcs.size)])
+                }
+            }
+        }
     }
 
     /** Same week of the calendar in a later year (football Saturdays drift about a day per year). */

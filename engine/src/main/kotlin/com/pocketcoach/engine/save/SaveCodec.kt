@@ -101,7 +101,10 @@ object SaveCodec {
         { it },
         // 28 -> 29: fan reactions feed and fan mood meter ("fans" starts at a neutral mood with an empty feed).
         { it },
-        // 29 -> 30: offseason position changes and two-way players (Player.learning, movedFrom, twoWay and
+        // 29 -> 30: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
+        // data pack are placed from the data pack each time the save is opened (not stored) (seasons after the one being played).
+        { it },
+        // 30 -> 31: offseason position changes and two-way players (Player.learning, movedFrom, twoWay and
         // Career.positionMoves). All default to "never moved", so nothing in the old JSON needs changing.
         { it },
     )

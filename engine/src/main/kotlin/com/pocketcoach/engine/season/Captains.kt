@@ -58,6 +58,9 @@ object Captains {
      * none of them is on the roster any more (a new job).
      */
     fun state(c: Career): CaptainState {
+        // No vote in the offseason: last season's captains may all be gone, and the new team votes when the season starts.
+        // (A vote here would also make a loaded save differ from one that was never closed.)
+        if (c.phase == SeasonPhase.OFFSEASON) return c.captains
         if (c.captains.season != c.season || c.captains.captains.none { id -> c.roster.any { it.id == id } }) holdVote(c)
         return c.captains
     }

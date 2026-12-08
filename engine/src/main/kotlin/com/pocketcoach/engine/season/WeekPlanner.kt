@@ -375,7 +375,7 @@ object WeekPlanner {
         }.toMutableList()
         val upsetStars = c.roster.count { it.morale == Morale.UPSET && it.overall >= 75 }
         // Captains steady the room: a loss and unhappy stars cost less.
-        c.chemistry = (c.chemistry + Captains.softenDrop(c, (if (won) 3 else -4) - upsetStars)).coerceIn(0, 100)
+        c.chemistry = (c.chemistry + Captains.softenDrop(c, (if (won) 3 else -5) - upsetStars)).coerceIn(0, 100)
         c.news.addAll(0, injuries)
         if (fieldInjuries) hurt += Injuries.afterGame(c, sim, playedHurt)
         if (hurt.isNotEmpty()) bestLineupIfStarterHurt(c)

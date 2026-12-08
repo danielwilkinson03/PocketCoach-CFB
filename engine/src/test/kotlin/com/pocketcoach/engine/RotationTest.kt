@@ -71,8 +71,8 @@ class RotationTest {
 
     @Test
     fun ridingTheStartersMeansMoreSnapsForThemAndLessEnergy() {
-        fun dlStarterSnaps(plan: RotationPlan): Pair<Int, Double> {
-            val c = career()
+        fun dlStarterSnapsOnce(plan: RotationPlan, seed: Long): Triple<Int, Int, Double> {
+            val c = career(seed = seed)
             c.rotation[Position.DL] = plan
             val setup = SeasonEngine.gameSetup(c, PlayMode.FULL, true, true)
             val sim = GameSim(setup)
@@ -82,7 +82,12 @@ class RotationTest {
             var count = 0
             playAll(sim) { energy += it.team(setup.userSide).groupEnergy(Position.DL); count++ }
             val all = us.depthOrder(Position.DL).sumOf { us.snaps(it.id) }
-            return starters.sumOf { us.snaps(it.id) } * 100 / all to energy / count
+            return Triple(starters.sumOf { us.snaps(it.id) }, all, energy / count)
+        }
+        // Three games, not one: a single game can turn into a blowout where the backups finish it.
+        fun dlStarterSnaps(plan: RotationPlan): Pair<Int, Double> {
+            val games = listOf(99L, 100L, 101L).map { dlStarterSnapsOnce(plan, it) }
+            return games.sumOf { it.first } * 100 / games.sumOf { it.second } to games.map { it.third }.average()
         }
         val (heavySnaps, heavyEnergy) = dlStarterSnaps(RotationPlan.HEAVY)
         val (ironSnaps, ironEnergy) = dlStarterSnaps(RotationPlan.STARTERS)

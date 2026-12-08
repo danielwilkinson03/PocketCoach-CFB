@@ -407,4 +407,10 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - Coaching staff hiring (HC hires OC/DC) is not built; staff rating is set from program prestige.
 
 ## Final QA pass (8 December 2026)
-- See the pull request for this pass for the list of fixes.
+- A second full bug hunt after about 60 features were merged in two days: about 4,000 fuzzed games, 30+ multi-season careers, every old save loaded and played on, and a read of every screen. Fixes are in pull request 105.
+- Games: icing the kicker always leads to the kick; the clock stays stopped after a returned kickoff; a missed field goal comes back to the line of scrimmage; the two-minute timeout always shows. Half-finished games from older builds restart (rules version 24).
+- Seasons: the spring game can no longer crash or block the offseason; team chemistry drifts back toward the middle instead of sitting at 100; title games and kickoff classics are no longer treated as bowls; the playoff committee weighs schedule strength; team ratings across the country no longer inflate after the first offseason.
+- Schedules: even schedules after conference moves, real games dated on the stadium's local day, the same future schedule whether or not the app was restarted.
+- Careers: nothing from your old school follows you to a new job; a coordinator's head coach can retire or be fired; staff age.
+- App: read-aloud voice works on Android 15, timeout available once lined up, halftime survives a pause, quicker saves, slow steps run behind the Simulating screen.
+- Still open: the red-zone touchdown rate runs high (about 72% against a real 62%); the injury report always returns to the week hub; long careers grow the save by about 90 KB a season.

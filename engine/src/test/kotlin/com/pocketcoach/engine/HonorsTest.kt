@@ -102,6 +102,7 @@ class HonorsTest {
         println("league ${json.encodeToString(com.pocketcoach.engine.season.LeagueState.serializer(), c.league).length / 1024} KB; recruiting ${c.recruiting?.let { json.encodeToString(com.pocketcoach.engine.season.RecruitingState.serializer(), it).length / 1024 }} KB; pros ${json.encodeToString(com.pocketcoach.engine.season.ProState.serializer(), c.pros).length / 1024} KB")
         // Main sits at about 2.49 MB here; any rule change shifts the simulated results (and so the honors and
         // records kept) by roughly 1%, so the cap leaves that much room. A real size problem is far bigger.
+        // The fan feed adds about 13 KB (60 posts).
         assertTrue(text.length < 2_600_000, "save ${text.length}")
         val back = SaveCodec.decode(text)
         assertEquals(c.honors.seasons.size, back.honors.seasons.size)

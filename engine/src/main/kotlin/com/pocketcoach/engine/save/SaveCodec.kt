@@ -107,7 +107,10 @@ object SaveCodec {
         // 30 -> 31: coach profile game log ("coachLog"). The log
         // starts empty and fills in the season in progress the first time it's used; older seasons keep their totals.
         { it },
-        // 31 -> 32: offseason position changes and two-way players (Player.learning, movedFrom, twoWay and
+        // 31 -> 32: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
+        // used, following the computer programs' head coaches (Career.league), with his school's old 4th-down habits.
+        { it },
+        // 32 -> 33: offseason position changes and two-way players (Player.learning, movedFrom, twoWay and
         // Career.positionMoves). All default to "never moved", so nothing in the old JSON needs changing.
         { it },
     )

@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, halftimeLockerRoom, otherSideline, quickPlay, historicMoments,
-            week, captains, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -1795,7 +1795,7 @@ object ClinicLessons {
                 "The 12-team playoff",
                 listOf(
                     "The SEC, Big Ten, Big 12 and ACC champions get automatic bids, plus the highest-ranked team from the other six leagues, champion or not. Notre Dame gets in if it finishes in the top 12. The rest are at-large picks.",
-                    "Seeds go straight by the final ranking: the top four get byes, and seeds 5 to 8 host the first round.",
+                    "Seeds go straight by the selection committee's final ranking on Selection Sunday: the top four get byes, and seeds 5 to 8 host the first round.",
                 ),
             ),
         ),
@@ -1809,6 +1809,49 @@ object ClinicLessons {
                 "Which Group of Six team gets the automatic playoff bid in 2026?",
                 listOf("The best-ranked conference champion", "The highest-ranked team from those leagues, champion or not", "None, they need an at-large spot"), 1,
                 "From 2026 the bid goes to the highest-ranked team from the American, C-USA, MAC, Mountain West, Pac-12 or Sun Belt, even if it lost its title game.",
+            ),
+        ),
+    )
+
+    private val committee = ClinicLesson(
+        id = "playoff_committee", chapter = ClinicChapter.WEEK, title = "The playoff selection committee",
+        summary = "The weekly playoff rankings, and what the committee rewards.",
+        pages = listOf(
+            ClinicPage(
+                "A ranking of its own",
+                listOf(
+                    "The polls are not what picks the playoff. A selection committee releases its own top 25 every Tuesday for the last five weeks of the regular season (from Nov 3 in 2026), then a final ranking on Selection Sunday that sets the field and the seeds.",
+                    "When a new ranking is out, a card on the home screen opens the reveal: No. 25 up to No. 1, one tap at a time, with the committee's reason for every spot. Older releases stay on the Rankings tab under Playoff (CFP).",
+                    "Some conference tiebreakers use the playoff ranking. Once the committee's ranking is out, those steps use it instead of the poll.",
+                ),
+            ),
+            ClinicPage(
+                "What the committee rewards",
+                listOf(
+                    "It starts from a clean slate every week: no preseason ranking, no brand names. Only what you have done this season counts.",
+                    "Wins over good teams count most. A loss to a strong team, on the road or by a few points, costs much less than a loss to a weak one. Strength of schedule is shown for every team (No. 1 is the toughest).",
+                    "Head-to-head matters: if you beat a team with a similar résumé, you stay ahead of it. Conference titles count too, and a Power 4 title more than a Group of 6 one.",
+                    "Running up the score earns nothing. Margin only helps up to about three touchdowns.",
+                ),
+            ),
+            ClinicPage(
+                "If the season ended today",
+                listOf(
+                    "Each release shows the projected bracket under the real rules: the highest-ranked team in each league stands in as its champion until the title games are played, so you can see where you sit against the playoff line.",
+                    "The first four teams out are listed too. On Selection Sunday the real conference champions take the automatic bids.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your team is 9-1 and ranked No. 9 in the poll. What decides whether you make the playoff?",
+                listOf("The final poll", "The committee's final ranking on Selection Sunday", "Your preseason ranking"), 1,
+                "The polls are separate. The committee's final ranking picks the at-large teams and sets every seed.",
+            ),
+            ClinicQuestion(
+                "Which loss hurts your playoff ranking the most?",
+                listOf("By 3 on the road at the No. 2 team", "By 10 at home to an unranked team with a losing record", "By 6 on a neutral field to the No. 8 team"), 1,
+                "The committee weighs who you lost to. A loss to a weak team is the most damaging; a close loss to a top team barely moves you.",
             ),
         ),
     )
@@ -2043,6 +2086,46 @@ object ClinicLessons {
             ),
         ),
     )
+
+    private val mentors = ClinicLesson(
+        id = "freshman_mentors", chapter = ClinicChapter.WEEK, title = "Freshman mentors",
+        summary = "Veterans help freshmen at their position grow up faster.",
+        pages = listOf(
+            ClinicPage(
+                "How it works",
+                listOf(
+                    "Every freshman is paired with a junior or senior at his own position. A freshman quarterback learns from a veteran quarterback, a freshman corner from a veteran corner.",
+                    "The staff makes the pairs for you. The only thing you can do is swap a freshman to a different veteran: open the freshman's player page and tap Change under Mentor. As a coordinator you pair players on your side of the ball.",
+                    "See every pair in the Locker room. Pairs start over each year, when last year's freshmen become sophomores.",
+                ),
+                Table(listOf(
+                    "Great mentor" to "Strong, experienced (a senior), smart and happy. Grows a freshman a little faster.",
+                    "Poor mentor" to "Low rated, unhappy, or no better than the freshman. A bit slower than normal.",
+                    "No veteran" to "Nobody at his position to learn from. A bit slower than normal.",
+                )),
+            ),
+            ClinicPage(
+                "How much it matters",
+                listOf(
+                    "In season, a freshman's weekly growth runs from about 15% slower under a poor mentor to 20% faster under a great one. An average pairing is about normal.",
+                    "In the offseason, a freshman with a good mentor can add an extra point or two of overall, never past his potential.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Which veteran makes the best mentor for a freshman quarterback?",
+                listOf("An unhappy senior linebacker", "A happy, high-rated senior quarterback", "A junior quarterback rated lower than the freshman"), 1,
+                "Mentors work at the same position, and strong, smart, happy, experienced veterans help most.",
+            ),
+            ClinicQuestion(
+                "What do you have to do each week to keep mentoring working?",
+                listOf("Nothing: it happens on its own", "Schedule mentoring practices", "Pay the veterans NIL"), 0,
+                "The staff pairs everyone and mentoring runs on its own. You can only swap a freshman's mentor.",
+            ),
+        ),
+    )
+
 
     private val contracts = ClinicLesson(
         id = "contracts", chapter = ClinicChapter.PROGRAM, title = "Contracts and buyouts",

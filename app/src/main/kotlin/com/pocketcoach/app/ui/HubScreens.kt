@@ -136,6 +136,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
         act.vm?.let { SimReportCard(it) }
         act.vm?.let { if (!it.guide.active) ClinicTipCard(it, Screen.Hub()) }
         act.vm?.let { PressCard(it, c) }
+        act.vm?.let { CommitteeCard(it, c) }
         if (game != null) {
             val oppId = game.opponentOf(c.userTeamId)
             val opp = c.info(oppId)
@@ -434,11 +435,43 @@ fun ScheduleTab(c: Career, act: HubActions) {
 @Composable
 fun RankingsTab(c: Career, act: HubActions) {
     var view by rememberSaveable { mutableStateOf("Top 25") }
-    val confs = listOf("Top 25", c.userTeam.conference) + c.teamInfo.map { it.conference }.distinct().filter { it != c.userTeam.conference }.sorted()
+    val committee = com.pocketcoach.engine.season.Committee.latest(c)
+    val confs = listOfNotNull("Top 25", committee?.let { CFP_VIEW }, c.userTeam.conference) + c.teamInfo.map { it.conference }.distinct().filter { it != c.userTeam.conference }.sorted()
     Column(Modifier.fillMaxSize()) {
         LeagueTabs(HubTab.RANKINGS, act)
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             confs.forEach { MiniChip(it, view == it, Modifier) { view = it } }
+        }
+        if (view == CFP_VIEW && committee != null) {
+            PanelRow(
+                "Selection committee · ${committee.label}",
+                detail = if (committee.final) "Final ranking and the playoff field" else "Reasons, the chair's comments and the projected field",
+                status = "Open", statusColor = LocalAccent.current, first = true,
+            ) { act.go(Screen.Committee(Screen.Hub(HubTab.RANKINGS))) }
+            Hairline()
+            TableHeader("#" to 0.45f, "Team" to 3f, "Record" to 1f, "Move" to 1.1f, end = setOf(2, 3))
+            LazyColumn(Modifier.fillMaxSize()) {
+                items(committee.entries, key = { it.teamId }) { e ->
+                    val info = c.info(e.teamId)
+                    val mine = e.teamId == c.userTeamId
+                    Row(
+                        Modifier.fillMaxWidth().background(if (mine) Fo.CardHi else Color.Transparent).height(44.dp).clickable { act.go(Screen.Committee(Screen.Hub(HubTab.RANKINGS))) }.padding(horizontal = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("${e.rank}", style = FoType.body.copy(color = Fo.Text2), modifier = Modifier.weight(0.45f))
+                        Row(Modifier.weight(3f), verticalAlignment = Alignment.CenterVertically) {
+                            TeamBadge(info, 22.dp); HGap(8.dp)
+                            Text(info.school, style = FoType.bodyStrong.copy(color = if (mine) LocalAccent.current else Fo.Text), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                        Text(e.record, style = FoType.body, modifier = Modifier.weight(1f), textAlign = TextAlign.End)
+                        val mv = com.pocketcoach.engine.season.Committee.move(e, committee.number == 1)
+                        Text(mv, style = FoType.body.copy(color = if (mv.startsWith("▲") || mv == "NEW") Fo.Good else if (mv.startsWith("▼")) Fo.Bad else Fo.Text2),
+                            modifier = Modifier.weight(1.1f), textAlign = TextAlign.End)
+                    }
+                    Hairline(Fo.LineSoft)
+                }
+            }
+            return@Column
         }
         val top = view == "Top 25"
         TableHeader("#" to 0.45f, "Team" to 3f, (if (top) "Record" else "Conf") to 1f, (if (top) "Off / Def" else "Overall") to 1.1f, end = setOf(2, 3))
@@ -467,6 +500,9 @@ fun RankingsTab(c: Career, act: HubActions) {
         }
     }
 }
+
+/** The Rankings tab's chip for the selection committee's ranking (shown once the first one is out). */
+private const val CFP_VIEW = "Playoff (CFP)"
 
 @Composable
 private fun TeamTab(vm: AppViewModel, c: Career) {
@@ -556,6 +592,7 @@ internal fun GonePage(title: String, line: String, onBack: () -> Unit) {
 @Composable
 fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
     val c = vm.career ?: return
+    @Suppress("UNUSED_VARIABLE") val v = vm.version
     val p = c.roster.firstOrNull { it.id == id } ?: run {
         GonePage("Player", "This player is no longer on the roster.") { vm.go(back) }
         return
@@ -616,6 +653,7 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
                     Text(it, style = FoType.small.copy(fontSize = 13.sp, color = Fo.Gold), modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp))
                 }
             }
+            MentorPanel(vm, c, p, back)
             Panel("Position skills") {
                 positionSkills(p).forEachIndexed { i, (k, v) -> RatingRow(k, v, first = i == 0) }
             }
@@ -805,4 +843,61 @@ fun ToggleRow(label: String, value: Boolean, onChange: (Boolean) -> Unit) {
             colors = SwitchDefaults.colors(checkedThumbColor = Fo.NavyDark, checkedTrackColor = Fo.Gold),
         )
     }
+}
+
+/** A freshman's veteran mentor (and a choice of others on your side of the ball), or a veteran's freshmen. */
+@Composable
+private fun MentorPanel(vm: AppViewModel, c: Career, p: Player, back: Screen) {
+    val M = com.pocketcoach.engine.season.Mentoring
+    val here = Screen.PlayerDetail(p.id, back)
+    if (M.isMentee(p)) {
+        val pair = M.pairFor(c, p.id) ?: return
+        var picking by rememberSaveable(p.id) { mutableStateOf(false) }
+        val mine = M.canChoose(c, p)
+        val options = M.candidates(c.roster, p).sortedByDescending { M.quality(it, p) }
+        Panel(
+            "Mentor", trailing = if (mine && options.size > 1) (if (picking) "Done" else "Change") else null,
+            onTrailing = if (mine && options.size > 1) ({ picking = !picking }) else null,
+        ) {
+            val m = pair.mentor
+            if (m == null) {
+                Text("No junior or senior ${p.position.label} to learn from, so he develops a little slower this year.", style = FoType.small, modifier = Modifier.padding(12.dp))
+            } else {
+                PanelRow(
+                    "${m.year.label} ${m.name}", detail = "Overall ${m.overall} · ${if (pair.chosen) "your pick" else "staff pick"}",
+                    status = M.label(pair.quality), statusColor = fitColor(pair.quality), first = true,
+                ) { vm.go(Screen.PlayerDetail(m.id, here)) }
+            }
+            if (picking) {
+                options.filter { it.id != m?.id }.forEach { o ->
+                    val q = M.quality(o, p)
+                    PanelRow("Pair with ${o.year.label} ${o.name}", detail = "Overall ${o.overall} · mentoring ${M.menteesOf(c, o.id).size}", status = M.label(q), statusColor = fitColor(q)) {
+                        vm.update { M.choose(it, p.id, o.id) }; picking = false
+                    }
+                }
+                if (pair.chosen) PanelRow("Let the staff pick") { vm.update { M.choose(it, p.id, null) }; picking = false }
+            }
+            Hairline(Fo.LineSoft)
+            Text(
+                "Freshmen grow faster under a strong, smart, happy veteran at their position, in season and in the offseason.",
+                style = FoType.small, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+            )
+        }
+    } else if (M.canMentor(p)) {
+        val kids = M.pairs(c).filter { it.mentor?.id == p.id }
+        if (kids.isEmpty()) return
+        Panel("Mentoring") {
+            kids.forEachIndexed { i, k ->
+                PanelRow("FR ${k.mentee.name}", detail = "Overall ${k.mentee.overall} · potential ${k.mentee.potential}", status = M.label(k.quality), statusColor = fitColor(k.quality), first = i == 0) {
+                    vm.go(Screen.PlayerDetail(k.mentee.id, here))
+                }
+            }
+        }
+    }
+}
+
+internal fun fitColor(q: Double): Color = when {
+    q >= 0.55 -> Fo.Good
+    q >= 0.35 -> Fo.Text2
+    else -> Fo.Gold
 }

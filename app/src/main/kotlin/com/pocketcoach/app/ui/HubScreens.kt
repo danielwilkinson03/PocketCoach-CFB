@@ -429,6 +429,13 @@ fun ScheduleTab(c: Career, act: HubActions) {
                 }
                 Hairline(Fo.LineSoft)
             }
+            if (com.pocketcoach.engine.season.FutureSchedule.available()) item {
+                PcCard(Modifier.fillMaxWidth().padding(16.dp), onClick = { act.go(Screen.FutureSchedule) }) {
+                    Text("Future schedules", style = FoType.bodyStrong)
+                    Text(futureScheduleLine(c) + if (c.role == com.pocketcoach.engine.model.Role.HC) ". Tap to sign non-conference games." else ". Tap to see what's coming.",
+                        style = FoType.small.copy(color = Fo.Muted))
+                }
+            }
         }
     }
 }

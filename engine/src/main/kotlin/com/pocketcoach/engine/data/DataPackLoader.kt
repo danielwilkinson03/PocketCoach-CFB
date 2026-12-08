@@ -43,6 +43,7 @@ object DataPackLoader {
     private val venueByName by lazy { venueCache.associateBy { it.name.lowercase() } }
 
     private val rivalryCache by lazy { text("rivalries.json")?.let { json.decodeFromString(PackRivalries.serializer(), it) } }
+    private val futureCache by lazy { text("future_games.json")?.let { json.decodeFromString(com.pocketcoach.engine.model.PackFuture.serializer(), it) } ?: com.pocketcoach.engine.model.PackFuture() }
     private val programCache by lazy { text("programs.json")?.let { json.decodeFromString(PackPrograms.serializer(), it) } }
 
     fun load(): DataPack = packCache
@@ -62,6 +63,8 @@ object DataPackLoader {
     fun rivalries(): PackRivalries? = rivalryCache
     fun programs(): PackPrograms? = programCache
     fun schedule(): PackSchedule? = scheduleCache
+    /** Real future non-conference games (empty when the pack has none). */
+    fun future(): com.pocketcoach.engine.model.PackFuture = futureCache
     fun rosters(): Map<String, List<PackPlayer>> = rosterCache
     fun bowls(): PackBowls? = bowlCache
     /** The pro league (NFL teams) for the draft and pro careers. */

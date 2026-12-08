@@ -101,6 +101,25 @@ class FrontOfficeScreenshotTest {
         }
     }
 
+    /** The pregame uniform picker: your sets (any that clash with the home team dimmed) and the set the staff lay out. */
+    @Test
+    fun pregameUniforms() {
+        val c = career()
+        val g = c.userGameThisWeek() ?: return
+        val opts = com.pocketcoach.engine.season.UniformDay.options(c, g)
+        val mine = com.pocketcoach.engine.season.UniformDay.defaultPick(c, g)
+        val sel = opts.indexOfFirst { it.uniform.id == mine.id }.coerceAtLeast(0)
+        paparazzi.snapshot {
+            Studio(c) {
+                Column(Modifier.padding(16.dp)) {
+                    com.pocketcoach.app.ui.SectionLabel("Uniforms")
+                    com.pocketcoach.app.ui.UniformPicker(opts, sel) {}
+                    com.pocketcoach.app.ui.UniformLine(c.userTeam.school, mine)
+                }
+            }
+        }
+    }
+
     @Test
     fun weekHub() {
         val c = career()

@@ -559,6 +559,33 @@ object AiCoach {
         }
     }
 
+    /**
+     * Does a computer offense use a hard count on this snap? Now and then on any down, more on 3rd or 4th and short,
+     * and more with a smart quarterback. Never when it's loud enough that the road offense has gone to a silent count.
+     */
+    fun wantsHardCount(g: GameSim, rng: Random): Boolean {
+        if (g.crowdNoise() >= 0.45) return false
+        val base = if (g.down >= 3 && g.distance <= 2) 0.3 else 0.05
+        return rng.nextDouble() < base * HardCount.qbFactor(g.offenseTeam.qb)
+    }
+
+    /**
+     * 4th and short, and the computer head coach plans to kick: sometimes line up first and try to draw the defense
+     * offside with a hard count. Before a punt it takes the delay if nobody bites (backing up 5 yards hardly hurts a
+     * punt); before a field goal it uses a timeout instead, when it has timeouts to spare.
+     */
+    fun hardCountBluff(g: GameSim, choice: FourthDownChoice, rng: Random): HardCountThen? {
+        if (g.down != 4 || g.distance > 2 || g.overtime > 0 || g.crowdNoise() >= 0.45) return null
+        val diff = g.score(g.possession) - g.score(g.possession.other())
+        val lateHalf = (g.quarter == 2 || g.quarter == 4) && g.clock <= 120
+        return when (choice) {
+            FourthDownChoice.PUNT -> if (g.ballOn in 30..65 && !(g.quarter == 4 && diff < 0) && rng.nextDouble() < 0.35) HardCountThen.DELAY else null
+            FourthDownChoice.FIELD_GOAL -> if (!lateHalf && g.aiOwnsTimeouts(g.possession) && g.timeouts(g.possession) >= 2 &&
+                g.fgDistance() <= 45 && rng.nextDouble() < 0.2) HardCountThen.TIMEOUT else null
+            else -> null
+        }
+    }
+
     /** A computer offense about to spike sometimes fakes it and throws instead: rarely, and only once a game. */
     fun wantsFakeSpike(g: GameSim, seen: Int, rng: kotlin.random.Random): Boolean =
         seen == 0 && g.down == 1 && rng.nextDouble() < 0.12

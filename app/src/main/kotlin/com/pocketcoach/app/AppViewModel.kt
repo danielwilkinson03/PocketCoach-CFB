@@ -53,6 +53,7 @@ sealed interface Screen {
     /** A job interview in the coaching carousel. */
     data class Interview(val teamId: String) : Screen
     data object Legacy : Screen
+    data object Conferences : Screen
     /** Every computer head coach: your feuds, your conference, the carousel. */
     data object RivalCoaches : Screen
     data class RivalCoach(val id: Int, val back: Screen) : Screen

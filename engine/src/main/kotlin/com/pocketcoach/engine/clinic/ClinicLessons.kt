@@ -30,7 +30,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
-            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, positionChanges, signingDay, boosters, revenueSharing, programsRiseAndFall, facilities, tickets, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, bowlSeason, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, yearbook, coachProfile, retirement,
+            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, positionChanges, signingDay, boosters, revenueSharing, programsRiseAndFall, facilities, tickets, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, bowlSeason, rulesCommittee, realignment, eligibility, positionCoaches, nflDraft, honors, yearbook, coachProfile, retirement,
         )
     }
 
@@ -3356,6 +3356,36 @@ object ClinicLessons {
                 "Why might a season's page have no signature play?",
                 listOf("You lost too many games", "Every game was quick-simmed", "Only head coaches get one"), 1,
                 "Signature plays come from games played snap by snap; quick-simmed games keep no dots to replay.",
+            ),
+        ),
+    )
+
+    private val realignment = ClinicLesson(
+        id = "realignment", chapter = ClinicChapter.PROGRAM, title = "Conference realignment",
+        summary = "Schools change leagues over the years, and you can veto any move.",
+        pages = listOf(
+            ClinicPage(
+                "Why schools move",
+                listOf(
+                    "Leagues are not fixed. Moves agreed in real life happen on time: James Madison leaves the Sun Belt for the American in 2027.",
+                    "After that, leagues keep reshaping the way they do in real life. Money drives it: an SEC or Big Ten school gets about $70 million a year from its league, a Sun Belt school about $4 million.",
+                    "A league with room invites the most valuable school it can reach: a big brand, a strong program and recent winning, close to its footprint. The school says yes only when the money is much better. A league that loses a school backfills from the level below.",
+                ),
+            ),
+            ClinicPage(
+                "What changes and your veto",
+                listOf(
+                    "Moves are announced at the end of a season and happen one season later (two when a Power 4 league is involved). The new season's league schedule is redrawn around them, and named rivalries carry on as non-conference games.",
+                    "A school that moves up gets a bigger NIL pool, and recruits who care about playing in a power league notice.",
+                    "Open Career > Conferences to see coming moves, every league's lineup and its payout. Veto any move before it happens, accept or turn down an invite to your own school, or switch realignment to Real moves only or Off.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "What mostly decides whether a school accepts an invite?",
+                listOf("The weather", "Much more league money", "A coin flip"), 1,
+                "Like real life, schools move for money: they only accept when the new league pays a lot more.",
             ),
         ),
     )

@@ -152,6 +152,9 @@ object SaveCodec {
         // 46 -> 47: bowl season (opt-outs, bowl practices, bowl trip). "bowl" starts empty and is set up on the next
         // selection day; a save made during bowl week plays that bowl as before (nobody opts out).
         { it },
+        // 47 -> 48: conference realignment ("realignment" starts empty, the setting defaults to Realistic). Real
+        // announced moves are added the first time the save is used; nothing changes until the next season starts.
+        { it },
     )
 
     private fun markDecemberSignees(obj: JsonObject): JsonObject {

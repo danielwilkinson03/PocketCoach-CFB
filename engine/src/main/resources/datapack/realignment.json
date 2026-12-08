@@ -1,0 +1,41 @@
+{
+  "note": "Hand-made. Conference realignment over long careers. 'announced' lists real moves already agreed for after the data pack's season, with their first football season. 'conferences' gives each league's rough yearly payout per school (rounded from public reporting of 2024-25 revenue distributions and the new TV deals), and the sizes it will grow to or backfill up to in the game. 'stays' are schools the game never moves (Notre Dame keeps its independence; the service academies stay put). 'stateCenters' is the rough middle of each state, used to measure how far a school is from a league's footprint.",
+  "season": 2026,
+  "announced": [
+    {
+      "team": "james-madison",
+      "from": "Sun Belt",
+      "to": "American",
+      "season": 2027,
+      "announced": "October 2026 (2027 start agreed in November 2026)",
+      "source": "fbschedules.com: James Madison to officially join American Conference in 2027"
+    }
+  ],
+  "conferences": [
+    {"conference": "SEC", "payout": 72, "minSize": 16, "maxSize": 20},
+    {"conference": "Big Ten", "payout": 70, "minSize": 16, "maxSize": 20},
+    {"conference": "Big 12", "payout": 44, "minSize": 14, "maxSize": 18},
+    {"conference": "ACC", "payout": 44, "minSize": 14, "maxSize": 18},
+    {"conference": "Pac-12", "payout": 9, "minSize": 8, "maxSize": 12},
+    {"conference": "American", "payout": 7, "minSize": 12, "maxSize": 16},
+    {"conference": "Mountain West", "payout": 4, "minSize": 9, "maxSize": 12},
+    {"conference": "Sun Belt", "payout": 4, "minSize": 12, "maxSize": 14},
+    {"conference": "MAC", "payout": 2.5, "minSize": 11, "maxSize": 14},
+    {"conference": "Conference USA", "payout": 1.5, "minSize": 9, "maxSize": 12}
+  ],
+  "independentPayout": {"notre-dame": 60, "uconn": 3},
+  "stays": ["notre-dame", "army", "navy", "air-force"],
+  "stateCenters": {
+    "AL": [32.8, -86.8], "AK": [64.0, -150.0], "AZ": [34.3, -111.7], "AR": [34.9, -92.4], "CA": [36.8, -119.6],
+    "CO": [39.0, -105.5], "CT": [41.6, -72.7], "DE": [39.0, -75.5], "DC": [38.9, -77.0], "FL": [28.6, -82.4],
+    "GA": [32.7, -83.4], "HI": [21.3, -157.8], "ID": [44.4, -114.6], "IL": [40.0, -89.2], "IN": [39.9, -86.3],
+    "IA": [42.1, -93.5], "KS": [38.5, -98.4], "KY": [37.5, -85.3], "LA": [31.1, -92.0], "ME": [45.4, -69.2],
+    "MD": [39.0, -76.8], "MA": [42.3, -71.8], "MI": [43.3, -84.5], "MN": [46.3, -94.3], "MS": [32.7, -89.7],
+    "MO": [38.4, -92.5], "MT": [47.0, -109.6], "NE": [41.5, -99.8], "NV": [39.3, -116.6], "NH": [43.7, -71.6],
+    "NJ": [40.2, -74.7], "NM": [34.4, -106.1], "NY": [42.9, -75.5], "NC": [35.6, -79.4], "ND": [47.5, -100.5],
+    "OH": [40.3, -82.8], "OK": [35.6, -97.5], "OR": [43.9, -120.6], "PA": [40.9, -77.8], "RI": [41.7, -71.5],
+    "SC": [33.9, -80.9], "SD": [44.4, -100.2], "TN": [35.9, -86.4], "TX": [31.5, -99.3], "UT": [39.3, -111.7],
+    "VT": [44.1, -72.7], "VA": [37.5, -78.9], "WA": [47.4, -120.5], "WV": [38.6, -80.6], "WI": [44.6, -89.9],
+    "WY": [43.0, -107.6]
+  }
+}

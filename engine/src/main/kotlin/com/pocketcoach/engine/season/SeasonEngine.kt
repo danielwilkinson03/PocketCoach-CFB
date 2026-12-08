@@ -282,7 +282,7 @@ object SeasonEngine {
     }
 
     /** Record the user's finished game, simulate the rest of the week, and move on. */
-    fun finishUserGame(c: Career, sim: GameSim) {
+    fun finishUserGame(c: Career, sim: GameSim, keyCalls: List<KeyCallGrade> = emptyList()) {
         c.liveGame = null
         val game = c.userGameThisWeek() ?: return
         // Opponents get this game's film.
@@ -290,6 +290,8 @@ object SeasonEngine {
         // The odds before kickoff, for judging the result (a loss as a big favorite hurts more).
         val preChance = Analysis.winChance(c, game)
         val (prePf, prePa) = Analysis.projectedScore(c, game)
+        // The report card, graded against the odds before kickoff.
+        GameGrades.forCareer(c, sim, game, keyCalls, preChance, prePf, prePa)
         game.homeScore = sim.homeScore
         game.awayScore = sim.awayScore
         applyResult(c, game)

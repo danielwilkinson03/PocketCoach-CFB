@@ -115,7 +115,10 @@ object SaveCodec {
         // 33 -> 34: revenue sharing (Career.payroll; Prospect.userRev). Both default to empty/zero; the staff split
         // the school's budget across the roster the first time the save is used.
         { it },
-        // 34 -> 35: the spring game ("spring" starts empty; it is set up when spring practice opens).
+        // 34 -> 35: post-game report cards for coaches and key calls ("grades"). Starts empty; games played from
+        // here on are graded.
+        { it },
+        // 35 -> 36: the spring game ("spring" starts empty; it is set up when spring practice opens).
         { it },
     )
 

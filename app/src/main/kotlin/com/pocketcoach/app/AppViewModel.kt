@@ -98,6 +98,8 @@ sealed interface Screen {
     data class FilmRoom(val back: Screen = Hub(HubTab.TEAM)) : Screen
     /** A retired coach's yearbook; [fresh] = just retired (the send-off). */
     data class Yearbook(val id: String, val fresh: Boolean = false) : Screen
+    /** Report cards: coaching grades for every game. */
+    data object Grades : Screen
     data class Honors(val tab: com.pocketcoach.app.ui.HonorsTab = com.pocketcoach.app.ui.HonorsTab.AWARDS) : Screen
 }
 
@@ -711,6 +713,52 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun finishGame() = guarded { finishGameNow() }
 
+    // ---------- report card ----------
+
+    /** Your key calls in the finished career game, graded in the background while the post-game screen is open. */
+    var keyCalls by mutableStateOf<List<com.pocketcoach.engine.season.KeyCallGrade>?>(null)
+        private set
+    /** Key calls graded so far and how many there are. */
+    var keyCallProgress by mutableStateOf(0 to 0)
+        private set
+    private var keyCallSim: GameSim? = null
+    private var keyCallJob: java.util.concurrent.Future<List<com.pocketcoach.engine.season.KeyCallGrade>>? = null
+    private val gradeWorker = java.util.concurrent.Executors.newSingleThreadExecutor { r ->
+        Thread(r, "grade-worker").apply { isDaemon = true; priority = Thread.MIN_PRIORITY }
+    }
+
+    /** Start grading the finished game's key calls (once per game). The game is over, so it is only read. */
+    fun startKeyCallGrading() {
+        val sim = game ?: return
+        if (exhibition != null || career == null || !sim.isOver || keyCallSim === sim) return
+        keyCallSim = sim
+        keyCalls = null
+        keyCallProgress = 0 to 0
+        keyCallJob = gradeWorker.submit<List<com.pocketcoach.engine.season.KeyCallGrade>> {
+            val r = runCatching {
+                com.pocketcoach.engine.season.GameGrades.gradeKeyCalls(sim) { done, total ->
+                    mainHandler.post { if (keyCallSim === sim) keyCallProgress = done to total }
+                }
+            }.getOrDefault(emptyList())
+            mainHandler.post { if (keyCallSim === sim) keyCalls = r }
+            r
+        }
+    }
+
+    /** The graded key calls for [sim], waiting for the grading to finish (background thread only). */
+    private fun gradedKeyCalls(sim: GameSim): List<com.pocketcoach.engine.season.KeyCallGrade> {
+        val job = keyCallJob
+        if (keyCallSim !== sim || job == null) return emptyList()
+        return runCatching { job.get() }.getOrDefault(emptyList())
+    }
+
+    private fun clearKeyCalls() {
+        keyCallSim = null
+        keyCallJob = null
+        keyCalls = null
+        keyCallProgress = 0 to 0
+    }
+
     private fun finishGameNow() {
         val sim = game ?: return
         if (exhibition != null) { finishExhibition(again = false); return }
@@ -719,9 +767,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         sound.stop()
         // Finishing the game plays out the rest of the week (every other game, rankings, news): in the background.
         runSlow("Simulating the rest of week ${c.week}", work = {
-            SeasonEngine.finishUserGame(c, sim)
+            SeasonEngine.finishUserGame(c, sim, gradedKeyCalls(sim))
             reviewIfSeasonOver(c)
         }, then = {
+            clearKeyCalls()
             game = null
             savedAfterSlow()
             showAfterWeek()

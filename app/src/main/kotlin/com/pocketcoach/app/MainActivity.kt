@@ -150,7 +150,7 @@ fun App(vm: AppViewModel) {
         Screen.Title -> null
         Screen.NewCareer -> Screen.Title
         is Screen.Hub -> if (s.tab != HubTab.WEEK) Screen.Hub() else null
-        Screen.Practice, Screen.GamePlan, Screen.OpponentFilm, Screen.LockerRoom, Screen.PreGame -> Screen.Hub()
+        Screen.Practice, Screen.GamePlan, Screen.OpponentFilm, Screen.LockerRoom, Screen.BowlPrep, Screen.PreGame -> Screen.Hub()
         Screen.DepthChart -> vm.depthChartBack
         is Screen.PlayerDetail -> s.back
         is Screen.Prospect -> s.back
@@ -173,10 +173,13 @@ fun App(vm: AppViewModel) {
         is Screen.ClinicLesson -> s.back
         is Screen.ClinicDrill -> s.back
         Screen.Facilities -> vm.career?.let { com.pocketcoach.app.ui.facilitiesBack(it) }
+        is Screen.Positions -> if (s.playerId != null) Screen.Positions() else Screen.Offseason
+        Screen.AthleticDirector -> vm.career?.let { com.pocketcoach.app.ui.adBack(it) }
         Screen.FutureSchedule -> vm.career?.let { com.pocketcoach.app.ui.futureScheduleBack(it) }
         Screen.Rulebook -> vm.career?.let { com.pocketcoach.app.ui.rulebookBack(it) }
         is Screen.News -> s.back
         is Screen.PreviewShow -> s.back
+        is Screen.SigningShow -> s.back
         is Screen.Fans -> s.back
         is Screen.Committee -> s.back
         is Screen.RivalryWeek -> s.back
@@ -188,6 +191,8 @@ fun App(vm: AppViewModel) {
         Screen.CoachProfile -> Screen.Hub(HubTab.CAREER)
         Screen.Playbook -> Screen.Hub(HubTab.TEAM)
         is Screen.Honors -> Screen.Hub(HubTab.CAREER)
+        is Screen.Scrapbook -> s.back
+        is Screen.YearbookPage -> s.back
         Screen.Grades -> Screen.Hub(HubTab.CAREER)
         is Screen.AppIcon -> s.back
         is Screen.HomeWidget -> s.back
@@ -219,6 +224,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         Screen.DepthChart -> DepthChartScreen(vm)
         Screen.LockerRoom -> LockerRoomScreen(vm)
         Screen.InjuryReport -> com.pocketcoach.app.ui.InjuryReportScreen(vm)
+        Screen.BowlPrep -> com.pocketcoach.app.ui.BowlPrepScreen(vm)
         Screen.PreGame -> PreGameScreen(vm)
         Screen.Game -> GameScreen(vm)
         Screen.PostGame -> PostGameScreen(vm)
@@ -246,10 +252,13 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.ClinicLesson -> com.pocketcoach.app.ui.ClinicLessonScreen(vm, s.id, s.back)
         is Screen.ClinicDrill -> com.pocketcoach.app.ui.ClinicDrillScreen(vm, s.kind, s.back)
         Screen.Facilities -> com.pocketcoach.app.ui.FacilitiesScreen(vm)
+        is Screen.Positions -> com.pocketcoach.app.ui.PositionChangesScreen(vm, s.playerId)
+        Screen.AthleticDirector -> com.pocketcoach.app.ui.AthleticDirectorScreen(vm)
         Screen.FutureSchedule -> com.pocketcoach.app.ui.FutureScheduleScreen(vm)
         Screen.Rulebook -> com.pocketcoach.app.ui.RulebookScreen(vm)
         is Screen.News -> com.pocketcoach.app.ui.NewsScreen(vm, s.back)
         is Screen.PreviewShow -> com.pocketcoach.app.ui.PreviewShowScreen(vm, s.back)
+        is Screen.SigningShow -> com.pocketcoach.app.ui.SigningShowScreen(vm, s.national, s.back)
         is Screen.Fans -> com.pocketcoach.app.ui.FanPulseScreen(vm, s.back)
         is Screen.Committee -> com.pocketcoach.app.ui.CommitteeScreen(vm, s.back)
         Screen.Press -> com.pocketcoach.app.ui.PressScreen(vm)
@@ -268,5 +277,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.MySounds -> com.pocketcoach.app.ui.MySoundsScreen(vm, s.back)
         is Screen.FilmRoom -> com.pocketcoach.app.ui.FilmRoomScreen(vm, s.back)
         is Screen.Yearbook -> com.pocketcoach.app.ui.YearbookScreen(vm, s.id, s.fresh)
+        is Screen.Scrapbook -> com.pocketcoach.app.ui.ScrapbookScreen(vm, s.back)
+        is Screen.YearbookPage -> com.pocketcoach.app.ui.YearbookPageScreen(vm, s.season, s.back)
     }
 }

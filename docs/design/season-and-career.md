@@ -19,7 +19,7 @@ Status: **AGREED** (Daniel, Dec 5 2026). Details not listed under Decisions were
 7. **Playoff and bowls.**
 8. Season review (grades, goals met, awards), then back to step 1.
 
-Offseason depth (decided): **full calendar from the start**. Every phase above is its own screen with real choices: carousel (offers, hiring), portal (pursue and keep players), Signing Day (final recruiting battles), and spring practice (position battles, player growth focus, spring game).
+Offseason depth (decided): **full calendar from the start**. Every phase above is its own screen with real choices: carousel (offers, hiring), portal (pursue and keep players), Signing Day (final recruiting battles), and spring practice (position battles, player growth focus, spring game). The spring game is playable: the returning roster splits into two squads named for the school colors, the players in each close position battle start for opposite squads, and the better performer wins the job for next season.
 
 ## The weekly loop (in season)
 1. **Week hub**: opponent preview, injuries, news, current ranking.
@@ -38,7 +38,7 @@ Offseason depth (decided): **full calendar from the start**. Every phase above i
 | Calls plays | Offense | Defense | Offense, defense, both, or neither (choice per game) |
 | Depth chart | Offense | Defense | Both |
 | Recruiting | Helps on offensive positions | Helps on defensive positions | Runs the whole board |
-| Hires staff | No | No | Hires OC and DC |
+| Hires staff | Offensive position coaches | Defensive position coaches | OC, DC and all position coaches |
 | Judged on | Offense ranking, points, QB growth | Defense ranking, points allowed, turnovers | Wins, rivals, playoff/bowl, recruiting |
 | Boss | Head coach | Head coach | Athletic director |
 
@@ -56,6 +56,19 @@ The side you don't control is run by an AI coordinator with its own ratings and 
 - Missing most goals two years in a row puts you at real risk of being fired. A first season at a new job is a honeymoon (no firing) except on Ruthless, where a blue blood can still fire you. Normal gives a rebuilding job three years; Relaxed gives three years everywhere except blue bloods (two). If fired, you get offers from weaker programs.
 - **Difficulty setting** (decided): Relaxed / Normal / Ruthless / Firing off.
 
+## Athletic director
+Approved December 2026 (Daniel's pick from the second idea list). Every school has an AD with a personality (`season/AthleticDirector.kt`). Names are generated, not real people.
+- **Six styles**: Win-now, Program builder, Budget hawk, Fundraiser, Spotlight seeker, Old school. Each AD also has their own patience and spending (1-99) around the style.
+- **Money**: spending sets the coordinators' staff budget (about 0.88x to 1.13x) and yearly facilities donations; builders and fundraisers put more into buildings, budget hawks less.
+- **Pressure**: an impatient AD makes bad results heat the hot seat faster (up to ~1.3x), a patient one slower. Good news is never shrunk.
+- **Trust (0-100)**: moves with goals met and missed, the demand, meeting answers and results this AD cares about (rivalry games for fundraisers, ranked wins for spotlight seekers).
+- **Meetings** (head coach only; a coordinator's boss is the head coach): preseason (the demand, then ask for 10% more budget, offer 5% savings or keep it), midseason check-in at week 7 (ask for facilities money when winning; ask for patience, take the blame or point to injuries when losing), and an end-of-season review (ask for more next year or commit to the AD's priorities). Skipping changes nothing.
+- **One demand a season** by style: beat the rival, finish ranked (top 10/15/25 by job size), win a postseason game, sign a class better than the current projection, keep team chemistry up, keep coordinator pay under 90% of budget. Agree and deliver: trust +10, hot seat -6; agree and miss: trust -10, hot seat up. Pushing back costs 6 trust and needs trust 35+.
+- **Job security**: trust 75+ saves a coach the goals would have fired, once per AD (never on Ruthless). Trust 10 or less with a hot seat of 70+ gets a coach fired even when goals alone wouldn't (not in a first season, never on Firing off). Trust under 25 means no contract extension while the deal still runs.
+- **AD turnover**: each offseason an AD may retire (64+), leave for a bigger job after a big year, or be let go after a bad one (about 5-30%). A new AD starts at trust 50, but if your hot seat is 60+ it rises 8 (a new boss often wants their own coach).
+- **Go to the president**: after the season, once per job, a head coach with reputation 60+ and AD trust 40 or less can ask the president to replace the AD. The odds rise with reputation and the last season's grade (10-85%). Win: new AD, hot seat -10. Lose: hot seat +20, trust 5.
+- Job offers show the hiring school's AD and style.
+
 ## Moving up and moving schools
 - **Reputation** (0-100, `season/Reputation.kt`) is what the country thinks of you now, not a running total. Each season gets a grade (0-100): job size (prestige), wins over what the program should win, record, conference title, playoff and playoff wins, national title, final ranking, goals; coordinators get ~85% of the credit. Only a national title earns above 94. Reputation moves 40% of the way up (50% down) toward the last four grades weighted 4-3-2-1, plus a legacy bonus for titles. A solid coach settles where the resume says; the 90s need titles. In-season bumps (press conferences, storylines) shrink above 50 and vanish at 90+.
 - **Prestige** (5-99) drifts each offseason: 80% last year, 12% this season's national finish (on the prestige ladder), 8% long-term brand, then the order is laid halfway back onto the data pack's prestige ladder so the country keeps its real shape.
@@ -63,6 +76,11 @@ The side you don't control is run by an AI coordinator with its own ratings and 
 - Coordinators who perform well get HC offers. HCs can be offered bigger jobs.
 - **Job interviews** (Daniel's pick, Dec 2026; details are Claude's choices): schools interview before they offer (`season/Interviews.kt`). The athletic director interviews head coaches; the head coach interviews coordinators. Each boss has a style (win-now, long-term builder, talent first, business-minded, old school; ADs change about every six seasons) that decides which answers land. Four questions (first year, staff, recruiting, plus one), three answers each: what the boss wants (+8), what the boss dislikes (-6) and one other (+4 if liked, else 0). Your resume (50 + 0.8 x (reputation - prestige) + 0.3 x (last grade - 50), -10 if fired, -5 for a coordinator who has never been a head coach) plus answers must beat the other finalist (seeded 44-58, +6 for a long shot). One interview per school, no retakes. One long-shot interview a year above your usual range (reputation 35+). When fired, the smallest calling school offers outright. Promises carry over: each win-now answer +3 starting hot seat, each build answer -2. When the "Add an athletic director" feature lands, the AD's personality should replace the seeded AD style.
 - As HC, your coordinators may leave for HC jobs elsewhere; you hire replacements from a pool of AI coaches (ratings, scheme, salary vs. staff budget).
+- **Position coaches** (`season/PositionCoaches.kt`, December 2026): one per practice group (QB, RB, WR, TE, OL, DL, LB, DB, special teams), each with recruiting and development ratings and a salary from a separate position coach budget. Effects are measured against the usual level for the school (40 + prestige / 2), so a typical staff is even and computer teams need no change:
+  - in-season growth for the group x (1 + 0.006 per point above or below), 0.85 to 1.15;
+  - +1 offseason growth for the group when development is 10+ above the usual level;
+  - recruiting interest from your actions toward prospects at those positions x (1 + 0.008 per point), 0.85 to 1.2.
+  - The HC hires and fires all of them; the OC the offensive five, the DC the defensive three; special teams answers to the HC. Hiring is open all year from a pool rebuilt each offseason; a cheaper hire is always allowed. A fired coach's group gets a graduate assistant (rated 40) until a hire or the next season. After the season good ones may leave to be coordinators (more often after 9+ wins) and coaches 62+ may retire.
 - **Coaching tree** (Daniel's pick, Dec 2026; `season/CoachingTree.kt`, `Career.tree`, save v13). A coordinator who coached at least part of a season on your head coaching staff joins your tree when he leaves (hired away, fired, replaced, or left behind when you change jobs). As a coordinator, your head coach goes on top as a coach you worked under. Every offseason each tree coach's team record goes on his resume, then his career moves: coordinators get head coaching jobs at smaller schools (more likely with high play calling and big seasons), 10-win head coaches can move up, head coaches with 2-3 losing seasons get fired and go back to coordinating, coaches out of work for 3 years or aged 64+ retire. Head coaches in the tree send their own assistants out as new head coaches (2nd and 3rd generation, max 60 coaches). A tree coach is the named head coach of his school in awards. As head coach, up to 2 tree coaches per side who aren't head coaches (and aren't at a bigger school in the same job) appear in the hiring pool at 10% under market. Taking a job where a tree coach already works keeps him on staff (or lets him go if it's your job).
 
 ## Contracts and buyouts
@@ -110,6 +128,15 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - **Effects**: home crowd starting energy +6 (show), +6 (color-out), +4 (homecoming), plus night and stadium upgrades as before (cap 95). Official visits in a home week: +10% show, +6% color-out, +4% prime time, +2% homecoming. Win on the show's stage: hot seat -2, chemistry +2. Homecoming win: alumni give 3% of yearly income (at least $25K) to the facilities fund; loss: hot seat +1. Color-out win: chemistry +1.
 - Saved in `Career.atmosphere` (save version 14). Changing these rules alters a game's crowd, so `SeasonEngine.TEAM_RULES` went to 3 (an unfinished game from older builds restarts from kickoff).
 
+## Ticket sales and attendance
+
+Approved December 2026 (`season/Tickets.kt`). Every stadium is its real size (the data pack's biggest crowd at that venue).
+- Season tickets are sold when the season starts: program brand, last season's record, your reputation, stadium facility level and the ticket price. They are the floor for every home crowd.
+- Each home game sells walk-up tickets: brand, how the team is doing (after two games), home and visitor rankings, rivalry games, the visitor's brand, night kickoffs, late-season games and weather (rain, downpour, snow, bitter cold, extreme heat). Weak or FCS opponents draw fewer fans. Neutral sites and bowls draw on both fan bases.
+- The crowd changes stadium pulse: a sellout adds a little noise, a stadium under 85% full gets quieter (about 4 points of pulse per 10% empty). Games in progress from before this feature keep their old crowd (`LiveGameLog.gate`).
+- Money: attendance x the average ticket price (about $22 + 0.7 x brand, 60% of that outside the Power 4). The athletic department puts 15% of each home gate into the facilities fund, with a news line after the game.
+- Price: Fan friendly (0.8x price, fuller stadium), Standard, Premium (1.25x price, emptier). Only the head coach sets it (Ticket office on the Facilities screen); coordinators get the AD's standard price. Changing it before the first home game also changes season-ticket sales. Locked during a game in progress.
+
 ## Conferences, rankings, postseason
 - Conferences and schedules come from the data folder (real 2026 alignments now, swappable for fictional data if licensing requires).
 - **Top 25 poll** each week that behaves like the real AP poll (preseason hype, big drops after losses).
@@ -118,6 +145,17 @@ Approved December 2026. Each school has five facility areas, each with a level (
 - **Conference standings and title games follow each league's real 2026 tiebreaker rules** (Daniel, Dec 2026: "all rules should be the same as real life"). The rule lists are data in `datapack/conference_rules.json`. Where a league uses a computer rating we don't have (SportSource, SP+, SOR, KPI), the game's own power rating stands in.
 - **2026 playoff bids**: Power 4 champions, the highest-ranked Group of Six team (champion or not), Notre Dame if top 12, then at-large; straight seeding.
 - Teams that miss the playoff but have 6+ wins go to bowls.
+- **Bowl season** (Daniel, Dec 2026: "add it, allow option to convince players not to opt out, kept realistic"): NFL-bound players opt out at real-world rates (mostly first- and second-round projections, almost never in the playoff), you get one realistic pitch per player (team talk, or NIL-paid draft insurance as head coach), bowl practices give extra development, and the bowl trip brings locker-room events. See `season/BowlSeason.kt`.
+
+## Position changes and two-way players
+Decided (Daniel, December 2026): position changes happen **only in the offseason**, and two-way players are allowed but **rare, like real life**.
+- **When**: from "Keep your players" through spring practice (Position changes button on the offseason screen, or a player's card). Undo is allowed until spring ends. Seniors, players in the portal and juniors leaving for the draft can't move.
+- **Which moves**: only between positions that use similar skills (corner to safety, safety to linebacker, receiver to corner or tight end, tight end to the line, defensive line to offensive line, quarterback to receiver, kicker to punter and so on). Each is a natural move, a good fit or a big change. A coordinator only moves players on his own side of the ball; the head coach can move anyone.
+- **New ratings**: the player keeps his body (speed, strength, size). The new spot's techniques start at his talent minus a gap for the fit (natural 2, good 6, big change 11 points), and his potential moves with him.
+- **Learning curve**: on day one he is 5 / 10 / 15 technique points short of that. Spring practice teaches 6 (9 if the spring focus covers his new group), each practice week of the season teaches 2 (1 when rested). Natural moves are learned by the end of spring, good fits a couple of weeks into the season, big changes about five weeks in.
+- **Playing time**: he lands on the new depth chart where his learned rating puts him. A backup who wins a starting job is happy (less likely to transfer); a starter moved to a backup role is upset (more likely to enter the portal).
+- **Two-way players**: head coach only, one per roster, between a position and a related one on the other side of the ball. Only a star (85+ overall, stamina 88+) and rare athlete qualifies (speed 92+ and agility 90+ for skill spots, strength 92+ with quick feet for linemen), and he must rate 75+ at the second spot. That is about one strong program in five. He is on both depth charts, his second position grows at half speed, and starting on both sides costs extra energy and raises his injury risk by half.
+- Computer-run teams don't move players in this version.
 
 ## Conference realignment
 Daniel (Dec 7 2026): "keep it realistic, allow option to veto realignment."

@@ -74,7 +74,7 @@ class GameGradesTest {
         val kinds = mutableSetOf<MomentKind>()
         var graded = 0
         var worstMs = 0L
-        repeat(4) { i ->
+        repeat(8) { i -> // Kansas is usually outmatched here, so play enough games to see close ones
             val sim = GameSim(SeasonEngine.gameSetup(c, PlayMode.QUICK_SIM, true, true).copy(seed = 500L + i))
             sim.simToEnd()
             val moments = GameGrades.keyMoments(sim)
@@ -110,8 +110,9 @@ class GameGradesTest {
             awayScore = if (us == com.pocketcoach.engine.sim.TeamSide.HOME) 24 else 20, possession = us, ballOn = 50, down = 4, distance = 2,
             homeTimeouts = 0, awayTimeouts = 0,
         )
+        // 60 what-if games: with 30, a 17% vs 0% gap could fall inside the luck margin and read as only "Good".
         fun grade(choice: String) = CallGrader.gradeMoment(sim,
-            com.pocketcoach.engine.sim.CallMoment(MomentKind.FOURTH, us, true, start, choice, false, true, "Q4 0:40", 0), 30)!!
+            com.pocketcoach.engine.sim.CallMoment(MomentKind.FOURTH, us, true, start, choice, false, true, "Q4 0:40", 0), 60)!!
         val go = grade("GO"); val punt = grade("PUNT")
         println("Go: ${go.text} (${go.score}); Punt: ${punt.text} (${punt.score})")
         assertTrue(go.score > punt.score)

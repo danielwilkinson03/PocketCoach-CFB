@@ -46,10 +46,12 @@ import androidx.compose.ui.unit.sp
 import com.pocketcoach.engine.sim.ArtKind
 import com.pocketcoach.engine.sim.ArtLine
 import com.pocketcoach.engine.sim.DefCall
+import com.pocketcoach.engine.sim.DefPackage
 import com.pocketcoach.engine.sim.DefPlay
 import com.pocketcoach.engine.sim.Formation
 import com.pocketcoach.engine.sim.OffConcept
 import com.pocketcoach.engine.sim.OffPlay
+import com.pocketcoach.engine.sim.Personnel
 import com.pocketcoach.engine.sim.PlayArt
 import com.pocketcoach.engine.sim.Playbook
 import com.pocketcoach.engine.sim.Pt
@@ -257,12 +259,12 @@ internal fun ConceptGrid(tiles: List<ConceptTile>, onPick: (String) -> Unit) {
 
 /** Step 2 header: back to the concepts, plus the concept's name and how many plays it has. */
 @Composable
-private fun PickerHeader(title: String, count: Int, noun: String = "play", onBack: () -> Unit) {
+private fun PickerHeader(title: String, count: Int, noun: String = "play", back: String = "CONCEPTS", onBack: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(
             Modifier.heightIn(min = 44.dp).clip(CardShape).background(Pc.Card).clickable(onClick = onBack).padding(horizontal = 12.dp),
             contentAlignment = Alignment.Center,
-        ) { Text("◀ CONCEPTS", style = PcType.label.copy(color = Pc.Gold, fontSize = 13.sp), maxLines = 1) }
+        ) { Text("◀ $back", style = PcType.label.copy(color = Pc.Gold, fontSize = 13.sp), maxLines = 1) }
         Text(
             title.uppercase(), style = PcType.title.copy(fontSize = 17.sp), maxLines = 1, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f).padding(start = 10.dp),
@@ -336,10 +338,24 @@ private fun PinChip(pinned: Boolean, onClick: () -> Unit) {
 /** Plays you drew, filtered for the field position (goal-line sets only near the goal line). */
 private fun minePlays(custom: List<OffPlay>, nearGoal: Boolean) = custom.filter { nearGoal || it.formation != Formation.GOAL_LINE }.ifEmpty { custom }
 
+/** Key prefix for a personnel package on the first step of the picker (the rest is the enum name). */
+private const val PKG = "P:"
+
+/** "By concept" / "By personnel": how the first step of the picker groups the plays. Remembered on the phone. */
+@Composable
+private fun GroupToggle(byPersonnel: Boolean, onChange: (Boolean) -> Unit) {
+    TabRow(listOf(false to "By concept", true to "By personnel"), byPersonnel, onChange)
+}
+
+/** Every play (yours first) called from personnel [p]. */
+private fun personnelPlays(p: Personnel, nearGoal: Boolean, custom: List<OffPlay>): List<OffPlay> =
+    minePlays(custom, nearGoal).filter { it.personnel == p } + Playbook.forPersonnel(p, nearGoal)
+
 /**
- * Offense play call, in two steps like a console playbook: tap a concept (inside run, quick pass, ★ My plays...),
- * then see all its plays at once as play-art cards. Tap one to select it, flip it or filter by formation,
- * set the tempo, then CALL. The tempo row stays on both steps.
+ * Offense play call, in two steps like a console playbook: tap a concept (inside run, quick pass, ★ My plays...)
+ * or a personnel package (10, 11, 12...), then see all its plays at once as play-art cards. Tap one to select it,
+ * flip it or narrow it down (by formation, or by concept inside a package), set the tempo, then CALL.
+ * The tempo row stays on both steps.
  */
 @Composable
 fun OffensePicker(
@@ -352,11 +368,17 @@ fun OffensePicker(
     onTempo: (Tempo) -> Unit = {},
     /** Opens straight on one concept's plays (screenshots and tests); null starts on the concept buttons. */
     startConcept: String? = null,
+    /** Group the first step by personnel package instead of concept (the phone remembers the choice). */
+    byPersonnel: Boolean = false,
+    onByPersonnel: (Boolean) -> Unit = {},
+    /** The package the defense will most likely send out against a personnel group at this tempo, if known. */
+    answer: ((Personnel, Tempo) -> DefPackage)? = null,
     onCall: (OffPlay, Boolean, Tempo) -> Unit,
 ) {
-    // Concept keys: null (the concept buttons), "mine" (plays you drew) or an OffConcept name.
+    // Group keys: null (the first step), "mine" (plays you drew), an OffConcept name, or PKG + a Personnel name.
     var concept by remember { mutableStateOf(startConcept) }
     var formation by remember { mutableStateOf<Formation?>(null) }
+    var conceptFilter by remember { mutableStateOf<OffConcept?>(null) }
     var index by remember { mutableIntStateOf(0) }
     var flipped by remember { mutableStateOf(false) }
     val ghost = remember { PlayArt.defense(Playbook.def("c3_sky")) }
@@ -368,30 +390,58 @@ fun OffensePicker(
 
     val c = concept
     if (c == null || (c == "mine" && custom.isEmpty())) {
+        GroupToggle(byPersonnel, onByPersonnel)
         val tiles = buildList {
-            if (custom.isNotEmpty()) add(ConceptTile("mine", "★ My plays", "${minePlays(custom, nearGoal).size} drawn by you"))
-            OffConcept.entries.forEach { oc ->
-                add(ConceptTile(oc.name, oc.label, "${PlayArt.carousel(oc, nearGoal, null, custom).size} plays"))
+            if (custom.isNotEmpty() && !byPersonnel) add(ConceptTile("mine", "★ My plays", "${minePlays(custom, nearGoal).size} drawn by you"))
+            if (byPersonnel) {
+                Personnel.order.forEach { p ->
+                    val n = personnelPlays(p, nearGoal, custom).size
+                    if (n > 0) add(ConceptTile(PKG + p.name, "${p.code} · ${p.label}", "$n plays"))
+                }
+            } else {
+                OffConcept.entries.forEach { oc ->
+                    add(ConceptTile(oc.name, oc.label, "${PlayArt.carousel(oc, nearGoal, null, custom).size} plays"))
+                }
             }
         }
-        ConceptGrid(tiles) { concept = it; formation = null; index = 0 }
+        ConceptGrid(tiles) { concept = it; formation = null; conceptFilter = null; index = 0 }
         return
     }
 
+    val pers = if (c.startsWith(PKG)) Personnel.entries.firstOrNull { it.name == c.removePrefix(PKG) } else null
     val inConcept = remember(c, nearGoal, custom) {
-        if (c == "mine") minePlays(custom, nearGoal) else PlayArt.carousel(OffConcept.entries.firstOrNull { it.name == c }, nearGoal, null, custom)
+        when {
+            pers != null -> personnelPlays(pers, nearGoal, custom)
+            c == "mine" -> minePlays(custom, nearGoal)
+            else -> PlayArt.carousel(OffConcept.entries.firstOrNull { it.name == c }, nearGoal, null, custom)
+        }
     }
-    val plays = remember(inConcept, formation) { formation?.let { f -> inConcept.filter { it.formation == f }.ifEmpty { inConcept } } ?: inConcept }
-    val title = if (c == "mine") "★ My plays" else OffConcept.entries.firstOrNull { it.name == c }?.label ?: "Plays"
-    PickerHeader(title, plays.size) { concept = null; formation = null; index = 0 }
-    val formations = inConcept.map { it.formation }.distinct()
-    if (formations.size > 1) {
-        TabRow(listOf<Pair<Formation?, String>>(null to "Any formation") + formations.map { it to it.short }, formation) { formation = it; index = 0 }
+    val plays = remember(inConcept, formation, conceptFilter) {
+        inConcept.filter { (formation == null || it.formation == formation) && (conceptFilter == null || it.concept == conceptFilter) }.ifEmpty { inConcept }
+    }
+    val title = when {
+        pers != null -> "${pers.code} personnel · ${pers.label}"
+        c == "mine" -> "★ My plays"
+        else -> OffConcept.entries.firstOrNull { it.name == c }?.label ?: "Plays"
+    }
+    PickerHeader(title, plays.size, back = if (pers != null) "PACKAGES" else "CONCEPTS") { concept = null; formation = null; conceptFilter = null; index = 0 }
+    if (pers != null) {
+        // Inside a package, narrow it down by concept.
+        val concepts = inConcept.map { it.concept }.distinct()
+        if (concepts.size > 1) {
+            TabRow(listOf<Pair<OffConcept?, String>>(null to "Every play") + concepts.map { it to it.label }, conceptFilter) { conceptFilter = it; index = 0 }
+        }
+    } else {
+        val formations = inConcept.map { it.formation }.distinct()
+        if (formations.size > 1) {
+            TabRow(listOf<Pair<Formation?, String>>(null to "Any formation") + formations.map { it to it.short }, formation) { formation = it; index = 0 }
+        }
     }
     val sel = index.coerceIn(0, plays.size - 1)
     PlayGrid(
         plays, sel, onSelect = { index = it },
-        idOf = { it.id }, title = { (if (it.isCustom) "★ " else "") + it.name }, sub = { it.formation.short },
+        idOf = { it.id }, title = { (if (it.isCustom) "★ " else "") + it.name },
+        sub = { if (pers != null) "${it.formation.short} · ${it.concept.label}" else "${it.formation.short} · ${it.personnel.code}" },
     ) { play, m -> PlayArtCanvas(remember(play, flipped) { PlayArt.offense(play, flipped) }, true, m, ghost) }
     // In colorblind mode the key stays on screen, since the colors differ from the usual playbook ones.
     if (A11y.colorblind) ArtLegend(true)
@@ -400,12 +450,14 @@ fun OffensePicker(
         MiniChip(if (flipped) "⇆ Flipped (tap to undo)" else "⇆ Flip all plays", flipped, Modifier.weight(1f)) { flipped = !flipped }
     }
     if (onPin != null && !play.isCustom) PinChip(isPinned(play.id)) { onPin(play.id) }
-    CallButton("CALL", play.name, "${play.formation.label}${if (flipped) " (flipped)" else ""} · ${play.blurb}") { onCall(play, flipped, tempo) }
+    val vs = answer?.let { a -> " · They'll likely answer in ${a(play.personnel, tempo).label.lowercase()}." } ?: ""
+    CallButton("CALL", play.name, "${play.formation.label}, ${play.personnel.code} personnel${if (flipped) " (flipped)" else ""}$vs · ${play.blurb}") { onCall(play, flipped, tempo) }
 }
 
 /**
- * Defense call, the same two steps as offense: tap a call type (base zone, blitz, ★ My plays...),
- * then see its defenses at once with their coverage art, tap one and CALL.
+ * Defense call, the same two steps as offense: tap a call type (base zone, blitz, ★ My plays...) or a personnel
+ * package (base, nickel, dime...), then see its defenses at once with their coverage art, tap one and CALL.
+ * By call type, your staff subs in the package that matches the offense; by personnel, you pick it.
  */
 @Composable
 fun DefensePicker(
@@ -415,34 +467,74 @@ fun DefensePicker(
     onPin: ((String) -> Unit)? = null,
     /** Opens straight on one call type's defenses (screenshots and tests); null starts on the call-type buttons. */
     startCategory: String? = null,
-    onCall: (DefPlay) -> Unit,
+    byPersonnel: Boolean = false,
+    onByPersonnel: (Boolean) -> Unit = {},
+    /** The package your staff would send against the offense on the field. */
+    match: DefPackage? = null,
+    /** No-huddle with the same players: there's no time to sub, so only this package is possible. */
+    locked: DefPackage? = null,
+    /** The call, and the package you picked (null = let the staff match the offense). */
+    onCall: (DefPlay, DefPackage?) -> Unit,
 ) {
     var cat by remember { mutableStateOf(startCategory) }
+    var callFilter by remember { mutableStateOf<DefCall?>(null) }
     var index by remember { mutableIntStateOf(0) }
     val ghost = remember { PlayArt.offense(Playbook.off("inside_zone"), false) }
+    fun allowed(d: DefPlay) = goalLine || d.category != DefCall.GOAL_LINE || d.id.startsWith("cd_")
     fun inCat(key: String): List<DefPlay> {
         if (key == "mine") return custom
+        if (key.startsWith(PKG)) {
+            val pkg = DefPackage.entries.firstOrNull { it.name == key.removePrefix(PKG) } ?: return Playbook.defense
+            return (custom + Playbook.defense).filter { allowed(it) && DefPackage.fits(pkg, it) }.ifEmpty { Playbook.defense.filter { DefPackage.fits(pkg, it) } }
+        }
         val dc = DefCall.entries.firstOrNull { it.name == key }
-        return (custom + Playbook.defense).filter { (dc == null || it.category == dc) && (goalLine || it.category != DefCall.GOAL_LINE || it.id.startsWith("cd_")) }
+        return (custom + Playbook.defense).filter { (dc == null || it.category == dc) && allowed(it) }
             .ifEmpty { Playbook.defense }
+    }
+    if (locked != null) {
+        Text(
+            "No-huddle: no time to sub. You stay in ${locked.label.lowercase()}.",
+            style = PcType.small.copy(fontSize = 12.sp, color = Pc.Gold), modifier = Modifier.padding(top = 2.dp),
+        )
     }
 
     val c = cat
     if (c == null || (c == "mine" && custom.isEmpty())) {
+        GroupToggle(byPersonnel, onByPersonnel)
         val tiles = buildList {
-            if (custom.isNotEmpty()) add(ConceptTile("mine", "★ My plays", "${custom.size} drawn by you"))
-            DefCall.entries.filter { it != DefCall.GOAL_LINE || goalLine }.forEach { dc ->
-                val n = inCat(dc.name).size
-                add(ConceptTile(dc.name, dc.label, "${dc.rushers} rush · $n ${if (n == 1) "call" else "calls"}"))
+            if (custom.isNotEmpty() && !byPersonnel) add(ConceptTile("mine", "★ My plays", "${custom.size} drawn by you"))
+            if (byPersonnel) {
+                DefPackage.entries.filter { locked == null || it == locked }.forEach { pkg ->
+                    val n = inCat(PKG + pkg.name).size
+                    val staff = if (pkg == match) " · staff pick" else ""
+                    add(ConceptTile(PKG + pkg.name, pkg.label, "${pkg.dbs} DBs · $n ${if (n == 1) "call" else "calls"}$staff"))
+                }
+            } else {
+                DefCall.entries.filter { it != DefCall.GOAL_LINE || goalLine }.forEach { dc ->
+                    val n = inCat(dc.name).size
+                    add(ConceptTile(dc.name, dc.label, "${dc.rushers} rush · $n ${if (n == 1) "call" else "calls"}"))
+                }
             }
         }
-        ConceptGrid(tiles) { cat = it; index = 0 }
+        ConceptGrid(tiles) { cat = it; callFilter = null; index = 0 }
         return
     }
 
-    val plays = remember(c, goalLine, custom) { inCat(c) }
-    val title = if (c == "mine") "★ My plays" else DefCall.entries.firstOrNull { it.name == c }?.label ?: "Defenses"
-    PickerHeader(title, plays.size, noun = "call") { cat = null; index = 0 }
+    val pkg = if (c.startsWith(PKG)) DefPackage.entries.firstOrNull { it.name == c.removePrefix(PKG) } else null
+    val inGroup = remember(c, goalLine, custom) { inCat(c) }
+    val plays = remember(inGroup, callFilter) { inGroup.filter { callFilter == null || it.category == callFilter }.ifEmpty { inGroup } }
+    val title = when {
+        pkg != null -> pkg.label
+        c == "mine" -> "★ My plays"
+        else -> DefCall.entries.firstOrNull { it.name == c }?.label ?: "Defenses"
+    }
+    PickerHeader(title, plays.size, noun = "call", back = if (pkg != null) "PACKAGES" else "CONCEPTS") { cat = null; callFilter = null; index = 0 }
+    if (pkg != null) {
+        val calls = inGroup.map { it.category }.distinct()
+        if (calls.size > 1) {
+            TabRow(listOf<Pair<DefCall?, String>>(null to "Every call") + calls.map { it to it.label }, callFilter) { callFilter = it; index = 0 }
+        }
+    }
     val sel = index.coerceIn(0, plays.size - 1)
     PlayGrid(
         plays, sel, onSelect = { index = it },
@@ -452,7 +544,10 @@ fun DefensePicker(
     if (A11y.colorblind) ArtLegend(false)
     val play = plays[sel]
     if (onPin != null && !play.id.startsWith("cd_")) PinChip(isPinned(play.id)) { onPin(play.id) }
-    CallButton("CALL", play.name, play.blurb) { onCall(play) }
+    // A package picked here wins; otherwise a drawn defense's own package, otherwise the staff matches the offense.
+    val sendPkg = locked ?: pkg
+    val who = (sendPkg ?: play.pkg ?: match)?.let { " · In ${it.label.lowercase()}." } ?: ""
+    CallButton("CALL", play.name, play.blurb + who) { onCall(play, if (locked != null) null else pkg) }
 }
 
 /** Key to the play-art colors and shapes. Shown under the art in colorblind mode. */

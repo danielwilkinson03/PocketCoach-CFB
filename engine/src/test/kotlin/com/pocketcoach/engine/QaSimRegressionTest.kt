@@ -152,7 +152,7 @@ class QaSimRegressionTest {
         for ((i, o) in offenses.withIndex()) for (rep in 0 until 4) {
             val res = PlayResolver(Random(i * 31L + rep))
             for (d in listOf(rushAll, Playbook.def("c3_sky"))) {
-                val ctx = PlayContext(s.away, s.home, OffenseCall(o, rep % 2 == 0), d, 30, 1, 10, 0.2, 0.1, 0.1)
+                val ctx = PlayContext(s.away, s.home, OffenseCall(o, rep % 2 == 0), d, 30, 1, 10, 0.2)
                 val r = res.resolve(ctx, DefLook.of(d.category, emptySet()))
                 assertTrue(r.yards in -30..70, "${o.id} vs ${d.id}: ${r.text}")
             }

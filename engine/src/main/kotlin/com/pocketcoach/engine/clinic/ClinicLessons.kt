@@ -25,11 +25,11 @@ object ClinicLessons {
 
     private val lessons: List<ClinicLesson> by lazy {
         listOf(
-            welcome, savesSettings, gameDay, callingPlays, atTheLine, clockManagement, hardCount, callSheet, gameSubs, weather, replayChallenges, createPlay, replayAndStats,
+            welcome, savesSettings, gameDay, callingPlays, atTheLine, personnel, clockManagement, hardCount, callSheet, gameSubs, gameRotation, weather, replayChallenges, createPlay, replayAndStats,
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
-            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, summerConditioning, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, rulesCommittee, eligibility, nflDraft, honors, coachProfile, retirement,
+            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, summerConditioning, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, springGame, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, coachProfile, retirement,
         )
     }
 
@@ -636,6 +636,60 @@ object ClinicLessons {
         ),
     )
 
+    private val personnel = ClinicLesson(
+        id = "personnel_packages", chapter = ClinicChapter.GAME_DAY, title = "Personnel packages",
+        summary = "Who you send on the field: four receivers, two tight ends, a fullback, and how the defense answers.",
+        pages = listOf(
+            ClinicPage(
+                "Reading the numbers",
+                listOf(
+                    "Coaches name a group of players with two digits: running backs first, then tight ends. Whoever is left of the five eligible players is a receiver.",
+                    "Every play you call comes with its personnel, so picking a play also picks who runs onto the field.",
+                ),
+                Table(listOf(
+                    "10" to "1 back, 4 receivers. Spread them out.",
+                    "11" to "1 back, 1 tight end, 3 receivers. The everyday package.",
+                    "12" to "1 back, 2 tight ends. Run or throw from the same look.",
+                    "21" to "Fullback and tailback. Downhill runs and play action.",
+                    "22" to "2 backs, 2 tight ends. Goal line and short yardage.",
+                )),
+            ),
+            ClinicPage(
+                "The defense subs to match",
+                listOf(
+                    "Defenses answer with their own groups: Base (3 linebackers) against tight ends and fullbacks, Nickel (a fifth DB) against 3 receivers, Dime (a sixth DB) against 4, Goal line (a fifth lineman) in tight, and a third-down rush package that puts the best pass rushers up front on passing downs.",
+                    "Win the matchup: four receivers against base personnel leaves a linebacker covering a receiver in space. Power runs and play action against dime run at smaller defenders.",
+                    "No-huddle: if you snap again right away with the same players (Hurry tempo), the defense has no time to sub and stays in what it had. The same works against you when you call defense.",
+                ),
+            ),
+            ClinicPage(
+                "Picking plays by personnel",
+                listOf(
+                    "At the top of the play picker, switch between By concept and By personnel. By personnel shows a button for each package; tap one to see every play you can call from it, then narrow it down by concept.",
+                    "On defense, By personnel lets you choose the package yourself (Base, Nickel, Dime, 3rd-down rush or Goal line) and shows only the defenses that work from it. By concept leaves the subs to your staff, who match the offense.",
+                    "Your depth chart decides who plays: the fourth receiver, the second and third tight ends, the nickel and dime backs, and your fifth lineman come from it. In the play editor you can pick the personnel for any play you draw.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "The offense comes out with 1 back, 1 tight end and 3 receivers. What personnel is that?",
+                listOf("10", "11", "21"), 1,
+                "Backs first, then tight ends: 1 back and 1 tight end is 11 personnel, and 3 receivers fill the rest.",
+            ),
+            ClinicQuestion(
+                "You're the DC and the offense sends out 22 personnel at the 2-yard line. Which package fits best?",
+                listOf("Dime", "Nickel", "Goal line"), 2,
+                "Two backs and two tight ends means they want to run it in. Goal line adds a fifth lineman. Dime would put small defenders against big blockers.",
+            ),
+            ClinicQuestion(
+                "You keep 10 personnel on the field and snap on Hurry tempo. What can the defense do?",
+                listOf("Sub to dime", "Nothing: no time to sub", "Call a timeout to sub for free"), 1,
+                "When the offense goes no-huddle with the same players, the defense has to stay with the players it has out there.",
+            ),
+        ),
+    )
+
     private val replayChallenges = ClinicLesson(
         id = "replay_challenges", chapter = ClinicChapter.GAME_DAY, title = "Replay review and challenges",
         summary = "The booth checks close calls, and the head coach can throw the challenge flag.", forRole = "HC",
@@ -726,6 +780,49 @@ object ClinicLessons {
                 "You bench your starting QB in the 2nd quarter. Who starts next week?",
                 listOf("The backup", "Whoever your weekly depth chart lists"), 1,
                 "In-game changes last for that game only. Change the weekly depth chart if you want the switch to stick.",
+            ),
+        ),
+    )
+
+    private val gameRotation = ClinicLesson(
+        id = "game_rotation", chapter = ClinicChapter.GAME_DAY, title = "Energy and rotation",
+        summary = "Players tire during a game. Choose how hard each position group rotates, and use tempo to wear out a defense.",
+        pages = listOf(
+            ClinicPage(
+                "Live energy bars",
+                listOf(
+                    "Every player starts the game full and loses energy on each snap he plays. Linemen on defense and running backs tire fastest, quarterbacks slowest. Long plays, carrying the ball, heat and thin air cost more, and a high stamina rating means he tires slower.",
+                    "Tired players play worse: a player at half a tank is about 14% worse than when he's fresh. Players get their wind back on the sideline, a little between snaps, at timeouts, quarter breaks and most of it at halftime.",
+                    "The bars above the play picker show your unit on the field, group by group, plus the other side's energy. Tap them to open the depth chart and rotation.",
+                ),
+            ),
+            ClinicPage(
+                "Rotation by position group",
+                listOf(
+                    "For each group pick Ride starters, Light, Normal or Heavy. A player comes out when his energy drops below the line for that setting and goes back in once he's rested. The next fresh player on the depth chart takes his spot.",
+                    "Real staffs ride their quarterback and offensive line, rotate running backs and receivers some, and roll the defensive line in waves. That's the staff default (marked \"staff\").",
+                    "The trade-off: a fresh backup can beat a gassed starter, but every snap he plays is one your best player sits. Your settings carry into your next game.",
+                ),
+            ),
+            ClinicPage(
+                "Tempo wears them out",
+                listOf(
+                    "Under college rules the defense only gets to substitute when the offense does. When the offense snaps at hurry-up tempo in the middle of a drive, nobody subs and nobody gets a breather in the huddle.",
+                    "So a long hurry-up drive leaves the same tired defenders on the field. Watch their energy and go up-tempo when they're gassed. Your own players tire too, so don't overdo it.",
+                    "A timeout, a quarter break or a change of possession lets both teams sub again.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your offense goes hurry-up in the middle of a drive. What can the defense do?",
+                listOf("Sub in fresh players as usual", "Nothing: the same players stay on the field", "Call a free timeout"), 1,
+                "The defense only subs when the offense does. A hurry-up offense keeps tired defenders out there.",
+            ),
+            ClinicQuestion(
+                "Which group rotates the most under the staff's default?",
+                listOf("Quarterbacks", "Offensive line", "Defensive line"), 2,
+                "Defensive linemen tire fastest, so real staffs roll them in waves. Quarterbacks and the offensive line play nearly every snap.",
             ),
         ),
     )
@@ -2321,6 +2418,39 @@ object ClinicLessons {
         ),
     )
 
+    private val springGame = ClinicLesson(
+        id = "spring_game", chapter = ClinicChapter.PROGRAM, title = "The spring game",
+        summary = "Two squads from your own roster, and starting jobs on the line.",
+        pages = listOf(
+            ClinicPage(
+                "Your team against itself",
+                listOf(
+                    "In April your returning players, early enrollees and winter transfers split into two squads named for the school colors, like Crimson and White. Players out of eligibility are gone (fifth-year seniors stay), and the summer signees haven't arrived yet.",
+                    "You can call the plays for one squad (the same side you call in the fall), play key moments, watch the staff call it, or take a quick result. Skip it and the staff run it for you.",
+                ),
+            ),
+            ClinicPage(
+                "Position battles",
+                listOf(
+                    "When two players are close for the last starting spot at a position, they start for opposite squads. The job goes mostly to whoever plays better, with a little weight on what the staff saw all spring.",
+                    "Winners get a small confidence boost and start ahead of the player they beat next season, as long as they stay healthy and don't fall clearly behind.",
+                ),
+                Table(listOf(
+                    "QB" to "Passing yards, touchdowns, completions; interceptions hurt",
+                    "Runners and receivers" to "Yards, catches and touchdowns",
+                    "Defenders" to "Tackles, sacks and interceptions",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your backup quarterback outplays the starter in the spring game. What happens?",
+                listOf("Nothing, spring games don't count", "He likely wins the job and starts ahead of him", "Both lose playing time"), 1,
+                "The spring game settles close battles. The winner starts ahead of the player he beat.",
+            ),
+        ),
+    )
+
     private val fanPulse = ClinicLesson(
         id = "fan_pulse", chapter = ClinicChapter.PROGRAM, title = "Fan pulse",
         summary = "Your fans' mood, and what they're posting about you.",
@@ -2846,6 +2976,52 @@ object ClinicLessons {
                 "You beat the No. 4 team, and they finish the year unranked. How does your profile count it?",
                 listOf("As a win over an unranked team", "As a top-5 win", "It isn't counted"), 1,
                 "The profile uses each team's ranking going into the game.",
+            ),
+        ),
+    )
+
+    private val positionCoaches = ClinicLesson(
+        id = "position_coaches", chapter = ClinicChapter.PROGRAM, title = "Position coaches",
+        summary = "The QB coach, the O-line coach and the rest: who they help and who hires them.",
+        pages = listOf(
+            ClinicPage(
+                "Nine coaches, nine groups",
+                listOf(
+                    "Under the coordinators, every group has its own coach: quarterbacks, running backs, receivers, tight ends, offensive line, defensive line, linebackers, defensive backs, and a special teams coordinator for the kickers and punters.",
+                    "Each one has two ratings. Development speeds up how fast his players grow. Recruiting helps every call, visit and offer you make to prospects at his positions.",
+                ),
+            ),
+            ClinicPage(
+                "How much they matter",
+                listOf(
+                    "The edge is measured against the staff a school like yours usually has. A coach at that level is even; better is a plus, worse is a minus. The staff screen shows each coach's edge.",
+                    "It is a modest edge, like a good practice plan: at most about 15% faster in-season growth for his group, plus 1 extra point in the offseason for a coach well above the usual level, and up to 20% more recruiting interest at his positions.",
+                ),
+                Table(listOf(
+                    "Development" to "Growth for his group",
+                    "Recruiting" to "Interest from prospects at his positions",
+                    "Open spot" to "A graduate assistant fills in (weak)",
+                )),
+            ),
+            ClinicPage(
+                "Hiring and firing",
+                listOf(
+                    "The head coach hires all of them. As OC you run the offensive position coaches; as DC the defensive ones. The special teams coordinator answers to the head coach.",
+                    "Position coaches have their own budget. You can always hire someone cheaper than the coach he replaces. Fire a coach and a graduate assistant fills in until you hire someone or the next season starts.",
+                    "Good position coaches get hired away as coordinators after the season, more often after a winning year, and older ones retire. A fresh set of candidates shows up every offseason.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your WR coach has a high recruiting rating. Who does it help?",
+                listOf("Every recruit", "Receiver prospects", "Only transfers"), 1,
+                "A position coach recruits his own position. Your WR coach helps with receivers.",
+            ),
+            ClinicQuestion(
+                "As DC, which coach can you hire?",
+                listOf("The quarterbacks coach", "The linebackers coach", "The special teams coordinator"), 1,
+                "Coordinators run their own side's position coaches. The head coach picks the rest.",
             ),
         ),
     )

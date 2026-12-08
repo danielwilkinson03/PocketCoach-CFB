@@ -125,14 +125,22 @@ data class OffPlay(
     val motion: PreSnapMotion? = null,
     /** Custom plays: a run fake before the throw (plays from the playbook use the PLAY_ACTION concept instead). */
     val playAction: Boolean = false,
+    /** Who is on the field, when it isn't the formation's usual group (four receivers from Doubles, say). */
+    val personnelOverride: Personnel? = null,
     /** Receivers hot-routed at the line (see [PreSnap.withHotRoutes]): a quick one is thrown on time against pressure. */
     val hot: Set<String> = emptySet(),
 ) {
     val isPass get() = run == null
     val isCustom get() = id.startsWith(CustomPlays.OFF_PREFIX)
 
-    /** Where everyone lines up at the snap. */
-    fun lineup(): Map<String, FormationSpot> = spots ?: formationSpots(formation)
+    /** Where everyone lines up at the snap, and who (WR, TE, FB...) is in each spot. */
+    fun lineup(): Map<String, FormationSpot> {
+        val base = spots ?: formationSpots(formation)
+        return personnelOverride?.let { Personnel.relabel(base, it) } ?: base
+    }
+
+    /** The personnel package this play is called from (11, 12, 21...). */
+    val personnel: Personnel by lazy { Personnel.count(lineup()) }
 }
 
 /** Pre-snap motion: [slot] starts at [from] and jogs to his lineup spot before the snap. */
@@ -164,7 +172,7 @@ object Playbook {
         run("counter", "Counter", OffConcept.INSIDE_RUN, Formation.SINGLEBACK, Slots.RB, -2.2f, RunScheme.GAP, "Fake right, pull the guard and tight end, cut back left."),
         run("duo", "Duo", OffConcept.INSIDE_RUN, Formation.SINGLEBACK, Slots.RB, 0.5f, RunScheme.ZONE, "Double teams inside. A downhill, between-the-tackles run."),
         run("draw", "HB Draw", OffConcept.INSIDE_RUN, Formation.DOUBLES, Slots.RB, 0f, RunScheme.DRAW, "Looks like a pass, then a delayed handoff. Great against rushers.",
-            Slots.X to R.go, Slots.Z to R.go),
+            Slots.X to R.go, Slots.Z to R.go).copy(personnelOverride = Personnel.TEN),
         run("fb_dive", "FB Dive", OffConcept.INSIDE_RUN, Formation.GOAL_LINE, Slots.SL, 0.8f, RunScheme.GAP, "Quick hitter for short yardage."),
         // Outside runs
         run("outside_zone", "Outside Zone", OffConcept.OUTSIDE_RUN, Formation.SINGLEBACK, Slots.RB, 7f, RunScheme.OUTSIDE, "Everyone reaches right; back presses the edge then cuts."),
@@ -173,13 +181,13 @@ object Playbook {
         run("pin_pull", "Pin and Pull", OffConcept.OUTSIDE_RUN, Formation.SHOTGUN, Slots.RB, 8.5f, RunScheme.GAP, "Guards pull to the trips side to lead the way."),
         // Quick passes
         pass("slants", "Slants", OffConcept.QUICK_PASS, Formation.DOUBLES, listOf(Slots.X, Slots.Z, Slots.SL), "Everyone slants. Ball out fast, beats the blitz.",
-            Slots.X to R.slant, Slots.SL to R.slant, Slots.Z to R.slant, Slots.TE to R.slant, Slots.RB to R.swing),
+            Slots.X to R.slant, Slots.SL to R.slant, Slots.Z to R.slant, Slots.TE to R.slant, Slots.RB to R.swing).copy(personnelOverride = Personnel.TEN),
         pass("stick", "Stick", OffConcept.QUICK_PASS, Formation.SHOTGUN, listOf(Slots.TE, Slots.SL, Slots.RB), "Tight end sits at 6, slot runs to the flat. Zone beater.",
             Slots.X to R.hitch, Slots.Z to R.go, Slots.SL to R.flat, Slots.TE to R.stick, Slots.RB to R.swing),
         pass("quick_outs", "Quick Outs", OffConcept.QUICK_PASS, Formation.DOUBLES, listOf(Slots.Z, Slots.X, Slots.SL), "Fast outs to both sidelines. Stops the clock.",
             Slots.X to R.quickOut, Slots.SL to R.hitch, Slots.Z to R.quickOut, Slots.TE to R.hitch, Slots.RB to R.flat),
         pass("spacing", "Spacing", OffConcept.QUICK_PASS, Formation.EMPTY, listOf(Slots.SL, Slots.TE, Slots.RB), "Five quick options spread across the field.",
-            Slots.X to R.hitch, Slots.Z to R.hitch, Slots.SL to R.sit, Slots.TE to R.stick, Slots.RB to R.quickOut),
+            Slots.X to R.hitch, Slots.Z to R.hitch, Slots.SL to R.sit, Slots.TE to R.stick, Slots.RB to R.quickOut).copy(personnelOverride = Personnel.TEN),
         pass("snag", "Snag", OffConcept.QUICK_PASS, Formation.BUNCH, listOf(Slots.SL, Slots.TE, Slots.Z), "Bunch triangle: corner, snag and flat stretch one defender.",
             Slots.X to R.slant, Slots.Z to R.flat, Slots.SL to R.sit, Slots.TE to R.corner, Slots.RB to R.swing),
         // Medium passes
@@ -195,7 +203,7 @@ object Playbook {
             Slots.X to R.post, Slots.Z to R.corner, Slots.SL to R.flat, Slots.TE to R.cross, Slots.RB to R.swing),
         // Deep shots
         pass("four_verts", "Four Verticals", OffConcept.DEEP_SHOT, Formation.DOUBLES, listOf(Slots.SL, Slots.TE, Slots.X, Slots.Z), "Four receivers go deep. Pressure on the safeties.",
-            Slots.X to R.go, Slots.SL to R.seam, Slots.TE to R.seam, Slots.Z to R.go, Slots.RB to R.flat),
+            Slots.X to R.go, Slots.SL to R.seam, Slots.TE to R.seam, Slots.Z to R.go, Slots.RB to R.flat).copy(personnelOverride = Personnel.TEN),
         pass("post_wheel", "Post Wheel", OffConcept.DEEP_SHOT, Formation.SHOTGUN, listOf(Slots.SL, Slots.Z, Slots.X), "Slot wheels up the sideline under a post.",
             Slots.X to R.go, Slots.Z to R.post, Slots.SL to R.wheel, Slots.TE to R.dig),
         pass("dagger", "Dagger", OffConcept.DEEP_SHOT, Formation.SHOTGUN, listOf(Slots.Z, Slots.SL, Slots.TE), "Seam clears the middle for a deep dig behind it.",
@@ -203,7 +211,7 @@ object Playbook {
         pass("mills", "Mills", OffConcept.DEEP_SHOT, Formation.SINGLEBACK, listOf(Slots.Z, Slots.X, Slots.TE), "Post over a dig. Max protection buys time.",
             Slots.X to R.dig, Slots.Z to R.post, Slots.TE to R.release),
         pass("fades", "Fade Away", OffConcept.DEEP_SHOT, Formation.EMPTY, listOf(Slots.X, Slots.Z, Slots.SL), "Outside fades against press coverage.",
-            Slots.X to R.go, Slots.Z to R.go, Slots.SL to R.seam, Slots.TE to R.stick, Slots.RB to R.hitch),
+            Slots.X to R.go, Slots.Z to R.go, Slots.SL to R.seam, Slots.TE to R.stick, Slots.RB to R.hitch).copy(personnelOverride = Personnel.TEN),
         // Screens
         pass("rb_screen", "HB Screen", OffConcept.SCREEN, Formation.DOUBLES, listOf(Slots.RB), "Let the rush in, dump it to the back behind a wall.",
             Slots.X to R.go, Slots.Z to R.go, Slots.SL to R.release, Slots.TE to R.release, Slots.RB to R.rbScreen),
@@ -229,7 +237,7 @@ object Playbook {
         run("speed_option", "Speed Option", OffConcept.QB_OPTION, Formation.PISTOL, Slots.QB, 9f, RunScheme.OPTION, "QB attacks the edge with the back trailing for a pitch."),
         run("qb_power", "QB Power", OffConcept.QB_OPTION, Formation.SHOTGUN, Slots.QB, 2f, RunScheme.GAP, "Back leads, QB follows the pulling guard."),
         run("qb_draw", "QB Draw", OffConcept.QB_OPTION, Formation.EMPTY, Slots.QB, 0f, RunScheme.DRAW, "Spread them out, then the QB runs it up the gut.",
-            Slots.X to R.go, Slots.Z to R.go, Slots.SL to R.seam),
+            Slots.X to R.go, Slots.Z to R.go, Slots.SL to R.seam).copy(personnelOverride = Personnel.TEN),
         run("qb_sneak", "QB Sneak", OffConcept.QB_OPTION, Formation.GOAL_LINE, Slots.QB, 0.4f, RunScheme.GAP, "Push the pile for a yard."),
         // Trick plays: big gains when the defense over-commits, disasters when it sniffs them out.
         pass("flea_flicker", "Flea Flicker", OffConcept.TRICK, Formation.SINGLEBACK, listOf(Slots.Z, Slots.X, Slots.TE), TrickPlay.FLEA_FLICKER.blurb,
@@ -256,6 +264,8 @@ object Playbook {
     fun offOrNull(id: String): OffPlay? = byId[id]
     fun forConcept(c: OffConcept, nearGoal: Boolean = false) = offense.filter { it.concept == c && (nearGoal || it.formation != Formation.GOAL_LINE) }
     fun forFormation(f: Formation) = offense.filter { it.formation == f }
+    /** Plays called from a personnel package (goal-line sets only near the goal line, like [forConcept]). */
+    fun forPersonnel(p: Personnel, nearGoal: Boolean = false) = offense.filter { it.personnel == p && (nearGoal || it.formation != Formation.GOAL_LINE) }
 
     // ---------- defense ----------
 
@@ -280,6 +290,8 @@ data class DefPlay(
     val rushers: List<String>,
     val zones: Map<String, Zone> = emptyMap(),
     val blurb: String = "",
+    /** Drawn defenses can be tied to one personnel package; null = whatever matches the offense. */
+    val pkg: DefPackage? = null,
 )
 
 object DefPlays {

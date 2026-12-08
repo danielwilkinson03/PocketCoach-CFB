@@ -27,7 +27,7 @@ class AnimationRealismTest {
         var worstSpeed = 0f
         for (op in Playbook.offense) for (dp in Playbook.defense) for (flip in listOf(false, true)) {
             val ctx = PlayContext(home, away, OffenseCall(op, flip), dp, ballOn = 35, down = 1, distance = 10,
-                hostileCrowd = 0.2, offenseFatigue = 0.0, defenseFatigue = 0.0)
+                hostileCrowd = 0.2)
             val r = resolver.resolve(ctx, DefLook.of(dp.category, emptySet()))
             val a = r.anim ?: continue
             plays++

@@ -128,6 +128,8 @@ fun GameScreen(vm: AppViewModel) {
         }
     }
     var paused by remember { mutableStateOf(false) }
+    /** Which side of the ball the depth chart opens on (from the energy bars), or null for the first you run. */
+    var depthStart by remember { mutableStateOf<com.pocketcoach.engine.model.Side?>(null) }
     /** The in-game depth chart, opened from the pause menu (the game stays paused under it). */
     var depthOpen by remember { mutableStateOf(false) }
     var playClock by remember { mutableIntStateOf(40) }
@@ -422,6 +424,8 @@ fun GameScreen(vm: AppViewModel) {
     @Suppress("UNUSED_VARIABLE") val r = refresh
     // Lined up at the line (a play is called, the snap hasn't happened): changes stay here until the snap.
     val lineUi = if (calling && anim == null) rememberLineUpUi(sim) else null
+    // The package the user picked for the defense they lined up in (null = staff matches).
+    var linePkg by remember { mutableStateOf<com.pocketcoach.engine.sim.DefPackage?>(null) }
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
@@ -544,6 +548,7 @@ fun GameScreen(vm: AppViewModel) {
                             vm.haptics.tick()
                             refresh++
                         }
+                        EnergyStrip(sim, offense = true) { depthStart = com.pocketcoach.engine.model.Side.OFFENSE; paused = true; depthOpen = true }
                         if (sim.userSide == TeamSide.AWAY && !sim.setup.neutralSite) {
                             SilentCountChip(sim.silentCount, p.noise) {
                                 sim.setSilentCount(!sim.silentCount)
@@ -618,6 +623,9 @@ fun GameScreen(vm: AppViewModel) {
                             onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, true, sit, id) { lastText = it } },
                             tempo = tempo,
                             onTempo = { tempo = it },
+                            byPersonnel = vm.prefs.pickByPersonnel,
+                            onByPersonnel = { vm.prefs.savePickByPersonnel(it) },
+                            answer = { pers, t -> sim.expectedPackage(pers, t) },
                         ) { play, flipped, t ->
                             callOff(play.id, flipped, t)
                         } }
@@ -629,7 +637,9 @@ fun GameScreen(vm: AppViewModel) {
                             gradeCall { snap -> com.pocketcoach.engine.exhibition.CallGrader.gradeDefense(sim, snap, id) }
                             doSnap {
                                 sim.adjustDefense(lineUi.adjust)
-                                sim.submitDefense(id, elapsed)
+                                val pkg = linePkg
+                                linePkg = null
+                                sim.submitDefense(id, elapsed, pkg)
                             }
                         }
                     } else {
@@ -640,10 +650,12 @@ fun GameScreen(vm: AppViewModel) {
                             vm.haptics.tick()
                             refresh++
                         }
-                        ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""}") {}
+                        EnergyStrip(sim, offense = false) { depthStart = com.pocketcoach.engine.model.Side.DEFENSE; paused = true; depthOpen = true }
+                        ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""} · ${p.personnel.code} personnel (${p.personnel.label})") {}
                         val sit = CallSheets.situation(sim)
-                        val callDef = { id: String ->
+                        val callDef = { id: String, pkg: com.pocketcoach.engine.sim.DefPackage? ->
                             if (!tapBlocked() && sim.lineUp(id)) {
+                                linePkg = pkg
                                 vm.recordGame()
                                 vm.haptics.tick()
                                 sim.lineUp?.note?.let { lastText = it }
@@ -651,15 +663,19 @@ fun GameScreen(vm: AppViewModel) {
                             }
                         }
                         if (sheetCareer != null) {
-                            CallSheetStrip(sheetDefense(sheetCareer, sit, sim.ballOn >= 90), sit) { id -> callDef(id) }
+                            CallSheetStrip(sheetDefense(sheetCareer, sit, sim.ballOn >= 90), sit) { id -> callDef(id, null) }
                         }
                         DefensePicker(
                             goalLine = sim.ballOn >= 90,
                             custom = sim.customDefense,
                             isPinned = { id -> sheetCareer?.let { CallSheets.isPinned(it.callSheet, false, sit, id) } ?: false },
                             onPin = if (sheetCareer == null) null else { id -> pinToSheet(vm, false, sit, id) { lastText = it } },
-                        ) { def ->
-                            callDef(def.id)
+                            byPersonnel = vm.prefs.pickByPersonnel,
+                            onByPersonnel = { vm.prefs.savePickByPersonnel(it) },
+                            match = p.match,
+                            locked = p.locked,
+                        ) { def, pkg ->
+                            callDef(def.id, pkg)
                         }
                     }
                     is Pending.FourthDown -> {
@@ -771,11 +787,12 @@ fun GameScreen(vm: AppViewModel) {
                 onResume = { paused = false },
                 onFullGame = { sim.changeMode(PlayMode.FULL); vm.recordGame(); paused = false; refreshPending() },
                 onSimRest = { paused = false; vm.simRestOfGame() },
-                onQuit = if (vm.exhibition != null) ({ paused = false; vm.quitExhibition() }) else null,
-                onDepth = { depthOpen = true },
+                onQuit = if (vm.exhibition != null) ({ paused = false; vm.quitExhibition() }) else if (vm.springGame) ({ paused = false; vm.quitSpringGame() }) else null,
+                quitLabel = if (vm.springGame) "Leave the spring game" else "Quit to menu",
+                onDepth = { depthStart = null; depthOpen = true },
             )
             if (depthOpen) {
-                GameDepthOverlay(sim, onChanged = { vm.recordGame() }, onClose = { depthOpen = false; refresh++ })
+                GameDepthOverlay(sim, depthStart, onChanged = { vm.recordGame() }, onClose = { depthOpen = false; refresh++ })
             }
         }
         GuideOverlay(vm, guideSpot)
@@ -783,7 +800,7 @@ fun GameScreen(vm: AppViewModel) {
             val id = vm.clipIdOf(r)
             @Suppress("UNUSED_VARIABLE") val v = vm.version
             replayItemOf(r, sim, null, id)?.let { item ->
-                ReplayViewer(item, starred = if (vm.exhibition != null) null else vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replayRec = null }, startSpeed = if (r.highlightScore >= 40) 0.5f else 1f)
+                ReplayViewer(item, starred = if (vm.noHighlights) null else vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replayRec = null }, startSpeed = if (r.highlightScore >= 40) 0.5f else 1f)
             }
         }
     }
@@ -1081,7 +1098,7 @@ internal fun CallGrid(labels: List<String>, extra: String?, onPick: (Int) -> Uni
 }
 
 @Composable
-private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.PlayRecord) -> Unit, onResume: () -> Unit, onFullGame: () -> Unit, onSimRest: () -> Unit, onQuit: (() -> Unit)? = null, onDepth: () -> Unit = {}) {
+private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.PlayRecord) -> Unit, onResume: () -> Unit, onFullGame: () -> Unit, onSimRest: () -> Unit, onQuit: (() -> Unit)? = null, onDepth: () -> Unit = {}, quitLabel: String = "Quit to menu") {
     // Pausing hides the field and play menus so it can't be used to study the defense.
     var tab by remember { mutableStateOf<StatsTab?>(null) }
     Column(Modifier.fillMaxSize().background(Pc.NavyDark).clickable(enabled = false) {}.padding(horizontal = 16.dp, vertical = 12.dp)) {
@@ -1104,14 +1121,14 @@ private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.Pla
                 }
                 if (sim.userDepthSides.isNotEmpty() && !sim.isOver) {
                     val resting = sim.userRestingSides().isNotEmpty()
-                    BigButton("Depth chart & subs", Modifier.fillMaxWidth(), sub = if (resting) "Your backups are in" else "Change who plays, for this game", onClick = onDepth)
+                    BigButton("Depth chart, rotation & subs", Modifier.fillMaxWidth(), sub = if (resting) "Your backups are in" else "Change who plays and how they rotate", onClick = onDepth)
                     Gap()
                 }
                 BigButton("Sim the rest of the game", Modifier.fillMaxWidth(), onClick = onSimRest)
                 if (onQuit != null) {
                     Gap()
                     var sure by remember { mutableStateOf(false) }
-                    BigButton(if (sure) "Tap again to quit" else "Quit to menu", Modifier.fillMaxWidth(), sub = if (sure) "This game won't be saved" else null) {
+                    BigButton(if (sure) "Tap again to quit" else quitLabel, Modifier.fillMaxWidth(), sub = if (sure) "This game won't be saved" else null) {
                         if (sure) onQuit() else sure = true
                     }
                 }

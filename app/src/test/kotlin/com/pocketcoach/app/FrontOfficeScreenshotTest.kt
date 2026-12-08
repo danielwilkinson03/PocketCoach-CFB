@@ -80,6 +80,25 @@ class FrontOfficeScreenshotTest {
         }
     }
 
+    /** Spring position battles before and after the spring game (Alabama, staff-run game). */
+    @Test
+    fun springBattles() {
+        val c = SeasonEngine.newCareer(DataPackLoader.load(), CareerMode.PICK_ANY, "alabama", Role.HC, Difficulty.NORMAL, 1)
+        c.phase = com.pocketcoach.engine.season.SeasonPhase.OFFSEASON
+        c.offseasonStep = com.pocketcoach.engine.season.OffseasonStep.SPRING
+        val s = com.pocketcoach.engine.season.SpringGame.state(c)
+        val before = s.battles.map { it.copy() }
+        com.pocketcoach.engine.season.SpringGame.simByStaff(c)
+        paparazzi.snapshot {
+            Studio(c) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    com.pocketcoach.app.ui.SpringBattlesCard(c, before, decided = false)
+                    com.pocketcoach.app.ui.SpringBattlesCard(c, s.battles, decided = true)
+                }
+            }
+        }
+    }
+
     @Test
     fun weekHub() {
         val c = career()

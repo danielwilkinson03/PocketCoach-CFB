@@ -147,6 +147,7 @@ object SeasonEngine {
             gamePlan = plan,
             chemistry = chem,
             film = film,
+            rotation = c.rotation,
         ).also { it.injuryFactor = Facilities.gameInjuryFactor(c) }
     }
 
@@ -289,6 +290,12 @@ object SeasonEngine {
     /** Record the user's finished game, simulate the rest of the week, and move on. */
     fun finishUserGame(c: Career, sim: GameSim, keyCalls: List<KeyCallGrade> = emptyList()) {
         c.liveGame = null
+        // Rotation changes you made during the game carry into the next one (only for the groups you run).
+        val mine = sim.team(sim.setup.userSide)
+        for (pos in com.pocketcoach.engine.sim.Rotation.groups) if (sim.userControlsDepth(pos)) {
+            val plan = mine.rotation(pos)
+            if (plan == com.pocketcoach.engine.sim.Rotation.default(pos)) c.rotation.remove(pos) else c.rotation[pos] = plan
+        }
         val game = c.userGameThisWeek() ?: return
         // Opponents get this game's film.
         if (sim.setup.scouting && sim.tendencies.snaps.isNotEmpty()) c.userFilm = sim.tendencies.mergedFilm(c.userFilm)
@@ -616,6 +623,8 @@ object SeasonEngine {
             c.chemistry = 55
             c.discipline = DisciplineState(log = c.discipline.log)
             c.staff.clear()
+            c.positionCoaches.clear()
+            c.positionPool.clear()
             CoachingTree.arrived(c)
             Staff.ensureStaff(c)
             RivalCoaches.syncBoss(c)
@@ -679,6 +688,7 @@ object SeasonEngine {
                 c.news.add(0, "Signing Day: your class has ${plural(Recruiting.incoming(c).count { !it.transfer }, "recruit")} (No. ${Recruiting.classRank(c)} nationally); ${signed.size} signed today.")
                 Fans.recruitPosts(c)
                 c.offseasonStep = OffseasonStep.SPRING
+                SpringGame.state(c)
             }
             OffseasonStep.SPRING -> {
                 finishSpring(c, springFocus ?: Focus.FUNDAMENTALS)
@@ -728,8 +738,12 @@ object SeasonEngine {
     /** Spring game, roster turnover and growth, then the NFL Draft (late April). */
     fun finishSpring(c: Career, springFocus: Focus) {
         val rng = Random(c.worldSeed + c.season * 37L)
+        // The spring game settles the position battles (the staff run it if you didn't).
+        SpringGame.simByStaff(c)
+        SpringGame.applyBoosts(c)
         val early = advanceRoster(c, rng, springFocus)
         c.depth = TeamFactory.bestDepth(c.roster).mapValues { it.value.toMutableList() }.toMutableMap()
+        SpringGame.honorBattles(c, c.depth)
         // Only early enrollees are on campus for the spring game; summer arrivals haven't shown up yet.
         val star = c.roster.filter { it.id in early }.maxByOrNull { it.overall }
         if (star != null) c.news.add(0, "Spring game: early enrollee ${star.position.label} ${star.name} (${star.overall}) turns heads.")
@@ -769,7 +783,7 @@ object SeasonEngine {
         // Mentoring rolls on its own seed so it never changes the rest of the offseason's dice.
         val mentored = Mentoring.offseasonBonus(c, Random(c.worldSeed + c.season * 53L + 7))
         val grown = staying.map {
-            val extra = (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev + (mentored[it.id] ?: 0)
+            val extra = (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev + (mentored[it.id] ?: 0) + PositionCoaches.offseasonBonus(c, it.position.group)
             val g = grow(it, rng); if (extra > 0) boostGrowth(g, it, extra) else g
         }.toMutableList()
         // Signed recruits and incoming transfers.

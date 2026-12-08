@@ -413,6 +413,9 @@ class PlayResolver(
         if (GamePlanPoint.BRACKET_DEEP_SHOTS in dp && (c == OffConcept.DEEP_SHOT || c == OffConcept.PLAY_ACTION)) e -= 0.4
         if (GamePlanPoint.SNIFF_OUT_SCREENS in dp && c == OffConcept.SCREEN) e -= 0.6
         if (DefTendency.SOFT_VS_RUN in ctx.defense.defTendencies && !c.isPass) e += 0.4
+        // Film study: you saw this call on tape this week, so your players read it a beat sooner.
+        if (dc in ctx.offense.film.theirCalls) e += FilmReads.EDGE
+        if (c in ctx.defense.film.theirConcepts) e -= FilmReads.EDGE
         e += 0.15 * (ctx.offense.chemistry - ctx.defense.chemistry)
         return e
     }

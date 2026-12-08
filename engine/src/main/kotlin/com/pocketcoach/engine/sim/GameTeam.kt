@@ -17,6 +17,20 @@ enum class GamePlanPoint(val label: String) {
     SNIFF_OUT_SCREENS("Sniff out screens"),
 }
 
+/**
+ * Film-room study: the opponent's calls the user's staff identified on film this week. When the opponent runs
+ * one of them, the user's players recognize it a beat sooner: a small edge (smaller than a game plan point).
+ */
+data class FilmReads(val theirConcepts: Set<OffConcept> = emptySet(), val theirCalls: Set<DefCall> = emptySet()) {
+    val isEmpty get() = theirConcepts.isEmpty() && theirCalls.isEmpty()
+
+    companion object {
+        val NONE = FilmReads()
+        /** Edge per snap when the opponent's call was on the film you studied (game plan points are 0.3 to 0.6). */
+        const val EDGE = 0.2
+    }
+}
+
 /** Who plays in a blowout when the user takes over from the automatic rule (see [GameTeam.subs]). */
 enum class SubMode(val label: String) {
     /** The staff decides: starters rest in a blowout and come back if it tightens up. */
@@ -25,6 +39,14 @@ enum class SubMode(val label: String) {
     BACKUPS("Backups in"),
     /** The starters stay in, whatever the score. */
     STARTERS("Starters in"),
+}
+
+/**
+ * How a computer head coach calls a game: his 4th-down [boldness] (null = the school's old built-in style), how often
+ * he runs trick plays and fakes, and whether he keeps scoring in a blowout. Set from his personality and any feud.
+ */
+class CoachStyle(val boldness: Double? = null, val trickiness: Double = 1.0, val noMercy: Boolean = false) {
+    companion object { val DEFAULT = CoachStyle() }
 }
 
 /** One team as it takes the field for a single game. */
@@ -41,6 +63,10 @@ class GameTeam(
     var gamePlan: Set<GamePlanPoint> = emptySet(),
     /** -1 low, 0 OK, 1 high team chemistry (a fired-up opponent plays at +1). */
     var chemistry: Int = 0,
+    /** The computer head coach's habits (ignored for the user's own calls). */
+    val style: CoachStyle = CoachStyle.DEFAULT,
+    /** What the players studied in the film room this week (see [FilmReads]). */
+    val film: FilmReads = FilmReads.NONE,
 ) {
     private val byId = players.associateBy { it.id }
 
@@ -103,8 +129,8 @@ class GameTeam(
      * The same team as a separate object, for a what-if game (the call grader): a game changes its teams'
      * [resting], depth, subs, [gamePlan] and [chemistry], so a what-if must never share them with the live game.
      */
-    fun copyForSim(): GameTeam =
-        GameTeam(info, players, gameDepth.toMap(), offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry).also {
+    fun copyForSim(film: FilmReads = this.film): GameTeam =
+        GameTeam(info, players, gameDepth.toMap(), offenseCoach, defenseCoach, defTendencies, offTendencies, gamePlan, chemistry, style, film).also {
             it.resting = resting
             it.subModes.putAll(subModes)
             it.sidelinedAtStart.addAll(sidelined)

@@ -42,7 +42,7 @@ object AiCoach {
      * (2024: about 36 runs to 31 passes a game): run-first on 1st and 10 and short yardage, mostly passes on
      * 3rd and long, a mix in between.
      */
-    private fun baseConceptWeights(down: Int, dist: Int, qbFast: Boolean): MutableMap<OffConcept, Double> {
+    internal fun baseConceptWeights(down: Int, dist: Int, qbFast: Boolean): MutableMap<OffConcept, Double> {
         val w = mutableMapOf(
             OffConcept.INSIDE_RUN to 4.0, OffConcept.OUTSIDE_RUN to 2.5, OffConcept.QUICK_PASS to 1.2,
             OffConcept.MEDIUM_PASS to 1.0, OffConcept.DEEP_SHOT to 0.45, OffConcept.SCREEN to 0.35,
@@ -138,7 +138,7 @@ object AiCoach {
         return if (rng.nextDouble() < 0.5 + team.defenseCoach / 250.0) options[rng.nextInt(options.size)] else options.first()
     }
 
-    private fun baseDefenseWeights(down: Int, dist: Int, blitzHappy: Boolean): MutableMap<DefCall, Double> {
+    internal fun baseDefenseWeights(down: Int, dist: Int, blitzHappy: Boolean): MutableMap<DefCall, Double> {
         val w = mutableMapOf(
             DefCall.BASE_ZONE to 1.6, DefCall.TWO_DEEP to 1.2, DefCall.MAN_PRESS to 0.9, DefCall.BLITZ to 0.5,
             DefCall.RUN_STUFF to 0.7, DefCall.PREVENT to 0.05,
@@ -254,8 +254,9 @@ object AiCoach {
      * Every school's coach has his own fixed style; better play callers trust their offense a little more.
      */
     fun aggressiveness(team: GameTeam): Double {
-        val style = ((team.info.id.hashCode() ushr 3) % 1000) / 1000.0 - 0.5 // -0.5..0.5, fixed per school
-        return style * 0.5 + (team.offenseCoach - 60) / 100.0 * 0.25
+        // The head coach's own habit (see RivalCoaches), or the school's fixed style when he has none.
+        val style = team.style.boldness ?: ((((team.info.id.hashCode() ushr 3) % 1000) / 1000.0 - 0.5) * 0.5)
+        return style + (team.offenseCoach - 60) / 100.0 * 0.25
     }
 
     /** Where the other team should start after our punt from [ballOn]: about 36 yards net, pinned inside the 20 from near midfield. */
@@ -359,6 +360,7 @@ object AiCoach {
         var p = 0.011 + (team.offenseCoach - 60) / 4000.0
         if (twoPoint) p = 0.12
         if (g.quarter >= 3 && diff <= -9) p += 0.012
+        if (!twoPoint && !desperation) p *= team.style.trickiness
         if (desperation) p = 0.35
         if (!twoPoint && (g.down == 4 || g.ballOn < 15)) p *= 0.3
         if (roll >= p) return null
@@ -396,7 +398,7 @@ object AiCoach {
             choice == FourthDownChoice.FIELD_GOAL && g.distance <= 4 && g.ballOn >= 70 -> 0.015
             else -> 0.0
         }
-        p *= 0.6 + g.offenseTeam.offenseCoach / 100.0
+        p *= (0.6 + g.offenseTeam.offenseCoach / 100.0) * g.offenseTeam.style.trickiness
         if (g.quarter == 4 && diff < 0 && g.clock < 480) p *= 3.0
         repeat(seen) { p *= 0.4 }
         return roll < p

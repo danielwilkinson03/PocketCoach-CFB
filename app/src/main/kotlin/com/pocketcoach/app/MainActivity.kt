@@ -150,7 +150,7 @@ fun App(vm: AppViewModel) {
         Screen.Title -> null
         Screen.NewCareer -> Screen.Title
         is Screen.Hub -> if (s.tab != HubTab.WEEK) Screen.Hub() else null
-        Screen.Practice, Screen.GamePlan, Screen.LockerRoom, Screen.PreGame -> Screen.Hub()
+        Screen.Practice, Screen.GamePlan, Screen.OpponentFilm, Screen.LockerRoom, Screen.PreGame -> Screen.Hub()
         Screen.DepthChart -> vm.depthChartBack
         is Screen.PlayerDetail -> s.back
         is Screen.Prospect -> s.back
@@ -181,6 +181,9 @@ fun App(vm: AppViewModel) {
         is Screen.RivalryWeek -> s.back
         Screen.Press, Screen.Storylines -> Screen.Hub()
         Screen.Legacy -> Screen.Hub(HubTab.CAREER)
+        Screen.RivalCoaches -> Screen.Hub(HubTab.CAREER)
+        is Screen.RivalCoach -> s.back
+        Screen.CoachProfile -> Screen.Hub(HubTab.CAREER)
         Screen.Playbook -> Screen.Hub(HubTab.TEAM)
         is Screen.Honors -> Screen.Hub(HubTab.CAREER)
         is Screen.AppIcon -> s.back
@@ -209,6 +212,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.Hub -> HubScreen(vm, s.tab)
         Screen.Practice -> PracticeScreen(vm)
         Screen.GamePlan -> GamePlanScreen(vm)
+        Screen.OpponentFilm -> com.pocketcoach.app.ui.OpponentFilmScreen(vm)
         Screen.DepthChart -> DepthChartScreen(vm)
         Screen.LockerRoom -> LockerRoomScreen(vm)
         Screen.InjuryReport -> com.pocketcoach.app.ui.InjuryReportScreen(vm)
@@ -247,6 +251,9 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         Screen.Storylines -> com.pocketcoach.app.ui.StorylinesScreen(vm)
         is Screen.RivalryWeek -> com.pocketcoach.app.ui.RivalryWeekScreen(vm, s.back)
         Screen.Legacy -> com.pocketcoach.app.ui.LegacyScreen(vm)
+        Screen.RivalCoaches -> com.pocketcoach.app.ui.RivalCoachesScreen(vm)
+        is Screen.RivalCoach -> com.pocketcoach.app.ui.RivalCoachScreen(vm, s.id, s.back)
+        Screen.CoachProfile -> com.pocketcoach.app.ui.CoachProfileScreen(vm)
         Screen.Playbook -> com.pocketcoach.app.ui.PlaybookScreen(vm)
         is Screen.PlayEditor -> com.pocketcoach.app.ui.PlayEditorScreen(vm, s.offense)
         is Screen.Honors -> com.pocketcoach.app.ui.HonorsScreen(vm, s.tab)

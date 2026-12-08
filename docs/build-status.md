@@ -3,6 +3,19 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Film room (December 2026)
+- **Opponent film room** before every game (Week screen and Game plan): 6 clips of the opponent's favorite calls by down and distance, each with one easy question (formation, kind of play, coverage, deep safeties) and a short lesson after. Right answers give a small edge in the game when they use those calls. New clinic lesson "The film room". Save format version 33 (older saves load with no film studied).
+- Simplified: clips show a still pre-snap picture and the play art, not an animated replay; computer opponents don't watch film on you (they already learn your tendencies during games).
+
+## Rival coaches and feuds (December 2026)
+- **Every school has a named head coach** with a personality that changes how he calls games (4th downs, trick plays, mercy), a full career record and job security. Coaches are fired, retire and move up every offseason (the coaching carousel), and your departing coordinators take real open jobs.
+- **Feud meter** with each coach: grows from running up the score, upsets, close finishes, press-conference quotes and taking his job; a heated feud fires his team up next meeting (and yours, if he won the last one). Postgame handshakes, news stories and Saturday Countdown lines. Rival coaches screen on the Career tab; coach lines on the week hub and pregame.
+- Not built: feuds between two computer coaches, recruiting battles feeding the feud, press conference questions about a feud.
+
+## Coach profile and career stats (December 2026)
+- Career tab > Coach profile (`season/CoachProfile.kt`, `ui/CoachProfileScreens.kt`): four tabs. Overview: career record, titles, playoff trips, by role, by school, postseason records (conference title games, bowls, playoff, national title games), records by situation (home/away/neutral, conference, rivalry, vs ranked/top 10/top 5, as a ranked team, one-score games, blowouts), signature wins, toughest losses, coaching honors, streaks. Seasons: every year with finish, final rank and grade, plus every postseason game. Opponents: record, streak and last result vs every team. Produced: your coaching tree (coaches, head coaches, their records and titles), Heismans, national awards, All-Americans, draft picks, Pro Bowls, All-Pros, rings, Hall of Famers.
+- Every game you coach is logged with both teams' rankings going into it (`Career.coachLog`, save version 31). Older saves start the log with the season in progress; older seasons still count in the season table and the by-role and by-school records, and opponent W-L reaches back to save version 8 via the rivalry book.
+
 ## Fan pulse (December 2026)
 - **Fan mood meter** (0 to 100, from "Calling for a change" to "Ecstatic") for the school you coach, on the Week screen and Career tab, with a week-by-week trend line and a "What moved them" list.
 - Fans judge each result against the pregame win chance (upset wins thrill, losses as a big favorite sting; rivalry games count 1.5x; bigger jobs have harsher fans; bowl and playoff losses count half). The poll (ranked, top 10, No. 1, dropping out), podium quotes, coordinator hires and firings, and recruiting commitments and flips move it too. The mood cools 6% of the way back to normal each week, and is harder to push further near the top or bottom.
@@ -10,7 +23,6 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Fan feed**: posts from each school's eight fictional regulars (the die-hard, the student, the alum, the doomer, the optimist, the stats nerd, the booster, the old-timer), rival fans after rivalry games and upsets, an insider account for hires, and recruits announcing commitments and transfers. Filters: All, Fans, Recruits, Rivals.
 - A new job starts a new fan base. New coach's clinic lesson "Fan pulse". Save format version 29 (older saves start with neutral fans and an empty feed).
 - Not built: fan mood doesn't change crowd size or noise yet (a natural fit for ticket sales and attendance).
-
 
 ## Playoff committee rankings (December 2026)
 - **Weekly CFP rankings**: the selection committee's own top 25, separate from the poll, comes out the Tuesday after each of the last five regular-season weeks (Nov 3 to Dec 1 in 2026), then the final ranking on Selection Sunday (Dec 6) picks the 12-team field under the real 2026 bid rules, sets the seeds and orders the bowls.
@@ -221,7 +233,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Realistic movement**: players accelerate and top out by their speed ratings, linemen engage and shed blocks, defenders cover man or zone and take pursuit angles, and after the whistle everyone eases up instead of racing to the ball.
 - **Team-branded fields**: home team's colors and name in the end zones, its logo at midfield, college hash marks, and the famous colored turf at Boise State and Coastal Carolina.
 - **Multiple save files**: 5 slots on the title screen. The 0.1 save moves into slot 1 automatically.
-- **Recruiting**: weekly hours, a 420-prospect national pool with hidden ratings until scouted, 2-3 motives per recruit with your school's grade on each, calls, scouting, offers, official visits (better on home game weekends), commitments and flips, rival schools recruiting, summer commitments, early signing period (title game week) and National Signing Day. Each class also has about 30 junior college transfers (ready now, their JUCO seasons count toward the five), 8 Australian punters and 10 other international prospects (raw, wider scouting ranges), with JUCO and International filters (save version 23). Staff use any hours you leave (can be turned off). OC/DC recruit their side with fewer hours and need head coach approval for offers.
+- **Recruiting**: weekly hours, a 420-prospect national pool with hidden ratings until scouted, 2-3 motives per recruit with your school's grade on each, calls, scouting, offers, official visits (better on home game weekends), commitments and flips, rival schools recruiting, summer commitments, early signing period (title game week) and National Signing Day. Each class also has about 30 junior college transfers (ready now, their JUCO seasons count toward the five), 8 Australian punters and 10 other international prospects (raw, wider scouting ranges), with JUCO and International filters (save version 25). Staff use any hours you leave (can be turned off). OC/DC recruit their side with fewer hours and need head coach approval for offers.
 - **NIL**: yearly NIL pool from the school's budget, multi-year deals, rival bids, boosters to pitch, raise requests from your own breakout players, "let staff set NIL" with a per-player limit.
 - **Transfer portal**: one January window (keep phase for raise requests, then 3 portal days), your unhappy or buried players may enter, 70 national transfers with visible ratings.
 - **Offseason calendar**: coaching carousel, keep your players, transfer portal, Signing Day, spring practice (pick a development focus, see position battles, spring game), then the new season. Signees and transfers join the roster; preferred walk-ons fill thin spots; 105-man limit.

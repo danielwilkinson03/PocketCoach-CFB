@@ -192,7 +192,7 @@ class Settings(
     var simStopLocker: Boolean = true,
     /** Sim ahead stops for a discipline or academic decision (save version 20+). */
     var simStopDiscipline: Boolean = true,
-    /** Conference realignment over the years (save version 26+): realistic, real moves only, or off. */
+    /** Conference realignment over the years (save version 27+): realistic, real moves only, or off. */
     var realignment: RealignMode = RealignMode.REALISTIC,
 )
 
@@ -297,7 +297,9 @@ class Career(
     var tree: CoachingTreeState = CoachingTreeState(),
     /** Discipline cases, suspensions and academics (save version 25+). */
     var discipline: DisciplineState = DisciplineState(),
-    /** Conference realignment: moves announced, done and vetoed (save version 26+). */
+    /** Team captains voted in before each season (save version 26+); the vote is held on first use. */
+    var captains: CaptainState = CaptainState(),
+    /** Conference realignment: moves announced, done and vetoed (save version 27+). */
     var realignment: RealignmentState = RealignmentState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -312,7 +314,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 26
+        const val CURRENT_SAVE_VERSION = 27
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

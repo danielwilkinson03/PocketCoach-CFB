@@ -136,6 +136,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
         act.vm?.let { SimReportCard(it) }
         act.vm?.let { if (!it.guide.active) ClinicTipCard(it, Screen.Hub()) }
         act.vm?.let { PressCard(it, c) }
+        HandshakeCard(c)
         act.vm?.let { CommitteeCard(it, c) }
         if (game != null) {
             val oppId = game.opponentOf(c.userTeamId)
@@ -153,6 +154,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                         (if (game.neutral) " · neutral site" else if (home) " · home" else " · away")
                     Text(where, style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     RivalryBanner(c, c.userTeamId, oppId, "")
+                    CoachMatchupLine(c, oppId) { act.go(Screen.RivalCoach(it, Screen.Hub())) }
                 }
                 val cols = arrayOf("" to 1f, "Rec" to 0.32f, "AP" to 0.26f, "Ovr" to 0.28f, "Off" to 0.28f, "Def" to 0.28f)
                 TableHeader(*cols, end = setOf(1, 2, 3, 4, 5), hPad = 12.dp)
@@ -775,6 +777,12 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             KeyValue("Trophies in the case", "$held")
             KeyValue("Your career trophy wins", "${st.trophyCase.size}")
             Text("Tap for the trophy case, rivalry series records, streaks and program history.", style = FoType.small.copy(color = Fo.Muted))
+        }
+        SectionLabel("Rival coaches")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.RivalCoaches) }) {
+            val top = com.pocketcoach.engine.season.RivalCoaches.feuds(c).firstOrNull()
+            Text(if (top != null && top.heat >= 20) "${com.pocketcoach.engine.season.RivalCoaches.heatLabel(top.heat)}: ${top.name}" else "Every head coach in the country", style = FoType.bodyStrong)
+            Text("Tap for your feuds, your conference's coaches and the coaching carousel.", style = FoType.small.copy(color = Fo.Muted))
         }
         SectionLabel("Rulebook")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Rulebook) }) {

@@ -99,7 +99,9 @@ object SaveCodec {
         { it },
         // 27 -> 28: veteran mentors for freshmen. "mentorPicks" starts empty, so the staff pairs every freshman.
         { it },
-        // 28 -> 29: bowl season (opt-outs, bowl practices, bowl trip). "bowl" starts empty and is set up on the next
+        // 28 -> 29: fan reactions feed and fan mood meter ("fans" starts at a neutral mood with an empty feed).
+        { it },
+        // 29 -> 30: bowl season (opt-outs, bowl practices, bowl trip). "bowl" starts empty and is set up on the next
         // selection day; a save made during bowl week plays that bowl as before (nobody opts out).
         { it },
     )

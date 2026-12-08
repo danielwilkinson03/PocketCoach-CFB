@@ -59,6 +59,7 @@ import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.Screen
 import com.pocketcoach.engine.data.DataPackLoader
 import com.pocketcoach.engine.model.TeamInfo
+import com.pocketcoach.engine.model.Uniform
 import com.pocketcoach.engine.sim.FourthDownChoice
 import com.pocketcoach.engine.sim.GamePlanPoint
 import androidx.compose.ui.unit.IntOffset
@@ -454,8 +455,11 @@ fun GameScreen(vm: AppViewModel) {
             }
             Box(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 8.dp, vertical = 6.dp).clip(RoundedCornerShape(10.dp))) {
                 val offSide = if (anim != null) animOffense else sim.possession
-                FieldView(dots, ball, ballOn, firstDown, teamColor(offInfo.primaryColor), teamColor(defInfo.primaryColor), sim.setup.home.info, offSide == TeamSide.HOME,
-                    art = if (a == null) lineUi?.art(sim) ?: emptyList() else emptyList())
+                FieldView(
+                    dots, ball, ballOn, firstDown, teamColor(offInfo.primaryColor), teamColor(defInfo.primaryColor), sim.setup.home.info, offSide == TeamSide.HOME,
+                    offKit = sim.kit(offSide), defKit = sim.kit(offSide.other()),
+                    art = if (a == null) lineUi?.art(sim) ?: emptyList() else emptyList(),
+                )
                 WeatherOverlay(sim.conditions)
                 weatherBanner?.let { WeatherBanner(it, Modifier.align(Alignment.BottomCenter)) }
                 Column(Modifier.align(Alignment.TopCenter).fillMaxWidth()) {
@@ -913,6 +917,9 @@ private fun turfFor(home: TeamInfo): Color =
 @Composable
 internal fun FieldView(
     dots: List<Dot>, ball: Pt?, ballOn: Int, firstDown: Float?, offColor: Color, defColor: Color, home: TeamInfo, homeOnOffense: Boolean,
+    /** What each side wears; null draws the plain team-color dots (clinic pictures, older saved highlights). */
+    offKit: Uniform? = null,
+    defKit: Uniform? = null,
     /** Play art drawn on the field under the dots (your routes while lined up at the line). */
     art: List<com.pocketcoach.engine.sim.ArtLine> = emptyList(),
 ) {
@@ -979,6 +986,21 @@ internal fun FieldView(
         val labelStyle = TextStyle(fontSize = 8.sp, fontWeight = FontWeight.Bold, fontFamily = Inter)
         for (d in dots) {
             val c = Offset(sx(d.p.x), sy(d.p.y))
+            val kit = if (d.offense) offKit else defKit
+            if (kit != null) {
+                // The player in uniform: jersey fill, helmet-color ring, a thin edge so every look reads on the turf.
+                val rad = if (d.highlight) r * 1.25f else r
+                drawCircle(kitColor(kit.jersey), radius = rad, center = c)
+                drawCircle(kitColor(kit.helmet), radius = rad - r * 0.14f, center = c, style = Stroke(width = r * 0.28f))
+                kit.stripe?.let { st -> drawLine(kitColor(st), Offset(c.x, c.y - rad + 1f), Offset(c.x, c.y - rad + r * 0.3f), strokeWidth = r * 0.16f) }
+                drawCircle(if (kit.light) Pc.NavyDark.copy(alpha = 0.75f) else Color.White.copy(alpha = 0.8f), radius = rad + 1f, center = c, style = Stroke(width = 1.5f))
+                if (d.highlight) drawCircle(Pc.Gold, radius = rad + 3f, center = c, style = Stroke(width = 3f))
+                if (d.label.length <= 2 && (d.offense || d.label != "DL")) {
+                    val m = measurer.measure(d.label, labelStyle.copy(color = kitNumbers(kit)))
+                    drawText(m, topLeft = Offset(c.x - m.size.width / 2f, c.y - m.size.height / 2f))
+                }
+                continue
+            }
             if (d.offense) {
                 drawCircle(offColor, radius = if (d.highlight) r * 1.25f else r, center = c)
                 drawCircle(Color.White, radius = if (d.highlight) r * 1.25f else r, center = c, style = Stroke(width = if (d.highlight) 4f else 2f))
@@ -998,6 +1020,18 @@ internal fun FieldView(
         }
     }
 }
+
+private fun kitColor(rgb: Int) = Color(0xFF000000.toInt() or rgb)
+
+/** The jersey's number color, or white/navy when the real one would be hard to read at dot size. */
+internal fun kitNumbers(kit: Uniform): Color =
+    if (com.pocketcoach.engine.model.TeamTheme.contrast(kit.numbers, kit.jersey) >= 2.4) kitColor(kit.numbers) else onColor(kitColor(kit.jersey))
+
+/** What each team wears in this game (the usual sets for games set up without a pick). */
+internal fun GameSim.kits(): com.pocketcoach.engine.model.UniformMatchup =
+    setup.uniforms ?: com.pocketcoach.engine.model.Uniforms.matchup(setup.home.info, setup.away.info, setup.seed)
+
+internal fun GameSim.kit(side: TeamSide): Uniform = kits().let { if (side == TeamSide.HOME) it.home else it.away }
 
 private fun DrawScope.endZoneText(measurer: androidx.compose.ui.text.TextMeasurer, text: String, centerY: Float, color: Color = Color.White) {
     if (centerY < -40 || centerY > size.height + 40) return

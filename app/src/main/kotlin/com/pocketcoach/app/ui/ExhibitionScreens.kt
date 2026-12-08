@@ -97,6 +97,8 @@ fun ExhibitionScreen(vm: AppViewModel, scenarioId: String?) {
     var venue by rememberSaveable(scenarioId) { mutableStateOf(sc?.venue ?: Venue.HOME) }
     var calls by rememberSaveable { mutableIntStateOf(2) } // 0 offense, 1 defense, 2 both, 3 neither
     var mode by rememberSaveable { mutableStateOf(PlayMode.FULL) }
+    var uniform by rememberSaveable(userId) { mutableIntStateOf(-1) }
+    var chosenUniforms by remember { mutableStateOf(-1 to -1) }
     // 0 = setup, 1 = picking your team, 2 = picking the opponent
     var picking by rememberSaveable { mutableIntStateOf(0) }
 
@@ -164,6 +166,24 @@ fun ExhibitionScreen(vm: AppViewModel, scenarioId: String?) {
                     },
                     style = FoType.small, modifier = Modifier.padding(top = 4.dp),
                 )
+                SectionLabel("Uniforms")
+                val userHome = venue != Venue.AWAY
+                val mySets = remember(me.id) { com.pocketcoach.engine.model.Uniforms.forTeam(me) }
+                val oppHomeLook = remember(opp.id, rollSeed) { com.pocketcoach.engine.model.Uniforms.homePick(opp, rollSeed) }
+                val options = mySets.map { u ->
+                    val clash = !userHome && com.pocketcoach.engine.model.Uniforms.clash(u, oppHomeLook)
+                    com.pocketcoach.engine.season.UniformOption(u, !clash, if (clash) "Clashes" else "")
+                }
+                val mine = options.getOrNull(uniform)?.takeIf { it.legal }?.uniform
+                    ?: options.firstOrNull { it.legal && it.uniform.index == (if (userHome) 0 else 1) }?.uniform
+                    ?: options.first { it.legal }.uniform
+                if (!userHome) UniformLine(opp.school, oppHomeLook)
+                UniformPicker(options, mine.index) { uniform = it; vm.haptics.tick() }
+                val theirs = if (userHome) com.pocketcoach.engine.model.Uniforms.awayPick(opp, mine) else oppHomeLook
+                Gap(4.dp)
+                UniformLine(me.school, mine)
+                if (userHome) UniformLine(opp.school, theirs)
+                chosenUniforms = mine.index to theirs.index
                 SectionLabel("You call")
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf("Offense", "Defense", "Both", "Neither").forEachIndexed { i, l ->
@@ -199,6 +219,8 @@ fun ExhibitionScreen(vm: AppViewModel, scenarioId: String?) {
                         mode = if (sc != null) PlayMode.FULL else mode,
                         seed = System.currentTimeMillis(),
                         scenarioId = sc?.id,
+                        uniform = if (sc == null) chosenUniforms.first else -1,
+                        opponentUniform = if (sc == null) chosenUniforms.second else -1,
                     ),
                 )
             }

@@ -3,6 +3,14 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Real team uniforms (December 2026)
+- Every FBS school has its real uniform sets (helmet and stripe, jersey, numbers, pants), hand-kept in `datapack/uniforms.json` as colors only: the usual home and road looks plus real alternates (blackouts, throwbacks, tribute sets like BC's Red Bandana, WVU's Coal Rush, Tennessee's Smokey Grey).
+- **Pick your look** on the Game day screen (and in exhibitions). The home team picks first (NCAA rule): on the road, your sets that clash with the home jerseys are off limits; at home the visitors change to fit you. LSU wears white at home. Computer teams break out alternates now and then, more for night, rivalry and big games, and dress for their Blackout.
+- **On the field** every dot wears its uniform: jersey fill, helmet-color ring and stripe, real number color. Instant replays too.
+- **Recruits** get a small interest bump (mostly on your board) from a fresh alternate worn at home.
+- New coach's clinic lesson "Uniforms". Save version 40 (older saves load with no uniform history).
+- Simplified: uniform sets were compiled by hand from public photos of the 2025 sets; smaller schools are approximate. Saved highlights and Historic Moments use each school's usual sets. Sim-ahead games wear the usual sets.
+
 ## Spring game (December 2026)
 - **Playable spring game** on the Spring practice step: the returning roster (no one out of eligibility, early NFL entries or departing transfers) plus early enrollees and winter transfers splits into two squads named for the school colors (Team Crimson vs Team White). Call the plays for one squad (your usual side), play key moments, watch the staff call it, or quick sim. Skipping it lets the staff run it.
 - **Position battles**: up to 4 close races for the last starting spot (QB first, then the closest of RB, WR, TE, DL, LB, CB, S, within 5 overall). The two players start for opposite squads; the winner is decided mostly by his spring game stats, a little by overall, a little by luck. Winners get +1 overall and start ahead of the player they beat next season (the staff's lineup honors it while both are healthy and the winner isn't 3+ points worse).
@@ -12,7 +20,7 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Summer conditioning (December 2026)
 - **New offseason step after the NFL Draft**: Summer conditioning. Pick a focus for each position group (Balanced, Speed and agility, Strength and size, Endurance, Recovery and mobility) and a load (Standard or Push it). Head coaches set every group, OC the offense, DC the defense; the strength staff pick the rest (speed for RB/WR/DB, strength for OL/DL/TE, balanced elsewhere).
 - Real rating changes with tradeoffs: speed work costs a little strength and a few pounds, strength work adds pounds and costs a step, endurance raises stamina (less late-game fatigue), recovery raises durability (fewer injuries all season). Freshmen change most, seniors least, a better weight room a bit more. A fitting focus is worth about +1 overall; gains never pass a player's potential.
-- Push it makes changes about 50% bigger with a chance of summer injuries that carry into the season. The screen previews each group's average change; last summer's results are shown the next year. New clinic lesson "Summer conditioning". Save version 36.
+- Push it makes changes about 50% bigger with a chance of summer injuries that carry into the season. The screen previews each group's average change; last summer's results are shown the next year. New clinic lesson "Summer conditioning". Save version 40.
 - Computer teams' yearly growth already includes a normal summer (it is tuned so the national picture stays realistic), so they don't run the extra summer plan. Your staff's default plan is worth a small edge (about half a point of overall at the positions it fits).
 
 ## Film room (December 2026)
@@ -93,7 +101,7 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Rivalry week (December 2026)
 - **Countdown** on the Week screen all season: days to your next rivalry game, opening a rivalry page with the series (first meeting, streaks, biggest win, your record as a coach) and the **past meetings**: the last ten real games of each series before 2026 (ESPN, `fetch_rivalry_games.py`), then every game you play.
 - **Hate week** (the week of the game): a news story, a rivalry segment on Saturday Countdown with the recent results, and the press conference after your last game always asks about the rival (series streak, trophy). Storylines are built from the real series, last year's score, rankings, the conference race and your players from the rival's state.
-- **Your approach** (pick once, locked at kickoff): Embrace the hate (+1 game-day fire for your team; bigger hot-seat swing either way), Business as usual (no edge; a loss stings less), Bring back the legends (+4 chemistry now, recruits warm up). Save version 20.
+- **Your approach** (pick once, locked at kickoff): Embrace the hate (+1 game-day fire for your team; bigger hot-seat swing either way), Business as usual (no edge; a loss stings less), Bring back the legends (+4 chemistry now, recruits warm up). Save version 40.
 - New coach's clinic lesson "Rivalry week: the countdown and hate week".
 
 ## Coach contracts and buyouts (December 2026)

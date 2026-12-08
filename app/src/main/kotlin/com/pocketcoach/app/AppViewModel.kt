@@ -597,9 +597,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------- game day ----------
 
-    fun startGame(mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean) = guarded { startGameNow(mode, hcOffense, hcDefense) }
+    fun startGame(mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, uniform: Int = -1) = guarded { startGameNow(mode, hcOffense, hcDefense, uniform) }
 
-    private fun startGameNow(mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean) {
+    private fun startGameNow(mode: PlayMode, hcOffense: Boolean, hcDefense: Boolean, uniform: Int) {
         // Only from the pre-game screen, once: a second tap must not re-roll a quick-simmed game.
         if (screen != Screen.PreGame) return
         val c = career ?: return
@@ -613,7 +613,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 c.settings.hcCallsOffense = hcOffense
                 c.settings.hcCallsDefense = hcDefense
                 SeasonEngine.prepareForGame(c)
-                val g = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense)
+                val g = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense, uniform)
                 g.simToEnd()
                 SeasonEngine.recordLiveGame(c, g)
                 sim = g
@@ -632,7 +632,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
         exhibition = null
         springGame = false
-        val sim = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense)
+        val sim = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense, uniform)
         game = sim
         recordGame()
         startSound(sim, c.userGameThisWeek()?.homeId == c.userTeamId && !sim.setup.neutralSite)

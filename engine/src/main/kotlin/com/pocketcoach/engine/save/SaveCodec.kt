@@ -129,6 +129,8 @@ object SaveCodec {
         { it },
         // 38 -> 39: in-game rotation by position group ("rotation" starts empty: every group uses the staff's default).
         { it },
+        // 39 -> 40: real team uniforms. Career.uniforms starts empty and a game in progress wears the usual sets.
+        { it },
     )
 
     private fun markDecemberSignees(obj: JsonObject): JsonObject {

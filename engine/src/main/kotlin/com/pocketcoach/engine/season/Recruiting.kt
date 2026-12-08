@@ -871,13 +871,17 @@ object Recruiting {
         RecruitingTrail.hostVisits(c, st, log)
         if (st.staffHandlesRecruiting) staffWork(c, st)
         val won = c.schedule.lastOrNull { it.played && it.involves(c.userTeamId) }?.winnerId() == c.userTeamId
+        // A fresh alternate uniform at home gets recruits talking (a small bump, mostly for kids on your board).
+        val (buzz, buzzNote) = UniformDay.recruitBuzz(c)
+        buzzNote?.let { log += it }
         for (p in st.prospects) {
             if (p.signed) continue
             val before = p.committedTo
             for ((id, v) in p.interest.toMap()) {
                 if (id == c.userTeamId) {
                     // Winning keeps recruits warm; neglect cools them off.
-                    val drift = if (p.committedTo == id) (if (won) 6 else -2) else (if (won) 6 else -8) + (if (p.id in st.board) 0 else -4)
+                    val drift = (if (p.committedTo == id) (if (won) 6 else -2) else (if (won) 6 else -8) + (if (p.id in st.board) 0 else -4)) +
+                        (if (p.id in st.board) buzz else buzz / 2)
                     p.interest[id] = (v + drift).coerceIn(0, 1000)
                 } else {
                     val f = fit(c, id, p)

@@ -1,5 +1,8 @@
 package com.pocketcoach.engine.exhibition
 
+import com.pocketcoach.engine.model.UniformMatchup
+import com.pocketcoach.engine.model.Uniforms
+
 import com.pocketcoach.engine.model.DataPack
 import com.pocketcoach.engine.model.TeamInfo
 import com.pocketcoach.engine.sim.GameAction
@@ -40,6 +43,10 @@ data class ExhibitionConfig(
     val historicId: String? = null,
     /** Started as the daily moment for this day (days since 1970); -1 otherwise. Only the first try of a day counts. */
     val daily: Long = -1,
+    /** Your uniform set (index into your school's sets; -1 = the usual one). */
+    val uniform: Int = -1,
+    /** The opponent's set as shown on the setup screen (-1 = chosen at kickoff). */
+    val opponentUniform: Int = -1,
 )
 
 /** An exhibition in progress (setup + every input), rebuilt with [GameSim.replay] like a career game. */
@@ -201,8 +208,22 @@ object Exhibition {
             adviceQuality = TeamFactory.coachRating(me.prestige, cfg.seed),
             start = sc?.let { startFor(it, userSide) },
             scouting = true,
+            uniforms = uniformsFor(me, opp, userHome, cfg),
             injuries = sc == null,
         )
+    }
+
+    /** Both looks for an exhibition: the home team picks first and the visitors never clash. */
+    fun uniformsFor(me: TeamInfo, opp: TeamInfo, userHome: Boolean, cfg: ExhibitionConfig): UniformMatchup {
+        val mine = Uniforms.forTeam(me).getOrNull(cfg.uniform)
+        val theirs = Uniforms.forTeam(opp).getOrNull(cfg.opponentUniform)
+        return if (userHome) {
+            val h = mine ?: Uniforms.forTeam(me)[0]
+            UniformMatchup(h, Uniforms.replyToHome(opp, h, theirs))
+        } else {
+            val h = theirs ?: Uniforms.homePick(opp, cfg.seed)
+            UniformMatchup(h, Uniforms.replyToHome(me, h, mine))
+        }
     }
 
     fun startFor(sc: Scenario, userSide: TeamSide): GameStart {

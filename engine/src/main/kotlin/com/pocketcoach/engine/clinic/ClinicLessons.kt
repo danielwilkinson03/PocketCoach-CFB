@@ -29,7 +29,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
-            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, summerConditioning, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, springGame, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, coachProfile, retirement,
+            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, summerConditioning, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, springGame, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, coachProfile, retirement,
         )
     }
 
@@ -2109,6 +2109,48 @@ object ClinicLessons {
                 "When is the best week to bring a recruit on an official visit?",
                 listOf("A road game", "A home game with the show on campus", "A bye week"), 1,
                 "A packed, loud home stadium sells the school, and the national show on campus helps most.",
+            ),
+        ),
+    )
+
+    private val uniforms = ClinicLesson(
+        id = "uniforms", chapter = ClinicChapter.WEEK, title = "Uniforms",
+        summary = "Pick your look before every game.",
+        pages = listOf(
+            ClinicPage(
+                "Your school's real looks",
+                listOf(
+                    "Every school has its real uniform sets: the usual home and road looks plus real alternates like blackouts, throwbacks and tribute uniforms. Some schools, like Oregon, have many. Others, like Penn State and Alabama, wear the same look nearly every week.",
+                    "Choose your set on the Game day screen before kickoff. The players on the field wear it: each dot is filled with the jersey color, ringed in the helmet color, with the numbers in the jersey's number color.",
+                ),
+            ),
+            ClinicPage(
+                "Who picks first",
+                listOf(
+                    "College rules say the visitors wear white unless the home team agrees otherwise, so the home team always picks first.",
+                    "On the road you see what the home team is wearing, and any set of yours that is too close to their jerseys is off limits. At LSU, who wear white at home, you wear color.",
+                    "At home you pick anything, and the visitors change to fit you.",
+                    "Computer teams break out alternates now and then, more often for night games, rivalries and big games, and usually dress in black for their fans' Blackout.",
+                ),
+            ),
+            ClinicPage(
+                "Recruits notice",
+                listOf(
+                    "Kids love a fresh look. Wearing an alternate at home gives recruits a small boost of interest, mostly the ones on your board.",
+                    "Wear the same alternate week after week and it stops being news: it only counts if you haven't worn it in your last three games that season. Looks never change how a play goes.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You're the visitor and the home team is in dark jerseys. Which of your sets can you wear?",
+                listOf("Anything you like", "Only sets that contrast with their jerseys", "Only your home set"), 1,
+                "The home team picks first. Visitors must wear jerseys that clearly contrast, usually white.",
+            ),
+            ClinicQuestion(
+                "When does a uniform help recruiting?",
+                listOf("Every game", "A fresh alternate worn at home", "Only in bowl games"), 1,
+                "Recruits notice an alternate at home that you haven't worn in your last three games.",
             ),
         ),
     )

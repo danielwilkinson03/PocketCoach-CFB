@@ -732,11 +732,11 @@ object SeasonEngine {
             }
         }
         val dev = Staff.developmentBonus(c) + Facilities.offseasonGrowthBonus(c)
+        // Mentoring rolls on its own seed so it never changes the rest of the offseason's dice.
+        val mentored = Mentoring.offseasonBonus(c, Random(c.worldSeed + c.season * 53L + 7))
         val grown = staying.map {
-            val g = grow(it, rng)
-            // Position coaches well above the usual level add a point for their players.
-            val extra = (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev + PositionCoaches.offseasonBonus(c, it.position.group)
-            if (extra > 0) boostGrowth(g, it, extra) else g
+            val extra = (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev + (mentored[it.id] ?: 0) + PositionCoaches.offseasonBonus(c, it.position.group)
+            val g = grow(it, rng); if (extra > 0) boostGrowth(g, it, extra) else g
         }.toMutableList()
         // Signed recruits and incoming transfers.
         val newcomers = Recruiting.incoming(c)

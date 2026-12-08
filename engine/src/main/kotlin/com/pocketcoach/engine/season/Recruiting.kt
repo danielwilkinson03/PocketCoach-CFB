@@ -10,6 +10,7 @@ import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.Role
 import com.pocketcoach.engine.model.Side
+import com.pocketcoach.engine.model.personality
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
@@ -72,7 +73,7 @@ class Prospect(
     @EncodeDefault(EncodeDefault.Mode.NEVER) var userNil: Int = 0,
     /** Best rival total offer (school pay plus NIL) per year, in $K. */
     @EncodeDefault(EncodeDefault.Mode.NEVER) var topRivalNil: Int = 0,
-    /** The user's yearly revenue-share (school pay) offer in $K, on top of [userNil] (save version 30+). */
+    /** The user's yearly revenue-share (school pay) offer in $K, on top of [userNil] (save version 31+). */
     @EncodeDefault(EncodeDefault.Mode.NEVER) var userRev: Int = 0,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val transfer: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val fromTeam: String = "",
@@ -1131,6 +1132,7 @@ object Recruiting {
             if (p.morale == com.pocketcoach.engine.model.Morale.UPSET) chance += 25
             if (refused) chance += 45
             chance += RevenueShare.transferRisk(c, p)
+            chance += p.personality.portalShift
             if (paid) chance = 2
             if (rng.nextInt(100) < chance) leaving += p
         }

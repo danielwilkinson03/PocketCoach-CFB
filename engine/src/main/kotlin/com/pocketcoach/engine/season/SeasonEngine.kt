@@ -87,6 +87,7 @@ object SeasonEngine {
         }
         refreshUserRatings(c)
         c.teams.forEach { it.wins = 0; it.losses = 0; it.confWins = 0; it.confLosses = 0; it.pointsFor = 0; it.pointsAgainst = 0; it.confChampion = false }
+        FutureSchedule.state(c, c.season)
         c.schedule = Schedule.forSeason(c, rng).toMutableList()
         c.week = 1
         c.phase = SeasonPhase.REGULAR
@@ -99,6 +100,7 @@ object SeasonEngine {
         Staff.ensureStaff(c)
         Contracts.state(c)
         Facilities.startOfSeason(c)
+        FutureSchedule.settle(c)
         RevenueShare.startSeason(c)?.let { c.news.add(0, it) }
         c.offseasonStep = OffseasonStep.NONE
         c.liveGame = null

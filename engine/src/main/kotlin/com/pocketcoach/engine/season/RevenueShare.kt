@@ -25,7 +25,7 @@ class RevenueRules(
     val notPayingReason: String = "",
 )
 
-/** Your roster's revenue-share pay (save version 30+). Built from the roster on first use. */
+/** Your roster's revenue-share pay (save version 31+). Built from the roster on first use. */
 @Serializable
 class PayrollState(
     var season: Int = 0,

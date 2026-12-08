@@ -101,7 +101,10 @@ object SaveCodec {
         { it },
         // 28 -> 29: fan reactions feed and fan mood meter ("fans" starts at a neutral mood with an empty feed).
         { it },
-        // 29 -> 30: revenue sharing (Career.payroll; Prospect.userRev). Both default to empty/zero; the staff split
+        // 29 -> 30: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
+        // data pack are placed from the data pack each time the save is opened (not stored) (seasons after the one being played).
+        { it },
+        // 30 -> 31: revenue sharing (Career.payroll; Prospect.userRev). Both default to empty/zero; the staff split
         // the school's budget across the roster the first time the save is used.
         { it },
     )

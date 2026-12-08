@@ -67,6 +67,8 @@ sealed interface Screen {
     data class ClinicLesson(val id: String, val back: Screen) : Screen
     data class ClinicDrill(val kind: com.pocketcoach.engine.clinic.DrillKind, val back: Screen) : Screen
     data object Facilities : Screen
+    /** Future non-conference schedules. */
+    data object FutureSchedule : Screen
     /** The rules committee's proposal and veto, and the rules your career's games use. */
     data object Rulebook : Screen
     data class News(val back: Screen = Hub()) : Screen

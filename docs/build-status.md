@@ -8,9 +8,15 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Pick your look** on the Game day screen (and in exhibitions). The home team picks first (NCAA rule): on the road, your sets that clash with the home jerseys are off limits; at home the visitors change to fit you. LSU wears white at home. Computer teams break out alternates now and then, more for night, rivalry and big games, and dress for their Blackout.
 - **On the field** every dot wears its uniform: jersey fill, helmet-color ring and stripe, real number color. Instant replays too.
 - **Recruits** get a small interest bump (mostly on your board) from a fresh alternate worn at home.
-- New coach's clinic lesson "Uniforms". Save version 27 (older saves load with no uniform history).
+- New coach's clinic lesson "Uniforms". Save version 28 (older saves load with no uniform history).
 - Simplified: uniform sets were compiled by hand from public photos of the 2025 sets; smaller schools are approximate. Saved highlights and Historic Moments use each school's usual sets. Sim-ahead games wear the usual sets.
 
+
+## Playoff committee rankings (December 2026)
+- **Weekly CFP rankings**: the selection committee's own top 25, separate from the poll, comes out the Tuesday after each of the last five regular-season weeks (Nov 3 to Dec 1 in 2026), then the final ranking on Selection Sunday (Dec 6) picks the 12-team field under the real 2026 bid rules, sets the seeds and orders the bowls.
+- **The reveal**: a home-screen card when a new ranking is out opens a 25-to-1 reveal (tap by tap or Show all), every team with a short reason (best wins, worst loss, head-to-head, schedule strength), the chair's comments, the bracket "if the season ended today" and the first four out. Every release this season stays on the Rankings tab under Playoff (CFP). The news section and the preview show's playoff picture use it.
+- Conference tiebreaker steps that use the playoff ranking use the committee's ranking once it is out. New coach's clinic lesson "The playoff selection committee". Save format version 27 (older saves start getting rankings at the next release week).
+- Simplified: the committee's "other factors" (injuries to key players) are not modeled; the eye test uses team strength.
 
 ## Home screen widget (December 2026)
 - **Android home screen widget** (4 x 2, resizable). When placed, pick the career save it follows (a slot, or "Last played"), up to five lines in tap order, and the look (black and metallic gold, or the career school's colors). Change it later from the widget's pencil (Android 12+). Tap it to open the game.
@@ -63,7 +69,7 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Rivalry week (December 2026)
 - **Countdown** on the Week screen all season: days to your next rivalry game, opening a rivalry page with the series (first meeting, streaks, biggest win, your record as a coach) and the **past meetings**: the last ten real games of each series before 2026 (ESPN, `fetch_rivalry_games.py`), then every game you play.
 - **Hate week** (the week of the game): a news story, a rivalry segment on Saturday Countdown with the recent results, and the press conference after your last game always asks about the rival (series streak, trophy). Storylines are built from the real series, last year's score, rankings, the conference race and your players from the rival's state.
-- **Your approach** (pick once, locked at kickoff): Embrace the hate (+1 game-day fire for your team; bigger hot-seat swing either way), Business as usual (no edge; a loss stings less), Bring back the legends (+4 chemistry now, recruits warm up). Save version 27.
+- **Your approach** (pick once, locked at kickoff): Embrace the hate (+1 game-day fire for your team; bigger hot-seat swing either way), Business as usual (no edge; a loss stings less), Bring back the legends (+4 chemistry now, recruits warm up). Save version 28.
 - New coach's clinic lesson "Rivalry week: the countdown and hate week".
 
 ## Coach contracts and buyouts (December 2026)

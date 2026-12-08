@@ -94,7 +94,10 @@ object SaveCodec {
         { it },
         // 25 -> 26: team captains ("captains"). Starts empty; the team holds its vote when the save loads.
         { it },
-        // 26 -> 27: real team uniforms. Career.uniforms starts empty and a game in progress wears the usual sets.
+        // 26 -> 27: the playoff selection committee's weekly rankings ("committee" starts empty; a season in progress
+        // gets its first committee ranking at the next release week, and the playoff is picked from the final one).
+        { it },
+        // 27 -> 28: real team uniforms. Career.uniforms starts empty and a game in progress wears the usual sets.
         { it },
     )
 

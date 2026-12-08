@@ -176,6 +176,7 @@ fun App(vm: AppViewModel) {
         is Screen.News -> s.back
         is Screen.PreviewShow -> s.back
         is Screen.SigningShow -> s.back
+        is Screen.Fans -> s.back
         is Screen.Committee -> s.back
         is Screen.RivalryWeek -> s.back
         Screen.Press, Screen.Storylines -> Screen.Hub()
@@ -240,6 +241,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         is Screen.News -> com.pocketcoach.app.ui.NewsScreen(vm, s.back)
         is Screen.PreviewShow -> com.pocketcoach.app.ui.PreviewShowScreen(vm, s.back)
         is Screen.SigningShow -> com.pocketcoach.app.ui.SigningShowScreen(vm, s.national, s.back)
+        is Screen.Fans -> com.pocketcoach.app.ui.FanPulseScreen(vm, s.back)
         is Screen.Committee -> com.pocketcoach.app.ui.CommitteeScreen(vm, s.back)
         Screen.Press -> com.pocketcoach.app.ui.PressScreen(vm)
         Screen.Storylines -> com.pocketcoach.app.ui.StorylinesScreen(vm)

@@ -259,7 +259,7 @@ object Scrapbook {
     private fun posLabel(name: String) = runCatching { com.pocketcoach.engine.model.Position.valueOf(name).label }.getOrDefault(name)
 
     private fun honorWeight(h: String) = when {
-        h.startsWith("Heisman") -> 100
+        h.startsWith(Award.HEISMAN.short) -> 100
         h.startsWith("1st-team All") -> 30
         h.contains("All-American") -> 15
         h.contains("All-") -> 5
@@ -272,7 +272,7 @@ object Scrapbook {
         val out = LinkedHashMap<String, MutableList<String>>()
         fun add(h: Honoree, text: String) { if (h.teamId == teamId && !h.key.startsWith("coach|")) out.getOrPut(h.key) { mutableListOf() } += text }
         s.awards.forEach { add(it.winner, it.award.label) }
-        s.heisman.drop(1).take(3).forEach { add(it.who, "Heisman finalist") }
+        s.heisman.drop(1).take(3).forEach { add(it.who, "${Award.HEISMAN.short} finalist") }
         s.allAmerica.forEach { add(it.who, "${Honors.ordinal(it.team)}-team All-American") }
         s.conferences.forEach { ch ->
             ch.offensivePlayer?.let { add(it, "${ch.conference} Offensive Player of the Year") }
@@ -403,7 +403,7 @@ object Scrapbook {
             if (confTitle(c, p)) first("conf", p.season, "First conference title", "$school, ${p.record}")
             if (p.finish.startsWith("Playoff") || p.finish.startsWith("National")) first("playoff", p.season, "First playoff trip", "$school, ${p.record}")
             if (p.finish.startsWith("National")) first("title", p.season, "First national title", "$school, ${p.record}")
-            p.awards.firstOrNull { it.startsWith("Heisman Trophy") }?.let { first("heisman", p.season, "First Heisman winner", it.substringAfter(": ")) }
+            p.awards.firstOrNull { it.startsWith(Award.HEISMAN.label) }?.let { first("heisman", p.season, "First ${Award.HEISMAN.short} winner", it.substringAfter(": ")) }
         }
         return out
     }

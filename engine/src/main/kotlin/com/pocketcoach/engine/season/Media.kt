@@ -61,13 +61,16 @@ class PressConference(val title: String, val questions: List<PressQuestion>) {
 }
 
 @Serializable
-enum class StoryKind(val label: String) {
+enum class StoryKind(private val text: String) {
     BREAKOUT("Breakout watch"),
-    HEISMAN("Heisman watch"),
+    HEISMAN(""),
     COMEBACK("The road back"),
     HOMECOMING("Homecoming"),
     TRANSFER_RUMOR("Transfer rumors"),
     SENIOR_DAY("Senior Day"),
+    ;
+
+    val label: String get() = if (this == HEISMAN) "${Award.HEISMAN.short} watch" else text
 }
 
 @Serializable
@@ -498,7 +501,7 @@ object Media {
                 .maxByOrNull { it.value.passYds / 2 + it.value.rushYds + it.value.recYds }
                 ?.let { (id, s) ->
                     val p = byId[id]!!
-                    val st = story(c, StoryKind.HEISMAN, p, "${p.name} put up ${statText(s)}. The Heisman buzz starts.")
+                    val st = story(c, StoryKind.HEISMAN, p, "${p.name} put up ${statText(s)}. The ${Award.HEISMAN.short} buzz starts.")
                     st.stage = 1
                     st.yards = yards(s)
                     st.touchdowns = tds(s)
@@ -525,15 +528,15 @@ object Media {
                         s.chapters += "Another big day: ${statText(line)}. Season: ${plural(s.yards, "yard")}, ${s.touchdowns} TD."
                         if (s.stage >= 4) {
                             s.active = false
-                            s.chapters += "${p.name} is the Heisman front-runner. Recruits across the country are watching your program."
+                            s.chapters += "${p.name} is the ${Award.HEISMAN.short} front-runner. Recruits across the country are watching your program."
                             Reputation.nudge(c, 3)
                             setMorale(c, p.id, 1)
                             boostRecruits(c, 25, 0)
-                            report(c, "${p.name} is the Heisman front-runner", s.chapters.last(), big = true)
+                            report(c, "${p.name} is the ${Award.HEISMAN.short} front-runner", s.chapters.last(), big = true)
                         }
                     } else {
                         s.quietWeeks += 2
-                        if (!ctx.won) s.chapters += "A quiet day in a loss. The Heisman hype cools."
+                        if (!ctx.won) s.chapters += "A quiet day in a loss. The ${Award.HEISMAN.short} hype cools."
                     }
                 }
                 StoryKind.BREAKOUT -> {

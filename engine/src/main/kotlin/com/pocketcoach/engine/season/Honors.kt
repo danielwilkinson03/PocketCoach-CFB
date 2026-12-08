@@ -154,33 +154,62 @@ class HonorsState(
     var coachRings: MutableList<String> = mutableListOf(),
 )
 
-/** Real college football awards, in the order of the awards show. */
+/**
+ * College football's national awards, in the order of the awards show. Their real names live in the data pack
+ * (datapack/awards.json), so they can be swapped with the rest of the real names; the names here are generic
+ * stand-ins used only if the pack has none.
+ */
 @Serializable
-enum class Award(val label: String, val blurb: String, val coach: Boolean = false) {
-    HEISMAN("Heisman Trophy", "Most outstanding player"),
-    MAXWELL("Maxwell Award", "Player of the year"),
-    WALTER_CAMP("Walter Camp Award", "Player of the year"),
-    OBRIEN("Davey O'Brien Award", "Best quarterback"),
-    UNITAS("Johnny Unitas Golden Arm", "Best senior quarterback"),
-    DOAK_WALKER("Doak Walker Award", "Best running back"),
-    BILETNIKOFF("Biletnikoff Award", "Best receiver"),
-    MACKEY("John Mackey Award", "Best tight end"),
-    OUTLAND("Outland Trophy", "Best interior lineman"),
-    JOE_MOORE("Joe Moore Award", "Best offensive line (unit)"),
-    BEDNARIK("Chuck Bednarik Award", "Defensive player of the year"),
-    NAGURSKI("Bronko Nagurski Trophy", "Best defensive player"),
-    LOMBARDI("Lombardi Award", "Best lineman or linebacker"),
-    HENDRICKS("Ted Hendricks Award", "Best defensive end"),
-    BUTKUS("Butkus Award", "Best linebacker"),
-    THORPE("Jim Thorpe Award", "Best defensive back"),
-    GROZA("Lou Groza Award", "Best kicker"),
-    RAY_GUY("Ray Guy Award", "Best punter"),
-    FRESHMAN("Shaun Alexander Freshman of the Year", "Best freshman"),
-    AP_COACH("AP Coach of the Year", "Head coach", true),
-    ROBINSON("Eddie Robinson Coach of the Year", "Head coach (writers)", true),
-    BRYANT("Paul \"Bear\" Bryant Award", "Head coach", true),
-    CAMP_COACH("Walter Camp Coach of the Year", "Head coach", true),
-    BROYLES("Broyles Award", "Best assistant coach", true),
+enum class Award(private val generic: String, private val genericBlurb: String, val coach: Boolean = false) {
+    HEISMAN("National Player of the Year", "Most outstanding player"),
+    MAXWELL("Player of the Year Award", "Player of the year"),
+    WALTER_CAMP("Writers' Player of the Year", "Player of the year"),
+    OBRIEN("Quarterback of the Year", "Best quarterback"),
+    UNITAS("Senior Quarterback of the Year", "Best senior quarterback"),
+    DOAK_WALKER("Running Back of the Year", "Best running back"),
+    BILETNIKOFF("Receiver of the Year", "Best receiver"),
+    MACKEY("Tight End of the Year", "Best tight end"),
+    OUTLAND("Interior Lineman of the Year", "Best interior lineman"),
+    JOE_MOORE("Offensive Line of the Year", "Best offensive line (unit)"),
+    BEDNARIK("Defensive Player of the Year", "Defensive player of the year"),
+    NAGURSKI("Defender of the Year", "Best defensive player"),
+    LOMBARDI("Lineman of the Year", "Best lineman or linebacker"),
+    HENDRICKS("Defensive End of the Year", "Best defensive end"),
+    BUTKUS("Linebacker of the Year", "Best linebacker"),
+    THORPE("Defensive Back of the Year", "Best defensive back"),
+    GROZA("Kicker of the Year", "Best kicker"),
+    RAY_GUY("Punter of the Year", "Best punter"),
+    FRESHMAN("Freshman of the Year", "Best freshman"),
+    AP_COACH("Coach of the Year", "Head coach", true),
+    ROBINSON("Writers' Coach of the Year", "Head coach (writers)", true),
+    BRYANT("Coaches' Coach of the Year", "Head coach", true),
+    CAMP_COACH("National Coach of the Year", "Head coach", true),
+    BROYLES("Assistant Coach of the Year", "Best assistant coach", true),
+    ;
+
+    /** The award's real name from the data pack ("Heisman Trophy"). */
+    val label: String get() = AwardNames.of(this)?.name?.ifBlank { null } ?: generic
+    val blurb: String get() = AwardNames.of(this)?.blurb?.ifBlank { null } ?: genericBlurb
+    /** The name for tight spaces and talk ("Heisman"). */
+    val short: String get() = AwardNames.of(this)?.short?.ifBlank { null } ?: label
+}
+
+/** One award's names in datapack/awards.json. */
+@Serializable
+class PackAward(val id: String, val name: String = "", val short: String = "", val blurb: String = "")
+
+@Serializable
+class PackAwards(val awards: List<PackAward> = emptyList())
+
+/** Real award names from datapack/awards.json. */
+object AwardNames {
+    private val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+    private val byId: Map<String, PackAward> by lazy {
+        DataPackLoader.text("awards.json")?.let { json.decodeFromString(PackAwards.serializer(), it) }?.awards
+            ?.associateBy { it.id } ?: emptyMap()
+    }
+
+    fun of(a: Award): PackAward? = byId[a.name]
 }
 
 /** Real history shipped in the data pack (history.json). */
@@ -472,7 +501,7 @@ object Honors {
         for (s in allAmerica) credit(c, s.who, "${c.season} All-America (${ordinal(s.team)} team)", aa = s.team)
         for (ch in conferences) for (s in ch.team.filter { it.team == 1 }) credit(c, s.who, "${c.season} All-${ch.conference} (1st team)", allConf = true)
         val heisman = done.awards.firstOrNull { it.award == Award.HEISMAN }?.winner
-        if (heisman != null) c.news.add(0, "Heisman Trophy: ${heisman.name} (${heisman.pos}, ${c.info(heisman.teamId).school}) wins college football's top award.")
+        if (heisman != null) c.news.add(0, "${Award.HEISMAN.label}: ${heisman.name} (${heisman.pos}, ${c.info(heisman.teamId).school}) wins college football's top award.")
         val ours = done.awards.filter { it.winner.teamId == c.userTeamId && it.award != Award.HEISMAN }
         if (ours.isNotEmpty()) c.news.add(0, "Awards: " + ours.joinToString("; ") { "${it.winner.name} wins the ${it.award.label}" } + ".")
         val aa = allAmerica.count { it.who.teamId == c.userTeamId }
@@ -691,7 +720,7 @@ object Honors {
         if (!worthy || l.ringOfHonor) return null
         l.ringOfHonor = true
         val reason = buildList {
-            if (l.heismans > 0) add(if (l.heismans > 1) "${l.heismans}x Heisman Trophy" else "Heisman Trophy")
+            if (l.heismans > 0) add(if (l.heismans > 1) "${l.heismans}x ${Award.HEISMAN.label}" else Award.HEISMAN.label)
             if (l.allAmericaFirst > 0) add("${l.allAmericaFirst}x first-team All-American")
             if (l.nationalAwards - l.heismans > 0) add(plural(l.nationalAwards - l.heismans, "national award"))
             if (records > 0) add(plural(records, "school career record"))
@@ -733,7 +762,7 @@ object Honors {
         for (l in picked) {
             l.hallOfFame = true
             val resume = buildList {
-                if (l.heismans > 0) add("Heisman Trophy ${l.honors.filter { "Heisman" in it }.joinToString(", ") { it.take(4) }}")
+                if (l.heismans > 0) add("${Award.HEISMAN.label} ${l.honors.filter { Award.HEISMAN.short in it }.joinToString(", ") { it.take(4) }}")
                 add("${l.allAmericaFirst}x first-team All-American")
                 if (l.nationalAwards - l.heismans > 0) add(plural(l.nationalAwards - l.heismans, "national award"))
             }.joinToString(", ")
@@ -780,7 +809,7 @@ object Honors {
     /** A school's Ring of Honor: its real Heisman winners, then everyone honored in this career. */
     fun ringFor(c: Career, teamId: String): List<RingEntry> =
         history.heisman.filter { it.teamId == teamId }.groupBy { it.name }.map { (name, wins) ->
-            RingEntry(teamId, name, wins.first().pos, wins.joinToString(", ") { "${it.year}" }, "Heisman Trophy" + if (wins.size > 1) " (twice)" else "", 0)
+            RingEntry(teamId, name, wins.first().pos, wins.joinToString(", ") { "${it.year}" }, Award.HEISMAN.label + if (wins.size > 1) " (twice)" else "", 0)
         } + state(c).ring.filter { it.teamId == teamId }
 
     /** Season awards for a past season or this one. */

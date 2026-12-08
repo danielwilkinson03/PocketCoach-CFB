@@ -140,10 +140,10 @@ object FutureSchedule {
         val busy = mutableMapOf<String, MutableSet<Int>>()
         val slots = mutableMapOf<String, MutableList<Int>>()
         for (g in pack.games) {
-            val fixed = g.conference || setOf(g.home, g.away) in annual || g.label == ARMY_NAVY
+            val fixed = g.conference || setOf(g.home, g.away) in annual || g.afterTitleGames
             for (t in listOf(g.home, g.away)) {
                 if (t == "fcs") continue
-                if (g.label == ARMY_NAVY) continue
+                if (g.afterTitleGames) continue
                 if (fixed) busy.getOrPut(t) { mutableSetOf() }.add(g.week) else slots.getOrPut(t) { mutableListOf() }.add(g.week)
             }
         }
@@ -151,8 +151,6 @@ object FutureSchedule {
             .mapValues { (_, gs) -> gs.groupingBy { it.date.substring(0, 10) }.eachCount().maxBy { it.value }.key }
         Pattern(pack, busy, slots, dates, annual)
     }
-
-    private const val ARMY_NAVY = "Army-Navy Game"
 
     fun available(): Boolean = pattern != null
 
@@ -263,7 +261,7 @@ object FutureSchedule {
     /** Neutral-site classics: the real neutral-site non-conference games of the pack's season, one per stadium. */
     val neutralSites: List<NeutralSite> by lazy {
         val p = pattern ?: return@lazy emptyList()
-        p.pack.games.filter { it.neutral && !it.conference && it.venue.isNotBlank() && it.label != ARMY_NAVY && it.week <= 6 }
+        p.pack.games.filter { it.neutral && !it.conference && it.venue.isNotBlank() && !it.afterTitleGames && it.week <= 6 }
             .distinctBy { it.venue }.map { NeutralSite(it.venue, it.city, it.label, it.week) }
     }
 

@@ -68,7 +68,8 @@ object Postseason {
     /** From 2027 the Power 4 drop their title games; champions are decided by conference record. */
     fun hasTitleGame(c: Career, conf: String): Boolean = !(playoffSize(c) == 24 && conf in POWER4)
 
-    val POWER4 = setOf("SEC", "Big Ten", "Big 12", "ACC")
+    /** The power conferences (SEC, Big Ten, Big 12, ACC), marked "power" in conference_rules.json. */
+    val POWER4: Set<String> by lazy { TieBreakers.powerConferences() }
 
     fun markChampions(c: Career) {
         for (g in c.schedule.filter { it.week == c.confChampWeek && it.played && it.label.endsWith("Championship") }) {

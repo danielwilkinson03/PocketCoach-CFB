@@ -43,6 +43,7 @@ import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.injuryStatus
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.PositionGroup
+import com.pocketcoach.engine.season.Award
 import com.pocketcoach.engine.season.Career
 import com.pocketcoach.engine.season.Goals
 import com.pocketcoach.engine.season.SeasonEngine
@@ -796,7 +797,7 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Honors()) }) {
             val last = com.pocketcoach.engine.season.Honors.state(c).seasons.lastOrNull()
             val heisman = last?.awards?.firstOrNull { it.award == com.pocketcoach.engine.season.Award.HEISMAN }?.winner
-            Text(if (heisman != null && last != null) "${last.season} Heisman: ${heisman.name}, ${c.info(heisman.teamId).school}" else "Heisman watch, national leaders and awards night", style = FoType.bodyStrong)
+            Text(if (heisman != null && last != null) "${last.season} ${Award.HEISMAN.short}: ${heisman.name}, ${c.info(heisman.teamId).school}" else "${Award.HEISMAN.short} watch, national leaders and awards night", style = FoType.bodyStrong)
             Text("Awards, All-Americans, record books, Ring of Honor and the Hall of Fame.", style = FoType.small.copy(color = Fo.Muted))
         }
         SectionLabel("Yearbook & scrapbook")

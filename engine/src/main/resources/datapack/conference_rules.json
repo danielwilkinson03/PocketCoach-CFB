@@ -8,24 +8,28 @@
   "conferences": [
     {
       "conference": "SEC",
+      "power": true,
       "source": "SEC football tie-breaking procedures (2024, unchanged for 2026)",
       "twoTeam": ["HEAD_TO_HEAD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "OPPONENT_WIN_PCT", "CAPPED_MARGIN", "DRAW"],
       "multiTeam": ["HEAD_TO_HEAD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "OPPONENT_WIN_PCT", "CAPPED_MARGIN", "DRAW"]
     },
     {
       "conference": "Big Ten",
+      "power": true,
       "source": "Big Ten football championship game tiebreaker procedures",
       "twoTeam": ["HEAD_TO_HEAD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "OPPONENT_WIN_PCT", "TEAM_RATING", "DRAW"],
       "multiTeam": ["HEAD_TO_HEAD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "OPPONENT_WIN_PCT", "TEAM_RATING", "DRAW"]
     },
     {
       "conference": "Big 12",
+      "power": true,
       "source": "Big 12 football tiebreaker policy",
       "twoTeam": ["HEAD_TO_HEAD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "OPPONENT_WIN_PCT", "TOTAL_WINS", "TEAM_RATING", "DRAW"],
       "multiTeam": ["HEAD_TO_HEAD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "OPPONENT_WIN_PCT", "TOTAL_WINS", "TEAM_RATING", "DRAW"]
     },
     {
       "conference": "ACC",
+      "power": true,
       "source": "ACC football championship tiebreaker policy (new July 2026)",
       "unevenGamesJoinTie": true,
       "twoTeam": ["HEAD_TO_HEAD", "TEAM_RATING", "DRAW"],
@@ -33,12 +37,14 @@
     },
     {
       "conference": "American",
+      "short": "AAC",
       "source": "American Conference football championship tiebreaker",
       "twoTeam": ["HEAD_TO_HEAD", "CFP_RANK_WON_LAST", "COMPUTER_AVG", "DRAW"],
       "multiTeam": ["HEAD_TO_HEAD", "CFP_RANK_WON_LAST", "COMPUTER_AVG", "DRAW"]
     },
     {
       "conference": "Mountain West",
+      "short": "MWC",
       "source": "Mountain West football championship tiebreaker",
       "twoTeam": ["HEAD_TO_HEAD", "CFP_RANK_WON_LAST", "COMPUTER_AVG", "OVERALL_FBS_PCT", "COMMON_BY_PLACE", "COMMON_OPPONENTS", "DRAW"],
       "multiTeam": ["HEAD_TO_HEAD", "CFP_RANK_WON_LAST", "COMPUTER_AVG", "OVERALL_FBS_PCT", "COMMON_BY_PLACE", "COMMON_OPPONENTS", "DRAW"]
@@ -57,6 +63,7 @@
     },
     {
       "conference": "Conference USA",
+      "short": "CUSA",
       "source": "Conference USA football championship game tiebreaker policy",
       "twoTeam": ["HEAD_TO_HEAD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "COMPUTER_AVG", "OPPONENT_WIN_PCT", "DRAW"],
       "multiTeam": ["GROUP_RECORD", "COMMON_OPPONENTS", "COMMON_BY_PLACE", "COMPUTER_AVG", "OPPONENT_WIN_PCT", "DRAW"]

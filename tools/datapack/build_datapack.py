@@ -235,8 +235,13 @@ def main():
     champs = list({c["conference"]: c for c in champs}.values())
     # Ordered by the UTC kickoff date, as before local dates, so the pack's game order stays the same.
     sched_list = sorted(games.values(), key=lambda x: (x["week"], x["kickoff"][:10], x["home"]))
-    # Army-Navy and other games after the conference title weekend: keep them in the last regular week slot.
-    max_regular = max(x["week"] for x in sched_list if x["label"] != "Army-Navy Game")
+    # Regular-season games played after the conference title games (Army-Navy, the second Saturday of December):
+    # marked, so the game keeps them the week after title weekend; they don't count toward the regular weeks.
+    last_title = max((c["date"] for c in champs if c["date"]), default="")
+    for x in sched_list:
+        if last_title and x["date"] > last_title:
+            x["afterTitleGames"] = True
+    max_regular = max(x["week"] for x in sched_list if not x.get("afterTitleGames"))
 
     # Real rosters.
     roster_out = {}

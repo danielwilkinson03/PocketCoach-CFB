@@ -29,14 +29,14 @@ object Schedule {
             val swap = flip && !g.neutral && home != "fcs" && away != "fcs"
             val h = if (swap) away else home
             val a = if (swap) home else away
-            // Army-Navy is played the week after the conference title games (the second Saturday of December), so
-            // Army or Navy can still play in a title game the week before.
-            val week = if (g.label == "Army-Navy Game") pack.regularWeeks + 2 else g.week
+            // A game played after the conference title games (Army-Navy, the second Saturday of December) stays the
+            // week after title weekend, so its teams can still play in a title game the week before.
+            val week = if (g.afterTitleGames) pack.regularWeeks + 2 else g.week
             val venue = if (swap) "" else g.venue
             val city = if (swap) "" else g.city
             val date = if (season == pack.season) g.date else shiftDate(g.date, season - pack.season)
             games += ScheduledGame(
-                week, h, a, g.conference, label = if (g.label == "Army-Navy Game") "" else g.label, neutral = g.neutral,
+                week, h, a, g.conference, label = if (g.afterTitleGames) "" else g.label, neutral = g.neutral,
                 venue = venue, city = city, date = date, fcsName = g.fcsName, rivalry = Rivalries.nameFor(h, a),
             )
         }

@@ -66,6 +66,11 @@ data class PackGame(
     val date: String = "",
     val label: String = "",
     val fcsName: String = "",
+    /**
+     * A regular-season game played after the conference title games (Army-Navy, the second Saturday of December).
+     * The game sits on the calendar the week after title weekend, so its teams can still play for a league title.
+     */
+    val afterTitleGames: Boolean = false,
     /** Real kickoff time in UTC ("2026-09-05T19:00Z"), when known. */
     val kickoff: String = "",
 )

@@ -462,7 +462,7 @@ def main():
     pairs = set()
     for g in sched["games"]:
         pair = frozenset([g["home"], g["away"]])
-        if g.get("label") == "Army-Navy Game":
+        if g.get("afterTitleGames"):  # Army-Navy
             pairs.add(pair)
             continue
         if g["conference"] or pair not in names:

@@ -2011,6 +2011,7 @@ object ClinicLessons {
                     "Spring practice" to "Pick a growth focus and settle position battles.",
                     "NFL Draft" to "Watch your players get picked.",
                     "Summer conditioning" to "Pick a strength focus for each position group, then the new season starts.",
+                    "Summer conditioning" to "Pick a strength focus for each position group, then the new season starts.",
                 )),
             ),
             ClinicPage(

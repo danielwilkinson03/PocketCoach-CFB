@@ -277,10 +277,14 @@ class GameSim(val setup: GameSetup) {
                     GameAction.DELAY -> g.delayOfGame()
                     GameAction.SIM -> g.simNext(a.flag)
                     GameAction.END -> g.simToEnd()
-                    GameAction.HALF -> g.halftimeChanges(a.flag, a.n == 1,
-                        a.id.split(",").filter { it.isNotBlank() }.mapNotNull { n -> GamePlanPoint.entries.firstOrNull { it.name == n } }.toSet(),
-                        // Halftimes recorded before matchup adjustments have no marker: matchups stay as they were.
-                        if (MATCHUP_MARK in a.id.split(",")) MatchupAdjustment.decode(a.id) else null)
+                    GameAction.HALF -> {
+                        // Old ids are "PLAN,..." then, after matchups, ",MATCHUPS,M,..."; after speeches ";speech;fix;off;def".
+                        val head = a.id.substringBefore(";")
+                        g.halftimeChanges(a.flag, a.n == 1, Halftime.decodePlan(a.id),
+                            // Halftimes recorded before matchup adjustments have no marker: matchups stay as they were.
+                            if (MATCHUP_MARK in head.split(",")) MatchupAdjustment.decode(head) else null,
+                            Halftime.decodeChoices(a.id))
+                    }
                     GameAction.MODE -> g.changeMode(PlayMode.entries[a.n])
                     GameAction.SILENT -> g.setSilentCount(a.flag)
                     GameAction.KICK -> g.decideKickoff(KickoffChoice.entries[a.n])
@@ -1703,16 +1707,68 @@ class GameSim(val setup: GameSetup) {
     }
 
     /**
-     * Halftime: the head coach changes who calls offense/defense; the game plan and (when [matchups] is given) the
-     * matchup adjustments change for the second half.
+     * Halftime: the head coach can change who calls offense/defense; everyone can adjust the game plan, give a
+     * speech and set how the staff calls their side(s) in the second half ([halftimeScope]). [choices] null keeps
+     * the staff's halftime defaults (games recorded before speeches existed); [matchups] (when given) replaces the
+     * matchup adjustments for the second half.
      */
-    fun halftimeChanges(callOffense: Boolean, callDefense: Boolean, plan: Set<GamePlanPoint>, matchups: Set<MatchupAdjustment>? = null) {
-        val id = (plan.map { it.name } + (if (matchups != null) listOf(MATCHUP_MARK) + matchups.map { it.name } else emptyList())).joinToString(",")
+    fun halftimeChanges(callOffense: Boolean, callDefense: Boolean, plan: Set<GamePlanPoint>,
+                        matchups: Set<MatchupAdjustment>? = null, choices: HalftimeChoices? = null) {
+        val plan3 = plan.take(3).toSet()
+        val head = (plan3.map { it.name } + (if (matchups != null) listOf(MATCHUP_MARK) + matchups.map { it.name } else emptyList())).joinToString(",")
+        val id = if (choices == null) head else Halftime.encode(head, choices)
         actions += GameAction(GameAction.HALF, id, flag = callOffense, n = if (callDefense) 1 else 0)
         if (setup.userBigDecisions) { callsOffense = callOffense; callsDefense = callDefense }
-        team(setup.userSide).gamePlan = plan.take(3).toSet()
-        if (matchups != null) team(setup.userSide).liveMatchups = MatchupAdjustment.capped(matchups)
+        val me = team(setup.userSide)
+        me.gamePlan = plan3
+        if (matchups != null) me.liveMatchups = MatchupAdjustment.capped(matchups)
+        if (choices != null) {
+            val scope = halftimeScope()
+            if (Side.OFFENSE in scope) me.offStyle = choices.offStyle
+            if (Side.DEFENSE in scope) me.defStyle = choices.defStyle
+            val diff = score(setup.userSide) - score(setup.userSide.other())
+            val r = Halftime.speak(choices.speech, choices.fix?.takeIf { it.side in scope }, diff, me.chemistry, halftimeRng)
+            if (Side.OFFENSE in scope) me.liftOff = r.lift
+            if (Side.DEFENSE in scope) me.liftDef = r.lift
+            if (r.fix != null) { me.fix = r.fix; me.fixLift = r.fixLift } else if (me.fix?.side in scope) { me.fix = null; me.fixLift = 0.0 }
+            userSpeech = r
+            if (choices.speech != HalftimeSpeech.NONE) log += "Halftime: ${me.info.abbr} - ${r.text}"
+        }
         atHalftime = false
+    }
+
+    /**
+     * The sides of the ball the user's halftime speech and styles reach: a head coach (or anyone calling both or
+     * neither side) talks to the whole team; a coordinator to his own side.
+     */
+    fun halftimeScope(): Set<Side> = when {
+        setup.userBigDecisions -> setOf(Side.OFFENSE, Side.DEFENSE)
+        setup.userCallsOffense && !setup.userCallsDefense -> setOf(Side.OFFENSE)
+        setup.userCallsDefense && !setup.userCallsOffense -> setOf(Side.DEFENSE)
+        else -> setOf(Side.OFFENSE, Side.DEFENSE)
+    }
+
+    /** Halftime speeches roll their own dice, so they never shift what happens on the field. */
+    private val halftimeRng = Random(setup.seed xor 0x4A1F71L)
+
+    /** What the user's halftime speech did (null before one is given). */
+    var userSpeech: SpeechResult? = null; private set
+
+    /** What the computer staffs did at halftime, per team: speech result and second-half styles (for the press box note). */
+    val staffHalftime = mutableMapOf<TeamSide, SpeechResult>()
+
+    /** Both staffs' halftime adjustments as the half ends. The user's own choices (if any) come after and replace them. */
+    private fun staffAdjustAtHalf() {
+        for (side in TeamSide.entries) {
+            val t = team(side)
+            val diff = score(side) - score(side.other())
+            val (speech, fix) = Halftime.aiSpeech(diff, t.chemistry, stats(side), stats(side.other()))
+            val r = Halftime.speak(speech, fix, diff, t.chemistry, halftimeRng)
+            t.liftOff = r.lift; t.liftDef = r.lift; t.fix = r.fix; t.fixLift = r.fixLift
+            t.offStyle = Halftime.aiOffStyle(diff)
+            t.defStyle = Halftime.aiDefStyle(diff, stats(side.other()))
+            staffHalftime[side] = r
+        }
     }
 
     /** Switch between Full game and Key moments (or Quick sim the rest). */
@@ -3125,6 +3181,7 @@ class GameSim(val setup: GameSetup) {
         when (quarter) {
             1, 3 -> {
                 quarter++
+                if (quarter == 4) { setup.home.fadeHalftime(0.5); setup.away.fadeHalftime(0.5) }
                 clock = 900
                 setup.home.rest(Rotation.QUARTER_RECOVERY); setup.away.rest(Rotation.QUARTER_RECOVERY)
                 subWindow = true
@@ -3140,6 +3197,7 @@ class GameSim(val setup: GameSetup) {
                 setup.home.halftime(); setup.away.halftime()
                 events += GameEvent.HALFTIME
                 atHalftime = true
+                staffAdjustAtHalf()
                 text = "Halftime."
             }
             else -> {
@@ -3163,6 +3221,7 @@ class GameSim(val setup: GameSetup) {
     }
 
     private fun startOvertime() {
+        setup.home.fadeHalftime(0.0); setup.away.fadeHalftime(0.0)
         overtime = 1
         otPossessionsThisPeriod = 0
         otFirstPossession = TeamSide.AWAY
@@ -3272,7 +3331,7 @@ class GameSim(val setup: GameSetup) {
          * 20: player-by-player energy and position-group rotation replace the team-wide fatigue; no subs at hurry-up.
          * 21: matchup adjustments (shadow or double their best receiver, spy the quarterback, chip their best
          *    pass rusher, feed your best receiver); computer staffs pick them too.
-         * 22: (taken by halftime adjustments)
+         * 22: halftime locker room: speeches (calm, fiery, fix one thing) and second-half styles; computer staffs adjust at half.
          * 23: special teams calls: return side, fair catch, punt block, hands team, pooch and coffin-corner punts,
          *    icing the kicker; blocked and muffed punts, roughing the kicker, return touchdowns by call and returner.
          */

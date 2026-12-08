@@ -381,6 +381,33 @@ halftime. Whatever you hand off, the head coach still:
 - Watches the dots play out with the same pre-snap information, so problems
   can be spotted and the plan adjusted.
 
+## Halftime locker room (built, December 2026)
+Daniel asked for a halftime speech that affects the second half, and for
+strategies and play styles to be adjustable at half. All of it lives in
+`sim/Halftime.kt`.
+- **Speech**: stay calm (small lift, never backfires), light a fire (bigger
+  lift when trailing, odds depend on team chemistry, can make players tight),
+  fix one thing (no team-wide lift, a boost on one problem: run game, pass
+  protection, ball security, run defense, pass coverage), or say nothing.
+  A head coach talks to the whole team; a coordinator only to his own side.
+- **Size**: modest. The biggest lift (0.07) is about half of one step of team
+  chemistry (0.15); a fix-one-thing boost is 0.12 on its one problem. First tried
+  at 0.2, which made trailing teams win about 10 points more often than the live
+  win-probability chart expects; at 0.07 the chart stays calibrated. Full strength in the 3rd quarter, half in the 4th, gone in
+  overtime. Speeches roll their own dice, so they never shift other results.
+- **Styles**: second-half offense (balanced, run first, pass first, ball
+  control, aggressive) and defense (balanced, pressure, bend don't break, stop
+  the run, take away the pass). They steer the staff's play calls whenever the
+  user isn't calling that side; aggressive and ball control also move 4th-down
+  boldness. The staff preselects a suggestion from the first half.
+- **Computer coaches adjust too**: fiery when down a touchdown or more with a
+  locker room that listens, otherwise calm or a fix; pass first when down 14+;
+  stop the run or take away the pass when that is what hurt them. A computer
+  team that leads stays balanced (its normal late-game clock sense already
+  runs clock): leaders also going ball control and bend-don't-break handed
+  trailing teams too many comebacks and threw off the live win-chance chart.
+- Claude's calibration, not yet confirmed by Daniel.
+
 ## How computer coaches decide (built, December 2026)
 Daniel asked for computer coaches that make smart, logical, realistic decisions.
 All of it lives in `AiCoach`; the same logic powers your staff's advice.

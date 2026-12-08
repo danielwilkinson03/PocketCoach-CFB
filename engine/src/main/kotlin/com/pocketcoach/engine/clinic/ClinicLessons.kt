@@ -29,7 +29,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, atTheLine, personnel, clockManagement, hardCount, callSheet, gameSubs, gameRotation, weather, replayChallenges, createPlay, replayAndStats,
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
-            callingDefense, bigDecisions, specialTeams, otherSideline, reportCard, quickPlay, historicMoments,
+            callingDefense, bigDecisions, specialTeams, halftimeLockerRoom, otherSideline, reportCard, quickPlay, historicMoments,
             week, captains, filmRoom, injuries, matchups, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, positionChanges, signingDay, boosters, revenueSharing, programsRiseAndFall, facilities, tickets, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, bowlSeason, rulesCommittee, realignment, eligibility, positionCoaches, nflDraft, honors, yearbook, coachProfile, retirement,
         )
     }
@@ -1109,6 +1109,48 @@ object ClinicLessons {
         ),
     )
 
+    private val halftimeLockerRoom = ClinicLesson(
+        id = "halftime_locker_room", chapter = ClinicChapter.GAME_DAY, title = "The halftime locker room",
+        summary = "Speeches, second-half styles and adjustments.",
+        pages = listOf(
+            ClinicPage(
+                "The speech",
+                listOf(
+                    "At halftime you talk to the team. A head coach talks to everyone; a coordinator talks to his own side of the ball.",
+                    "Stay calm: a small lift that never backfires. It does the most when the game is close or you lead.",
+                    "Light a fire: a bigger lift when you trail, but it's a gamble. A close-knit locker room rallies; a fractured one may play tight.",
+                    "Fix one thing: no team-wide lift, but a solid boost on one problem, like stopping the run or holding onto the ball.",
+                    "Speeches are modest and wear off: full strength in the 3rd quarter, half in the 4th, gone in overtime. The other sideline gives one too.",
+                ),
+                ClinicVisual.Table(listOf(
+                    "Stay calm" to "Small lift, no risk",
+                    "Light a fire" to "Big lift or a small drop",
+                    "Fix one thing" to "Boost on one problem",
+                )),
+            ),
+            ClinicPage(
+                "Second-half styles",
+                listOf(
+                    "Pick how your staff calls each side you control: run first, pass first, ball control or aggressive on offense; bring pressure, bend don't break, stop the run or take away the pass on defense.",
+                    "Styles steer the calls your staff makes whenever you aren't calling that side, and the quiet snaps in Key moments. Aggressive and ball control also change how bold the staff is on 4th down.",
+                    "Your staff suggests styles from the first half, and computer coaches adjust too: a team getting run on loads the box, a team down big throws more.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You're down 14 and the locker room is fractured. Which speech is the safe choice?",
+                listOf("Light a fire", "Stay calm or fix one thing", "It doesn't matter"), 1,
+                "A fiery speech to a fractured room often falls flat. Calm never backfires, and fixing one thing always helps that one thing.",
+            ),
+            ClinicQuestion(
+                "When does a halftime speech wear off?",
+                listOf("Never", "Half strength in the 4th quarter, gone in overtime", "After one drive"), 1,
+                "The lift is strongest right out of the locker room and fades as the game goes on.",
+            ),
+        ),
+    )
+
     // ---------------- Calling the defense ----------------
 
     private val callingDefense = ClinicLesson(
@@ -1166,7 +1208,7 @@ object ClinicLessons {
                     "You get 3 timeouts a half. Save them to stop the clock late. The other sideline uses theirs too, even while you're calling plays.",
                     "With one play left in a half and the ball in range, computer head coaches kick the field goal on any down: they run the clock down to 0:03 and call timeout first.",
                     "You can too. When you call your own offense as head coach, a \"Kick field goal\" button shows on the play-call screen on 1st to 3rd down when you're in range with 40 seconds or less left in a half, or in overtime. With the clock running the kick team has to hurry on, which takes about 8 seconds, so call a timeout first if time is short.",
-                    "At halftime the head coach can change who calls each side and adjust the game plan for the second half.",
+                    "At halftime the head coach can change who calls each side, adjust the game plan, give a speech and set the second-half styles (see \"The halftime locker room\").",
                 ),
             ),
             ClinicPage(

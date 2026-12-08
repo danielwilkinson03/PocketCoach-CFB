@@ -28,7 +28,8 @@ class WinProbabilityTest {
     fun chartIsCalibrated() {
         val rng = Random(21)
         val buckets = Array(10) { IntArray(2) }
-        repeat(250) { i ->
+        // 400 games, so one unlucky upset or two doesn't swing a bucket past the limit.
+        repeat(400) { i ->
             val g = game(i, rng)
             g.simToEnd()
             val won = g.homeScore > g.awayScore

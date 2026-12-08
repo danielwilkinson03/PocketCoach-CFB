@@ -66,7 +66,7 @@ class AiDecisionTest {
     fun aSeasonOfDecisionsLooksLikeRealCollegeFootball() {
         val c = counts(
             listOf("texas" to "texas", "ohio-state" to "michigan", "kent-state" to "utep", "georgia" to "kent-state", "akron" to "miami", "oklahoma" to "notre-dame"),
-            40,
+            100,
         )
         println("Decisions: $c")
         println("4th tries: $fourthLog")

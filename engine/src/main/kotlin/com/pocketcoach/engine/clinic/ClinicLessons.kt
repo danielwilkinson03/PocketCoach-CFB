@@ -20,13 +20,16 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
  * quiz questions. Players who already finished the clinic see the new lesson tagged NEW.
  */
 object ClinicLessons {
-    val all: List<ClinicLesson> by lazy {
+    /** Every lesson in order. Player personalities sit right after the week's shortcuts. */
+    val all: List<ClinicLesson> by lazy { lessons.toMutableList().apply { add(indexOf(shortcuts) + 1, personalities) } }
+
+    private val lessons: List<ClinicLesson> by lazy {
         listOf(
             welcome, savesSettings, gameDay, callingPlays, atTheLine, clockManagement, callSheet, gameSubs, weather, createPlay, replayAndStats,
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, captains, injuries, matchups, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, captains, injuries, matchups, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -1135,7 +1138,7 @@ object ClinicLessons {
                 "Depth chart and locker room",
                 listOf(
                     "Drag players by the handle to set starters. Best lineup sorts by rating and moves players who are out to the bottom. A questionable starter keeps his spot: if he doesn't suit up, the next man plays.",
-                    "Starting the same group week after week builds chemistry. Benching a star or ignoring playing time hurts morale, and upset players may transfer.",
+                    "Starting the same group week after week builds chemistry. Benching a star or ignoring playing time hurts morale, and upset players may transfer. How much a player minds depends on his personality (see Player personalities).",
                     "The locker room has at most one situation a week, answered in one tap.",
                 ),
             ),
@@ -1359,6 +1362,42 @@ object ClinicLessons {
                 "You press \"Until I'm needed\" and next week is your rivalry game. What happens?",
                 listOf("The rivalry game is quick-simmed", "It stops before the rivalry game so you can play it", "It skips the rest of the season"), 1,
                 "With the big-game stop on, sim ahead stops before rivalry, ranked and postseason games.",
+            ),
+        ),
+    )
+
+    private val personalities = ClinicLesson(
+        id = "personalities", chapter = ClinicChapter.WEEK, title = "Player personalities",
+        summary = "Film junkies, hotheads, divas and leaders: who they are and how to handle them.",
+        pages = listOf(
+            ClinicPage(
+                "Every player has a personality",
+                listOf(
+                    "Tap any player to see his personality on his profile. It never changes. On the recruiting board you learn it once a prospect is scouted twice (transfers show it right away).",
+                    "Most players are Steady. The effects of the rest are small on purpose: they color your locker room, they don't decide games.",
+                ),
+            ),
+            ClinicPage(
+                "What each one does",
+                listOf(
+                    "Film junkie: grows about 15% faster in practice. Coaster: about 15% slower. Across a whole roster these even out, so no team gets a free boost.",
+                    "Team first: only upset about playing time if he is clearly better (10+ overall) than the starter, shrugs off criticism at the podium, and rarely enters the portal.",
+                    "Leader: a natural leader gets +10 leadership, so his teammates are much more likely to vote him a captain, and captains steady the locker room.",
+                    "Hothead: upset sooner when benched (3+ overall better than the starter), and if you criticize him in a press conference he fires back, costing a little team chemistry.",
+                    "Diva: upset if he sits behind anyone rated lower, praise in public pulls the room a little toward himself, and he is the most likely to hit the transfer portal.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your backup receiver is 2 overall better than the starter. Who is most likely to be upset about sitting?",
+                listOf("A team-first player", "A diva", "A steady player"), 1,
+                "A diva is upset by any benching behind a lower-rated starter. Steady players need a 5-point gap, team-first players 10.",
+            ),
+            ClinicQuestion(
+                "Which personality is most likely to be voted a captain?",
+                listOf("Leader", "Diva", "Coaster"), 0,
+                "Leaders get extra leadership, so teammates are much more likely to vote them captain.",
             ),
         ),
     )
@@ -1922,6 +1961,45 @@ object ClinicLessons {
         ),
     )
 
+    private val nonConference = ClinicLesson(
+        id = "non-conference-scheduling", chapter = ClinicChapter.PROGRAM, title = "Scheduling non-conference games",
+        summary = "Build your schedule years ahead.", forRole = "HC",
+        pages = listOf(
+            ClinicPage(
+                "Who sets your schedule",
+                listOf(
+                    "Your conference sets its league games, and a few rivals outside the league meet every year (Florida and Florida State, Army and Navy). The rest of your games are non-conference dates your school signs years ahead.",
+                    "Games already signed in real life are on the calendar with a lock and can't be changed. Open them from the Schedule tab: Future schedules.",
+                    "Any open date left when a season starts is filled by the athletic director, often with a team you'd rather not play.",
+                ),
+            ),
+            ClinicPage(
+                "Four kinds of deals",
+                listOf(
+                    "Home-and-home: one game at each school in back-to-back seasons. A school more than ${com.pocketcoach.engine.season.FutureSchedule.HOME_AND_HOME_GAP} prestige points above you won't make the return trip.",
+                    "Buy game: a smaller school or an FCS team visits you once and you pay a guarantee. They must be at least ${com.pocketcoach.engine.season.FutureSchedule.BUY_GAP} points below you.",
+                    "Guarantee game: you visit a much bigger school once and they pay you. Good money for a smaller program.",
+                    "Neutral-site game: a showcase at a big stadium, usually opening weekend. Both schools need to be big names and close in prestige.",
+                ),
+            ),
+            ClinicPage(
+                "Money and strength of schedule",
+                listOf(
+                    "Home games bring gate money into the facilities fund when the season starts; buy games cost the guarantee; neutral-site games pay both schools.",
+                    "Tough games help your strength of schedule for the polls and the playoff committee, but every loss counts. Your boss's win goal also looks at who you play.",
+                    "You can back out of a game two or more seasons away by paying a buyout from the facilities fund. Next season's games are set.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "A much bigger school wants you to visit once and won't come back. What kind of game is that?",
+                listOf("Home-and-home", "Guarantee game", "Neutral-site game"), 1,
+                "They pay you a guarantee to come to their stadium. It's money for your fund and a big stage, but a tough road game.",
+            ),
+        ),
+    )
+
     private val media = ClinicLesson(
         id = "press-storylines", chapter = ClinicChapter.PROGRAM, title = "Press conferences and storylines",
         summary = "What you say at the podium matters.",
@@ -2145,6 +2223,7 @@ object ClinicLessons {
                 listOf(
                     "In season, a freshman's weekly growth runs from about 15% slower under a poor mentor to 20% faster under a great one. An average pairing is about normal.",
                     "In the offseason, a freshman with a good mentor can add an extra point or two of overall, never past his potential.",
+                    "Personalities matter too: leaders and film junkies make the best mentors, divas and coasters the worst, and film-junkie or team-first freshmen learn the most.",
                 ),
             ),
         ),

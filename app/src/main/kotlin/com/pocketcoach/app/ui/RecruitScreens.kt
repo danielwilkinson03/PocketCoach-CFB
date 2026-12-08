@@ -251,6 +251,8 @@ fun ProspectScreen(vm: AppViewModel, id: Int, back: Screen) {
                 val known = p.scouted >= 2 || p.transfer
                 positionSkills(p.player).take(4).forEachIndexed { i, (k, s) -> RatingRow(k, if (known) s else null, first = i == 0) }
                 RatingRow("Speed", if (p.scouted >= 1 || p.transfer) p.player.ratings.speed else null)
+                Hairline(Fo.LineSoft)
+                KeyValueRow("Personality", if (known) com.pocketcoach.engine.model.Personality.of(p.player).label else "Scout to learn")
             }
             val leaderId = p.leader()?.takeIf { it != c.userTeamId }
             Panel("What he wants") {

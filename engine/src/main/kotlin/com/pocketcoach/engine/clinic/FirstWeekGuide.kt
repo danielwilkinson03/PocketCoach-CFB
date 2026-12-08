@@ -7,6 +7,8 @@ package com.pocketcoach.engine.clinic
 enum class GuideSpot {
     NEW_CAREER, WEEK_HUB, PRACTICE, GAME_PLAN, DEPTH_CHART, LOCKER_ROOM, GAME_DAY,
     OFFENSE_CALL, DEFENSE_CALL, AFTER_FIRST_SNAP, POST_GAME,
+    // Added later, for screens built after the first tour: each shows once if the player visits it during the tour.
+    OPPONENT_FILM, INJURY_REPORT, CALL_SHEET, RIVALRY_WEEK, HALFTIME,
 }
 
 /**
@@ -78,6 +80,34 @@ object FirstWeekGuide {
             ),
         ),
         GuideTip(
+            "opponent_film", GuideSpot.OPPONENT_FILM, "Film room",
+            listOf(
+                "Each clip shows the opponent lining up in a real situation. Guess the call they're about to run.",
+                "Every call you recognize gives your players a small edge against it on game day. It's optional: skip it and nothing is lost.",
+            ),
+        ),
+        GuideTip(
+            "injury_report", GuideSpot.INJURY_REPORT, "Injury report",
+            listOf(
+                "Who is hurt this week, how long the head trainer expects, and the other team's report too.",
+                "Questionable and doubtful players are game-time decisions: play them hurt (slower, with a risk of making it worse) or sit them. Leave it and the trainers decide.",
+            ),
+        ),
+        GuideTip(
+            "call_sheet", GuideSpot.CALL_SHEET, "Call sheet",
+            listOf(
+                "Pin your favorite plays for each situation, like 3rd and short or the red zone.",
+                "In games, the sheet shows the box that fits the snap, so you can call a pinned play in one tap. It's optional.",
+            ),
+        ),
+        GuideTip(
+            "rivalry_week", GuideSpot.RIVALRY_WEEK, "Rivalry week",
+            listOf(
+                "Your next rivalry game: the series record, any trophy on the line and past meetings.",
+                "In hate week you pick an approach for the week. Fans, recruits and your players all care more about this one.",
+            ),
+        ),
+        GuideTip(
             "ready", GuideSpot.WEEK_HUB, "Ready for game day",
             listOf(
                 "Nice work. Anything still open, your staff will cover.",
@@ -112,6 +142,13 @@ object FirstWeekGuide {
             listOf(
                 "That's one snap. The dots showed exactly how the play went, and REPLAY shows it again.",
                 "Keep calling the drive. The pause button (❚❚, top right) has the box score and lets you sim the rest of the game any time.",
+            ),
+        ),
+        GuideTip(
+            "halftime", GuideSpot.HALFTIME, "Halftime",
+            listOf(
+                "The first half's numbers are at the top. Below, pick a speech and how your side plays the second half.",
+                "Not sure? The staff's suggestions come picked already, so Take the field is always a fine choice.",
             ),
         ),
         GuideTip(

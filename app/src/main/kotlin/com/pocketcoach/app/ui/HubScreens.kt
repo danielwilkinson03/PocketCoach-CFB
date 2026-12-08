@@ -633,6 +633,10 @@ fun PlayerDetailScreen(vm: AppViewModel, id: Int, back: Screen) {
             Panel("Profile") {
                 KeyValueRow("Morale", moraleFace(p.morale), moraleColor(p.morale))
                 Hairline(Fo.LineSoft)
+                val personality = com.pocketcoach.engine.model.Personality.of(p)
+                KeyValueRow("Personality", personality.label)
+                Text(personality.blurb, style = FoType.small.copy(fontSize = 12.sp, color = Fo.Text2), modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 9.dp))
+                Hairline(Fo.LineSoft)
                 KeyValueRow("Eligibility", com.pocketcoach.engine.season.FifthYears.eligibilityText(c, p))
                 Hairline(Fo.LineSoft)
                 val gpa = p.gpa

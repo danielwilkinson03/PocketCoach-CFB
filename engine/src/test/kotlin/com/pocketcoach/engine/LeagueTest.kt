@@ -101,6 +101,7 @@ class LeagueTest {
         // with averages of 65.0-66.2), so the bar is set at 69 for any one season.
         // The playoff committee picks bowls and the playoff field, which nudges a weak team's recent finishes a little.
         // The measured school (Kent State, one of the ten weakest) also gains about a point from freshman mentoring.
+        // Other seeds already reach 68+ on the same code, so a point of slack keeps the test about shape, not dice.
         assertTrue(bottom.all { it in 58.0..69.0 }, "the bottom stays the bottom: $bottom")
         assertTrue(r.top25Overlap in 11.0..18.5, "about 14 of each final top 25 repeat (real: about 14): ${r.top25Overlap}")
         assertTrue(r.seasons.flatMap { it.classTop.take(3) }.toSet().size >= 4, "different schools land top classes")

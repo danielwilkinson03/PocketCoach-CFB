@@ -1,5 +1,8 @@
 package com.pocketcoach.engine.season
 
+import com.pocketcoach.engine.model.Personality
+import com.pocketcoach.engine.model.personality
+
 import com.pocketcoach.engine.model.ClassYear
 import com.pocketcoach.engine.model.Morale
 import com.pocketcoach.engine.model.Player
@@ -43,9 +46,19 @@ object Mentoring {
     /**
      * Personality hook: how a mentor's and a freshman's personalities mix. 1.0 is neutral. Leaders and hard
      * workers make better mentors; coachable freshmen soak it up; a selfish veteran or a stubborn freshman
-     * wastes the pairing. Kept in roughly 0.6..1.25. Until players carry personality traits this is neutral.
+     * wastes the pairing. Kept in 0.6..1.25.
      */
-    fun personalityFactor(mentor: Player, mentee: Player): Double = 1.0
+    fun personalityFactor(mentor: Player, mentee: Player): Double {
+        val teaches = when (mentor.personality) {
+            Personality.LEADER -> 1.25; Personality.FILM_JUNKIE -> 1.15; Personality.TEAM_FIRST -> 1.1
+            Personality.DIVA -> 0.75; Personality.HOTHEAD -> 0.85; Personality.COASTER -> 0.8; Personality.STEADY -> 1.0
+        }
+        val learns = when (mentee.personality) {
+            Personality.FILM_JUNKIE -> 1.15; Personality.TEAM_FIRST -> 1.1; Personality.COASTER -> 0.8; Personality.DIVA -> 0.85
+            else -> 1.0
+        }
+        return (teaches * learns).coerceIn(0.6, 1.25)
+    }
 
     private fun moraleFactor(m: Morale): Double = when (m) { Morale.HAPPY -> 1.1; Morale.NEUTRAL -> 1.0; Morale.UPSET -> 0.6 }
 

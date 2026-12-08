@@ -431,3 +431,27 @@ Advice comes from the other coaches on your staff, like a real headset:
   going for it here, coach." or "Their corner keeps cheating inside.").
 - Advice is optional to follow. Its quality depends on that coach's ratings, so a
   good staff gives better advice. A setting can turn it off.
+
+## Report card: coach and coordinator grades (built, December 2026)
+Daniel asked for a full-game grade for the head coach and grades for the
+coordinators "just like the grades for players", plus a report card on key
+calls. After every career game (engine `season/GameGrades.kt`, saved in
+`Career.grades`, save version 31):
+- **Every coach on both sidelines** gets a 0-100 grade on the film-grade
+  scale (60s ordinary, 80+ very good, 90+ elite), with two or three reasons.
+- **Coordinators:** their unit against what both teams' talent projected
+  (points vs the pre-game projection, share of snaps won by the 40/60/100%
+  success rule, 3rd downs, turnovers). A defense's grade mirrors the offense it
+  faced. Blended 65/35 with their graded key calls when there are any.
+- **Head coach:** result against the pre-game win chance and expected margin,
+  the two units, 4th-down and two-point decisions, penalties.
+- **Key calls** (your team only, made by you or your computer staff): up to 8
+  of the biggest 4th-down decisions, two-point decisions, close second-half or
+  red-zone 3rd downs and two-minute snaps, skipping garbage time. Each is
+  replayed from that snap with every other choice (`CallGrader.gradeMoment`,
+  same dice for every option), graded by win chance against the average other
+  choice minus any real gap to the best. Sound calls never grade under 70.
+  Grading runs in the background on the post-game screen; sim-ahead games are
+  graded from stats only.
+- Claude's choices, not yet confirmed by Daniel: grades are information only
+  (no effect on hot seat or staff), two seasons of report cards are kept.

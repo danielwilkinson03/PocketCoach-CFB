@@ -621,7 +621,7 @@ private fun InjuryLine(vm: AppViewModel, c: Career, oppId: String) {
     val starters = com.pocketcoach.engine.season.WeekTodo.injuredStarters(c)
     val oppOut = remember(c.season, c.week, oppId) { SeasonEngine.opponentReport(c, oppId).count { !it.plays && it.player.overall >= 70 } }
     Gap(8.dp)
-    PcCard(Modifier.fillMaxWidth(), highlight = open.isNotEmpty(), onClick = { vm.go(Screen.InjuryReport) }) {
+    PcCard(Modifier.fillMaxWidth(), highlight = open.isNotEmpty(), onClick = { vm.go(Screen.InjuryReport(Screen.PreGame)) }) {
         Text("INJURY REPORT", style = FoType.label)
         Text(
             when {

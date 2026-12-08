@@ -34,6 +34,10 @@ fun guideSpotOf(s: Screen): GuideSpot? = when (s) {
     Screen.LockerRoom -> GuideSpot.LOCKER_ROOM
     Screen.PreGame -> GuideSpot.GAME_DAY
     Screen.PostGame -> GuideSpot.POST_GAME
+    Screen.OpponentFilm -> GuideSpot.OPPONENT_FILM
+    is Screen.InjuryReport -> GuideSpot.INJURY_REPORT
+    is Screen.CallSheet -> GuideSpot.CALL_SHEET
+    is Screen.RivalryWeek -> GuideSpot.RIVALRY_WEEK
     else -> null
 }
 
@@ -81,5 +85,5 @@ fun guideTipAt(vm: AppViewModel, spot: GuideSpot?): GuideTip? {
 }
 
 private val GAME_SPOTS = setOf(
-    GuideSpot.GAME_DAY, GuideSpot.OFFENSE_CALL, GuideSpot.DEFENSE_CALL, GuideSpot.AFTER_FIRST_SNAP, GuideSpot.POST_GAME,
+    GuideSpot.GAME_DAY, GuideSpot.OFFENSE_CALL, GuideSpot.DEFENSE_CALL, GuideSpot.AFTER_FIRST_SNAP, GuideSpot.POST_GAME, GuideSpot.HALFTIME,
 )

@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, captains, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, media, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -1150,6 +1150,42 @@ object ClinicLessons {
                 "You practice Hard every day all season. How much faster do your players grow than a rival's?",
                 listOf("Twice as fast or more", "Up to about 40% faster", "No faster at all"), 1,
                 "Practice gives a modest edge. Every team grows during the season, and most growth comes in the offseason.",
+            ),
+        ),
+    )
+
+    private val captains = ClinicLesson(
+        id = "captains", chapter = ClinicChapter.WEEK, title = "Captains and leaders",
+        summary = "Who your players follow, and how they keep the locker room steady.",
+        pages = listOf(
+            ClinicPage(
+                "The captain vote",
+                listOf(
+                    "Before every season your players vote for 4 captains: 2 on offense and 2 on defense. You'll see the vote in the Locker room.",
+                    "Players vote for leaders they respect: upperclassmen, long-time starters, smart (high awareness) players and natural leaders. Each player's Leadership number is on his player page.",
+                    "Once a season you may replace one captain with your own pick. It costs a little team chemistry, because some players wanted their vote to stand.",
+                ),
+            ),
+            ClinicPage(
+                "What captains do",
+                listOf(
+                    "Captains steady the room. After a loss, or when stars are unhappy, team chemistry drops less. When chemistry is low, they pull it back up a little each week.",
+                    "Steady captains also talk to one unhappy teammate a week. He plays without the upset penalty that week, but bench him again and he'll be upset again.",
+                    "Captains call the players-only meetings, too.",
+                    "Losing a captain to injury costs you nothing: he still leads from the sideline. Nothing about captains is left to chance.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your best captain is hurt for 4 weeks. What happens to the locker room?",
+                listOf("Chemistry crashes", "Nothing: he still leads from the sideline", "The team votes a new captain"), 1,
+                "An injured captain keeps leading. Only a new season brings a new vote.",
+            ),
+            ClinicQuestion(
+                "Who do players usually vote for?",
+                listOf("The freshman with the best stats", "Respected upperclassmen and long-time starters", "Whoever the coach likes"), 1,
+                "Experience, starting week after week, awareness and natural leadership earn votes.",
             ),
         ),
     )

@@ -216,7 +216,7 @@ class RecruitingState(
     var fifthYearsDecided: Boolean = false,
     /** Save v23: this cycle's junior college and international prospects have been added. */
     var extrasAdded: Boolean = false,
-    /** This cycle's Signing Day shows (early period in December, National Signing Day in February). Added in save v33. */
+    /** This cycle's Signing Day shows (early period in December, National Signing Day in February). Added in save v34. */
     val shows: MutableList<SigningShow> = mutableListOf(),
 )
 

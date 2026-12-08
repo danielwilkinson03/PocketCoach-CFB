@@ -3,6 +3,7 @@
 package com.pocketcoach.engine.model
 
 import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
 /** Position on the depth chart. */
@@ -79,6 +80,8 @@ data class Ratings(
     val kickAccuracy: Int = 30,
 )
 
+/** Position-change fields are left out of the save when unused, to keep saves small. */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 /**
  * Fields at their usual value (full energy, healthy, no suspension...) are left out of the save file, which keeps
@@ -115,6 +118,15 @@ data class Player(
     val height: Int = 0,
     val weight: Int = 0,
     val jersey: Int = 0,
+    /** Technique points still to learn after an offseason position change (0 = knows his position). Save v46+. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val learning: Int = 0,
+    /** The position he played before his latest position change, if any. Save v46+. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val movedFrom: Position? = null,
+    /** A rare two-way player also plays this position on the other side of the ball. Save v46+. */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val twoWay: Position? = null,
     /** Games left to sit out for a suspension (team, conference or NCAA). [Discipline.INDEFINITE] = until further notice. Save v25+. */
     @kotlinx.serialization.EncodeDefault(kotlinx.serialization.EncodeDefault.Mode.NEVER)
     val suspendedGames: Int = 0,
@@ -143,6 +155,10 @@ data class Player(
     val name: String get() = "$firstName $lastName"
     val shortName: String get() = "${firstName.first()}. $lastName"
     val overall: Int get() = Overall.of(position, ratings)
+    /** How good he is at [pos] (his own position, or a two-way player's second one). */
+    fun overallAt(pos: Position): Int = if (pos == position) overall else Overall.of(pos, ratings)
+    /** Does he play [pos] (his position, or his second position as a two-way player)? */
+    fun plays(pos: Position): Boolean = position == pos || twoWay == pos
     val injured: Boolean get() = injuryWeeks > 0
     val suspended: Boolean get() = suspendedGames > 0
     /** Can play this week: healthy, not suspended and academically eligible. */

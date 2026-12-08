@@ -51,7 +51,9 @@ object Staff {
         val info = c.userTeam
         val brand = if (info.brand > 0) info.brand else c.userSeason.prestige
         val p4 = info.conference in Postseason.POWER4
-        return ((if (p4) 1800 else 500) + brand * (if (p4) 38 else 9)).toInt()
+        val base = (if (p4) 1800 else 500) + brand * (if (p4) 38 else 9)
+        // The athletic director's generosity and this season's budget meeting.
+        return (base * AthleticDirectors.staffBudgetFactor(c)).roundToInt()
     }
 
     fun payrollK(c: Career) = c.staff.filter { it.role != Role.HC }.sumOf { it.salaryK }
@@ -94,6 +96,7 @@ object Staff {
             if (co.role == Role.HC) co else co.withSalary((co.salaryK.toLong() * room.coerceAtLeast(0) / asked).toInt().coerceAtLeast(MIN_SALARY_K))
         } else hired
         c.staffRating = c.staff.map { it.calling }.average().roundToInt()
+        PositionCoaches.ensure(c)
     }
 
     private fun makeCoach(role: Role, level: Int, rng: Random, c: Career, since: Int = c.season + 1): Coach {
@@ -148,7 +151,7 @@ object Staff {
                 news += "${co.name} (${co.alumNote}) wants to coach at ${c.userTeam.school}. He's in your hiring pool as ${co.role.label}."
             }
         }
-        return news
+        return news + PositionCoaches.carousel(c)
     }
 
     /** Lowest coordinator salary, in $K. */

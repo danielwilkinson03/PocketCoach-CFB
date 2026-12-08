@@ -11,9 +11,9 @@ import kotlin.random.Random
 object TeamFactory {
     fun bestDepth(players: List<Player>): Map<Position, List<Int>> =
         Position.entries.associateWith { pos ->
-            players.filter { it.position == pos }
+            players.filter { it.plays(pos) }
                 // Out players (hurt, suspended or ineligible) go to the bottom; a questionable starter keeps his spot (he plays if he suits up).
-                .sortedWith(compareBy<Player> { it.injuryStatus == com.pocketcoach.engine.model.InjuryStatus.OUT || it.suspended || it.academicHold }.thenByDescending { it.overall })
+                .sortedWith(compareBy<Player> { it.injuryStatus == com.pocketcoach.engine.model.InjuryStatus.OUT || it.suspended || it.academicHold }.thenByDescending { it.overallAt(pos) })
                 .map { it.id }
         }
 

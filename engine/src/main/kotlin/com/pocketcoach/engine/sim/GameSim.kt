@@ -24,7 +24,7 @@ enum class FourthDownChoice(val label: String) {
 }
 enum class PatChoice(val label: String) { KICK("Kick extra point"), TWO("Go for two") }
 
-enum class GameEvent { FALSE_START, CROWD_SURGE, TOUCHDOWN, FIELD_GOAL, FIELD_GOAL_MISSED, TURNOVER, FIRST_DOWN, SACK, BIG_PLAY, BIG_HIT, SAFETY, PUNT, KICKOFF, END_QUARTER, HALFTIME, GAME_OVER, PENALTY, INCOMPLETE, TIMEOUT, TWO_POINT_GOOD, PAT_GOOD, PAT_MISSED, WEATHER, INJURY }
+enum class GameEvent { FALSE_START, CROWD_SURGE, TOUCHDOWN, FIELD_GOAL, FIELD_GOAL_MISSED, TURNOVER, FIRST_DOWN, SACK, BIG_PLAY, BIG_HIT, SAFETY, PUNT, KICKOFF, END_QUARTER, HALFTIME, GAME_OVER, PENALTY, INCOMPLETE, TIMEOUT, TWO_POINT_GOOD, PAT_GOOD, PAT_MISSED, WEATHER, INJURY, REVIEW, OVERTURNED }
 
 /** Who has the ball. */
 enum class TeamSide { HOME, AWAY; fun other() = if (this == HOME) AWAY else HOME }
@@ -69,6 +69,8 @@ data class GameSetup(
     val animateOnly: Int = -1,
     /** Start from a game situation instead of the opening kickoff (scenario challenges). */
     val start: GameStart? = null,
+    /** What each team wears (looks only; never changes a play). Null = each school's usual home and road sets. */
+    val uniforms: com.pocketcoach.engine.model.UniformMatchup? = null,
     /** Players can get hurt during the game (see [GameSim.injuries]). Off for scenarios, lessons and old saved games. */
     val injuries: Boolean = false,
     /** The rulebook this game is played under (a career's rules committee can change it; default: the real 2026 rules). */
@@ -179,6 +181,10 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
         const val LINEUP = 30
         /** Hot routes or defensive changes made at the line, just before the snap ([id] = [PreSnap.encodeOffense] / [PreSnap.encodeDefense]). */
         const val PRESNAP = 31
+        /** Rotation for one position group: [id] is the position, [n] the [RotationPlan]. */
+        const val ROTATION = 35
+        /** The user's head coach challenge of the last play: [n] is that snap's number (see [GameSim.challenge]). */
+        const val CHALLENGE = 60
     }
 }
 
@@ -186,7 +192,14 @@ data class GameAction(val kind: Int, val id: String = "", val elapsed: Int = 0, 
 sealed interface Pending {
     /** [noise]: crowd noise against your offense, 0..1.15 (the screen shakes and the headset crackles when it's loud). */
     data class OffenseCall(val look: DefLook, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?, val noise: Float = 0f) : Pending
-    data class DefenseCall(val formation: Formation, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?, val flipped: Boolean = false) : Pending
+    /**
+     * [personnel]: who the offense sent out. [match]: the package your staff would send to match it.
+     * [locked]: the offense is going no-huddle with the same players, so there's no time to sub: you stay in this package.
+     */
+    data class DefenseCall(
+        val formation: Formation, val picture: List<Triple<String, Boolean, Pt>>, val advice: String?, val flipped: Boolean = false,
+        val personnel: Personnel = Personnel.ELEVEN, val match: DefPackage = DefPackage.NICKEL, val locked: DefPackage? = null,
+    ) : Pending
     /** [suggestOnly]: you are the OC; the head coach decides, but listens to you (more as your reputation grows). */
     data class FourthDown(val fieldGoalDistance: Int, val advice: String, val suggestOnly: Boolean = false) : Pending
     data class Pat(val advice: String) : Pending
@@ -210,6 +223,8 @@ data class SnapOutcome(
      * side, anything after the final whistle). Nothing was recorded; ask [GameSim.pending] again.
      */
     val ignored: Boolean = false,
+    /** The replay booth or a coach's challenge reviewed this snap. */
+    val review: ReviewNote? = null,
 )
 
 class StatLine {
@@ -236,11 +251,13 @@ class GameSim(val setup: GameSetup) {
         /** Rebuild a game from its setup and recorded inputs. Same seed + same inputs = the same game. */
         fun replay(setup: GameSetup, actions: List<GameAction>): GameSim {
             val g = GameSim(setup)
+            // A challenge is settled during the snap it challenges, so the game needs to know about it beforehand.
+            actions.filter { it.kind == GameAction.CHALLENGE }.forEach { g.challengedSnaps += it.n }
             for (a in actions) {
                 g.pending()
                 when (a.kind) {
                     GameAction.OFF -> g.submitOffense(a.id, a.flag, Tempo.entries[a.n % 10], a.elapsed, Sideline.entries[a.n / 10])
-                    GameAction.DEF -> g.submitDefense(a.id, a.elapsed)
+                    GameAction.DEF -> g.submitDefense(a.id, a.elapsed, if (a.n > 0) DefPackage.entries.getOrNull(a.n - 1) else null)
                     GameAction.FOURTH -> g.decideFourth(FourthDownChoice.entries[a.n])
                     GameAction.PAT -> g.decidePat(PatChoice.entries[a.n])
                     GameAction.TIMEOUT -> g.callTimeout(TeamSide.entries[a.n])
@@ -269,6 +286,8 @@ class GameSim(val setup: GameSetup) {
                     GameAction.HARD_COUNT_THEN -> g.hardCountThen(HardCountThen.entries[a.n])
                     GameAction.LINEUP -> g.lineUp(a.id, a.flag, Tempo.entries[a.n])
                     GameAction.PRESNAP -> if (a.id.startsWith("O|")) g.adjustOffense(PreSnap.decodeOffense(a.id)) else g.adjustDefense(PreSnap.decodeDefense(a.id))
+                    GameAction.ROTATION -> Position.entries.firstOrNull { it.name == a.id }?.let { g.setRotation(it, RotationPlan.entries[a.n]) }
+                    GameAction.CHALLENGE -> g.actions += a
                 }
             }
             g.clearWeatherNews()
@@ -456,8 +475,8 @@ class GameSim(val setup: GameSetup) {
     private var awaiting: Pending? = null
     private var kickingTeam = TeamSide.HOME
     private var openingReceiver = TeamSide.AWAY
-    private var homeFatigue = 0.0
-    private var awayFatigue = 0.0
+    /** Both teams may substitute before the next snap (always, unless the offense just went hurry-up mid-drive). */
+    private var subWindow = true
     private var driveStartQuarterFirst = true
     private var drivePlays = 0
     private var otPossessionsThisPeriod = 0
@@ -757,6 +776,15 @@ class GameSim(val setup: GameSetup) {
         sides.forEach { setSubs(it, if (anyResting) SubMode.STARTERS else SubMode.BACKUPS) }
     }
 
+    /** Your rotation for one position group, for the rest of this game (recorded, so a saved game replays with it). */
+    fun setRotation(pos: Position, plan: RotationPlan) {
+        if (!userControlsDepth(pos) || pos !in Rotation.groups || isOver) return
+        val t = team(setup.userSide)
+        if (t.rotation(pos) == plan) return
+        actions += GameAction(GameAction.ROTATION, id = pos.name, n = plan.ordinal)
+        t.setRotation(pos, plan)
+    }
+
     fun setSilentCount(on: Boolean) {
         actions += GameAction(GameAction.SILENT, flag = on)
         silentCount = on
@@ -833,7 +861,10 @@ class GameSim(val setup: GameSetup) {
             val shown = lu?.takeIf { !it.offense }?.let { DefLook.of(defPlay(it.playId).category, defenseTeam.defTendencies) }
             val picture = resolver.preSnapPicture(ctx.copy(call = aiOffCall!!), shown ?: DefLook.of(DefCall.BASE_ZONE, emptySet()))
             if (cachedAdvice == null) cachedAdvice = defenseAdvice(f) ?: ""
-            Pending.DefenseCall(f, picture, cachedAdvice!!.ifEmpty { null }, aiOffCall!!.flipped)
+            val pers = aiOffCall!!.play.personnel
+            val locked = stuckPackage(pers, AiCoach.tempo(this))
+            val match = locked ?: DefPackage.match(pers, down, distance, ballOn, DefCall.BASE_ZONE)
+            Pending.DefenseCall(f, picture, cachedAdvice!!.ifEmpty { null }, aiOffCall!!.flipped, pers, match, locked)
         }
     }
 
@@ -1006,6 +1037,7 @@ class GameSim(val setup: GameSetup) {
         awaiting = null
         actions += GameAction(GameAction.OFF, playId, elapsed, flipped, tempo.ordinal + 10 * sideline.ordinal)
         userSideline = sideline
+        userTempo = tempo
         val lineNote = offenseLineCheck(playId, flipped)
         val call = OffenseCall(PreSnap.withHotRoutes(offPlay(playId), offAdjust), flipped)
         if (phase == Phase.PAT) {
@@ -1035,7 +1067,7 @@ class GameSim(val setup: GameSetup) {
                 log += checkNote
             }
         }
-        val out = runScrimmage(call, def, shownLook!!, true)
+        val out = runScrimmage(call, def, shownLook!!, true, tempo = tempo)
         userSideline = Sideline.AUTO
         return if (note == null) out else out.copy(text = "$note ${out.text}")
     }
@@ -1049,11 +1081,15 @@ class GameSim(val setup: GameSetup) {
         return kickoff(choice)
     }
 
-    /** User called a defensive play from the playbook. */
-    fun submitDefense(defPlayId: String, elapsed: Int): SnapOutcome {
+    /**
+     * User called a defensive play from the playbook. [pkg]: the personnel to send out; null lets the staff
+     * match the offense (or the play's own package, for a drawn defense).
+     */
+    fun submitDefense(defPlayId: String, elapsed: Int, pkg: DefPackage? = null): SnapOutcome {
         if (awaiting !is Pending.DefenseCall) return ignoredInput()
         awaiting = null
-        actions += GameAction(GameAction.DEF, defPlayId, elapsed)
+        actions += GameAction(GameAction.DEF, defPlayId, elapsed, n = pkg?.let { it.ordinal + 1 } ?: 0)
+        userPackage = pkg
         val play = PreSnap.adjust(defPlay(defPlayId), defAdjust)
         // The offense reads the look the defense showed when it lined up; a later check is a disguise.
         val look = DefLook.of(lineUp?.takeIf { !it.offense }?.let { defPlay(it.playId).category } ?: play.category, defenseTeam.defTendencies)
@@ -1062,8 +1098,9 @@ class GameSim(val setup: GameSetup) {
         fun noted(o: SnapOutcome) = if (lineNote == null) o else o.copy(text = "$lineNote ${o.text}")
         if (phase == Phase.PAT) return noted(twoPointSnap(aiOffCall!!, play, look, user = true))
         AiCoach.maybeTimeout(this)?.let { side -> timeoutInner(side) }
-        applyPreSnapRunoff(AiCoach.tempo(this), elapsed)
-        return noted(runScrimmage(aiOffCall!!, play, look, true))
+        val tempo = AiCoach.tempo(this)
+        applyPreSnapRunoff(tempo, elapsed)
+        return noted(runScrimmage(aiOffCall!!, play, look, true, tempo = tempo))
     }
 
     // ---------- at the line ----------
@@ -1311,7 +1348,7 @@ class GameSim(val setup: GameSetup) {
         val lead = if (fooled) "Fake spike! The defense relaxes." else "Fake spike, but the defense doesn't bite."
         playNote = lead
         val before = plays.size
-        val out = runScrimmage(OffenseCall(fakeSpikePlay(), false), def, look, user, withAnimation)
+        val out = runScrimmage(OffenseCall(fakeSpikePlay(), false), def, look, user, withAnimation, Tempo.HURRY)
         // A flag before the snap (a false start) means the defense never saw the fake.
         val snapped = plays.drop(before).any { it.kind == PlayKind.SCRIMMAGE }
         playNote = null
@@ -1613,6 +1650,8 @@ class GameSim(val setup: GameSetup) {
     private fun timeoutInner(side: TeamSide, lead: String? = null): Boolean {
         if (side == TeamSide.HOME) homeTimeouts-- else awayTimeouts--
         clockRunning = false
+        setup.home.rest(Rotation.TIMEOUT_RECOVERY); setup.away.rest(Rotation.TIMEOUT_RECOVERY)
+        subWindow = true
         val t = listOfNotNull(lead, "Timeout, ${team(side).info.abbr}.").joinToString(" ")
         log += t
         record(snapshot(false), PlayKind.TIMEOUT, t, setOf(GameEvent.TIMEOUT))
@@ -1844,7 +1883,7 @@ class GameSim(val setup: GameSetup) {
                 val off = aiOffCall ?: aiOffense()
                 val def = aiDefCall ?: AiCoach.defPlayFor(AiCoach.defenseCall(this, rng), defenseTeam, rng)
                 val look = shownLook ?: AiCoach.disguise(def.category, defenseTeam, rng)
-                runScrimmage(off, def, look, false, withAnimation)
+                runScrimmage(off, def, look, false, withAnimation, tempo)
             }
         }
     }
@@ -1869,13 +1908,46 @@ class GameSim(val setup: GameSetup) {
 
     // ---------- scrimmage ----------
 
+    // ---------- personnel ----------
+
+    /** The user's own pick of defensive personnel for the next snap (null = match the offense). */
+    private var userPackage: DefPackage? = null
+    /** The tempo the user picked for the next snap on offense. */
+    private var userTempo: Tempo? = null
+    /** The last scrimmage snap: who had the ball, the offense's personnel and the defense's package, and its play number. */
+    private var lastSnap: Triple<TeamSide, Personnel, DefPackage>? = null
+    private var lastSnapAt = -1
+
+    /**
+     * No-huddle: when the offense snaps again right away with the same players, the defense has no time to
+     * sub (in college the defense only gets to match when the offense subs). Returns the package it is stuck in.
+     */
+    private fun stuckPackage(p: Personnel, tempo: Tempo): DefPackage? {
+        val last = lastSnap ?: return null
+        if (tempo != Tempo.HURRY || lastSnapAt != plays.size || phase != Phase.SCRIMMAGE || twoPointTry) return null
+        return if (last.first == possession && last.second == p) last.third else null
+    }
+
+    /** What the defense will most likely send out if your offense calls a play from [p] at [tempo] (for the play picker). */
+    fun expectedPackage(p: Personnel, tempo: Tempo): DefPackage =
+        stuckPackage(p, tempo) ?: DefPackage.match(p, down, distance, ballOn, DefCall.BASE_ZONE)
+
+    /** Who the defense sends out for this snap. */
+    private fun packageFor(off: OffenseCall, def: DefPlay, user: Boolean): DefPackage {
+        val userDefends = user && possession != setup.userSide
+        val tempo = if (user && possession == setup.userSide) userTempo ?: Tempo.NORMAL else AiCoach.tempo(this)
+        val p = off.play.personnel
+        return stuckPackage(p, tempo)
+            ?: (if (userDefends) userPackage else null)
+            ?: def.pkg
+            ?: DefPackage.match(p, down, distance, ballOn, def.category)
+    }
+
     private fun context(off: OffenseCall, def: DefPlay, anim: Boolean) = PlayContext(
         offense = offenseTeam, defense = defenseTeam, call = off, defPlay = def, ballOn = ballOn, down = down,
         distance = distance, hostileCrowd = crowdNoise(),
-        offenseFatigue = if (possession == TeamSide.HOME) homeFatigue * 0.5 else awayFatigue * 0.5,
         hurryUp = sidelineNow() == Sideline.GET_OUT,
         stayInBounds = sidelineNow() == Sideline.STAY_IN,
-        defenseFatigue = if (possession == TeamSide.HOME) awayFatigue else homeFatigue,
         withAnimation = anim,
         trickSeen = off.play.trick?.let { tricksRun[possession to it] } ?: 0,
         conditions = conditions,
@@ -1911,7 +1983,25 @@ class GameSim(val setup: GameSetup) {
         }
     }
 
-    private fun runScrimmage(off: OffenseCall, def: DefPlay, look: DefLook, user: Boolean, withAnimation: Boolean = true): SnapOutcome {
+    /**
+     * Substitutions and the breather between snaps. Hurry-up mid-drive: nobody subs (the defense only gets to when
+     * the offense does), and the huddle's short rest is all anyone on the field gets. Returns who is on the field.
+     */
+    private fun beforeSnapRotation(ctx: PlayContext, look: DefLook, tempo: Tempo): Pair<List<Player>, List<Player>> {
+        val allowed = tempo != Tempo.HURRY || subWindow
+        subWindow = false
+        offenseTeam.rotateBeforeSnap(allowed)
+        defenseTeam.rotateBeforeSnap(allowed)
+        val off = resolver.offenseSlots(ctx)
+        val def = resolver.defenseSlots(ctx, look, off)
+        val o = off.map { it.player }
+        val d = def.map { it.player }
+        offenseTeam.recoverBeforeSnap(o.map { it.id }.toSet(), tempo)
+        defenseTeam.recoverBeforeSnap(d.map { it.id }.toSet(), tempo)
+        return o to d
+    }
+
+    private fun runScrimmage(off: OffenseCall, def: DefPlay, look: DefLook, user: Boolean, withAnimation: Boolean = true, tempo: Tempo = Tempo.NORMAL): SnapOutcome {
         val beforeBall = ballOn
         val beforePoss = possession
         if (drive == null) openDrive()
@@ -1927,7 +2017,9 @@ class GameSim(val setup: GameSetup) {
         val beforeDistance = distance
         val clockBefore = clock
         val wasRunning = clockRunning
-        var ctx = context(off, def, makeAnim)
+        val pkg = packageFor(off, def, user)
+        userPackage = null; userTempo = null
+        var ctx = context(off, def, makeAnim).copy(defPackage = pkg)
         if (snapHardCount()) {
             val used = hardCountsUsed[possession] ?: 0
             hardCountsUsed[possession] = used + 1
@@ -1937,6 +2029,7 @@ class GameSim(val setup: GameSetup) {
                 hardCountFlinch = HardCount.flinch(offenseTeam, ctx.hostileCrowd, bluff = false),
             )
         }
+        val onField = beforeSnapRotation(ctx, look, tempo)
         if (user && setup.scouting) {
             val onOffense = possession == setup.userSide
             ctx = ctx.copy(familiarity = if (onOffense)
@@ -1947,7 +2040,13 @@ class GameSim(val setup: GameSetup) {
             ctx = ctx.copy(familiarity = ctx.familiarity + familiarityShift)
             familiarityShift = 0.0
         }
-        val r = resolver.resolve(ctx, look)
+        val truth = resolver.resolve(ctx, look)
+        val snapNo = plays.size
+        lastOffer = null
+        val reviewed = reviewSnap(truth, snapNo, user, withAnimation)
+        val r = reviewed.result
+        lastSnap = Triple(possession, off.play.personnel, pkg)
+        lastSnapAt = plays.size + 1
         // A pre-snap flag means the defense never saw the trick.
         off.play.trick?.let { t -> if (r.durationSeconds > 0) tricksRun[possession to t] = (tricksRun[possession to t] ?: 0) + 1 }
         if (user) {
@@ -1978,9 +2077,11 @@ class GameSim(val setup: GameSetup) {
         // Like real box scores, a flag that wipes out the snap isn't a play.
         if (r.type != PlayType.PENALTY) offStats.plays++
         drivePlays++
-        // Defense tires on long drives.
-        val tire = 0.06 * conditions.fatigueMult(defenseIsAway = possession == TeamSide.HOME)
-        if (possession == TeamSide.HOME) awayFatigue = min(1.0, awayFatigue + tire) else homeFatigue = min(1.0, homeFatigue + tire)
+        // Everyone on the field pays for the snap (a flag before the snap costs nothing).
+        if (r.durationSeconds > 0) {
+            offenseTeam.playedSnap(onField.first, r.durationSeconds, r.ballCarrierId, conditions.fatigueMult(defenseIsAway = possession == TeamSide.AWAY))
+            defenseTeam.playedSnap(onField.second, r.durationSeconds, null, conditions.fatigueMult(defenseIsAway = possession == TeamSide.HOME))
+        }
 
         clock = max(0, clock - r.durationSeconds)
         // A fake spike that got the snap off says so in the play-by-play.
@@ -2060,6 +2161,13 @@ class GameSim(val setup: GameSetup) {
                 }
             }
         }
+        reviewed.text?.let { text += " $it" }
+        reviewed.note?.let { events += GameEvent.REVIEW; if (it.overturned) events += GameEvent.OVERTURNED }
+        // A lost challenge costs the timeout it was made with.
+        reviewed.charge?.let { side ->
+            if (side == TeamSide.HOME) homeTimeouts-- else awayTimeouts--
+            clockRunning = false
+        }
         // A flag during a play that ran across 2:00 stops the clock anyway, but the two-minute timeout still happens.
         val ranClock = clockRunning || (r.type == PlayType.PENALTY && r.durationSeconds > 0)
         if (ranClock && phase == Phase.SCRIMMAGE && crossedTwoMinutes(clockBefore)) {
@@ -2086,7 +2194,73 @@ class GameSim(val setup: GameSetup) {
         val end = endOfPeriodIfNeeded(null)
         val allEvents = events + (end?.events ?: emptySet())
         val fullText = if (end != null) "$text ${end.text}" else text
-        return SnapOutcome(fullText, if (withAnimation) r.anim else null, allEvents, beforeBall, beforePoss, user)
+        if (reviewed.offer != null && !isOver && !atHalftime) { lastOffer = reviewed.offer; offerAt = actions.size }
+        return SnapOutcome(fullText, if (withAnimation) r.anim else null, allEvents, beforeBall, beforePoss, user, review = reviewed.note)
+    }
+
+    // ---------- replay review and challenges ----------
+
+    /** Snaps the user challenged (filled in by [Replay.replay] before the game is rebuilt). */
+    internal val challengedSnaps = mutableSetOf<Int>()
+    private val challengesUsed = IntArray(2)
+    private val challengesWon = IntArray(2)
+    private var lastOffer: ChallengeOffer? = null
+    private var offerAt = -1
+
+    /** Challenges this head coach has left: two a game, a third after winning one of the first two. */
+    fun challengesLeft(side: TeamSide): Int =
+        ((if (challengesWon[side.ordinal] > 0) ReplayReview.MAX_CHALLENGES else ReplayReview.CHALLENGES) - challengesUsed[side.ordinal]).coerceAtLeast(0)
+    fun challengesWon(side: TeamSide): Int = challengesWon[side.ordinal]
+
+    private fun canChallenge(side: TeamSide) = phase == Phase.SCRIMMAGE && timeouts(side) > 0 && challengesLeft(side) > 0
+
+    /**
+     * A close call on the last snap that went against the user, which the booth didn't stop for: the user (head
+     * coach) can challenge it until the next snap. Null otherwise.
+     */
+    fun challengeOffer(): ChallengeOffer? = lastOffer?.takeIf { offerAt == actions.size && !isOver && !atHalftime }
+
+    /**
+     * Throw the challenge flag on the last play. Returns the game rebuilt with the challenge (the review is settled
+     * on the challenged snap itself, so the replayed game is exactly this one plus the review), or null if there's
+     * nothing to challenge. The caller swaps its game for the returned one.
+     */
+    fun challenge(): GameSim? {
+        val o = challengeOffer() ?: return null
+        return Replay.replay(setup, actions + GameAction(GameAction.CHALLENGE, n = o.snapNo))
+    }
+
+    private class Reviewed(val result: PlayResult, val note: ReviewNote? = null, val text: String? = null, val charge: TeamSide? = null, val offer: ChallengeOffer? = null)
+
+    /** The ruling that counts for one snap: the booth, a challenge, or the call on the field. */
+    private fun reviewSnap(truth: PlayResult, snapNo: Int, user: Boolean, shown: Boolean): Reviewed {
+        if (truth.type == PlayType.PENALTY || phase != Phase.SCRIMMAGE) return Reviewed(truth)
+        val dice = ReplayReview.dice(setup.seed, snapNo)
+        val cc = ReplayReview.closeCall(truth, ballOn, down, distance, dice, (defenseTeam.cbs.take(2) + defenseTeam.safeties.take(2)).map { it.id }) { id -> id?.let { nameOf(it) } ?: "The ball carrier" } ?: return Reviewed(truth)
+        val ruled = "Ruled ${cc.fieldShort} on the field"
+        if (ReplayReview.boothStops(cc, dice)) {
+            return if (cc.overturns) Reviewed(cc.other, ReviewNote(false, null, true, cc.kind),
+                "REPLAY REVIEW: $ruled. After review, the ruling is overturned: ${cc.otherShort}.")
+            else Reviewed(cc.field, ReviewNote(false, null, false, cc.kind), "REPLAY REVIEW: $ruled. After review, the ruling on the field is upheld.")
+        }
+        val challenger = if (cc.againstOffense) possession else possession.other()
+        if (!canChallenge(challenger)) return Reviewed(cc.field)
+        val userDecides = challenger == setup.userSide && setup.userBigDecisions && mode != PlayMode.QUICK_SIM && !fastForward && (user || shown)
+        val challenged = if (userDecides) snapNo in challengedSnaps
+            else ReplayReview.aiChallenges(cc, dice, timeouts(challenger), quarter >= 4 && abs(homeScore - awayScore) <= 8)
+        if (!challenged) {
+            if (!userDecides) return Reviewed(cc.field)
+            return Reviewed(cc.field, offer = ChallengeOffer(snapNo, cc.kind, cc.fieldShort, cc.otherShort, ReplayReview.hint(cc, dice),
+                challengesLeft(challenger), timeouts(challenger)))
+        }
+        challengesUsed[challenger.ordinal]++
+        val who = "${team(challenger).info.abbr} challenges"
+        return if (cc.overturns) {
+            challengesWon[challenger.ordinal]++
+            Reviewed(cc.other, ReviewNote(true, challenger, true, cc.kind),
+                "CHALLENGE: $who. $ruled. After review, the ruling is overturned: ${cc.otherShort}. No timeout charged.")
+        } else Reviewed(cc.field, ReviewNote(true, challenger, false, cc.kind),
+            "CHALLENGE: $who. $ruled. After review, the ruling on the field is upheld. Timeout charged to ${team(challenger).info.abbr}.", charge = challenger)
     }
 
     // ---------- injuries ----------
@@ -2120,7 +2294,7 @@ class GameSim(val setup: GameSetup) {
         add(def.dl, offSide.other(), 1.0); add(def.lbs, offSide.other(), 1.0); add(def.cbs.take(2), offSide.other(), 0.8); add(def.safeties, offSide.other(), 0.9)
         val boosted = pool.map { (p, side, w) ->
             val focus = when (p.id) { r.ballCarrierId -> if (r.bigHit) 7.0 else 4.5; r.defenderId -> 2.5; else -> 1.0 }
-            val tired = 1.0 + (if (side == TeamSide.HOME) homeFatigue else awayFatigue) * 0.4
+            val tired = 1.0 + (100.0 - team(side).energy(p.id)) / 100.0 * 0.4 // tired players get hurt more
             Triple(p, side, w * focus * tired * (110 - p.ratings.injury) / 60.0)
         }.filter { (p, side, _) -> p.id !in team(side).sidelined && !p.injured }
         if (boosted.isEmpty()) return null
@@ -2248,8 +2422,7 @@ class GameSim(val setup: GameSetup) {
         drivePlays = 0
         driveStartQuarterFirst = false
         lastBigGain = false
-        // The unit coming off the field gets a breather.
-        if (possession == TeamSide.HOME) homeFatigue = max(0.0, homeFatigue - 0.25) else awayFatigue = max(0.0, awayFatigue - 0.25)
+        subWindow = true
         if (overtime > 0) otPossessionEnded()
         openDrive()
     }
@@ -2353,7 +2526,9 @@ class GameSim(val setup: GameSetup) {
         val b = snapshot(false)
         val makeAnim = withAnimation || (setup.recordAnims && setup.separateAnimRng && !fastForward && (setup.animateOnly < 0 || setup.animateOnly == plays.size))
         if (setup.separateAnimRng) animRng.inner = Random(setup.seed * 31 + plays.size * 7919L + 17)
-        val r = resolver.resolve(context(off, def, makeAnim), look)
+        val pkg = packageFor(off, def, user)
+        userPackage = null; userTempo = null
+        val r = resolver.resolve(context(off, def, makeAnim).copy(defPackage = pkg), look)
         if (r.durationSeconds > 0) off.play.trick?.let { t -> tricksRun[side to t] = (tricksRun[side to t] ?: 0) + 1 }
         clearPrepared()
         val events = mutableSetOf<GameEvent>()
@@ -2689,6 +2864,8 @@ class GameSim(val setup: GameSetup) {
             1, 3 -> {
                 quarter++
                 clock = 900
+                setup.home.rest(Rotation.QUARTER_RECOVERY); setup.away.rest(Rotation.QUARTER_RECOVERY)
+                subWindow = true
                 text = "End of the ${if (quarter == 2) "1st" else "3rd"} quarter."
             }
             2 -> {
@@ -2698,7 +2875,7 @@ class GameSim(val setup: GameSetup) {
                 homeTimeouts = 3; awayTimeouts = 3
                 kickingTeam = openingReceiver
                 phase = Phase.KICKOFF
-                homeFatigue = 0.0; awayFatigue = 0.0
+                setup.home.halftime(); setup.away.halftime()
                 events += GameEvent.HALFTIME
                 atHalftime = true
                 text = "Halftime."
@@ -2731,6 +2908,8 @@ class GameSim(val setup: GameSetup) {
         phase = Phase.SCRIMMAGE
         ballOn = rules.otStartBallOn; down = 1; distance = 10
         homeTimeouts = 1; awayTimeouts = 1
+        setup.home.rest(Rotation.QUARTER_RECOVERY); setup.away.rest(Rotation.QUARTER_RECOVERY)
+        subWindow = true
         openDrive()
     }
 
@@ -2823,8 +3002,14 @@ class GameSim(val setup: GameSetup) {
          * 15: players get hurt during games (when [GameSetup.injuries] is on), and opponents bring their injury report.
          * 16: lining up before the snap: audibles, hot routes and defensive checks at the line.
          * 17: the quarterback's hard count (on a snap, and the bluff before a timeout or delay); computer offenses use it.
+         * 18: instant replay: close calls can be ruled wrong on the field; the booth reviews them and head coaches
+         *    challenge (two a game, a third after a win; a lost challenge costs a timeout).
+         * 19: personnel packages: plays carry their personnel (10, 11, 12, 21, 22), a fourth receiver or extra tight
+         *    end fills the flexible spots, defenses sub base/nickel/dime/rush/goal line to match (or stay put
+         *    against no-huddle), and the user's defense can pick its own package.
+         * 20: player-by-player energy and position-group rotation replace the team-wide fatigue; no subs at hurry-up.
          */
-        const val RULES_VERSION = 17
+        const val RULES_VERSION = 20
 
         /** Chance per snap that someone gets hurt, before the kind of play (see [injuryOnPlay]). */
         const val BASE_INJURY_CHANCE = 0.015

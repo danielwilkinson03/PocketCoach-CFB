@@ -1,1 +1,1 @@
-Screenshots from 9716fca07052f42dded21cf71001b345f123c2db
+Screenshots from 60db26aa2e55803bff353755ce7b161e9a902cc7

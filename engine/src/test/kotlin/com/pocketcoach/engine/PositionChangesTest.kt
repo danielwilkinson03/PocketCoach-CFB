@@ -95,7 +95,8 @@ class PositionChangesTest {
         // Good fit: 10 to learn, spring teaches 6 + 3 for the run-game focus.
         assertEquals(1, teNow.learning)
         assertTrue(teNow.overall >= teLearned - 2, "most of the gap is gone after spring")
-        SeasonEngine.advanceOffseason(c)
+        // Draft night, summer conditioning, then the new season starts.
+        while (c.phase == SeasonPhase.OFFSEASON) SeasonEngine.advanceOffseason(c)
         assertTrue(c.positionMoves.isEmpty())
         // First in-season practice week finishes the job.
         WeekPlanner.applyPractice(c)

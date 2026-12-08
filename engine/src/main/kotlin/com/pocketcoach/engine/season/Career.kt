@@ -326,6 +326,8 @@ class Career(
     var rotation: MutableMap<com.pocketcoach.engine.model.Position, com.pocketcoach.engine.sim.RotationPlan> = mutableMapOf(),
     /** Which uniform sets you wore in recent games (save version 40+). */
     var uniforms: UniformState = UniformState(),
+    /** Your school's athletic director and your relationship with them (save version 41+; created on first use). */
+    var ad: AdState? = null,
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -339,7 +341,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 40
+        const val CURRENT_SAVE_VERSION = 41
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

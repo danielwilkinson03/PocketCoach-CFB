@@ -1,5 +1,6 @@
 package com.pocketcoach.engine.clinic
 
+import com.pocketcoach.engine.season.AdStyle
 import com.pocketcoach.engine.season.FacilityArea
 import com.pocketcoach.engine.season.RecruitAction
 import com.pocketcoach.engine.season.RecruitPeriod
@@ -29,7 +30,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
-            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, summerConditioning, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, springGame, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, coachProfile, retirement,
+            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, coachProfile, retirement,
         )
     }
 
@@ -2483,6 +2484,49 @@ object ClinicLessons {
                 "Your team was 85% to win and lost. How do the fans react?",
                 listOf("Barely at all", "A big drop in mood", "They're happy you kept it close"), 1,
                 "Fans judge results against expectations, so losing a game you should win hurts the most.",
+            ),
+        ),
+    )
+
+    private val athleticDirector = ClinicLesson(
+        id = "athletic_director", chapter = ClinicChapter.PROGRAM, title = "Your athletic director",
+        summary = "The boss who sets your budget and decides your future.", forRole = "HC",
+        pages = listOf(
+            ClinicPage(
+                "Who you work for",
+                listOf(
+                    "Every school has an athletic director (AD) with a personality. Open the AD from the Career tab to see what they care about, how patient they are and how freely they spend.",
+                    "As a coordinator your boss is the head coach, so you only see the AD's profile. As head coach, the AD is your boss.",
+                ),
+                Table(AdStyle.entries.map { it.label to it.cares }),
+            ),
+            ClinicPage(
+                "Meetings and demands",
+                listOf(
+                    "The AD meets with you before the season, at midseason and after the season. Each answer says what it will do: ask for a bigger staff budget, push back on a demand, ask for facilities money, take the blame.",
+                    "Each season the AD makes one demand on top of your goals, like beating your rival or signing a top-30 class. Agree and deliver for a big boost; agree and miss it and your seat gets hotter. Pushing back costs some trust.",
+                    "Skip a meeting and nothing changes, but a demand you didn't push back on still stands.",
+                ),
+            ),
+            ClinicPage(
+                "Trust and your job",
+                listOf(
+                    "The AD's trust (0 to 100) rises with met goals, kept promises and the wins this AD cares about. An impatient AD also makes the hot seat move faster.",
+                    "Very low trust and a hot seat can get you fired even when your goals alone would not. Very high trust can save your job once.",
+                    "ADs retire, leave and get let go. A new AD starts fresh with you, but if your seat is already warm, a new boss may want their own coach. After the season, a big-name coach with a bad AD relationship can go to the university president: win and the AD is replaced, lose and your seat gets much hotter.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You agreed to the AD's demand and missed it. What happens?",
+                listOf("Nothing", "Trust drops and your seat gets hotter", "You're fired on the spot"), 1,
+                "A kept promise earns trust and cools the hot seat. A broken one does the opposite.",
+            ),
+            ClinicQuestion(
+                "What does a generous AD do for you?",
+                listOf("Bigger staff budget and more facilities money", "Easier games", "More recruiting hours"), 0,
+                "Generosity sets how big your coordinator budget is and how much money flows into the facilities fund.",
             ),
         ),
     )

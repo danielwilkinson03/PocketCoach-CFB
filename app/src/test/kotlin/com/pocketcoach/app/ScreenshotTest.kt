@@ -360,6 +360,20 @@ class ScreenshotTest {
         }
     }
 
+    @Test
+    fun athleticDirectorScreen() {
+        val pack = DataPackLoader.load()
+        val c = com.pocketcoach.engine.season.SeasonEngine.newCareer(pack, com.pocketcoach.engine.season.CareerMode.PICK_ANY, "kansas-state",
+            com.pocketcoach.engine.model.Role.HC, com.pocketcoach.engine.season.Difficulty.NORMAL, 3L)
+        paparazzi.snapshot {
+            PocketCoachTheme {
+                Box(Modifier.fillMaxSize().background(Pc.Navy)) {
+                    com.pocketcoach.app.ui.AthleticDirectorContent(c, onBack = {}, update = {})
+                }
+            }
+        }
+    }
+
     /** Future non-conference schedules: a season with real locked games, a signed home-and-home and the deal list. */
     @Test
     fun futureScheduleScreen() {

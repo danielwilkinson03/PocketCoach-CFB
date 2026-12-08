@@ -131,6 +131,9 @@ object SaveCodec {
         { it },
         // 39 -> 40: real team uniforms. Career.uniforms starts empty and a game in progress wears the usual sets.
         { it },
+        // 40 -> 41: the athletic director (Career.ad). Created from the school on first use, with no demand or
+        // meeting until the next season starts.
+        { it },
     )
 
     private fun markDecemberSignees(obj: JsonObject): JsonObject {

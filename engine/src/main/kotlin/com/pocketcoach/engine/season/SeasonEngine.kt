@@ -100,6 +100,7 @@ object SeasonEngine {
         Staff.ensureStaff(c)
         Contracts.state(c)
         Facilities.startOfSeason(c)
+        AthleticDirectors.seasonStart(c)
         FutureSchedule.settle(c)
         RevenueShare.startSeason(c)?.let { c.news.add(0, it) }
         c.offseasonStep = OffseasonStep.NONE
@@ -318,7 +319,8 @@ object SeasonEngine {
         val us = if (game.homeId == c.userTeamId) sim.homeScore else sim.awayScore
         val them = if (game.homeId == c.userTeamId) sim.awayScore else sim.homeScore
         c.news.add(0, "${if (won) "W" else "L"} $us-$them ${if (game.homeId == c.userTeamId) "vs" else "at"} ${opp.school}")
-        c.hotSeat = (c.hotSeat + Goals.hotSeatAfterGame(c, won, us, them, preChance, prePf, prePa)).coerceIn(0, 100)
+        c.hotSeat = (c.hotSeat + AthleticDirectors.scaleHotSeat(c, Goals.hotSeatAfterGame(c, won, us, them, preChance, prePf, prePa))).coerceIn(0, 100)
+        AthleticDirectors.afterGame(c, game, won, preChance)
         val media = Media.context(c, game, sim)
         RivalCoaches.afterUserGame(c, game, sim, preChance, Media.opponentFiredUp(c)).forEach { c.news.add(0, it) }
         News.trimFeed(c)
@@ -412,6 +414,7 @@ object SeasonEngine {
         WeekPlanner.maybeEvent(c, rng)
         Media.weekStart(c)
         RivalryWeek.weekStart(c)
+        AthleticDirectors.weekStart(c)
         when {
             c.phase == SeasonPhase.REGULAR && c.week > c.regularWeeks -> {
                 c.phase = SeasonPhase.CONF_CHAMP
@@ -536,7 +539,7 @@ object SeasonEngine {
         val total = c.goals.size
         val missedMajority = met * 2 < total
         if (missedMajority) c.missedGoalSeasons++ else c.missedGoalSeasons = 0
-        c.hotSeat = (c.hotSeat + Goals.hotSeatAtSeasonEnd(c, met, total)).coerceIn(0, 100)
+        c.hotSeat = (c.hotSeat + AthleticDirectors.scaleHotSeat(c, Goals.hotSeatAtSeasonEnd(c, met, total))).coerceIn(0, 100)
         val us = c.userSeason
         val finish = when {
             c.champion == c.userTeamId -> "National champion"
@@ -546,7 +549,9 @@ object SeasonEngine {
             else -> "No postseason"
         }
         Fans.seasonEnd(c, finish)
-        c.fired = Goals.firedAtSeasonEnd(c)
+        AthleticDirectors.closeSeason(c, met, total).forEach { c.news.add(0, it) }
+        c.fired = AthleticDirectors.decideFiring(c, Goals.firedAtSeasonEnd(c))
+        AthleticDirectors.reviewMeeting(c)
         // Reputation follows your resume (graded seasons), not a running total.
         val grade = Reputation.seasonGrade(c, met, total)
         val before = c.reputation
@@ -639,6 +644,8 @@ object SeasonEngine {
             Fans.newJob(c, oldTeam)
             c.news.add(0, "You are the new ${c.role.longLabel} at ${info.school} (leaving ${c.info(oldTeam).school}).")
         }
+        if (accept == null) AthleticDirectors.offseason(c).reversed().forEach { c.news.add(0, it) }
+        else AthleticDirectors.state(c).let { s -> c.news.add(0, "Your new boss: athletic director ${s.ad.name} (${s.ad.style.label.lowercase()}).") }
         c.fired = false
         c.news.addAll(0, treeNews)
         c.news.addAll(0, Staff.carousel(c))

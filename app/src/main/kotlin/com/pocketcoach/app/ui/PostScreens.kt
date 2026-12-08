@@ -195,6 +195,12 @@ fun ReviewScreen(vm: AppViewModel) {
                 if (deal.lastPayoutK > 0) KeyValue("Buyout paid to you", com.pocketcoach.engine.season.Recruiting.money(deal.lastPayoutK))
                 deal.extension?.let { KeyValue("Extension offered", com.pocketcoach.engine.season.Contracts.termsLine(it)) }
             }
+            if (c.role == com.pocketcoach.engine.model.Role.HC) {
+                PcCard(Modifier.fillMaxWidth().padding(top = 8.dp), highlight = c.ad?.meeting != null, onClick = { vm.go(Screen.AthleticDirector) }) {
+                    Text(if (c.ad?.meeting != null) "Athletic director: end-of-season meeting" else "Athletic director", style = FoType.bodyStrong)
+                    Text(adLine(c) + ". Tap to meet.", style = FoType.small)
+                }
+            }
             SectionLabel("Retirement")
             RetirementCard(vm, c)
             SectionLabel("Final top 10")

@@ -125,6 +125,8 @@ object SaveCodec {
         // 36 -> 37: position coaches (Career.positionCoaches, positionPool). Empty in old saves; [decode] hires a
         // staff that fits the budget, so the game keeps going with a typical staff.
         { it },
+        // 37 -> 38: the spring game ("spring" starts empty; it is set up when spring practice opens).
+        { it },
     )
 
     private fun markDecemberSignees(obj: JsonObject): JsonObject {

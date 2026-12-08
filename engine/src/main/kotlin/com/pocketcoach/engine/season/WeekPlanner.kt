@@ -3,6 +3,7 @@ package com.pocketcoach.engine.season
 import com.pocketcoach.engine.data.RosterGen
 import com.pocketcoach.engine.model.InjuryStatus
 import com.pocketcoach.engine.model.Morale
+import com.pocketcoach.engine.model.personality
 import com.pocketcoach.engine.model.injuryStatus
 import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.Position
@@ -240,7 +241,9 @@ object WeekPlanner {
                 injuries += "${p.name} (${p.position.label}) injured in the game, out $injury week${if (injury > 1) "s" else ""}."
             }
             // Morale: playing time vs talent, and winning.
-            val betterThanStarter = !starter && ordered(c, p.position).take(RosterGen.startersAt(p.position)).any { it.overall + 5 < p.overall }
+            // How far ahead he must be before sitting hurts depends on his personality (a diva minds any benching).
+            val margin = p.personality.benchMargin
+            val betterThanStarter = !starter && ordered(c, p.position).take(RosterGen.startersAt(p.position)).any { it.overall + margin < p.overall }
             val morale = when {
                 betterThanStarter -> Morale.UPSET
                 starter && won -> Morale.HAPPY

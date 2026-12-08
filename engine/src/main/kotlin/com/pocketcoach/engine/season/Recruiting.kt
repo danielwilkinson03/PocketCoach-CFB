@@ -72,7 +72,7 @@ class Prospect(
     @EncodeDefault(EncodeDefault.Mode.NEVER) var userNil: Int = 0,
     /** Best rival total offer (school pay plus NIL) per year, in $K. */
     @EncodeDefault(EncodeDefault.Mode.NEVER) var topRivalNil: Int = 0,
-    /** The user's yearly revenue-share (school pay) offer in $K, on top of [userNil] (save version 26+). */
+    /** The user's yearly revenue-share (school pay) offer in $K, on top of [userNil] (save version 28+). */
     @EncodeDefault(EncodeDefault.Mode.NEVER) var userRev: Int = 0,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val transfer: Boolean = false,
     @EncodeDefault(EncodeDefault.Mode.NEVER) val fromTeam: String = "",

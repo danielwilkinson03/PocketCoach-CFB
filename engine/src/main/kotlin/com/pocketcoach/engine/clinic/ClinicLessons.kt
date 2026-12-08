@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, media, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, captains, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, media, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -1154,6 +1154,42 @@ object ClinicLessons {
         ),
     )
 
+    private val captains = ClinicLesson(
+        id = "captains", chapter = ClinicChapter.WEEK, title = "Captains and leaders",
+        summary = "Who your players follow, and how they keep the locker room steady.",
+        pages = listOf(
+            ClinicPage(
+                "The captain vote",
+                listOf(
+                    "Before every season your players vote for 4 captains: 2 on offense and 2 on defense. You'll see the vote in the Locker room.",
+                    "Players vote for leaders they respect: upperclassmen, long-time starters, smart (high awareness) players and natural leaders. Each player's Leadership number is on his player page.",
+                    "Once a season you may replace one captain with your own pick. It costs a little team chemistry, because some players wanted their vote to stand.",
+                ),
+            ),
+            ClinicPage(
+                "What captains do",
+                listOf(
+                    "Captains steady the room. After a loss, or when stars are unhappy, team chemistry drops less. When chemistry is low, they pull it back up a little each week.",
+                    "Steady captains also talk to one unhappy teammate a week. He plays without the upset penalty that week, but bench him again and he'll be upset again.",
+                    "Captains call the players-only meetings, too.",
+                    "Losing a captain to injury costs you nothing: he still leads from the sideline. Nothing about captains is left to chance.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your best captain is hurt for 4 weeks. What happens to the locker room?",
+                listOf("Chemistry crashes", "Nothing: he still leads from the sideline", "The team votes a new captain"), 1,
+                "An injured captain keeps leading. Only a new season brings a new vote.",
+            ),
+            ClinicQuestion(
+                "Who do players usually vote for?",
+                listOf("The freshman with the best stats", "Respected upperclassmen and long-time starters", "Whoever the coach likes"), 1,
+                "Experience, starting week after week, awareness and natural leadership earn votes.",
+            ),
+        ),
+    )
+
     private val injuries = ClinicLesson(
         id = "injury_report", chapter = ClinicChapter.WEEK, title = "Injuries and the injury report",
         summary = "Who is hurt, for how long, and whether to play him.",
@@ -1765,7 +1801,7 @@ object ClinicLessons {
                 "The 12-team playoff",
                 listOf(
                     "The SEC, Big Ten, Big 12 and ACC champions get automatic bids, plus the highest-ranked team from the other six leagues, champion or not. Notre Dame gets in if it finishes in the top 12. The rest are at-large picks.",
-                    "Seeds go straight by the final ranking: the top four get byes, and seeds 5 to 8 host the first round.",
+                    "Seeds go straight by the selection committee's final ranking on Selection Sunday: the top four get byes, and seeds 5 to 8 host the first round.",
                 ),
             ),
         ),
@@ -1779,6 +1815,49 @@ object ClinicLessons {
                 "Which Group of Six team gets the automatic playoff bid in 2026?",
                 listOf("The best-ranked conference champion", "The highest-ranked team from those leagues, champion or not", "None, they need an at-large spot"), 1,
                 "From 2026 the bid goes to the highest-ranked team from the American, C-USA, MAC, Mountain West, Pac-12 or Sun Belt, even if it lost its title game.",
+            ),
+        ),
+    )
+
+    private val committee = ClinicLesson(
+        id = "playoff_committee", chapter = ClinicChapter.WEEK, title = "The playoff selection committee",
+        summary = "The weekly playoff rankings, and what the committee rewards.",
+        pages = listOf(
+            ClinicPage(
+                "A ranking of its own",
+                listOf(
+                    "The polls are not what picks the playoff. A selection committee releases its own top 25 every Tuesday for the last five weeks of the regular season (from Nov 3 in 2026), then a final ranking on Selection Sunday that sets the field and the seeds.",
+                    "When a new ranking is out, a card on the home screen opens the reveal: No. 25 up to No. 1, one tap at a time, with the committee's reason for every spot. Older releases stay on the Rankings tab under Playoff (CFP).",
+                    "Some conference tiebreakers use the playoff ranking. Once the committee's ranking is out, those steps use it instead of the poll.",
+                ),
+            ),
+            ClinicPage(
+                "What the committee rewards",
+                listOf(
+                    "It starts from a clean slate every week: no preseason ranking, no brand names. Only what you have done this season counts.",
+                    "Wins over good teams count most. A loss to a strong team, on the road or by a few points, costs much less than a loss to a weak one. Strength of schedule is shown for every team (No. 1 is the toughest).",
+                    "Head-to-head matters: if you beat a team with a similar résumé, you stay ahead of it. Conference titles count too, and a Power 4 title more than a Group of 6 one.",
+                    "Running up the score earns nothing. Margin only helps up to about three touchdowns.",
+                ),
+            ),
+            ClinicPage(
+                "If the season ended today",
+                listOf(
+                    "Each release shows the projected bracket under the real rules: the highest-ranked team in each league stands in as its champion until the title games are played, so you can see where you sit against the playoff line.",
+                    "The first four teams out are listed too. On Selection Sunday the real conference champions take the automatic bids.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your team is 9-1 and ranked No. 9 in the poll. What decides whether you make the playoff?",
+                listOf("The final poll", "The committee's final ranking on Selection Sunday", "Your preseason ranking"), 1,
+                "The polls are separate. The committee's final ranking picks the at-large teams and sets every seed.",
+            ),
+            ClinicQuestion(
+                "Which loss hurts your playoff ranking the most?",
+                listOf("By 3 on the road at the No. 2 team", "By 10 at home to an unranked team with a losing record", "By 6 on a neutral field to the No. 8 team"), 1,
+                "The committee weighs who you lost to. A loss to a weak team is the most damaging; a close loss to a top team barely moves you.",
             ),
         ),
     )

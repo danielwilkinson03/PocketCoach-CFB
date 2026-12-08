@@ -186,7 +186,8 @@ class FutureScheduleTest {
             for (season in c.season + 1..c.season + 10) {
                 val games = Schedule.forSeason(c, Random(season.toLong()), season, preview = true)
                 for (t in c.teams.map { it.id }) {
-                    val before = base.count { it.involves(t) && it.week <= weeks }
+                    // A 13th game only in a season with a trip to Hawaii (San Jose State's 2026 trip isn't every year).
+                    val before = minOf(base.count { it.involves(t) && it.week <= weeks }, Schedule.allowance(c, games, t))
                     val mine = games.filter { it.involves(t) }
                     val regular = mine.filter { it.week <= weeks }
                     assertEquals(before, regular.size, "$t regular-season games in $season ($team career): ${regular.sortedBy { it.week }.map { "${it.week}:${it.opponentOf(t)}" }}")

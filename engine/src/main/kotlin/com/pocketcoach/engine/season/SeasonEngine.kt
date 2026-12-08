@@ -681,7 +681,11 @@ object SeasonEngine {
                 finishSpring(c, springFocus ?: Focus.FUNDAMENTALS)
                 c.offseasonStep = OffseasonStep.DRAFT
             }
-            OffseasonStep.DRAFT -> startNextSeason(c)
+            OffseasonStep.DRAFT -> c.offseasonStep = OffseasonStep.SUMMER
+            OffseasonStep.SUMMER -> {
+                Conditioning.runSummer(c)
+                startNextSeason(c)
+            }
         }
     }
 

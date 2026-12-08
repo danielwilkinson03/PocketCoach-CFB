@@ -118,7 +118,10 @@ object SaveCodec {
         // 34 -> 35: post-game report cards for coaches and key calls ("grades"). Starts empty; games played from
         // here on are graded.
         { it },
-        // 35 -> 36: career yearbook and scrapbook ("yearbook" starts empty; seasons already played get shorter pages
+        // 35 -> 36: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
+        // "summer" defaults to an empty plan (the strength staff's picks); a save sitting on draft night moves on to it.
+        { it },
+        // 36 -> 37: career yearbook and scrapbook ("yearbook" starts empty; seasons already played get shorter pages
         // rebuilt from the season history, awards and trophy case when the scrapbook is opened).
         { it },
     )

@@ -49,6 +49,7 @@ sealed interface Screen {
     /** A job interview in the coaching carousel. */
     data class Interview(val teamId: String) : Screen
     data object Legacy : Screen
+    data object CoachProfile : Screen
     data object Nil : Screen
     /** Revenue sharing: how the school's player budget is split across the roster. */
     data object Payroll : Screen

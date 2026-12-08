@@ -29,7 +29,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, coachProfile, retirement,
         )
     }
 
@@ -2530,6 +2530,39 @@ object ClinicLessons {
                 "Who from your tree can show up in your hiring pool?",
                 listOf("Only current head coaches", "Coaches in your tree who aren't head coaches right now", "Anyone in the country"), 1,
                 "Head coaches won't leave their programs to be your coordinator, but your other former assistants might.",
+            ),
+        ),
+    )
+
+    private val coachProfile = ClinicLesson(
+        id = "coach_profile", chapter = ClinicChapter.PROGRAM, title = "Your coach profile",
+        summary = "Your whole career record, cut every way, and the players you produced.",
+        pages = listOf(
+            ClinicPage(
+                "Your resume in one place",
+                listOf(
+                    "Open Career > Coach profile to see your record the way athletic directors read it: overall, by role (head coach, OC, DC) and by every school you've worked at, with titles, playoff trips and bowls.",
+                    "The Seasons tab lists every year: school, role, record, how it ended, your final ranking and your season grade.",
+                ),
+            ),
+            ClinicPage(
+                "Records that matter",
+                listOf(
+                    "Every game you coach is kept, so the profile can show your record at home and away, in conference play, in rivalry games, in one-score games, and against ranked, top 10 and top 5 teams.",
+                    "Rankings are the ones going into each game, so a win over a No. 3 team counts as a top-5 win even if they fall later.",
+                    "Bowls, playoff games, conference title games and national title games each get their own record, along with your signature wins and toughest losses.",
+                ),
+                Table(listOf(
+                    "Opponents" to "Your record, current streak and last result against every team you've faced.",
+                    "Produced" to "Your coaching tree, plus Heisman winners, All-Americans, draft picks, Pro Bowls and Super Bowl rings from your players.",
+                )),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You beat the No. 4 team, and they finish the year unranked. How does your profile count it?",
+                listOf("As a win over an unranked team", "As a top-5 win", "It isn't counted"), 1,
+                "The profile uses each team's ranking going into the game.",
             ),
         ),
     )

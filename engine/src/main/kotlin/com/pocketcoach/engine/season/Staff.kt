@@ -96,6 +96,7 @@ object Staff {
             if (co.role == Role.HC) co else co.withSalary((co.salaryK.toLong() * room.coerceAtLeast(0) / asked).toInt().coerceAtLeast(MIN_SALARY_K))
         } else hired
         c.staffRating = c.staff.map { it.calling }.average().roundToInt()
+        PositionCoaches.ensure(c)
     }
 
     private fun makeCoach(role: Role, level: Int, rng: Random, c: Career, since: Int = c.season + 1): Coach {
@@ -150,7 +151,7 @@ object Staff {
                 news += "${co.name} (${co.alumNote}) wants to coach at ${c.userTeam.school}. He's in your hiring pool as ${co.role.label}."
             }
         }
-        return news
+        return news + PositionCoaches.carousel(c)
     }
 
     /** Lowest coordinator salary, in $K. */

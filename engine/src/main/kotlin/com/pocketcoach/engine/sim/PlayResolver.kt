@@ -73,8 +73,6 @@ data class PlayContext(
     val distance: Int,
     /** 0..1, how loud the crowd is against the offense. */
     val hostileCrowd: Double,
-    val offenseFatigue: Double,
-    val defenseFatigue: Double,
     val withAnimation: Boolean = true,
     /** How many times this offense has already run this play's trick in this game (defenses catch on). */
     val trickSeen: Int = 0,
@@ -99,6 +97,8 @@ data class PlayContext(
      * negative when the offense keeps seeing the same coverage. Taken off the offense's edge.
      */
     val familiarity: Double = 0.0,
+    /** The defense's personnel. Null = sub in whatever matches the offense (see [DefPackage.match]). */
+    val defPackage: DefPackage? = null,
     /** Added to the offense's edge by what happened at the line (a missed audible or a busted defensive check). */
     val preSnapEdge: Double = 0.0,
 ) {
@@ -145,18 +145,23 @@ class PlayResolver(
         val o = ctx.offense
         val spots = ctx.call.play.lineup()
         val ol = o.ol
-        val wr = o.wrs
-        val te = o.starters(com.pocketcoach.engine.model.Position.TE, 3)
         val flip = ctx.call.flipped
+        // Receivers and tight ends come off the depth chart in order: the split end, flanker and slot get the top
+        // three receivers, a fourth receiver plays the tight end's spot in 10 personnel; tight ends (and the
+        // fullback) fill from the tight end spot outward.
+        val wrOrder = listOf(Slots.X, Slots.Z, Slots.SL, Slots.TE, Slots.RB).filter { spots[it]?.label == "WR" }
+        val teOrder = listOf(Slots.TE, Slots.SL, Slots.X, Slots.Z).filter { spots[it]?.label == "TE" || spots[it]?.label == "FB" }
+        val wr = o.starters(com.pocketcoach.engine.model.Position.WR, wrOrder.size.coerceAtLeast(3))
+        val te = o.starters(com.pocketcoach.engine.model.Position.TE, teOrder.size.coerceAtLeast(3))
         return spots.map { (key, spot) ->
             val p: Player = when (key) {
                 Slots.LT -> ol[0]; Slots.LG -> ol[1]; Slots.C -> ol[2]; Slots.RG -> ol[3]; Slots.RT -> ol[4]
                 Slots.QB -> o.qb
-                Slots.RB -> o.rb
-                Slots.X -> if (spot.label == "TE") te.getOrElse(2) { te.last() } else wr[0]
-                Slots.Z -> wr[1]
-                Slots.TE -> te[0]
-                else -> if (spot.label == "WR") wr[2] else te.getOrElse(1) { te[0] }
+                Slots.RB -> if (spot.label == "WR") wr.getOrElse(wrOrder.indexOf(key)) { wr.last() } else o.rb
+                else -> when (spot.label) {
+                    "WR" -> wr.getOrElse(wrOrder.indexOf(key)) { wr.last() }
+                    else -> te.getOrElse(teOrder.indexOf(key)) { te.last() }
+                }
             }
             Slot(key, spot.label, p, if (flip) flipPt(spot.at) else spot.at, true)
         }
@@ -170,35 +175,61 @@ class PlayResolver(
         return if (s < 0) -1f else 1f
     }
 
+    /** The defense's personnel for this snap: the call's own, or whatever matches the offense on the field. */
+    fun packageFor(ctx: PlayContext): DefPackage = ctx.defPackage ?: ctx.defPlay.pkg
+        ?: DefPackage.match(ctx.call.play.personnel, ctx.down, ctx.distance, ctx.ballOn, ctx.defCall)
+
     fun defenseSlots(ctx: PlayContext, look: DefLook, off: List<Slot>): List<Slot> {
         val d = ctx.defense
-        val dl = d.dl
-        val lb = d.lbs
-        val cb = d.cbs
-        val s = d.safeties
+        val pkg = packageFor(ctx)
         val recv = receiversOf(off)
         val leftWide = recv.filter { it.start.x < 0 }.minByOrNull { it.start.x }?.start ?: Pt(-12f, 0f)
         val rightWide = recv.filter { it.start.x > 0 }.maxByOrNull { it.start.x }?.start ?: Pt(12f, 0f)
         val str = strength(off)
         val slotRecv = recv.filter { it.start != leftWide && it.start != rightWide && abs(it.start.x) > 8f }
             .minByOrNull { abs(it.start.x - str * 12f) }
-        val nickel = slotRecv != null && ctx.defCall != DefCall.GOAL_LINE && look.boxDefenders < 8
+        // Who is on the field. Linemen and linebackers by the depth chart; the third-down rush package puts the
+        // four best pass rushers up front, even if one of them is a linebacker.
+        val lbAll = d.lbs
+        val dlAll = d.dl
+        val cb = d.cbs
+        val s = d.safeties
+        // The extra man for a package: the next one on the depth chart who isn't already out there.
+        fun extra(pos: com.pocketcoach.engine.model.Position, onField: List<Player>, n: Int) =
+            d.starters(pos, n).firstOrNull { it !in onField }
+        val dl: List<Player>
+        val lb: List<Player>
+        if (pkg == DefPackage.RUSH) {
+            val rushers = (dlAll + lbAll).distinct().sortedByDescending { it.ratings.passRush }.take(4)
+            dl = rushers
+            lb = (lbAll + dlAll).distinct().filter { it !in rushers }
+        } else { dl = dlAll; lb = lbAll }
+        val dbsInSlot = pkg == DefPackage.NICKEL || pkg == DefPackage.DIME || pkg == DefPackage.RUSH
         val cbDepth = if (look.cornersPress) 1.2f else 7f
         val lShade = if (look.leftCbInside) 1.6f else 0f
         val rShade = if (look.rightCbInside) -1.6f else 0f
         val lbDepth = 4.5f
+        // Dime: the sixth DB (fourth corner or third safety, whoever covers better) plays the middle linebacker's job.
+        val dimeBack = if (pkg != DefPackage.DIME) cb.last() else
+            listOfNotNull(extra(com.pocketcoach.engine.model.Position.CB, cb, 4), extra(com.pocketcoach.engine.model.Position.S, s, 3))
+                .maxByOrNull { it.ratings.manCoverage + it.ratings.zoneCoverage } ?: cb.last()
         val slots = mutableListOf(
             Slot("DE_L", "DL", dl[0], Pt(-5.6f, 1f), false),
             Slot("DT_L", "DL", dl[1], Pt(-1.6f, 1f), false),
             Slot("DT_R", "DL", dl[2], Pt(1.6f, 1f), false),
             Slot("DE_R", "DL", dl[3], Pt(5.6f, 1f), false),
             Slot("LB_W", "LB", lb[0], Pt(-4f * str, if (look.linebackerWalkUp) 1.6f else lbDepth), false),
-            Slot("LB_M", "LB", lb[1], Pt(0f, lbDepth + 0.5f), false),
+            if (pkg == DefPackage.DIME) Slot("LB_M", "CB", dimeBack, Pt(0f, lbDepth + 2f), false)
+            else Slot("LB_M", "LB", lb[1], Pt(0f, lbDepth + 0.5f), false),
             Slot("CB_L", "CB", cb[0], Pt(leftWide.x + lShade, cbDepth), false),
             Slot("CB_R", "CB", cb[1], Pt(rightWide.x + rShade, cbDepth), false),
         )
-        slots += if (nickel) Slot("NB", "CB", cb[2], Pt(slotRecv!!.start.x - str * 1f, if (look.cornersPress) 1.5f else 5.5f), false)
-        else Slot("NB", "LB", lb[2], Pt(4f * str, if (look.boxDefenders >= 8) 2.5f else lbDepth), false)
+        slots += when {
+            pkg == DefPackage.GOAL_LINE -> Slot("NB", "DL", extra(com.pocketcoach.engine.model.Position.DL, dlAll, 5) ?: lb.getOrElse(2) { lb.last() }, Pt(4f * str, 1f), false)
+            dbsInSlot && slotRecv != null -> Slot("NB", "CB", cb[2], Pt(slotRecv.start.x - str * 1f, if (look.cornersPress) 1.5f else 5.5f), false)
+            dbsInSlot -> Slot("NB", "CB", cb[2], Pt(6f * str, if (look.cornersPress) 3f else 5.5f), false)
+            else -> Slot("NB", "LB", lb.getOrElse(2) { lb.last() }, Pt(4f * str, if (look.boxDefenders >= 8) 2.5f else lbDepth), false)
+        }
         when (look.deepSafeties) {
             2 -> {
                 slots += Slot("FS", "S", s[0], Pt(-10f * str, 13f), false)
@@ -363,9 +394,6 @@ class PlayResolver(
 
     // ---------- helpers ----------
 
-    private fun fatigueMult(p: Player, gameFatigue: Double): Double =
-        (0.82 + 0.18 * p.energy / 100.0) * (1.0 - gameFatigue * (100 - p.ratings.stamina) / 400.0)
-
     private fun planEdge(ctx: PlayContext): Double {
         var e = 0.0
         val c = ctx.call.concept
@@ -429,7 +457,14 @@ class PlayResolver(
     private fun edgeFor(ctx: PlayContext) =
         Matchups.edge(if (ctx.call.play.trick?.isPass == false) OffConcept.OUTSIDE_RUN else ctx.call.concept, ctx.defCall) * 0.8 +
             designEdge(ctx.call.play, ctx.defPlay) * (1.0 - 0.25 * ctx.call.play.hot.size).coerceAtLeast(0.0) + planEdge(ctx) - ctx.familiarity +
-            ctx.preSnapEdge
+            ctx.preSnapEdge + personnelEdge(ctx)
+
+    /** Who is on the field: a linebacker on a fourth receiver, or a dime back against a fullback (see [DefPackage.mismatchEdge]). */
+    private fun personnelEdge(ctx: PlayContext): Double {
+        val play = ctx.call.play
+        val isPass = play.isPass && play.trick?.isPass != false
+        return DefPackage.mismatchEdge(play.personnel, packageFor(ctx), isPass, play.concept == OffConcept.PLAY_ACTION || play.playAction)
+    }
 
     private fun clampYards(ctx: PlayContext, y: Int): Int = y.coerceIn(-ctx.ballOn, 100 - ctx.ballOn)
 
@@ -472,13 +507,13 @@ class PlayResolver(
             else -> designed
         }
         val cr = carrier.player.ratings
-        val cm = fatigueMult(carrier.player, ctx.offenseFatigue)
+        val cm = ctx.offense.freshness(carrier.player)
 
         val blockers = off.filter { it.label == "OL" || it.label == "TE" || it.label == "FB" }
-        val block = blockers.map { (if (it.label == "OL") it.player.ratings.runBlock else it.player.ratings.blocking) * fatigueMult(it.player, ctx.offenseFatigue) }.average() -
+        val block = blockers.map { (if (it.label == "OL") it.player.ratings.runBlock else it.player.ratings.blocking) * ctx.offense.freshness(it.player) }.average() -
             (if (ctx.silentCount) 2.5 else 0.0)
         val front = def.filter { it.label == "DL" || it.label == "LB" }
-            .map { (it.player.ratings.runStop * 0.6 + it.player.ratings.blockShedding * 0.4) * fatigueMult(it.player, ctx.defenseFatigue) }.average()
+            .map { (it.player.ratings.runStop * 0.6 + it.player.ratings.blockShedding * 0.4) * ctx.defense.freshness(it.player) }.average()
         // Numbers in the box: extra blockers (2-TE, fullback) help, an 8-man box hurts.
         val boxCount = def.count { it.start.y < 6f && abs(it.start.x) < 9f }
         val blockerCount = blockers.size
@@ -762,7 +797,7 @@ class PlayResolver(
         val qb = qbSlot.player
         val nonQbThrower = qbSlot !== realQb
         val qr = if (nonQbThrower) trickThrower(qb.ratings) else qb.ratings
-        val qm = fatigueMult(qb, ctx.offenseFatigue)
+        val qm = ctx.offense.freshness(qb)
         val edge = edgeFor(ctx)
         val press = dp.man && (dp.category == DefCall.MAN_PRESS || dp.category == DefCall.BLITZ || dp.category == DefCall.GOAL_LINE)
         val routes = routesFor(ctx, off, press).filter { it.slot.key != qbSlot.key }
@@ -778,13 +813,13 @@ class PlayResolver(
         val blockers = off.filter { it.key != Slots.QB && it.key != qbSlot.key && it.key !in routeKeys }
         val rushGroup = def.filter { it.key in dp.rushers }
         val protect = blockers.map {
-            (if (it.label == "OL") it.player.ratings.passBlock else it.player.ratings.blocking) * fatigueMult(it.player, ctx.offenseFatigue)
+            (if (it.label == "OL") it.player.ratings.passBlock else it.player.ratings.blocking) * ctx.offense.freshness(it.player)
         }.average() + (if (c == OffConcept.PLAY_ACTION || play.playAction) 3.0 else 0.0) - (if (ctx.silentCount) 3.0 else 0.0) +
             // After a hard count the rush has to wait on the ball instead of timing the snap.
             (if (ctx.hardCount) 1.5 else 0.0)
         // A roaring home crowd gets its pass rush off the ball first.
         val crowdJump = if (ctx.offenseIsAway) ctx.hostileCrowd * 3.0 else 0.0
-        val rush = rushGroup.map { it.player.ratings.passRush * fatigueMult(it.player, ctx.defenseFatigue) }.average() + crowdJump
+        val rush = rushGroup.map { it.player.ratings.passRush * ctx.defense.freshness(it.player) }.average() + crowdJump
         val unblocked = (rushGroup.size - blockers.size).coerceAtLeast(0)
         val extraBlock = (blockers.size - rushGroup.size).coerceAtLeast(0)
         val timeToPressure = (2.75 + soft((protect - rush) / 36.0, 0.3) - (rushGroup.size - 4) * 0.35 - unblocked * 0.45 + extraBlock * 0.15 + gauss() * 0.6)
@@ -807,7 +842,7 @@ class PlayResolver(
         val options = routes.filter { !screen || it.depthClass == 0 }.mapTo(mutableListOf()) { r ->
             val recv = r.slot.player
             val rr = recv.ratings
-            val rm = fatigueMult(recv, ctx.offenseFatigue)
+            val rm = ctx.offense.freshness(recv)
             val spot = r.at((if (quickHot(r)) min(tLook, HOT_TIME.toFloat()) else tLook) + 0.5f)
             val manDef = man.entries.firstOrNull { it.value == r.slot.key }?.key?.let { k -> def.first { it.key == k } }
             val zoneDef = if (!dp.man || manDef == null) zones.entries.filter { it.key !in dp.rushers }
@@ -817,7 +852,7 @@ class PlayResolver(
             // Everyone rushing (a drawn all-out blitz): the nearest man, even a rusher, is the only one who can get there.
             val cover = manDef ?: zoneDef ?: def.filter { it.key !in dp.rushers }.minByOrNull { it.start.dist(spot) } ?: def.minBy { it.start.dist(spot) }
             val cvr = cover.player.ratings
-            val cm = fatigueMult(cover.player, ctx.defenseFatigue)
+            val cm = ctx.defense.freshness(cover.player)
             val recvSkill = (rr.routeRunning * 0.4 + rr.speed * 0.35 + rr.release * 0.25) * rm
             val defSkill = (if (manDef != null) cvr.manCoverage * 0.6 + cvr.speed * 0.4 else cvr.zoneCoverage * 0.6 + cvr.awareness * 0.2 + cvr.speed * 0.2) * cm
             var open = soft((recvSkill - defSkill) / 28.0, 0.9) + edge

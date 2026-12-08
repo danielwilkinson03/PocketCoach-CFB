@@ -101,7 +101,7 @@ object ClinicField {
         val ctx = PlayContext(
             offense = offenseTeam, defense = defenseTeam, call = OffenseCall(play),
             defPlay = Playbook.forCategory(look.shownCall).first(),
-            ballOn = 35, down = 1, distance = 10, hostileCrowd = 0.0, offenseFatigue = 0.0, defenseFatigue = 0.0, withAnimation = false,
+            ballOn = 35, down = 1, distance = 10, hostileCrowd = 0.0, withAnimation = false,
         )
         return PlayResolver(Random(1)).preSnapPicture(ctx, look).map { ClinicDot(it.first, it.second, it.third) }
     }

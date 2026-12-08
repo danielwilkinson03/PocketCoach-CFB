@@ -29,7 +29,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
-            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, coachProfile, retirement,
+            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, rulesCommittee, eligibility, nflDraft, honors, coachProfile, retirement,
         )
     }
 
@@ -2483,6 +2483,61 @@ object ClinicLessons {
                 "Who can the College Football Hall of Fame induct as a coach?",
                 listOf("Any coordinator with a title", "Head coaches with 10 seasons, 100 games and a .600 record", "Anyone with 100 wins"), 1,
                 "That's the real rule. Coordinators make it only through their players.",
+            ),
+        ),
+    )
+
+    private val rivalCoaches = ClinicLesson(
+        id = "rival_coaches", chapter = ClinicChapter.PROGRAM, title = "Rival coaches and feuds",
+        summary = "Every school's head coach, his style, the carousel and the feud meter.",
+        pages = listOf(
+            ClinicPage(
+                "Know the man across the field",
+                listOf(
+                    "Every other school has a head coach with a name, an age, a career record and a personality. His personality shapes how he calls a game.",
+                    "Read his scouting line before kickoff (opponent card and the coach's page under Career, Rival coaches): does he go for it on 4th down, does he love trick plays?",
+                ),
+                Table(listOf(
+                    "Professor" to "Trusts the numbers: goes for it on 4th down. Rarely takes things personally.",
+                    "Old school" to "Punts, kicks and plays field position.",
+                    "Showman" to "Trick plays and fakes on a big stage.",
+                    "Fiery and Grinder" to "Remember every slight. Feuds start fast and cool slowly.",
+                    "CEO and Players' coach" to "Calm and hard to make an enemy of.",
+                )),
+            ),
+            ClinicPage(
+                "The feud meter",
+                listOf(
+                    "Your games with a coach move a feud meter: Friendly, Cool, Heated, Bitter feud. It rises when you keep scoring up big late, pull an upset, beat him at the gun, give him bulletin-board quotes at your press conference or take his job. It rises when he runs it up on you too.",
+                    "Calling off the dogs in a blowout (no late scores or 4th-down tries up 21 in the 4th quarter) cools it. Feuds also cool a little every offseason, slowest with coaches who hold grudges.",
+                ),
+            ),
+            ClinicPage(
+                "The extra edge",
+                listOf(
+                    "Heated or worse: his team plays fired up the next time you meet. If he won the last meeting, your players are fired up too.",
+                    "A bitter feud: he goes for it more, runs more trick plays, and a fiery coach keeps his starters in and keeps scoring when he's ahead.",
+                    "Feuds follow the coach, not the school. When he moves jobs, the grudge moves with him.",
+                ),
+            ),
+            ClinicPage(
+                "The coaching carousel",
+                listOf(
+                    "After every season, coaches who miss their school's expectations get fired and older coaches retire. Winners at smaller schools get hired away by bigger programs, and their personality and grudges go with them.",
+                    "Your own coordinators can leave to become head coaches. If you take a job with a coach still in it, he's pushed out and won't forget it.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You're up 31 in the 4th quarter. What keeps the other coach from turning into a rival?",
+                listOf("Go for it on 4th down", "Kneel it out and stop scoring", "Throw deep"), 1,
+                "Calling off the dogs cools the feud meter. Late scores and 4th-down tries up big heat it up.",
+            ),
+            ClinicQuestion(
+                "You have a bitter feud with a coach who just moved to a new school. What happens?",
+                listOf("The feud is over", "The feud follows him to his new school", "His old school keeps it"), 1,
+                "Feuds belong to the coach, so his new team will be fired up to play you too.",
             ),
         ),
     )

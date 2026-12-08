@@ -1,0 +1,9 @@
+{
+  "_about": "Hand-made from the House v. NCAA settlement (approved June 2025) as reported by the College Sports Commission. Schools may pay players directly from a yearly pool. Kept here so the numbers can be updated without touching game rules.",
+  "firstSeason": 2025,
+  "firstCapK": 20500,
+  "yearlyGrowth": 0.04,
+  "footballShare": 0.75,
+  "notPaying": ["air-force", "army", "navy"],
+  "notPayingReason": "Service academy players are cadets and midshipmen, so the school does not share revenue with them."
+}

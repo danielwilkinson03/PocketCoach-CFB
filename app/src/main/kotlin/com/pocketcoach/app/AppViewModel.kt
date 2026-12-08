@@ -57,6 +57,8 @@ sealed interface Screen {
     data class RivalCoach(val id: Int, val back: Screen) : Screen
     data object CoachProfile : Screen
     data object Nil : Screen
+    /** Revenue sharing: how the school's player budget is split across the roster. */
+    data object Payroll : Screen
     /** Recruiting calendar, pipelines, feeder high schools and the summer camp report. */
     data class Pipelines(val back: Screen) : Screen
     /** Standalone game setup; with [scenarioId], a scenario challenge. */

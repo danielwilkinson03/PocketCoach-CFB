@@ -492,6 +492,22 @@ object News {
     }
 
     /** After the new poll: No. 1 changes and the week's biggest movers. */
+    /** A committee ranking came out: one story with the top four, the bubble and the user's spot. */
+    fun committeeOut(c: Career, r: CommitteeRelease) {
+        val e = r.entries
+        if (e.isEmpty()) return
+        val top4 = e.take(4).joinToString(", ") { "${c.info(it.teamId).school} (${it.record})" }
+        val mine = e.firstOrNull { it.teamId == c.userTeamId }
+        val body = (if (r.final) "The committee's final ranking sets the playoff. " else "If the season ended today, the field would be led by ") +
+            (if (r.final) "The top four: " else "") + top4 + ". " +
+            (if (r.out.isNotEmpty()) "${if (r.final) "Left out" else "First teams out"}: " + r.out.joinToString(", ") { c.info(it).school } + ". " else "") +
+            (mine?.let { "${c.userTeam.school} is No. ${it.rank}: ${it.reason}" } ?: "")
+        val head = if (r.final) "Selection Sunday: ${c.info(e[0].teamId).school} is the No. 1 seed"
+        else if (r.number == 1) "First playoff rankings: ${c.info(e[0].teamId).school} is No. 1"
+        else "Playoff rankings: ${c.info(e[0].teamId).school} ${if (e[0].prev == 1) "stays" else "moves up to"} No. 1"
+        post(c, r.week, NewsCategory.PLAYOFF, head, body.trim(), e.take(4).map { it.teamId }, big = r.number == 1 || r.final)
+    }
+
     fun rankingsOut(c: Career) {
         val d = c.desk
         val old = d.ranks
@@ -519,16 +535,7 @@ object News {
                 post(c, w, NewsCategory.RANKINGS, "Poll movers: ${c.info(top.first).school} ${if (top.second > 0) "jumps" else "tumbles"} ${abs(top.second)} spots",
                     parts.joinToString(" "), (up + down).map { it.first })
             }
-            if (c.phase == SeasonPhase.REGULAR && w >= c.regularWeeks - 4 && w <= c.regularWeeks) {
-                val size = Postseason.playoffSize(c)
-                val field = SeasonEngine.top25(c).take(size)
-                val bubble = SeasonEngine.top25(c).drop(size).take(3)
-                post(c, w, NewsCategory.PLAYOFF, "Playoff picture: ${c.info(field[0].id).school} leads the $size-team field",
-                    "If the season ended today, the top seeds would be " + field.take(4).joinToString(", ") { "${c.info(it.id).school} (${it.record})" } + ". " +
-                        (if (bubble.isNotEmpty()) "First teams out: " + bubble.joinToString(", ") { c.info(it.id).school } + ". " else "") +
-                        "Conference champions still get their automatic spots, so title-game weekend can shake this up.",
-                    field.take(4).map { it.id })
-            }
+            // The playoff picture comes from the committee's own ranking from early November (committeeOut).
         }
         d.prevRanks = old.toMutableMap()
         d.ranks = now.toMutableMap()
@@ -696,13 +703,22 @@ object News {
             })
         }
 
-        // 10. Playoff picture.
-        if (c.phase == SeasonPhase.REGULAR && c.week >= c.regularWeeks / 2 || c.phase == SeasonPhase.CONF_CHAMP) {
+        // 10. Playoff picture: the committee's projected field once its rankings are out, the poll's top teams before that.
+        val committee = Committee.latest(c)
+        if (committee != null && (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP)) {
+            segs += ShowSegment("Playoff picture", "COMMITTEE · ${committee.label.uppercase()}", listOf(
+                ShowLine(Analyst.HOST, "Rachel, the committee's latest ranking. What's the bracket look like?"),
+                ShowLine(Analyst.RACHEL, "If the season ended today, this is the field. The highest-ranked team in each league stands in as its champion, so a title-game upset can still bump someone."),
+            ), table = committee.field.mapIndexed { i, id ->
+                val e = committee.entries.firstOrNull { it.teamId == id }
+                listOf("${i + 1}", c.info(id).school, c.ts(id)?.record ?: "", committee.bids[i].ifBlank { e?.let { "CFP No. ${it.rank}" } ?: "At-large" })
+            })
+        } else if (c.phase == SeasonPhase.REGULAR && c.week >= c.regularWeeks / 2) {
             val size = Postseason.playoffSize(c)
             val field = SeasonEngine.top25(c).take(size)
             if (field.isNotEmpty()) segs += ShowSegment("Playoff picture", "IF THE SEASON ENDED TODAY", listOf(
-                ShowLine(Analyst.HOST, "Rachel, project the $size-team field for us."),
-                ShowLine(Analyst.RACHEL, "Here's where I have it this week. Conference champions still get automatic bids, so a title-game upset can bump someone, but this is close."),
+                ShowLine(Analyst.HOST, "Rachel, the committee hasn't spoken yet. Project the $size-team field for us."),
+                ShowLine(Analyst.RACHEL, "Going off the poll for now. The committee's first ranking comes out in early November, and it starts from a clean slate."),
             ), table = field.mapIndexed { i, t -> listOf("${i + 1}", c.info(t.id).school, t.record, c.info(t.id).conference) })
         }
 

@@ -176,7 +176,9 @@ fun ExhibitionScreen(vm: AppViewModel, scenarioId: String?) {
                 }
                 val mine = options.getOrNull(uniform)?.takeIf { it.legal }?.uniform
                     ?: options.firstOrNull { it.legal && it.uniform.index == (if (userHome) 0 else 1) }?.uniform
-                    ?: options.first { it.legal }.uniform
+                    ?: options.firstOrNull { it.legal }?.uniform
+                    // Every set clashes: wear the usual one anyway, as UniformDay.defaultPick does.
+                    ?: (options.getOrNull(if (userHome) 0 else 1) ?: options.first()).uniform
                 if (!userHome) UniformLine(opp.school, oppHomeLook)
                 UniformPicker(options, mine.index) { uniform = it; vm.haptics.tick() }
                 val theirs = if (userHome) com.pocketcoach.engine.model.Uniforms.awayPick(opp, mine) else oppHomeLook

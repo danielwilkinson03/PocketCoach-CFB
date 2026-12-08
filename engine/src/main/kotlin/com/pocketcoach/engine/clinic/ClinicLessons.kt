@@ -19,6 +19,9 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
  * HOW TO ADD A LESSON when a feature lands: append a [ClinicLesson] to the right chapter below with a
  * new, never-reused id. Keep pages short (2 to 4 sentences each, plain English) and end with one or two
  * quiz questions. Players who already finished the clinic see the new lesson tagged NEW.
+ *
+ * Most ids use underscores, but three older ones use hyphens ("the-booth", "non-conference-scheduling",
+ * "press-storylines"). Never rename them (or any id): finished lessons are saved by id.
  */
 object ClinicLessons {
     /** Every lesson in order. Player personalities sit right after the week's shortcuts. */
@@ -295,7 +298,7 @@ object ClinicLessons {
             ClinicPage(
                 "College clock rules",
                 listOf(
-                    "The clock stops at 2:00 of each half for the two-minute timeout.",
+                    "The clock stops at 2:00 of each half for the two-minute timeout, even when a kick or a play that stopped the clock anyway runs across it. After a kickoff the clock starts on the snap, not on the return.",
                     "Before that, a first down doesn't stop the clock. In the last two minutes, the clock stops to move the chains and starts again when the ball is ready, with a 25-second play clock. That's why teams spike after a first down.",
                     "Incompletions stop the clock until the next snap. Running out of bounds does too in the last two minutes; earlier, the clock starts again when the ball is ready.",
                     "10-second runoff: if the offense jumps early or runs out the play clock with the clock running after the two-minute timeout, 10 seconds come off the clock (unless the defense is behind late, when it has the clock start on the snap instead). A computer offense may burn a timeout to save the time.",
@@ -1198,7 +1201,7 @@ object ClinicLessons {
                 "4th down",
                 listOf(
                     "Go for it, punt or kick. Your staff gives advice, but it's your call.",
-                    "Kicks work like real college kicking: almost automatic inside 30 yards, about 85% from the 30s, about two in three from the 40s, and a coin flip past 50. A strong, accurate kicker adds a few yards of range, and wind, cold and rain take some away. Extra points go in about 98% of the time.",
+                    "Kicks work like real college kicking: almost automatic inside 30 yards, about 85% from the 30s, about two in three from the 40s, and a coin flip past 50. A strong, accurate kicker adds a few yards of range, and wind, cold and rain take some away. Extra points go in about 98% of the time. A missed field goal gives the other team the ball at the line of scrimmage, or at their own 20 if the kick was snapped inside it.",
                     "Short yardage near midfield is often worth going for, especially when you're behind late. Computer coaches go for it about twice a game, like real ones: 4th and short past midfield, and 4th and a few in the no-man's-land between punting and field goal range.",
                 ),
             ),
@@ -1267,6 +1270,7 @@ object ClinicLessons {
                 listOf(
                     "When the other team lines up a kick to tie or win late in the 4th quarter, or any overtime kick, you're asked if you want to ice the kicker: a timeout right before the snap.",
                     "In real football icing barely works. Studies find it takes a couple of points off the make rate at most, and it costs you the timeout. Computer coaches ice your kicker in big moments too.",
+                    "If they line up the kick before 4th down on the last play of a half, your timeout comes once the kick team is set, and they kick right after it.",
                 ),
             ),
         ),
@@ -1485,9 +1489,10 @@ object ClinicLessons {
             ClinicPage(
                 "Depth chart and locker room",
                 listOf(
-                    "Drag players by the handle to set starters. Best lineup sorts by rating and moves players who are out to the bottom. A questionable starter keeps his spot: if he doesn't suit up, the next man plays.",
+                    "Drag players by the handle to set starters. Auto-fill sorts by rating and moves players who are out to the bottom. A questionable starter keeps his spot: if he doesn't suit up, the next man plays.",
                     "Starting the same group week after week builds chemistry. Benching a star or ignoring playing time hurts morale, and upset players may transfer. How much a player minds depends on his personality (see Player personalities).",
                     "The locker room has at most one situation a week, answered in one tap.",
+                    "Team chemistry rises with wins and good locker-room calls and falls with losses. Every week it drifts a little back toward the middle, and a new season starts it halfway back, so staying high takes steady winning.",
                 ),
             ),
         ),
@@ -2428,7 +2433,8 @@ object ClinicLessons {
                 "What the committee rewards",
                 listOf(
                     "It starts from a clean slate every week: no preseason ranking, no brand names. Only what you have done this season counts.",
-                    "Wins over good teams count most. A loss to a strong team, on the road or by a few points, costs much less than a loss to a weak one. Strength of schedule is shown for every team (No. 1 is the toughest).",
+                    "Who you beat counts most: one win over a top-10 team is worth about ten over weak teams, so a long run of easy wins can't match a résumé of real ones. A loss to a strong team, on the road or by a few points, costs much less than a loss to a weak one. Strength of schedule counts too and is shown for every team (No. 1 is the toughest).",
+                    "Where you play matters: a one-loss Group of 6 champion with a soft schedule usually lands somewhere around No. 8 to No. 20 and gets in on its automatic bid, while a Power 4 team with three losses against a top-10 schedule can stay in the top 25.",
                     "Head-to-head matters: if you beat a team with a similar résumé, you stay ahead of it. Conference titles count too, and a Power 4 title more than a Group of 6 one.",
                     "Running up the score earns nothing. Margin only helps up to about three touchdowns.",
                 ),

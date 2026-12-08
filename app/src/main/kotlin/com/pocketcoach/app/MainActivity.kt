@@ -44,6 +44,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onPause() {
         super.onPause()
+        // A game's latest snaps may still be waiting to be saved (see AppViewModel.recordGame): save them first.
+        vm.saveGameNow()
         // Saves are written in the background; finish them now in case the app is closed from here.
         vm.store.flush()
     }
@@ -51,6 +53,8 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         vm.sound.stop()
+        vm.announcer.stop()
+        vm.saveGameNow()
         // Safe while a simulation runs in the background: only saves encoded before it started are waiting, and its
         // own save is queued on the main thread once it has finished (see AppViewModel.runSlow).
         vm.store.flush()
@@ -151,6 +155,8 @@ fun App(vm: AppViewModel) {
         Screen.NewCareer -> Screen.Title
         is Screen.Hub -> if (s.tab != HubTab.WEEK) Screen.Hub() else null
         Screen.Practice, Screen.GamePlan, Screen.OpponentFilm, Screen.LockerRoom, Screen.BowlPrep, Screen.PreGame -> Screen.Hub()
+        // Same as its header's back arrow.
+        Screen.InjuryReport -> Screen.Hub()
         Screen.DepthChart -> vm.depthChartBack
         is Screen.PlayerDetail -> s.back
         is Screen.Prospect -> s.back

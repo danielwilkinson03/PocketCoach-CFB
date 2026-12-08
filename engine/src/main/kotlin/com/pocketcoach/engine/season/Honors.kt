@@ -305,7 +305,7 @@ object Honors {
     private fun expectedWins(c: Career, ts: TeamSeason): Double {
         val avg = c.teams.map { if (it.rating > 0) it.rating else 75 }.average()
         val gp = (ts.wins + ts.losses).coerceAtLeast(1)
-        return ((6.5 + ((if (ts.rating > 0) ts.rating else 75) - avg) * 0.42) * gp / 12.0).coerceIn(1.0, gp - 0.5)
+        return ((6.5 + ((if (ts.rating > 0) ts.rating else 75) - avg) * 0.42) * gp / 12.0).coerceIn(1.0, (gp - 0.5).coerceAtLeast(1.0))
     }
 
     private fun coachScore(c: Career, ts: TeamSeason, rng: Random): Double =

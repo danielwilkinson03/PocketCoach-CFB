@@ -48,7 +48,7 @@ object Captains {
     fun leadership(p: Player): Int {
         val year = when (p.year) { ClassYear.FR -> 22; ClassYear.SO -> 36; ClassYear.JR -> 50; ClassYear.SR -> 62 }
         val natural = ((p.id * 2654435761L) ushr 7).mod(23L).toInt() // 0..22
-        val v = year + (if (p.redshirted) 4 else 0) + (p.ratings.awareness - 55) * 0.35 + (p.overall - 65) * 0.3 +
+        val v = year + (if (p.fifthYear) 4 else 0) + (p.ratings.awareness - 55) * 0.35 + (p.overall - 65) * 0.3 +
             minOf(p.startStreak, 10) + natural - 6 + (if (p.personality == Personality.LEADER) 10 else 0)
         return v.roundToInt().coerceIn(1, 99)
     }
@@ -58,6 +58,9 @@ object Captains {
      * none of them is on the roster any more (a new job).
      */
     fun state(c: Career): CaptainState {
+        // No vote in the offseason: last season's captains may all be gone, and the new team votes when the season starts.
+        // (A vote here would also make a loaded save differ from one that was never closed.)
+        if (c.phase == SeasonPhase.OFFSEASON) return c.captains
         if (c.captains.season != c.season || c.captains.captains.none { id -> c.roster.any { it.id == id } }) holdVote(c)
         return c.captains
     }

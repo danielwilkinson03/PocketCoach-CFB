@@ -78,7 +78,7 @@ object BowlSeason {
     /** Your players who won't play in this postseason (opted out or sent home). */
     fun unavailable(c: Career): Set<Int> {
         val st = state(c) ?: return emptySet()
-        if (c.phase != SeasonPhase.POSTSEASON) return emptySet()
+        if (c.phase != SeasonPhase.POSTSEASON || !teamInBowlGame(c, c.userTeamId)) return emptySet()
         return st.cases.filter { it.status == OptOutStatus.OPTED_OUT }.map { it.playerId }.toSet() + st.suspended
     }
 
@@ -87,8 +87,17 @@ object BowlSeason {
 
     /** A computer team's players sitting out its postseason game. */
     fun cpuUnavailable(c: Career, teamId: String): Set<Int> {
-        if (c.phase != SeasonPhase.POSTSEASON) return emptySet()
+        if (c.phase != SeasonPhase.POSTSEASON || !teamInBowlGame(c, teamId)) return emptySet()
         return state(c)?.cpuOptOuts?.get(teamId)?.toSet() ?: emptySet()
+    }
+
+    /**
+     * The team's game this week, if it has one, is a bowl or playoff game. A regular-season game played in the
+     * postseason weeks (Army-Navy, the week after the title games) is not: opt-outs and bowl prep wait for the bowl.
+     */
+    private fun teamInBowlGame(c: Career, teamId: String): Boolean {
+        val g = c.schedule.firstOrNull { it.week == c.week && it.involves(teamId) && !it.played } ?: return true
+        return Postseason.isBowlOrPlayoffGame(c, g)
     }
 
     /** Is [g] a playoff game (as opposed to a bowl)? */
@@ -293,7 +302,8 @@ object BowlSeason {
     fun inBowlWeek(c: Career): Boolean {
         val st = state(c) ?: return false
         if (st.gameLabel.isEmpty() || c.phase != SeasonPhase.POSTSEASON) return false
-        c.userGameThisWeek() ?: return false
+        val g = c.userGameThisWeek() ?: return false
+        if (!Postseason.isBowlOrPlayoffGame(c, g)) return false
         return st.practiceNotes.isEmpty() || st.practiceWeek == c.week
     }
 
@@ -337,7 +347,7 @@ object BowlSeason {
         val st = state(c) ?: return
         if (st.tripStarted || c.phase != SeasonPhase.POSTSEASON) return
         val g = c.userGameThisWeek() ?: return
-        if (!g.neutral || g.label.isEmpty()) return
+        if (!g.neutral || !Postseason.isBowlOrPlayoffGame(c, g)) return
         st.tripStarted = true
         val rng = Random(c.worldSeed + c.season * 3_331L)
         val city = g.city.ifBlank { "the bowl city" }
@@ -441,7 +451,8 @@ object BowlSeason {
     /** Before your first postseason kickoff: undecided players make up their minds, practices run, the trip wraps up. */
     fun beforeKickoff(c: Career) {
         val st = state(c) ?: return
-        if (c.phase != SeasonPhase.POSTSEASON || c.userGameThisWeek() == null) return
+        val g = c.userGameThisWeek()
+        if (c.phase != SeasonPhase.POSTSEASON || g == null || !Postseason.isBowlOrPlayoffGame(c, g)) return
         // Staff answer whatever's left of the trip.
         var guard = 0
         while (c.event?.bowlTrip == true && guard++ < 5) WeekPlanner.answerEvent(c, c.event!!.choices.size / 2)

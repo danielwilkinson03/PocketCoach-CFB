@@ -5,6 +5,64 @@ Update this file whenever a feature lands or a stub is replaced.
 
 ## Special teams calls (December 2026)
 - As head coach you set the return before every punt and kickoff (return left, middle or right, fair catch, punt block on punts, hands team on kickoffs), pick a pooch or coffin-corner punt past midfield, and can ice the other team's kicker before a big kick. Computer coaches do all of these too. Blocked and muffed punts, roughing the kicker and return touchdowns can happen. Rules version 23 (half-finished games restart). Clinic lesson "Special teams calls".
+## Features without their own entry until now (listed December 2026)
+Short notes for features that landed without a build-status entry. Each has its own coach's clinic lesson.
+
+### Hard count
+- The quarterback can use a hard count on any snap (now and then a defender jumps for 5 free yards; your own line can flinch, more on the road) or as a 4th-down bluff that ends in a timeout or a delay of game if nobody bites. Works best with a smart veteran quarterback, an undisciplined defense and a quiet stadium; each use in a game makes the next less likely to work. Clinic lesson "The hard count".
+
+### Personnel packages
+- Every play comes with its personnel (10, 11, 12, 21, 22), so a fourth receiver runs faster routes but blocks worse, and a fullback or second tight end adds a blocker. Defenses answer with base, nickel, dime, pass-rush and goal-line packages, and a mismatch gives a small edge (`sim/Personnel.kt`). Clinic lesson "Personnel packages".
+
+### At the line: audibles and hot routes
+- After a call both teams line up and the play clock keeps running until you tap SNAP (or SET on defense). The offense can audible to another play from the same formation, flip it and hot-route receivers; the defense can check to another coverage or move its pressure. A player or two can miss the call, more often in a loud stadium (`sim/PreSnap.kt`, `ui/LineUpScreens.kt`). Computer quarterbacks check too. Clinic lesson "At the line: audibles and hot routes".
+
+### PA announcer and radio call
+- After every snap the home stadium's PA announcer and your school's radio network call the play under the field, built only from the play-by-play, so they never change the game. Real school traditions come from `datapack/traditions.json` (first-down calls, chants, between-quarter traditions, radio touchdown calls); schools not listed get the generic call. The phone can read the call aloud with its built-in text-to-speech voice (Sound settings). Clinic lesson "The PA announcer and the radio call".
+
+### Live win probability
+- A broadcast-style win chance before every snap of every game (a fixed formula with no dice, so it never changes a game), shown as a line chart on the "Win %" tab of the in-game and final box score, with the plays that swung it most (`sim/WinProbability.kt`, checked by `WinProbabilityTest`).
+
+### Team captains
+- Every player has a Leadership number. Before each season the players vote 4 captains (2 offense, 2 defense); the coach may swap one once a season for a small chemistry cost. Captains soften chemistry drops, help low chemistry recover and talk to one unhappy teammate a week. Nothing here is a dice roll, and an injured captain still leads. Clinic lesson "Captains and leaders".
+
+### Freshman mentors
+- Every freshman on your roster is paired with a junior or senior at his position. The staff makes the pairs and you may swap them. A good mentor speeds a freshman's in-season growth (about 0.85x to 1.2x) and can add a point or two in the offseason, never past his potential. Computer teams use the average rate. Clinic lesson "Freshman mentors".
+
+### Position coaches
+- One coach per practice group (QB coach, OL coach and the rest, plus special teams) under the coordinators, with their own budget. Each nudges his group's growth (up to 15% faster or slower) and recruiting interest at his positions (up to 20% higher or 15% lower), measured against a typical staff for a school your size. The head coach hires and fires them; good ones get hired away; an open spot is filled by a graduate assistant until next season. Clinic lesson "Position coaches".
+
+### Job interviews
+- Schools bring you in before they offer: four questions about your plan, staff and recruiting, judged by the hiring athletic director's (or head coach's) style. Your resume is the starting point and you must beat the other finalist. One interview per school, no retakes (`ui/InterviewScreens.kt`). Clinic lesson "Job interviews".
+
+### Revenue sharing
+- Schools pay players directly under the House settlement: a yearly pool capped at about $20.5 million (2025-26), growing 4% a year, about 75% to football; smaller schools spend less and service academies don't pay. The Pay screen (Recruiting) shows your budget, each player's pay and fair share; underpaid players are unhappier and likelier to transfer. Booster NIL deals must clear the NIL Go range. Rules in `datapack/revenue_sharing.json`. Clinic lesson "Revenue sharing".
+
+### Booster wishes
+- Every booster names one wish a season sized to the job (a bowl trip, a rivalry win, a conference title, a recruiting class). Met: a one-time NIL bonus, more money next year and a slightly cooler seat. Missed: smaller gifts and hot-seat heat; a booster whose mood falls too low walks away. Clinic lesson "Keeping boosters happy".
+
+### Injuries and the concussion protocol
+- Two or three players a game get hurt on both teams: knocks that return in a few plays, questionable-to-return players checked on the sideline, and real injuries with real timelines. A possible concussion ends his day, and he works through the five-step return protocol. The weekly injury report shows the head trainer's estimate, lets you play or sit questionable and doubtful players (with the risk shown) and lists the opponent's report (`season/Injuries.kt`, `ui/InjuryScreens.kt`). Clinic lesson "Injuries and the injury report".
+
+### Computer teams recruit for real
+- Every other school keeps its real players year to year: seniors graduate, stars leave early, backups transfer, and its signing class (the recruits who picked it from the national pool plus the rest of its class) and portal transfers join after the NFL Draft. Recruiting pull comes from prestige, recent finishes, the head coach and NIL money, so dynasties form and programs slide (`season/League.kt`). Clinic lesson "How other programs rise and fall".
+- Simplified: computer teams' early enrollees aren't tracked.
+
+### The recruiting trail
+- Recruiting follows the real NCAA calendar (evaluation, contact, dead and quiet periods; banner on the Recruiting tab). You pick which home game a prospect's official visit is for, make in-home visits in contact periods, run summer camps, and build state pipelines and feeder high schools that carry across seasons (`season/RecruitingTrail.kt`). Clinic lesson "The recruiting trail".
+
+### Post-game report cards
+- After every game, 0-100 grades for both sidelines' head coach and coordinators (result against the odds, units, 4th-down and two-point decisions, penalties), and your key calls (big 3rd and 4th downs, two-minute snaps, two-point decisions) graded by replaying each with every other choice (`season/GameGrades.kt`, `ui/GradeScreens.kt`). Clinic lesson "Your report card".
+
+### In-season player development
+- Every healthy player on every team gets one small growth roll each game week (about +1 to +2 overall over a season, more for freshmen, less for seniors, never past potential). Computer teams practice the staff default; your practice plan can speed it up to 40% or slow it (`season/Development.kt`).
+
+### Game-day recordings and your own school sounds
+- Real recordings are mixed live with the synthesized crowd: bundled public-domain, CC0 and Creative Commons crowd, drumline and fight-song recordings (`app/src/main/assets/sounds/`, picked in `tools/audio/sound_picks.json`, credited in the app). "School songs and chants" lets you add your own fight song, chants or crowd for any school; those files stay on the phone. Anything missing falls back to the synthesized band and crowd.
+
+### App icon and school colors
+- The app's menus take your career school's two colors (or a menu look when no school is picked), and the home-screen icon can be switched to a coach headset in any school's colors from the App icon picker on the title screen and Career tab (`ui/AppIconScreens.kt`, `IconSwitcher`).
+
 ## Conference realignment (December 2026)
 - **Real moves on time**: James Madison leaves the Sun Belt for the American in 2027 (agreed in real life, `datapack/realignment.json`).
 - **Leagues keep reshaping over long careers**: money-driven invites (league payout, school brand, program standing, recent winning, distance to the league's footprint), backfills from the level below, at most 3 made-up moves a year. Notre Dame and the service academies stay put.
@@ -93,7 +151,8 @@ Update this file whenever a feature lands or a stub is replaced.
 ## Retirement and retired saves (December 2026)
 - Career tab, season review, carousel and offseason: announce a farewell season or retire between seasons (save version 19, `season/Retirement.kt`).
 - Retiring writes a career yearbook and moves the save into the Retired section on the title screen (`RetiredStore`, `retired/` folder). Yearbook tabs: Story, Seasons, Honors, Players, Rivals, Plays; save as a web page or back up the retired career.
-- Not built: per-season yearbooks inside the career yearbook (a separate thread), a coach name or photo, farewell-tour effects on the game itself (crowd, gifts are news only).
+- Season-by-season yearbook pages now live in the career scrapbook (see "Career yearbook and scrapbook"); the retired yearbook keeps its own Seasons table.
+- Not built: a coach name or photo, farewell-tour effects on the game itself (crowd, gifts are news only).
 
 ## Guided first week (December 2026)
 - **First-week tour**: opening New career for the first time starts short tips that walk a new player through picking a job, the week screen, practice, game plan, depth chart, locker room, game day (pick Full game), the first offensive or defensive call and the first result, ending after the first game. One tip per screen, shown as a card over the bottom of the screen; "Got it" or "Skip tour". On game day the clocks stop while a tip is open. Never shown in exhibitions, scenarios or Historic Moments.
@@ -109,12 +168,12 @@ Update this file whenever a feature lands or a stub is replaced.
 - About half of a big program's high school signees (5-stars and QBs most, small schools least) sign in December and enroll in January. They grow about 2 overall in winter and spring plus the spring practice focus, and star in the spring game news. Summer arrivals get no head start; winter transfers get the spring focus.
 - A commit's page shows January or Summer under Enrollment, and the board marks early enrollees "EE". You can ask a summer commit to enroll early (1 hour, one ask, before he signs). The Signing Day and spring practice screens list your early enrollees.
 - Save format version 15 (older saves load; a save made between December and February signing days keeps its early enrollees).
-- Simplified: computer teams' early enrollees aren't tracked (their rosters don't use the recruiting class yet).
+- Simplified: computer teams' early enrollees aren't tracked (their whole signing class joins their roster after the NFL Draft).
 
 ## Rule changes over time (December 2026)
 - The NCAA rules committee changes a real rule every few seasons (kickoff touchbacks, extra-point distance, two-point spot, overtime shootout, late first-down clock), with a veto on the offseason screen and a Rulebook in the Career tab. Games follow the career's rulebook through `GameSetup.rules`.
 - Fixed to the real rule: after a touchdown in the 2nd overtime a team must go for two (it could kick before). Rules version 13 (half-finished games restart).
-- Not yet: rules the game doesn't simulate (targeting, replay challenges, fair-catch kicks) aren't proposed; computer-simulated games elsewhere in the country use final scores only, so rule changes only show in games you play.
+- Not yet: rules the game doesn't simulate (targeting, fair-catch kicks) aren't proposed; computer-simulated games elsewhere in the country use final scores only, so rule changes only show in games you play.
 
 ## Big-game atmosphere (December 2026)
 - **Saturday Countdown goes on the road**: every week the show broadcasts live from the biggest game's campus, announced in the news. The preview show opens with a "Live from ..." segment with fan signs and a guest picker (a real Heisman winner from that school).
@@ -200,7 +259,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Pause menu stats**: live box score (line score, team stats with 3rd/4th downs, penalties, time of possession, player stats, scoring), play-by-play grouped by drive, and a drive chart. The final box score screen uses the same tabs and lists the game's top plays.
 - Save format version 11 (new fields only). Games saved mid-game in older builds resume on the exact same snap.
 
-## Next version (in progress)
+## Create-a-play (December 2026)
 
 ### New or changed
 - **Create-a-play**: My Playbook on the Team tab. Draw your own offensive plays (move players, draw routes by thumb or pick from the route tree, blocks, ball carrier and run lane, run scheme, pre-snap motion, play action, progression, trick plays) and defenses (rush/blitz, zones you drag, man). They appear under ★ My plays on game day and run through the same player-by-player sim and dot animation. Save version 10.
@@ -232,7 +291,6 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 
 ## Weather and stadium pulse (December 2026)
 - **Weather and stadium pulse**: real kickoff times and stadium facts (domes, turf, altitude, crowd size), weather drawn from each stadium's real monthly climate (rain, downpours, snow, wind that changes with ends each quarter, cold, heat), shown on the week hub, game-day screen, under the score bar and on the field (rain/snow, night lights). Weather changes fumbles, drops, footing, deep accuracy, kick and punt distance, fatigue and computer play calling. A live home-crowd meter drives road false starts, "can't hear the call" delays, rattled quarterbacks, a home pass-rush jump, a shaking call screen and a crackling headset; road offenses can use a silent count. Crowd sound, rain and wind audio and vibration follow it. Post-game box score lists conditions and crowd-noise penalties. See `docs/design/game-day-play-calling.md`.
-  - Not yet: weather does not change during a game; stadium-specific traditions are not modeled.
 
 ## Bowl season (December 2026)
 - **NFL opt-outs**: on selection day your seniors and juniors with NFL grades weigh sitting out. Rates follow recent real bowl seasons: about 80% of projected first-rounders skip a non-playoff bowl, about half of day-two picks, few day-three picks, almost nobody in the playoff. Projections rank every postseason team's prospects nationally (about 32 first-rounders a year).
@@ -280,7 +338,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Facilities screen** (Career tab, and in the offseason for head coaches): weight room, training room, indoor practice facility, football building and stadium, each 1-5 stars with a condition meter. Grade and national rank, facilities fund, yearly donations, a once-a-year donor campaign, upgrade and renovate buttons, "let the athletic director decide".
 - **Real effects**: recruiting (your grade drives the Facilities motive; visits get a bonus), offseason growth (weight room), practice growth (indoor facility), practice and game injuries and healing (training room, weight room), donations (stadium). Details in `docs/design/season-and-career.md`.
 - Save format version 3 (old saves build facilities from the school's real grade on load).
-- Not yet: the stadium's crowd bonus (`Facilities.stadiumCrowdBonus`) is ready but not wired into the game-day crowd model; computer schools' facility grades stay at their data pack values.
+- Not yet: computer schools' facility grades stay at their data pack values.
 
 ## Save backup and accessibility (December 2026)
 - **Save backup**: every save slot and the app settings are included in Android's automatic Google backup, so they come back after reinstalling the app or moving to a new phone (if backup is on in the phone's settings). The Career tab can also save a copy of the current career to a file you choose, and the title screen can restore a backup file into an empty slot.
@@ -315,10 +373,10 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Drag-and-drop depth chart**: hold the handle and drag.
 
 ### Simplified or not built yet
-- Recruit visits don't pick a specific game weekend; a visit during a home game week counts as a game-day visit.
-- Computer teams' recruiting classes only affect class rankings; their rosters follow their team rating each year.
-- Sound is synthesized (no recorded crowd or real fight songs).
-- Spring practice has no separate spring game screen; it's a headline.
+- Recruit visits don't pick a specific game weekend; a visit during a home game week counts as a game-day visit. (Since built: official visits are picked by home game, see "The recruiting trail".)
+- Computer teams' recruiting classes only affect class rankings; their rosters follow their team rating each year. (Since built: computer teams sign real classes, see "Computer teams recruit for real".)
+- Sound is synthesized. (Since changed: real crowd, band and fight-song recordings, see "Game-day recordings".)
+- Spring practice has no separate spring game screen; it's a headline. (Since built: see "Spring game".)
 
 ## Version 0.1 (first playable build, December 2026)
 
@@ -347,3 +405,12 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - Playoff size setting (4 / 24 teams) not built; 12-team format only.
 - Team data is a hand-built 2026 placeholder (names, conferences, colors approximated). Refresh from CollegeFootballData.com before release.
 - Coaching staff hiring (HC hires OC/DC) is not built; staff rating is set from program prestige.
+
+## Final QA pass (8 December 2026)
+- A second full bug hunt after about 60 features were merged in two days: about 4,000 fuzzed games, 30+ multi-season careers, every old save loaded and played on, and a read of every screen. Fixes are in pull request 105.
+- Games: icing the kicker always leads to the kick; the clock stays stopped after a returned kickoff; a missed field goal comes back to the line of scrimmage; the two-minute timeout always shows. Half-finished games from older builds restart (rules version 24).
+- Seasons: the spring game can no longer crash or block the offseason; team chemistry drifts back toward the middle instead of sitting at 100; title games and kickoff classics are no longer treated as bowls; the playoff committee weighs schedule strength; team ratings across the country no longer inflate after the first offseason.
+- Schedules: even schedules after conference moves, real games dated on the stadium's local day, the same future schedule whether or not the app was restarted.
+- Careers: nothing from your old school follows you to a new job; a coordinator's head coach can retire or be fired; staff age.
+- App: read-aloud voice works on Android 15, timeout available once lined up, halftime survives a pause, quicker saves, slow steps run behind the Simulating screen.
+- Still open: the red-zone touchdown rate runs high (about 72% against a real 62%); the injury report always returns to the week hub; long careers grow the save by about 90 KB a season.

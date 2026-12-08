@@ -976,7 +976,7 @@ object Pros {
         val st = state(c)
         // Juniors who sat out the bowl to get ready for the draft have already made up their minds.
         val optedOut = BowlSeason.optedOutIds(c)
-        st.board.filter { it.declared == null && it.playerId in optedOut && it.school == c.userTeamId }.forEach { it.declared = true }
+        st.board.filter { it.declared != true && it.playerId in optedOut && it.school == c.userTeamId }.forEach { it.declared = true }
         rerank(st)
         st.recap = news.toMutableList()
         st.lastSeason?.takeIf { it.year == c.season }?.let { r ->

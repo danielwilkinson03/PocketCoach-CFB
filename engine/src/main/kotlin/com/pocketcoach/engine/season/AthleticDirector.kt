@@ -204,7 +204,7 @@ object AthleticDirectors {
     private fun makeDemand(c: Career): AdDemand? {
         val s = state(c)
         val lvl = Goals.level(c)
-        val rival = c.schedule.filter { it.involves(c.userTeamId) && it.label.isEmpty() && it.rivalry.isNotEmpty() }
+        val rival = c.schedule.filter { it.involves(c.userTeamId) && !Postseason.isPostseasonGame(c, it) && it.rivalry.isNotEmpty() }
             .maxByOrNull { c.ts(it.opponentOf(c.userTeamId))?.prestige ?: 0 }
         val rankTarget = when (lvl) { JobLevel.BLUE_BLOOD -> 10; JobLevel.CONTENDER -> 15; else -> 25 }
         val canRank = lvl != JobLevel.BUILDING || c.userSeason.prestige >= 40
@@ -241,7 +241,7 @@ object AthleticDirectors {
         val t = c.userSeason
         val played = t.wins + t.losses
         if (played == 0) return
-        val onPace = c.expectedWins * played / c.schedule.count { it.involves(c.userTeamId) && it.label.isEmpty() }.coerceAtLeast(1)
+        val onPace = c.expectedWins * played / c.schedule.count { it.involves(c.userTeamId) && !Postseason.isPostseasonGame(c, it) }.coerceAtLeast(1)
         val good = t.wins >= onPace - 0.3
         val hurt = WeekTodo.injuredStarters(c).size
         val intro = if (good) "${s.ad.name} stops by your office. \"${t.record}. I like what I'm seeing. Keep it going.\""
@@ -487,6 +487,7 @@ object AthleticDirectors {
         val s = state(c)
         return when {
             c.role != Role.HC -> "Only head coaches have the president's ear"
+            c.fired -> "You've already been let go"
             c.phase != SeasonPhase.REVIEW && c.phase != SeasonPhase.OFFSEASON -> "Only after the season"
             s.presidentSeason != 0 -> "You already went over the AD's head at this school"
             s.confidence > 40 -> "Things with the AD aren't bad enough to risk it"

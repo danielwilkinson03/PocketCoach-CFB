@@ -154,6 +154,25 @@ object WeekPlanner {
 
     const val MAX_PLAN_POINTS = 3
 
+    /** Where team chemistry settles when nothing is pushing it: the middle of the "OK" band. */
+    const val CHEMISTRY_MIDDLE = 55
+    /** Share of the distance from the middle that team chemistry gives back each week. */
+    const val CHEMISTRY_SETTLE = 0.15
+
+    /**
+     * Each week team chemistry drifts back toward the middle, so staying high takes steady winning and good
+     * locker-room calls, and a bad stretch fades too.
+     */
+    fun settleChemistry(c: Career) {
+        val off = c.chemistry - CHEMISTRY_MIDDLE
+        c.chemistry = (c.chemistry - kotlin.math.round(off * CHEMISTRY_SETTLE).toInt()).coerceIn(0, 100)
+    }
+
+    /** A new season (a new roster): team chemistry starts halfway back toward the middle. */
+    fun newSeasonChemistry(c: Career) {
+        c.chemistry = (CHEMISTRY_MIDDLE + (c.chemistry - CHEMISTRY_MIDDLE) / 2).coerceIn(0, 100)
+    }
+
     fun staffGamePlan(c: Career) {
         val picks = scoutingReport(c).map { it.point }.distinct().take(BowlSeason.maxPlanPoints(c))
         c.prep.gamePlan = picks.ifEmpty { planOptions(c.role).take(2) }.toMutableSet()
@@ -356,7 +375,7 @@ object WeekPlanner {
         }.toMutableList()
         val upsetStars = c.roster.count { it.morale == Morale.UPSET && it.overall >= 75 }
         // Captains steady the room: a loss and unhappy stars cost less.
-        c.chemistry = (c.chemistry + Captains.softenDrop(c, (if (won) 3 else -3) - upsetStars)).coerceIn(0, 100)
+        c.chemistry = (c.chemistry + Captains.softenDrop(c, (if (won) 3 else -5) - upsetStars)).coerceIn(0, 100)
         c.news.addAll(0, injuries)
         if (fieldInjuries) hurt += Injuries.afterGame(c, sim, playedHurt)
         if (hurt.isNotEmpty()) bestLineupIfStarterHurt(c)

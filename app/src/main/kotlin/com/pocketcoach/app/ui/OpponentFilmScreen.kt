@@ -66,13 +66,13 @@ fun OpponentFilmScreen(vm: AppViewModel) {
         if (index >= clips.size) {
             FilmResults(vm, clips, open) { index = it }
         } else {
-            FilmClipView(vm, clips, index, open, onNext = { index++ })
+            FilmClipView(vm, clips, index, open, onNext = { index++ }, onResults = { index = clips.size })
         }
     }
 }
 
 @Composable
-private fun FilmClipView(vm: AppViewModel, clips: List<FilmClip>, index: Int, open: Boolean, onNext: () -> Unit) {
+private fun FilmClipView(vm: AppViewModel, clips: List<FilmClip>, index: Int, open: Boolean, onNext: () -> Unit, onResults: () -> Unit) {
     val c = vm.career ?: return
     val clip = clips[index]
     val picked = OpponentFilm.answerOf(c, index)
@@ -134,6 +134,11 @@ private fun FilmClipView(vm: AppViewModel, clips: List<FilmClip>, index: Int, op
                 Text(clip.habit, style = FoType.small.copy(color = Fo.Gold), modifier = Modifier.padding(vertical = 2.dp))
                 Gap(6.dp)
                 BigButton(if (index + 1 < clips.size) "Next clip" else "See your film grade", Modifier.fillMaxWidth(), gold = true) { onNext() }
+            }
+            // A closed film room is opened from the results list: always a way back to it.
+            if (!open) {
+                Gap(6.dp)
+                BigButton("Back to results", Modifier.fillMaxWidth()) { onResults() }
             }
             Gap(8.dp)
         }

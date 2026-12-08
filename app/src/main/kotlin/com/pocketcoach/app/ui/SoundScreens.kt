@@ -51,7 +51,7 @@ fun SoundLinks(vm: AppViewModel, back: Screen) {
 fun MySoundsScreen(vm: AppViewModel, back: Screen) {
     val bank = vm.sound.bank
     var team by rememberSaveable { mutableStateOf(vm.career?.userTeamId ?: vm.prefs.iconTeam) }
-    var conf by rememberSaveable { mutableStateOf(vm.career?.userTeam?.conference ?: "SEC") }
+    var conf by rememberSaveable { mutableStateOf(vm.career?.userTeam?.conference ?: topConference(vm.pack)) }
     val confs = remember { vm.pack.teams.map { it.conference }.distinct() }
     var changed by remember { mutableIntStateOf(0) }
     var note by remember { mutableStateOf<String?>(null) }

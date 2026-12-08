@@ -93,7 +93,7 @@ fun AppIconRow(vm: AppViewModel, back: Screen = Screen.Title) {
 @Composable
 fun AppIconScreen(vm: AppViewModel, back: Screen) {
     var picked by remember { mutableStateOf(vm.prefs.iconTeam) }
-    var conf by rememberSaveable { mutableStateOf(vm.career?.userTeam?.conference ?: "SEC") }
+    var conf by rememberSaveable { mutableStateOf(vm.career?.userTeam?.conference ?: topConference(vm.pack)) }
     val confs = remember { vm.pack.teams.map { it.conference }.distinct() }
     fun choose(id: String?) {
         picked = id

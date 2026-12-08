@@ -127,6 +127,10 @@ fun HubShell(c: Career, tab: HubTab, act: HubActions, version: Int, content: @Co
     }
 }
 
+/** The name to show for a team in a scheduled game: the real FCS school when the game names one, otherwise the team's school. */
+fun gameTeamName(c: Career, g: com.pocketcoach.engine.season.ScheduledGame, id: String = g.opponentOf(c.userTeamId)): String =
+    if (g.fcsName.isNotBlank() && c.info(id).id == Career.FCS_TEAM.id) g.fcsName else c.info(id).school
+
 /** Home: next match, the matchup read, this week's preparation, and the inbox. */
 @Composable
 fun WeekTab(c: Career, act: HubActions, version: Int) {
@@ -148,7 +152,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                 trailing = "Scouting report", onTrailing = { act.go(Screen.GamePlan) },
             ) {
                 Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
-                    val name = game.rivalry.ifBlank { game.label }.ifBlank { (if (home && !game.neutral) "vs " else if (game.neutral) "vs " else "at ") + opp.school }
+                    val name = game.rivalry.ifBlank { game.label }.ifBlank { (if (home && !game.neutral) "vs " else if (game.neutral) "vs " else "at ") + gameTeamName(c, game) }
                     Text(name, style = FoType.title.copy(fontSize = 15.sp))
                     val where = listOf(com.pocketcoach.engine.season.News.venueName(game.venue), game.city).filter { it.isNotBlank() }.joinToString(", ") +
                         (if (game.neutral) " · neutral site" else if (home) " · home" else " · away")
@@ -165,7 +169,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                     Row(Modifier.fillMaxWidth().height(40.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
                             TeamBadge(info, 20.dp); HGap(8.dp)
-                            Text(info.school, style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(gameTeamName(c, game, id), style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         val ovr = t?.let { if (it.rating > 0) it.rating else it.strength }
                         listOf((t?.record ?: "–") to 0.32f, (t?.rank?.takeIf { it in 1..25 }?.toString() ?: "–") to 0.26f, (ovr?.toString() ?: "–") to 0.28f,
@@ -234,14 +238,14 @@ fun prettyDate(iso: String): String = runCatching {
     "${d.dayOfWeek.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.US)} ${d.dayOfMonth} ${d.month.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.US)}"
 }.getOrDefault(iso)
 
-/** The four jobs of the week as rows, with one link to hand the rest to staff. */
+/** The week's jobs as rows (practice, game plan, depth chart and locker room are the four that count), with one link to hand the rest to staff. */
 @Composable
 private fun PrepPanel(c: Career, act: HubActions) {
     val p = c.prep
     val warn = WeekPlanner.warnings(c)
     val done = listOf(p.practiceSet, p.planSet, p.depthSet && warn.isEmpty(), p.lockerSet || c.event == null).count { it }
     Panel(
-        "Preparation · $done of 4 done",
+        "Preparation · $done of 4 key jobs done",
         trailing = if (done < 4) "Staff do the rest" else null,
         onTrailing = {
             act.update { cc ->
@@ -434,7 +438,7 @@ fun ScheduleTab(c: Career, act: HubActions) {
                         HGap(8.dp)
                         Column {
                             val r = c.ts(oppId)?.rank ?: 0
-                            Text((if (g.neutral) "vs " else if (home) "vs " else "at ") + (if (r in 1..25) "No. $r " else "") + opp.school, style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text((if (g.neutral) "vs " else if (home) "vs " else "at ") + (if (r in 1..25) "No. $r " else "") + gameTeamName(c, g), style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             val tag = listOf(g.rivalry, g.label, bigGameTag(c, g), g.date.takeIf { it.isNotBlank() }?.let { prettyDate(it) } ?: "").filter { it.isNotBlank() }.distinct().joinToString(" · ")
                             if (tag.isNotBlank()) Text(tag, style = FoType.small, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }

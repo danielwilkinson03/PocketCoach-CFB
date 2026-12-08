@@ -56,9 +56,11 @@ class CommitteeState(
  *
  * Like the real committee, it starts fresh every week (no preseason inertia, no prestige) and follows the
  * committee protocol: conference championships, strength of schedule, head-to-head results and results against
- * common opponents, then the eye test (how good the team really is). Wins over good teams count most, a loss to a
- * strong team on the road costs much less than a loss to a weak one, and a team that beat a close rival on the
- * field stays ahead of it.
+ * common opponents, then the eye test (how good the team really is). Wins over good teams count most and wins over
+ * weak ones barely count, a loss to a strong team on the road costs much less than a loss to a weak one, the
+ * schedule and the league a team plays in matter, and a team that beat a close rival on the field stays ahead of
+ * it. So a one-loss Group of 6 champion usually lands around 8-20 and gets in on its automatic bid, behind
+ * Power 4 teams with tougher schedules.
  */
 object Committee {
     /** Rankings come out after the last five regular-season weeks (Nov 3 to Dec 1 in 2026), then on Selection Sunday. */
@@ -162,23 +164,30 @@ object Committee {
         val confStrength = c.teams.groupBy { c.info(it.id).conference }.mapValues { (_, v) -> v.map { it.strength }.average() }
         return c.teams.map { t ->
             var s = 0.0
-            for (g in games(c, t.id)) {
+            val gs = games(c, t.id)
+            for (g in gs) {
                 val opp = g.opponentOf(t.id)
                 val oq = q[opp] ?: 0.0 // FCS opponents count for almost nothing
                 val fcs = c.ts(opp) == null
                 val won = g.winnerId() == t.id
                 val away = !g.neutral && g.awayId == t.id
                 val margin = if (g.homeId == t.id) g.homeScore!! - g.awayScore!! else g.awayScore!! - g.homeScore!!
+                // Who you beat: a win over a top-10 team is worth about ten over teams in the bottom half, so a
+                // long run of empty wins can't match a résumé of real ones. A loss to a strong team costs far less
+                // than a loss to a weak one.
                 s += if (won) {
-                    (if (fcs) 1.5 else 3.0 + 14.0 * oq * oq) + (if (away) 0.8 else 0.0)
+                    (if (fcs) 0.3 else 0.5 + 24.0 * oq * oq * oq) + (if (away) 0.8 else 0.0)
                 } else {
-                    -(18.0 - 8.0 * oq) + (if (away) 1.0 else 0.0) + (if (margin >= -7) 1.5 else 0.0)
+                    -(20.0 - 12.0 * oq) + (if (away) 1.0 else 0.0) + (if (margin >= -7) 1.5 else 0.0)
                 }
                 s += margin.coerceIn(-21, 21) * 0.04 // game control, capped so running up the score earns nothing
             }
+            // Strength of schedule: the average opponent, win or lose.
+            if (gs.isNotEmpty()) s += 14.0 * gs.map { q[it.opponentOf(t.id)] ?: 0.0 }.average()
             // A Power 4 title is worth more than a Group of 6 one: the committee weighs who you beat to win it.
             val p4 = c.info(t.id).conference in Postseason.POWER4
-            s += (if (t.confChampion) (if (p4) 6.0 else 2.5) else 0.0) + t.strength * 0.35 + (confStrength[c.info(t.id).conference] ?: 55.0) * 0.08
+            // The eye test (how good the team really is) and how strong its league is week to week.
+            s += (if (t.confChampion) (if (p4) 6.0 else 2.5) else 0.0) + t.strength * 0.5 + (confStrength[c.info(t.id).conference] ?: 55.0) * 0.4
             t to s
         }.sortedByDescending { it.second }
     }
@@ -272,6 +281,9 @@ object Committee {
             bigWins.size >= 2 -> parts += "${bigWins.size} wins over ranked teams, best vs ${named(c, bigWins[0].opponentOf(t.id), rankOf)}"
             bigWins.size == 1 -> parts += "beat ${named(c, bigWins[0].opponentOf(t.id), rankOf)}"
             rank <= 15 -> parts += "no wins over ranked teams yet"
+            // Who you beat counts most, so a team without a ranked win is judged by its best one.
+            else -> wins.filter { c.ts(it.opponentOf(t.id)) != null }.minByOrNull { g -> order.indexOfFirst { it.id == g.opponentOf(t.id) }.let { if (it < 0) 999 else it } }
+                ?.let { parts += "best win over ${school(c, it.opponentOf(t.id))}" }
         }
         if (losses.isEmpty()) {
             if (gs.isNotEmpty()) parts += "unbeaten"
@@ -295,7 +307,7 @@ object Committee {
             above != null && beat(c, t.id, above.id) -> parts += "beat ${school(c, above.id)} but has the weaker résumé"
         }
         val s = sos[t.id] ?: 0
-        if (s in 1..10) parts += "schedule No. $s in strength"
+        if (s in 1..20) parts += "schedule No. $s in strength"
         else if (s > 90 && rank <= 25) parts += "soft schedule (No. $s)"
         if (!final && parts.size < 2) parts += "eye test: ${if (t.strength >= 80) "elite" else if (t.strength >= 70) "very good" else "solid"} on both sides"
         return parts.take(3).joinToString("; ").replaceFirstChar { it.uppercase() } + "."

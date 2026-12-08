@@ -12,6 +12,26 @@ import kotlin.random.Random
 object Postseason {
     private val pack get() = com.pocketcoach.engine.data.DataPackLoader
 
+    /** A playoff game (any round, the title game included). */
+    fun isPlayoffGame(g: ScheduledGame) = g.label.startsWith("Playoff") || g.label == "National Championship"
+
+    /** A conference championship game (played the week after the regular season). */
+    fun isConfTitleGame(c: Career, g: ScheduledGame) =
+        g.week == c.confChampWeek && g.label.endsWith("Championship") && g.label != "National Championship"
+
+    /**
+     * A bowl game: a labelled game in the postseason weeks that is not a playoff game. Labelled September
+     * kickoff games (Aflac Kickoff...), conference title games and a late unlabelled Army-Navy game are not bowls.
+     */
+    fun isBowlGame(c: Career, g: ScheduledGame) =
+        g.week >= c.firstPostseasonWeek && g.label.isNotEmpty() && !isPlayoffGame(g) && !isConfTitleGame(c, g)
+
+    /** A postseason game: a conference title game, a bowl or a playoff game. */
+    fun isPostseasonGame(c: Career, g: ScheduledGame) = isConfTitleGame(c, g) || isBowlGame(c, g) || isPlayoffGame(g)
+
+    /** A bowl or playoff game: the games bowl week (practices, opt-outs, the trip) is about. */
+    fun isBowlOrPlayoffGame(c: Career, g: ScheduledGame) = isBowlGame(c, g) || isPlayoffGame(g)
+
     fun scheduleConferenceChampionships(c: Career) {
         val sites = pack.schedule()?.championships?.associateBy { it.conference } ?: emptyMap()
         for (conf in c.conferences.filter { hasTitleGame(c, it) }) {

@@ -100,7 +100,8 @@ object PositionCoaches {
         val info = c.userTeam
         val brand = if (info.brand > 0) info.brand else c.userSeason.prestige
         val p4 = info.conference in Postseason.POWER4
-        return ((if (p4) 2600 else 800) + brand * (if (p4) 45 else 14)).toInt()
+        // Never less than every spot at the minimum salary.
+        return ((if (p4) 2600 else 800) + brand * (if (p4) 45 else 14)).toInt().coerceAtLeast(PositionGroup.entries.size * MIN_SALARY_K)
     }
 
     fun payrollK(c: Career) = c.positionCoaches.sumOf { it.salaryK }
@@ -126,9 +127,16 @@ object PositionCoaches {
         if (hired.isNotEmpty()) {
             // The school pays what the budget allows: new hires' salaries are scaled to fit, leaving about a tenth
             // of the budget free so there's room to upgrade a spot.
-            val room = (budgetK(c) * 0.9).toInt() - payrollK(c)
+            // Use the reserve too when that's what it takes to pay everyone the minimum within the budget.
+            val room = maxOf((budgetK(c) * 0.9).toInt() - payrollK(c), minOf(budgetK(c) - payrollK(c), hired.size * MIN_SALARY_K))
             val asked = hired.sumOf { it.salaryK }
-            c.positionCoaches += if (asked > room) hired.map { it.copyWith(salaryK = (it.salaryK.toLong() * room.coerceAtLeast(0) / asked).toInt().coerceAtLeast(MIN_SALARY_K)) } else hired
+            var scaled = hired.map { it.copyWith(salaryK = (it.salaryK.toLong() * room.coerceAtLeast(0) / asked).toInt().coerceAtLeast(MIN_SALARY_K)) }
+            // The minimum salary floor must not push the new hires past the room: everyone gets the minimum plus a share of the rest.
+            if (scaled.sumOf { it.salaryK } > room) {
+                val spare = (room - hired.size * MIN_SALARY_K).coerceAtLeast(0)
+                scaled = hired.map { it.copyWith(salaryK = MIN_SALARY_K + (it.salaryK.toLong() * spare / asked).toInt()) }
+            }
+            c.positionCoaches += if (asked > room) scaled else hired
         }
         if (c.positionPool.isEmpty()) buildPool(c, rng)
     }
@@ -176,7 +184,9 @@ object PositionCoaches {
         val replacing = coach(c, co.group)
         val payroll = payrollK(c) - (replacing?.salaryK ?: 0) + co.salaryK
         val cheaper = replacing != null && co.salaryK <= replacing.salaryK
-        if (payroll > budgetK(c) && !cheaper) return "Over the position coach budget"
+        // Empty spots are filled at the minimum salary when the season starts, so that money is kept back.
+        val stillOpen = PositionGroup.entries.count { it != co.group && coach(c, it) == null }
+        if (payroll + stillOpen * MIN_SALARY_K > budgetK(c) && !cheaper) return "Over the position coach budget"
         replacing?.let { c.positionCoaches.remove(it) }
         c.positionCoaches += co
         c.positionPool.remove(co)

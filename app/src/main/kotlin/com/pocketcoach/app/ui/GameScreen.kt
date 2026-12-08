@@ -150,6 +150,9 @@ fun GameScreen(vm: AppViewModel) {
     var showRead by remember { mutableStateOf(true) }
     // Follows the game itself, so halftime also shows after a 4th-down kick ends the half or when a saved game resumes there.
     var halftime by remember { mutableStateOf(sim.atHalftime) }
+    // The halftime form's picks live here, not in the overlay: pausing hides the overlay, and coming back must keep
+    // the picks and never show the form again once the second half has been started.
+    val halftimeForm = remember(sim, halftime) { if (halftime) HalftimeForm(sim) else null }
     var busy by remember { mutableStateOf(false) }
     /** When the last snap the user tapped finished; a queued second tap right after is dropped. */
     var lastUserSnapEnd by remember { mutableLongStateOf(0L) }
@@ -204,6 +207,9 @@ fun GameScreen(vm: AppViewModel) {
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
+    // A paused game is quiet: the read-aloud call stops too.
+    // Pausing also saves any snaps still waiting for a save (see AppViewModel.recordGame).
+    LaunchedEffect(paused) { if (paused) { vm.announcer.stop(); vm.saveGameNow() } }
     // The screen stays on while a game is open.
     val view = LocalView.current
     DisposableEffect(view) {
@@ -321,7 +327,8 @@ fun GameScreen(vm: AppViewModel) {
             val o = sim.decideFourth(choice)
             sim.lastSuggestion?.let { lastText = it }
             vm.recordGame()
-            if (o != null) handle(o, bu, bo) else refreshPending()
+            if (sim.atHalftime) halftime = true
+            if (o != null && !o.ignored) handle(o, bu, bo) else refreshPending()
         } finally {
             if (anim == null) busy = false
             lastUserSnapEnd = android.os.SystemClock.elapsedRealtime()
@@ -404,7 +411,9 @@ fun GameScreen(vm: AppViewModel) {
             return@LaunchedEffect
         }
         delay(if (fast) 250 else 550)
-        val watch = !sim.userCallsCurrentSide && sim.mode == PlayMode.FULL && isHc
+        // Spring game "Watch it": the user calls neither side whatever his job, so every snap is watched.
+        val springWatch = vm.springGame && !sim.callsOffense && !sim.callsDefense
+        val watch = !sim.userCallsCurrentSide && sim.mode == PlayMode.FULL && (isHc || springWatch)
         doSnap(user = false) { sim.simNext(withAnimation = watch) }
     }
 
@@ -691,15 +700,8 @@ fun GameScreen(vm: AppViewModel) {
                         AdviceLine(if (p.suggestOnly) "HC" else "Staff", p.advice)
                         Gap(6.dp)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            BigButton("Go for it", Modifier.weight(1f)) {
-                                if (!tapBlocked()) {
-                                    val o = sim.decideFourth(FourthDownChoice.GO)
-                                    sim.lastSuggestion?.let { lastText = it }
-                                    vm.recordGame()
-                                    if (o != null) doSnap(user = false) { o } else refreshPending()
-                                    lastUserSnapEnd = android.os.SystemClock.elapsedRealtime()
-                                }
-                            }
+                            // Same path as the kicks: the score is read before the play, so the crowd and buzz react to it.
+                            BigButton("Go for it", Modifier.weight(1f)) { fourth(FourthDownChoice.GO) }
                             BigButton("Punt", Modifier.weight(1f)) { fourth(FourthDownChoice.PUNT) }
                         }
                         // Past midfield a full punt sails into the end zone: offer the pooch and the coffin corner.
@@ -728,7 +730,7 @@ fun GameScreen(vm: AppViewModel) {
                                 if (sim.canHardCountTimeout) BigButton("Hard count, then timeout", Modifier.weight(1f), sub = "Keeps the yards if they don't bite") {
                                     doSnap { sim.hardCountThen(HardCountThen.TIMEOUT) }
                                 }
-                                BigButton("Hard count, then delay", Modifier.weight(1f), sub = "Back 5 yards if they don't bite") {
+                                if (sim.canHardCountDelay) BigButton("Hard count, then delay", Modifier.weight(1f), sub = "Back 5 yards if they don't bite") {
                                     doSnap { sim.hardCountThen(HardCountThen.DELAY) }
                                 }
                             }
@@ -793,8 +795,9 @@ fun GameScreen(vm: AppViewModel) {
                         BigButton("Final: see box score", Modifier.fillMaxWidth(), gold = true) { vm.go(Screen.PostGame) }
                     }
                 }
-                // On offense the timeout sits in the clock tools instead.
-                if (isHc && !sim.isOver && pending !is Pending.OffenseCall) {
+                // On offense the timeout sits in the clock tools instead, except once lined up (the clock tools are hidden then).
+                val linedUpOnOffense = pending is Pending.OffenseCall && lineUi != null && lineUi.lineUp.offense
+                if (isHc && !sim.isOver && (pending !is Pending.OffenseCall || linedUpOnOffense)) {
                     val left = sim.timeouts(sim.userSide)
                     Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
                         MiniChip("Timeout ($left left)", false, Modifier) {
@@ -810,9 +813,9 @@ fun GameScreen(vm: AppViewModel) {
                 }
             }
         }
-        if (halftime && !paused && anim == null) {
+        if (halftime && !paused && anim == null && halftimeForm != null) {
             HalftimeOverlay(
-                sim, isHc,
+                sim, isHc, halftimeForm,
                 onApply = { off, def, plan, matchups, choices ->
                     sim.halftimeChanges(off, def, plan, matchups, choices)
                     vm.recordGame()
@@ -1189,30 +1192,44 @@ private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.Pla
     }
 }
 
+/**
+ * The halftime form's picks and whether they were applied, held by the game screen for one halftime so a pause
+ * (which hides the overlay) keeps them, and an applied halftime shows only its result when the game comes back.
+ */
+internal class HalftimeForm(sim: GameSim) {
+    val matchups = mutableStateListOf<com.pocketcoach.engine.sim.MatchupAdjustment>().apply { addAll(sim.team(sim.userSide).liveMatchups) }
+    var off by mutableStateOf(sim.callsOffense)
+    var def by mutableStateOf(sim.callsDefense)
+    val plan = mutableStateListOf<GamePlanPoint>().apply { addAll(sim.team(sim.userSide).gamePlan) }
+    val scope = sim.halftimeScope()
+    var speech by mutableStateOf(HalftimeSpeech.NONE)
+    var fix by mutableStateOf<FixTarget?>(null)
+    // The staff's halftime suggestions come preselected.
+    var offStyle by mutableStateOf(sim.team(sim.userSide).offStyle)
+    var defStyle by mutableStateOf(sim.team(sim.userSide).defStyle)
+    /** "Start the second half" was tapped: the changes are in the game and must not be applied again. */
+    var applied by mutableStateOf(false)
+    var result by mutableStateOf<String?>(null)
+}
+
 @Composable
 private fun HalftimeOverlay(
     sim: GameSim,
     isHc: Boolean,
+    form: HalftimeForm,
     onApply: (Boolean, Boolean, Set<GamePlanPoint>, Set<com.pocketcoach.engine.sim.MatchupAdjustment>, HalftimeChoices) -> Unit,
     onDone: () -> Unit,
 ) {
-    val matchups = remember { mutableStateListOf<com.pocketcoach.engine.sim.MatchupAdjustment>().apply { addAll(sim.team(sim.userSide).liveMatchups) } }
+    val matchups = form.matchups
     // The sides you run: both as head coach, otherwise the side you call.
     val mySides = buildList {
         if (isHc || sim.callsOffense) add(com.pocketcoach.engine.model.Side.OFFENSE)
         if (isHc || sim.callsDefense) add(com.pocketcoach.engine.model.Side.DEFENSE)
     }
-    var off by remember { mutableStateOf(sim.callsOffense) }
-    var def by remember { mutableStateOf(sim.callsDefense) }
-    val plan = remember { mutableStateListOf<GamePlanPoint>().apply { addAll(sim.team(sim.userSide).gamePlan) } }
+    val plan = form.plan
     val me = sim.team(sim.userSide)
-    val scope = remember { sim.halftimeScope() }
-    var speech by remember { mutableStateOf(HalftimeSpeech.NONE) }
-    var fix by remember { mutableStateOf<FixTarget?>(null) }
-    // The staff's halftime suggestions come preselected.
-    var offStyle by remember { mutableStateOf(me.offStyle) }
-    var defStyle by remember { mutableStateOf(me.defStyle) }
-    var result by remember { mutableStateOf<String?>(null) }
+    val scope = form.scope
+    val result = form.result
     val us = me.info
     val them = sim.team(sim.userSide.other())
     val stUs = sim.stats(sim.userSide)
@@ -1228,6 +1245,11 @@ private fun HalftimeOverlay(
         KeyValue("Turnovers", "${stUs.turnovers} - ${stThem.turnovers}")
         KeyValue("Locker room", when { me.chemistry > 0 -> "Close-knit"; me.chemistry < 0 -> "Fractured"; else -> "Steady" })
         val r = result
+        if (form.applied && r == null) {
+            // Applied with nothing to read: the game is moving on.
+            BigButton("Take the field", Modifier.fillMaxWidth(), gold = true, onClick = onDone)
+            return@Column
+        }
         if (r != null) {
             SectionLabel("Locker room")
             Text(r, style = PcType.body)
@@ -1239,36 +1261,37 @@ private fun HalftimeOverlay(
             Gap(10.dp)
             SelfScoutCard(remember { com.pocketcoach.engine.sim.SelfScout.report(sim) })
         }
-        if (isHc) {
+        // Only when the head coach makes the game's calls: in a watched spring game nobody's chair can change.
+        if (isHc && sim.setup.userBigDecisions) {
             SectionLabel("Who calls the plays in the second half")
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SmallButton(if (off) "You call offense" else "OC calls offense", Modifier.weight(1f), selected = off) { off = !off }
-                SmallButton(if (def) "You call defense" else "DC calls defense", Modifier.weight(1f), selected = def) { def = !def }
+                SmallButton(if (form.off) "You call offense" else "OC calls offense", Modifier.weight(1f), selected = form.off) { form.off = !form.off }
+                SmallButton(if (form.def) "You call defense" else "DC calls defense", Modifier.weight(1f), selected = form.def) { form.def = !form.def }
             }
         }
         SectionLabel(if (scope.size == 2) "Halftime speech" else if (Side.OFFENSE in scope) "Talk to the offense" else "Talk to the defense")
         HalftimeSpeech.entries.forEach { sp ->
-            SmallButton(sp.label, Modifier.fillMaxWidth().padding(vertical = 3.dp), selected = speech == sp) {
-                speech = sp
-                if (sp == HalftimeSpeech.FIX && fix == null) fix = FixTarget.entries.first { it.side in scope }
+            SmallButton(sp.label, Modifier.fillMaxWidth().padding(vertical = 3.dp), selected = form.speech == sp) {
+                form.speech = sp
+                if (sp == HalftimeSpeech.FIX && form.fix == null) form.fix = FixTarget.entries.first { it.side in scope }
             }
         }
-        Text(speech.blurb, style = PcType.small)
-        if (speech == HalftimeSpeech.FIX) {
+        Text(form.speech.blurb, style = PcType.small)
+        if (form.speech == HalftimeSpeech.FIX) {
             Gap(6.dp)
             FixTarget.entries.filter { it.side in scope }.forEach { t ->
-                SmallButton(t.label, Modifier.fillMaxWidth().padding(vertical = 3.dp), selected = fix == t) { fix = t }
+                SmallButton(t.label, Modifier.fillMaxWidth().padding(vertical = 3.dp), selected = form.fix == t) { form.fix = t }
             }
         }
         if (Side.OFFENSE in scope) {
             SectionLabel("Second-half offense style")
-            StyleChips(OffStyle.entries, offStyle, { it.label }) { offStyle = it }
-            Text(offStyle.blurb, style = PcType.small)
+            StyleChips(OffStyle.entries, form.offStyle, { it.label }) { form.offStyle = it }
+            Text(form.offStyle.blurb, style = PcType.small)
         }
         if (Side.DEFENSE in scope) {
             SectionLabel("Second-half defense style")
-            StyleChips(DefStyle.entries, defStyle, { it.label }) { defStyle = it }
-            Text(defStyle.blurb, style = PcType.small)
+            StyleChips(DefStyle.entries, form.defStyle, { it.label }) { form.defStyle = it }
+            Text(form.defStyle.blurb, style = PcType.small)
         }
         Text("Styles steer your staff's calls whenever you aren't calling that side (and on quiet snaps in Key moments).", style = PcType.small)
         SectionLabel("Adjustments (up to 3)")
@@ -1281,7 +1304,7 @@ private fun HalftimeOverlay(
             }
         }
         if (mySides.isNotEmpty()) {
-            SectionLabel("MatchupAdjustment adjustments (up to ${com.pocketcoach.engine.sim.MatchupAdjustment.MAX_PER_SIDE} a side)")
+            SectionLabel("Matchup adjustments (up to ${com.pocketcoach.engine.sim.MatchupAdjustment.MAX_PER_SIDE} a side)")
             val me = sim.team(sim.userSide)
             mySides.forEach { side ->
                 com.pocketcoach.engine.sim.MatchupAdjustment.forSide(side).forEach { m ->
@@ -1295,9 +1318,13 @@ private fun HalftimeOverlay(
         }
         Gap(14.dp)
         BigButton("Start the second half", Modifier.fillMaxWidth(), gold = true) {
-            onApply(off, def, plan.toSet(), matchups.toSet(), HalftimeChoices(speech, fix.takeIf { speech == HalftimeSpeech.FIX }, offStyle, defStyle))
-            val said = sim.userSpeech
-            if (said == null || speech == HalftimeSpeech.NONE) onDone() else result = said.text
+            // Once only: a second tap (or coming back from a pause) never applies the changes again.
+            if (!form.applied) {
+                form.applied = true
+                onApply(form.off, form.def, plan.toSet(), matchups.toSet(), HalftimeChoices(form.speech, form.fix.takeIf { form.speech == HalftimeSpeech.FIX }, form.offStyle, form.defStyle))
+                val said = sim.userSpeech
+                if (said == null || form.speech == HalftimeSpeech.NONE) onDone() else form.result = said.text
+            }
         }
     }
 }

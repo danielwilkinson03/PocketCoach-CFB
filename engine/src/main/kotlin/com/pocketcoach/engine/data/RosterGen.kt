@@ -108,11 +108,27 @@ object RosterGen {
                 val star = if (depth < starters && rng.nextInt(8) == 0) rng.nextInt(3, 8) else 0
                 val t = (talent - drop + star + rng.nextInt(-4, 5)).coerceIn(30, 97)
                 val p = player(nextId++, pos, t, pr.year, pr.st, rng)
+                val fifth = pr.year == ClassYear.SR && packFifthYear(pr.first, pr.last)
                 players += p.copy(firstName = pr.first, lastName = pr.last, height = pr.ht, weight = pr.wt, jersey = pr.no,
-                    fifthYear = pr.year == ClassYear.SR && packFifthYear(pr.first, pr.last))
+                    fifthYear = fifth, potential = packPotential(p, fifth))
             }
         }
         return players
+    }
+
+    /**
+     * Share of a real-roster player's growth room still ahead of him, by class (fifth-year seniors last). The ratings
+     * are made from his place on the depth chart, not his age, so an upperclassman has already used most of his
+     * room: without this every listed junior and senior grew like a freshman, and with most starters coming back
+     * (five seasons to play five) the whole country got better in the first offseason. Rolls no dice, so every
+     * rating comes out exactly as before.
+     */
+    private val PACK_ROOM_LEFT = mapOf(ClassYear.FR to 1.0, ClassYear.SO to 0.5, ClassYear.JR to 0.25, ClassYear.SR to 0.05)
+
+    private fun packPotential(p: Player, fifthYear: Boolean): Int {
+        val share = if (fifthYear) 0.0 else PACK_ROOM_LEFT[p.year] ?: 1.0
+        if (share >= 1.0 || p.potential <= p.overall) return p.potential
+        return p.overall + ((p.potential - p.overall) * share).roundToInt()
     }
 
     /** Is this listed senior already in his fifth season? The free data doesn't say, so a stable share is (by name). */

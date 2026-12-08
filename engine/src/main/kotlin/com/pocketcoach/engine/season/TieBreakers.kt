@@ -126,7 +126,7 @@ object TieBreakers {
     private class Ctx(val c: Career, val rules: ConferenceRules, val confTeams: List<TeamSeason>) {
         val splits = mutableListOf<Standings.Split>()
         val ids = confTeams.map { it.id }.toSet()
-        val confGames = c.schedule.filter { it.played && it.conference && it.homeId in ids && it.awayId in ids && it.label.isEmpty() }
+        val confGames = c.schedule.filter { it.played && it.conference && it.homeId in ids && it.awayId in ids && !Postseason.isPostseasonGame(c, it) }
         val byId = confTeams.associateBy { it.id }
         val power by lazy { SeasonEngine.powerScores(c).associate { it.first.id to it.second } }
 
@@ -227,13 +227,13 @@ object TieBreakers {
             }
             TieStep.CAPPED_MARGIN -> cappedMargin(group)
             TieStep.TOTAL_WINS -> group.associateWith { id ->
-                c.schedule.count { it.played && it.label.isEmpty() && it.week <= c.regularWeeks && it.winnerId() == id }.toDouble()
+                c.schedule.count { it.played && !Postseason.isPostseasonGame(c, it) && it.week <= c.regularWeeks && it.winnerId() == id }.toDouble()
             }
             TieStep.TEAM_RATING, TieStep.COMPUTER_AVG -> group.associateWith { power[it] ?: 0.0 }
             TieStep.CFP_RANK -> rankValues(group, needWin = false)
             TieStep.CFP_RANK_WON_LAST -> rankValues(group, needWin = true)
             TieStep.OVERALL_FBS_PCT -> group.associateWith { id ->
-                val g = c.schedule.filter { it.played && it.label.isEmpty() && it.involves(id) }
+                val g = c.schedule.filter { it.played && !Postseason.isPostseasonGame(c, it) && it.involves(id) }
                 val fbs = g.filter { it.fcsName.isEmpty() && c.ts(it.opponentOf(id)) != null }
                 val fcsWin = if (g.any { (it.fcsName.isNotEmpty() || c.ts(it.opponentOf(id)) == null) && it.winnerId() == id }) 1 else 0
                 val n = fbs.size + fcsWin
@@ -291,7 +291,7 @@ object TieBreakers {
         private fun rankValues(group: List<String>, needWin: Boolean): Map<String, Double>? {
             val v = group.associateWith { id ->
                 val t = byId[id]!!
-                val last = c.schedule.filter { it.played && it.label.isEmpty() && it.week <= c.regularWeeks && it.involves(id) }.maxByOrNull { it.week }
+                val last = c.schedule.filter { it.played && !Postseason.isPostseasonGame(c, it) && it.week <= c.regularWeeks && it.involves(id) }.maxByOrNull { it.week }
                 // The committee's latest ranking once it is out; the poll before that.
                 val rank = Committee.rankOf(c, id) ?: t.rank
                 val ok = rank in 1..25 && (!needWin || last == null || last.winnerId() == id)

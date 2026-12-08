@@ -63,6 +63,10 @@ class FutureState(
     @kotlinx.serialization.Transient
     var real: MutableList<FutureGame>? = null
 
+    /** The conference membership [real] was placed with (not saved): a change in membership places them again. */
+    @kotlinx.serialization.Transient
+    var realKey: String = ""
+
     /** Real and signed games together. */
     fun all(): List<FutureGame> = (real ?: emptyList<FutureGame>()) + games
 }
@@ -186,11 +190,16 @@ object FutureSchedule {
             st.seeded = true
             st.seededFrom = from
         }
-        if (st.real == null) {
+        // Which real games fit depends on who is in which conference (two league mates don't sign a non-conference
+        // game), so they are placed again whenever realignment moves a school: a career that was never reloaded
+        // then has exactly the games a reloaded one has.
+        val key = st.seededFrom.toString() + "|" + c.teams.joinToString(",") { it.id + ":" + c.info(it.id).conference }
+        if (st.real == null || st.realKey != key) {
             // Placed with only the other real games in view, so the result is the same every time.
             val tmp = FutureState().also { it.real = mutableListOf() }
             seedReal(c, tmp, st.seededFrom)
             st.real = tmp.real
+            st.realKey = key
         }
         return st
     }

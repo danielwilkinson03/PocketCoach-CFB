@@ -254,7 +254,8 @@ class RetiredStore(context: Context) {
         // Two coaches retiring from the same world in the same year keep separate entries.
         var id = safe(yb.id)
         var n = 2
-        while (meta(id).exists() && runCatching { book(id).readText() }.getOrNull()?.let { com.pocketcoach.engine.season.Retirement.decode(it).retiredAt } != yb.retiredAt) id = safe(yb.id) + "-" + n++
+        // An unreadable or corrupt yearbook there counts as a different coach: take the next id.
+        while (meta(id).exists() && runCatching { com.pocketcoach.engine.season.Retirement.decode(book(id).readText()).retiredAt }.getOrNull() != yb.retiredAt) id = safe(yb.id) + "-" + n++
         val ok = write(career(id), SaveCodec.encode(c)) &&
             write(book(id), com.pocketcoach.engine.season.Retirement.encode(yb)) &&
             write(meta(id), "${yb.title}\n${yb.summary}\n${yb.retiredAt}\n")

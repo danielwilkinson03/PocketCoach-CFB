@@ -200,6 +200,15 @@ fun OffseasonScreen(vm: AppViewModel) {
             val n = c.positionMoves.count { it.season == c.season }
             SmallButton("Position changes" + if (n > 0) " ($n this offseason)" else "", Modifier.fillMaxWidth().padding(horizontal = 10.dp)) { vm.go(Screen.Positions()) }
         }
+        if (c.offseasonStep != OffseasonStep.PORTAL_KEEP && c.offseasonStep != OffseasonStep.NONE) {
+            // The first step shows these as big buttons; later steps keep a short row of the same links.
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                SmallButton("Coaching staff") { vm.go(Screen.Staff) }
+                SmallButton("Facilities") { vm.go(Screen.Facilities) }
+                SmallButton("Athletic director" + if (c.role == Role.HC && c.ad?.meeting != null) " (wants to meet)" else "", selected = c.role == Role.HC && c.ad?.meeting != null) { vm.go(Screen.AthleticDirector) }
+                if (com.pocketcoach.engine.season.FutureSchedule.available()) SmallButton("Future schedules") { vm.go(Screen.FutureSchedule) }
+            }
+        }
         when (c.offseasonStep) {
             OffseasonStep.PORTAL_KEEP -> KeepStep(vm, c)
             OffseasonStep.PORTAL -> PortalStep(vm, c)
@@ -225,13 +234,14 @@ private fun androidx.compose.foundation.layout.ColumnScope.KeepStep(vm: AppViewM
             SectionLabel("Retirement")
             RetirementCard(vm, c)
         }
-        if (c.role == Role.HC) {
-            Gap()
-            BigButton("Coaching staff", Modifier.fillMaxWidth(), sub = staffLine(c)) { vm.go(Screen.Staff) }
-            Gap(6.dp)
-            BigButton("Facilities", Modifier.fillMaxWidth(), sub = facilitiesLine(c)) { vm.go(Screen.Facilities) }
-            Gap(6.dp)
-            BigButton("Athletic director", Modifier.fillMaxWidth(), sub = adLine(c) + if (c.ad?.meeting != null) " · wants to meet" else "") { vm.go(Screen.AthleticDirector) }
+        // The same front-office pages the Career tab opens in season (each page itself limits what a coordinator can change).
+        Gap()
+        BigButton("Coaching staff", Modifier.fillMaxWidth(), sub = staffLine(c)) { vm.go(Screen.Staff) }
+        Gap(6.dp)
+        BigButton("Facilities", Modifier.fillMaxWidth(), sub = facilitiesLine(c)) { vm.go(Screen.Facilities) }
+        Gap(6.dp)
+        BigButton("Athletic director", Modifier.fillMaxWidth(), sub = adLine(c) + if (c.role == Role.HC && c.ad?.meeting != null) " · wants to meet" else "") { vm.go(Screen.AthleticDirector) }
+        if (com.pocketcoach.engine.season.FutureSchedule.available()) {
             Gap(6.dp)
             BigButton("Future schedules", Modifier.fillMaxWidth(), sub = futureScheduleLine(c)) { vm.go(Screen.FutureSchedule) }
         }
@@ -303,7 +313,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.PortalStep(vm: AppVie
     }
     Box(Modifier.padding(14.dp)) {
         BigButton(if (st.portalStage == PortalStage.OPEN && st.portalRound < 3) "Next portal day" else "Close the portal", Modifier.fillMaxWidth(), gold = true) {
-            if (st.portalStage == PortalStage.OPEN && st.portalRound < 3) vm.guarded { vm.update { if (st.staffHandlesRecruiting) SeasonEngine.portalStaffWork(it); Recruiting.portalNextRound(it).forEach { line -> it.news.add(0, line) } } }
+            if (st.portalStage == PortalStage.OPEN && st.portalRound < 3) vm.portalNextDay()
             else vm.offseasonNext()
         }
     }
@@ -333,10 +343,7 @@ private fun androidx.compose.foundation.layout.ColumnScope.SigningStep(vm: AppVi
         mine.forEach { p -> ProspectRow(c, p) { vm.go(Screen.Prospect(p.id, Screen.Offseason)) }; Gap(4.dp) }
     }
     Box(Modifier.padding(14.dp)) {
-        BigButton("Watch the Signing Day show", Modifier.fillMaxWidth(), gold = true) {
-            vm.update { Recruiting.signingDay(it) }
-            vm.markAction()
-        }
+        BigButton("Watch the Signing Day show", Modifier.fillMaxWidth(), gold = true) { vm.watchSigningDay() }
     }
 }
 

@@ -8,5 +8,7 @@ captures/
 .kotlin/
 *.keystore
 *.jks
+*.p12
+*.pfx
 __pycache__/
 tools/audio/raw/

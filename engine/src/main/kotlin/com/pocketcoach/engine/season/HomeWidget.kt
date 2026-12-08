@@ -90,6 +90,7 @@ object HomeWidget {
             }
             c.offseasonStep != OffseasonStep.NONE -> put(WidgetStat.NEXT_GAME, "Offseason", c.offseasonStep.label)
             c.phase == SeasonPhase.POSTSEASON || c.phase == SeasonPhase.CONF_CHAMP -> put(WidgetStat.NEXT_GAME, "Season over", "")
+            c.phase == SeasonPhase.REVIEW -> put(WidgetStat.NEXT_GAME, "Season complete", "Season review")
             else -> put(WidgetStat.NEXT_GAME, "Open week", "")
         }
 

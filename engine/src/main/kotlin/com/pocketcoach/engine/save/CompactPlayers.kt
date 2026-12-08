@@ -26,9 +26,41 @@ object CompactPlayers : KSerializer<List<Player>> {
     /** The lines, gzipped and base64-encoded into one string (about a third the size of the plain lines). */
     override fun serialize(encoder: Encoder, value: List<Player>) {
         if (value.isEmpty()) { encoder.encodeString(""); return }
+        encoder.encodeString(pack(value.joinToString("\n", transform = ::encode)))
+    }
+
+    /**
+     * The app saves the whole career after every tap and snap, but most computer rosters have not changed since the
+     * last save. Building the plain lines is cheap; gzipping them is not, so the packed form of each recent roster text
+     * is kept here (in memory only, never saved), keyed by the exact text. A roster that changed in any way gives a
+     * different text and is packed afresh, so a save can never carry stale players, and the bytes written are exactly
+     * what packing the text gives. Least recently used entries are dropped past [CACHE_MAX] (about 136 programs, each
+     * with a roster and a signing class, plus room for the ones that changed since).
+     */
+    private const val CACHE_MAX = 400
+    private val packed = object : LinkedHashMap<String, String>(512, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, String>?): Boolean = size > CACHE_MAX
+    }
+
+    /** Off only in tests that compare against packing every roster afresh. */
+    @Volatile internal var cacheEnabled: Boolean = true
+    /** Rosters served from the cache since the last [clearCache] (for tests). */
+    @Volatile internal var cacheHits: Int = 0
+        private set
+
+    internal fun clearCache() { synchronized(packed) { packed.clear(); cacheHits = 0 } }
+
+    internal fun cacheSize(): Int = synchronized(packed) { packed.size }
+
+    /** The roster text gzipped and base64-encoded, from the cache when this exact text was packed recently. */
+    internal fun pack(text: String): String {
+        val useCache = cacheEnabled
+        if (useCache) synchronized(packed) { packed[text]?.let { cacheHits++; return it } }
         val bytes = java.io.ByteArrayOutputStream()
-        java.util.zip.GZIPOutputStream(bytes).use { it.write(value.joinToString("\n", transform = ::encode).toByteArray(Charsets.UTF_8)) }
-        encoder.encodeString(java.util.Base64.getEncoder().encodeToString(bytes.toByteArray()))
+        java.util.zip.GZIPOutputStream(bytes).use { it.write(text.toByteArray(Charsets.UTF_8)) }
+        val out = java.util.Base64.getEncoder().encodeToString(bytes.toByteArray())
+        if (useCache) synchronized(packed) { packed[text] = out }
+        return out
     }
 
     override fun deserialize(decoder: Decoder): List<Player> {

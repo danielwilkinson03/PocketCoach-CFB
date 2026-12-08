@@ -318,9 +318,10 @@ object NationalStats {
 
     internal fun offense(rng: Random, t: GameTeam, pts: Int, add: (Player, Stat, Int) -> Unit): OffBox {
         val qb = t.qb
-        val rbs = t.starters(Position.RB, 2)
+        // A team with no healthy back hands it to the quarterback; no tight end just means no tight end catches.
+        val rbs = t.starters(Position.RB, 2).ifEmpty { listOf(qb) }
         val wrs = t.wrs
-        val te = t.tes.first()
+        val te = t.tes.firstOrNull()
         val tds = (pts * 0.82 / 7).roundToInt().coerceAtLeast(if (pts >= 6) 1 else 0)
         // Real FBS 2024 per team game: 387 yards (227 passing on 31 throws, 62% complete, 7.4 a throw; 36 carries) for 28 points.
         val total = (190 + pts * 7.0 + gauss(rng) * 45).coerceAtLeast(110.0)
@@ -373,7 +374,7 @@ object NationalStats {
         return OffBox(att, carries, ints)
     }
 
-    private fun defense(rng: Random, d: GameTeam, opp: GameTeam?, box: OffBox, add: (Player, Stat, Int) -> Unit) {
+    internal fun defense(rng: Random, d: GameTeam, opp: GameTeam?, box: OffBox, add: (Player, Stat, Int) -> Unit) {
         val plays = box.passAtt + box.rushAtt
         val tackleW = buildList<Pair<Player?, Double>> {
             d.dl.forEachIndexed { i, p -> add(p to 0.05 * (1 - i * 0.12)) }
@@ -386,7 +387,7 @@ object NationalStats {
         val rushers = d.dl.map { it.ratings.passRush }.average()
         val sacks = poisson(rng, (2.1 + (rushers - oppOl) / 14.0).coerceIn(0.5, 4.5))
         splitEvents(rng, sacks, d.dl.mapIndexed { i, p -> p as Player? to (p.ratings.passRush / 70.0).let { it * it } * (1 - i * 0.12) } +
-            d.lbs.map { it as Player? to 0.35 } + listOf(d.safeties.first() as Player? to 0.1)) {
+            d.lbs.map { it as Player? to 0.35 } + listOf<Pair<Player?, Double>>(d.safeties.firstOrNull() to 0.1)) {
             add(it, Stat.SACKS, 1); add(it, Stat.TACKLES, 1)
         }
         splitEvents(rng, box.ints, d.cbs.take(2).map { it as Player? to it.ratings.ballSkills / 60.0 } +

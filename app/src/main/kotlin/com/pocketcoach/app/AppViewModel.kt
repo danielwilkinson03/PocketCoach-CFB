@@ -117,6 +117,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     companion object {
         /** Taps on a slow button this soon after a slow action finished are dropped (see [guarded]). */
         const val SLOW_ACTION_GAP_MS = 600L
+        /** A game in progress is written to disk at least every this many inputs (see [recordGame]). */
+        const val GAME_SAVE_EVERY = 4
+        /** Longest wait for key-call grading once the player taps Continue after a game. */
+        const val KEY_CALL_WAIT_S = 20L
     }
 
     val store = SaveStore(app)
@@ -461,6 +465,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     override fun onCleared() {
         // A background simulation still running is left to finish; its result is never half-saved (saves only
         // happen on the main thread once it is done), so the last complete save stays on disk.
+        saveGameNow()
         store.flush()
         announcer.shutdown()
         simWorker.shutdown()
@@ -494,50 +499,66 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val c = career ?: return
         block(c)
         version++
+        // The whole career is saved, so any game inputs waiting for a save (see recordGame) go with it.
+        unsavedGameInputs = 0
         store.save(slot, c)
         slots = store.slots()
     }
 
-    /** Open a save slot. A game left in progress picks up exactly where it was. */
-    fun continueCareer(s: Int = slot) {
-        val c = (if (s == slot) career else null) ?: store.load(s)
-        if (c == null) {
-            loadError = "Slot $s: " + (store.loadProblem(s) ?: "This save couldn't be found.")
-            return
-        }
-        loadError = null
-        if (c.retired != null) {
-            // Retired but never moved (the app closed mid-move): move it now.
-            retiredStore.add(c)?.let { id -> store.delete(s); slots = store.slots(); retired = retiredStore.list(); showYearbook(id) }
-            return
-        }
-        slot = s
-        store.lastSlot = s
-        career = c
-        com.pocketcoach.engine.season.Atmosphere.announce(c)
-        version++
-        springGame = false
-        SpringGame.resume(c)?.let { spring ->
-            exhibition = null
-            springGame = true
-            game = spring
-            if (!spring.isOver) sound.gameStart(true)
-            screen = if (spring.isOver) Screen.PostGame else Screen.Game
-            return
-        }
-        val resumed = SeasonEngine.resumeLiveGame(c)
-        if (resumed != null) {
-            exhibition = null
-            game = resumed
-            if (!resumed.isOver) startSound(resumed, c.userGameThisWeek()?.homeId == c.userTeamId && !resumed.setup.neutralSite)
-            screen = if (resumed.isOver) Screen.PostGame else Screen.Game
-            return
-        }
-        screen = when (c.phase) {
-            SeasonPhase.REVIEW -> Screen.Review
-            SeasonPhase.OFFSEASON -> Screen.Offseason
-            else -> Screen.Hub()
-        }
+    /**
+     * Open a save slot. A game left in progress picks up exactly where it was. Reading the save and replaying a
+     * game in progress can take a moment, so it runs in the background behind the "Simulating..." screen.
+     */
+    fun continueCareer(s: Int = slot) = guarded {
+        var loaded: Career? = if (s == slot) career else null
+        var spring: GameSim? = null
+        var resumed: GameSim? = null
+        runSlow("Opening your save", work = {
+            val c = loaded ?: store.load(s)
+            loaded = c
+            if (c != null && c.retired == null) {
+                com.pocketcoach.engine.season.Atmosphere.announce(c)
+                spring = SpringGame.resume(c)
+                if (spring == null) resumed = SeasonEngine.resumeLiveGame(c)
+            }
+        }, then = {
+            val c = loaded
+            if (c == null) {
+                loadError = "Slot $s: " + (store.loadProblem(s) ?: "This save couldn't be found.")
+                return@runSlow
+            }
+            loadError = null
+            if (c.retired != null) {
+                // Retired but never moved (the app closed mid-move): move it now.
+                retiredStore.add(c)?.let { id -> store.delete(s); slots = store.slots(); retired = retiredStore.list(); showYearbook(id) }
+                return@runSlow
+            }
+            slot = s
+            store.lastSlot = s
+            career = c
+            version++
+            springGame = false
+            spring?.let { sg ->
+                exhibition = null
+                springGame = true
+                game = sg
+                if (!sg.isOver) sound.gameStart(true)
+                screen = if (sg.isOver) Screen.PostGame else Screen.Game
+                return@runSlow
+            }
+            resumed?.let { g ->
+                exhibition = null
+                game = g
+                if (!g.isOver) startSound(g, c.userGameThisWeek()?.homeId == c.userTeamId && !g.setup.neutralSite)
+                screen = if (g.isOver) Screen.PostGame else Screen.Game
+                return@runSlow
+            }
+            screen = when (c.phase) {
+                SeasonPhase.REVIEW -> Screen.Review
+                SeasonPhase.OFFSEASON -> Screen.Offseason
+                else -> Screen.Hub()
+            }
+        })
     }
 
     /** Slot chosen on the title screen for the next new career. */
@@ -550,17 +571,23 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         go(Screen.NewCareer)
     }
 
-    fun startCareer(mode: CareerMode, teamId: String, role: Role, difficulty: Difficulty) {
+    /** Build a new career in the background (a second tap is dropped by [guarded] and [runSlow]). */
+    fun startCareer(mode: CareerMode, teamId: String, role: Role, difficulty: Difficulty) = guarded {
+        if (screen != Screen.NewCareer) return@guarded
         val seed = System.currentTimeMillis()
-        val c = SeasonEngine.newCareer(pack, mode, teamId, role, difficulty, seed)
-        slot = newCareerSlot
-        store.lastSlot = slot
-        career = c
-        game = null
-        store.save(slot, c)
-        slots = store.slots()
-        version++
-        screen = Screen.Hub()
+        val p = pack
+        var built: Career? = null
+        runSlow("Building your career", work = { built = SeasonEngine.newCareer(p, mode, teamId, role, difficulty, seed) }, then = {
+            val c = built ?: return@runSlow
+            slot = newCareerSlot
+            store.lastSlot = slot
+            career = c
+            game = null
+            store.save(slot, c)
+            slots = store.slots()
+            version++
+            screen = Screen.Hub()
+        })
     }
 
     fun deleteSlot(s: Int) {
@@ -647,7 +674,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         springGame = false
         val sim = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense, uniform)
         game = sim
-        recordGame()
+        recordGame(force = true)
         startSound(sim, c.userGameThisWeek()?.homeId == c.userTeamId && !sim.setup.neutralSite)
         screen = Screen.Game
     }
@@ -681,7 +708,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val sim = SpringGame.start(c, if (watch) PlayMode.FULL else mode, off, def)
         game = sim
         springGame = true
-        recordGame()
+        recordGame(force = true)
         sound.gameStart(true)
         screen = Screen.Game
     }
@@ -704,28 +731,55 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         screen = Screen.Offseason
     }
 
-    /** Save the game in progress (its inputs) so closing the app mid-game loses nothing. */
-    fun recordGame() {
+    /**
+     * Save the game in progress (its inputs). The inputs go into the career at once, but encoding the whole career
+     * (megabytes, a noticeable stutter) happens only every [GAME_SAVE_EVERY] inputs, and always when the game is
+     * paused, the app leaves the screen ([saveGameNow] from MainActivity's onPause/onStop) or the game ends, so at
+     * most a few snaps can be lost if the phone kills the app without warning. The encode stays on the main thread
+     * on purpose: the career is a mutable object only ever changed there, so reading it on another thread could
+     * write a torn save. [force] saves right away (a game starting, a challenge rebuilding the game).
+     */
+    fun recordGame(force: Boolean = false) {
         val sim = game ?: return
-        if (springGame) { update { SpringGame.record(it, sim) }; return }
-        exhibition?.let { cfg ->
+        exhibition?.takeIf { !springGame }?.let { cfg ->
             exSave.live = ExhibitionLive(cfg, sim.actions.toMutableList())
             exStore.save(exSave)
             return
         }
-        update { SeasonEngine.recordLiveGame(it, sim) }
+        val c = career ?: return
+        if (springGame) SpringGame.record(c, sim) else SeasonEngine.recordLiveGame(c, sim)
+        version++
+        unsavedGameInputs++
+        if (force || unsavedGameInputs >= GAME_SAVE_EVERY) saveGameNow()
+    }
+
+    /** Game inputs recorded in the career but not yet saved (see [recordGame]). */
+    private var unsavedGameInputs = 0
+
+    /**
+     * Save the career now if game inputs are waiting. Main thread only, and never while a background simulation runs
+     * (the career is being changed on that thread then; its own save follows when it finishes).
+     */
+    fun saveGameNow() {
+        if (unsavedGameInputs == 0 || busyLabel != null) return
+        val c = career ?: return
+        unsavedGameInputs = 0
+        store.save(slot, c)
+        slots = store.slots()
     }
 
     /** Swap in the game rebuilt with a coach's challenge ([GameSim.challenge]) and save it. */
     fun replaceGame(g: GameSim) {
         game = g
-        recordGame()
+        recordGame(force = true)
     }
 
     fun simRestOfGame() = guarded {
         val sim = game ?: return@guarded
+        // Inputs not saved yet go to disk before the career is handed to the background thread.
+        saveGameNow()
         runSlow("Simulating the rest of the game", work = { sim.simToEnd() }, then = {
-            recordGame()
+            recordGame(force = true)
             screen = Screen.PostGame
         })
     }
@@ -742,8 +796,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         private set
     private var keyCallSim: GameSim? = null
     private var keyCallJob: java.util.concurrent.Future<List<com.pocketcoach.engine.season.KeyCallGrade>>? = null
+    /** The grading thread, so a player waiting on the grades (Continue tapped) can raise its priority. */
+    @Volatile private var gradeThread: Thread? = null
     private val gradeWorker = java.util.concurrent.Executors.newSingleThreadExecutor { r ->
-        Thread(r, "grade-worker").apply { isDaemon = true; priority = Thread.MIN_PRIORITY }
+        Thread(r, "grade-worker").apply { isDaemon = true; priority = Thread.MIN_PRIORITY }.also { gradeThread = it }
     }
 
     /** Start grading the finished game's key calls (once per game). The game is over, so it is only read. */
@@ -768,7 +824,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun gradedKeyCalls(sim: GameSim): List<com.pocketcoach.engine.season.KeyCallGrade> {
         val job = keyCallJob
         if (keyCallSim !== sim || job == null) return emptyList()
-        return runCatching { job.get() }.getOrDefault(emptyList())
+        // The player is now waiting on these: grade at normal priority, and never hold the week up for long
+        // (past the limit the game is saved without key-call grades rather than sitting on "Simulating...").
+        val t = gradeThread
+        runCatching { t?.priority = Thread.NORM_PRIORITY }
+        return try {
+            runCatching { job.get(KEY_CALL_WAIT_S, java.util.concurrent.TimeUnit.SECONDS) }.getOrDefault(emptyList())
+        } finally {
+            runCatching { t?.priority = Thread.MIN_PRIORITY }
+        }
     }
 
     private fun clearKeyCalls() {
@@ -784,6 +848,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (springGame) { finishSpringGame(); return }
         val c = career ?: return
         sound.stop()
+        saveGameNow()
         // Finishing the game plays out the rest of the week (every other game, rankings, news): in the background.
         runSlow("Simulating the rest of week ${c.week}", work = {
             SeasonEngine.finishUserGame(c, sim, gradedKeyCalls(sim))
@@ -890,6 +955,27 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         runSlow("Simulating the offseason", work = { SeasonEngine.advanceOffseason(c, springFocus) }, then = {
             savedAfterSlow()
             screen = if (c.phase == SeasonPhase.REGULAR) Screen.Hub() else Screen.Offseason
+        })
+    }
+
+    /** Offseason: the next day of the portal window (staff work first if they handle recruiting). */
+    fun portalNextDay() = guarded {
+        val c = career ?: return@guarded
+        runSlow("Simulating a portal day", work = {
+            if (com.pocketcoach.engine.season.Recruiting.state(c).staffHandlesRecruiting) SeasonEngine.portalStaffWork(c)
+            com.pocketcoach.engine.season.Recruiting.portalNextRound(c).forEach { line -> c.news.add(0, line) }
+        }, then = {
+            savedAfterSlow()
+            screen = Screen.Offseason
+        })
+    }
+
+    /** Offseason: National Signing Day for the whole country, then its show. */
+    fun watchSigningDay() = guarded {
+        val c = career ?: return@guarded
+        runSlow("Simulating Signing Day", work = { com.pocketcoach.engine.season.Recruiting.signingDay(c) }, then = {
+            savedAfterSlow()
+            screen = Screen.Offseason
         })
     }
 

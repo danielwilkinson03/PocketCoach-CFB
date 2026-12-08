@@ -135,7 +135,8 @@ object SpringGame {
             fun fill(mine: MutableList<Int>, other: List<Int>) {
                 val have = players.filter { it.position == pos && it.id in mine }.size
                 if (have >= need) return
-                players.filter { it.position == pos && it.id in other }.sortedByDescending { it.overall }.take(need - have).forEach { mine += it.id }
+                // Only players not already on this squad (a player lent the other way must not come back twice).
+                players.filter { it.position == pos && it.id in other && it.id !in mine }.sortedByDescending { it.overall }.take(need - have).forEach { mine += it.id }
             }
             fill(a, b.toList()); fill(b, a.toList())
         }
@@ -225,14 +226,15 @@ object SpringGame {
         fun squad(ids: List<Int>, other: List<Int>, first: Boolean): GameTeam {
             val otherSet = other.toSet()
             // A player on both squads plays for the second one under a separate id, so his stats stay apart.
-            val players = ids.mapNotNull { byId[it] }.map { p ->
+            // Each player once per squad (older saves may list one twice).
+            val players = ids.distinct().mapNotNull { byId[it] }.map { p ->
                 val fresh = p.copy(energy = 100, injuryWeeks = 0)
                 if (!first && p.id in otherSet) fresh.copy(id = p.id + CLONE) else fresh
             }.toMutableList()
             // A position too thin for both squads gets walk-ons (they never join the real roster).
             val rng = Random(s.seed + if (first) 501 else 502)
             for (pos in Position.entries) {
-                val have = players.count { it.position == pos }
+                val have = players.filter { it.position == pos }.distinctBy { it.id }.size
                 for (k in have until max(1, RosterGen.startersAt(pos))) {
                     val talent = (RosterGen.starterTalent(c.userSeason.prestige) - 20).coerceIn(35, 75)
                     players += RosterGen.recruit(WALK_ON + (if (first) 0 else 1000) + pos.ordinal * 10 + k, pos, talent, info.state, rng)
@@ -310,6 +312,20 @@ object SpringGame {
         val sim = GameSim(setup(c, s, PlayMode.QUICK_SIM, false, false))
         sim.simToEnd()
         finish(c, sim, staffRan = true)
+    }
+
+    /**
+     * No spring game this year (the staff's game could not be played): spring ends with no result, the battles stay
+     * undecided and the depth chart is left as it is, so the offseason can always go on.
+     */
+    fun callOff(c: Career) {
+        val s = c.spring?.takeIf { it.season == c.season && !it.played } ?: return
+        s.live = null
+        s.played = true
+        s.staffRan = true
+        s.battles.clear()
+        s.standouts.clear()
+        c.news.add(0, "Spring game: called off. The staff keep the depth chart as it is.")
     }
 
     /** Settle the battles from a finished spring game and write the story. */

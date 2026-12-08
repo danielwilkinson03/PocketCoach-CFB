@@ -37,7 +37,9 @@ class YearbookGame(
     val won get() = us > them
     val score get() = "${if (won) "W" else "L"} $us-$them"
     val where get() = if (neutral) "vs" else if (home) "vs" else "at"
-    val bowl get() = label.isNotEmpty() && !label.startsWith("Playoff") && !label.endsWith("Championship")
+    // Bowls are only played in the postseason weeks (week 14 or later with any regular season length);
+    // labelled September games (Aflac Kickoff...) are not bowls. See [Postseason.isBowlGame].
+    val bowl get() = week >= Schedule.REGULAR_WEEKS_GENERATED + 2 && label.isNotEmpty() && !label.startsWith("Playoff") && !label.endsWith("Championship")
     val confTitleGame get() = label.endsWith("Championship") && label != "National Championship"
 }
 

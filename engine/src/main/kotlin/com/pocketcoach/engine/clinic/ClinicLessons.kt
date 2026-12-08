@@ -29,11 +29,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-<<<<<<< HEAD
-            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, bowlSeason, rulesCommittee, eligibility, nflDraft, honors, retirement,
-=======
-            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, coachProfile, retirement,
->>>>>>> origin/main
+            week, captains, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, bowlSeason, rulesCommittee, eligibility, nflDraft, honors, coachProfile, retirement,
         )
     }
 
@@ -2490,7 +2486,6 @@ object ClinicLessons {
         ),
     )
 
-<<<<<<< HEAD
     private val bowlSeason = ClinicLesson(
         id = "bowl_season", chapter = ClinicChapter.PROGRAM, title = "Bowl season",
         summary = "Opt-outs, bowl practices and the bowl trip.",
@@ -2514,7 +2509,17 @@ object ClinicLessons {
                 listOf(
                     "Bowls and neutral-site playoff games mean a trip. Curfew, team outings and media-day trash talk show up in the locker room. A loose curfew lifts the mood but someone may miss it, and sending him home means he misses the game.",
                 ),
-=======
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Who is hardest to talk into playing a non-playoff bowl?",
+                listOf("A projected first-rounder", "A projected 6th-rounder", "A sophomore"), 0,
+                "First-round talents have the most to lose from an injury, so most sit out. Late-round players usually play to help their stock.",
+            ),
+        ),
+    )
+
     private val coachProfile = ClinicLesson(
         id = "coach_profile", chapter = ClinicChapter.PROGRAM, title = "Your coach profile",
         summary = "Your whole career record, cut every way, and the players you produced.",
@@ -2537,20 +2542,13 @@ object ClinicLessons {
                     "Opponents" to "Your record, current streak and last result against every team you've faced.",
                     "Produced" to "Your coaching tree, plus Heisman winners, All-Americans, draft picks, Pro Bowls and Super Bowl rings from your players.",
                 )),
->>>>>>> origin/main
             ),
         ),
         quiz = listOf(
             ClinicQuestion(
-<<<<<<< HEAD
-                "Who is hardest to talk into playing a non-playoff bowl?",
-                listOf("A projected first-rounder", "A projected 6th-rounder", "A sophomore"), 0,
-                "First-round talents have the most to lose from an injury, so most sit out. Late-round players usually play to help their stock.",
-=======
                 "You beat the No. 4 team, and they finish the year unranked. How does your profile count it?",
                 listOf("As a win over an unranked team", "As a top-5 win", "It isn't counted"), 1,
                 "The profile uses each team's ranking going into the game.",
->>>>>>> origin/main
             ),
         ),
     )

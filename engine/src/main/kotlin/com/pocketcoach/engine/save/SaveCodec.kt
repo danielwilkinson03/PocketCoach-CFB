@@ -104,13 +104,11 @@ object SaveCodec {
         // 29 -> 30: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
         // data pack are placed from the data pack each time the save is opened (not stored) (seasons after the one being played).
         { it },
-<<<<<<< HEAD
-        // 30 -> 31: bowl season (opt-outs, bowl practices, bowl trip). "bowl" starts empty and is set up on the next
-        // selection day; a save made during bowl week plays that bowl as before (nobody opts out).
-=======
         // 30 -> 31: coach profile game log ("coachLog"). The log
         // starts empty and fills in the season in progress the first time it's used; older seasons keep their totals.
->>>>>>> origin/main
+        { it },
+        // 31 -> 32: bowl season (opt-outs, bowl practices, bowl trip). "bowl" starts empty and is set up on the next
+        // selection day; a save made during bowl week plays that bowl as before (nobody opts out).
         { it },
     )
 

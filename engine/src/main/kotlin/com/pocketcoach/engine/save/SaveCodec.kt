@@ -93,7 +93,9 @@ object SaveCodec {
         // 24 -> 25: discipline, suspensions and academics. New player fields (suspendedGames, academicHold, gpa)
         // default to none; GPAs are filled in from each player's hidden aptitude when the save loads.
         { it },
-        // 25 -> 26: position coaches (Career.positionCoaches, positionPool). Empty in old saves; [decode] hires a
+        // 25 -> 26: team captains ("captains"). Starts empty; the team holds its vote when the save loads.
+        { it },
+        // 26 -> 27: position coaches (Career.positionCoaches, positionPool). Empty in old saves; [decode] hires a
         // staff that fits the budget, so the game keeps going with a typical staff.
         { it },
     )
@@ -124,10 +126,12 @@ object SaveCodec {
             version++
             obj = JsonObject(obj + ("saveVersion" to JsonPrimitive(version)))
         }
-        // Players from saves before version 25 (and anyone new) get their GPA from their hidden aptitude.
+        // Players from saves before version 25 (and anyone new) get their GPA from their hidden aptitude, and saves
+        // from before captains hold their vote now, so screens only ever read them.
         return json.decodeFromJsonElement(Career.serializer(), obj).also {
             com.pocketcoach.engine.season.Discipline.ensure(it)
             if (it.positionCoaches.isEmpty()) PositionCoaches.ensure(it)
+            if (it.roster.isNotEmpty()) com.pocketcoach.engine.season.Captains.state(it)
         }
     }
 }

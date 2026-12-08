@@ -170,8 +170,30 @@ class Prospect(
     fun topSchools(n: Int = 3): List<Pair<String, Int>> = interest.entries.sortedByDescending { it.value }.take(n).map { it.key to it.value }
 }
 
+/**
+ * A named donor to the NIL collective. Once pitched he stays on board year after year (see [Boosters]): each season
+ * he names one wish, and meeting it or missing it moves his [mood], his yearly gift and the hot seat.
+ */
 @Serializable
-class Booster(val name: String, val business: String, var yearlyK: Int, val wish: BoosterWish, var wishMet: Boolean = false, var pitched: Boolean = false, val proId: Int = 0)
+class Booster(
+    val name: String,
+    val business: String,
+    var yearlyK: Int,
+    var wish: BoosterWish,
+    var wishMet: Boolean = false,
+    var pitched: Boolean = false,
+    val proId: Int = 0,
+    /** 0..100: how happy he is with the program. Below [Boosters.WALK_AWAY] after a missed wish, he pulls his money. */
+    var mood: Int = 55,
+    /** This season's wish: null until it is decided, then met (true) or missed (false). */
+    var wishResult: Boolean? = null,
+    /** Team id the wish is about (the rival for [BoosterWish.BEAT_RIVAL]). */
+    var target: String = "",
+    /** He pulled his money after a missed wish. Winning him back costs more hours. */
+    var walkedAway: Boolean = false,
+    /** Seasons he has given to the collective. */
+    var yearsGiving: Int = 0,
+)
 
 @Serializable
 enum class BoosterWish(val label: String) {
@@ -180,6 +202,10 @@ enum class BoosterWish(val label: String) {
     BEAT_RIVAL("Beat our rival"),
     NINE_WINS("Win at least nine games"),
     TOP_25_CLASS("Sign a top-25 class"),
+    BOWL_GAME("Get bowl eligible (six wins)"),
+    WIN_CONFERENCE("Win the conference title"),
+    TOP_50_CLASS("Sign a top-50 class"),
+    FOUR_STARS("Sign three four-star recruits"),
 }
 
 /** One NIL contract on the books: $K per year from [startSeason] for [years] seasons. */
@@ -224,6 +250,8 @@ class RecruitingState(
     var fifthYearsDecided: Boolean = false,
     /** Save v23: this cycle's junior college and international prospects have been added. */
     var extrasAdded: Boolean = false,
+    /** Booster bonuses won after signing day, added to next cycle's pool ($K). */
+    var bonusNextK: Int = 0,
 )
 
 /**
@@ -268,8 +296,15 @@ object Recruiting {
         val st = RecruitingState(season = c.season, hoursPerWeek = if (c.role == Role.HC) 50 else 25)
         st.hoursLeft = st.hoursPerWeek
         st.nilPoolK = nilPool(c)
-        st.boosters += boosters(info.school, rng, c)
-        st.boosters += Pros.alumniBoosters(c, (c.userTeam.nilBudget.takeIf { it > 0 } ?: 3.0) * 1000 * 0.04, rng)
+        val fresh = boosters(info.school, rng, c)
+        val alumni = Pros.alumniBoosters(c, (c.userTeam.nilBudget.takeIf { it > 0 } ?: 3.0) * 1000 * 0.04, rng)
+        // The same boosters stay with the program from year to year (a new school's list starts empty).
+        val previous = c.recruiting?.takeIf { it.season < c.season }
+        val kept = previous?.boosters.orEmpty()
+        st.boosters += kept.ifEmpty { fresh }
+        st.boosters += alumni.filter { a -> st.boosters.none { it.proId == a.proId || it.name == a.name } }
+        st.nilPoolK += previous?.bonusNextK ?: 0
+        Boosters.newSeasonWishes(c, st)
         // Old deals carry over from the previous cycle.
         c.recruiting?.deals?.filter { it.covers(c.season) || it.startSeason > c.season }?.let { st.deals += it }
         generatePool(c, st, rng)
@@ -827,12 +862,16 @@ object Recruiting {
 
     fun removeFromBoard(c: Career, p: Prospect) { state(c).board.remove(p.id) }
 
+    fun pitchHours(b: Booster) = if (b.walkedAway) 10 else 5
+
     fun pitchBooster(c: Career, b: Booster): String {
         val st = state(c)
         if (b.pitched) return "Already on board"
-        if (st.hoursLeft < 5) return "Not enough hours"
-        st.hoursLeft -= 5
+        val hours = pitchHours(b)
+        if (st.hoursLeft < hours) return "Not enough hours"
+        st.hoursLeft -= hours
         b.pitched = true
+        if (b.walkedAway) { b.walkedAway = false; b.mood = 40 }
         Pros.markReturned(c, b.proId, "Donor to the ${c.userTeam.abbr} NIL collective (${c.season})")
         return "${b.name} adds ${money(b.yearlyK)} a year to the NIL pool."
     }

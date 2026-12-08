@@ -273,7 +273,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Team-branded fields**: home team's colors and name in the end zones, its logo at midfield, college hash marks, and the famous colored turf at Boise State and Coastal Carolina.
 - **Multiple save files**: 5 slots on the title screen. The 0.1 save moves into slot 1 automatically.
 - **Recruiting**: weekly hours, a 420-prospect national pool with hidden ratings until scouted, 2-3 motives per recruit with your school's grade on each, calls, scouting, offers, official visits (better on home game weekends), commitments and flips, rival schools recruiting, summer commitments, early signing period (title game week) and National Signing Day. Each class also has about 30 junior college transfers (ready now, their JUCO seasons count toward the five), 8 Australian punters and 10 other international prospects (raw, wider scouting ranges), with JUCO and International filters (save version 25). Staff use any hours you leave (can be turned off). OC/DC recruit their side with fewer hours and need head coach approval for offers.
-- **NIL**: yearly NIL pool from the school's budget, multi-year deals, rival bids, boosters to pitch, raise requests from your own breakout players, "let staff set NIL" with a per-player limit.
+- **NIL**: yearly NIL pool from the school's budget, multi-year deals, rival bids, boosters to pitch (they stay year to year, and their yearly wishes are judged: bonus money and a cooler seat when met, smaller gifts, hot-seat heat and walk-outs when missed), raise requests from your own breakout players, "let staff set NIL" with a per-player limit.
 - **Transfer portal**: one January window (keep phase for raise requests, then 3 portal days), your unhappy or buried players may enter, 70 national transfers with visible ratings.
 - **Offseason calendar**: coaching carousel, keep your players, transfer portal, Signing Day, spring practice (pick a development focus, see position battles, spring game), then the new season. Signees and transfers join the roster; preferred walk-ons fill thin spots; 105-man limit.
 - **Coaching staff**: OC, DC (and HC when you're a coordinator) with play calling, recruiting and development ratings, schemes and salaries. As head coach you hire coordinators from a pool within a budget; good coordinators get hired away after big seasons. Staff ratings drive computer play calling, advice quality, extra recruiting hours and player growth.
@@ -285,7 +285,6 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Drag-and-drop depth chart**: hold the handle and drag.
 
 ### Simplified or not built yet
-- Booster wishes are shown but not yet checked or rewarded.
 - Recruit visits don't pick a specific game weekend; a visit during a home game week counts as a game-day visit.
 - Computer teams' recruiting classes only affect class rankings; their rosters follow their team rating each year.
 - Sound is synthesized (no recorded crowd or real fight songs).

@@ -140,6 +140,9 @@ object SaveCodec {
         // 42 -> 43: career yearbook and scrapbook ("yearbook" starts empty; seasons already played get shorter pages
         // rebuilt from the season history, awards and trophy case when the scrapbook is opened).
         { it },
+        // 43 -> 44: booster wishes count (Booster.mood, wishResult, target, walkedAway, yearsGiving and
+        // RecruitingState.bonusNextK). All default to a neutral booster with this season's wish still open.
+        { it },
     )
 
     private fun markDecemberSignees(obj: JsonObject): JsonObject {

@@ -410,6 +410,8 @@ object SeasonEngine {
                 }
             }
         }
+        // Booster wishes decided this week (a rivalry result, a win total reached, early signees).
+        Boosters.check(c, Boosters.Moment.WEEK)
         Fans.weekEnd(c)
         c.week++
         c.prep = WeekPrep(practice = c.prep.practice, focus = c.prep.focus)
@@ -544,6 +546,8 @@ object SeasonEngine {
         val missedMajority = met * 2 < total
         if (missedMajority) c.missedGoalSeasons++ else c.missedGoalSeasons = 0
         c.hotSeat = (c.hotSeat + AthleticDirectors.scaleHotSeat(c, Goals.hotSeatAtSeasonEnd(c, met, total))).coerceIn(0, 100)
+        // Boosters judge the season before the boss decides your future.
+        Boosters.check(c, Boosters.Moment.SEASON_OVER)
         val us = c.userSeason
         val finish = when {
             c.champion == c.userTeamId -> "National champion"
@@ -698,6 +702,7 @@ object SeasonEngine {
                     c.news.add(0, "${c.info(id).school} signed the $place class in the country (${prog.signeeStars.count { it >= 4 }} four- and five-star recruits).")
                 }
                 c.news.add(0, "Signing Day: your class has ${plural(Recruiting.incoming(c).count { !it.transfer }, "recruit")} (No. ${Recruiting.classRank(c)} nationally); ${signed.size} signed today.")
+                Boosters.check(c, Boosters.Moment.SIGNING_DONE)
                 Fans.recruitPosts(c)
                 c.offseasonStep = OffseasonStep.SPRING
                 SpringGame.state(c)

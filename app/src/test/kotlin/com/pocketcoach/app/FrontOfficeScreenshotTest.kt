@@ -104,6 +104,21 @@ class FrontOfficeScreenshotTest {
         paparazzi.snapshot { Studio(c) { HubShell(c, HubTab.WEEK, act, 0) { WeekTab(c, act, 0) } } }
     }
 
+    /** The fan pulse screen after a few weeks of games. */
+    @Test
+    fun fanPulse() {
+        val c = career()
+        repeat(4) {
+            if (c.userGameThisWeek() == null) SeasonEngine.endWeek(c) else {
+                SeasonEngine.prepareForGame(c)
+                val sim = com.pocketcoach.engine.sim.GameSim(SeasonEngine.gameSetup(c, com.pocketcoach.engine.sim.PlayMode.QUICK_SIM, true, false))
+                sim.simToEnd()
+                SeasonEngine.finishUserGame(c, sim)
+            }
+        }
+        paparazzi.snapshot { Studio(c) { com.pocketcoach.app.ui.FanPulseContent(c) } }
+    }
+
     @Test
     fun depthChart() {
         val c = career()

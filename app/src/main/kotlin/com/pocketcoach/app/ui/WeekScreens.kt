@@ -166,6 +166,14 @@ fun GamePlanScreen(vm: AppViewModel) {
                 Gap(4.dp)
                 Text("Other habits only show up during the game. Watch the field.", style = FoType.small.copy(color = Fo.Muted))
             }
+            if (com.pocketcoach.engine.season.OpponentFilm.available(c)) {
+                Gap(6.dp)
+                PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.OpponentFilm) }) {
+                    Text("FILM ROOM", style = FoType.label.copy(color = Fo.Gold))
+                    Text(com.pocketcoach.engine.season.OpponentFilm.summary(c), style = FoType.bodyStrong)
+                    Text("Watch their favorite calls and name what you see. Every call you spot is a small edge on game day.", style = FoType.small)
+                }
+            }
             SectionLabel("Prepare for up to ${WeekPlanner.MAX_PLAN_POINTS}")
             Text("Each point gives a small boost when your call matches what you prepared.", style = FoType.small)
             Gap(6.dp)

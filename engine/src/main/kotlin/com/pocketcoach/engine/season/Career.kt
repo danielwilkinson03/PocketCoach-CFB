@@ -240,7 +240,7 @@ class Career(
     var regularWeeks: Int = 12,
     /** Recruiting, portal and NIL for the current cycle (save version 2+). */
     var recruiting: RecruitingState? = null,
-    /** Recruiting pipelines, feeder high schools and the summer camp plan (save version 18+). Built on first use. */
+    /** Recruiting pipelines, feeder high schools and the summer camp plan (save version 20+). Built on first use. */
     var trail: TrailState = TrailState(),
     var offseasonStep: OffseasonStep = OffseasonStep.NONE,
     /** Your coaching staff (save version 2+); empty in older saves until the next season starts. */
@@ -310,7 +310,9 @@ class Career(
     var coachLog: CoachLog = CoachLog(),
     /** Every computer school's head coach: personalities, careers and feuds with you (save version 32+; built on first use). */
     var coaches: CoachLeagueState = CoachLeagueState(),
-    /** Yearbook pages for every season and the season's signature play so far (save version 34+). */
+    /** Revenue-share pay for your roster (save version 34+; built from the roster on first use). */
+    var payroll: PayrollState = PayrollState(),
+    /** Yearbook pages for every season and the season's signature play so far (save version 35+). */
     var yearbook: YearbookState = YearbookState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -325,7 +327,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 34
+        const val CURRENT_SAVE_VERSION = 35
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

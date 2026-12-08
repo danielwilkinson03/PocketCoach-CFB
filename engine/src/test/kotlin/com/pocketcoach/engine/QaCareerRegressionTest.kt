@@ -138,6 +138,7 @@ class QaCareerRegressionTest {
             val transfersIn = c.recruiting?.takeIf { it.season == c.season }?.prospects.orEmpty().filter { it.transfer && it.committedTo != null }
                 .map { it.committedTo to (it.player.name + "|" + it.player.position) }.toSet()
             val jucoSignees = Recruiting.state(c).prospects.filter { it.juco && it.committedTo != null }.map { it.committedTo to (it.name + "|" + it.position) }.toSet()
+            SeasonEngine.advanceOffseason(c) // summer conditioning
             SeasonEngine.advanceOffseason(c) // next season
             for (school in gone.map { it.first }.toSet()) {
                 val roster = League.roster(c, school).players.filter { it.year != ClassYear.FR && (school to (it.name + "|" + it.position)) !in jucoSignees }

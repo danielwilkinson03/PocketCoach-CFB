@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.Screen
 import com.pocketcoach.engine.model.Position
+import com.pocketcoach.engine.model.PositionGroup
 import com.pocketcoach.engine.model.Role
 import com.pocketcoach.engine.season.Ask
 import com.pocketcoach.engine.season.Coach
@@ -37,6 +38,8 @@ import com.pocketcoach.engine.season.Interviews
 import com.pocketcoach.engine.season.OfferStatus
 import com.pocketcoach.engine.season.OffseasonStep
 import com.pocketcoach.engine.season.PortalStage
+import com.pocketcoach.engine.season.PositionCoach
+import com.pocketcoach.engine.season.PositionCoaches
 import com.pocketcoach.engine.season.Recruiting
 import com.pocketcoach.engine.season.RecruitingTrail
 import com.pocketcoach.engine.season.CampGroup
@@ -436,9 +439,74 @@ fun StaffScreen(vm: AppViewModel) {
             } else if (c.role == Role.HC) {
                 Text("New coaches become available after the season.", style = FoType.small.copy(color = Fo.Muted))
             }
+            PositionStaffSection(vm, c)
         }
     }
 }
+
+/** Position coaches: one per group, with each one's edge in growth and recruiting, plus candidates to replace him. */
+@Composable
+private fun PositionStaffSection(vm: AppViewModel, c: com.pocketcoach.engine.season.Career) {
+    var open by rememberSaveable { mutableStateOf<String?>(null) }
+    var msg by remember { mutableStateOf<String?>(null) }
+    var confirmFire by remember { mutableStateOf<PositionCoach?>(null) }
+    confirmFire?.let { co ->
+        AlertDialog(
+            onDismissRequest = { confirmFire = null },
+            title = { Text("Fire ${co.name}?", style = FoType.title) },
+            text = { Text("A graduate assistant will coach the ${co.group.label} group until you hire someone or the next season starts.", style = FoType.body) },
+            confirmButton = { TextButton(onClick = { confirmFire = null; vm.update { PositionCoaches.fire(it, co) } }) { Text("YES, FIRE", style = FoType.label.copy(color = Fo.Bad)) } },
+            dismissButton = { TextButton(onClick = { confirmFire = null }) { Text("CANCEL", style = FoType.label) } },
+            containerColor = Fo.Card,
+        )
+    }
+    SectionLabel("Position coaches")
+    PcCard(Modifier.fillMaxWidth()) {
+        KeyValue("Position coach budget", Recruiting.money(PositionCoaches.budgetK(c)))
+        KeyValue("Payroll", Recruiting.money(PositionCoaches.payrollK(c)))
+        Text("Each one helps his own players grow and helps recruit his position, compared with the staff a school like yours usually has.", style = FoType.small.copy(color = Fo.Muted))
+        Text(when (c.role) {
+            Role.HC -> "You hire all of them."
+            Role.OC -> "You run the offensive position coaches. The head coach picks the rest."
+            Role.DC -> "You run the defensive position coaches. The head coach picks the rest."
+        }, style = FoType.small.copy(color = Fo.Muted))
+    }
+    msg?.let { Text(it, style = FoType.bodyStrong.copy(color = Fo.Bad)) }
+    PositionGroup.entries.forEach { g ->
+        val co = PositionCoaches.coach(c, g)
+        val manage = PositionCoaches.canManage(c, g)
+        val pool = PositionCoaches.candidates(c, g)
+        PcCard(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+            Text("${PositionCoaches.title(g)}: ${co?.name ?: "Open (graduate assistant)"}", style = FoType.bodyStrong)
+            if (co != null) {
+                Text("Age ${co.age} · ${Recruiting.money(co.salaryK)}/yr" + (if (co.years > 0) " · ${co.years} yr on staff" else ""), style = FoType.small)
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("Recruiting ${co.recruiting}", style = FoType.small)
+                    Text("Development ${co.development}", style = FoType.small)
+                }
+            }
+            val rec = PositionCoaches.recruitingFactor(c, g.samplePosition())
+            Text("Growth ${PositionCoaches.edgeText(PositionCoaches.developmentFactor(c, g))} · recruiting ${PositionCoaches.edgeText(rec)}" +
+                (if (PositionCoaches.offseasonBonus(c, g) > 0) " · +1 offseason growth" else ""), style = FoType.small.copy(color = Fo.Gold))
+            if (manage) {
+                Gap(4.dp)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (pool.isNotEmpty()) SmallButton(if (open == g.name) "Hide candidates" else "Candidates (${pool.size})", Modifier.weight(1f)) { open = if (open == g.name) null else g.name }
+                    if (co != null) SmallButton("Fire", Modifier.weight(1f)) { confirmFire = co }
+                }
+            }
+            if (open == g.name) pool.forEach { cand ->
+                Gap(6.dp)
+                Text(cand.name, style = FoType.bodyStrong)
+                Text("Recruiting ${cand.recruiting} · Development ${cand.development} · age ${cand.age} · ${Recruiting.money(cand.salaryK)}/yr", style = FoType.small)
+                SmallButton("Hire ${cand.name.substringAfterLast(' ')}", Modifier.fillMaxWidth()) { vm.update { msg = PositionCoaches.hire(it, cand) } }
+            }
+        }
+    }
+}
+
+/** A position in the group, for the recruiting edge (every position in a group shares its coach). */
+private fun PositionGroup.samplePosition(): Position = Position.entries.first { it.group == this }
 
 @Composable
 private fun CoachCard(co: Coach, actions: @Composable () -> Unit) {

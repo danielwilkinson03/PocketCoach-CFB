@@ -224,7 +224,7 @@ class RecruitingState(
     var fifthYearsDecided: Boolean = false,
     /** Save v23: this cycle's junior college and international prospects have been added. */
     var extrasAdded: Boolean = false,
-    /** This cycle's Signing Day shows (early period in December, National Signing Day in February). Added in save v37. */
+    /** This cycle's Signing Day shows (early period in December, National Signing Day in February). Added in save v38. */
     val shows: MutableList<SigningShow> = mutableListOf(),
 )
 
@@ -772,8 +772,9 @@ object Recruiting {
             RecruitAction.IN_HOME -> { p.inHome = true; p.calls += 2; RecruitingTrail.inHomeGain(c, p) }
             RecruitAction.RAISE_NIL -> { p.userNil = newNil!!.coerceAtLeast(0); p.userRev = newRev!!.coerceAtLeast(0); 25 }
         }
-        // Pipelines help; a coach on his way out (farewell season) recruits with less pull.
-        val gain = (add * (0.45 + fit) * RecruitingTrail.pipelineFactor(c, p) * Retirement.recruitingFactor(c)).roundToInt()
+        // Pipelines help, a good position coach for his spot sells the school better, and a coach on his way out
+        // (farewell season) recruits with less pull.
+        val gain = (add * (0.45 + fit) * RecruitingTrail.pipelineFactor(c, p) * PositionCoaches.recruitingFactor(c, p.position) * Retirement.recruitingFactor(c)).roundToInt()
         p.interest[c.userTeamId] = ((p.interest[c.userTeamId] ?: 0) + gain).coerceAtMost(1000)
         checkCommit(c, p)
         // A raise for a player who already committed changes his deal on the books.

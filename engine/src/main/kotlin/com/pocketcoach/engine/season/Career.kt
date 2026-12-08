@@ -247,6 +247,10 @@ class Career(
     var staff: MutableList<Coach> = mutableListOf(),
     /** Coaches available to hire this offseason. */
     var coachPool: MutableList<Coach> = mutableListOf(),
+    /** Position coaches, one per practice group (save version 13+; filled in when an older save loads). */
+    var positionCoaches: MutableList<PositionCoach> = mutableListOf(),
+    /** Position coaches available to hire. */
+    var positionPool: MutableList<PositionCoach> = mutableListOf(),
     /** A game in progress: the setup seed and every call made so far, replayed on load. */
     var liveGame: LiveGameLog? = null,
     /** Your personal call sheet: pinned plays per situation (save version 10+). */
@@ -329,7 +333,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 37
+        const val CURRENT_SAVE_VERSION = 38
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

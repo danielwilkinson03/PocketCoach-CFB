@@ -610,6 +610,8 @@ object SeasonEngine {
             c.chemistry = 55
             c.discipline = DisciplineState(log = c.discipline.log)
             c.staff.clear()
+            c.positionCoaches.clear()
+            c.positionPool.clear()
             CoachingTree.arrived(c)
             Staff.ensureStaff(c)
             RivalCoaches.syncBoss(c)
@@ -763,7 +765,7 @@ object SeasonEngine {
         // Mentoring rolls on its own seed so it never changes the rest of the offseason's dice.
         val mentored = Mentoring.offseasonBonus(c, Random(c.worldSeed + c.season * 53L + 7))
         val grown = staying.map {
-            val extra = (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev + (mentored[it.id] ?: 0)
+            val extra = (if (it.position.group in springFocus.groups) (if (springFocus == Focus.FUNDAMENTALS) 1 else 3) else 0) + dev + (mentored[it.id] ?: 0) + PositionCoaches.offseasonBonus(c, it.position.group)
             val g = grow(it, rng); if (extra > 0) boostGrowth(g, it, extra) else g
         }.toMutableList()
         // Signed recruits and incoming transfers.

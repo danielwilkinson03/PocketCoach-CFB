@@ -117,6 +117,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     companion object {
         /** Taps on a slow button this soon after a slow action finished are dropped (see [guarded]). */
         const val SLOW_ACTION_GAP_MS = 600L
+        /** A game in progress is written to disk at least every this many inputs (see [recordGame]). */
+        const val GAME_SAVE_EVERY = 4
     }
 
     val store = SaveStore(app)
@@ -461,6 +463,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     override fun onCleared() {
         // A background simulation still running is left to finish; its result is never half-saved (saves only
         // happen on the main thread once it is done), so the last complete save stays on disk.
+        saveGameNow()
         store.flush()
         announcer.shutdown()
         simWorker.shutdown()
@@ -494,6 +497,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val c = career ?: return
         block(c)
         version++
+        // The whole career is saved, so any game inputs waiting for a save (see recordGame) go with it.
+        unsavedGameInputs = 0
         store.save(slot, c)
         slots = store.slots()
     }
@@ -647,7 +652,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         springGame = false
         val sim = SeasonEngine.startLiveGame(c, mode, hcOffense, hcDefense, uniform)
         game = sim
-        recordGame()
+        recordGame(force = true)
         startSound(sim, c.userGameThisWeek()?.homeId == c.userTeamId && !sim.setup.neutralSite)
         screen = Screen.Game
     }
@@ -681,7 +686,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val sim = SpringGame.start(c, if (watch) PlayMode.FULL else mode, off, def)
         game = sim
         springGame = true
-        recordGame()
+        recordGame(force = true)
         sound.gameStart(true)
         screen = Screen.Game
     }
@@ -704,28 +709,55 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         screen = Screen.Offseason
     }
 
-    /** Save the game in progress (its inputs) so closing the app mid-game loses nothing. */
-    fun recordGame() {
+    /**
+     * Save the game in progress (its inputs). The inputs go into the career at once, but encoding the whole career
+     * (megabytes, a noticeable stutter) happens only every [GAME_SAVE_EVERY] inputs, and always when the game is
+     * paused, the app leaves the screen ([saveGameNow] from MainActivity's onPause/onStop) or the game ends, so at
+     * most a few snaps can be lost if the phone kills the app without warning. The encode stays on the main thread
+     * on purpose: the career is a mutable object only ever changed there, so reading it on another thread could
+     * write a torn save. [force] saves right away (a game starting, a challenge rebuilding the game).
+     */
+    fun recordGame(force: Boolean = false) {
         val sim = game ?: return
-        if (springGame) { update { SpringGame.record(it, sim) }; return }
-        exhibition?.let { cfg ->
+        exhibition?.takeIf { !springGame }?.let { cfg ->
             exSave.live = ExhibitionLive(cfg, sim.actions.toMutableList())
             exStore.save(exSave)
             return
         }
-        update { SeasonEngine.recordLiveGame(it, sim) }
+        val c = career ?: return
+        if (springGame) SpringGame.record(c, sim) else SeasonEngine.recordLiveGame(c, sim)
+        version++
+        unsavedGameInputs++
+        if (force || unsavedGameInputs >= GAME_SAVE_EVERY) saveGameNow()
+    }
+
+    /** Game inputs recorded in the career but not yet saved (see [recordGame]). */
+    private var unsavedGameInputs = 0
+
+    /**
+     * Save the career now if game inputs are waiting. Main thread only, and never while a background simulation runs
+     * (the career is being changed on that thread then; its own save follows when it finishes).
+     */
+    fun saveGameNow() {
+        if (unsavedGameInputs == 0 || busyLabel != null) return
+        val c = career ?: return
+        unsavedGameInputs = 0
+        store.save(slot, c)
+        slots = store.slots()
     }
 
     /** Swap in the game rebuilt with a coach's challenge ([GameSim.challenge]) and save it. */
     fun replaceGame(g: GameSim) {
         game = g
-        recordGame()
+        recordGame(force = true)
     }
 
     fun simRestOfGame() = guarded {
         val sim = game ?: return@guarded
+        // Inputs not saved yet go to disk before the career is handed to the background thread.
+        saveGameNow()
         runSlow("Simulating the rest of the game", work = { sim.simToEnd() }, then = {
-            recordGame()
+            recordGame(force = true)
             screen = Screen.PostGame
         })
     }
@@ -784,6 +816,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (springGame) { finishSpringGame(); return }
         val c = career ?: return
         sound.stop()
+        saveGameNow()
         // Finishing the game plays out the rest of the week (every other game, rankings, news): in the background.
         runSlow("Simulating the rest of week ${c.week}", work = {
             SeasonEngine.finishUserGame(c, sim, gradedKeyCalls(sim))

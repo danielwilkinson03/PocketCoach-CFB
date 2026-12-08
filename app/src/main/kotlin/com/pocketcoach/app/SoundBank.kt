@@ -82,11 +82,20 @@ class SoundBank(context: Context) {
         val safe = name.replace(Regex("[^A-Za-z0-9._ -]"), "_").take(60)
         val d = dir(teamId).apply { mkdirs() }
         val existing = myFiles(teamId, kind)
-        if (existing.size >= kind.max) existing.take(existing.size - kind.max + 1).forEach { it.delete() }
         val out = File(d, "${kind.prefix}_${System.currentTimeMillis()}_$safe")
-        resolver.openInputStream(uri)!!.use { input -> out.outputStream().use { input.copyTo(it) } }
-        // Keep it only if the phone can actually decode it.
-        if (PcmDecoder.decodeFile(out, 22050, 2f) == null) { out.delete(); false } else true
+        // Copy and check the new file first: a file that can't be read or decoded never costs a good one.
+        val ok = runCatching {
+            resolver.openInputStream(uri)!!.use { input -> out.outputStream().use { input.copyTo(it) } }
+            PcmDecoder.decodeFile(out, 22050, 2f) != null
+        }.getOrDefault(false)
+        if (!ok) {
+            out.delete()
+            false
+        } else {
+            // Only now make room: the oldest go once the kind is over its limit.
+            if (existing.size >= kind.max) existing.take(existing.size - kind.max + 1).forEach { it.delete() }
+            true
+        }
     }.getOrDefault(false)
 
     fun removeMine(f: File) { f.delete() }

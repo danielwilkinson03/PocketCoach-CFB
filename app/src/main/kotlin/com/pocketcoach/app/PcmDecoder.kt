@@ -28,54 +28,58 @@ object PcmDecoder {
             ex.selectTrack(track)
             val fmt = ex.getTrackFormat(track)
             val codec = MediaCodec.createDecoderByType(fmt.getString(MediaFormat.KEY_MIME)!!)
-            codec.configure(fmt, null, null, 0)
-            codec.start()
-            var srcRate = fmt.getInteger(MediaFormat.KEY_SAMPLE_RATE)
-            var channels = fmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
-            val mono = ShortBuilder()
-            val info = MediaCodec.BufferInfo()
-            var inputDone = false
-            var outputDone = false
-            val limit = (maxSeconds * srcRate).toInt()
-            while (!outputDone && mono.size < limit) {
-                if (!inputDone) {
-                    val i = codec.dequeueInputBuffer(10_000)
-                    if (i >= 0) {
-                        val buf = codec.getInputBuffer(i)!!
-                        val n = ex.readSampleData(buf, 0)
-                        if (n < 0) {
-                            codec.queueInputBuffer(i, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
-                            inputDone = true
-                        } else {
-                            codec.queueInputBuffer(i, 0, n, ex.sampleTime, 0)
-                            ex.advance()
+            // The decoder is a scarce system resource: released even when a bad file throws part way.
+            try {
+                codec.configure(fmt, null, null, 0)
+                codec.start()
+                var srcRate = fmt.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+                var channels = fmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+                val mono = ShortBuilder()
+                val info = MediaCodec.BufferInfo()
+                var inputDone = false
+                var outputDone = false
+                val limit = (maxSeconds * srcRate).toInt()
+                while (!outputDone && mono.size < limit) {
+                    if (!inputDone) {
+                        val i = codec.dequeueInputBuffer(10_000)
+                        if (i >= 0) {
+                            val buf = codec.getInputBuffer(i)!!
+                            val n = ex.readSampleData(buf, 0)
+                            if (n < 0) {
+                                codec.queueInputBuffer(i, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
+                                inputDone = true
+                            } else {
+                                codec.queueInputBuffer(i, 0, n, ex.sampleTime, 0)
+                                ex.advance()
+                            }
+                        }
+                    }
+                    val o = codec.dequeueOutputBuffer(info, 10_000)
+                    when {
+                        o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
+                            val f = codec.outputFormat
+                            srcRate = f.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+                            channels = f.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+                        }
+                        o >= 0 -> {
+                            val out = codec.getOutputBuffer(o)!!.order(ByteOrder.nativeOrder()).asShortBuffer()
+                            out.position(info.offset / 2)
+                            val frames = info.size / 2 / channels
+                            for (k in 0 until frames) {
+                                var sum = 0
+                                for (c in 0 until channels) sum += out.get()
+                                mono.add((sum / channels).toShort())
+                            }
+                            codec.releaseOutputBuffer(o, false)
+                            if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) outputDone = true
                         }
                     }
                 }
-                val o = codec.dequeueOutputBuffer(info, 10_000)
-                when {
-                    o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
-                        val f = codec.outputFormat
-                        srcRate = f.getInteger(MediaFormat.KEY_SAMPLE_RATE)
-                        channels = f.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
-                    }
-                    o >= 0 -> {
-                        val out = codec.getOutputBuffer(o)!!.order(ByteOrder.nativeOrder()).asShortBuffer()
-                        out.position(info.offset / 2)
-                        val frames = info.size / 2 / channels
-                        for (k in 0 until frames) {
-                            var sum = 0
-                            for (c in 0 until channels) sum += out.get()
-                            mono.add((sum / channels).toShort())
-                        }
-                        codec.releaseOutputBuffer(o, false)
-                        if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) outputDone = true
-                    }
-                }
+                resample(mono.toArray(), srcRate, rate)
+            } finally {
+                runCatching { codec.stop() }
+                codec.release()
             }
-            codec.stop()
-            codec.release()
-            resample(mono.toArray(), srcRate, rate)
         } finally {
             ex.release()
         }

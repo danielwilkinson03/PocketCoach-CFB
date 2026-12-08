@@ -102,7 +102,7 @@ class WeekPrep(
     var practiceApplied: Boolean = false,
     /** Play or sit questionable and doubtful players this week (missing = the trainers decide). New in save v22. */
     var injuryCalls: MutableMap<Int, com.pocketcoach.engine.model.InjuryCall> = mutableMapOf(),
-    /** Film room answers this week, one per clip in [OpponentFilm.clips] order (-1 = skipped). New in save v27, defaults empty. */
+    /** Film room answers this week, one per clip in [OpponentFilm.clips] order (-1 = skipped). New in save v28, defaults empty. */
     var filmQuiz: MutableList<Int> = mutableListOf(),
 ) {
     companion object {
@@ -298,6 +298,8 @@ class Career(
     var discipline: DisciplineState = DisciplineState(),
     /** Team captains voted in before each season (save version 26+); the vote is held on first use. */
     var captains: CaptainState = CaptainState(),
+    /** The playoff selection committee's weekly rankings this season (save version 27+). */
+    var committee: CommitteeState = CommitteeState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -311,7 +313,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 27
+        const val CURRENT_SAVE_VERSION = 28
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

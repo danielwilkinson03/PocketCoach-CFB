@@ -136,6 +136,7 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
         act.vm?.let { SimReportCard(it) }
         act.vm?.let { if (!it.guide.active) ClinicTipCard(it, Screen.Hub()) }
         act.vm?.let { PressCard(it, c) }
+        act.vm?.let { CommitteeCard(it, c) }
         if (game != null) {
             val oppId = game.opponentOf(c.userTeamId)
             val opp = c.info(oppId)
@@ -442,11 +443,43 @@ fun ScheduleTab(c: Career, act: HubActions) {
 @Composable
 fun RankingsTab(c: Career, act: HubActions) {
     var view by rememberSaveable { mutableStateOf("Top 25") }
-    val confs = listOf("Top 25", c.userTeam.conference) + c.teamInfo.map { it.conference }.distinct().filter { it != c.userTeam.conference }.sorted()
+    val committee = com.pocketcoach.engine.season.Committee.latest(c)
+    val confs = listOfNotNull("Top 25", committee?.let { CFP_VIEW }, c.userTeam.conference) + c.teamInfo.map { it.conference }.distinct().filter { it != c.userTeam.conference }.sorted()
     Column(Modifier.fillMaxSize()) {
         LeagueTabs(HubTab.RANKINGS, act)
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             confs.forEach { MiniChip(it, view == it, Modifier) { view = it } }
+        }
+        if (view == CFP_VIEW && committee != null) {
+            PanelRow(
+                "Selection committee · ${committee.label}",
+                detail = if (committee.final) "Final ranking and the playoff field" else "Reasons, the chair's comments and the projected field",
+                status = "Open", statusColor = LocalAccent.current, first = true,
+            ) { act.go(Screen.Committee(Screen.Hub(HubTab.RANKINGS))) }
+            Hairline()
+            TableHeader("#" to 0.45f, "Team" to 3f, "Record" to 1f, "Move" to 1.1f, end = setOf(2, 3))
+            LazyColumn(Modifier.fillMaxSize()) {
+                items(committee.entries, key = { it.teamId }) { e ->
+                    val info = c.info(e.teamId)
+                    val mine = e.teamId == c.userTeamId
+                    Row(
+                        Modifier.fillMaxWidth().background(if (mine) Fo.CardHi else Color.Transparent).height(44.dp).clickable { act.go(Screen.Committee(Screen.Hub(HubTab.RANKINGS))) }.padding(horizontal = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("${e.rank}", style = FoType.body.copy(color = Fo.Text2), modifier = Modifier.weight(0.45f))
+                        Row(Modifier.weight(3f), verticalAlignment = Alignment.CenterVertically) {
+                            TeamBadge(info, 22.dp); HGap(8.dp)
+                            Text(info.school, style = FoType.bodyStrong.copy(color = if (mine) LocalAccent.current else Fo.Text), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                        Text(e.record, style = FoType.body, modifier = Modifier.weight(1f), textAlign = TextAlign.End)
+                        val mv = com.pocketcoach.engine.season.Committee.move(e, committee.number == 1)
+                        Text(mv, style = FoType.body.copy(color = if (mv.startsWith("▲") || mv == "NEW") Fo.Good else if (mv.startsWith("▼")) Fo.Bad else Fo.Text2),
+                            modifier = Modifier.weight(1.1f), textAlign = TextAlign.End)
+                    }
+                    Hairline(Fo.LineSoft)
+                }
+            }
+            return@Column
         }
         val top = view == "Top 25"
         TableHeader("#" to 0.45f, "Team" to 3f, (if (top) "Record" else "Conf") to 1f, (if (top) "Off / Def" else "Overall") to 1.1f, end = setOf(2, 3))
@@ -475,6 +508,9 @@ fun RankingsTab(c: Career, act: HubActions) {
         }
     }
 }
+
+/** The Rankings tab's chip for the selection committee's ranking (shown once the first one is out). */
+private const val CFP_VIEW = "Playoff (CFP)"
 
 @Composable
 private fun TeamTab(vm: AppViewModel, c: Career) {

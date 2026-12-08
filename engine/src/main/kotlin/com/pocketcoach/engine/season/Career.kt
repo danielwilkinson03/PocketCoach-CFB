@@ -302,7 +302,9 @@ class Career(
     var mentorPicks: MutableMap<Int, Int> = mutableMapOf(),
     /** Fan reactions feed and fan mood meter (save version 29+). */
     var fans: FanState = FanState(),
-    /** This offseason's spring game and its position battles (save version 30+); last spring's winners start next season. */
+    /** Non-conference games signed for future seasons, real and your own (save version 30+). */
+    var future: FutureState = FutureState(),
+    /** This offseason's spring game and its position battles (save version 31+); last spring's winners start next season. */
     var spring: SpringGameState? = null,
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -317,7 +319,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 30
+        const val CURRENT_SAVE_VERSION = 31
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

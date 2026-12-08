@@ -217,6 +217,8 @@ private fun androidx.compose.foundation.layout.ColumnScope.KeepStep(vm: AppViewM
             BigButton("Coaching staff", Modifier.fillMaxWidth(), sub = staffLine(c)) { vm.go(Screen.Staff) }
             Gap(6.dp)
             BigButton("Facilities", Modifier.fillMaxWidth(), sub = facilitiesLine(c)) { vm.go(Screen.Facilities) }
+            Gap(6.dp)
+            BigButton("Future schedules", Modifier.fillMaxWidth(), sub = futureScheduleLine(c)) { vm.go(Screen.FutureSchedule) }
         }
         SectionLabel("Players asking for more NIL")
         Text("Before the portal opens (January 2), breakout players want raises. Say no and they may enter the portal.", style = FoType.small)

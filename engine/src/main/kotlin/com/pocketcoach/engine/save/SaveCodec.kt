@@ -104,7 +104,10 @@ object SaveCodec {
         // 29 -> 30: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
         // data pack are placed from the data pack each time the save is opened (not stored) (seasons after the one being played).
         { it },
-        // 30 -> 31: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
+        // 30 -> 31: coach profile game log ("coachLog"). The log
+        // starts empty and fills in the season in progress the first time it's used; older seasons keep their totals.
+        { it },
+        // 31 -> 32: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
         // "summer" defaults to an empty plan (the strength staff's picks); a save sitting on draft night moves on to it.
         { it },
     )

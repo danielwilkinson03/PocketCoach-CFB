@@ -432,6 +432,16 @@ Advice comes from the other coaches on your staff, like a real headset:
 - Advice is optional to follow. Its quality depends on that coach's ratings, so a
   good staff gives better advice. A setting can turn it off.
 
+## Replay review and coach challenges (decided, December 2026)
+
+Daniel picked this from the December 2026 ideas list. It follows the real 2026 college rules (NCAA Rule 12).
+
+- **Close calls.** A few plays a game are bang-bang: a sideline catch, a runner down at the 1 or in the end zone, a spot right at the line to gain on 3rd or 4th down, fumble or down by contact, an interception or a trap. On those, the officials' ruling on the field can be wrong. The engine decides what really happened first; the dots always show the truth, and the text shows the ruling on the field.
+- **The booth.** The replay booth always checks touchdowns and turnovers ruled on the field, and stops the game for other close calls when it sees a likely mistake. A ruling is overturned only with clear video; otherwise it is upheld (2025 wording: "upheld" or "overturned").
+- **Challenges (head coach only).** Two per game; winning either of the first two earns a third. A challenge needs a timeout: a lost challenge costs it, a won challenge doesn't. It must come before the next snap and can't target a play the booth already reviewed. A CLOSE CALL card shows the ruling, a hint from the booth coaches (right more often than not) and Challenge / Watch replay / Let it go. Computer-run snaps wait about 8 seconds for the decision. As OC or DC, and in quick sims, the computer head coach decides.
+- **How it's built.** `sim/ReplayReview.kt` finds close calls and settles reviews on its own dice per snap, so reviews never shift the field dice. A user challenge is recorded as `GameAction.CHALLENGE` (n = the challenged snap) and the game is rebuilt from its inputs with the challenge settled on that snap (`GameSim.challenge`). Rules version 18.
+- **Tuning (Claude's call, not yet confirmed by Daniel).** About 2 reviews a game, about 40% overturned, about 0.25 computer challenges a game (`ReplayReviewTest`).
+
 ## Report card: coach and coordinator grades (built, December 2026)
 Daniel asked for a full-game grade for the head coach and grades for the
 coordinators "just like the grades for players", plus a report card on key

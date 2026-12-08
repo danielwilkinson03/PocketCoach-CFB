@@ -99,7 +99,9 @@ object SaveCodec {
         { it },
         // 27 -> 28: veteran mentors for freshmen. "mentorPicks" starts empty, so the staff pairs every freshman.
         { it },
-        // 28 -> 29: conference realignment ("realignment" starts empty, the setting defaults to Realistic). Real
+        // 28 -> 29: fan reactions feed and fan mood meter ("fans" starts at a neutral mood with an empty feed).
+        { it },
+        // 29 -> 30: conference realignment ("realignment" starts empty, the setting defaults to Realistic). Real
         // announced moves are added the first time the save is used; nothing changes until the next season starts.
         { it },
     )

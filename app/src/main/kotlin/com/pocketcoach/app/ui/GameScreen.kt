@@ -973,7 +973,7 @@ private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.Pla
                     }
                 }
                 Gap()
-                Text("Box score, play-by-play and the drive chart are in the tabs above. Tap any play with ▶ to watch it again.", style = PcType.small.copy(color = Pc.Muted))
+                Text("Box score, play-by-play, the drive chart and your live win chance are in the tabs above. Tap any play with ▶ to watch it again.", style = PcType.small.copy(color = Pc.Muted))
             }
         } else {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {

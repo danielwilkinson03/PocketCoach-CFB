@@ -19,6 +19,9 @@ import com.pocketcoach.engine.clinic.ClinicVisual.Table
  * HOW TO ADD A LESSON when a feature lands: append a [ClinicLesson] to the right chapter below with a
  * new, never-reused id. Keep pages short (2 to 4 sentences each, plain English) and end with one or two
  * quiz questions. Players who already finished the clinic see the new lesson tagged NEW.
+ *
+ * Most ids use underscores, but three older ones use hyphens ("the-booth", "non-conference-scheduling",
+ * "press-storylines"). Never rename them (or any id): finished lessons are saved by id.
  */
 object ClinicLessons {
     /** Every lesson in order. Player personalities sit right after the week's shortcuts. */
@@ -1486,7 +1489,7 @@ object ClinicLessons {
             ClinicPage(
                 "Depth chart and locker room",
                 listOf(
-                    "Drag players by the handle to set starters. Best lineup sorts by rating and moves players who are out to the bottom. A questionable starter keeps his spot: if he doesn't suit up, the next man plays.",
+                    "Drag players by the handle to set starters. Auto-fill sorts by rating and moves players who are out to the bottom. A questionable starter keeps his spot: if he doesn't suit up, the next man plays.",
                     "Starting the same group week after week builds chemistry. Benching a star or ignoring playing time hurts morale, and upset players may transfer. How much a player minds depends on his personality (see Player personalities).",
                     "The locker room has at most one situation a week, answered in one tap.",
                     "Team chemistry rises with wins and good locker-room calls and falls with losses. Every week it drifts a little back toward the middle, and a new season starts it halfway back, so staying high takes steady winning.",

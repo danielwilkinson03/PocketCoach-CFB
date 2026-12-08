@@ -104,8 +104,6 @@ class Matchup(
  */
 object News {
     const val MAX_STORIES = 300
-    private val POWER4 = listOf("SEC", "Big Ten", "Big 12", "ACC")
-
     fun desk(c: Career): NewsDesk = c.desk
 
     // ---------- names ----------
@@ -458,7 +456,7 @@ object News {
     }
 
     private fun conferenceRaces(c: Career, w: Int) {
-        for (conf in POWER4) {
+        for (conf in Postseason.POWER4) {
             val table = SeasonEngine.standings(c, conf)
             if (table.size < 2) continue
             val lead = table[0]; val second = table[1]

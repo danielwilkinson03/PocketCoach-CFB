@@ -4,7 +4,7 @@ name: Fetch game-day sound recordings
 # Step 1 surveys Wikipedia and Wikimedia Commons for free crowd, chant and fight-song recordings
 # (tools/audio/raw/discovery.json). Step 2 downloads the files picked in tools/audio/sound_picks.json,
 # trims and compresses them with ffmpeg, and writes them to app/src/main/assets/sounds/.
-# Results are committed back to the same branch. Raw downloads are never committed.
+# Results are committed back to the same branch. Raw audio downloads are never committed (only the survey and logs).
 on:
   push:
     branches: ["audio-refresh/**"]

@@ -76,6 +76,14 @@ Built in `season/Contracts.kt` (save version 13, `Career.contracts`).
 - **Job security**: years of guaranteed money buy up to 5 extra hot-seat points before a hot-seat firing (Normal and Ruthless). Missed-goal firings are unchanged.
 - Career earnings show on the Career tab.
 
+## Rival coaches and feuds
+Every computer school has a named head coach (season/RivalCoaches.kt, `Career.coaches`, save v32). A head coach from your coaching tree is the rival coach at his school. Claude's choices, not yet confirmed by Daniel:
+- **Personalities** (Fiery, Showman, Old school, Professor, CEO, Grinder, Players' coach) set his 4th-down boldness, how often he runs trick plays and fakes, his temper (how fast feuds start and how slowly they cool) and whether he shows mercy. Each coach starts with his school's old fixed 4th-down habit, so schools play the same as before; the style moves with him when he changes jobs.
+- **Careers**: who coaches where (hiring, firing, skill) comes from the computer programs' carousel in `League` (PR 99); RivalCoaches follows it and keeps each coach's age, stops with records and how each ended, conference titles, playoff trips and national titles, so a coach hired away carries his personality and feud with him. Your coordinators hired away replace the head coach at a smaller school. Taking a job with a coach in it pushes him out (+30 feud).
+- **Feud meter** 0-100 with you: rises for late scores or 4th-down tries up 21+ in the 4th quarter (both ways), upsets, last-minute wins, big blowouts, rivalry wins and bulletin-board press quotes; scaled by his temper and 1.4x in rivalries. Calling off the dogs cools it; offseasons cool it (grudge holders slower). Levels: Friendly, Cool (20), Heated (40), Bitter feud (65).
+- **Extra edge**: Heated+ = his team fired up (+1 chemistry) next meeting; if he won the last one your team is fired up too. Bitter = bolder on 4th down, 1.5x trick plays, and Fiery/Showman coaches (or any at 80+) keep starters in while leading.
+- Shown on the week hub's next match, pregame, the postgame handshake card, news (handshake watch, carousel) and Saturday Countdown, and the Rival coaches screen (Career tab). Your boss as a coordinator is the school's league coach.
+
 ## Facilities
 
 Approved December 2026. Each school has five facility areas, each with a level (1 to 5 stars) and a condition that wears down 5-9% a year (rivals keep building, so standing still means slipping):

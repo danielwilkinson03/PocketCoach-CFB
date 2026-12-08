@@ -102,6 +102,10 @@ sealed interface Screen {
     /** Report cards: coaching grades for every game. */
     data object Grades : Screen
     data class Honors(val tab: com.pocketcoach.app.ui.HonorsTab = com.pocketcoach.app.ui.HonorsTab.AWARDS) : Screen
+    /** The career scrapbook (cover, career firsts, every season's page). */
+    data class Scrapbook(val back: Screen = Hub(HubTab.CAREER)) : Screen
+    /** One season's yearbook page. */
+    data class YearbookPage(val season: Int, val back: Screen) : Screen
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {

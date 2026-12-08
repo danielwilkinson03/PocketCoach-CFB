@@ -336,6 +336,7 @@ object SeasonEngine {
         }
         Atmosphere.afterUserGame(c, game, won).forEach { c.news.add(0, it) }
         val line = TopPlays.gameLine(c, game)
+        Scrapbook.noteGame(c, sim, game) { clipId(c, it) }
         val userClips = sim.highlights(3).mapNotNull { r -> Clip.of(r, sim, c.season, c.week, line, userGame = true, id = clipId(c, r.index)) }
         endWeek(c, userClips, hurtToday)
         // A fight ejection: the conference's suspension starts with the next game.
@@ -564,6 +565,7 @@ object SeasonEngine {
         Honors.coachRing(c)
         // Paid for the season; a deal that ran out is renewed or not (which can put you on the market).
         Contracts.closeSeason(c, grade)
+        Scrapbook.writePage(c)
         // Every computer head coach's season goes on his record.
         RivalCoaches.reviewSeason(c)
         c.offers = Jobs.offers(c).toMutableList()

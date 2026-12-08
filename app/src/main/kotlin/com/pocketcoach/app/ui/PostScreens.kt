@@ -160,6 +160,13 @@ fun ReviewScreen(vm: AppViewModel) {
                 h?.let { Text(it.finish, style = FoType.bodyStrong.copy(color = Fo.Gold)) }
                 c.champion?.let { Text("National champion: ${c.info(it).school}", style = FoType.small) }
             }
+            if (com.pocketcoach.engine.season.Scrapbook.state(c).pages.any { it.season == c.season }) {
+                Gap(8.dp)
+                PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.YearbookPage(c.season, Screen.Review)) }) {
+                    Text("Your ${c.season} yearbook page is ready ›", style = FoType.bodyStrong)
+                    Text("Results, best wins, stars, awards and the signature play. Every page is kept in the Career tab's scrapbook.", style = FoType.small.copy(color = Fo.Muted))
+                }
+            }
             SectionLabel("Your goals")
             PcCard(Modifier.fillMaxWidth()) {
                 c.goals.forEach { g ->

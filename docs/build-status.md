@@ -3,6 +3,13 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Career yearbook and scrapbook (December 2026)
+- **Yearbook page every season**, written at the season review: headline and one-line story, record, conference record, final ranking, season grade, points per game, every result (ranked opponents, bowls, playoff rounds, rivalries), the 3 best wins, up to 5 team stars with stat lines and honors (award winners and All-Americans first, so linemen and kickers show up), team awards and coaching awards, rivalry trophies won or kept, and school or national records set.
+- **Signature play**: the biggest play your team made in a game played snap by snap (bowls, playoffs, rivalries and wins count extra), kept with its dots so it can be watched again with slow motion, and starred into your highlights.
+- **Career scrapbook** (Career tab > Yearbook & scrapbook): a cover with career record, national and conference titles, playoff trips, bowl record, trophies, award winners coached and every school's logo; career firsts (first win, ranked and top-5 wins, bowl win, 10-win season, trophy, conference title, playoff trip, national title, Heisman winner); and every page, newest first. The review screen links to the new page.
+- New coach's clinic lesson "Your yearbook and scrapbook". Save format version 43 (older saves load; seasons already played get a shorter page from the season history, awards and trophy case).
+- Simplified: quick-simmed games keep no dots, so a fully simmed season has no signature play.
+
 ## Real team uniforms (December 2026)
 - Every FBS school has its real uniform sets (helmet and stripe, jersey, numbers, pants), hand-kept in `datapack/uniforms.json` as colors only: the usual home and road looks plus real alternates (blackouts, throwbacks, tribute sets like BC's Red Bandana, WVU's Coal Rush, Tennessee's Smokey Grey).
 - **Pick your look** on the Game day screen (and in exhibitions). The home team picks first (NCAA rule): on the road, your sets that clash with the home jerseys are off limits; at home the visitors change to fit you. LSU wears white at home. Computer teams break out alternates now and then, more for night, rivalry and big games, and dress for their Blackout.

@@ -772,6 +772,11 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Text(if (heisman != null && last != null) "${last.season} Heisman: ${heisman.name}, ${c.info(heisman.teamId).school}" else "Heisman watch, national leaders and awards night", style = FoType.bodyStrong)
             Text("Awards, All-Americans, record books, Ring of Honor and the Hall of Fame.", style = FoType.small.copy(color = Fo.Muted))
         }
+        SectionLabel("Yearbook & scrapbook")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Scrapbook()) }) {
+            Text(yearbookTeaser(c), style = FoType.bodyStrong)
+            Text("Tap for your career scrapbook: a yearbook page for every season, career firsts and signature plays.", style = FoType.small.copy(color = Fo.Muted))
+        }
         if (c.history.isNotEmpty()) {
             SectionLabel("History")
             PcCard(Modifier.fillMaxWidth()) {

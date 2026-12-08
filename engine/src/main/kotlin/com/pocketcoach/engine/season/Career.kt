@@ -330,6 +330,8 @@ class Career(
     var ad: AdState? = null,
     /** Ticket office: season tickets, price and each home game's crowd (save version 42+). */
     var tickets: TicketState = TicketState(),
+    /** Yearbook pages for every season and the season's signature play so far (save version 43+). */
+    var yearbook: YearbookState = YearbookState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
     val firstPostseasonWeek get() = regularWeeks + 2
@@ -343,7 +345,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 42
+        const val CURRENT_SAVE_VERSION = 43
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

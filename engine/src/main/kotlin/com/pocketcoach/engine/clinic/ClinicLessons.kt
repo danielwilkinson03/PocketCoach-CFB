@@ -30,7 +30,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, reportCard, quickPlay, historicMoments,
-            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, tickets, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, coachProfile, retirement,
+            week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, uniforms, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, tickets, summerConditioning, nonConference, media, fanPulse, discipline, athleticDirector, career, contracts, interviews, coachingTree, rivalCoaches, springGame, rulesCommittee, eligibility, positionCoaches, nflDraft, honors, yearbook, coachProfile, retirement,
         )
     }
 
@@ -3162,6 +3162,42 @@ object ClinicLessons {
                 "Who can be voted into the Hall of Fame?",
                 listOf("Any senior", "First-team All-Americans", "Only Heisman winners"), 1,
                 "Like the real Hall, only first-team All-Americans qualify, three seasons after their careers end.",
+            ),
+        ),
+    )
+    private val yearbook = ClinicLesson(
+        id = "yearbook", chapter = ClinicChapter.PROGRAM, title = "Your yearbook and scrapbook",
+        summary = "A page for every season, career firsts and signature plays to watch again.",
+        pages = listOf(
+            ClinicPage(
+                "A page every season",
+                listOf(
+                    "When a season ends, its yearbook page is written for you: the record, final ranking, every result, your best wins, the team's stars with their awards, rivalry trophies, and any school or national records.",
+                    "The page opens from the season review, and every page is kept in the Career tab under Yearbook & scrapbook.",
+                ),
+            ),
+            ClinicPage(
+                "The signature play",
+                listOf(
+                    "Each page keeps the season's signature play: the biggest play your team made in a game you called snap by snap. Plays in bowls, playoff games, rivalry games and wins count for more.",
+                    "Tap it to watch the dots again, with slow motion. Quick-simmed games keep no dots, so a season you simmed may have no signature play.",
+                ),
+            ),
+            ClinicPage(
+                "The career scrapbook",
+                listOf(
+                    "The scrapbook's cover adds up your whole career: record, titles, playoff trips, bowl record, trophies and award winners, with every school you coached.",
+                    "Career firsts mark the big moments: first win, first ranked and top-5 wins, first bowl win, first 10-win season, first trophy, first titles and your first Heisman winner.",
+                    "Seasons played before the yearbook existed get a shorter page with what your save still knows.",
+                    "The scrapbook follows you while you coach. When you retire, your whole career is also written into the retirement yearbook in the title screen's Retired section.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Why might a season's page have no signature play?",
+                listOf("You lost too many games", "Every game was quick-simmed", "Only head coaches get one"), 1,
+                "Signature plays come from games played snap by snap; quick-simmed games keep no dots to replay.",
             ),
         ),
     )

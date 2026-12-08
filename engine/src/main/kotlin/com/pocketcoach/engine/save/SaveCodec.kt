@@ -115,6 +115,9 @@ object SaveCodec {
         // 33 -> 34: revenue sharing (Career.payroll; Prospect.userRev). Both default to empty/zero; the staff split
         // the school's budget across the roster the first time the save is used.
         { it },
+        // 34 -> 35: post-game report cards for coaches and key calls ("grades"). Starts empty; games played from
+        // here on are graded.
+        { it },
     )
 
     private fun markDecemberSignees(obj: JsonObject): JsonObject {

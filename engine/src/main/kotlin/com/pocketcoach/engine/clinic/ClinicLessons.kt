@@ -28,7 +28,7 @@ object ClinicLessons {
             welcome, savesSettings, gameDay, callingPlays, atTheLine, clockManagement, hardCount, callSheet, gameSubs, weather, createPlay, replayAndStats,
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
-            callingDefense, bigDecisions, halftimeLockerRoom, otherSideline, quickPlay, historicMoments,
+            callingDefense, bigDecisions, halftimeLockerRoom, otherSideline, reportCard, quickPlay, historicMoments,
             week, captains, filmRoom, injuries, mentors, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, committee, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, revenueSharing, programsRiseAndFall, facilities, nonConference, media, fanPulse, discipline, career, contracts, interviews, coachingTree, rivalCoaches, rulesCommittee, eligibility, nflDraft, honors, coachProfile, retirement,
         )
     }
@@ -1153,6 +1153,54 @@ object ClinicLessons {
                 "Does an exhibition game change your career?",
                 listOf("Yes, it counts as a game", "No, it's saved separately", "Only if you win"), 1,
                 "Exhibitions and scenarios live in their own save, apart from your career slots.",
+            ),
+        ),
+    )
+
+    private val reportCard = ClinicLesson(
+        id = "report_card", chapter = ClinicChapter.DEFENSE, title = "Your report card",
+        summary = "Grades for every coach after every game, and how your key calls are judged.",
+        pages = listOf(
+            ClinicPage(
+                "Coach grades",
+                listOf(
+                    "After every game, the head coach and both coordinators on each sideline get a grade from 0 to 100, on the same scale as player film grades.",
+                    "Coordinators are graded on their unit against what both teams' talent projected: points, the share of snaps it won, 3rd downs and turnovers. A defense's grade is the mirror of the offense it faced.",
+                    "The head coach is graded on the result against the odds before kickoff, both units, the big decisions and penalties. Beating a favorite grades well; losing as a big favorite doesn't.",
+                ),
+                Table(listOf(
+                    "90+" to "Elite",
+                    "80-89" to "Very good",
+                    "70-79" to "Good",
+                    "60-69" to "Average day",
+                    "50-59" to "Below average",
+                    "Under 50" to "Poor",
+                )),
+            ),
+            ClinicPage(
+                "Key calls",
+                listOf(
+                    "Up to eight of your team's biggest calls are graded: 4th-down decisions, two-point decisions, 3rd downs in a close second half or in the red zone, and two-minute drives. Garbage time doesn't count.",
+                    "Each one is replayed from that exact snap many times with every other choice, and the rest of the game is simulated. Your win chance with your call is compared with the others, on the same dice, so luck on the play itself doesn't decide the grade.",
+                    "A call as good as any choice grades 70 or better; one clearly better than most grades in the 80s or 90s; giving up real win chance grades lower.",
+                    "Calls made by your computer coordinators count too, and go into their grades. On the post-game screen, tap a key call to watch that snap again.",
+                ),
+            ),
+            ClinicPage(
+                "Grades over a season",
+                listOf("The Career tab's Coaching grades page keeps every report card for two seasons, with season averages for you and your staff. Use it to spot a coordinator who keeps losing the big moments."),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "You punt on 4th and 1 near midfield and the defense holds. Why could the punt still grade low?",
+                listOf("Going for it won more often when the rest of the game was replayed", "The punt was short", "Punts always grade low"), 0,
+                "Key calls are graded by win chance over many replays of the rest of the game, not by how that one game went.",
+            ),
+            ClinicQuestion(
+                "Your offense scores 24 against a defense it was projected to score 35 on. What happens to the OC's grade?",
+                listOf("It drops: the unit fell short of what the matchup projected", "It rises: 24 points is a lot", "Nothing: only wins count"), 0,
+                "Coordinator grades compare the day with what both teams' talent projected.",
             ),
         ),
     )

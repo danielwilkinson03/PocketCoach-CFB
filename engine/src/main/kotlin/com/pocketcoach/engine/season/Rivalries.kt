@@ -109,6 +109,7 @@ class CoachVs(val teamId: String, var wins: Int = 0, var losses: Int = 0)
 @Serializable
 class LegacyState(
     var initialized: Boolean = false,
+    @Serializable(with = com.pocketcoach.engine.save.PackedSeries::class)
     val series: MutableList<SeriesState> = mutableListOf(),
     val programs: MutableMap<String, ProgramState> = mutableMapOf(),
     val groups: MutableList<GroupTrophy> = mutableListOf(),

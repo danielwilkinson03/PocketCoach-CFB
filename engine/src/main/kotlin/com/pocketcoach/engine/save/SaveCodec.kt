@@ -155,6 +155,11 @@ object SaveCodec {
         // 47 -> 48: conference realignment ("realignment" starts empty, the setting defaults to Realistic). Real
         // announced moves are added the first time the save is used; nothing changes until the next season starts.
         { it },
+        // 48 -> 49: smaller saves for long careers. Season awards, followed players, record books, pro careers, old drafts and
+        // rivalry series are now written gzipped (see PackedHistory.kt); the plain lists in older saves still load as they are
+        // and are written packed at the next save. Finished careers kept only for a record book mark, and stat-leader
+        // lists older than last season (never shown), are dropped at the next season review, not here.
+        { it },
     )
 
     private fun markDecemberSignees(obj: JsonObject): JsonObject {

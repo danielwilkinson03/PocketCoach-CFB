@@ -160,10 +160,16 @@ fun GameScreen(vm: AppViewModel) {
     }
     /** A play being watched again (instant replay). Clocks stop while it's open. */
     var replayRec by remember { mutableStateOf<com.pocketcoach.engine.sim.PlayRecord?>(null) }
+    /** The referee is under the hood with your challenge: clocks stop and nothing can be tapped. */
+    var reviewing by remember { mutableStateOf(false) }
+    /** "OVERTURNED" / "UPHELD" over the field for a few seconds after a review. */
+    var reviewBanner by remember { mutableStateOf<String?>(null) }
+    /** The close call you let go without a challenge. */
+    var waivedSnap by remember { mutableIntStateOf(-1) }
     /** Plays the user has called since this screen opened (the first-week tour's "read the result" tip waits for one). */
     var userSnaps by remember { mutableIntStateOf(0) }
     // The first-week tour's tip for the call waiting, if any. Clocks stop while it is open.
-    val guideSpot: com.pocketcoach.engine.clinic.GuideSpot? = if (paused || replayRec != null || halftime || anim != null) null else {
+    val guideSpot: com.pocketcoach.engine.clinic.GuideSpot? = if (paused || replayRec != null || reviewing || halftime || anim != null) null else {
         val call = when (pending) {
             is Pending.OffenseCall -> com.pocketcoach.engine.clinic.GuideSpot.OFFENSE_CALL
             is Pending.DefenseCall -> com.pocketcoach.engine.clinic.GuideSpot.DEFENSE_CALL
@@ -174,7 +180,7 @@ fun GameScreen(vm: AppViewModel) {
             .firstOrNull { guideTipAt(vm, it) != null }
     }
     val guideOpen = guideSpot != null && guideTipAt(vm, guideSpot) != null
-    val frozen = paused || replayRec != null || guideOpen
+    val frozen = paused || replayRec != null || reviewing || guideOpen
 
     BackHandler { if (replayRec != null) replayRec = null else if (depthOpen) depthOpen = false else paused = true }
 
@@ -260,6 +266,7 @@ fun GameScreen(vm: AppViewModel) {
             log.add(0, o.text)
             showWeatherNews()
             showBooth()
+            o.review?.let { reviewBanner = if (it.overturned) "OVERTURNED" else "RULING UPHELD" }
             vm.haptics.react(o.events, good)
             vm.sound.react(o.events, good)
             refreshPending()
@@ -271,7 +278,7 @@ fun GameScreen(vm: AppViewModel) {
 
     /** True when a user tap should be ignored: a play is running, or it's a queued double tap. */
     fun tapBlocked(): Boolean =
-        busy || anim != null || android.os.SystemClock.elapsedRealtime() - lastUserSnapEnd < 500
+        busy || reviewing || anim != null || android.os.SystemClock.elapsedRealtime() - lastUserSnapEnd < 500
 
     /** Run one snap. [user] taps are dropped while a play runs or right after the last one (double taps). */
     fun doSnap(user: Boolean = true, block: () -> SnapOutcome) {
@@ -310,7 +317,36 @@ fun GameScreen(vm: AppViewModel) {
         }
     }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(reviewBanner) {
+        if (reviewBanner != null) { delay(3500); reviewBanner = null }
+    }
+
+    /** Throw the challenge flag on the last play: the game is rebuilt with the review while the referee looks. */
+    fun throwFlag() {
+        if (tapBlocked() || sim.challengeOffer() == null) return
+        reviewing = true
+        vm.haptics.flag()
+        val before = sim
+        scope.launch {
+            val t0 = android.os.SystemClock.elapsedRealtime()
+            val next = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { runCatching { before.challenge() }.getOrNull() }
+            val wait = 2800 - (android.os.SystemClock.elapsedRealtime() - t0)
+            if (wait > 0) delay(wait)
+            if (next != null) {
+                val rec = next.plays.lastOrNull { it.text.contains("CHALLENGE:") }
+                val won = rec != null && GameEvent.OVERTURNED in rec.events
+                vm.replaceGame(next)
+                lastText = rec?.text ?: next.log.lastOrNull() ?: lastText
+                log.add(0, lastText)
+                reviewBanner = if (won) "OVERTURNED" else "RULING UPHELD"
+                if (won) vm.haptics.kickGood() else vm.haptics.tick()
+            }
+            reviewing = false
+        }
+    }
+
+    // Also runs again when a challenge swaps in the rebuilt game.
+    LaunchedEffect(sim) {
         weatherSound()
         refreshPending()
     }
@@ -336,6 +372,7 @@ fun GameScreen(vm: AppViewModel) {
             log.add(0, o.text)
             showWeatherNews()
             showBooth()
+            o.review?.let { reviewBanner = if (it.overturned) "OVERTURNED" else "RULING UPHELD" }
             vm.haptics.react(o.events, pendingGood)
             vm.sound.react(o.events, pendingGood)
         }
@@ -346,9 +383,15 @@ fun GameScreen(vm: AppViewModel) {
     }
 
     // AI-controlled snaps run on their own, a beat apart. HC "watch mode" shows the dots.
-    LaunchedEffect(pending, frozen, anim, refresh, halftime) {
+    LaunchedEffect(pending, frozen, anim, refresh, halftime, waivedSnap) {
         if (frozen || anim != null || halftime) return@LaunchedEffect
         if (pending !is Pending.Auto) return@LaunchedEffect
+        // A close call you could challenge: give the head coach a few seconds before the next snap.
+        sim.challengeOffer()?.takeIf { isHc && it.snapNo != waivedSnap }?.let { o ->
+            delay(8000)
+            waivedSnap = o.snapNo
+            return@LaunchedEffect
+        }
         delay(if (fast) 250 else 550)
         val watch = !sim.userCallsCurrentSide && sim.mode == PlayMode.FULL && isHc
         doSnap(user = false) { sim.simNext(withAnimation = watch) }
@@ -416,13 +459,23 @@ fun GameScreen(vm: AppViewModel) {
                         lastText,
                         style = PcType.bodyStrong.copy(fontSize = 14.sp),
                         modifier = Modifier.fillMaxWidth().background(Pc.NavyDark.copy(alpha = 0.82f)).padding(8.dp),
-                        maxLines = 3,
+                        maxLines = 4,
                     )
                     // The booth: hidden while a play runs, so it never gives the result away.
                     val b = booth
                     if (b != null && a == null) {
                         if (vm.prefs.paAnnouncer) b.pa?.let { BoothLine("PA", it) }
                         if (vm.prefs.radioCall) b.radio?.let { BoothLine("RADIO", it) }
+                    }
+                }
+                if (reviewing || reviewBanner != null) {
+                    Column(
+                        Modifier.align(Alignment.Center).clip(CardShape).background(Pc.NavyDark.copy(alpha = 0.92f)).border(1.dp, Pc.Gold, CardShape)
+                            .padding(horizontal = 18.dp, vertical = 12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(if (reviewing) "UNDER REVIEW" else reviewBanner ?: "", style = PcType.title.copy(color = Pc.Gold))
+                        if (reviewing) Text("The referee is at the replay monitor…", style = PcType.small)
                     }
                 }
                 grade?.let { gr ->
@@ -454,6 +507,11 @@ fun GameScreen(vm: AppViewModel) {
             }
             // Bottom panel
             Column(Modifier.fillMaxWidth().heightIn(min = 200.dp).background(Pc.Navy).verticalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 6.dp)) {
+                val offer = if (a == null && !busy && !reviewing && isHc) sim.challengeOffer()?.takeIf { it.snapNo != waivedSnap } else null
+                if (offer != null) {
+                    val lastPlay = sim.plays.lastOrNull { it.kind == com.pocketcoach.engine.sim.PlayKind.SCRIMMAGE }?.takeIf { it.canReplay }
+                    ChallengeCard(offer, onChallenge = { throwFlag() }, onReplay = lastPlay?.let { pl -> { replayRec = pl } }, onLetGo = { waivedSnap = offer.snapNo })
+                }
                 if (a != null) Text("…", style = PcType.body) else when (val p = pending) {
                     is Pending.OffenseCall -> if (lineUi != null && lineUi.lineUp.offense) {
                         Box(Modifier.crowdShake(p.noise)) { Column {
@@ -724,6 +782,27 @@ fun GameScreen(vm: AppViewModel) {
             replayItemOf(r, sim, null, id)?.let { item ->
                 ReplayViewer(item, starred = if (vm.noHighlights) null else vm.isSaved(id), onStar = { vm.clipOf(r)?.let { vm.saveHighlight(it) } }, onClose = { replayRec = null }, startSpeed = if (r.highlightScore >= 40) 0.5f else 1f)
             }
+        }
+    }
+}
+
+/**
+ * A close call went against you and the booth didn't stop the game: throw the challenge flag before the next snap.
+ * Real 2026 college rules: it takes a timeout, which you keep if the call is overturned.
+ */
+@Composable
+private fun ChallengeCard(o: com.pocketcoach.engine.sim.ChallengeOffer, onChallenge: () -> Unit, onReplay: (() -> Unit)?, onLetGo: () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(CardShape).background(Pc.NavyDark).border(1.dp, Pc.Gold, CardShape).padding(10.dp),
+    ) {
+        Text("CLOSE CALL · ${o.kind.label.uppercase()}", style = PcType.label.copy(color = Pc.Gold))
+        Text("Ruled ${o.ruled} on the field. You want ${o.wanted}.", style = PcType.small)
+        Text(o.hint, style = PcType.small.copy(color = Pc.Text2), modifier = Modifier.padding(top = 2.dp))
+        Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            BigButton("Challenge", Modifier.weight(1.3f), gold = true,
+                sub = "${o.challengesLeft} left · a timeout if it stands") { onChallenge() }
+            if (onReplay != null) BigButton("Watch replay", Modifier.weight(1f)) { onReplay() }
+            BigButton("Let it go", Modifier.weight(0.9f)) { onLetGo() }
         }
     }
 }

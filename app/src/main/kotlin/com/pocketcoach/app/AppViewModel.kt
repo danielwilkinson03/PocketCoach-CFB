@@ -703,6 +703,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         update { SeasonEngine.recordLiveGame(it, sim) }
     }
 
+    /** Swap in the game rebuilt with a coach's challenge ([GameSim.challenge]) and save it. */
+    fun replaceGame(g: GameSim) {
+        game = g
+        recordGame()
+    }
+
     fun simRestOfGame() = guarded {
         val sim = game ?: return@guarded
         runSlow("Simulating the rest of the game", work = { sim.simToEnd() }, then = {

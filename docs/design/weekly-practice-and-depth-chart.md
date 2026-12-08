@@ -76,6 +76,16 @@ Owner's call (December 2026): captains steady chemistry, with no big penalty and
 - **Injuries never cost leadership**: a hurt captain still counts in full. Nothing about captains is random during the season.
 - Old saves hold their vote the first time they load (save version 26).
 
+### Player personalities
+Every player has one personality, shown on his profile (and on a recruit's page once scouted twice). It is worked out from his name and home state (`model/Personality.kt`), so it never changes, follows a recruit after he signs, and needs nothing in the save. Effects are modest:
+- **Steady** (about 42%): no special effects.
+- **Film junkie** (11%): grows about 15% faster in in-season practice.
+- **Coaster** (10%): grows about 15% slower; slightly likelier to transfer. Growth effects apply to your own players only and average out across a roster.
+- **Team first** (12%): only upset about playing time when 10+ overall better than the starter (normal is 5), ignores criticism at the podium, rarely transfers.
+- **Leader** (8%): +10 leadership, so teammates are much more likely to vote him a captain (see Team captains below).
+- **Hothead** (9%): upset when 3+ better than the starter; criticized at the podium, he fires back (-2 team chemistry).
+- **Diva** (8%): upset sitting behind anyone rated lower; praised at the podium, the room loses 1 chemistry; most likely to enter the portal.
+
 ## Role limits
 - **Head coach:** controls all four tiles for the whole team.
 - **OC or DC:** controls practice focus, game plan and depth chart for their side of the ball only. The computer head coach sets practice intensity and handles the other side.

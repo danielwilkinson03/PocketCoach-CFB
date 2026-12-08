@@ -1,7 +1,24 @@
 {
-  "_note": "Hand-kept venue facts that no free source provides. build_datapack.py merges these into venues.json by stadium name. turfColor: the painted field color (hex) for the few famous non-green fields; leave it out for green.",
+  "_note": "Hand-kept venue facts that no free source provides, merged into venues.json by stadium name. turfColor: the painted field color (hex) for the few famous non-green fields; leave it out for green. name: the stadium's current name when ESPN still uses an old one. capacity, state, city: hand-checked facts that win over the Wikipedia snapshot (build_stadiums.py). lat, lon: coordinates for fetch_stadiums.py when the stadium's article has none in its wikitext.",
   "venues": {
-    "Albertsons Stadium": {"turfColor": "#1F4FB8"},
-    "Brooks Stadium (SC)": {"turfColor": "#138A8A"}
+    "Albertsons Stadium": {
+      "turfColor": "#1F4FB8"
+    },
+    "Brooks Stadium (SC)": {
+      "turfColor": "#138A8A"
+    },
+    "Reliant Stadium": {
+      "name": "NRG Stadium"
+    },
+    "Wembley Stadium": {
+      "lat": 51.556,
+      "lon": -0.28
+    },
+    "Memorial Stadium (Norman, OK)": {
+      "capacity": 80126
+    },
+    "Williams Stadium (VA)": {
+      "capacity": 25000
+    }
   }
 }

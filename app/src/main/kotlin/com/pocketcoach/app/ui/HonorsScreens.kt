@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.HubTab
 import com.pocketcoach.app.Screen
+import com.pocketcoach.engine.season.Award
 import com.pocketcoach.engine.season.Career
 import com.pocketcoach.engine.season.Honoree
 import com.pocketcoach.engine.season.Honors
@@ -121,7 +122,7 @@ private fun AwardsTab(c: Career) {
     if (seasons.isEmpty()) {
         PcCard(Modifier.fillMaxWidth()) {
             Text("Awards night is in December", style = FoType.title)
-            Text("The Heisman, every position award, the coaching awards, All-Americans and all-conference teams are announced after the conference title games. Watch the race on the Leaders tab.", style = FoType.small)
+            Text("The ${Award.HEISMAN.short}, every position award, the coaching awards, All-Americans and all-conference teams are announced after the conference title games. Watch the race on the Leaders tab.", style = FoType.small)
         }
     } else {
         if (pick !in seasons) pick = seasons.first()
@@ -131,7 +132,7 @@ private fun AwardsTab(c: Career) {
             onNext = if (i > 0) ({ pick = seasons[i - 1] }) else null)
         Honors.season(c, pick)?.let { SeasonAwards(c, it) }
     }
-    SectionLabel("Real Heisman history")
+    SectionLabel("Real ${Award.HEISMAN.short} history")
     PcCard(Modifier.fillMaxWidth(), onClick = { showHistory = !showHistory }) {
         val list = Honors.history.heisman.sortedByDescending { it.year }
         (if (showHistory) list else list.take(5)).forEach { h -> KeyValue("${h.year} ${h.name} (${h.pos})", h.school) }
@@ -152,7 +153,7 @@ private fun SeasonAwards(c: Career, s: SeasonHonors) {
     }
     val heisman = s.awards.firstOrNull { it.award == com.pocketcoach.engine.season.Award.HEISMAN }
     if (heisman != null) {
-        SectionLabel("Heisman Trophy")
+        SectionLabel(Award.HEISMAN.label)
         PcCard(Modifier.fillMaxWidth(), highlight = true) {
             HonoreeRow(c, heisman.winner)
             if (s.heisman.isNotEmpty()) {
@@ -215,7 +216,7 @@ private fun LeadersTab(vm: AppViewModel, c: Career) {
     val data by produceState<Pair<List<Honoree>, List<StatRow>>?>(null, vm.version, stat) {
         value = withContext(Dispatchers.Default) { Honors.heismanWatch(c, 5) to NationalStats.table(c).leaders(stat, 25) }
     }
-    SectionLabel("Heisman watch")
+    SectionLabel("${Award.HEISMAN.short} watch")
     PcCard(Modifier.fillMaxWidth()) {
         val watch = data?.first
         when {
@@ -291,7 +292,7 @@ private fun RingTab(c: Career) {
     if (ring.isEmpty()) {
         PcCard(Modifier.fillMaxWidth()) {
             Text("No one in the Ring of Honor yet", style = FoType.bodyStrong)
-            Text("Schools honor Heisman winners, two-time first-team All-Americans, national award winners and career record holders when their careers end, and head coaches after a title or a long winning run.", style = FoType.small)
+            Text("Schools honor ${Award.HEISMAN.short} winners, two-time first-team All-Americans, national award winners and career record holders when their careers end, and head coaches after a title or a long winning run.", style = FoType.small)
         }
     }
     ring.forEach { e ->

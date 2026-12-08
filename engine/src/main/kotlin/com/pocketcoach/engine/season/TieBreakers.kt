@@ -46,6 +46,10 @@ enum class TieStep(val label: String) {
 @Serializable
 class ConferenceRules(
     val conference: String,
+    /** Short name for tight spaces ("MWC"); blank when the full name is already short. */
+    val short: String = "",
+    /** One of the power conferences (automatic playoff bid for its champion, bigger budgets and pull). */
+    val power: Boolean = false,
     val source: String = "",
     val twoTeam: List<TieStep> = DEFAULT,
     val multiTeam: List<TieStep> = DEFAULT,
@@ -94,11 +98,17 @@ object TieBreakers {
     fun rules(conference: String): ConferenceRules = pack.conferences.firstOrNull { it.conference == conference } ?: ConferenceRules(conference)
     fun playoffRules(): PlayoffRules = pack.playoff
 
+    /** The power conferences, as the data pack marks them. */
+    fun powerConferences(): Set<String> = pack.conferences.filter { it.power }.map { it.conference }.toSet()
+
+    /** A league's short name for tight spaces ("MWC"), from the data pack; the full name when it has none. */
+    fun shortName(conference: String): String = rules(conference).short.ifBlank { conference }
+
     /** A league's rules with its divisions matched to this career's members (after realignment). */
     fun rules(c: Career, conference: String): ConferenceRules {
         val r = rules(conference)
         if (r.divisions.isEmpty()) return r
-        return ConferenceRules(r.conference, r.source, r.twoTeam, r.multiTeam, r.unevenGamesJoinTie, Realignment.divisions(c, conference, r.divisions))
+        return ConferenceRules(r.conference, r.short, r.power, r.source, r.twoTeam, r.multiTeam, r.unevenGamesJoinTie, Realignment.divisions(c, conference, r.divisions))
     }
 
     fun standings(c: Career, conference: String): Standings {

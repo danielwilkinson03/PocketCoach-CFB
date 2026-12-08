@@ -106,7 +106,7 @@ data class Scenario(
     val oppTimeouts: Int = 3,
     val overtime: Boolean = false,
 ) {
-    val difficultyLabel get() = when (difficulty) { 1 -> "Rookie"; 2 -> "Pro"; 3 -> "All-American"; else -> "Heisman" }
+    val difficultyLabel get() = when (difficulty) { 1 -> "Rookie"; 2 -> "Pro"; 3 -> "All-American"; else -> com.pocketcoach.engine.season.Award.HEISMAN.short }
 
     /** Where the ball is, in plain words. */
     val spotText: String get() = when {

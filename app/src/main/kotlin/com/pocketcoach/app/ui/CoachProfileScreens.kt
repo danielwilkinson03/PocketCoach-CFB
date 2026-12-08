@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.HubTab
 import com.pocketcoach.app.Screen
+import com.pocketcoach.engine.season.Award
 import com.pocketcoach.engine.season.Career
 import com.pocketcoach.engine.season.CoachGame
 import com.pocketcoach.engine.season.CoachProfile
@@ -212,7 +213,7 @@ private fun ProfileProduced(c: Career, onTree: () -> Unit) {
     }
     Gap(12.dp)
     Panel("College honors") {
-        Cells("Heisman winners" to 2f, "${p.heismans.size}" to 1f, end = setOf(1), first = true)
+        Cells("${Award.HEISMAN.short} winners" to 2f, "${p.heismans.size}" to 1f, end = setOf(1), first = true)
         Cells("National award winners" to 2f, "${p.nationalAwards.size + p.heismans.size}" to 1f, end = setOf(1))
         Cells("First-team All-Americans" to 2f, "${p.allAmericaFirst}" to 1f, end = setOf(1))
         Cells("All-Americans (any team)" to 2f, "${p.allAmerica}" to 1f, end = setOf(1))

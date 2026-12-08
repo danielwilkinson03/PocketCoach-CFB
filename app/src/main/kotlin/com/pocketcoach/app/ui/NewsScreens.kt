@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pocketcoach.app.AppViewModel
 import com.pocketcoach.app.Screen
+import com.pocketcoach.engine.season.Award
 import com.pocketcoach.engine.season.Career
 import com.pocketcoach.engine.season.News
 import com.pocketcoach.engine.season.NewsCategory
@@ -147,7 +148,7 @@ fun PreviewShowTeaser(vm: AppViewModel, c: Career) {
             Text("SATURDAY COUNTDOWN", style = FoType.title, modifier = Modifier.weight(1f))
         }
         Gap(4.dp)
-        Text("${News.weekLabel(c, c.week)} preview show: game of the week, your matchup, upset alert, Heisman watch, playoff picture and the panel's picks.", style = FoType.small)
+        Text("${News.weekLabel(c, c.week)} preview show: game of the week, your matchup, upset alert, ${Award.HEISMAN.short} watch, playoff picture and the panel's picks.", style = FoType.small)
         Text("Tap to read", style = FoType.small.copy(color = Fo.Gold))
     }
 }

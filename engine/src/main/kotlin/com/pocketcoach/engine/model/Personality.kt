@@ -5,8 +5,8 @@ package com.pocketcoach.engine.model
  * changes, it is the same on the recruiting board and after he signs, and old saves get personalities with no
  * migration. Effects are modest on purpose: personalities color the locker room, they don't decide seasons.
  *
- * Where each effect lives: practice growth in [com.pocketcoach.engine.season.Development.weeklyChance], benching and
- * leaders in [com.pocketcoach.engine.season.WeekPlanner.afterGame], press answers in
+ * Where each effect lives: practice growth in [com.pocketcoach.engine.season.Development.weeklyChance], benching in
+ * [com.pocketcoach.engine.season.WeekPlanner.afterGame], leaders in [com.pocketcoach.engine.season.Captains.leadership], press answers in
  * [com.pocketcoach.engine.season.Media], transfers in [com.pocketcoach.engine.season.Recruiting.openPortal].
  */
 enum class Personality(
@@ -24,7 +24,7 @@ enum class Personality(
     STEADY("Steady", "Does his job and keeps an even keel. No surprises.", 42, 1.0, 5, 0),
     FILM_JUNKIE("Film junkie", "Lives in the film room. Grows a little faster in practice.", 11, 1.14, 5, 0),
     TEAM_FIRST("Team first", "Puts the team ahead of his snaps. Rarely upset about playing time, shrugs off criticism, seldom transfers.", 12, 1.0, 10, -5),
-    LEADER("Leader", "The locker room follows him. When he starts and is happy, team chemistry rises each week.", 8, 1.0, 5, -3),
+    LEADER("Leader", "The locker room follows him. Teammates are much more likely to vote him a captain.", 8, 1.0, 5, -3),
     HOTHEAD("Hothead", "Plays with an edge and has a short fuse. Upset sooner when benched, and fires back when criticized in public.", 9, 1.0, 3, 5),
     DIVA("Diva", "Wants the spotlight. Upset by any benching, loves public praise, and the first to look at the portal.", 8, 1.0, 0, 12),
     COASTER("Coaster", "Gets by on talent. Grows a little slower in practice.", 10, 0.85, 5, 3),

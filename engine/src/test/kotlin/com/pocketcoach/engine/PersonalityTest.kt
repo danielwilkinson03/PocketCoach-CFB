@@ -11,7 +11,7 @@ import com.pocketcoach.engine.season.Development
 import com.pocketcoach.engine.season.Difficulty
 import com.pocketcoach.engine.season.Media
 import com.pocketcoach.engine.season.SeasonEngine
-import com.pocketcoach.engine.season.WeekPlanner
+import com.pocketcoach.engine.season.Captains
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -70,12 +70,10 @@ class PersonalityTest {
     }
 
     @Test
-    fun leadersLiftChemistryButOnlyALittle() {
-        val c = career()
-        val all = c.roster.map { it.id }.toSet()
-        val leaders = c.roster.count { it.personality == Personality.LEADER }
-        assertTrue(leaders > 0)
-        assertEquals(minOf(2, leaders), WeekPlanner.leaderLift(c, all))
-        assertEquals(0, WeekPlanner.leaderLift(c, emptySet()))
+    fun leadersAreLikelierCaptains() {
+        val p = career().roster.first()
+        fun withPersonality(pp: Personality) = generateSequence(0) { it + 1 }.map { p.copy(lastName = p.lastName + it) }.first { it.personality == pp }
+        val diff = Captains.leadership(withPersonality(Personality.LEADER)) - Captains.leadership(withPersonality(Personality.STEADY))
+        assertTrue(diff in 1..10, "leaders get up to 10 more leadership: $diff")
     }
 }

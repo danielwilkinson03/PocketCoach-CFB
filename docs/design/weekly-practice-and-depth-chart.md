@@ -62,13 +62,26 @@ Goal: adds story and stakes without pulling focus from football. At most **one e
 - **Chemistry events**, shown in the Locker Room tile as a short card with 2 or 3 choices. Examples: a senior asks for more snaps; two receivers argue over targets; a team captain calls a players-only meeting after a loss; a freshman thinks about transferring. Each choice has a clear small effect.
 - Events are optional. Ignoring one lets staff pick a neutral answer.
 
+## Team captains and leaders
+Owner's call (December 2026): captains steady chemistry, with no big penalty and no luck involved.
+- Every player has a **Leadership** number (on his player page), from class year, redshirt, awareness, overall, weeks in a row as a starter, and a fixed "natural leader" trait.
+- **Preseason vote**: before every season the players vote 4 captains, 2 on offense and 2 on defense. The vote shares are shown in the Locker Room. Captains stay captains all season.
+- **Coach's pick**: once a season the coach may replace one captain with his own pick, for a small team chemistry cost (2 points).
+- **Steadiness** (Young / Solid / Strong) comes from the captains' average leadership. Steady captains:
+  - cut chemistry drops after a loss, unhappy stars or a rivalry loss by up to 2 points (never turn a drop into a gain);
+  - pull team chemistry below 50 back up by 1 or 2 points a week (never above 50);
+  - talk to the best unhappy teammate once a week so he plays without the upset penalty that week.
+- Captains call the players-only meeting event.
+- **Injuries never cost leadership**: a hurt captain still counts in full. Nothing about captains is random during the season.
+- Old saves hold their vote the first time they load (save version 26).
+
 ### Player personalities
 Every player has one personality, shown on his profile (and on a recruit's page once scouted twice). It is worked out from his name and home state (`model/Personality.kt`), so it never changes, follows a recruit after he signs, and needs nothing in the save. Effects are modest:
 - **Steady** (about 42%): no special effects.
 - **Film junkie** (11%): grows about 15% faster in in-season practice.
-- **Coaster** (10%): grows about 15% slower; slightly likelier to transfer.
+- **Coaster** (10%): grows about 15% slower; slightly likelier to transfer. Growth effects apply to your own players only and average out across a roster.
 - **Team first** (12%): only upset about playing time when 10+ overall better than the starter (normal is 5), ignores criticism at the podium, rarely transfers.
-- **Leader** (8%): a happy starting leader adds 1 team chemistry after each game (at most 2 a week); leaders call the players-only meeting event. Growth factors average out to 1.0 across the country, so long careers stay balanced.
+- **Leader** (8%): +10 leadership, so teammates are much more likely to vote him a captain (see Team captains below).
 - **Hothead** (9%): upset when 3+ better than the starter; criticized at the podium, he fires back (-2 team chemistry).
 - **Diva** (8%): upset sitting behind anyone rated lower; praised at the podium, the room loses 1 chemistry; most likely to enter the portal.
 

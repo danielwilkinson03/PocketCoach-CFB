@@ -35,6 +35,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -169,7 +172,7 @@ fun ReplayViewer(item: ReplayItem, starred: Boolean?, onStar: () -> Unit, onClos
 
 // ---------- box score, play-by-play, drive chart ----------
 
-enum class StatsTab(val label: String) { BOX("Box score"), PLAYS("Plays"), DRIVES("Drives") }
+enum class StatsTab(val label: String) { BOX("Box score"), PLAYS("Plays"), DRIVES("Drives"), WIN("Win %") }
 
 @Composable
 fun StatsTabs(selected: StatsTab, onPick: (StatsTab) -> Unit) {
@@ -185,7 +188,104 @@ fun GameStats(sim: GameSim, tab: StatsTab, onReplay: (PlayRecord) -> Unit) {
         StatsTab.BOX -> BoxScore(sim)
         StatsTab.PLAYS -> PlayByPlay(sim, onReplay)
         StatsTab.DRIVES -> DriveChart(sim)
+        StatsTab.WIN -> WinChart(sim, onReplay)
     }
+}
+
+// ---------- live win probability ----------
+
+/** Your win chance before every play (a broadcast-style line chart) and the plays that swung it most. */
+@Composable
+private fun WinChart(sim: GameSim, onReplay: (PlayRecord) -> Unit) {
+    val me = sim.userSide
+    val mine = sim.team(me).info
+    val theirs = sim.team(me.other()).info
+    val chart = sim.winChart(me)
+    val now = chart.last()
+    val myColor = teamColor(mine.primaryColor)
+    val theirColor = teamColor(theirs.primaryColor)
+    PcCard(Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("${mine.school.uppercase()} WIN CHANCE", style = PcType.label)
+                Text(if (sim.isOver) "Final" else "Pregame ${chart.first()}%", style = PcType.small.copy(color = Pc.Muted))
+            }
+            Text("$now%", style = PcType.headline.copy(color = Pc.Gold))
+        }
+        Gap(8.dp)
+        Row {
+            Column(Modifier.height(150.dp).width(40.dp), verticalArrangement = Arrangement.SpaceBetween) {
+                Text(mine.abbr, style = PcType.small.copy(fontSize = 11.sp, color = Pc.Text), maxLines = 1)
+                Text("50%", style = PcType.small.copy(fontSize = 11.sp, color = Pc.Muted))
+                Text(theirs.abbr, style = PcType.small.copy(fontSize = 11.sp, color = Pc.Text), maxLines = 1)
+            }
+            Canvas(Modifier.weight(1f).height(150.dp)) {
+                val w = size.width; val h = size.height
+                val n = (chart.size - 1).coerceAtLeast(1)
+                fun x(i: Int) = w * i / n
+                fun y(p: Int) = h * (100 - p) / 100f
+                drawRect(Pc.NavyDark, Offset.Zero, size)
+                for (p in listOf(25, 75)) drawLine(Color.White.copy(alpha = 0.10f), Offset(0f, y(p)), Offset(w, y(p)), 1f)
+                // Quarter breaks: a line where each new period starts.
+                var lastPeriod = sim.plays.firstOrNull()?.period
+                sim.plays.forEachIndexed { i, r ->
+                    if (r.period != lastPeriod) {
+                        lastPeriod = r.period
+                        drawLine(Color.White.copy(alpha = 0.22f), Offset(x(i), 0f), Offset(x(i), h), 1f)
+                    }
+                }
+                val mid = y(50)
+                val area = Path().apply {
+                    moveTo(0f, mid)
+                    chart.forEachIndexed { i, p -> lineTo(x(i), y(p)) }
+                    lineTo(x(chart.size - 1), mid)
+                    close()
+                }
+                clipRect(0f, 0f, w, mid) { drawPath(area, myColor.copy(alpha = 0.45f)) }
+                clipRect(0f, mid, w, h) { drawPath(area, theirColor.copy(alpha = 0.45f)) }
+                drawLine(Color.White.copy(alpha = 0.45f), Offset(0f, mid), Offset(w, mid), 1.5f)
+                val line = Path().apply {
+                    chart.forEachIndexed { i, p -> if (i == 0) moveTo(x(i), y(p)) else lineTo(x(i), y(p)) }
+                }
+                drawPath(line, Pc.Gold, style = Stroke(width = 2.5.dp.toPx()))
+                drawCircle(Pc.Gold, 4.dp.toPx(), Offset(x(chart.size - 1), y(now)))
+            }
+        }
+        Row(Modifier.fillMaxWidth().padding(start = 40.dp, top = 2.dp)) {
+            Text("Kickoff", style = PcType.small.copy(fontSize = 11.sp, color = Pc.Muted), modifier = Modifier.weight(1f))
+            Text(if (sim.isOver) "Final" else "Now", style = PcType.small.copy(fontSize = 11.sp, color = Pc.Muted))
+        }
+    }
+    SectionLabel("Biggest swings")
+    val swings = sim.swingPlays(me)
+    if (swings.isEmpty()) Text("No big swings yet.", style = PcType.small)
+    for (s in swings) {
+        val r = s.play
+        Row(
+            Modifier.fillMaxWidth().padding(vertical = 2.dp).clip(CardShape).background(Pc.Card)
+                .then(if (r.canReplay) Modifier.clickable { onReplay(r) } else Modifier).heightIn(min = 48.dp).padding(horizontal = 10.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    "${r.period} ${GameSim.fmtClock(r.clock)}" + (if (r.situation.isNotEmpty()) " · ${r.situation}" else "") + " · ${s.before}% → ${s.after}%",
+                    style = PcType.small.copy(fontSize = 11.sp, color = Pc.Muted),
+                )
+                Text(r.text, style = PcType.small.copy(color = Pc.Text), maxLines = 3, overflow = TextOverflow.Ellipsis)
+            }
+            Text(
+                (if (s.change > 0) "+" else "−") + "${s.size}%",
+                style = PcType.bodyStrong.copy(color = if (s.change > 0) Pc.Good else Pc.Bad),
+                modifier = Modifier.padding(start = 8.dp),
+            )
+            if (r.canReplay) Text("▶", style = PcType.title.copy(color = Pc.Gold, fontSize = 18.sp), modifier = Modifier.padding(start = 8.dp))
+        }
+    }
+    Gap(6.dp)
+    Text(
+        "Win chance comes from the score, the time left, who has the ball and where, and how the teams matched up before kickoff. A swing is how much one play moved it.",
+        style = PcType.small.copy(color = Pc.Muted),
+    )
 }
 
 @Composable

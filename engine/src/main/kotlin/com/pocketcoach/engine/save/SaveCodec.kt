@@ -107,7 +107,10 @@ object SaveCodec {
         // 30 -> 31: coach profile game log ("coachLog"). The log
         // starts empty and fills in the season in progress the first time it's used; older seasons keep their totals.
         { it },
-        // 31 -> 32: booster wishes count (Booster.mood, wishResult, target, walkedAway, yearsGiving and
+        // 31 -> 32: rival head coaches and feuds ("coaches"). Starts empty; every school gets a coach the first time it's
+        // used, following the computer programs' head coaches (Career.league), with his school's old 4th-down habits.
+        { it },
+        // 32 -> 33: booster wishes count (Booster.mood, wishResult, target, walkedAway, yearsGiving and
         // RecruitingState.bonusNextK). All default to a neutral booster with this season's wish still open.
         { it },
     )

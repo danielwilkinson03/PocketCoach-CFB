@@ -115,7 +115,13 @@ object SaveCodec {
         // 33 -> 34: revenue sharing (Career.payroll; Prospect.userRev). Both default to empty/zero; the staff split
         // the school's budget across the roster the first time the save is used.
         { it },
-        // 34 -> 35: bowl season (opt-outs, bowl practices, bowl trip). "bowl" starts empty and is set up on the next
+        // 34 -> 35: post-game report cards for coaches and key calls ("grades"). Starts empty; games played from
+        // here on are graded.
+        { it },
+        // 35 -> 36: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
+        // "summer" defaults to an empty plan (the strength staff's picks); a save sitting on draft night moves on to it.
+        { it },
+        // 36 -> 37: bowl season (opt-outs, bowl practices, bowl trip). "bowl" starts empty and is set up on the next
         // selection day; a save made during bowl week plays that bowl as before (nobody opts out).
         { it },
     )

@@ -3,6 +3,12 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Summer conditioning (December 2026)
+- **New offseason step after the NFL Draft**: Summer conditioning. Pick a focus for each position group (Balanced, Speed and agility, Strength and size, Endurance, Recovery and mobility) and a load (Standard or Push it). Head coaches set every group, OC the offense, DC the defense; the strength staff pick the rest (speed for RB/WR/DB, strength for OL/DL/TE, balanced elsewhere).
+- Real rating changes with tradeoffs: speed work costs a little strength and a few pounds, strength work adds pounds and costs a step, endurance raises stamina (less late-game fatigue), recovery raises durability (fewer injuries all season). Freshmen change most, seniors least, a better weight room a bit more. A fitting focus is worth about +1 overall; gains never pass a player's potential.
+- Push it makes changes about 50% bigger with a chance of summer injuries that carry into the season. The screen previews each group's average change; last summer's results are shown the next year. New clinic lesson "Summer conditioning". Save version 36.
+- Computer teams' yearly growth already includes a normal summer (it is tuned so the national picture stays realistic), so they don't run the extra summer plan. Your staff's default plan is worth a small edge (about half a point of overall at the positions it fits).
+
 ## Film room (December 2026)
 - **Opponent film room** before every game (Week screen and Game plan): 6 clips of the opponent's favorite calls by down and distance, each with one easy question (formation, kind of play, coverage, deep safeties) and a short lesson after. Right answers give a small edge in the game when they use those calls. New clinic lesson "The film room". Save format version 33 (older saves load with no film studied).
 - Simplified: clips show a still pre-snap picture and the play art, not an animated replay; computer opponents don't watch film on you (they already learn your tendencies during games).
@@ -183,7 +189,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Other teams opt out too**: every computer postseason team's opt-outs are rolled and taken out of its lineup; your opponent's are listed on Bowl prep.
 - **Bowl practices**: every postseason team gets 2 extra weeks of growth. You pick Develop the young players (freshmen and sophomores grow about twice as much, 2 game-plan keys), Balanced, or Game-plan the opponent (fresh legs, 4 keys, little growth).
 - **Bowl trip**: neutral-site bowls and playoff games bring two trip events in the locker room (curfew, team outing, media-day trash talk, the Rose Bowl steak night). A loose curfew can lead to a missed curfew; sending a player home keeps him out of the game.
-- Save version 35 (`Career.bowl`).
+- Save version 37 (`Career.bowl`).
 
 ## NFL draft and pro careers (December 2026)
 - **Juniors weighing the NFL** on the first offseason screen: projected round and board rank, "Ask him to stay" or "His decision" (deadline January 15). The NFL season's Super Bowl and your alumni's honors are shown there too.

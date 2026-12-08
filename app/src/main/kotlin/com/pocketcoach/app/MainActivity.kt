@@ -187,6 +187,7 @@ fun App(vm: AppViewModel) {
         Screen.CoachProfile -> Screen.Hub(HubTab.CAREER)
         Screen.Playbook -> Screen.Hub(HubTab.TEAM)
         is Screen.Honors -> Screen.Hub(HubTab.CAREER)
+        Screen.Grades -> Screen.Hub(HubTab.CAREER)
         is Screen.AppIcon -> s.back
         is Screen.HomeWidget -> s.back
         is Screen.MySounds -> s.back
@@ -221,6 +222,7 @@ private fun Screens(vm: AppViewModel, s: Screen) {
         Screen.PreGame -> PreGameScreen(vm)
         Screen.Game -> GameScreen(vm)
         Screen.PostGame -> PostGameScreen(vm)
+        Screen.Grades -> com.pocketcoach.app.ui.GradesScreen(vm)
         Screen.Review -> ReviewScreen(vm)
         Screen.Offseason -> OffseasonScreen(vm)
         is Screen.PlayerDetail -> PlayerDetailScreen(vm, s.id, s.back)

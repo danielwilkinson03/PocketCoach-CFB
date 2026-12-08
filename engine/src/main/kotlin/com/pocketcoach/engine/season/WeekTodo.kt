@@ -5,7 +5,7 @@ import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.PositionGroup
 
 /** Where a to-do item sends you. */
-enum class TodoTarget { PRACTICE, GAME_PLAN, DEPTH_CHART, LOCKER_ROOM, RECRUITING, CALL_SHEET, PRESS, STORYLINES, RIVALRY, INJURY_REPORT, ATHLETIC_DIRECTOR }
+enum class TodoTarget { PRACTICE, GAME_PLAN, DEPTH_CHART, LOCKER_ROOM, RECRUITING, CALL_SHEET, PRESS, STORYLINES, RIVALRY, INJURY_REPORT, OPPONENT_FILM, ATHLETIC_DIRECTOR }
 
 /**
  * One line of the week hub's to-do list. [needsYou] items are real problems (an injured starter, a recruit
@@ -99,6 +99,7 @@ object WeekTodo {
         }
         out += TodoItem("Set practice", TodoTarget.PRACTICE, needsYou = false, done = p.practiceSet)
         out += TodoItem("Pick game plan points", TodoTarget.GAME_PLAN, needsYou = false, done = p.planSet)
+        if (OpponentFilm.available(c)) out += TodoItem("Study the opponent's film (a small edge on game day)", TodoTarget.OPPONENT_FILM, needsYou = false, done = OpponentFilm.grade(c).done)
         if (c.callSheet.isEmpty) out += TodoItem("Build your call sheet (one-tap plays in games)", TodoTarget.CALL_SHEET, needsYou = false)
         return out.sortedWith(compareBy({ it.done }, { !it.needsYou }))
     }

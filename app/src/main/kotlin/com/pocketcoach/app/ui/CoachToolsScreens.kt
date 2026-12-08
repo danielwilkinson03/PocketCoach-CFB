@@ -243,6 +243,7 @@ private fun todoScreen(t: TodoTarget): Screen = when (t) {
     TodoTarget.ATHLETIC_DIRECTOR -> Screen.AthleticDirector
     TodoTarget.INJURY_REPORT -> Screen.InjuryReport
     TodoTarget.RIVALRY -> Screen.RivalryWeek()
+    TodoTarget.OPPONENT_FILM -> Screen.OpponentFilm
 }
 
 // ---------------------------------------------------------------- sim ahead

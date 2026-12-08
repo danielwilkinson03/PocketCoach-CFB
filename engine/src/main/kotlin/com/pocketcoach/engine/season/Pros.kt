@@ -158,7 +158,9 @@ class ProState(
     /** This cycle's draft board, January to draft night. */
     var board: MutableList<DraftProspect> = mutableListOf(),
     var boardSeason: Int = 0,
+    @Serializable(with = com.pocketcoach.engine.save.PackedDrafts::class)
     var drafts: MutableList<DraftClass> = mutableListOf(),
+    @Serializable(with = com.pocketcoach.engine.save.PackedProPlayers::class)
     var players: MutableList<ProPlayer> = mutableListOf(),
     /** Players drafted from each school in recent drafts (oldest first, up to 4). */
     var schoolPicks: MutableMap<String, MutableList<Int>> = mutableMapOf(),

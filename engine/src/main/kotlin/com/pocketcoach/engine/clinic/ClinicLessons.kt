@@ -26,7 +26,7 @@ object ClinicLessons {
             theBooth,
             safeties, tells, disguises, beatingLooks, trickPlays, selfScout,
             callingDefense, bigDecisions, otherSideline, quickPlay, historicMoments,
-            week, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, signingDay, programsRiseAndFall, facilities, media, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
+            week, captains, injuries, filmGrades, newsDesk, shortcuts, rivalries, rivalryWeek, bigGames, titleRace, recruiting, recruitingTrail, jucoInternational, earlyEnrollees, nilPortal, signingDay, programsRiseAndFall, facilities, media, discipline, career, contracts, interviews, coachingTree, rulesCommittee, eligibility, nflDraft, honors, retirement,
         )
     }
 
@@ -134,6 +134,19 @@ object ClinicLessons {
                     "Under \"App icon\" on the title screen or the Career tab, pick any school and the coach-headset icon on your home screen takes its colors. Your phone can take a few seconds to show it, and some home screens move the shortcut when it changes.",
                 ),
             ),
+            ClinicPage(
+                "The home screen widget",
+                listOf(
+                    "Put a PocketCoach card on your phone's home screen: \"Home screen widget\" on the title screen or the Career tab has an Add to home screen button. Or touch and hold an empty spot on the home screen, tap Widgets, and drag PocketCoach CFB out.",
+                    "When you place it, pick which career save it follows (or \"Last played\"), up to five lines in the order you tap them, and the look: black and metallic gold, or your school's colors.",
+                    "To change it later, touch and hold the widget and tap the pencil (or Customize). Stretch it taller and it has more room for its lines. Tap it to open the game.",
+                ),
+                Table(listOf(
+                    "Season and career" to "Record and ranking, next game, last result, conference place, career record",
+                    "Program" to "Trophy case, job security, top player, recruiting class",
+                    "Historic Moments" to "Today's Daily Moment, your daily streak, moments won, scenarios beaten",
+                )),
+            ),
         ),
         quiz = listOf(
             ClinicQuestion(
@@ -145,6 +158,11 @@ object ClinicLessons {
                 "In colorblind mode, how do you spot a hook zone in the play art?",
                 listOf("A solid blue bubble", "A dashed green bubble", "A dotted pink bubble"), 1,
                 "Hook zones have a dashed outline. Deep zones are solid and flat zones are dotted, so the shape tells you even without the color.",
+            ),
+            ClinicQuestion(
+                "You won the Daily Moment on Monday and Tuesday, then skipped Wednesday. What does the widget's daily streak say on Thursday?",
+                listOf("2 days", "0 days, best 2", "3 days"), 1,
+                "A streak needs a win every day. Miss one and it starts over, but your best streak is kept.",
             ),
         ),
     )
@@ -299,7 +317,7 @@ object ClinicLessons {
 
     private val replayAndStats = ClinicLesson(
         id = "replay_stats", chapter = ClinicChapter.GAME_DAY, title = "Replays, highlights and the box score",
-        summary = "Watch any play again, keep your best ones, and read the stats mid-game.",
+        summary = "Watch any play again, keep your best ones, and read the stats and your live win chance mid-game.",
         pages = listOf(
             ClinicPage(
                 "Instant replay",
@@ -329,6 +347,14 @@ object ClinicLessons {
                 )),
             ),
             ClinicPage(
+                "Live win chance",
+                listOf(
+                    "The Win % tab charts your chance of winning before every snap, like a TV broadcast. Above the middle line you're favored; below it, the other team is.",
+                    "It comes from the score, the time left, who has the ball and where (a 1st down at their 20 is worth far more than 3rd and long at your own 10), and how the teams matched up before kickoff. A lead counts for more as the clock runs down.",
+                    "Biggest swings lists the plays that moved your chance the most, with how far. Tap one with a ▶ to watch it again. The same tab is on the final screen.",
+                ),
+            ),
+            ClinicPage(
                 "Flags",
                 listOf(
                     "Teams draw about 6 accepted penalties a game, like real FBS teams. A foul that would only help the team that committed it (holding on a run that lost yards) is declined.",
@@ -350,6 +376,11 @@ object ClinicLessons {
                 "What happens to the clocks while you watch a replay mid-game?",
                 listOf("They keep running", "They stop", "Only the play clock runs"), 1,
                 "Both clocks stop during a replay, just like pausing.",
+            ),
+            ClinicQuestion(
+                "You lead by 3. Where is a lead worth the most on the win chart?",
+                listOf("Early in the 1st quarter", "At halftime", "Late in the 4th quarter"), 2,
+                "The less time the other team has to answer, the more a lead is worth.",
             ),
         ),
     )
@@ -1123,6 +1154,42 @@ object ClinicLessons {
         ),
     )
 
+    private val captains = ClinicLesson(
+        id = "captains", chapter = ClinicChapter.WEEK, title = "Captains and leaders",
+        summary = "Who your players follow, and how they keep the locker room steady.",
+        pages = listOf(
+            ClinicPage(
+                "The captain vote",
+                listOf(
+                    "Before every season your players vote for 4 captains: 2 on offense and 2 on defense. You'll see the vote in the Locker room.",
+                    "Players vote for leaders they respect: upperclassmen, long-time starters, smart (high awareness) players and natural leaders. Each player's Leadership number is on his player page.",
+                    "Once a season you may replace one captain with your own pick. It costs a little team chemistry, because some players wanted their vote to stand.",
+                ),
+            ),
+            ClinicPage(
+                "What captains do",
+                listOf(
+                    "Captains steady the room. After a loss, or when stars are unhappy, team chemistry drops less. When chemistry is low, they pull it back up a little each week.",
+                    "Steady captains also talk to one unhappy teammate a week. He plays without the upset penalty that week, but bench him again and he'll be upset again.",
+                    "Captains call the players-only meetings, too.",
+                    "Losing a captain to injury costs you nothing: he still leads from the sideline. Nothing about captains is left to chance.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your best captain is hurt for 4 weeks. What happens to the locker room?",
+                listOf("Chemistry crashes", "Nothing: he still leads from the sideline", "The team votes a new captain"), 1,
+                "An injured captain keeps leading. Only a new season brings a new vote.",
+            ),
+            ClinicQuestion(
+                "Who do players usually vote for?",
+                listOf("The freshman with the best stats", "Respected upperclassmen and long-time starters", "Whoever the coach likes"), 1,
+                "Experience, starting week after week, awareness and natural leadership earn votes.",
+            ),
+        ),
+    )
+
     private val injuries = ClinicLesson(
         id = "injury_report", chapter = ClinicChapter.WEEK, title = "Injuries and the injury report",
         summary = "Who is hurt, for how long, and whether to play him.",
@@ -1225,7 +1292,7 @@ object ClinicLessons {
             ClinicPage(
                 "The week's to-do list",
                 listOf(
-                    "The Week screen tells you how many things need you: an injured starter, a locker room situation, a player story decision, a group that will be worn down, a recruit close to deciding.",
+                    "The Week screen tells you how many things need you: an injured or suspended starter, a locker room situation, a discipline case, a player story decision, a group that will be worn down, a recruit close to deciding.",
                     "Below those are reminders your staff will cover if you skip them, like practice and the game plan. Tap any line to go there.",
                 ),
             ),
@@ -1240,7 +1307,7 @@ object ClinicLessons {
                 "Sim ahead",
                 listOf(
                     "Sim ahead lets your staff run the week and quick-sims the games: next week, until you're needed, or to the end of the regular season.",
-                    "It stops early when a starter gets hurt, a top recruit on your board is about to commit, a locker room situation or player story decision comes up, or a big game is next (rivalry, ranked opponent, title game, bowl or playoff), so you can play that one yourself.",
+                    "It stops early when a starter gets hurt, a top recruit on your board is about to commit, a locker room situation, a discipline decision or a player story decision comes up, or a big game is next (rivalry, ranked opponent, title game, bowl or playoff), so you can play that one yourself.",
                     "Choose which of these stop it in Career, Settings. In the offseason, \"Sim to Signing Day\" lets staff handle raises and the portal.",
                 ),
             ),
@@ -1843,6 +1910,49 @@ object ClinicLessons {
                 "You guaranteed a win, then lost. What happens?",
                 listOf("Nothing", "Your hot seat jumps and reputation drops", "The opponent gets a penalty"), 1,
                 "A broken promise heats up your seat and costs reputation. Keep it and you get the opposite.",
+            ),
+        ),
+    )
+
+    private val discipline = ClinicLesson(
+        id = "discipline_academics", chapter = ClinicChapter.WEEK, title = "Discipline and academics",
+        summary = "Suspensions, grades and staying eligible.",
+        pages = listOf(
+            ClinicPage(
+                "When a player gets in trouble",
+                listOf(
+                    "A few times a season a player breaks team rules (missed curfew, skipped meetings, late to practice). Once every couple of seasons someone gets arrested. Decisions show up in the Locker room and on your to-do list.",
+                    "As head coach it's your call: handle it in-house, suspend him, or dismiss a repeat offender. Letting an arrested player keep playing heats up your seat. As a coordinator, the head coach decides.",
+                    "Some suspensions aren't yours to give: the conference suspends a player ejected for fighting, and the NCAA suspends players who bet on sports (10 to 30% of a season).",
+                    "Suspended players still practice but don't dress on game day. Suspensions count games, not weeks, so a bye doesn't shorten one, and they carry into bowls and next season.",
+                ),
+                Table(listOf(
+                    "Handle it in-house" to "He plays; a repeat pass hurts chemistry",
+                    "Suspend him" to "He sits; the team sees the rules apply",
+                    "Dismiss him" to "Gone for good (repeat or serious cases)",
+                    "Indefinite suspension" to "Sits until his legal case is settled",
+                )),
+            ),
+            ClinicPage(
+                "Grades and eligibility",
+                listOf(
+                    "Every player has a GPA (on his player page). Missed classes drag it down. Freshmen and anyone under 2.50 go to study hall automatically, and a better football building (academic center) helps everyone.",
+                    "Midterm reports come in week 7. If a key player is failing a class you can send him to tutoring: he skips Thursday practice for the rest of the fall, but his grades come up.",
+                    "Fall grades post after the conference title games. Pass fewer than 9 credit hours and he misses the bowl or playoff, and under football's real 9-hour rule he also sits the first 4 games next season unless he catches up in summer school.",
+                    "Before each season the NCAA's real progress-toward-degree minimums are checked: a 1.8 GPA going into year two, 1.9 into year three and 2.0 after that. Fall short and he's ineligible for the whole season.",
+                ),
+            ),
+        ),
+        quiz = listOf(
+            ClinicQuestion(
+                "Your starter passed only 6 credit hours this fall. What happens?",
+                listOf("Nothing until next fall", "He misses the bowl and, unless he catches up, the first 4 games next season", "He loses a year of eligibility"), 1,
+                "Fall grades decide bowl eligibility, and football's 9-hour rule costs the first 4 games of next season unless he makes the hours up.",
+            ),
+            ClinicQuestion(
+                "Does a bye week count toward a one-game suspension?",
+                listOf("Yes", "No, suspensions count games"), 1,
+                "A suspension is served in games your team actually plays.",
             ),
         ),
     )

@@ -62,6 +62,32 @@ Goal: adds story and stakes without pulling focus from football. At most **one e
 - **Chemistry events**, shown in the Locker Room tile as a short card with 2 or 3 choices. Examples: a senior asks for more snaps; two receivers argue over targets; a team captain calls a players-only meeting after a loss; a freshman thinks about transferring. Each choice has a clear small effect.
 - Events are optional. Ignoring one lets staff pick a neutral answer.
 
+## Team captains and leaders
+Owner's call (December 2026): captains steady chemistry, with no big penalty and no luck involved.
+- Every player has a **Leadership** number (on his player page), from class year, redshirt, awareness, overall, weeks in a row as a starter, and a fixed "natural leader" trait.
+- **Preseason vote**: before every season the players vote 4 captains, 2 on offense and 2 on defense. The vote shares are shown in the Locker Room. Captains stay captains all season.
+- **Coach's pick**: once a season the coach may replace one captain with his own pick, for a small team chemistry cost (2 points).
+- **Steadiness** (Young / Solid / Strong) comes from the captains' average leadership. Steady captains:
+  - cut chemistry drops after a loss, unhappy stars or a rivalry loss by up to 2 points (never turn a drop into a gain);
+  - pull team chemistry below 50 back up by 1 or 2 points a week (never above 50);
+  - talk to the best unhappy teammate once a week so he plays without the upset penalty that week.
+- Captains call the players-only meeting event.
+- **Injuries never cost leadership**: a hurt captain still counts in full. Nothing about captains is random during the season.
+- Old saves hold their vote the first time they load (save version 26).
+
 ## Role limits
 - **Head coach:** controls all four tiles for the whole team.
 - **OC or DC:** controls practice focus, game plan and depth chart for their side of the ball only. The computer head coach sets practice intensity and handles the other side.
+
+## Discipline and academics (December 2026)
+
+Daniel asked for discipline, suspensions and academics, at realistic frequencies. Built in `engine/.../season/Discipline.kt`.
+
+- **Team rules** (about 2 a season): missed curfew, skipped meetings, late to practice. Head coach chooses: handle it in-house, suspend 1 game, suspend 2 (repeat offender), or dismiss (third strike). Giving a repeat offender another pass costs chemistry.
+- **Arrests** (about one every two seasons; 30% felonies): suspend indefinitely until the case settles (2-4 weeks, charges often dropped), suspend 1 game (misdemeanor), dismiss, or let him play (hot seat rises, a lot for a felony).
+- **Not your call**: the conference suspends a player ejected for fighting (about 1 game in 60); the NCAA suspends players who bet on sports for 10-30% of a season (very rare; the ban on pro sports betting stayed in place after November 2025).
+- As OC or DC, the computer head coach decides, the way most real coaches do. Unanswered cases are handled by staff at kickoff.
+- Suspended and ineligible players practice but don't dress. Suspensions count games played (not byes) and carry into bowls and next season.
+- **Academics**: every player has a GPA (hidden aptitude plus missed classes, study hall, tutoring and the football building's academic center). Study hall is automatic for freshmen, players under 2.50 and anyone who missed 3 classes. Week 7 midterm reports can put a key player in tutoring (skips Thursday practice). Fall grades post after the title games: under 9 hours passed means no bowl or playoff and, by football's real 9-hour rule, 4 games next season unless he catches up. Before each season the real progress-toward-degree minimums apply (1.8 into year two, 1.9 into year three, 2.0 after) with summer school saving most near-misses.
+- Measured over 9 simulated seasons: about 2.5 team-rule cases and 0.2-0.5 arrests a season; about 1.3 players miss the postseason for grades and 0.8 sit a whole season (real teams lose 1-3 a year to grades); about 8 player-games missed a season in all.
+- Shown in the Locker room (Team tab): the decision card, who is out, team GPA, the academic watch list and the season's log. GPA and status are on each player page; the roster shows "Suspended" or "Academically ineligible".

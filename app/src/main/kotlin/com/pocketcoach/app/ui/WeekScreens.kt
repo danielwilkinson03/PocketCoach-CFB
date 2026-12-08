@@ -25,6 +25,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -364,6 +366,7 @@ fun LockerRoomScreen(vm: AppViewModel) {
             PcCard(Modifier.fillMaxWidth()) {
                 PositionGroup.entries.filter { it != PositionGroup.ST }.forEach { g -> KeyValue(g.label, "${WeekPlanner.groupChemistry(c, g)}") }
             }
+            CaptainsSection(vm, c)
             val e = c.event
             SectionLabel("This week")
             if (e == null) {
@@ -381,10 +384,12 @@ fun LockerRoomScreen(vm: AppViewModel) {
                     }
                 }
             }
+            DisciplineSection(vm, c)
             SectionLabel("Unhappy players")
             val upset = c.roster.filter { it.morale == com.pocketcoach.engine.model.Morale.UPSET }
             if (upset.isEmpty()) Text("Nobody is upset right now.", style = FoType.small)
             upset.forEach { PlayerRow(it, c); Gap(4.dp) }
+            AcademicsSection(vm, c)
         }
     }
 }
@@ -453,6 +458,74 @@ fun PreGameScreen(vm: AppViewModel) {
     }
 }
 
+/** Discipline: the decision waiting on you, and who is suspended or ineligible. */
+@Composable
+private fun DisciplineSection(vm: AppViewModel, c: Career) {
+    val case = c.discipline.case
+    SectionLabel("Discipline")
+    if (case != null) {
+        PcCard(Modifier.fillMaxWidth(), highlight = true) {
+            Text(case.kind.label.uppercase(), style = FoType.label)
+            Text(case.title, style = FoType.title)
+            Text(case.body, style = FoType.body)
+            Gap(8.dp)
+            case.choices.forEachIndexed { i, ch ->
+                SmallButton(ch.label, Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+                    vm.update { com.pocketcoach.engine.season.Discipline.answer(it, i) }
+                }
+                Text(ch.effect, style = FoType.small, modifier = Modifier.padding(start = 6.dp, bottom = 4.dp))
+            }
+            Text("Not answered by kickoff, your staff handle it the usual way.", style = FoType.small.copy(color = Fo.Muted))
+        }
+        Gap(6.dp)
+    }
+    val out = com.pocketcoach.engine.season.Discipline.unavailable(c)
+    if (out.isEmpty() && case == null) {
+        PcCard(Modifier.fillMaxWidth()) {
+            Text("Nobody is suspended or ineligible.", style = FoType.body)
+            if (c.role != Role.HC) Text("As a coordinator, the head coach handles team discipline.", style = FoType.small)
+        }
+    }
+    out.forEach { PlayerRow(it, c) { vm.go(Screen.PlayerDetail(it.id, Screen.LockerRoom)) } }
+}
+
+/** Academics: GPAs to watch and the season's log. */
+@Composable
+private fun AcademicsSection(vm: AppViewModel, c: Career) {
+    val watch = c.roster.filter { it.academicHold || it.gpa in 1 until com.pocketcoach.engine.season.Discipline.STUDY_HALL_GPA || (c.discipline.missedClasses[it.id] ?: 0) >= 2 }
+        .sortedBy { it.gpa }
+    SectionLabel("Academics")
+    PcCard(Modifier.fillMaxWidth()) {
+        val avg = c.roster.filter { it.gpa > 0 }.map { it.gpa }.average().takeIf { !it.isNaN() }?.toInt() ?: 0
+        KeyValue("Team GPA", com.pocketcoach.engine.season.Discipline.gpaText(avg))
+        KeyValue("In study hall", "${c.roster.count { com.pocketcoach.engine.season.Discipline.inStudyHall(c, it) }}")
+        KeyValue("In tutoring (skip Thursday)", "${c.discipline.tutoring.size}")
+        Gap(4.dp)
+        Text("Minimum GPA to play: 1.80 going into year two, 1.90 into year three, 2.00 after. Fall grades post after the title games.", style = FoType.small)
+    }
+    if (watch.isNotEmpty()) {
+        Text("Academic watch", style = FoType.bodyStrong, modifier = Modifier.padding(top = 8.dp, bottom = 2.dp))
+        watch.take(12).forEach { p ->
+            val missed = c.discipline.missedClasses[p.id] ?: 0
+            Row(
+                Modifier.fillMaxWidth().clickable { vm.go(Screen.PlayerDetail(p.id, Screen.LockerRoom)) }.heightIn(min = 48.dp).padding(horizontal = 4.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text("${p.position.label} ${p.name}", style = FoType.bodyStrong, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text("${p.year.label}${if (missed > 0) " · missed $missed class${if (missed == 1) "" else "es"}" else ""}${if (p.academicHold) " · ineligible" else ""}", style = FoType.small)
+                }
+                Text(com.pocketcoach.engine.season.Discipline.gpaText(p.gpa), style = FoType.data.copy(color = if (p.academicHold) Fo.Gold else Fo.Text))
+            }
+        }
+    }
+    val log = c.discipline.log.filter { it.season == c.season }
+    if (log.isNotEmpty()) {
+        Text("This season", style = FoType.bodyStrong, modifier = Modifier.padding(top = 8.dp, bottom = 2.dp))
+        log.take(15).forEach { Text("Wk ${it.week}: ${it.text}", style = FoType.small, modifier = Modifier.padding(vertical = 3.dp)) }
+    }
+}
+
 /** Pregame: who is out on both sides, and any game-time decision still open. Opens the full injury report. */
 @Composable
 private fun InjuryLine(vm: AppViewModel, c: Career, oppId: String) {
@@ -471,5 +544,72 @@ private fun InjuryLine(vm: AppViewModel, c: Career, oppId: String) {
             style = FoType.body,
         )
         if (oppOut > 0) Text("${c.info(oppId).school} is missing ${oppOut} key player${if (oppOut == 1) "" else "s"}.", style = FoType.small)
+    }
+}
+
+/** Team captains: who the players voted for, how steady they keep the room, and the coach's one pick a season. */
+@Composable
+private fun CaptainsSection(vm: AppViewModel, c: Career) {
+    val caps = com.pocketcoach.engine.season.Captains.captains(c)
+    val st = c.captains
+    var replacing by rememberSaveable { mutableStateOf<Int?>(null) }
+    SectionLabel("Team captains")
+    PcCard(Modifier.fillMaxWidth()) {
+        Text("Leadership: ${com.pocketcoach.engine.season.Captains.steadinessLabel(c)}", style = FoType.bodyStrong)
+        Meter((com.pocketcoach.engine.season.Captains.steadiness(c) * 100).roundToInt())
+        Gap(6.dp)
+        Text(
+            "Your players voted these captains before the season. Steady captains soften chemistry drops after losses, " +
+                "lift low chemistry a little each week, and calm one unhappy teammate a week. A hurt captain still leads.",
+            style = FoType.small,
+        )
+    }
+    Gap(4.dp)
+    caps.forEach { p ->
+        val pct = st.votes.firstOrNull { it.playerId == p.id }?.percent
+        PlayerRow(p, c, trailing = {
+            Text(
+                "Lead ${com.pocketcoach.engine.season.Captains.leadership(p)}",
+                style = FoType.small, modifier = Modifier.padding(start = 8.dp),
+            )
+        }) { vm.go(Screen.PlayerDetail(p.id, Screen.LockerRoom)) }
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                (if (pct != null) "$pct% of the team vote" else "Your pick") + if (p.injured) " · injured, still leading" else "",
+                style = FoType.small, modifier = Modifier.weight(1f),
+            )
+            if (!st.coachPickUsed) SmallButton(if (replacing == p.id) "Cancel" else "Replace", selected = replacing == p.id) {
+                replacing = if (replacing == p.id) null else p.id
+            }
+        }
+        if (replacing == p.id) {
+            PcCard(Modifier.fillMaxWidth().padding(vertical = 4.dp), highlight = true) {
+                Text("Name your own captain instead of ${p.shortName}", style = FoType.bodyStrong)
+                Text(
+                    "Once a season. Team chemistry drops ${com.pocketcoach.engine.season.Captains.COACH_PICK_COST}: some players wanted their vote to stand.",
+                    style = FoType.small,
+                )
+                Gap(6.dp)
+                com.pocketcoach.engine.season.Captains.coachPickOptions(c, p.id).forEach { o ->
+                    SmallButton(
+                        "${o.position.label} ${o.name} (${o.year.label}, lead ${com.pocketcoach.engine.season.Captains.leadership(o)})",
+                        Modifier.fillMaxWidth().padding(vertical = 3.dp),
+                    ) {
+                        vm.update { com.pocketcoach.engine.season.Captains.coachPick(it, p.id, o.id) }
+                        replacing = null
+                    }
+                }
+            }
+        }
+        Gap(4.dp)
+    }
+    val others = com.pocketcoach.engine.season.Captains.otherLeaders(c)
+    if (others.isNotEmpty()) {
+        SectionLabel("Other leaders")
+        others.forEach { p ->
+            PlayerRow(p, c, trailing = {
+                Text("Lead ${com.pocketcoach.engine.season.Captains.leadership(p)}", style = FoType.small, modifier = Modifier.padding(start = 8.dp))
+            }) { vm.go(Screen.PlayerDetail(p.id, Screen.LockerRoom)) }
+        }
     }
 }

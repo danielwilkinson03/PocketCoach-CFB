@@ -4,6 +4,7 @@ import com.pocketcoach.engine.model.ClassYear
 import com.pocketcoach.engine.model.DevTrait
 import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.model.PositionGroup
+import com.pocketcoach.engine.model.personality
 import kotlin.random.Random
 
 /**
@@ -51,13 +52,17 @@ object Development {
     fun focusCovers(focus: Focus, g: PositionGroup): Boolean = focus != Focus.FUNDAMENTALS && g in focus.groups
 
     /** This week's chance that [p] gains a point. */
-    fun weeklyChance(p: Player, practice: Double, facility: Double = 1.0): Double =
+    /**
+     * [personal]: your own players' personalities speed up or slow down their practice growth. Computer teams get the
+     * staff-default week for the whole roster (their personalities average out), so the country's balance is untouched.
+     */
+    fun weeklyChance(p: Player, practice: Double, facility: Double = 1.0, personal: Boolean = true): Double =
         if (p.potential <= p.overall) 0.0
-        else BASE_WEEKLY * yearFactor(p.year) * traitFactor(p.devTrait) * practice * facility
+        else BASE_WEEKLY * yearFactor(p.year) * traitFactor(p.devTrait) * (if (personal) p.personality.growth else 1.0) * practice * facility
 
     /** One game week of growth for [p]. */
-    fun growWeek(p: Player, practice: Double, facility: Double, rng: Random): Player =
-        if (rng.nextDouble() < weeklyChance(p, practice, facility)) p.copy(ratings = SeasonEngine.boost(p.ratings, p.position, 1)) else p
+    fun growWeek(p: Player, practice: Double, facility: Double, rng: Random, personal: Boolean = true): Player =
+        if (rng.nextDouble() < weeklyChance(p, practice, facility, personal)) p.copy(ratings = SeasonEngine.boost(p.ratings, p.position, 1)) else p
 
     /**
      * A computer team's roster after [weeks] game weeks of staff-default practice. Deterministic for the same
@@ -68,7 +73,7 @@ object Development {
         return players.map { p ->
             val rng = Random(seed * 31 + p.id * 7_919L + p.lastName.hashCode())
             var cur = p
-            repeat(weeks) { cur = growWeek(cur, 1.0, 1.0, rng) }
+            repeat(weeks) { cur = growWeek(cur, 1.0, 1.0, rng, personal = false) }
             cur
         }
     }

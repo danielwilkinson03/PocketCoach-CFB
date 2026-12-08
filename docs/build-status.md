@@ -7,9 +7,15 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Offseason position changes**: a Position changes button on every offseason step (until spring practice ends) and on player cards. Moves follow real football (corner to safety, safety to linebacker, receiver to corner, tight end to the line, and so on), each a natural move, good fit or big change. The preview shows day-one and fully learned overall, new potential, and where he'd land on the depth chart. Undo until spring ends.
 - **Learning curve**: moved players learn most of the new spot in spring practice (more with a matching spring focus) and the rest in the first weeks of the season. Winning a starting job makes a player happy; losing one makes him upset and likelier to transfer.
 - **Two-way players** (head coach only, one per roster, stars and rare athletes only): on both depth charts, wear down faster, get hurt more often.
-- New coach's clinic lesson "Position changes and two-way players". Save format version 27 (older saves load with nobody moved).
+- New coach's clinic lesson "Position changes and two-way players". Save format version 28 (older saves load with nobody moved).
 - Simplified: computer-run teams don't move players; a two-way player's second position grows at half speed and gets no in-season growth.
 
+
+## Playoff committee rankings (December 2026)
+- **Weekly CFP rankings**: the selection committee's own top 25, separate from the poll, comes out the Tuesday after each of the last five regular-season weeks (Nov 3 to Dec 1 in 2026), then the final ranking on Selection Sunday (Dec 6) picks the 12-team field under the real 2026 bid rules, sets the seeds and orders the bowls.
+- **The reveal**: a home-screen card when a new ranking is out opens a 25-to-1 reveal (tap by tap or Show all), every team with a short reason (best wins, worst loss, head-to-head, schedule strength), the chair's comments, the bracket "if the season ended today" and the first four out. Every release this season stays on the Rankings tab under Playoff (CFP). The news section and the preview show's playoff picture use it.
+- Conference tiebreaker steps that use the playoff ranking use the committee's ranking once it is out. New coach's clinic lesson "The playoff selection committee". Save format version 27 (older saves start getting rankings at the next release week).
+- Simplified: the committee's "other factors" (injuries to key players) are not modeled; the eye test uses team strength.
 
 ## Home screen widget (December 2026)
 - **Android home screen widget** (4 x 2, resizable). When placed, pick the career save it follows (a slot, or "Last played"), up to five lines in tap order, and the look (black and metallic gold, or the career school's colors). Change it later from the widget's pencil (Android 12+). Tap it to open the game.

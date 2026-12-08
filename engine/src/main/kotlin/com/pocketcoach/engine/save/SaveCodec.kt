@@ -118,7 +118,10 @@ object SaveCodec {
         // 34 -> 35: post-game report cards for coaches and key calls ("grades"). Starts empty; games played from
         // here on are graded.
         { it },
-        // 35 -> 36: real team uniforms. Career.uniforms starts empty and a game in progress wears the usual sets.
+        // 35 -> 36: summer strength and conditioning (a SUMMER offseason step after the draft, Career.summer).
+        // "summer" defaults to an empty plan (the strength staff's picks); a save sitting on draft night moves on to it.
+        { it },
+        // 36 -> 37: real team uniforms. Career.uniforms starts empty and a game in progress wears the usual sets.
         { it },
     )
 

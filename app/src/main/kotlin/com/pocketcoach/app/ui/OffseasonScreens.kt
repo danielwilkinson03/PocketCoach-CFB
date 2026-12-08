@@ -30,6 +30,7 @@ import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.Role
 import com.pocketcoach.engine.season.Ask
 import com.pocketcoach.engine.season.Coach
+import com.pocketcoach.engine.season.Conditioning
 import com.pocketcoach.engine.season.Contracts
 import com.pocketcoach.engine.season.Focus
 import com.pocketcoach.engine.season.Interviews
@@ -44,6 +45,8 @@ import com.pocketcoach.engine.season.CampPlan
 import androidx.compose.foundation.horizontalScroll
 import com.pocketcoach.engine.season.SeasonEngine
 import com.pocketcoach.engine.season.Staff
+import com.pocketcoach.engine.season.SummerFocus
+import com.pocketcoach.engine.season.SummerLoad
 import com.pocketcoach.engine.data.RosterGen
 
 /** After the review: stay or take a job (with its contract), negotiate, or sign your school's extension. Then the offseason calendar begins. */
@@ -179,7 +182,7 @@ fun OffseasonScreen(vm: AppViewModel) {
         ScreenHeader("${c.season + 1} offseason: ${c.offseasonStep.label}", onBack = null, right = { SmallButton("News") { vm.go(Screen.News(Screen.Offseason)) } })
         // Calendar strip.
         Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            listOf(OffseasonStep.PORTAL_KEEP, OffseasonStep.PORTAL, OffseasonStep.SIGNING, OffseasonStep.SPRING, OffseasonStep.DRAFT).forEach { s ->
+            listOf(OffseasonStep.PORTAL_KEEP, OffseasonStep.PORTAL, OffseasonStep.SIGNING, OffseasonStep.SPRING, OffseasonStep.DRAFT, OffseasonStep.SUMMER).forEach { s ->
                 val now = s == c.offseasonStep
                 val done = s.ordinal < c.offseasonStep.ordinal
                 MiniChip((if (done) "✓ " else "") + (if (s == OffseasonStep.DRAFT) "Draft" else s.label.substringBefore(" ")), now, Modifier.weight(1f)) {}
@@ -191,6 +194,7 @@ fun OffseasonScreen(vm: AppViewModel) {
             OffseasonStep.SIGNING -> SigningStep(vm, c)
             OffseasonStep.SPRING -> SpringStep(vm, c)
             OffseasonStep.DRAFT -> DraftStep(vm, c)
+            OffseasonStep.SUMMER -> SummerStep(vm, c)
             OffseasonStep.NONE -> Box(Modifier.weight(1f)) { BigButton("Back to the season", Modifier.fillMaxWidth().padding(14.dp)) { vm.go(Screen.Hub()) } }
         }
         @Suppress("UNUSED_VARIABLE") val unused = st
@@ -472,4 +476,61 @@ private fun SummerCampPicker(vm: AppViewModel, c: com.pocketcoach.engine.season.
         }
         CampKind.MEGA -> {}
     }
+}
+
+/** Summer strength and conditioning: a focus and a load per position group, then the new season. */
+@Composable
+private fun androidx.compose.foundation.layout.ColumnScope.SummerStep(vm: AppViewModel, c: com.pocketcoach.engine.season.Career) {
+    SummerContent(c, vm.version, { block -> vm.update(block) }) { vm.offseasonNext() }
+}
+
+/** The summer screen's content, split from the view model so screenshot tests can draw it. */
+@Composable
+internal fun androidx.compose.foundation.layout.ColumnScope.SummerContent(
+    c: com.pocketcoach.engine.season.Career,
+    version: Int,
+    update: ((com.pocketcoach.engine.season.Career) -> Unit) -> Unit,
+    next: () -> Unit,
+) {
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(14.dp)) {
+        c.news.take(2).forEach { Text("• $it", style = FoType.small.copy(color = Fo.Gold)) }
+        SectionLabel("Summer strength and conditioning")
+        Text("Pick what each position group works on in June and July. Most choices trade one thing for another. Freshmen change the most.", style = FoType.small)
+        Text("Weight room: ${com.pocketcoach.engine.season.Facilities.level(c, com.pocketcoach.engine.season.FacilityArea.WEIGHT_ROOM).level} of 5 stars (better rooms mean bigger changes).", style = FoType.small.copy(color = Fo.Muted))
+        Gap(6.dp)
+        Conditioning.groupsInOrder.forEach { g ->
+            if (c.roster.none { it.position.group == g }) return@forEach
+            val mine = Conditioning.userSets(c.role, g)
+            val choice = Conditioning.choiceFor(c, g)
+            val preview = remember(version, choice) { Conditioning.preview(c, g, choice) }
+            PcCard(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(g.label, style = FoType.bodyStrong, modifier = Modifier.weight(1f))
+                    Text(if (mine) preview else "Strength staff: ${choice.focus.label}", style = FoType.small.copy(color = Fo.Muted))
+                }
+                if (mine) {
+                    Gap(4.dp)
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        SummerFocus.entries.forEach { f ->
+                            MiniChip(f.label, choice.focus == f, Modifier) { update { Conditioning.setChoice(it, g, choice.copy(focus = f)) } }
+                        }
+                    }
+                    Gap(4.dp)
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        SummerLoad.entries.forEach { l ->
+                            MiniChip(l.label, choice.load == l, Modifier.weight(1f)) { update { Conditioning.setChoice(it, g, choice.copy(load = l)) } }
+                        }
+                    }
+                    Gap(4.dp)
+                    Text(choice.focus.blurb + if (choice.load == SummerLoad.PUSH) " " + choice.load.blurb else "", style = FoType.small)
+                }
+            }
+        }
+        if (c.summer.plan.isNotEmpty()) SmallButton("Let the strength staff pick", Modifier.fillMaxWidth().padding(vertical = 4.dp)) { update { it.summer.plan.clear() } }
+        if (c.summer.report.isNotEmpty()) {
+            SectionLabel("Last summer (${c.summer.reportSeason})")
+            PcCard(Modifier.fillMaxWidth()) { c.summer.report.forEach { Text("• $it", style = FoType.small) } }
+        }
+    }
+    Box(Modifier.padding(14.dp)) { BigButton("Finish summer, start the ${c.season + 1} season", Modifier.fillMaxWidth(), gold = true) { next() } }
 }

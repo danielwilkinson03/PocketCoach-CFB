@@ -99,7 +99,9 @@ object SaveCodec {
         { it },
         // 27 -> 28: veteran mentors for freshmen. "mentorPicks" starts empty, so the staff pairs every freshman.
         { it },
-        // 28 -> 29: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
+        // 28 -> 29: fan reactions feed and fan mood meter ("fans" starts at a neutral mood with an empty feed).
+        { it },
+        // 29 -> 30: future non-conference scheduling (Career.future). Starts empty; the real signed games from the
         // data pack are placed from the data pack each time the save is opened (not stored) (seasons after the one being played).
         { it },
     )

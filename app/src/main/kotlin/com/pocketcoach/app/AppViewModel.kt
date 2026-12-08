@@ -33,6 +33,8 @@ sealed interface Screen {
     data class Hub(val tab: HubTab = HubTab.WEEK) : Screen
     data object Practice : Screen
     data object GamePlan : Screen
+    /** This week's opponent film with quiz questions. */
+    data object OpponentFilm : Screen
     data object DepthChart : Screen
     data object LockerRoom : Screen
     data object InjuryReport : Screen
@@ -50,6 +52,9 @@ sealed interface Screen {
     /** A job interview in the coaching carousel. */
     data class Interview(val teamId: String) : Screen
     data object Legacy : Screen
+    /** Every computer head coach: your feuds, your conference, the carousel. */
+    data object RivalCoaches : Screen
+    data class RivalCoach(val id: Int, val back: Screen) : Screen
     data object CoachProfile : Screen
     data object Nil : Screen
     /** Recruiting calendar, pipelines, feeder high schools and the summer camp report. */

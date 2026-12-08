@@ -3,6 +3,15 @@
 What the current test build includes, what is simplified or stubbed, and what comes next.
 Update this file whenever a feature lands or a stub is replaced.
 
+## Film room (December 2026)
+- **Opponent film room** before every game (Week screen and Game plan): 6 clips of the opponent's favorite calls by down and distance, each with one easy question (formation, kind of play, coverage, deep safeties) and a short lesson after. Right answers give a small edge in the game when they use those calls. New clinic lesson "The film room". Save format version 33 (older saves load with no film studied).
+- Simplified: clips show a still pre-snap picture and the play art, not an animated replay; computer opponents don't watch film on you (they already learn your tendencies during games).
+
+## Rival coaches and feuds (December 2026)
+- **Every school has a named head coach** with a personality that changes how he calls games (4th downs, trick plays, mercy), a full career record and job security. Coaches are fired, retire and move up every offseason (the coaching carousel), and your departing coordinators take real open jobs.
+- **Feud meter** with each coach: grows from running up the score, upsets, close finishes, press-conference quotes and taking his job; a heated feud fires his team up next meeting (and yours, if he won the last one). Postgame handshakes, news stories and Saturday Countdown lines. Rival coaches screen on the Career tab; coach lines on the week hub and pregame.
+- Not built: feuds between two computer coaches, recruiting battles feeding the feud, press conference questions about a feud.
+
 ## Coach profile and career stats (December 2026)
 - Career tab > Coach profile (`season/CoachProfile.kt`, `ui/CoachProfileScreens.kt`): four tabs. Overview: career record, titles, playoff trips, by role, by school, postseason records (conference title games, bowls, playoff, national title games), records by situation (home/away/neutral, conference, rivalry, vs ranked/top 10/top 5, as a ranked team, one-score games, blowouts), signature wins, toughest losses, coaching honors, streaks. Seasons: every year with finish, final rank and grade, plus every postseason game. Opponents: record, streak and last result vs every team. Produced: your coaching tree (coaches, head coaches, their records and titles), Heismans, national awards, All-Americans, draft picks, Pro Bowls, All-Pros, rings, Hall of Famers.
 - Every game you coach is logged with both teams' rankings going into it (`Career.coachLog`, save version 31). Older saves start the log with the season in progress; older seasons still count in the season table and the by-role and by-school records, and opponent W-L reaches back to save version 8 via the rivalry book.
@@ -14,7 +23,6 @@ Update this file whenever a feature lands or a stub is replaced.
 - **Fan feed**: posts from each school's eight fictional regulars (the die-hard, the student, the alum, the doomer, the optimist, the stats nerd, the booster, the old-timer), rival fans after rivalry games and upsets, an insider account for hires, and recruits announcing commitments and transfers. Filters: All, Fans, Recruits, Rivals.
 - A new job starts a new fan base. New coach's clinic lesson "Fan pulse". Save format version 29 (older saves start with neutral fans and an empty feed).
 - Not built: fan mood doesn't change crowd size or noise yet (a natural fit for ticket sales and attendance).
-
 
 ## Playoff committee rankings (December 2026)
 - **Weekly CFP rankings**: the selection committee's own top 25, separate from the poll, comes out the Tuesday after each of the last five regular-season weeks (Nov 3 to Dec 1 in 2026), then the final ranking on Selection Sunday (Dec 6) picks the 12-team field under the real 2026 bid rules, sets the seeds and orders the bowls.
@@ -175,7 +183,7 @@ A full bug hunt (about 1,300 simulated games, 15 multi-season careers, every sce
 - **Other teams opt out too**: every computer postseason team's opt-outs are rolled and taken out of its lineup; your opponent's are listed on Bowl prep.
 - **Bowl practices**: every postseason team gets 2 extra weeks of growth. You pick Develop the young players (freshmen and sophomores grow about twice as much, 2 game-plan keys), Balanced, or Game-plan the opponent (fresh legs, 4 keys, little growth).
 - **Bowl trip**: neutral-site bowls and playoff games bring two trip events in the locker room (curfew, team outing, media-day trash talk, the Rose Bowl steak night). A loose curfew can lead to a missed curfew; sending a player home keeps him out of the game.
-- Save version 32 (`Career.bowl`).
+- Save version 34 (`Career.bowl`).
 
 ## NFL draft and pro careers (December 2026)
 - **Juniors weighing the NFL** on the first offseason screen: projected round and board rank, "Ask him to stay" or "His decision" (deadline January 15). The NFL season's Super Bowl and your alumni's honors are shown there too.

@@ -141,8 +141,11 @@ class HonorsState(
     var userLines: MutableList<GameLine> = mutableListOf(),
     /** Season of [userLines] (0 in saves from before this field: the lines are the current season's). */
     var linesSeason: Int = 0,
+    @Serializable(with = com.pocketcoach.engine.save.PackedSeasonHonors::class)
     var seasons: MutableList<SeasonHonors> = mutableListOf(),
+    @Serializable(with = com.pocketcoach.engine.save.PackedRecords::class)
     var records: MutableList<RecordMark> = mutableListOf(),
+    @Serializable(with = com.pocketcoach.engine.save.PackedLegacies::class)
     var legacies: MutableList<Legacy> = mutableListOf(),
     var ring: MutableList<RingEntry> = mutableListOf(),
     var hall: MutableList<HallEntry> = mutableListOf(),
@@ -655,18 +658,24 @@ object Honors {
         // Forget role players who never did anything worth remembering, to keep the save small. Careers that ended
         // before this season with only all-conference or second/third-team All-America honors go too (the NFL board has
         // already read them; the Ring of Honor was decided when they finished, and the Hall of Fame needs a first-team
-        // All-American).
+        // All-American), unless they were All-Americans for you (your career yearbook lists them). A finished career
+        // that only holds a record book mark goes as well: the record book keeps the mark, name, school and years itself.
         st.legacies.removeAll {
-            it.done && !holdsRecord(c, it) && (it.honors.isEmpty() ||
-                it.finalSeason < season && it.allAmericaFirst == 0 && it.nationalAwards == 0 && !it.ringOfHonor && !it.hallOfFame)
+            it.done && (it.honors.isEmpty() ||
+                it.finalSeason < season && it.allAmericaFirst == 0 && it.nationalAwards == 0 && !it.ringOfHonor && !it.hallOfFame &&
+                !(it.allAmerica > 0 && coachedThere(c, it)))
         }
         if (st.linesSeason == 0) st.linesSeason = season
         st.seasons.filter { it.season <= season - 5 }.forEach { old -> old.conferences.forEach { it.team = emptyList() } }
+        // Last season's national stat leaders are kept; older lists are never shown, so they go.
+        st.seasons.filter { it.season < season }.forEach { it.leaders = emptyList() }
         c.news.addAll(0, news.distinct().take(8))
         News.trimFeed(c)
     }
 
-    private fun holdsRecord(c: Career, l: Legacy) = state(c).records.any { it.holder == l.name && it.holderTeam == l.teamId && it.scope == RecordScope.CAREER }
+    /** You coached at his school while he played there (the yearbook's test). */
+    private fun coachedThere(c: Career, l: Legacy) = c.history.any { it.teamId == l.teamId && it.season in l.firstSeason..l.lastSeason } ||
+        (l.teamId == c.userTeamId && c.season in l.firstSeason..l.lastSeason)
 
     /**
      * School career records that mean something: school books start empty with the career, so a mark only counts

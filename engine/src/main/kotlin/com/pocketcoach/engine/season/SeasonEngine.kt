@@ -105,6 +105,7 @@ object SeasonEngine {
         c.liveGame = null
         Recruiting.state(c).let { st -> st.hoursPerWeek = (if (c.role == Role.HC) 50 else 25) + Staff.recruitingHours(c); st.hoursLeft = st.hoursPerWeek }
         updateRankings(c)
+        Captains.holdVote(c)
         News.seasonStart(c)
         Atmosphere.announce(c)
         Media.mediaDays(c)
@@ -303,7 +304,7 @@ object SeasonEngine {
             // Your hate-week approach makes the swing bigger (embrace the hate) or softer (business as usual).
             val (heat, chem) = RivalryWeek.resultSwing(c, won)
             c.hotSeat = (c.hotSeat + (if (won) -2 else 4) + heat).coerceIn(0, 100)
-            c.chemistry = (c.chemistry + (if (won) 3 else -2) + chem).coerceIn(0, 100)
+            c.chemistry = (c.chemistry + Captains.softenDrop(c, (if (won) 3 else -2) + chem)).coerceIn(0, 100)
         }
         Atmosphere.afterUserGame(c, game, won).forEach { c.news.add(0, it) }
         val line = TopPlays.gameLine(c, game)
@@ -366,6 +367,7 @@ object SeasonEngine {
         // Suspensions count games, not weeks: a bye doesn't shorten one.
         if (c.schedule.any { it.week == c.week && it.involves(c.userTeamId) && it.played }) Discipline.gamePlayed(c)
         if (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP) Discipline.weekly(c)
+        Captains.weekly(c)
         if (c.phase == SeasonPhase.REGULAR || c.phase == SeasonPhase.CONF_CHAMP) {
             Recruiting.weekly(c)
             // Early signing period: the week of the conference title games (early December).

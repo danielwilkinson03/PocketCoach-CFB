@@ -100,8 +100,8 @@ class HonorsTest {
         val json = kotlinx.serialization.json.Json { encodeDefaults = true; allowStructuredMapKeys = true }
         println("honors ${json.encodeToString(com.pocketcoach.engine.season.HonorsState.serializer(), c.honors).length / 1024} KB; records ${json.encodeToString(kotlinx.serialization.builtins.ListSerializer(RecordMark.serializer()), c.honors.records).length / 1024} KB; legacies ${json.encodeToString(kotlinx.serialization.builtins.ListSerializer(com.pocketcoach.engine.season.Legacy.serializer()), c.honors.legacies).length / 1024} KB; seasons ${json.encodeToString(kotlinx.serialization.builtins.ListSerializer(com.pocketcoach.engine.season.SeasonHonors.serializer()), c.honors.seasons).length / 1024} KB")
         println("league ${json.encodeToString(com.pocketcoach.engine.season.LeagueState.serializer(), c.league).length / 1024} KB; recruiting ${c.recruiting?.let { json.encodeToString(com.pocketcoach.engine.season.RecruitingState.serializer(), it).length / 1024 }} KB; pros ${json.encodeToString(com.pocketcoach.engine.season.ProState.serializer(), c.pros).length / 1024} KB")
-        // Budget for a 2-season save. Main reached ~2.49 MB in Dec 2026 with ~1-2% swing from season dice, so the
-        // budget is 2.6 MB: still catches a feature that stores something big by mistake (tens or hundreds of KB).
+        // Main sits at about 2.49 MB here; any rule change shifts the simulated results (and so the honors and
+        // records kept) by roughly 1%, so the cap leaves that much room. A real size problem is far bigger.
         assertTrue(text.length < 2_600_000, "save ${text.length}")
         val back = SaveCodec.decode(text)
         assertEquals(c.honors.seasons.size, back.honors.seasons.size)

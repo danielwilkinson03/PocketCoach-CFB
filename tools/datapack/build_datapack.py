@@ -54,6 +54,19 @@ def dedupe_roster(players):
                 kept[k] = v
     return out
 
+def venue_renames():
+    """Old stadium names ESPN still uses, to the current name (venue_overrides.json "name": Reliant -> NRG Stadium)."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "venue_overrides.json")) as f:
+        return {k: v["name"] for k, v in json.load(f).get("venues", {}).items() if v.get("name")}
+
+
+RENAMED = venue_renames()
+
+
+def vname(name):
+    return RENAMED.get(name or "", name or "")
+
+
 def load(name):
     with open(os.path.join(RAW, name)) as f:
         return json.load(f)
@@ -221,7 +234,7 @@ def main():
             if notes:
                 label = notes[0]
             if "Championship" in label:
-                champs.append({"conference": conf_of.get(home["id"], ""), "venue": g.get("venue") or "", "city": g.get("city") or "",
+                champs.append({"conference": conf_of.get(home["id"], ""), "venue": vname(g.get("venue")), "city": g.get("city") or "",
                                "date": local_date(g.get("date"), g.get("venue"), stadium_tz), "neutral": bool(g.get("neutral"))})
                 continue
             if hid in ("army", "navy") and aid in ("army", "navy"):
@@ -229,7 +242,7 @@ def main():
             games[g["id"]] = {
                 "week": week, "home": hid, "away": aid, "neutral": bool(g.get("neutral")),
                 "conference": bool(g.get("conf")) or (hid != "fcs" and aid != "fcs" and conf_of.get(home["id"]) == conf_of.get(away["id"]) and conf_of.get(home["id"]) not in (None, "FBS Independents")),
-                "venue": g.get("venue") or "", "city": g.get("city") or "", "date": local_date(g.get("date"), g.get("venue"), stadium_tz),
+                "venue": vname(g.get("venue")), "city": g.get("city") or "", "date": local_date(g.get("date"), g.get("venue"), stadium_tz),
                 "label": label, "fcsName": fcs_name, "kickoff": g.get("date") or "",
             }
     champs = list({c["conference"]: c for c in champs}.values())
@@ -275,7 +288,7 @@ def main():
         if kind in ("cfp_qf", "cfp_sf") and m:
             name = m.group(1)
         bowls.append({"name": short_bowl(name), "fullName": note, "kind": kind,
-                      "venue": (comp.get("venue") or {}).get("fullName") or "",
+                      "venue": vname((comp.get("venue") or {}).get("fullName")),
                       "city": ((comp.get("venue") or {}).get("address") or {}).get("city") or "",
                       "date": e["date"][:10]})
 
@@ -359,10 +372,10 @@ def build_venues(schedules):
                 att = int(e.get("attendance") or 0)
             except (TypeError, ValueError):
                 att = 0
-            if e.get("venue") and att > crowd[e["venue"]]:
-                crowd[e["venue"]] = att
+            if e.get("venue") and att > crowd[vname(e["venue"])]:
+                crowd[vname(e["venue"])] = att
     out = []
-    for name, v in sorted(venues.items()):
+    for name, v in sorted(((vname(n), v) for n, v in venues.items()), key=lambda x: x[0]):
         key = f"{v.get('city')}|{v.get('state') or ''}"
         rec = {
             "name": name, "city": v.get("city") or "", "state": v.get("state") or "",
@@ -375,7 +388,7 @@ def build_venues(schedules):
         if turf_color:
             rec["turfColor"] = turf_color
         out.append(rec)
-    missing = sorted(set(overrides) - {r["name"] for r in out})
+    missing = sorted(set(overrides) - set(RENAMED) - {r["name"] for r in out})
     if missing:
         print(f"venue_overrides.json names stadiums not in the snapshot: {', '.join(missing)}")
     print(f"{len(out)} venues, {sum(1 for r in out if r['indoor'])} indoor, {sum(1 for r in out if r['climate'])} with climate")

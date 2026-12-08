@@ -6725,6 +6725,67 @@
    }
   },
   {
+   "name": "NRG Stadium",
+   "city": "Houston",
+   "state": "TX",
+   "indoor": true,
+   "turf": true,
+   "elevationFt": 39,
+   "lat": 29.763,
+   "timezone": "America/Chicago",
+   "capacity": 0,
+   "climate": {
+    "8": {
+     "high": 91,
+     "low": 76,
+     "rain": 0.57,
+     "heavy": 0.05,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "9": {
+     "high": 90,
+     "low": 73,
+     "rain": 0.22,
+     "heavy": 0.09,
+     "snow": 0.0,
+     "wind": 10
+    },
+    "10": {
+     "high": 82,
+     "low": 64,
+     "rain": 0.2,
+     "heavy": 0.12,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "11": {
+     "high": 71,
+     "low": 55,
+     "rain": 0.32,
+     "heavy": 0.19,
+     "snow": 0.0,
+     "wind": 12
+    },
+    "12": {
+     "high": 67,
+     "low": 50,
+     "rain": 0.28,
+     "heavy": 0.14,
+     "snow": 0.0,
+     "wind": 11
+    },
+    "1": {
+     "high": 62,
+     "low": 45,
+     "rain": 0.36,
+     "heavy": 0.18,
+     "snow": 0.0,
+     "wind": 13
+    }
+   }
+  },
+  {
    "name": "Navy-Marine Corps Memorial Stadium",
    "city": "Annapolis",
    "state": "MD",
@@ -7512,67 +7573,6 @@
      "low": 51,
      "rain": 0.18,
      "heavy": 0.07,
-     "snow": 0.0,
-     "wind": 13
-    }
-   }
-  },
-  {
-   "name": "Reliant Stadium",
-   "city": "Houston",
-   "state": "TX",
-   "indoor": true,
-   "turf": true,
-   "elevationFt": 39,
-   "lat": 29.763,
-   "timezone": "America/Chicago",
-   "capacity": 0,
-   "climate": {
-    "8": {
-     "high": 91,
-     "low": 76,
-     "rain": 0.57,
-     "heavy": 0.05,
-     "snow": 0.0,
-     "wind": 12
-    },
-    "9": {
-     "high": 90,
-     "low": 73,
-     "rain": 0.22,
-     "heavy": 0.09,
-     "snow": 0.0,
-     "wind": 10
-    },
-    "10": {
-     "high": 82,
-     "low": 64,
-     "rain": 0.2,
-     "heavy": 0.12,
-     "snow": 0.0,
-     "wind": 12
-    },
-    "11": {
-     "high": 71,
-     "low": 55,
-     "rain": 0.32,
-     "heavy": 0.19,
-     "snow": 0.0,
-     "wind": 12
-    },
-    "12": {
-     "high": 67,
-     "low": 50,
-     "rain": 0.28,
-     "heavy": 0.14,
-     "snow": 0.0,
-     "wind": 11
-    },
-    "1": {
-     "high": 62,
-     "low": 45,
-     "rain": 0.36,
-     "heavy": 0.18,
      "snow": 0.0,
      "wind": 13
     }

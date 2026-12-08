@@ -71,7 +71,7 @@ object WeekPlanner {
             var hurtNow: Player? = null
             val practice = Development.practiceFactor(days, Development.focusCovers(c.prep.focus, p.position.group), rested)
             // A player new to his position keeps learning it in practice (and on game day, even when rested).
-            val grown = PositionChanges.learn(Development.growWeek(p, practice * (mentoring[p.id] ?: 1.0), growth, rng), if (rested) PositionChanges.WEEK_LEARN / 2 else PositionChanges.WEEK_LEARN)
+            val grown = PositionChanges.learn(Development.growWeek(p, practice * (mentoring[p.id] ?: 1.0), growth * PositionCoaches.developmentFactor(c, p.position.group), rng), if (rested) PositionChanges.WEEK_LEARN / 2 else PositionChanges.WEEK_LEARN)
             if (!rested) {
                 val injuryRisk = days.sumOf { it.injury } * (110 - p.ratings.injury) / 60.0 * injuryFactor
                 if (rng.nextDouble() < injuryRisk) {
@@ -161,7 +161,9 @@ object WeekPlanner {
     // ---------- depth chart ----------
 
     fun bestLineup(c: Career) {
-        val best = TeamFactory.bestDepth(c.roster)
+        val best = TeamFactory.bestDepth(c.roster).mapValues { it.value.toMutableList() }.toMutableMap()
+        // Spring game battle winners keep the job they won.
+        SpringGame.honorBattles(c, best)
         for ((pos, ids) in best) {
             if (controlsPosition(c.role, pos) || !c.prep.depthSet) c.depth[pos] = ids.toMutableList()
         }

@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -31,7 +33,13 @@ import androidx.compose.ui.unit.dp
 import com.pocketcoach.engine.data.RosterGen
 import com.pocketcoach.engine.model.Position
 import com.pocketcoach.engine.model.Side
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.graphics.Color
+import com.pocketcoach.engine.model.Player
 import com.pocketcoach.engine.sim.GameSim
+import com.pocketcoach.engine.sim.GameTeam
+import com.pocketcoach.engine.sim.Rotation
+import com.pocketcoach.engine.sim.RotationPlan
 import com.pocketcoach.engine.sim.SubMode
 
 /**
@@ -52,15 +60,61 @@ internal fun BackupsChip(sim: GameSim, onToggle: () -> Unit) {
     }
 }
 
+/** Green when fresh, gold when tiring, red when gassed. */
+internal fun gameEnergyColor(e: Int): Color = when {
+    e >= 75 -> Pc.Good
+    e >= 55 -> Pc.Gold
+    else -> Pc.Bad
+}
+
+/** A thin horizontal energy bar, 0..100. */
+@Composable
+internal fun EnergyBar(energy: Int, modifier: Modifier = Modifier) {
+    Box(modifier.height(6.dp).clip(RoundedCornerShape(3.dp)).background(Pc.NavyDark)) {
+        Box(Modifier.fillMaxHeight().fillMaxWidth(energy.coerceIn(0, 100) / 100f).clip(RoundedCornerShape(3.dp)).background(gameEnergyColor(energy)))
+    }
+}
+
+/**
+ * Live energy bars for your unit on the field (one per position group), plus the other side's overall energy.
+ * Tap to open the depth chart and rotation. Game-day (Saturday Broadcast) look.
+ */
+@Composable
+internal fun EnergyStrip(sim: GameSim, offense: Boolean, onOpen: () -> Unit) {
+    val us = sim.team(sim.userSide)
+    val them = sim.team(sim.userSide.other())
+    val mine = Rotation.groups.filter { (it.side == Side.OFFENSE) == offense }
+    val theirs = Rotation.groups.filter { (it.side == Side.OFFENSE) != offense }
+    val theirEnergy = theirs.map { them.groupEnergy(it) }.average().toInt()
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = 2.dp).clip(RoundedCornerShape(8.dp)).background(Pc.Card)
+            .clickable(enabled = sim.userDepthSides.isNotEmpty(), onClick = onOpen).heightIn(min = 48.dp).padding(horizontal = 8.dp, vertical = 6.dp),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            mine.forEach { pos ->
+                val e = us.groupEnergy(pos)
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(pos.label, style = PcType.small.copy(color = gameEnergyColor(e)), maxLines = 1)
+                    EnergyBar(e, Modifier.fillMaxWidth())
+                }
+            }
+        }
+        Text(
+            "Energy · ${if (offense) "their D" else "their O"} ${theirEnergy}%" + if (sim.userDepthSides.isNotEmpty()) " · tap for rotation" else "",
+            style = PcType.small.copy(color = Pc.Muted), maxLines = 2, modifier = Modifier.padding(top = 4.dp),
+        )
+    }
+}
+
 /**
  * The depth chart during a game, from the pause menu: who plays in a blowout, and the order at every position you run.
  * Changes last for this game only; the weekly depth chart stays as it was.
  */
 @Composable
-internal fun GameDepthOverlay(sim: GameSim, onChanged: () -> Unit, onClose: () -> Unit) {
+internal fun GameDepthOverlay(sim: GameSim, startSide: Side? = null, onChanged: () -> Unit, onClose: () -> Unit) {
     val sides = sim.userDepthSides
     val positions = Position.entries.filter { it.side in sides }
-    var pos by remember { mutableStateOf(positions.firstOrNull() ?: Position.QB) }
+    var pos by remember { mutableStateOf(positions.firstOrNull { it.side == startSide } ?: positions.firstOrNull() ?: Position.QB) }
     var picked by remember { mutableStateOf<Int?>(null) }
     var v by remember { mutableIntStateOf(0) }
     @Suppress("UNUSED_VARIABLE") val redraw = v
@@ -68,8 +122,8 @@ internal fun GameDepthOverlay(sim: GameSim, onChanged: () -> Unit, onClose: () -
     // Hurt in this game and not back yet: what the sideline says about him.
     val hurtToday = sim.injuries.filter { it.side == sim.userSide && it.playerId in us.sidelined }.associate { it.playerId to it.statusText.lowercase() }
     Column(Modifier.fillMaxSize().background(Pc.NavyDark).clickable(enabled = false) {}.padding(horizontal = 16.dp, vertical = 12.dp)) {
-        Text("DEPTH CHART", style = PcType.headline.copy(color = Pc.Gold))
-        Text("For this game only. Your weekly depth chart doesn't change.", style = PcType.small.copy(color = Pc.Muted))
+        Text("DEPTH CHART & ROTATION", style = PcType.headline.copy(color = Pc.Gold))
+        Text("Order changes are for this game only. Rotation settings carry into your next game.", style = PcType.small.copy(color = Pc.Muted))
         Gap(8.dp)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
             if (positions.isEmpty()) {
@@ -101,6 +155,7 @@ internal fun GameDepthOverlay(sim: GameSim, onChanged: () -> Unit, onClose: () -
                 Row(Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     positions.forEach { p -> MiniChip(p.label, pos == p, Modifier) { pos = p; picked = null } }
                 }
+                if (pos in Rotation.groups) RotationPicker(us, pos) { plan -> sim.setRotation(pos, plan); v++; onChanged() }
                 Text(
                     if (picked == null) "Tap a player, then tap another to swap them." else "Now tap who swaps with him.",
                     style = PcType.small.copy(color = if (picked == null) Pc.Muted else Pc.Gold),
@@ -142,11 +197,13 @@ internal fun GameDepthOverlay(sim: GameSim, onChanged: () -> Unit, onClose: () -
                                     p.classLabel,
                                     if (p.injured) "injured" else null,
                                     hurtToday[p.id],
-                                    if (p.id in onField) "on the field" else null,
+                                    if (p.id in onField) "on the field" else if (us.onBreather(p.id)) "catching his breath" else null,
+                                    "${us.snaps(p.id)} snaps",
                                 ).joinToString(" · "),
                                 style = PcType.small.copy(color = if (p.injured || p.id in hurtToday) Pc.Bad else if (p.id in onField) Pc.Good else Pc.Muted),
                                 maxLines = 2,
                             )
+                            if (pos in Rotation.groups) PlayerEnergy(us, p)
                         }
                         Text("${p.overallAt(pos)}", style = PcType.title, textAlign = TextAlign.End, modifier = Modifier.padding(start = 8.dp))
                     }
@@ -157,4 +214,35 @@ internal fun GameDepthOverlay(sim: GameSim, onChanged: () -> Unit, onClose: () -
         Gap(8.dp)
         BigButton("Done", Modifier.fillMaxWidth(), gold = true, onClick = onClose)
     }
+}
+
+@Composable
+private fun PlayerEnergy(us: GameTeam, p: Player) {
+    val e = us.energy(p.id).toInt()
+    Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        EnergyBar(e, Modifier.weight(1f))
+        Text("$e%", style = PcType.small.copy(color = gameEnergyColor(e)), modifier = Modifier.padding(start = 6.dp).width(44.dp), textAlign = TextAlign.End)
+    }
+}
+
+/** How hard this position group rotates: four choices in a 2-by-2 grid, with what the choice does. */
+@Composable
+private fun RotationPicker(us: GameTeam, pos: Position, onPick: (RotationPlan) -> Unit) {
+    val now = us.rotation(pos)
+    Text("${pos.label} rotation", style = PcType.bodyStrong, modifier = Modifier.padding(top = 2.dp, bottom = 4.dp))
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        RotationPlan.entries.chunked(2).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                row.forEach { plan ->
+                    SmallButton(plan.label + if (plan == Rotation.default(pos)) " (staff)" else "", Modifier.weight(1f), selected = now == plan) { onPick(plan) }
+                }
+            }
+        }
+    }
+    Text(
+        "${now.blurb}: a player comes out below ${now.subAt}% energy and goes back in at ${now.backAt}%. Fresh backups beat a gassed starter, " +
+            "but every snap they play is one your best player sits. Nobody can sub while the offense goes hurry-up.",
+        style = PcType.small.copy(color = Pc.Muted),
+        modifier = Modifier.padding(top = 6.dp, bottom = 8.dp),
+    )
 }

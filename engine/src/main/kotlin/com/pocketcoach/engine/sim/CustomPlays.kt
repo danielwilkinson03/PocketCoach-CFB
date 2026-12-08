@@ -38,6 +38,8 @@ data class CustomOffense(
     val conceptOverride: OffConcept? = null,
     /** A trick play on top of the design. Pass tricks need a pass play, run tricks a run. */
     val trick: TrickPlay? = null,
+    /** Who is on the field (4 receivers, 2 tight ends...). Null = the formation's usual personnel. */
+    val personnel: Personnel? = null,
 )
 
 @Serializable
@@ -53,6 +55,8 @@ data class CustomDefense(
     val zones: Map<String, Pt> = emptyMap(),
     /** Null = worked out from the drawing. */
     val callOverride: DefCall? = null,
+    /** The personnel package this defense is drawn for. Null = sub in whatever matches the offense. */
+    val pkg: DefPackage? = null,
 )
 
 /** Everything the user has drawn, saved in the career. */
@@ -109,6 +113,7 @@ object CustomPlays {
             id, name, play.formation, spots, routes,
             play.run?.let { CustomRun(it.carrier, it.holeX, it.scheme) },
             play.reads.filter { it in routes }, playAction = play.concept == OffConcept.PLAY_ACTION, trick = play.trick,
+            personnel = play.personnelOverride,
         )
     }
 
@@ -147,7 +152,9 @@ object CustomPlays {
         val run = c.run?.let { RunDef(it.carrier, it.holeX, it.scheme) }
         val reads = c.reads.filter { it in routes }.ifEmpty { if (run == null) routes.keys.sortedByDescending { routes.getValue(it).depth }.take(3) else emptyList() }
         val motion = c.motion?.takeIf { it.slot in spots && it.slot !in Slots.line }?.let { PreSnapMotion(it.slot, it.from) }
-        val partial = OffPlay(c.id, c.name.ifBlank { "Custom play" }, OffConcept.QUICK_PASS, c.base, routes, run, reads, "", trick, spots, motion, c.playAction && run == null)
+        val pers = c.personnel?.takeIf { it in Personnel.optionsFor(c.base) }
+        val partial = OffPlay(c.id, c.name.ifBlank { "Custom play" }, OffConcept.QUICK_PASS, c.base, routes, run, reads, "", trick, spots, motion, c.playAction && run == null,
+            personnelOverride = pers)
         val concept = if (trick != null) OffConcept.TRICK else c.conceptOverride?.takeIf { it.isPass == (run == null) && it != OffConcept.TRICK } ?: autoConcept(partial)
         return partial.copy(concept = concept, blurb = describe(partial.copy(concept = concept)))
     }
@@ -160,7 +167,7 @@ object CustomPlays {
         }
         val rushers = defenseKeys.filter { jobs[it] == DefJob.RUSH }
         val man = jobs.values.any { it == DefJob.MAN }
-        val partial = DefPlay(c.id, c.name.ifBlank { "Custom defense" }, DefCall.BASE_ZONE, man, rushers, zones)
+        val partial = DefPlay(c.id, c.name.ifBlank { "Custom defense" }, DefCall.BASE_ZONE, man, rushers, zones, pkg = c.pkg)
         val call = c.callOverride ?: autoCall(partial)
         return partial.copy(category = call, blurb = describe(partial.copy(category = call)))
     }

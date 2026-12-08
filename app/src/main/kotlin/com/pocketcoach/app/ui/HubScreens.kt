@@ -193,8 +193,9 @@ fun WeekTab(c: Career, act: HubActions, version: Int) {
                 val atmo = act.vm?.version ?: 0
                 val wx = remember(c.season, c.week, atmo) { com.pocketcoach.engine.season.GameDay.conditions(c, game) }
                 val crowd = remember(c.season, c.week, atmo) { com.pocketcoach.engine.season.GameDay.crowd(c, game, wx) }
+                val gate = remember(c.season, c.week, atmo) { com.pocketcoach.engine.season.Tickets.forecast(c, game, wx) }
                 Gap(4.dp)
-                ForecastLine(wx, crowd, userHome = home, neutral = game.neutral)
+                ForecastLine(wx, crowd, userHome = home, neutral = game.neutral, gate = gate)
                 BigGameBanner(c, game, act.vm?.version ?: 0, act.vm?.let { vm -> { block: (Career) -> Unit -> vm.update(block) } })
             }
             RivalryCountdownCard(c, version, act)
@@ -317,7 +318,8 @@ private fun HighlightsPanel(c: Career, act: HubActions) {
 private fun NewsPanel(c: Career, act: HubActions) {
     val stories = c.desk.stories.take(4)
     val show = com.pocketcoach.engine.season.News.hasShow(c)
-    if (stories.isEmpty() && !show) return
+    val signing = com.pocketcoach.engine.season.SigningDay.show(c, national = false)
+    if (stories.isEmpty() && !show && signing == null) return
     val unread = c.desk.unread
     Panel("News", trailing = if (unread > 0) "$unread new · All news" else "All news", onTrailing = { act.go(Screen.News()) }) {
         if (show) {
@@ -326,8 +328,14 @@ private fun NewsPanel(c: Career, act: HubActions) {
                 status = "On air", statusColor = Fo.Gold, first = true,
             ) { act.go(Screen.PreviewShow(Screen.Hub())) }
         }
+        if (signing != null) {
+            PanelRow(
+                "Early Signing Day", "${signing.dateLabel}: hat ceremonies, flips and the class rankings",
+                status = if (signing.watched) "Replay" else "Watch", statusColor = if (signing.watched) Fo.Text2 else Fo.Gold, first = !show,
+            ) { act.go(Screen.SigningShow(national = false, back = Screen.Hub())) }
+        }
         stories.forEachIndexed { i, st ->
-            if (i > 0 || show) Hairline(Fo.LineSoft)
+            if (i > 0 || show || signing != null) Hairline(Fo.LineSoft)
             Row(Modifier.fillMaxWidth().clickable { act.go(Screen.News()) }.heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(st.category.label.uppercase(), style = FoType.small.copy(fontSize = 11.sp, color = if (st.big) Fo.Gold else Fo.Muted), modifier = Modifier.width(84.dp), maxLines = 1)
                 Text(st.headline, style = FoType.bodyStrong.copy(fontSize = 13.sp), maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
@@ -338,13 +346,14 @@ private fun NewsPanel(c: Career, act: HubActions) {
 
 private val extraTodos = setOf(
     com.pocketcoach.engine.season.TodoTarget.RECRUITING, com.pocketcoach.engine.season.TodoTarget.PRESS,
-    com.pocketcoach.engine.season.TodoTarget.STORYLINES, com.pocketcoach.engine.season.TodoTarget.RIVALRY,
+    com.pocketcoach.engine.season.TodoTarget.STORYLINES, com.pocketcoach.engine.season.TodoTarget.RIVALRY, com.pocketcoach.engine.season.TodoTarget.ATHLETIC_DIRECTOR,
 )
 
 private fun todoTarget(t: com.pocketcoach.engine.season.TodoTarget): Screen = when (t) {
     com.pocketcoach.engine.season.TodoTarget.RECRUITING -> Screen.Hub(HubTab.RECRUIT)
     com.pocketcoach.engine.season.TodoTarget.PRESS -> Screen.Press
     com.pocketcoach.engine.season.TodoTarget.STORYLINES -> Screen.Storylines
+    com.pocketcoach.engine.season.TodoTarget.ATHLETIC_DIRECTOR -> Screen.AthleticDirector
     com.pocketcoach.engine.season.TodoTarget.RIVALRY -> Screen.RivalryWeek()
     com.pocketcoach.engine.season.TodoTarget.CALL_SHEET -> Screen.CallSheet(Screen.Hub())
     com.pocketcoach.engine.season.TodoTarget.PRACTICE -> Screen.Practice
@@ -785,6 +794,11 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
             Text(if (heisman != null && last != null) "${last.season} Heisman: ${heisman.name}, ${c.info(heisman.teamId).school}" else "Heisman watch, national leaders and awards night", style = FoType.bodyStrong)
             Text("Awards, All-Americans, record books, Ring of Honor and the Hall of Fame.", style = FoType.small.copy(color = Fo.Muted))
         }
+        SectionLabel("Yearbook & scrapbook")
+        PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Scrapbook()) }) {
+            Text(yearbookTeaser(c), style = FoType.bodyStrong)
+            Text("Tap for your career scrapbook: a yearbook page for every season, career firsts and signature plays.", style = FoType.small.copy(color = Fo.Muted))
+        }
         if (c.history.isNotEmpty()) {
             SectionLabel("History")
             PcCard(Modifier.fillMaxWidth()) {
@@ -857,6 +871,11 @@ private fun CareerTab(vm: AppViewModel, c: Career) {
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.Staff) }) {
             c.staff.sortedBy { it.role.ordinal }.forEach { co -> KeyValue("${co.role.label}: ${co.name}", "calling ${co.calling}") }
             Text("Tap to see your staff${if (c.role == com.pocketcoach.engine.model.Role.HC) " and hire coordinators" else ""}.", style = FoType.small.copy(color = Fo.Muted))
+        }
+        SectionLabel("Athletic director")
+        PcCard(Modifier.fillMaxWidth(), highlight = c.ad?.meeting != null && c.role == com.pocketcoach.engine.model.Role.HC, onClick = { vm.go(Screen.AthleticDirector) }) {
+            Text(adLine(c), style = FoType.bodyStrong)
+            Text(if (c.ad?.meeting != null && c.role == com.pocketcoach.engine.model.Role.HC) "The AD wants to meet. Tap to go in." else "Tap to see your boss's personality, this season's demand and your standing.", style = FoType.small.copy(color = Fo.Muted))
         }
         SectionLabel("Coaching tree")
         PcCard(Modifier.fillMaxWidth(), onClick = { vm.go(Screen.CoachingTree(Screen.Hub(HubTab.CAREER))) }) {

@@ -51,7 +51,7 @@ class AccessibilityScreenshotTest {
         paparazzi.snapshot {
             PocketCoachTheme {
                 Column(Modifier.fillMaxSize().background(Pc.Navy).padding(10.dp)) {
-                    DefensePicker(goalLine = false, startCategory = "BASE_ZONE") {}
+                    DefensePicker(goalLine = false, startCategory = "BASE_ZONE") { _, _ -> }
                 }
             }
         }

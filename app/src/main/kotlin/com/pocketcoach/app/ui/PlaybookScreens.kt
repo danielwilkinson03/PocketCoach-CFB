@@ -252,7 +252,7 @@ private val eligible = setOf(Slots.X, Slots.Z, Slots.SL, Slots.TE, Slots.RB)
 
 private fun slotName(k: String, label: String) = when (k) {
     Slots.X -> "X receiver"; Slots.Z -> "Z receiver"; Slots.SL -> if (label == "WR") "Slot receiver" else label
-    Slots.TE -> "Tight end"; Slots.RB -> "Running back"; Slots.QB -> "Quarterback"; else -> "Lineman"
+    Slots.TE -> if (label == "WR") "Fourth receiver" else "Tight end"; Slots.RB -> "Running back"; Slots.QB -> "Quarterback"; else -> "Lineman"
 }.let { if (k == Slots.SL && label == "FB") "Fullback" else if (k == Slots.SL && label == "TE") "Second tight end" else if (k == Slots.X && label == "TE") "Tight end (X)" else it }
 
 /** The whole offensive editor. Holds its own draft and undo history; [onSave] gets the finished play. */
@@ -273,7 +273,7 @@ fun OffenseEditor(initial: CustomOffense, onSave: (CustomOffense) -> Unit, onCan
     BackHandler { if (play != initial) leaving = true else onCancel() }
 
     Column(Modifier.fillMaxSize()) {
-        EditorTopBar(play.name, offPlay.concept.label + " · " + play.base.label, onBack = { if (play != initial) leaving = true else onCancel() }, onRename = { renaming = true })
+        EditorTopBar(play.name, offPlay.concept.label + " · " + play.base.label + " · " + offPlay.personnel.code, onBack = { if (play != initial) leaving = true else onCancel() }, onRename = { renaming = true })
 
         // ---- the field ----
         val curPlay by rememberUpdatedState(play)
@@ -477,6 +477,18 @@ fun OffenseEditor(initial: CustomOffense, onSave: (CustomOffense) -> Unit, onCan
             Gap(10.dp)
             // ---- the whole play ----
             Text("THE PLAY", style = FoType.label)
+            // Personnel: who stands in the flexible spots (4 receivers, 2 tight ends...). The spots don't move.
+            val persOptions = com.pocketcoach.engine.sim.Personnel.optionsFor(play.base)
+            if (persOptions.size > 1) {
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    persOptions.forEach { pe ->
+                        MiniChip("${pe.code} · ${pe.label}", offPlay.personnel == pe, Modifier) {
+                            change(play.copy(personnel = if (pe == persOptions.first()) null else pe))
+                        }
+                    }
+                }
+                Text("Personnel: ${offPlay.personnel.blurb}", style = FoType.small.copy(fontSize = 12.sp, color = Fo.Muted), modifier = Modifier.padding(top = 2.dp))
+            }
             val run = play.run
             if (run != null) {
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -712,6 +724,15 @@ fun DefenseEditor(initial: CustomDefense, onSave: (CustomDefense) -> Unit, onCan
                 }
             }
             Text("Call type decides the look you show before the snap and which tab it sits under on game day.",
+                style = FoType.small.copy(fontSize = 12.sp, color = Fo.Muted), modifier = Modifier.padding(top = 2.dp))
+            Text("Personnel", style = FoType.small.copy(color = Fo.Muted), modifier = Modifier.padding(top = 6.dp))
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                MiniChip("Match the offense", play.pkg == null, Modifier) { change(play.copy(pkg = null)) }
+                com.pocketcoach.engine.sim.DefPackage.entries.forEach { pk ->
+                    MiniChip(pk.short, play.pkg == pk, Modifier) { change(play.copy(pkg = pk)) }
+                }
+            }
+            Text(play.pkg?.blurb ?: "Your staff sends out base, nickel or dime to match the players the offense has on the field.",
                 style = FoType.small.copy(fontSize = 12.sp, color = Fo.Muted), modifier = Modifier.padding(top = 2.dp))
             val warn = when {
                 defPlay.rushers.size < 3 -> "Fewer than 3 rushers: the quarterback will have all day."

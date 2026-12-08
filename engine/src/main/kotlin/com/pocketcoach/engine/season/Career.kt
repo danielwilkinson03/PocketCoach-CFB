@@ -102,6 +102,8 @@ class WeekPrep(
     var practiceApplied: Boolean = false,
     /** Play or sit questionable and doubtful players this week (missing = the trainers decide). New in save v22. */
     var injuryCalls: MutableMap<Int, com.pocketcoach.engine.model.InjuryCall> = mutableMapOf(),
+    /** Film room answers this week, one per clip in [OpponentFilm.clips] order (-1 = skipped). New in save v33, defaults empty. */
+    var filmQuiz: MutableList<Int> = mutableListOf(),
 ) {
     companion object {
         fun defaultPractice(): MutableMap<PositionGroup, MutableList<Intensity>> =
@@ -192,7 +194,7 @@ class Settings(
     var simStopLocker: Boolean = true,
     /** Sim ahead stops for a discipline or academic decision (save version 20+). */
     var simStopDiscipline: Boolean = true,
-    /** Conference realignment over the years (save version 33+): realistic, real moves only, or off. */
+    /** Conference realignment over the years (save version 34+): realistic, real moves only, or off. */
     var realignment: RealignMode = RealignMode.REALISTIC,
 )
 
@@ -311,7 +313,7 @@ class Career(
     var coachLog: CoachLog = CoachLog(),
     /** Every computer school's head coach: personalities, careers and feuds with you (save version 32+; built on first use). */
     var coaches: CoachLeagueState = CoachLeagueState(),
-    /** Conference realignment: moves announced, done and vetoed (save version 33+). */
+    /** Conference realignment: moves announced, done and vetoed (save version 34+). */
     var realignment: RealignmentState = RealignmentState(),
 ) {
     val confChampWeek get() = regularWeeks + 1
@@ -326,7 +328,7 @@ class Career(
     fun userGameThisWeek(): ScheduledGame? = schedule.firstOrNull { it.week == week && it.involves(userTeamId) && !it.played }
 
     companion object {
-        const val CURRENT_SAVE_VERSION = 33
+        const val CURRENT_SAVE_VERSION = 34
         /** Most starred highlights kept; the oldest drop off. */
         const val MAX_SAVED_HIGHLIGHTS = 40
         val FCS_TEAM = TeamInfo("fcs", "FCS Opponent", "Visitors", "FCS", "FCS", "#5A6274", "#C8D0E6", "", 8)

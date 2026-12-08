@@ -474,6 +474,8 @@ fun PreGameScreen(vm: AppViewModel) {
             ConditionsCard(wx, crowd, userHome = game.homeId == c.userTeamId, neutral = game.neutral)
             BigGameBanner(c, game, vm.version, null)
             RivalryBanner(c, c.userTeamId, opp.id, game.rivalry)
+            CoachMatchupLine(c, opp.id) { vm.go(Screen.RivalCoach(it, Screen.PreGame)) }
+            FeudEdgeCard(c, opp.id)
             InjuryLine(vm, c, opp.id)
             SectionLabel("How much do you want to play?")
             PlayMode.entries.forEach { m ->

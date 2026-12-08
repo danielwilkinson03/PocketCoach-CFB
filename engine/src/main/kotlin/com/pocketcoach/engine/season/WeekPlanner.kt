@@ -250,7 +250,8 @@ object WeekPlanner {
             p.copy(energy = energy, injuryWeeks = injury, morale = morale, startStreak = if (starter) p.startStreak + 1 else 0)
         }.toMutableList()
         val upsetStars = c.roster.count { it.morale == Morale.UPSET && it.overall >= 75 }
-        c.chemistry = (c.chemistry + (if (won) 3 else -3) - upsetStars).coerceIn(0, 100)
+        // Captains steady the room: a loss and unhappy stars cost less.
+        c.chemistry = (c.chemistry + Captains.softenDrop(c, (if (won) 3 else -3) - upsetStars)).coerceIn(0, 100)
         c.news.addAll(0, injuries)
         if (fieldInjuries) hurt += Injuries.afterGame(c, sim, playedHurt)
         if (hurt.isNotEmpty()) bestLineupIfStarterHurt(c)
@@ -283,7 +284,9 @@ object WeekPlanner {
         c.event = null
         if (rng.nextDouble() > 0.45) return
         val upset = c.roster.filter { it.morale == Morale.UPSET }.maxByOrNull { it.overall }
-        val senior = c.roster.filter { it.year == com.pocketcoach.engine.model.ClassYear.SR }.randomOrNull(rng)
+        // A captain calls the meeting when there is one; otherwise a senior.
+        val captain = Captains.captains(c).randomOrNull(rng)
+        val senior = captain ?: c.roster.filter { it.year == com.pocketcoach.engine.model.ClassYear.SR }.randomOrNull(rng)
         val wr = c.roster.filter { it.position == Position.WR }.sortedByDescending { it.overall }
         val options = mutableListOf<ChemistryEvent>()
         if (upset != null) options += ChemistryEvent(
@@ -298,7 +301,7 @@ object WeekPlanner {
         )
         if (senior != null) options += ChemistryEvent(
             "${senior.name} calls a players-only meeting",
-            "The senior ${senior.position.label} wants to rally the team.",
+            if (captain != null) "Your captain (${senior.position.label}) wants to rally the team." else "The senior ${senior.position.label} wants to rally the team.",
             listOf(
                 ChemistryChoice("Back him publicly", "Team chemistry rises.", 4, 1),
                 ChemistryChoice("Stay out of it", "Small boost if it goes well.", 2, 0),

@@ -127,6 +127,8 @@ fun GameScreen(vm: AppViewModel) {
         }
     }
     var paused by remember { mutableStateOf(false) }
+    /** Which side of the ball the depth chart opens on (from the energy bars), or null for the first you run. */
+    var depthStart by remember { mutableStateOf<com.pocketcoach.engine.model.Side?>(null) }
     /** The in-game depth chart, opened from the pause menu (the game stays paused under it). */
     var depthOpen by remember { mutableStateOf(false) }
     var playClock by remember { mutableIntStateOf(40) }
@@ -542,6 +544,7 @@ fun GameScreen(vm: AppViewModel) {
                             vm.haptics.tick()
                             refresh++
                         }
+                        EnergyStrip(sim, offense = true) { depthStart = com.pocketcoach.engine.model.Side.OFFENSE; paused = true; depthOpen = true }
                         if (sim.userSide == TeamSide.AWAY && !sim.setup.neutralSite) {
                             SilentCountChip(sim.silentCount, p.noise) {
                                 sim.setSilentCount(!sim.silentCount)
@@ -643,6 +646,7 @@ fun GameScreen(vm: AppViewModel) {
                             vm.haptics.tick()
                             refresh++
                         }
+                        EnergyStrip(sim, offense = false) { depthStart = com.pocketcoach.engine.model.Side.DEFENSE; paused = true; depthOpen = true }
                         ReadLine("Offense shows: ${p.formation.label}${if (p.flipped) " (strength left)" else ""} · ${p.personnel.code} personnel (${p.personnel.label})") {}
                         val sit = CallSheets.situation(sim)
                         val callDef = { id: String, pkg: com.pocketcoach.engine.sim.DefPackage? ->
@@ -781,10 +785,10 @@ fun GameScreen(vm: AppViewModel) {
                 onSimRest = { paused = false; vm.simRestOfGame() },
                 onQuit = if (vm.exhibition != null) ({ paused = false; vm.quitExhibition() }) else if (vm.springGame) ({ paused = false; vm.quitSpringGame() }) else null,
                 quitLabel = if (vm.springGame) "Leave the spring game" else "Quit to menu",
-                onDepth = { depthOpen = true },
+                onDepth = { depthStart = null; depthOpen = true },
             )
             if (depthOpen) {
-                GameDepthOverlay(sim, onChanged = { vm.recordGame() }, onClose = { depthOpen = false; refresh++ })
+                GameDepthOverlay(sim, depthStart, onChanged = { vm.recordGame() }, onClose = { depthOpen = false; refresh++ })
             }
         }
         GuideOverlay(vm, guideSpot)
@@ -1083,7 +1087,7 @@ private fun PauseOverlay(sim: GameSim, onReplay: (com.pocketcoach.engine.sim.Pla
                 }
                 if (sim.userDepthSides.isNotEmpty() && !sim.isOver) {
                     val resting = sim.userRestingSides().isNotEmpty()
-                    BigButton("Depth chart & subs", Modifier.fillMaxWidth(), sub = if (resting) "Your backups are in" else "Change who plays, for this game", onClick = onDepth)
+                    BigButton("Depth chart, rotation & subs", Modifier.fillMaxWidth(), sub = if (resting) "Your backups are in" else "Change who plays and how they rotate", onClick = onDepth)
                     Gap()
                 }
                 BigButton("Sim the rest of the game", Modifier.fillMaxWidth(), onClick = onSimRest)

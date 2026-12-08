@@ -62,7 +62,7 @@ class PersonnelTest {
     @Test
     fun fourReceiversTakeTheFieldIn10Personnel() {
         val r = PlayResolver(Random(1))
-        val ctx = PlayContext(home, away, OffenseCall(Playbook.off("four_verts")), Playbook.def("c3_sky"), 40, 1, 10, 0.0, 0.0, 0.0, withAnimation = false)
+        val ctx = PlayContext(home, away, OffenseCall(Playbook.off("four_verts")), Playbook.def("c3_sky"), 40, 1, 10, 0.0, withAnimation = false)
         val off = r.offenseSlots(ctx)
         val wrs = off.filter { it.label == "WR" }
         assertEquals(4, wrs.size)
@@ -83,7 +83,7 @@ class PersonnelTest {
 
         val r = PlayResolver(Random(1))
         fun def(pkg: DefPackage, play: String = "four_verts") = PlayContext(home, away, OffenseCall(Playbook.off(play)), Playbook.def("c3_sky"),
-            40, 1, 10, 0.0, 0.0, 0.0, withAnimation = false, defPackage = pkg).let { ctx ->
+            40, 1, 10, 0.0, withAnimation = false, defPackage = pkg).let { ctx ->
             r.defenseSlots(ctx, DefLook.of(DefCall.BASE_ZONE, emptySet()), r.offenseSlots(ctx))
         }
         assertEquals("LB", def(DefPackage.BASE, "counter").first { it.key == "NB" }.label)
@@ -107,7 +107,7 @@ class PersonnelTest {
         var yds = 0; var k = 0
         repeat(n) { i ->
             val ctx = PlayContext(home, home.copyForSim(), OffenseCall(Playbook.off(playIds[i % playIds.size]), i % 2 == 0), defs[i % defs.size],
-                40, 2, 7, 0.0, 0.0, 0.0, withAnimation = false, defPackage = pkg)
+                40, 2, 7, 0.0, withAnimation = false, defPackage = pkg)
             val res = r.resolve(ctx, DefLook.of(cat, emptySet()))
             if (res.type == PlayType.PENALTY) return@repeat
             yds += res.yards; k++

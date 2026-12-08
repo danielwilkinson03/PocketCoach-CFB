@@ -127,6 +127,8 @@ object SaveCodec {
         { it },
         // 37 -> 38: the spring game ("spring" starts empty; it is set up when spring practice opens).
         { it },
+        // 38 -> 39: in-game rotation by position group ("rotation" starts empty: every group uses the staff's default).
+        { it },
     )
 
     private fun markDecemberSignees(obj: JsonObject): JsonObject {

@@ -73,8 +73,6 @@ data class PlayContext(
     val distance: Int,
     /** 0..1, how loud the crowd is against the offense. */
     val hostileCrowd: Double,
-    val offenseFatigue: Double,
-    val defenseFatigue: Double,
     val withAnimation: Boolean = true,
     /** How many times this offense has already run this play's trick in this game (defenses catch on). */
     val trickSeen: Int = 0,
@@ -396,9 +394,6 @@ class PlayResolver(
 
     // ---------- helpers ----------
 
-    private fun fatigueMult(p: Player, gameFatigue: Double): Double =
-        (0.82 + 0.18 * p.energy / 100.0) * (1.0 - gameFatigue * (100 - p.ratings.stamina) / 400.0)
-
     private fun planEdge(ctx: PlayContext): Double {
         var e = 0.0
         val c = ctx.call.concept
@@ -512,13 +507,13 @@ class PlayResolver(
             else -> designed
         }
         val cr = carrier.player.ratings
-        val cm = fatigueMult(carrier.player, ctx.offenseFatigue)
+        val cm = ctx.offense.freshness(carrier.player)
 
         val blockers = off.filter { it.label == "OL" || it.label == "TE" || it.label == "FB" }
-        val block = blockers.map { (if (it.label == "OL") it.player.ratings.runBlock else it.player.ratings.blocking) * fatigueMult(it.player, ctx.offenseFatigue) }.average() -
+        val block = blockers.map { (if (it.label == "OL") it.player.ratings.runBlock else it.player.ratings.blocking) * ctx.offense.freshness(it.player) }.average() -
             (if (ctx.silentCount) 2.5 else 0.0)
         val front = def.filter { it.label == "DL" || it.label == "LB" }
-            .map { (it.player.ratings.runStop * 0.6 + it.player.ratings.blockShedding * 0.4) * fatigueMult(it.player, ctx.defenseFatigue) }.average()
+            .map { (it.player.ratings.runStop * 0.6 + it.player.ratings.blockShedding * 0.4) * ctx.defense.freshness(it.player) }.average()
         // Numbers in the box: extra blockers (2-TE, fullback) help, an 8-man box hurts.
         val boxCount = def.count { it.start.y < 6f && abs(it.start.x) < 9f }
         val blockerCount = blockers.size
@@ -802,7 +797,7 @@ class PlayResolver(
         val qb = qbSlot.player
         val nonQbThrower = qbSlot !== realQb
         val qr = if (nonQbThrower) trickThrower(qb.ratings) else qb.ratings
-        val qm = fatigueMult(qb, ctx.offenseFatigue)
+        val qm = ctx.offense.freshness(qb)
         val edge = edgeFor(ctx)
         val press = dp.man && (dp.category == DefCall.MAN_PRESS || dp.category == DefCall.BLITZ || dp.category == DefCall.GOAL_LINE)
         val routes = routesFor(ctx, off, press).filter { it.slot.key != qbSlot.key }
@@ -818,13 +813,13 @@ class PlayResolver(
         val blockers = off.filter { it.key != Slots.QB && it.key != qbSlot.key && it.key !in routeKeys }
         val rushGroup = def.filter { it.key in dp.rushers }
         val protect = blockers.map {
-            (if (it.label == "OL") it.player.ratings.passBlock else it.player.ratings.blocking) * fatigueMult(it.player, ctx.offenseFatigue)
+            (if (it.label == "OL") it.player.ratings.passBlock else it.player.ratings.blocking) * ctx.offense.freshness(it.player)
         }.average() + (if (c == OffConcept.PLAY_ACTION || play.playAction) 3.0 else 0.0) - (if (ctx.silentCount) 3.0 else 0.0) +
             // After a hard count the rush has to wait on the ball instead of timing the snap.
             (if (ctx.hardCount) 1.5 else 0.0)
         // A roaring home crowd gets its pass rush off the ball first.
         val crowdJump = if (ctx.offenseIsAway) ctx.hostileCrowd * 3.0 else 0.0
-        val rush = rushGroup.map { it.player.ratings.passRush * fatigueMult(it.player, ctx.defenseFatigue) }.average() + crowdJump
+        val rush = rushGroup.map { it.player.ratings.passRush * ctx.defense.freshness(it.player) }.average() + crowdJump
         val unblocked = (rushGroup.size - blockers.size).coerceAtLeast(0)
         val extraBlock = (blockers.size - rushGroup.size).coerceAtLeast(0)
         val timeToPressure = (2.75 + soft((protect - rush) / 36.0, 0.3) - (rushGroup.size - 4) * 0.35 - unblocked * 0.45 + extraBlock * 0.15 + gauss() * 0.6)
@@ -847,7 +842,7 @@ class PlayResolver(
         val options = routes.filter { !screen || it.depthClass == 0 }.mapTo(mutableListOf()) { r ->
             val recv = r.slot.player
             val rr = recv.ratings
-            val rm = fatigueMult(recv, ctx.offenseFatigue)
+            val rm = ctx.offense.freshness(recv)
             val spot = r.at((if (quickHot(r)) min(tLook, HOT_TIME.toFloat()) else tLook) + 0.5f)
             val manDef = man.entries.firstOrNull { it.value == r.slot.key }?.key?.let { k -> def.first { it.key == k } }
             val zoneDef = if (!dp.man || manDef == null) zones.entries.filter { it.key !in dp.rushers }
@@ -857,7 +852,7 @@ class PlayResolver(
             // Everyone rushing (a drawn all-out blitz): the nearest man, even a rusher, is the only one who can get there.
             val cover = manDef ?: zoneDef ?: def.filter { it.key !in dp.rushers }.minByOrNull { it.start.dist(spot) } ?: def.minBy { it.start.dist(spot) }
             val cvr = cover.player.ratings
-            val cm = fatigueMult(cover.player, ctx.defenseFatigue)
+            val cm = ctx.defense.freshness(cover.player)
             val recvSkill = (rr.routeRunning * 0.4 + rr.speed * 0.35 + rr.release * 0.25) * rm
             val defSkill = (if (manDef != null) cvr.manCoverage * 0.6 + cvr.speed * 0.4 else cvr.zoneCoverage * 0.6 + cvr.awareness * 0.2 + cvr.speed * 0.2) * cm
             var open = soft((recvSkill - defSkill) / 28.0, 0.9) + edge

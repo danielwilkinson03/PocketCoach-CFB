@@ -110,8 +110,9 @@ class GameGradesTest {
             awayScore = if (us == com.pocketcoach.engine.sim.TeamSide.HOME) 24 else 20, possession = us, ballOn = 50, down = 4, distance = 2,
             homeTimeouts = 0, awayTimeouts = 0,
         )
+        // 60 what-if games: with 30, a 17% vs 0% gap could fall inside the luck margin and read as only "Good".
         fun grade(choice: String) = CallGrader.gradeMoment(sim,
-            com.pocketcoach.engine.sim.CallMoment(MomentKind.FOURTH, us, true, start, choice, false, true, "Q4 0:40", 0), 30)!!
+            com.pocketcoach.engine.sim.CallMoment(MomentKind.FOURTH, us, true, start, choice, false, true, "Q4 0:40", 0), 60)!!
         val go = grade("GO"); val punt = grade("PUNT")
         println("Go: ${go.text} (${go.score}); Punt: ${punt.text} (${punt.score})")
         assertTrue(go.score > punt.score)

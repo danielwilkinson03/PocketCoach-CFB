@@ -26,7 +26,7 @@ class AnimDumpTest {
             "four_verts" to "c3_sky", "smash" to "c2_zone", "rb_screen" to "c0_blitz", "pa_post" to "pinch", "stick" to "c4", "zone_read" to "fire_zone")
         for ((o, d) in pairs) for (seed in 1..2) {
             val r = PlayResolver(Random(seed * 31 + o.hashCode()))
-            val ctx = PlayContext(home, away, OffenseCall(Playbook.off(o)), Playbook.def(d), 35, 1, 10, 0.2, 0.0, 0.0)
+            val ctx = PlayContext(home, away, OffenseCall(Playbook.off(o)), Playbook.def(d), 35, 1, 10, 0.2)
             val res = r.resolve(ctx, DefLook.of(Playbook.def(d).category, emptySet()))
             val a = res.anim ?: continue
             File(out, "${o}_${d}_$seed.json").writeText(Json.encodeToString(mapOf("text" to Json.encodeToString(res.text), "anim" to Json.encodeToString(a))))
